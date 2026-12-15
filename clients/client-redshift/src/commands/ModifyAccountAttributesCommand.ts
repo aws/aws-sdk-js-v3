@@ -23,7 +23,9 @@ export interface ModifyAccountAttributesCommandInput extends ModifyAccountAttrib
 export interface ModifyAccountAttributesCommandOutput extends ModifyAccountAttributesResult, __MetadataBearer {}
 
 /**
- * <p>Modifies the account-level settings for Amazon Redshift in the current Amazon Web Services Region. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>
+ * Modifies the account-level settings for Amazon Redshift in the current Amazon Web Services Region. Account-level settings are the
+ * default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -68,14 +70,16 @@ export interface ModifyAccountAttributesCommandOutput extends ModifyAccountAttri
  * @see {@link RedshiftClientResolvedConfig | config} for RedshiftClient's `config` shape.
  *
  * @throws {@link UnauthorizedOperation} (client fault)
- *  <p>Your account is not authorized to perform the requested operation.</p>
+ *
+ * Your account is not authorized to perform the requested operation.
  *
  * @throws {@link UnsupportedOperationFault} (client fault)
- *  <p>The requested operation isn't supported.</p>
+ *
+ * The requested operation isn't supported.
  *
  * @throws {@link RedshiftServiceException}
- * <p>Base exception class for all service exceptions from Redshift service.</p>
  *
+ * Base exception class for all service exceptions from Redshift service.
  *
  * @public
  */

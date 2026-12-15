@@ -108,8 +108,8 @@ export interface CreateProductCommandOutput extends CreateProductResponse, __Met
  *  The request rate or a service quota was exceeded. Reduce the request rate or the number of resources and try again.
  *
  * @throws {@link APIPortalServiceException}
- * <p>Base exception class for all service exceptions from APIPortal service.</p>
  *
+ * Base exception class for all service exceptions from APIPortal service.
  *
  * @public
  */

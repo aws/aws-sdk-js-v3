@@ -26,7 +26,7 @@ export type ClusterStatus = (typeof ClusterStatus)[keyof typeof ClusterStatus];
  */
 export const MetricGroup = {
   /**
-   * <p>Shows which SQL statements run most often or take the most time. Collects execution count, execution time, and rows for each statement.</p>
+   * Shows which SQL statements run most often or take the most time. Collects execution count, execution time, and rows for each statement.
    */
   STATEMENT_STATISTICS: "STATEMENT_STATISTICS",
 } as const;
@@ -85,43 +85,43 @@ export type ValidationExceptionReason = (typeof ValidationExceptionReason)[keyof
  */
 export const ClusterStatusReasonCode = {
   /**
-   * <p>Aurora DSQL can't access the AWS KMS key that you specified for the new cluster.</p>
+   * Aurora DSQL can't access the AWS KMS key that you specified for the new cluster.
    */
   CLUSTER_CMK_INACCESSIBLE: "CLUSTER_CMK_INACCESSIBLE",
   /**
-   * <p>An internal error occurred.</p>
+   * An internal error occurred.
    */
   INTERNAL_ERROR: "INTERNAL_ERROR",
   /**
-   * <p>In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that encrypts a peer cluster.</p>
+   * In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that encrypts a peer cluster.
    */
   REMOTE_CLUSTER_CMK_INACCESSIBLE: "REMOTE_CLUSTER_CMK_INACCESSIBLE",
   /**
-   * <p>In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that encrypts a peer cluster's source cluster.</p>
+   * In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that encrypts a peer cluster's source cluster.
    */
   REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE: "REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE",
   /**
-   * <p>In a multi-Region cluster, the point in time is outside the recovery window of a peer cluster's source cluster.</p>
+   * In a multi-Region cluster, the point in time is outside the recovery window of a peer cluster's source cluster.
    */
   REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE: "REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE",
   /**
-   * <p>In a multi-Region cluster, the peer clusters were created from source clusters that aren't peers of each other.</p>
+   * In a multi-Region cluster, the peer clusters were created from source clusters that aren't peers of each other.
    */
   REMOTE_SOURCE_CLUSTER_ID_MISMATCH: "REMOTE_SOURCE_CLUSTER_ID_MISMATCH",
   /**
-   * <p>In a multi-Region cluster, some peer clusters were created from a source and others weren't.</p>
+   * In a multi-Region cluster, some peer clusters were created from a source and others weren't.
    */
   REMOTE_SOURCE_PRESENCE_MISMATCH: "REMOTE_SOURCE_PRESENCE_MISMATCH",
   /**
-   * <p>In a multi-Region cluster, the peer clusters were created from different points in time.</p>
+   * In a multi-Region cluster, the peer clusters were created from different points in time.
    */
   REMOTE_SOURCE_TIME_MISMATCH: "REMOTE_SOURCE_TIME_MISMATCH",
   /**
-   * <p>Aurora DSQL can't access the AWS KMS key that encrypts the source cluster.</p>
+   * Aurora DSQL can't access the AWS KMS key that encrypts the source cluster.
    */
   SOURCE_CMK_INACCESSIBLE: "SOURCE_CMK_INACCESSIBLE",
   /**
-   * <p>The point in time is outside the source cluster's recovery window.</p>
+   * The point in time is outside the source cluster's recovery window.
    */
   SOURCE_TIME_OUT_OF_RANGE: "SOURCE_TIME_OUT_OF_RANGE",
 } as const;

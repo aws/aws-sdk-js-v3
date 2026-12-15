@@ -26,23 +26,22 @@ export interface EnableWorkloadIdentityProviderOutboundSignerCommandInput extend
 export interface EnableWorkloadIdentityProviderOutboundSignerCommandOutput extends EnableWorkloadIdentityProviderOutboundSignerResponse, __MetadataBearer {}
 
 /**
- * <p>Resumes X.509 signing that was stopped with <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a>.</p>
- *          <p>For an organization-scoped provider, only the organization's management account or a
- *             delegated administrator can call this operation.</p>
- *          <p>In each slot, IAM resumes the entry that stopped signing most recently, even if that
- *             entry has already become <code>INACTIVE</code>. Each resumed entry returns to
- *             <code>IN_TRANSITION</code> and IAM clears its end and expiration times. The entry
- *             starts signing after <code>SigningDelayInHours</code>, so its trust material reaches
- *             verifiers again first. Other entries keep retiring on their own schedule.</p>
- *          <p>Two rules govern which entries IAM can resume. IAM never resumes an entry that a
- *             cancelled rotation stopped before it ever signed, and it does resume an entry that you
- *             disabled during its <code>IN_TRANSITION</code> period.</p>
- *          <important>
- *             <p>IAM does not recheck the certificate authority when it resumes a signer.
- *                 Confirm that the certificate authority is still active in Amazon Web Services Private CA before
- *                 you enable the signer. Otherwise, credentials issued after signing resumes
- *                 fail.</p>
- *          </important>
+ * Resumes X.509 signing that was stopped with
+ * [DisableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html).
+ *
+ * For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.
+ *
+ * In each slot, IAM resumes the entry that stopped signing most recently, even if that entry has already become `INACTIVE`. Each resumed
+ * entry returns to `IN_TRANSITION` and IAM clears its end and expiration times. The entry starts signing after `SigningDelayInHours`, so
+ * its trust material reaches verifiers again first. Other entries keep retiring on their own schedule.
+ *
+ * Two rules govern which entries IAM can resume. IAM never resumes an entry that a cancelled rotation stopped before it ever signed, and
+ * it does resume an entry that you disabled during its `IN_TRANSITION` period.
+ *
+ * > **Important:** IAM does not recheck the certificate authority when it resumes a signer. Confirm that the certificate authority is
+ * > still active in Amazon Web Services Private CA before you enable the signer. Otherwise, credentials issued after signing resumes
+ * > fail.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,24 +68,25 @@ export interface EnableWorkloadIdentityProviderOutboundSignerCommandOutput exten
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link ConcurrentModificationException} (client fault)
- *  <p>The request was rejected because multiple requests to change this object were submitted
- *       simultaneously. Wait a few minutes and submit your request again.</p>
+ *
+ * The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit
+ * your request again.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link NoSuchEntityException} (client fault)
- *  <p>The request was rejected because it referenced a resource entity that does not exist. The
- *       error message describes the resource.</p>
+ *
+ * The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

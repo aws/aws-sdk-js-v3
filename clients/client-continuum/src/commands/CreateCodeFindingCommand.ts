@@ -23,7 +23,13 @@ export interface CreateCodeFindingCommandInput extends CreateCodeFindingInput {}
 export interface CreateCodeFindingCommandOutput extends CreateCodeFindingOutput, __MetadataBearer {}
 
 /**
- * <p>Ingests a customer-supplied security finding into an environment. Continuum validates the document synchronously against the required overlay fields for the declared format; invalid documents are rejected with a ValidationException. The maximum accepted document size is 256 KB. The environment must have a source configured, and the finding must identify a code location so Continuum can tie it to a repository in the environment's build. Continuum assigns a findingId and stores the verbatim document. When no successful build yet contains the finding's repository, the finding stays SUBMITTED until the next successful build; if that build does not contain it either, the finding is DISCARDED with discardReason SOURCE_REPO_NOT_FOUND.</p>
+ * Ingests a customer-supplied security finding into an environment. Continuum validates the document synchronously against the required
+ * overlay fields for the declared format; invalid documents are rejected with a ValidationException. The maximum accepted document size
+ * is 256 KB. The environment must have a source configured, and the finding must identify a code location so Continuum can tie it to a
+ * repository in the environment's build. Continuum assigns a findingId and stores the verbatim document. When no successful build yet
+ * contains the finding's repository, the finding stays SUBMITTED until the next successful build; if that build does not contain it
+ * either, the finding is DISCARDED with discardReason SOURCE_REPO_NOT_FOUND.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -56,26 +62,32 @@ export interface CreateCodeFindingCommandOutput extends CreateCodeFindingOutput,
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+ *
+ * You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the state of the resource and try again.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An unexpected error occurred on the server. Try the request again.</p>
+ *
+ * An unexpected error occurred on the server. Try the request again.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+ *
+ * The resource you requested doesn't exist. Check the identifier and try again.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. Check the request parameters and try again.</p>
+ *
+ * The request isn't valid. Check the request parameters and try again.
  *
  * @throws {@link ContinuumServiceException}
- * <p>Base exception class for all service exceptions from Continuum service.</p>
  *
+ * Base exception class for all service exceptions from Continuum service.
  *
  * @public
  */

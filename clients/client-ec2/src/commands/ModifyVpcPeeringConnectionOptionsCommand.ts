@@ -26,23 +26,22 @@ export interface ModifyVpcPeeringConnectionOptionsCommandInput extends ModifyVpc
 export interface ModifyVpcPeeringConnectionOptionsCommandOutput extends ModifyVpcPeeringConnectionOptionsResult, __MetadataBearer {}
 
 /**
- * <p>Modifies the VPC peering connection options on one side of a VPC peering connection.</p>
- *          <p>If the peered VPCs are in the same Amazon Web Services account, you can enable DNS
- *             resolution for queries from the local VPC. This ensures that queries from the local VPC
- *             resolve to private IP addresses in the peer VPC. This option is not available if the
- *             peered VPCs are in different Amazon Web Services accounts or different Regions. For
- *             peered VPCs in different Amazon Web Services accounts, each Amazon Web Services account
- *             owner must initiate a separate request to modify the peering connection options. For
- *             inter-region peering connections, you must use the Region for the requester VPC to
- *             modify the requester VPC peering options and the Region for the accepter VPC to modify
- *             the accepter VPC peering options. To verify which VPCs are the accepter and the
- *             requester for a VPC peering connection, use the <a>DescribeVpcPeeringConnections</a> command.</p>
- *          <p>Multipath resilience replicates the traffic of an inter-Region VPC peering connection across
- *             multiple network paths. You can allow multipath resilience for your side of the connection if both of its
- *             Regions are supported. It takes effect only when both the requester and the
- *             accepter allow it. Additional charges apply when multipath resilience is in effect. For more
- *             information, see <a href="http://aws.amazon.com/vpc/pricing/">Amazon VPC pricing</a>. To check whether multipath resilience is in effect, use
- *             <a>DescribeVpcPeeringConnections</a> and check <code>multipathResilienceStatus</code>.</p>
+ * Modifies the VPC peering connection options on one side of a VPC peering connection.
+ *
+ * If the peered VPCs are in the same Amazon Web Services account, you can enable DNS resolution for queries from the local VPC. This
+ * ensures that queries from the local VPC resolve to private IP addresses in the peer VPC. This option is not available if the peered
+ * VPCs are in different Amazon Web Services accounts or different Regions. For peered VPCs in different Amazon Web Services accounts,
+ * each Amazon Web Services account owner must initiate a separate request to modify the peering connection options. For inter-region
+ * peering connections, you must use the Region for the requester VPC to modify the requester VPC peering options and the Region for the
+ * accepter VPC to modify the accepter VPC peering options. To verify which VPCs are the accepter and the requester for a VPC peering
+ * connection, use the DescribeVpcPeeringConnections command.
+ *
+ * Multipath resilience replicates the traffic of an inter-Region VPC peering connection across multiple network paths. You can allow
+ * multipath resilience for your side of the connection if both of its Regions are supported. It takes effect only when both the requester
+ * and the accepter allow it. Additional charges apply when multipath resilience is in effect. For more information, see [Amazon VPC
+ * pricing](http://aws.amazon.com/vpc/pricing/). To check whether multipath resilience is in effect, use DescribeVpcPeeringConnections and
+ * check `multipathResilienceStatus`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -97,8 +96,8 @@ export interface ModifyVpcPeeringConnectionOptionsCommandOutput extends ModifyVp
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

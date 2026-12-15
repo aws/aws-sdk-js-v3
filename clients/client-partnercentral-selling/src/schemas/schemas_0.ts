@@ -1227,7 +1227,7 @@ export var EngagementResourceAssociationSummary$: StaticStructureSchema = [3, n0
 export var EngagementSearchFilter$: StaticStructureSchema = [3, n0, _ESF,
   0,
   [_AAF, _OAF, _NF, _ETq, _CAon, _CAont, _GT, _GTOE, _LT, _LTOE],
-  [[() => EngagementSearchFilterList, 0], [() => EngagementSearchFilterList, 0], () => EngagementSearchFilter$, [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0]]
+  [[() => EngagementSearchFilterList, 0], [() => EngagementSearchFilterList, 0], [() => EngagementSearchFilter$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0], [() => EngagementSearchPredicate$, 0]]
 ];
 export var EngagementSearchPredicate$: StaticStructureSchema = [3, n0, _ESP,
   0,
@@ -1752,7 +1752,7 @@ export var OpportunitySearchExpectedCustomerSpend$: StaticStructureSchema = [3, 
 export var OpportunitySearchFilter$: StaticStructureSchema = [3, n0, _OSF,
   0,
   [_AAF, _OAF, _NF, _ETq, _CAon, _CAont, _GT, _GTOE, _LT, _LTOE],
-  [() => OpportunitySearchFilterList, () => OpportunitySearchFilterList, () => OpportunitySearchFilter$, () => OpportunitySearchPredicate$, () => OpportunitySearchPredicate$, () => OpportunitySearchPredicate$, () => OpportunitySearchPredicate$, () => OpportunitySearchPredicate$, () => OpportunitySearchPredicate$, () => OpportunitySearchPredicate$]
+  [[() => OpportunitySearchFilterList, 0], [() => OpportunitySearchFilterList, 0], [() => OpportunitySearchFilter$, 0], [() => OpportunitySearchPredicate$, 0], [() => OpportunitySearchPredicate$, 0], [() => OpportunitySearchPredicate$, 0], [() => OpportunitySearchPredicate$, 0], [() => OpportunitySearchPredicate$, 0], [() => OpportunitySearchPredicate$, 0], [() => OpportunitySearchPredicate$, 0]]
 ];
 export var OpportunitySearchInsights$: StaticStructureSchema = [3, n0, _OSI,
   0,
@@ -1932,7 +1932,7 @@ export var SearchEngagementsResponse$: StaticStructureSchema = [3, n0, _SERe,
 export var SearchOpportunitiesRequest$: StaticStructureSchema = [3, n0, _SORe,
   0,
   [_C, _MR, _NT, _Ke, _Fi, _Sor],
-  [0, 1, 0, [() => SearchKeyword, 0], () => OpportunitySearchFilter$, () => OpportunitySearchSort$], 1
+  [0, 1, 0, [() => SearchKeyword, 0], [() => OpportunitySearchFilter$, 0], () => OpportunitySearchSort$], 1
 ];
 export var SearchOpportunitiesResponse$: StaticStructureSchema = [3, n0, _SORea,
   0,
@@ -2262,7 +2262,8 @@ var OpportunitySearchExpectedCustomerSpendList: StaticListSchema = [1, n0, _OSEC
     0]
 ];
 var OpportunitySearchFilterList: StaticListSchema = [1, n0, _OSFL,
-  0, () => OpportunitySearchFilter$
+  0, [() => OpportunitySearchFilter$,
+    0]
 ];
 var OpportunitySearchFilterValues: StaticListSchema = [1, n0, _OSFV,
   0, [() => SearchFilterValue,

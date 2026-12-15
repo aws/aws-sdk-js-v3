@@ -125,6 +125,10 @@ const equivalentContents = (expected: any, generated: any): boolean => {
     return expected === generated;
   }
 
+  if (expected instanceof Date || generated instanceof Date) {
+    return expected instanceof Date && generated instanceof Date && expected.getTime() === generated.getTime();
+  }
+
   // If a test fails with an issue in the below 6 lines, it's likely
   // due to an issue in the nestedness or existence of the property
   // being compared.
@@ -192,6 +196,9 @@ function normalizeByteArrayType(data: any) {
   }
   if (data instanceof Uint8Array) {
     return Uint8Array.from(data);
+  }
+  if (data instanceof Date) {
+    return new Date(data.getTime());
   }
   if (data instanceof String || data instanceof Boolean || data instanceof Number) {
     return data.valueOf();
@@ -272,7 +279,7 @@ it("GlacierChecksums:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `hello world`;
+    const bodyString = "hello world";
     const unequalParts: any = compareEquivalentUnknownTypeBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -350,7 +357,7 @@ it("GlacierMultipartChecksums:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `hello world`;
+    const bodyString = "hello world";
     const unequalParts: any = compareEquivalentUnknownTypeBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }

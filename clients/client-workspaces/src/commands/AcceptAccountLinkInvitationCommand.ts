@@ -23,10 +23,10 @@ export interface AcceptAccountLinkInvitationCommandInput extends AcceptAccountLi
 export interface AcceptAccountLinkInvitationCommandOutput extends AcceptAccountLinkInvitationResult, __MetadataBearer {}
 
 /**
- * <p>Accepts the account link invitation.</p>
- *          <important>
- *             <p>There's currently no unlinking capability after you accept the account linking invitation.</p>
- *          </important>
+ * Accepts the account link invitation.
+ *
+ * > **Important:** There's currently no unlinking capability after you accept the account linking invitation.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,23 +59,29 @@ export interface AcceptAccountLinkInvitationCommandOutput extends AcceptAccountL
  * @see {@link WorkSpacesClientResolvedConfig | config} for WorkSpacesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The user is not authorized to access a resource.</p>
+ *
+ * The user is not authorized to access a resource.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+ *
+ * The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in
+ * use. Resolve the conflict, and then retry your request.
  *
  * @throws {@link InternalServerException} (client fault)
- *  <p>An unexpected server error occurred. Retry your request.</p>
+ *
+ * An unexpected server error occurred. Retry your request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource could not be found.</p>
+ *
+ * The resource could not be found.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+ *
+ * Your request failed validation. Check the error message for the parameter that isn't valid.
  *
  * @throws {@link WorkSpacesServiceException}
- * <p>Base exception class for all service exceptions from WorkSpaces service.</p>
  *
+ * Base exception class for all service exceptions from WorkSpaces service.
  *
  * @public
  */

@@ -276,7 +276,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -316,15 +317,17 @@ export type SavingsplansClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of SavingsplansClient class. This is resolved and normalized from the {@link SavingsplansClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SavingsplansClient class. This is resolved and normalized from the
+ *  {@link SavingsplansClientConfig | constructor configuration interface}.
  */
 export interface SavingsplansClientResolvedConfig extends SavingsplansClientResolvedConfigType {}
 
 /**
- * <p>Savings Plans are a pricing model that offer significant savings on Amazon Web Services usage (for example, on Amazon EC2 instances). You commit to a consistent
- *          amount of usage per hour, in the specified currency, for a term of one or three years, and
- *          receive a lower price for that usage. For more information, see the <a href="https://docs.aws.amazon.com/savingsplans/latest/userguide/">Amazon Web Services
- *             Savings Plans User Guide</a>.</p>
+ * Savings Plans are a pricing model that offer significant savings on Amazon Web Services usage (for example, on Amazon EC2 instances).
+ * You commit to a consistent amount of usage per hour, in the specified currency, for a term of one or three years, and receive a lower
+ * price for that usage. For more information, see the [Amazon Web Services Savings Plans User
+ * Guide](https://docs.aws.amazon.com/savingsplans/latest/userguide/).
+ *
  * @public
  */
 export class SavingsplansClient extends __Client<
@@ -334,7 +337,8 @@ export class SavingsplansClient extends __Client<
   SavingsplansClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SavingsplansClient class. This is resolved and normalized from the {@link SavingsplansClientConfig | constructor configuration interface}.
+   * The resolved configuration of SavingsplansClient class. This is resolved and normalized from the
+   * {@link SavingsplansClientConfig | constructor configuration interface}.
    */
   readonly config: SavingsplansClientResolvedConfig;
 

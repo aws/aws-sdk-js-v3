@@ -23,11 +23,10 @@ export interface AdminListUserSessionsCommandInput extends AdminListUserSessions
 export interface AdminListUserSessionsCommandOutput extends AdminListUserSessionsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the active sessions for a specified user as an administrator. The response
- *             includes both token sessions and SSO sessions. Only active sessions are returned;
- *             revoked and expired sessions aren't included. Amazon Cognito returns all of a user's sessions in
- *             a single page of up to 125 sessions. The results are eventually consistent, and new
- *             sessions are typically included within a few seconds.</p>
+ * Lists the active sessions for a specified user as an administrator. The response includes both token sessions and SSO sessions. Only
+ * active sessions are returned; revoked and expired sessions aren't included. Amazon Cognito returns all of a user's sessions in a single
+ * page of up to 125 sessions. The results are eventually consistent, and new sessions are typically included within a few seconds.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,32 +72,37 @@ export interface AdminListUserSessionsCommandOutput extends AdminListUserSession
  * @see {@link CognitoIdentityProviderClientResolvedConfig | config} for CognitoIdentityProviderClient's `config` shape.
  *
  * @throws {@link InternalErrorException} (server fault)
- *  <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+ *
+ * This exception is thrown when Amazon Cognito encounters an internal error.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>This exception is thrown when the Amazon Cognito service encounters an invalid
- *             parameter.</p>
+ *
+ * This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
  *
  * @throws {@link NotAuthorizedException} (client fault)
- *  <p>This exception is thrown when a user isn't authorized.</p>
+ *
+ * This exception is thrown when a user isn't authorized.
  *
  * @throws {@link OperationNotEnabledException} (client fault)
- *  <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+ *
+ * This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can
+ * occur when attempting to perform operations that are not supported in secondary replica regions.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>This exception is thrown when the Amazon Cognito service can't find the requested
- *             resource.</p>
+ *
+ * This exception is thrown when the Amazon Cognito service can't find the requested resource.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>This exception is thrown when the user has made too many requests for a given
- *             operation.</p>
+ *
+ * This exception is thrown when the user has made too many requests for a given operation.
  *
  * @throws {@link UserNotFoundException} (client fault)
- *  <p>This exception is thrown when a user isn't found.</p>
+ *
+ * This exception is thrown when a user isn't found.
  *
  * @throws {@link CognitoIdentityProviderServiceException}
- * <p>Base exception class for all service exceptions from CognitoIdentityProvider service.</p>
  *
+ * Base exception class for all service exceptions from CognitoIdentityProvider service.
  *
  * @example Example list the active sessions of a user as an administrator
  * ```javascript

@@ -23,13 +23,13 @@ export interface CreateSnapshotPolicyCommandInput extends CreateSnapshotPolicyRe
 export interface CreateSnapshotPolicyCommandOutput extends CreateSnapshotPolicyResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a snapshot policy for an Amazon FSx for NetApp ONTAP file system or storage
- *             virtual machine (SVM). A snapshot policy defines the schedules on which ONTAP
- *             automatically creates snapshots of the volumes that use the policy, and the maximum
- *             number of snapshots to retain for each schedule.</p>
- *          <p>The <code>CreateSnapshotPolicy</code> operation returns while the snapshot policy's
- *             lifecycle state is still <code>CREATING</code>. You can check the snapshot policy
- *             creation status by calling the DescribeSnapshotPolicies operation.</p>
+ * Creates a snapshot policy for an Amazon FSx for NetApp ONTAP file system or storage virtual machine (SVM). A snapshot policy defines
+ * the schedules on which ONTAP automatically creates snapshots of the volumes that use the policy, and the maximum number of snapshots to
+ * retain for each schedule.
+ *
+ * The `CreateSnapshotPolicy` operation returns while the snapshot policy's lifecycle state is still `CREATING`. You can check the
+ * snapshot policy creation status by calling the DescribeSnapshotPolicies operation.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -113,29 +113,34 @@ export interface CreateSnapshotPolicyCommandOutput extends CreateSnapshotPolicyR
  * @see {@link FSxClientResolvedConfig | config} for FSxClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>A generic error indicating a failure with a client request.</p>
+ *
+ * A generic error indicating a failure with a client request.
  *
  * @throws {@link FileSystemNotFound} (client fault)
- *  <p>No Amazon FSx file systems were found based upon supplied parameters.</p>
+ *
+ * No Amazon FSx file systems were found based upon supplied parameters.
  *
  * @throws {@link IncompatibleParameterError} (client fault)
- *  <p>The error returned when a second request is received with the same client request
- *             token but different parameters settings. A client request token should always uniquely
- *             identify a single request.</p>
+ *
+ * The error returned when a second request is received with the same client request token but different parameters settings. A client
+ * request token should always uniquely identify a single request.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>A generic error indicating a server-side failure.</p>
+ *
+ * A generic error indicating a server-side failure.
  *
  * @throws {@link ServiceLimitExceeded} (client fault)
- *  <p>An error indicating that a particular service limit was exceeded. You can increase
- *             some service limits by contacting Amazon Web Services Support.</p>
+ *
+ * An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web
+ * Services Support.
  *
  * @throws {@link StorageVirtualMachineNotFound} (client fault)
- *  <p>No FSx for ONTAP SVMs were found based upon the supplied parameters.</p>
+ *
+ * No FSx for ONTAP SVMs were found based upon the supplied parameters.
  *
  * @throws {@link FSxServiceException}
- * <p>Base exception class for all service exceptions from FSx service.</p>
  *
+ * Base exception class for all service exceptions from FSx service.
  *
  * @public
  */

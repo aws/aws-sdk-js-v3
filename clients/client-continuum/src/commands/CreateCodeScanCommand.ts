@@ -23,7 +23,16 @@ export interface CreateCodeScanCommandInput extends CreateCodeScanInput {}
 export interface CreateCodeScanCommandOutput extends CreateCodeScanOutput, __MetadataBearer {}
 
 /**
- * <p>Creates an explicit scan request for one environment. CP creates durable work before any queue delivery occurs.</p> <p>Retrying a request that succeeded, with the same clientToken on the same environment, returns the original scan instead of starting another one. Token handling is not yet atomic: requests with the same token that run at the same time, or a retry after a request that failed partway through, can leave an additional scan, which may end in the FAILED state with a message that it was superseded. Deleting the environment makes its tokens unusable; a later request with one of them returns ResourceNotFoundException.</p> <p>Each environment can have a limited number of scans in progress at the same time. Once that limit is enforced, a request that would exceed it returns ServiceQuotaExceededException; wait for a scan to finish (ListCodeScans shows each scan's status), then retry.</p>
+ * Creates an explicit scan request for one environment. CP creates durable work before any queue delivery occurs.
+ *
+ * Retrying a request that succeeded, with the same clientToken on the same environment, returns the original scan instead of starting
+ * another one. Token handling is not yet atomic: requests with the same token that run at the same time, or a retry after a request that
+ * failed partway through, can leave an additional scan, which may end in the FAILED state with a message that it was superseded. Deleting
+ * the environment makes its tokens unusable; a later request with one of them returns ResourceNotFoundException.
+ *
+ * Each environment can have a limited number of scans in progress at the same time. Once that limit is enforced, a request that would
+ * exceed it returns ServiceQuotaExceededException; wait for a scan to finish (ListCodeScans shows each scan's status), then retry.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,29 +68,36 @@ export interface CreateCodeScanCommandOutput extends CreateCodeScanOutput, __Met
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+ *
+ * You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the state of the resource and try again.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An unexpected error occurred on the server. Try the request again.</p>
+ *
+ * An unexpected error occurred on the server. Try the request again.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+ *
+ * The resource you requested doesn't exist. Check the identifier and try again.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+ *
+ * The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. Check the request parameters and try again.</p>
+ *
+ * The request isn't valid. Check the request parameters and try again.
  *
  * @throws {@link ContinuumServiceException}
- * <p>Base exception class for all service exceptions from Continuum service.</p>
  *
+ * Base exception class for all service exceptions from Continuum service.
  *
  * @public
  */

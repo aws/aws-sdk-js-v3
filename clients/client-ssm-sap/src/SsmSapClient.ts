@@ -348,7 +348,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -388,12 +389,15 @@ export type SsmSapClientResolvedConfigType = __SmithyResolvedConfiguration<__Htt
 /**
  * @public
  *
- *  The resolved configuration interface of SsmSapClient class. This is resolved and normalized from the {@link SsmSapClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SsmSapClient class. This is resolved and normalized from the
+ *  {@link SsmSapClientConfig | constructor configuration interface}.
  */
 export interface SsmSapClientResolvedConfig extends SsmSapClientResolvedConfigType {}
 
 /**
- * <p>This API reference provides descriptions, syntax, and other details about each of the actions and data types for AWS Systems Manager for SAP. The topic for each action shows the API request parameters and responses. </p>
+ * This API reference provides descriptions, syntax, and other details about each of the actions and data types for AWS Systems Manager
+ * for SAP. The topic for each action shows the API request parameters and responses.
+ *
  * @public
  */
 export class SsmSapClient extends __Client<
@@ -403,7 +407,8 @@ export class SsmSapClient extends __Client<
   SsmSapClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SsmSapClient class. This is resolved and normalized from the {@link SsmSapClientConfig | constructor configuration interface}.
+   * The resolved configuration of SsmSapClient class. This is resolved and normalized from the
+   * {@link SsmSapClientConfig | constructor configuration interface}.
    */
   readonly config: SsmSapClientResolvedConfig;
 

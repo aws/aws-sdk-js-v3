@@ -23,7 +23,11 @@ export interface ValidatePublisherCommandInput extends ValidatePublisherRequest 
 export interface ValidatePublisherCommandOutput extends ValidatePublisherResponse, __MetadataBearer {}
 
 /**
- * <p>Restarts domain verification for a publisher that is <code>FAILED</code> or <code>SUSPENDED</code>. The publisher returns to <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>, which the response includes. Update the Domain Name System (DNS) TXT record with the new <code>recordValue</code>. The previous value no longer verifies the domain. The request fails with <code>ConflictException</code> if the publisher is <code>ACTIVE</code>, verification is already in progress (<code>ACTION_REQUIRED</code>), or the publisher is being deleted.</p>
+ * Restarts domain verification for a publisher that is `FAILED` or `SUSPENDED`. The publisher returns to `ACTION_REQUIRED` with a new
+ * `domainChallenge`, which the response includes. Update the Domain Name System (DNS) TXT record with the new `recordValue`. The previous
+ * value no longer verifies the domain. The request fails with `ConflictException` if the publisher is `ACTIVE`, verification is already
+ * in progress (`ACTION_REQUIRED`), or the publisher is being deleted.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,23 +69,28 @@ export interface ValidatePublisherCommandOutput extends ValidatePublisherRespons
  * @see {@link AgentRegistryControlClientResolvedConfig | config} for AgentRegistryControlClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller is not authorized to perform the requested action.</p>
+ *
+ * The caller is not authorized to perform the requested action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource.</p>
+ *
+ * The request conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+ *
+ * The request failed due to an unexpected internal error; the caller may retry.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+ *
+ * The request was denied due to request throttling; the caller may retry after a delay.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation of one or more input fields.</p>
+ *
+ * The request failed validation of one or more input fields.
  *
  * @throws {@link AgentRegistryControlServiceException}
- * <p>Base exception class for all service exceptions from AgentRegistryControl service.</p>
  *
+ * Base exception class for all service exceptions from AgentRegistryControl service.
  *
  * @public
  */

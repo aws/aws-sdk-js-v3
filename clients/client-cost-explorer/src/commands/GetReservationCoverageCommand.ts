@@ -23,58 +23,31 @@ export interface GetReservationCoverageCommandInput extends GetReservationCovera
 export interface GetReservationCoverageCommandOutput extends GetReservationCoverageResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves the reservation coverage for your account, which you can use to see how much
- *       of your Amazon Elastic Compute Cloud, Amazon Relational Database Service, Amazon ElastiCache,
- *       Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, or Amazon OpenSearch Service
- *       usage a reservation covers. An organization's management account can see the coverage
- *       of the associated member accounts. The filter supports dimensions, tags, and cost
- *       categories, combined with one level of <code>And</code> or <code>Not</code>. For any time period, you can filter data about reservation usage by the following
- *       dimensions:</p>
- *          <ul>
- *             <li>
- *                <p>AZ</p>
- *             </li>
- *             <li>
- *                <p>CACHE_ENGINE</p>
- *             </li>
- *             <li>
- *                <p>DATABASE_ENGINE</p>
- *             </li>
- *             <li>
- *                <p>DEPLOYMENT_OPTION</p>
- *             </li>
- *             <li>
- *                <p>INSTANCE_TYPE</p>
- *             </li>
- *             <li>
- *                <p>INSTANCE_TYPE_FAMILY</p>
- *             </li>
- *             <li>
- *                <p>LINKED_ACCOUNT</p>
- *             </li>
- *             <li>
- *                <p>PLATFORM</p>
- *             </li>
- *             <li>
- *                <p>REGION</p>
- *             </li>
- *             <li>
- *                <p>SERVICE</p>
- *             </li>
- *             <li>
- *                <p>TAG</p>
- *             </li>
- *             <li>
- *                <p>TENANCY</p>
- *             </li>
- *          </ul>
- *          <p>The dimensions that you can use depend on the service in the <code>SERVICE</code> filter.
- *       For details, see <code>Filter</code>.</p>
- *          <p>To determine valid values for a dimension, use the <code>GetDimensionValues</code>
- *       operation with <code>Context</code> set to <code>COST_AND_USAGE</code>. Coverage filters
- *       apply to cost and usage data, so <code>RESERVATIONS</code> values such as <code>Windows</code>
- *       or <code>Aurora</code> don't match any coverage data. Use the <code>COST_AND_USAGE</code> spelling, such as
- *         <code>Windows (Amazon VPC)</code> or <code>Aurora MySQL</code>.</p>
+ * Retrieves the reservation coverage for your account, which you can use to see how much of your Amazon Elastic Compute Cloud, Amazon
+ * Relational Database Service, Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon Elasticsearch Service, or Amazon OpenSearch
+ * Service usage a reservation covers. An organization's management account can see the coverage of the associated member accounts. The
+ * filter supports dimensions, tags, and cost categories, combined with one level of `And` or `Not`. For any time period, you can filter
+ * data about reservation usage by the following dimensions:
+ *
+ * - AZ
+ * - CACHE_ENGINE
+ * - DATABASE_ENGINE
+ * - DEPLOYMENT_OPTION
+ * - INSTANCE_TYPE
+ * - INSTANCE_TYPE_FAMILY
+ * - LINKED_ACCOUNT
+ * - PLATFORM
+ * - REGION
+ * - SERVICE
+ * - TAG
+ * - TENANCY
+ *
+ * The dimensions that you can use depend on the service in the `SERVICE` filter. For details, see `Filter`.
+ *
+ * To determine valid values for a dimension, use the `GetDimensionValues` operation with `Context` set to `COST_AND_USAGE`. Coverage
+ * filters apply to cost and usage data, so `RESERVATIONS` values such as `Windows` or `Aurora` don't match any coverage data. Use the
+ * `COST_AND_USAGE` spelling, such as `Windows (Amazon VPC)` or `Aurora MySQL`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -251,17 +224,20 @@ export interface GetReservationCoverageCommandOutput extends GetReservationCover
  * @see {@link CostExplorerClientResolvedConfig | config} for CostExplorerClient's `config` shape.
  *
  * @throws {@link DataUnavailableException} (client fault)
- *  <p>The requested data is unavailable.</p>
+ *
+ * The requested data is unavailable.
  *
  * @throws {@link InvalidNextTokenException} (client fault)
- *  <p>The pagination token is invalid. Try again without a pagination token.</p>
+ *
+ * The pagination token is invalid. Try again without a pagination token.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>You made too many calls in a short period of time. Try again later.</p>
+ *
+ * You made too many calls in a short period of time. Try again later.
  *
  * @throws {@link CostExplorerServiceException}
- * <p>Base exception class for all service exceptions from CostExplorer service.</p>
  *
+ * Base exception class for all service exceptions from CostExplorer service.
  *
  * @public
  */

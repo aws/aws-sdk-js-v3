@@ -26,12 +26,13 @@ export interface ListWorkloadIdentityTemplateTagsCommandInput extends ListWorklo
 export interface ListWorkloadIdentityTemplateTagsCommandOutput extends ListWorkloadIdentityTemplateTagsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the tags that are attached to the specified workload identity template.
- *             If no tags are attached to the specified resource, the response contains an empty list. For more information about tagging, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html">Tagging IAM resources</a> in the
- *       <i>IAM User Guide</i>.</p>
- *          <p>You can paginate the results using the <code>MaxItems</code> and <code>Marker</code>
- *             parameters. If <code>IsTruncated</code> is <code>true</code>, pass the returned
- *             <code>Marker</code> in the next request to retrieve the next page.</p>
+ * Lists the tags that are attached to the specified workload identity template. If no tags are attached to the specified resource, the
+ * response contains an empty list. For more information about tagging, see [Tagging IAM
+ * resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide*.
+ *
+ * You can paginate the results using the `MaxItems` and `Marker` parameters. If `IsTruncated` is `true`, pass the returned `Marker` in
+ * the next request to retrieve the next page.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -67,20 +68,20 @@ export interface ListWorkloadIdentityTemplateTagsCommandOutput extends ListWorkl
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link NoSuchEntityException} (client fault)
- *  <p>The request was rejected because it referenced a resource entity that does not exist. The
- *       error message describes the resource.</p>
+ *
+ * The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

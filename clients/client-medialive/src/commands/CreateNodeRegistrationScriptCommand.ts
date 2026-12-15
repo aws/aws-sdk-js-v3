@@ -23,7 +23,9 @@ export interface CreateNodeRegistrationScriptCommandInput extends CreateNodeRegi
 export interface CreateNodeRegistrationScriptCommandOutput extends CreateNodeRegistrationScriptResponse, __MetadataBearer {}
 
 /**
- * Create the Register Node script for all the nodes intended for a specific Cluster. You will then run the script on each hardware unit that is intended for that Cluster. The script creates a Node in the specified Cluster. It then binds the Node to this hardware unit, and activates the node hardware for use with MediaLive Anywhere.
+ * Create the Register Node script for all the nodes intended for a specific Cluster. You will then run the script on each hardware unit
+ * that is intended for that Cluster. The script creates a Node in the specified Cluster. It then binds the Node to this hardware unit,
+ * and activates the node hardware for use with MediaLive Anywhere.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -85,8 +87,8 @@ export interface CreateNodeRegistrationScriptCommandOutput extends CreateNodeReg
  *  Placeholder documentation for TooManyRequestsException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

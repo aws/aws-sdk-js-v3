@@ -23,7 +23,10 @@ export interface GetCapacityReservationUsageCommandInput extends GetCapacityRese
 export interface GetCapacityReservationUsageCommandOutput extends GetCapacityReservationUsageResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the number of instances in use from a SageMaker Capacity Reservation, for each account that uses them.</p> <p>SageMaker AI refreshes the usage counts periodically. The <code>LastRefreshTime</code> value shows when the counts were last refreshed.</p>
+ * Returns the number of instances in use from a SageMaker Capacity Reservation, for each account that uses them.
+ *
+ * SageMaker AI refreshes the usage counts periodically. The `LastRefreshTime` value shows when the counts were last refreshed.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -68,11 +71,12 @@ export interface GetCapacityReservationUsageCommandOutput extends GetCapacityRes
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

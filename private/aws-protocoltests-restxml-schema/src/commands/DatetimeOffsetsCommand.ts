@@ -49,9 +49,8 @@ export interface DatetimeOffsetsCommandOutput extends DatetimeOffsetsOutput, __M
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class DatetimeOffsetsCommand extends command<DatetimeOffsetsCommandInput, DatetimeOffsetsCommandOutput>(
   _ep0,

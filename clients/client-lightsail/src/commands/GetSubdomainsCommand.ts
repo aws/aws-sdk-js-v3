@@ -23,11 +23,13 @@ export interface GetSubdomainsCommandInput extends GetSubdomainsRequest {}
 export interface GetSubdomainsCommandOutput extends GetSubdomainsResult, __MetadataBearer {}
 
 /**
- * <p>Returns information about one or more of your Lightsail subdomains.</p>
- *          <p>When you don't specify a subdomain, the response lists your top-level subdomains, and
- *       each top-level subdomain includes its nested subdomains.</p>
- *          <p>The results are paginated. To get the next page of results, use the <code>pageToken</code>
- *       parameter.</p>
+ * Returns information about one or more of your Lightsail subdomains.
+ *
+ * When you don't specify a subdomain, the response lists your top-level subdomains, and each top-level subdomain includes its nested
+ * subdomains.
+ *
+ * The results are paginated. To get the next page of results, use the `pageToken` parameter.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -118,31 +120,31 @@ export interface GetSubdomainsCommandOutput extends GetSubdomainsResult, __Metad
  * @see {@link LightsailClientResolvedConfig | config} for LightsailClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Lightsail throws this exception when the user cannot be authenticated or uses invalid
- *       credentials to access a resource.</p>
+ *
+ * Lightsail throws this exception when the user cannot be authenticated or uses invalid credentials to access a resource.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>Lightsail throws this exception when user input does not conform to the validation rules
- *       of an input field.</p>
- *          <note>
- *             <p>Domain and distribution APIs are only available in the N. Virginia
- *           (<code>us-east-1</code>) Amazon Web Services Region. Please set your Amazon Web Services
- *         Region configuration to <code>us-east-1</code> to create, view, or edit these
- *         resources.</p>
- *          </note>
+ *
+ * Lightsail throws this exception when user input does not conform to the validation rules of an input field.
+ *
+ * > **Note:** Domain and distribution APIs are only available in the N. Virginia (`us-east-1`) Amazon Web Services Region. Please set
+ * > your Amazon Web Services Region configuration to `us-east-1` to create, view, or edit these resources.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>Lightsail throws this exception when it cannot find a resource.</p>
+ *
+ * Lightsail throws this exception when it cannot find a resource.
  *
  * @throws {@link ServiceException} (server fault)
- *  <p>A general service exception.</p>
+ *
+ * A general service exception.
  *
  * @throws {@link UnauthenticatedException} (client fault)
- *  <p>Lightsail throws this exception when the user has not been authenticated.</p>
+ *
+ * Lightsail throws this exception when the user has not been authenticated.
  *
  * @throws {@link LightsailServiceException}
- * <p>Base exception class for all service exceptions from Lightsail service.</p>
  *
+ * Base exception class for all service exceptions from Lightsail service.
  *
  * @public
  */

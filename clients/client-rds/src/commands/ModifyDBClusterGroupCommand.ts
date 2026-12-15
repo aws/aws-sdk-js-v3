@@ -23,7 +23,8 @@ export interface ModifyDBClusterGroupCommandInput extends ModifyDBClusterGroupMe
 export interface ModifyDBClusterGroupCommandOutput extends ModifyDBClusterGroupResult, __MetadataBearer {}
 
 /**
- * <p>Modifies the settings of a DB cluster group.</p>
+ * Modifies the settings of a DB cluster group.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -121,23 +122,30 @@ export interface ModifyDBClusterGroupCommandOutput extends ModifyDBClusterGroupR
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupAlreadyExistsFault} (client fault)
- *  <p>The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.</p>
+ *
+ * The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services
+ * Region. Specify a different identifier.
  *
  * @throws {@link DBClusterGroupNotFoundFault} (client fault)
- *  <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+ *
+ * The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.
  *
  * @throws {@link InsufficientAvailableIPsInSubnetFault} (client fault)
- *  <p>The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.</p>
+ *
+ * The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR
+ * blocks to the VPC or remove IP address that aren't required from the subnets.
  *
  * @throws {@link InvalidDBClusterGroupStateFault} (client fault)
- *  <p>The DB cluster group isn't in a valid state.</p>
+ *
+ * The DB cluster group isn't in a valid state.
  *
  * @throws {@link InvalidSubnet} (client fault)
- *  <p>The requested subnet is invalid, or multiple subnets were requested that are not all in a common VPC.</p>
+ *
+ * The requested subnet is invalid, or multiple subnets were requested that are not all in a common VPC.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To change the backup settings of a DB cluster group
  * ```javascript

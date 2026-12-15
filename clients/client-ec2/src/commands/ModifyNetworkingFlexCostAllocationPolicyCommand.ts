@@ -26,12 +26,12 @@ export interface ModifyNetworkingFlexCostAllocationPolicyCommandInput extends Mo
 export interface ModifyNetworkingFlexCostAllocationPolicyCommandOutput extends ModifyNetworkingFlexCostAllocationPolicyResult, __MetadataBearer {}
 
 /**
- * <p>Modifies a flex cost allocation policy. Changing a policy document or
- *             <code>ShowBackEnabled</code> creates a new version of the policy. Changing only the description doesn't
- *             create a new version.</p>
- *          <p>A policy can have up to 100 versions. Versions are never removed, so after a policy reaches 100
- *             versions, you can't change its policy document or <code>ShowBackEnabled</code>. Policies that are managed
- *             by a declarative policy aren't subject to this limit.</p>
+ * Modifies a flex cost allocation policy. Changing a policy document or `ShowBackEnabled` creates a new version of the policy. Changing
+ * only the description doesn't create a new version.
+ *
+ * A policy can have up to 100 versions. Versions are never removed, so after a policy reaches 100 versions, you can't change its policy
+ * document or `ShowBackEnabled`. Policies that are managed by a declarative policy aren't subject to this limit.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -116,8 +116,8 @@ export interface ModifyNetworkingFlexCostAllocationPolicyCommandOutput extends M
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

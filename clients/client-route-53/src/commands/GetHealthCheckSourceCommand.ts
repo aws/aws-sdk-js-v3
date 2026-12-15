@@ -23,7 +23,9 @@ export interface GetHealthCheckSourceCommandInput extends GetHealthCheckSourceRe
 export interface GetHealthCheckSourceCommandOutput extends GetHealthCheckSourceResponse, __MetadataBearer {}
 
 /**
- * <p>Gets information about a specified health check source, including its status and the virtual private cloud (VPC), subnets, and security groups that it uses.</p>
+ * Gets information about a specified health check source, including its status and the virtual private cloud (VPC), subnets, and security
+ * groups that it uses.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -67,14 +69,17 @@ export interface GetHealthCheckSourceCommandOutput extends GetHealthCheckSourceR
  * @see {@link Route53ClientResolvedConfig | config} for Route53Client's `config` shape.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The input is not valid.</p>
+ *
+ * The input is not valid.
  *
  * @throws {@link NoSuchHealthCheckSource} (client fault)
- *  <p>No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been deleted.</p>
+ *
+ * No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been
+ * deleted.
  *
  * @throws {@link Route53ServiceException}
- * <p>Base exception class for all service exceptions from Route53 service.</p>
  *
+ * Base exception class for all service exceptions from Route53 service.
  *
  * @public
  */

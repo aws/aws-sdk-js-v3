@@ -96,7 +96,9 @@ export interface StreamSelection {
  */
 export interface DashManifest {
   /**
-   * Determines the position of some tags in the Media Presentation Description (MPD).  When set to FULL, elements like SegmentTemplate and ContentProtection are included in each Representation.  When set to COMPACT, duplicate elements are combined and presented at the AdaptationSet level.
+   * Determines the position of some tags in the Media Presentation Description (MPD).  When set to FULL, elements like SegmentTemplate and
+   * ContentProtection are included in each Representation.  When set to COMPACT, duplicate elements are combined and presented at the
+   * AdaptationSet level.
    * @public
    */
   ManifestLayout?: ManifestLayout | undefined;
@@ -120,7 +122,8 @@ export interface DashManifest {
   Profile?: Profile | undefined;
 
   /**
-   * The source of scte markers used. When set to SEGMENTS, the scte markers are sourced from the segments of the ingested content. When set to MANIFEST, the scte markers are sourced from the manifest of the ingested content.
+   * The source of scte markers used. When set to SEGMENTS, the scte markers are sourced from the segments of the ingested content. When set
+   * to MANIFEST, the scte markers are sourced from the manifest of the ingested content.
    * @public
    */
   ScteMarkersSource?: ScteMarkersSource | undefined;
@@ -144,7 +147,8 @@ export interface EgressEndpoint {
   PackagingConfigurationId?: string | undefined;
 
   /**
-   * The current processing status of the asset used for the packaging configuration. The status can be either QUEUED, PROCESSING, PLAYABLE, or FAILED. Status information won't be available for most assets ingested before 2021-09-30.
+   * The current processing status of the asset used for the packaging configuration. The status can be either QUEUED, PROCESSING, PLAYABLE,
+   * or FAILED. Status information won't be available for most assets ingested before 2021-09-30.
    * @public
    */
   Status?: string | undefined;
@@ -294,7 +298,8 @@ export interface SpekeKeyProvider {
  */
 export interface CmafEncryption {
   /**
-   * An optional 128-bit, 16-byte hex value represented by a 32-character string, used in conjunction with the key for encrypting blocks. If you don't specify a value, then MediaPackage creates the constant initialization vector (IV).
+   * An optional 128-bit, 16-byte hex value represented by a 32-character string, used in conjunction with the key for encrypting blocks. If
+   * you don't specify a value, then MediaPackage creates the constant initialization vector (IV).
    * @public
    */
   ConstantInitializationVector?: string | undefined;
@@ -324,7 +329,9 @@ export interface CmafPackage {
   HlsManifests: HlsManifest[] | undefined;
 
   /**
-   * When includeEncoderConfigurationInSegments is set to true, MediaPackage places your encoder's Sequence Parameter Set (SPS), Picture Parameter Set (PPS), and Video Parameter Set (VPS) metadata in every video segment instead of in the init fragment. This lets you use different SPS/PPS/VPS settings for your assets during content playback.
+   * When includeEncoderConfigurationInSegments is set to true, MediaPackage places your encoder's Sequence Parameter Set (SPS), Picture
+   * Parameter Set (PPS), and Video Parameter Set (VPS) metadata in every video segment instead of in the init fragment. This lets you use
+   * different SPS/PPS/VPS settings for your assets during content playback.
    * @public
    */
   IncludeEncoderConfigurationInSegments?: boolean | undefined;
@@ -367,7 +374,9 @@ export interface DashPackage {
   Encryption?: DashEncryption | undefined;
 
   /**
-   * When includeEncoderConfigurationInSegments is set to true, MediaPackage places your encoder's Sequence Parameter Set (SPS), Picture Parameter Set (PPS), and Video Parameter Set (VPS) metadata in every video segment instead of in the init fragment. This lets you use different SPS/PPS/VPS settings for your assets during content playback.
+   * When includeEncoderConfigurationInSegments is set to true, MediaPackage places your encoder's Sequence Parameter Set (SPS), Picture
+   * Parameter Set (PPS), and Video Parameter Set (VPS) metadata in every video segment instead of in the init fragment. This lets you use
+   * different SPS/PPS/VPS settings for your assets during content playback.
    * @public
    */
   IncludeEncoderConfigurationInSegments?: boolean | undefined;
@@ -395,7 +404,10 @@ export interface DashPackage {
   SegmentDurationSeconds?: number | undefined;
 
   /**
-   * Determines the type of SegmentTemplate included in the Media Presentation Description (MPD).  When set to NUMBER_WITH_TIMELINE, a full timeline is presented in each SegmentTemplate, with $Number$ media URLs.  When set to TIME_WITH_TIMELINE, a full timeline is presented in each SegmentTemplate, with $Time$ media URLs. When set to NUMBER_WITH_DURATION, only a duration is included in each SegmentTemplate, with $Number$ media URLs.
+   * Determines the type of SegmentTemplate included in the Media Presentation Description (MPD).  When set to NUMBER_WITH_TIMELINE, a full
+   * timeline is presented in each SegmentTemplate, with $Number$ media URLs.  When set to TIME_WITH_TIMELINE, a full timeline is presented
+   * in each SegmentTemplate, with $Time$ media URLs. When set to NUMBER_WITH_DURATION, only a duration is included in each SegmentTemplate,
+   * with $Number$ media URLs.
    * @public
    */
   SegmentTemplateFormat?: SegmentTemplateFormat | undefined;

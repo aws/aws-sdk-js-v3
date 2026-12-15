@@ -23,7 +23,16 @@ export interface GetAbuseReportStatusCommandInput extends GetAbuseReportStatusRe
 export interface GetAbuseReportStatusCommandOutput extends GetAbuseReportStatusResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves the current processing status of a previously submitted abuse report, including the status, submission timestamp, and last-update time.</p> <p>You can poll this operation to track the report's status. <code>PROCESSING</code> confirms that Amazon Web Services received your report and is processing it. <code>COMPLETED</code> means Amazon Web Services finished resolving the report, and the response includes a <code>reasonCode</code>. The time to reach <code>COMPLETED</code> may vary and can take up to several days depending on the scope and complexity of the suspected abuse.</p> <note> <p> <code>COMPLETED</code> is the only terminal status. To wait for a report, use the <code>ReportProcessing</code> waiter, which succeeds when the report reaches <code>PROCESSING</code> or <code>COMPLETED</code>. If you poll this operation yourself, wait 1–5 seconds between calls.</p> </note>
+ * Retrieves the current processing status of a previously submitted abuse report, including the status, submission timestamp, and
+ * last-update time.
+ *
+ * You can poll this operation to track the report's status. `PROCESSING` confirms that Amazon Web Services received your report and is
+ * processing it. `COMPLETED` means Amazon Web Services finished resolving the report, and the response includes a `reasonCode`. The time
+ * to reach `COMPLETED` may vary and can take up to several days depending on the scope and complexity of the suspected abuse.
+ *
+ * > **Note:** `COMPLETED` is the only terminal status. To wait for a report, use the `ReportProcessing` waiter, which succeeds when the
+ * > report reaches `PROCESSING` or `COMPLETED`. If you poll this operation yourself, wait 1–5 seconds between calls.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -56,23 +65,32 @@ export interface GetAbuseReportStatusCommandOutput extends GetAbuseReportStatusR
  * @see {@link AbuseSignalClientResolvedConfig | config} for AbuseSignalClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found. Verify that the <code>reportId</code> is correct.</p>
+ *
+ * The specified resource was not found. Verify that the `reportId` is correct.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller does not have sufficient access to perform this operation. Verify that the caller has the specific IAM permission for the operation it is calling (for example, <code>abuse:CreateAbuseReport</code>, <code>abuse:GetAbuseReportStatus</code>, or <code>abuse:ListAbuseReportStatuses</code>). Grant only the actions each caller requires.</p>
+ *
+ * The caller does not have sufficient access to perform this operation. Verify that the caller has the specific IAM permission for the
+ * operation it is calling (for example, `abuse:CreateAbuseReport`, `abuse:GetAbuseReportStatus`, or `abuse:ListAbuseReportStatuses`).
+ * Grant only the actions each caller requires.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An unexpected error occurred during the processing of the request. This error is retryable; check the <code>Retry-After</code> header before you retry.</p>
+ *
+ * An unexpected error occurred during the processing of the request. This error is retryable; check the `Retry-After` header before you
+ * retry.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. This error is retryable; retry with exponential backoff.</p>
+ *
+ * The request was denied due to request throttling. This error is retryable; retry with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service, which indicates that the request is not well-formed. Check <code>fieldList</code> for the specific members that failed validation.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service, which indicates that the request is not well-formed. Check
+ * `fieldList` for the specific members that failed validation.
  *
  * @throws {@link AbuseSignalServiceException}
- * <p>Base exception class for all service exceptions from AbuseSignal service.</p>
  *
+ * Base exception class for all service exceptions from AbuseSignal service.
  *
  * @example Get the status of a submitted report
  * ```javascript

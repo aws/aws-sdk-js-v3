@@ -51,9 +51,8 @@ export interface OperationWithOptionalInputOutputCommandOutput extends Operation
  * @see {@link JsonProtocolClientResolvedConfig | config} for JsonProtocolClient's `config` shape.
  *
  * @throws {@link JsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from JsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from JsonProtocol service.
  */
 export class OperationWithOptionalInputOutputCommand extends command<OperationWithOptionalInputOutputCommandInput, OperationWithOptionalInputOutputCommandOutput>(
   _ep0,

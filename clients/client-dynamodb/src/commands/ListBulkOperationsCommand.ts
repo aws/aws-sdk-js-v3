@@ -23,9 +23,9 @@ export interface ListBulkOperationsCommandInput extends ListBulkOperationsInput 
 export interface ListBulkOperationsCommandOutput extends ListBulkOperationsOutput, __MetadataBearer {}
 
 /**
- * <p>Lists bulk operations that started within the past 90 days for the current Amazon Web Services account and Amazon Web Services Region, with the most recent operations
- *             first. Results are paginated. Use the <code>NextToken</code> parameter to retrieve
- *             additional results.</p>
+ * Lists bulk operations that started within the past 90 days for the current Amazon Web Services account and Amazon Web Services Region,
+ * with the most recent operations first. Results are paginated. Use the `NextToken` parameter to retrieve additional results.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -63,8 +63,8 @@ export interface ListBulkOperationsCommandOutput extends ListBulkOperationsOutpu
  * @throws {@link InvalidEndpointException} (client fault)
  *
  * @throws {@link DynamoDBServiceException}
- * <p>Base exception class for all service exceptions from DynamoDB service.</p>
  *
+ * Base exception class for all service exceptions from DynamoDB service.
  *
  * @public
  */

@@ -345,7 +345,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -385,12 +386,17 @@ export type AgentRegistryControlClientResolvedConfigType = __SmithyResolvedConfi
 /**
  * @public
  *
- *  The resolved configuration interface of AgentRegistryControlClient class. This is resolved and normalized from the {@link AgentRegistryControlClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AgentRegistryControlClient class. This is resolved and normalized from the
+ *  {@link AgentRegistryControlClientConfig | constructor configuration interface}.
  */
 export interface AgentRegistryControlClientResolvedConfig extends AgentRegistryControlClientResolvedConfigType {}
 
 /**
- * <p>Amazon Web Services Agent Registry is a managed catalog for publishing and discovering resources such as MCP servers, agents, and agent skills. Agent Registry Control is its control-plane API: use it to create and manage registries and the records they contain, configure discovery and authorization, govern record approval and curation workflows, and manage automatic detection of resources. Data-plane search and MCP invocation operations are provided by the companion Agent Registry API.</p>
+ * Amazon Web Services Agent Registry is a managed catalog for publishing and discovering resources such as MCP servers, agents, and agent
+ * skills. Agent Registry Control is its control-plane API: use it to create and manage registries and the records they contain, configure
+ * discovery and authorization, govern record approval and curation workflows, and manage automatic detection of resources. Data-plane
+ * search and MCP invocation operations are provided by the companion Agent Registry API.
+ *
  * @public
  */
 export class AgentRegistryControlClient extends __Client<
@@ -400,7 +406,8 @@ export class AgentRegistryControlClient extends __Client<
   AgentRegistryControlClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AgentRegistryControlClient class. This is resolved and normalized from the {@link AgentRegistryControlClientConfig | constructor configuration interface}.
+   * The resolved configuration of AgentRegistryControlClient class. This is resolved and normalized from the
+   * {@link AgentRegistryControlClientConfig | constructor configuration interface}.
    */
   readonly config: AgentRegistryControlClientResolvedConfig;
 

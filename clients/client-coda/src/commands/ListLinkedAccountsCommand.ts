@@ -23,7 +23,8 @@ export interface ListLinkedAccountsCommandInput extends ListLinkedAccountsInput 
 export interface ListLinkedAccountsCommandOutput extends ListLinkedAccountsOutput, __MetadataBearer {}
 
 /**
- * <p>Lists your linked accounts, which are the accounts that you have capability grants for.</p>
+ * Lists your linked accounts, which are the accounts that you have capability grants for.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,20 +66,24 @@ export interface ListLinkedAccountsCommandOutput extends ListLinkedAccountsOutpu
  * @see {@link CODAClientResolvedConfig | config} for CODAClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action.</p>
+ *
+ * You don't have permission to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected server-side error.</p>
+ *
+ * The request failed because of an unexpected server-side error.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was rejected because of throttling.</p>
+ *
+ * The request was rejected because of throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request was rejected because the input is not valid.</p>
+ *
+ * The request was rejected because the input is not valid.
  *
  * @throws {@link CODAServiceException}
- * <p>Base exception class for all service exceptions from CODA service.</p>
  *
+ * Base exception class for all service exceptions from CODA service.
  *
  * @public
  */

@@ -282,7 +282,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -322,12 +323,18 @@ export type MWAAServerlessClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of MWAAServerlessClient class. This is resolved and normalized from the {@link MWAAServerlessClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MWAAServerlessClient class. This is resolved and normalized from the
+ *  {@link MWAAServerlessClientConfig | constructor configuration interface}.
  */
 export interface MWAAServerlessClientResolvedConfig extends MWAAServerlessClientResolvedConfigType {}
 
 /**
- * <p>Amazon Managed Workflows for Apache Airflow Serverless provides a managed workflow orchestration platform for running Apache Airflow workflows in a serverless environment. You can use Amazon Managed Workflows for Apache Airflow Serverless to create, manage, and run data processing workflows without managing the underlying infrastructure, Airflow clusters, metadata databases, or scheduling overhead. The service provides secure multi-tenant run environments with automatic scaling, comprehensive logging, and integration with multiple Amazon Web Services services for orchestrating complex analytics workloads.</p>
+ * Amazon Managed Workflows for Apache Airflow Serverless provides a managed workflow orchestration platform for running Apache Airflow
+ * workflows in a serverless environment. You can use Amazon Managed Workflows for Apache Airflow Serverless to create, manage, and run
+ * data processing workflows without managing the underlying infrastructure, Airflow clusters, metadata databases, or scheduling overhead.
+ * The service provides secure multi-tenant run environments with automatic scaling, comprehensive logging, and integration with multiple
+ * Amazon Web Services services for orchestrating complex analytics workloads.
+ *
  * @public
  */
 export class MWAAServerlessClient extends __Client<
@@ -337,7 +344,8 @@ export class MWAAServerlessClient extends __Client<
   MWAAServerlessClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MWAAServerlessClient class. This is resolved and normalized from the {@link MWAAServerlessClientConfig | constructor configuration interface}.
+   * The resolved configuration of MWAAServerlessClient class. This is resolved and normalized from the
+   * {@link MWAAServerlessClientConfig | constructor configuration interface}.
    */
   readonly config: MWAAServerlessClientResolvedConfig;
 

@@ -59,9 +59,8 @@ export interface XmlMapsXmlNameCommandOutput extends XmlMapsXmlNameResponse, __M
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class XmlMapsXmlNameCommand extends command<XmlMapsXmlNameCommandInput, XmlMapsXmlNameCommandOutput>(
   _ep0,

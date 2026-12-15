@@ -23,23 +23,16 @@ export interface CreateVoiceCommandInput extends CreateVoiceInput {}
 export interface CreateVoiceCommandOutput extends CreateVoiceOutput, __MetadataBearer {}
 
 /**
- * <p>Creates a custom voice from recordings of a speaker and returns it
- *       in <code>pending</code> status. Use <code>GetVoice</code> to check the
- *       status. When the status is <code>active</code>, you can use the voice ID
- *       in <code>SynthesizeSpeech</code>, <code>StartSpeechSynthesisTask</code>,
- *       and <code>StartSpeechSynthesisStream</code>.</p>
- *          <p>The <code>custom-voice-max-count</code> service quota limits the
- *       number of custom voices in your account in each Region. If you reach the
- *       quota, the request fails with
- *       <code>ServiceQuotaExceededException</code>.</p>
- *          <p>This operation requires permissions to perform the
- *       <code>polly:CreateVoice</code> action. You also need
- *       <code>s3:GetObject</code> permission on each recording that you specify by
- *       <code>S3Url</code>. If you specify a customer managed key, you also need
- *       <code>kms:DescribeKey</code>, <code>kms:GenerateDataKey</code>, and
- *       <code>kms:Decrypt</code> permissions on the key. If you specify
- *       <code>Tags</code>, you also need the <code>polly:TagResource</code>
- *       permission.</p>
+ * Creates a custom voice from recordings of a speaker and returns it in `pending` status. Use `GetVoice` to check the status. When the
+ * status is `active`, you can use the voice ID in `SynthesizeSpeech`, `StartSpeechSynthesisTask`, and `StartSpeechSynthesisStream`.
+ *
+ * The `custom-voice-max-count` service quota limits the number of custom voices in your account in each Region. If you reach the quota,
+ * the request fails with `ServiceQuotaExceededException`.
+ *
+ * This operation requires permissions to perform the `polly:CreateVoice` action. You also need `s3:GetObject` permission on each
+ * recording that you specify by `S3Url`. If you specify a customer managed key, you also need `kms:DescribeKey`, `kms:GenerateDataKey`,
+ * and `kms:Decrypt` permissions on the key. If you specify `Tags`, you also need the `polly:TagResource` permission.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -123,38 +116,40 @@ export interface CreateVoiceCommandOutput extends CreateVoiceOutput, __MetadataB
  * @see {@link PollyClientResolvedConfig | config} for PollyClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient permissions to perform this action. For a
- *       custom voice that uses a customer managed key, Amazon Polly also returns this
- *       exception if you don't have the required Amazon Web Services KMS permissions on the
- *       key.</p>
+ *
+ * You don't have sufficient permissions to perform this action. For a custom voice that uses a customer managed key, Amazon Polly also
+ * returns this exception if you don't have the required Amazon Web Services KMS permissions on the key.
  *
  * @throws {@link InvalidTagParameterException} (client fault)
- *  <p>The resource ARN or a tag in the request isn't valid. Specify the ARN
- *       of a supported resource in the Amazon Web Services account and Region of the request.
- *       Tag keys can have a maximum length of 128 characters, and tag values can
- *       have a maximum length of 256 characters. Correct the ARN or the tags, and
- *       then try again.</p>
+ *
+ * The resource ARN or a tag in the request isn't valid. Specify the ARN of a supported resource in the Amazon Web Services account and
+ * Region of the request. Tag keys can have a maximum length of 128 characters, and tag values can have a maximum length of 256
+ * characters. Correct the ARN or the tags, and then try again.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>An unknown condition has caused a service failure.</p>
+ *
+ * An unknown condition has caused a service failure.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would cause a service quota to be exceeded.</p>
+ *
+ * The request would cause a service quota to be exceeded.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because of request throttling.</p>
+ *
+ * The request was denied because of request throttling.
  *
  * @throws {@link TooManyTagsException} (client fault)
- *  <p>The list of tags on the resource is over the limit. The maximum number
- *       of tags that can be applied to a resource is 50. Remove unused tags or
- *       reduce the number of tags in the request, and then try again.</p>
+ *
+ * The list of tags on the resource is over the limit. The maximum number of tags that can be applied to a resource is 50. Remove unused
+ * tags or reduce the number of tags in the request, and then try again.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link PollyServiceException}
- * <p>Base exception class for all service exceptions from Polly service.</p>
  *
+ * Base exception class for all service exceptions from Polly service.
  *
  * @public
  */

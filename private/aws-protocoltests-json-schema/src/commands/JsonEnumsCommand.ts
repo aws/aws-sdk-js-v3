@@ -72,8 +72,8 @@ export interface JsonEnumsCommandOutput extends JsonEnumsInputOutput, __Metadata
  * @see {@link JsonProtocolClientResolvedConfig | config} for JsonProtocolClient's `config` shape.
  *
  * @throws {@link JsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from JsonProtocol service.</p>
  *
+ * Base exception class for all service exceptions from JsonProtocol service.
  *
  * @public
  */

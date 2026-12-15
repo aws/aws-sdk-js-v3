@@ -279,7 +279,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -319,12 +320,24 @@ export type DSQLClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpH
 /**
  * @public
  *
- *  The resolved configuration interface of DSQLClient class. This is resolved and normalized from the {@link DSQLClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DSQLClient class. This is resolved and normalized from the
+ *  {@link DSQLClientConfig | constructor configuration interface}.
  */
 export interface DSQLClientResolvedConfig extends DSQLClientResolvedConfigType {}
 
 /**
- * <p>This is an interface reference for Amazon Aurora DSQL. It contains documentation for one of the programming or command line interfaces you can use to manage Amazon Aurora DSQL.</p> <p>Amazon Aurora DSQL is a serverless, distributed SQL database suitable for workloads of any size. Aurora DSQL is available in both single-Region and multi-Region configurations, so your clusters and databases are always available even if an Availability Zone or an Amazon Web Services Region are unavailable. Aurora DSQL lets you focus on using your data to acquire new insights for your business and customers.</p> <p>To investigate cluster cost and performance, such as database load, top SQL statements, and wait events, use Amazon CloudWatch Database Insights. For more information, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/dsql-db-insights.html">Monitoring Aurora DSQL clusters with Aurora DSQL Database Insights</a> in the <i>Aurora DSQL User Guide</i>.</p>
+ * This is an interface reference for Amazon Aurora DSQL. It contains documentation for one of the programming or command line interfaces
+ * you can use to manage Amazon Aurora DSQL.
+ *
+ * Amazon Aurora DSQL is a serverless, distributed SQL database suitable for workloads of any size. Aurora DSQL is available in both
+ * single-Region and multi-Region configurations, so your clusters and databases are always available even if an Availability Zone or an
+ * Amazon Web Services Region are unavailable. Aurora DSQL lets you focus on using your data to acquire new insights for your business and
+ * customers.
+ *
+ * To investigate cluster cost and performance, such as database load, top SQL statements, and wait events, use Amazon CloudWatch Database
+ * Insights. For more information, see [Monitoring Aurora DSQL clusters with Aurora DSQL Database
+ * Insights](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/dsql-db-insights.html) in the *Aurora DSQL User Guide*.
+ *
  * @public
  */
 export class DSQLClient extends __Client<
@@ -334,7 +347,8 @@ export class DSQLClient extends __Client<
   DSQLClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DSQLClient class. This is resolved and normalized from the {@link DSQLClientConfig | constructor configuration interface}.
+   * The resolved configuration of DSQLClient class. This is resolved and normalized from the
+   * {@link DSQLClientConfig | constructor configuration interface}.
    */
   readonly config: DSQLClientResolvedConfig;
 

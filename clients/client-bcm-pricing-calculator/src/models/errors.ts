@@ -6,7 +6,9 @@ import type { ValidationExceptionReason } from "./enums";
 import type { ValidationExceptionField } from "./models_0";
 
 /**
- * <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
+ * The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required
+ * permissions and try again.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -27,7 +29,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p> The requested data is currently unavailable. </p>
+ * The requested data is currently unavailable.
+ *
  * @public
  */
 export class DataUnavailableException extends __BaseException {
@@ -48,7 +51,8 @@ export class DataUnavailableException extends __BaseException {
 }
 
 /**
- * <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
+ * An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -56,7 +60,8 @@ export class InternalServerException extends __BaseException {
   readonly name = "InternalServerException" as const;
   readonly $fault = "server" as const;
   /**
-   * <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
+   * An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -76,7 +81,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p> The specified resource wasn't found. </p>
+ * The specified resource wasn't found.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -84,13 +90,15 @@ export class ResourceNotFoundException extends __BaseException {
   readonly name = "ResourceNotFoundException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p> The identifier of the resource that wasn't found. </p>
+   * The identifier of the resource that wasn't found.
+   *
    * @public
    */
   resourceId: string | undefined;
 
   /**
-   * <p> The type of the resource that wasn't found. </p>
+   * The type of the resource that wasn't found.
+   *
    * @public
    */
   resourceType: string | undefined;
@@ -111,7 +119,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p> The request was denied due to request throttling. </p>
+ * The request was denied due to request throttling.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -119,19 +128,23 @@ export class ThrottlingException extends __BaseException {
   readonly name = "ThrottlingException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The service code that exceeded the throttling limit.</p>
+   * The service code that exceeded the throttling limit.
+   *
    * @public
    */
   serviceCode?: string | undefined;
 
   /**
-   * <p>The quota code that exceeded the throttling limit.</p>
+   * The quota code that exceeded the throttling limit.
+   *
    * @public
    */
   quotaCode?: string | undefined;
 
   /**
-   * <p>The service code that exceeded the throttling limit. Retry your request, but if the problem persists, contact Amazon Web Services support.</p>
+   * The service code that exceeded the throttling limit. Retry your request, but if the problem persists, contact Amazon Web Services
+   * support.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -153,7 +166,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
+ * The input provided fails to satisfy the constraints specified by an Amazon Web Services service.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -161,13 +175,15 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p> The reason for the validation exception. </p>
+   * The reason for the validation exception.
+   *
    * @public
    */
   reason?: ValidationExceptionReason | undefined;
 
   /**
-   * <p> The list of fields that are invalid. </p>
+   * The list of fields that are invalid.
+   *
    * @public
    */
   fieldList?: ValidationExceptionField[] | undefined;
@@ -188,7 +204,9 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p> The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request. </p>
+ * The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the
+ * request.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -196,13 +214,15 @@ export class ConflictException extends __BaseException {
   readonly name = "ConflictException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p> The identifier of the resource that is in a conflicting state. </p>
+   * The identifier of the resource that is in a conflicting state.
+   *
    * @public
    */
   resourceId: string | undefined;
 
   /**
-   * <p> The type of the resource that is in a conflicting state. </p>
+   * The type of the resource that is in a conflicting state.
+   *
    * @public
    */
   resourceType: string | undefined;
@@ -223,7 +243,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p> The request would cause you to exceed your service quota. </p>
+ * The request would cause you to exceed your service quota.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -231,25 +252,29 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p> The identifier of the resource that exceeded quota. </p>
+   * The identifier of the resource that exceeded quota.
+   *
    * @public
    */
   resourceId: string | undefined;
 
   /**
-   * <p> The type of the resource that exceeded quota. </p>
+   * The type of the resource that exceeded quota.
+   *
    * @public
    */
   resourceType: string | undefined;
 
   /**
-   * <p> The service code that exceeded quota. </p>
+   * The service code that exceeded quota.
+   *
    * @public
    */
   serviceCode?: string | undefined;
 
   /**
-   * <p> The quota code that was exceeded. </p>
+   * The quota code that was exceeded.
+   *
    * @public
    */
   quotaCode?: string | undefined;

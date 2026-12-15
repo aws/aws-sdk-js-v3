@@ -23,9 +23,9 @@ export interface GetSystemTableConfigurationCommandInput extends GetSystemTableC
 export interface GetSystemTableConfigurationCommandOutput extends GetSystemTableConfigurationOutput, __MetadataBearer {}
 
 /**
- * <p>Returns the account-level system tables configuration. Fails with a
- *             <code>ResourceNotFoundException</code> if system tables are not enabled for the
- *             account.</p>
+ * Returns the account-level system tables configuration. Fails with a `ResourceNotFoundException` if system tables are not enabled for
+ * the account.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -55,22 +55,24 @@ export interface GetSystemTableConfigurationCommandOutput extends GetSystemTable
  * @see {@link AthenaClientResolvedConfig | config} for AthenaClient's `config` shape.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Indicates a platform issue, which may be due to a transient condition or
- *             outage.</p>
+ *
+ * Indicates a platform issue, which may be due to a transient condition or outage.
  *
  * @throws {@link InvalidRequestException} (client fault)
- *  <p>Indicates that something is wrong with the input to the request. For example, a
- *             required parameter may be missing or out of range.</p>
+ *
+ * Indicates that something is wrong with the input to the request. For example, a required parameter may be missing or out of range.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>A resource, such as a workgroup, was not found.</p>
+ *
+ * A resource, such as a workgroup, was not found.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>Indicates that the request was throttled.</p>
+ *
+ * Indicates that the request was throttled.
  *
  * @throws {@link AthenaServiceException}
- * <p>Base exception class for all service exceptions from Athena service.</p>
  *
+ * Base exception class for all service exceptions from Athena service.
  *
  * @public
  */

@@ -26,12 +26,14 @@ export interface ModifyTransitGatewayNetworkFunctionAttachmentCommandInput exten
 export interface ModifyTransitGatewayNetworkFunctionAttachmentCommandOutput extends ModifyTransitGatewayNetworkFunctionAttachmentResult, __MetadataBearer {}
 
 /**
- * <p>Adds Availability Zones to or removes Availability Zones from the specified network function attachment.
- *             The attachment must be in the <code>available</code> state. You must specify at least one Availability Zone to add or remove,
- *             and the attachment must keep at least one Availability Zone.</p>
- *          <p>Adding an Availability Zone provisions a new Gateway Load Balancer endpoint in that Availability Zone. If the endpoint service
- *             doesn't automatically accept connection requests, the endpoint service owner must accept the endpoint connection for
- *             each Availability Zone that you add.</p>
+ * Adds Availability Zones to or removes Availability Zones from the specified network function attachment. The attachment must be in the
+ * `available` state. You must specify at least one Availability Zone to add or remove, and the attachment must keep at least one
+ * Availability Zone.
+ *
+ * Adding an Availability Zone provisions a new Gateway Load Balancer endpoint in that Availability Zone. If the endpoint service doesn't
+ * automatically accept connection requests, the endpoint service owner must accept the endpoint connection for each Availability Zone
+ * that you add.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -91,8 +93,8 @@ export interface ModifyTransitGatewayNetworkFunctionAttachmentCommandOutput exte
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

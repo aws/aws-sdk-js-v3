@@ -510,7 +510,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -550,12 +551,21 @@ export type MailManagerClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of MailManagerClient class. This is resolved and normalized from the {@link MailManagerClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MailManagerClient class. This is resolved and normalized from the
+ *  {@link MailManagerClientConfig | constructor configuration interface}.
  */
 export interface MailManagerClientResolvedConfig extends MailManagerClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon SES Mail Manager API</fullname> <p>The Amazon SES Mail Manager API contains operations and data types that comprise the Mail Manager feature of <a href="http://aws.amazon.com/ses">Amazon Simple Email Service (SES)</a>.</p> <p>Mail Manager is a set of Amazon SES email gateway features designed to help you strengthen your organization's email infrastructure, simplify email workflow management, and streamline email compliance control. To learn more, see the <a href="https://docs.aws.amazon.com/ses/latest/dg/eb.html">Mail Manager chapter</a> in the <i>Amazon SES Developer Guide</i>.</p>
+ * Amazon SES Mail Manager API
+ *
+ * The Amazon SES Mail Manager API contains operations and data types that comprise the Mail Manager feature of [Amazon Simple Email
+ * Service (SES)](http://aws.amazon.com/ses).
+ *
+ * Mail Manager is a set of Amazon SES email gateway features designed to help you strengthen your organization's email infrastructure,
+ * simplify email workflow management, and streamline email compliance control. To learn more, see the [Mail Manager
+ * chapter](https://docs.aws.amazon.com/ses/latest/dg/eb.html) in the *Amazon SES Developer Guide*.
+ *
  * @public
  */
 export class MailManagerClient extends __Client<
@@ -565,7 +575,8 @@ export class MailManagerClient extends __Client<
   MailManagerClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MailManagerClient class. This is resolved and normalized from the {@link MailManagerClientConfig | constructor configuration interface}.
+   * The resolved configuration of MailManagerClient class. This is resolved and normalized from the
+   * {@link MailManagerClientConfig | constructor configuration interface}.
    */
   readonly config: MailManagerClientResolvedConfig;
 

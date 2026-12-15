@@ -267,7 +267,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -307,12 +308,16 @@ export type NotificationsContactsClientResolvedConfigType = __SmithyResolvedConf
 /**
  * @public
  *
- *  The resolved configuration interface of NotificationsContactsClient class. This is resolved and normalized from the {@link NotificationsContactsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of NotificationsContactsClient class. This is resolved and normalized from the
+ *  {@link NotificationsContactsClientConfig | constructor configuration interface}.
  */
 export interface NotificationsContactsClientResolvedConfig extends NotificationsContactsClientResolvedConfigType {}
 
 /**
- * <p>AWS User Notifications Contacts is a service that allows you to create and manage email contacts for AWS User Notifications. The AWS User Notifications Contacts API Reference provides descriptions, API request parameters, and the JSON response for all email contact related API actions.</p>
+ * AWS User Notifications Contacts is a service that allows you to create and manage email contacts for AWS User Notifications. The AWS
+ * User Notifications Contacts API Reference provides descriptions, API request parameters, and the JSON response for all email contact
+ * related API actions.
+ *
  * @public
  */
 export class NotificationsContactsClient extends __Client<
@@ -322,7 +327,8 @@ export class NotificationsContactsClient extends __Client<
   NotificationsContactsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of NotificationsContactsClient class. This is resolved and normalized from the {@link NotificationsContactsClientConfig | constructor configuration interface}.
+   * The resolved configuration of NotificationsContactsClient class. This is resolved and normalized from the
+   * {@link NotificationsContactsClientConfig | constructor configuration interface}.
    */
   readonly config: NotificationsContactsClientResolvedConfig;
 

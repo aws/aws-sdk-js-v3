@@ -23,7 +23,8 @@ export interface ListPresetsCommandInput extends ListPresetsRequest {}
 export interface ListPresetsCommandOutput extends ListPresetsResponse, __MetadataBearer {}
 
 /**
- * Retrieve a JSON array of up to twenty of your presets. This will return the presets themselves, not just a list of them. To retrieve the next twenty presets, use the nextToken string returned with the array.
+ * Retrieve a JSON array of up to twenty of your presets. This will return the presets themselves, not just a list of them. To retrieve
+ * the next twenty presets, use the nextToken string returned with the array.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -1021,8 +1022,8 @@ export interface ListPresetsCommandOutput extends ListPresetsResponse, __Metadat
  *  Too many requests have been sent in too short of a time. The service limits the rate at which it will accept requests.
  *
  * @throws {@link MediaConvertServiceException}
- * <p>Base exception class for all service exceptions from MediaConvert service.</p>
  *
+ * Base exception class for all service exceptions from MediaConvert service.
  *
  * @public
  */

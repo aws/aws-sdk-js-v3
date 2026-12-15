@@ -258,7 +258,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -298,17 +299,20 @@ export type ApplicationCostProfilerClientResolvedConfigType = __SmithyResolvedCo
 /**
  * @public
  *
- *  The resolved configuration interface of ApplicationCostProfilerClient class. This is resolved and normalized from the {@link ApplicationCostProfilerClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ApplicationCostProfilerClient class. This is resolved and normalized from the
+ *  {@link ApplicationCostProfilerClientConfig | constructor configuration interface}.
  */
 export interface ApplicationCostProfilerClientResolvedConfig extends ApplicationCostProfilerClientResolvedConfigType {}
 
 /**
- * <p>This reference provides descriptions of the AWS Application Cost Profiler API.</p>
- *          <p>The AWS Application Cost Profiler API provides programmatic access to view, create, update, and delete
- *       application cost report definitions, as well as to import your usage data into the Application Cost Profiler
- *       service.</p>
- *          <p>For more information about using this service, see the <a href="https://docs.aws.amazon.com/application-cost-profiler/latest/userguide/introduction.html">AWS Application Cost
- *         Profiler User Guide</a>.</p>
+ * This reference provides descriptions of the AWS Application Cost Profiler API.
+ *
+ * The AWS Application Cost Profiler API provides programmatic access to view, create, update, and delete application cost report
+ * definitions, as well as to import your usage data into the Application Cost Profiler service.
+ *
+ * For more information about using this service, see the [AWS Application Cost Profiler User
+ * Guide](https://docs.aws.amazon.com/application-cost-profiler/latest/userguide/introduction.html).
+ *
  * @public
  */
 export class ApplicationCostProfilerClient extends __Client<
@@ -318,7 +322,8 @@ export class ApplicationCostProfilerClient extends __Client<
   ApplicationCostProfilerClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ApplicationCostProfilerClient class. This is resolved and normalized from the {@link ApplicationCostProfilerClientConfig | constructor configuration interface}.
+   * The resolved configuration of ApplicationCostProfilerClient class. This is resolved and normalized from the
+   * {@link ApplicationCostProfilerClientConfig | constructor configuration interface}.
    */
   readonly config: ApplicationCostProfilerClientResolvedConfig;
 

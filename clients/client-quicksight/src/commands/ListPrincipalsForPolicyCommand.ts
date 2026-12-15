@@ -23,14 +23,13 @@ export interface ListPrincipalsForPolicyCommandInput extends ListPrincipalsForPo
 export interface ListPrincipalsForPolicyCommandOutput extends ListPrincipalsForPolicyResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the Amazon Quick Sight principals that have a governance policy. This operation returns paginated
- *          results. A page can contain fewer results than <code>MaxResults</code>, or none, and still include a
- *          <code>NextToken</code>. Continue to call the operation until the response doesn't include a
- *          <code>NextToken</code>. We recommend that you use pagination to make sure that the operation returns
- *          quickly and successfully.</p>
- *          <p>Results are eventually consistent and might not reflect recent changes. If the policy has no
- *          assignments, the response contains an empty <code>Principals</code> list. If the policy doesn't exist,
- *          the request fails with a <code>ResourceNotFoundException</code>.</p>
+ * Lists the Amazon Quick Sight principals that have a governance policy. This operation returns paginated results. A page can contain
+ * fewer results than `MaxResults`, or none, and still include a `NextToken`. Continue to call the operation until the response doesn't
+ * include a `NextToken`. We recommend that you use pagination to make sure that the operation returns quickly and successfully.
+ *
+ * Results are eventually consistent and might not reflect recent changes. If the policy has no assignments, the response contains an
+ * empty `Principals` list. If the policy doesn't exist, the request fails with a `ResourceNotFoundException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,26 +68,30 @@ export interface ListPrincipalsForPolicyCommandOutput extends ListPrincipalsForP
  * @see {@link QuickSightClientResolvedConfig | config} for QuickSightClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have access to this item. The provided credentials couldn't be
- * 			validated. You might not be authorized to carry out the request. Make sure that your
- * 			account is authorized to use the Amazon Quick Sight service, that your policies have the
- * 			correct permissions, and that you are using the correct credentials.</p>
+ *
+ * You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the
+ * request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct
+ * permissions, and that you are using the correct credentials.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>An internal failure occurred.</p>
+ *
+ * An internal failure occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>One or more resources can't be found.</p>
+ *
+ * One or more resources can't be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Access is throttled.</p>
+ *
+ * Access is throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link QuickSightServiceException}
- * <p>Base exception class for all service exceptions from QuickSight service.</p>
  *
+ * Base exception class for all service exceptions from QuickSight service.
  *
  * @public
  */

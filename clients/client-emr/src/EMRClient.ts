@@ -558,7 +558,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -598,14 +599,16 @@ export type EMRClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of EMRClient class. This is resolved and normalized from the {@link EMRClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of EMRClient class. This is resolved and normalized from the
+ *  {@link EMRClientConfig | constructor configuration interface}.
  */
 export interface EMRClientResolvedConfig extends EMRClientResolvedConfigType {}
 
 /**
- * <p>Amazon EMR is a web service that makes it easier to process large amounts of
- *          data efficiently. Amazon EMR uses Hadoop processing combined with several Amazon Web Services services to do tasks such as web indexing, data mining, log file analysis,
- *          machine learning, scientific simulation, and data warehouse management.</p>
+ * Amazon EMR is a web service that makes it easier to process large amounts of data efficiently. Amazon EMR uses Hadoop processing
+ * combined with several Amazon Web Services services to do tasks such as web indexing, data mining, log file analysis, machine learning,
+ * scientific simulation, and data warehouse management.
+ *
  * @public
  */
 export class EMRClient extends __Client<
@@ -615,7 +618,8 @@ export class EMRClient extends __Client<
   EMRClientResolvedConfig
 > {
   /**
-   * The resolved configuration of EMRClient class. This is resolved and normalized from the {@link EMRClientConfig | constructor configuration interface}.
+   * The resolved configuration of EMRClient class. This is resolved and normalized from the
+   * {@link EMRClientConfig | constructor configuration interface}.
    */
   readonly config: EMRClientResolvedConfig;
 

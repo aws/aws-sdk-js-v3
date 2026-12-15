@@ -167,7 +167,7 @@ export type S3ObjectAcl = (typeof S3ObjectAcl)[keyof typeof S3ObjectAcl];
 export const CertificateAuthorityUsageMode = {
   GENERAL_PURPOSE: "GENERAL_PURPOSE",
   /**
-   * <p>Only the Amazon Web Services service that the CA is affiliated with can issue certificates from it, on behalf of its resources.</p>
+   * Only the Amazon Web Services service that the CA is affiliated with can issue certificates from it, on behalf of its resources.
    */
   SERVICE_AFFILIATED: "SERVICE_AFFILIATED",
   SHORT_LIVED_CERTIFICATE: "SHORT_LIVED_CERTIFICATE",

@@ -23,8 +23,12 @@ export interface ListCoreNetworkDryRunRoutesCommandInput extends ListCoreNetwork
 export interface ListCoreNetworkDryRunRoutesCommandOutput extends ListCoreNetworkDryRunRoutesResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the routes that a core network policy version produces in a segment or network function group at an edge location. Each route shows how it changes compared to the current routes of the core network.</p>
- *          <p>Before you call this operation, use <code>StartCoreNetworkPolicyDryRun</code> to start a dry run of the policy version, and wait for the dry run to reach the <code>AVAILABLE</code> state.</p>
+ * Returns the routes that a core network policy version produces in a segment or network function group at an edge location. Each route
+ * shows how it changes compared to the current routes of the core network.
+ *
+ * Before you call this operation, use `StartCoreNetworkPolicyDryRun` to start a dry run of the policy version, and wait for the dry run
+ * to reach the `AVAILABLE` state.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -108,23 +112,28 @@ export interface ListCoreNetworkDryRunRoutesCommandOutput extends ListCoreNetwor
  * @see {@link NetworkManagerClientResolvedConfig | config} for NetworkManagerClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request has failed due to an internal error.</p>
+ *
+ * The request has failed due to an internal error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource could not be found.</p>
+ *
+ * The specified resource could not be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints.</p>
+ *
+ * The input fails to satisfy the constraints.
  *
  * @throws {@link NetworkManagerServiceException}
- * <p>Base exception class for all service exceptions from NetworkManager service.</p>
  *
+ * Base exception class for all service exceptions from NetworkManager service.
  *
  * @example Example – Listing the routes that a dry run adds to a segment
  * ```javascript

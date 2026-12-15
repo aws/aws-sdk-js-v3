@@ -366,7 +366,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -406,17 +407,18 @@ export type AmplifyClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of AmplifyClient class. This is resolved and normalized from the {@link AmplifyClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AmplifyClient class. This is resolved and normalized from the
+ *  {@link AmplifyClientConfig | constructor configuration interface}.
  */
 export interface AmplifyClientResolvedConfig extends AmplifyClientResolvedConfigType {}
 
 /**
- * <p>Amplify enables developers to develop and deploy cloud-powered mobile and web apps.
- *             Amplify Hosting provides a continuous delivery and hosting service for web applications.
- *             For more information, see the <a href="https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html">Amplify Hosting User Guide</a>. The
- *             Amplify Framework is a comprehensive set of SDKs, libraries, tools, and documentation
- *             for client app development. For more information, see the <a href="https://docs.amplify.aws/">Amplify Framework.</a>
- *          </p>
+ * Amplify enables developers to develop and deploy cloud-powered mobile and web apps. Amplify Hosting provides a continuous delivery and
+ * hosting service for web applications. For more information, see the [Amplify Hosting User
+ * Guide](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html). The Amplify Framework is a comprehensive set of SDKs,
+ * libraries, tools, and documentation for client app development. For more information, see the [Amplify
+ * Framework.](https://docs.amplify.aws/)
+ *
  * @public
  */
 export class AmplifyClient extends __Client<
@@ -426,7 +428,8 @@ export class AmplifyClient extends __Client<
   AmplifyClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AmplifyClient class. This is resolved and normalized from the {@link AmplifyClientConfig | constructor configuration interface}.
+   * The resolved configuration of AmplifyClient class. This is resolved and normalized from the
+   * {@link AmplifyClientConfig | constructor configuration interface}.
    */
   readonly config: AmplifyClientResolvedConfig;
 

@@ -966,7 +966,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -1006,12 +1007,14 @@ export type BedrockClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of BedrockClient class. This is resolved and normalized from the {@link BedrockClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BedrockClient class. This is resolved and normalized from the
+ *  {@link BedrockClientConfig | constructor configuration interface}.
  */
 export interface BedrockClientResolvedConfig extends BedrockClientResolvedConfigType {}
 
 /**
- * <p>Describes the API operations for creating, managing, fine-turning, and evaluating Amazon Bedrock models.</p>
+ * Describes the API operations for creating, managing, fine-turning, and evaluating Amazon Bedrock models.
+ *
  * @public
  */
 export class BedrockClient extends __Client<
@@ -1021,7 +1024,8 @@ export class BedrockClient extends __Client<
   BedrockClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BedrockClient class. This is resolved and normalized from the {@link BedrockClientConfig | constructor configuration interface}.
+   * The resolved configuration of BedrockClient class. This is resolved and normalized from the
+   * {@link BedrockClientConfig | constructor configuration interface}.
    */
   readonly config: BedrockClientResolvedConfig;
 

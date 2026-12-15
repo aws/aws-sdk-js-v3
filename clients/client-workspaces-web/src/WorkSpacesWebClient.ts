@@ -618,7 +618,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -658,12 +659,18 @@ export type WorkSpacesWebClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of WorkSpacesWebClient class. This is resolved and normalized from the {@link WorkSpacesWebClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of WorkSpacesWebClient class. This is resolved and normalized from the
+ *  {@link WorkSpacesWebClientConfig | constructor configuration interface}.
  */
 export interface WorkSpacesWebClientResolvedConfig extends WorkSpacesWebClientResolvedConfigType {}
 
 /**
- * <p>Amazon WorkSpaces Secure Browser is a low cost, fully managed WorkSpace built specifically to facilitate secure, web-based workloads. WorkSpaces Secure Browser makes it easy for customers to safely provide their employees with access to internal websites and SaaS web applications without the administrative burden of appliances or specialized client software. WorkSpaces Secure Browser provides simple policy tools tailored for user interactions, while offloading common tasks like capacity management, scaling, and maintaining browser images.</p>
+ * Amazon WorkSpaces Secure Browser is a low cost, fully managed WorkSpace built specifically to facilitate secure, web-based workloads.
+ * WorkSpaces Secure Browser makes it easy for customers to safely provide their employees with access to internal websites and SaaS web
+ * applications without the administrative burden of appliances or specialized client software. WorkSpaces Secure Browser provides simple
+ * policy tools tailored for user interactions, while offloading common tasks like capacity management, scaling, and maintaining browser
+ * images.
+ *
  * @public
  */
 export class WorkSpacesWebClient extends __Client<
@@ -673,7 +680,8 @@ export class WorkSpacesWebClient extends __Client<
   WorkSpacesWebClientResolvedConfig
 > {
   /**
-   * The resolved configuration of WorkSpacesWebClient class. This is resolved and normalized from the {@link WorkSpacesWebClientConfig | constructor configuration interface}.
+   * The resolved configuration of WorkSpacesWebClient class. This is resolved and normalized from the
+   * {@link WorkSpacesWebClientConfig | constructor configuration interface}.
    */
   readonly config: WorkSpacesWebClientResolvedConfig;
 

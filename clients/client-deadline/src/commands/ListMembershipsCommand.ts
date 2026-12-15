@@ -23,7 +23,8 @@ export interface ListMembershipsCommandInput extends ListMembershipsRequest {}
 export interface ListMembershipsCommandOutput extends ListMembershipsResponse, __MetadataBearer {}
 
 /**
- * Lists the Deadline Cloud resource memberships associated with a specified IAM Identity Center principal, optionally filtered by the requested resource types.
+ * Lists the Deadline Cloud resource memberships associated with a specified IAM Identity Center principal, optionally filtered by the
+ * requested resource types.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -108,8 +109,8 @@ export interface ListMembershipsCommandOutput extends ListMembershipsResponse, _
  *  The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters.
  *
  * @throws {@link DeadlineServiceException}
- * <p>Base exception class for all service exceptions from Deadline service.</p>
  *
+ * Base exception class for all service exceptions from Deadline service.
  *
  * @example List memberships using a cross-region identity store
  * ```javascript

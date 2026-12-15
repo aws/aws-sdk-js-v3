@@ -23,12 +23,17 @@ export interface UpdateStreamModeCommandInput extends UpdateStreamModeInput {}
 export interface UpdateStreamModeCommandOutput extends __MetadataBearer {}
 
 /**
- * <p> Updates the capacity mode of the data stream. Currently, in Kinesis Data Streams, you
- *             can choose between an <b>on-demand</b> capacity mode and a
- *                 <b>provisioned</b> capacity mode for your data stream.
- *         </p>
- *          <p>If you'd still like to proactively scale your on-demand data stream’s capacity, you can unlock the warm throughput feature for on-demand data streams by enabling <code>MinimumThroughputBillingCommitment</code> for your account. Once your account has <code>MinimumThroughputBillingCommitment</code> enabled, you can specify the warm throughput in MiB per second that your stream can support in writes.</p>
- *          <p>You can't switch a data stream from on-demand to provisioned capacity mode while the stream has one or more queues. Delete the queues with <a>DeleteQueue</a> before you change the capacity mode.</p>
+ * Updates the capacity mode of the data stream. Currently, in Kinesis Data Streams, you can choose between an **on-demand** capacity mode
+ * and a **provisioned** capacity mode for your data stream.
+ *
+ * If you'd still like to proactively scale your on-demand data stream’s capacity, you can unlock the warm throughput feature for
+ * on-demand data streams by enabling `MinimumThroughputBillingCommitment` for your account. Once your account has
+ * `MinimumThroughputBillingCommitment` enabled, you can specify the warm throughput in MiB per second that your stream can support in
+ * writes.
+ *
+ * You can't switch a data stream from on-demand to provisioned capacity mode while the stream has one or more queues. Delete the queues
+ * with DeleteQueue before you change the capacity mode.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -58,29 +63,30 @@ export interface UpdateStreamModeCommandOutput extends __MetadataBearer {}
  * @see {@link KinesisClientResolvedConfig | config} for KinesisClient's `config` shape.
  *
  * @throws {@link InvalidArgumentException} (client fault)
- *  <p>A specified parameter exceeds its restrictions, is not supported, or can't be used.
- *             For more information, see the returned message.</p>
+ *
+ * A specified parameter exceeds its restrictions, is not supported, or can't be used. For more information, see the returned message.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The requested resource exceeds the maximum number allowed, or the number of concurrent
- *             stream requests exceeds the maximum number allowed. </p>
+ *
+ * The requested resource exceeds the maximum number allowed, or the number of concurrent stream requests exceeds the maximum number
+ * allowed.
  *
  * @throws {@link ResourceInUseException} (client fault)
- *  <p>The resource is not available for this operation. For successful operation, the
- *             resource must be in the <code>ACTIVE</code> state.</p>
+ *
+ * The resource is not available for this operation. For successful operation, the resource must be in the `ACTIVE` state.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource could not be found. The stream might not be specified
- *             correctly.</p>
+ *
+ * The requested resource could not be found. The stream might not be specified correctly.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation. For example, a parameter value is not valid, a
- *             combination of parameters is not supported, or the operation is not supported for the
- *             stream's capacity mode. The error message describes the specific reason.</p>
+ *
+ * The request failed validation. For example, a parameter value is not valid, a combination of parameters is not supported, or the
+ * operation is not supported for the stream's capacity mode. The error message describes the specific reason.
  *
  * @throws {@link KinesisServiceException}
- * <p>Base exception class for all service exceptions from Kinesis service.</p>
  *
+ * Base exception class for all service exceptions from Kinesis service.
  *
  * @public
  */

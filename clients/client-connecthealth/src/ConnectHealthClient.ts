@@ -341,7 +341,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -391,12 +392,21 @@ export type ConnectHealthClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of ConnectHealthClient class. This is resolved and normalized from the {@link ConnectHealthClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ConnectHealthClient class. This is resolved and normalized from the
+ *  {@link ConnectHealthClientConfig | constructor configuration interface}.
  */
 export interface ConnectHealthClientResolvedConfig extends ConnectHealthClientResolvedConfigType {}
 
 /**
- * <p>Amazon Connect Health is an AI-powered healthcare service built on Amazon Connect. It provides pre-built agents that automate patient engagement workflows and support clinical documentation at the point of care.</p> <p>You can use the Amazon Connect Health API to programmatically manage domains, configure patient engagement agents, run patient insights jobs, and stream ambient documentation sessions. This API reference describes the available API operations and data types for Amazon Connect Health.</p> <p>We recommend that you use the AWS SDKs to make programmatic API calls to Amazon Connect Health.</p>
+ * Amazon Connect Health is an AI-powered healthcare service built on Amazon Connect. It provides pre-built agents that automate patient
+ * engagement workflows and support clinical documentation at the point of care.
+ *
+ * You can use the Amazon Connect Health API to programmatically manage domains, configure patient engagement agents, run patient insights
+ * jobs, and stream ambient documentation sessions. This API reference describes the available API operations and data types for Amazon
+ * Connect Health.
+ *
+ * We recommend that you use the AWS SDKs to make programmatic API calls to Amazon Connect Health.
+ *
  * @public
  */
 export class ConnectHealthClient extends __Client<
@@ -406,7 +416,8 @@ export class ConnectHealthClient extends __Client<
   ConnectHealthClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ConnectHealthClient class. This is resolved and normalized from the {@link ConnectHealthClientConfig | constructor configuration interface}.
+   * The resolved configuration of ConnectHealthClient class. This is resolved and normalized from the
+   * {@link ConnectHealthClientConfig | constructor configuration interface}.
    */
   readonly config: ConnectHealthClientResolvedConfig;
 

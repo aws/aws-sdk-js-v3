@@ -23,7 +23,15 @@ export interface StartPartnerAvailabilitySearchCommandInput extends StartPartner
 export interface StartPartnerAvailabilitySearchCommandOutput extends StartPartnerAvailabilitySearchResponse, __MetadataBearer {}
 
 /**
- * <p>Starts a search for Last Mile partners that can provide connectivity at the specified address.</p> <p>The search runs in the background. Use <a>GetPartnerAvailabilitySearch</a> with the returned identifier to get the results.</p> <important> <p>By calling <code>StartPartnerAvailabilitySearch</code>, you authorize Amazon Web Services to share the address, Amazon Web Services Region, and bandwidth in your request with the partners that Amazon Web Services queries for availability. You certify that you have the authority to share this information. Providing the partner with your information might involve transferring it to another country or region.</p> </important>
+ * Starts a search for Last Mile partners that can provide connectivity at the specified address.
+ *
+ * The search runs in the background. Use GetPartnerAvailabilitySearch with the returned identifier to get the results.
+ *
+ * > **Important:** By calling `StartPartnerAvailabilitySearch`, you authorize Amazon Web Services to share the address, Amazon Web
+ * > Services Region, and bandwidth in your request with the partners that Amazon Web Services queries for availability. You certify that
+ * > you have the authority to share this information. Providing the partner with your information might involve transferring it to
+ * > another country or region.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -67,32 +75,40 @@ export interface StartPartnerAvailabilitySearchCommandOutput extends StartPartne
  * @see {@link InterconnectClientResolvedConfig | config} for InterconnectClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+ *
+ * The calling principal is not allowed to access the specified resource, or the resource does not exist.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request was denied due to a conflict.</p>
+ *
+ * The request was denied due to a conflict.
  *
  * @throws {@link InterconnectClientException} (client fault)
- *  <p>The request was denied due to incorrect client supplied parameters.</p>
+ *
+ * The request was denied due to incorrect client supplied parameters.
  *
  * @throws {@link InterconnectServerException} (server fault)
- *  <p>The request resulted in an exception internal to the service.</p>
+ *
+ * The request resulted in an exception internal to the service.
  *
  * @throws {@link InterconnectValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified.</p>
+ *
+ * The input fails to satisfy the constraints specified.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The request specifies a resource that does not exist on the server.</p>
+ *
+ * The request specifies a resource that does not exist on the server.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The requested operation would result in the calling principal exceeding their allotted quota.</p>
+ *
+ * The requested operation would result in the calling principal exceeding their allotted quota.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link InterconnectServiceException}
- * <p>Base exception class for all service exceptions from Interconnect service.</p>
  *
+ * Base exception class for all service exceptions from Interconnect service.
  *
  * @public
  */

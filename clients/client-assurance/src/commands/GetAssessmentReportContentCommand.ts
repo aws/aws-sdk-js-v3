@@ -23,7 +23,11 @@ export interface GetAssessmentReportContentCommandInput extends GetAssessmentRep
 export interface GetAssessmentReportContentCommandOutput extends GetAssessmentReportContentOutput, __MetadataBearer {}
 
 /**
- * <p>Returns an assessment report. The export must have the status <code>COMPLETED</code>.</p> <p>A completed report stays available for at least 12 hours after the export starts. If the report is no longer available, start a new export.</p>
+ * Returns an assessment report. The export must have the status `COMPLETED`.
+ *
+ * A completed report stays available for at least 12 hours after the export starts. If the report is no longer available, start a new
+ * export.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -53,23 +57,29 @@ export interface GetAssessmentReportContentCommandOutput extends GetAssessmentRe
  * @see {@link AssuranceClientResolvedConfig | config} for AssuranceClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.</p>
+ *
+ * You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated
+ * but lacks permission to invoke the operation.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred.</p>
+ *
+ * An internal server error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled.</p>
+ *
+ * The request was throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation.</p>
+ *
+ * The request failed validation.
  *
  * @throws {@link AssuranceServiceException}
- * <p>Base exception class for all service exceptions from Assurance service.</p>
  *
+ * Base exception class for all service exceptions from Assurance service.
  *
  * @example Get the content of a finished assessment report
  * ```javascript

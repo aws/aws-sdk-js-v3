@@ -344,7 +344,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -386,12 +387,19 @@ export type EventBridgeV2ClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of EventBridgeV2Client class. This is resolved and normalized from the {@link EventBridgeV2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of EventBridgeV2Client class. This is resolved and normalized from the
+ *  {@link EventBridgeV2ClientConfig | constructor configuration interface}.
  */
 export interface EventBridgeV2ClientResolvedConfig extends EventBridgeV2ClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon EventBridge Custom Event Bus</fullname> <p>Amazon EventBridge event bus API. An event bus receives events published by your applications and AWS services, stores them for a configurable retention period, and delivers them to subscribers. A subscriber filters events, optionally transforms them, and invokes a target such as Lambda, SQS, SNS, Kinesis, Step Functions, or an HTTP endpoint. The API manages event buses, subscribers, event sources, resource policies, and tags, and publishes events through PutEvents and PutRawEvents.</p>
+ * Amazon EventBridge Custom Event Bus
+ *
+ * Amazon EventBridge event bus API. An event bus receives events published by your applications and AWS services, stores them for a
+ * configurable retention period, and delivers them to subscribers. A subscriber filters events, optionally transforms them, and invokes a
+ * target such as Lambda, SQS, SNS, Kinesis, Step Functions, or an HTTP endpoint. The API manages event buses, subscribers, event sources,
+ * resource policies, and tags, and publishes events through PutEvents and PutRawEvents.
+ *
  * @public
  */
 export class EventBridgeV2Client extends __Client<
@@ -401,7 +409,8 @@ export class EventBridgeV2Client extends __Client<
   EventBridgeV2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of EventBridgeV2Client class. This is resolved and normalized from the {@link EventBridgeV2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of EventBridgeV2Client class. This is resolved and normalized from the
+   * {@link EventBridgeV2ClientConfig | constructor configuration interface}.
    */
   readonly config: EventBridgeV2ClientResolvedConfig;
 

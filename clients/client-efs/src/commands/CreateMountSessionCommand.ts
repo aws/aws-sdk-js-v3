@@ -23,13 +23,13 @@ export interface CreateMountSessionCommandInput extends CreateMountSessionReques
 export interface CreateMountSessionCommandOutput extends CreateMountSessionResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a mount session for an Amazon EFS file system and returns a set of
- *       endpoints that you can use to mount the file system. Each endpoint includes an IP address, a
- *       port, and a mount token that a client presents when it connects to the endpoint.</p>
- *          <p>To create a mount session, the file system's lifecycle state must be
- *       <code>available</code>. For more information, see <a>DescribeFileSystems</a>.</p>
- *          <p>This operation requires permissions for the
- *         <code>elasticfilesystem:CreateMountSession</code> action.</p>
+ * Creates a mount session for an Amazon EFS file system and returns a set of endpoints that you can use to mount the file system. Each
+ * endpoint includes an IP address, a port, and a mount token that a client presents when it connects to the endpoint.
+ *
+ * To create a mount session, the file system's lifecycle state must be `available`. For more information, see DescribeFileSystems.
+ *
+ * This operation requires permissions for the `elasticfilesystem:CreateMountSession` action.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,27 +69,29 @@ export interface CreateMountSessionCommandOutput extends CreateMountSessionRespo
  * @see {@link EFSClientResolvedConfig | config} for EFSClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>Returned if the request is malformed or contains an error such as an invalid
- *             parameter value or a missing required parameter.</p>
+ *
+ * Returned if the request is malformed or contains an error such as an invalid parameter value or a missing required parameter.
  *
  * @throws {@link FileSystemNotFound} (client fault)
- *  <p>Returned if the specified <code>FileSystemId</code> value doesn't exist in the
- *             requester's Amazon Web Services account.</p>
+ *
+ * Returned if the specified `FileSystemId` value doesn't exist in the requester's Amazon Web Services account.
  *
  * @throws {@link IncorrectFileSystemLifeCycleState} (client fault)
- *  <p>Returned if the file system's lifecycle state is not "available".</p>
+ *
+ * Returned if the file system's lifecycle state is not "available".
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>Returned if an error occurred on the server side.</p>
+ *
+ * Returned if an error occurred on the server side.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Returned when the <code>CreateAccessPoint</code> API action is called too quickly and
- *             the number of Access Points on the file system is nearing the
- *             <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit of 120</a>.</p>
+ *
+ * Returned when the `CreateAccessPoint` API action is called too quickly and the number of Access Points on the file system is nearing
+ * the [limit of 120](https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region).
  *
  * @throws {@link EFSServiceException}
- * <p>Base exception class for all service exceptions from EFS service.</p>
  *
+ * Base exception class for all service exceptions from EFS service.
  *
  * @public
  */

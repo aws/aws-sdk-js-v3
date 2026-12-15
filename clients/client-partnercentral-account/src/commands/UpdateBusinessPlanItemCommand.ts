@@ -23,7 +23,13 @@ export interface UpdateBusinessPlanItemCommandInput extends UpdateBusinessPlanIt
 export interface UpdateBusinessPlanItemCommandOutput extends UpdateBusinessPlanItemResponse, __MetadataBearer {}
 
 /**
- * <p>Updates an item in a business plan and returns the updated item. Only the fields that you provide change. <code>ContributesToItemIds</code> and <code>Keywords</code> are exceptions: a list that you provide replaces the current list. The plan must be in <code>DRAFT</code> or <code>ACTIVE</code> status, and you can't change the item's <code>Type</code>.</p> <p>You must provide <code>Name</code> in every update, even one that changes only the <code>Status</code>. To stop working on an item without deleting it, set its <code>Status</code> to <code>DROPPED</code>.</p>
+ * Updates an item in a business plan and returns the updated item. Only the fields that you provide change. `ContributesToItemIds` and
+ * `Keywords` are exceptions: a list that you provide replaces the current list. The plan must be in `DRAFT` or `ACTIVE` status, and you
+ * can't change the item's `Type`.
+ *
+ * You must provide `Name` in every update, even one that changes only the `Status`. To stop working on an item without deleting it, set
+ * its `Status` to `DROPPED`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -88,26 +94,34 @@ export interface UpdateBusinessPlanItemCommandOutput extends UpdateBusinessPlanI
  * @see {@link PartnerCentralAccountClientResolvedConfig | config} for PartnerCentralAccountClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
+ *
+ * The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request could not be completed due to a conflict with the current state of the resource. This typically occurs when trying to create a resource that already exists or modify a resource that has been changed by another process.</p>
+ *
+ * The request could not be completed due to a conflict with the current state of the resource. This typically occurs when trying to
+ * create a resource that already exists or modify a resource that has been changed by another process.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred while processing the request. This is typically a temporary condition and the request may be retried.</p>
+ *
+ * An internal server error occurred while processing the request. This is typically a temporary condition and the request may be retried.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource could not be found. This may occur when referencing a resource that does not exist or has been deleted.</p>
+ *
+ * The specified resource could not be found. This may occur when referencing a resource that does not exist or has been deleted.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled due to too many requests being sent in a short period of time. The client should implement exponential backoff and retry the request.</p>
+ *
+ * The request was throttled due to too many requests being sent in a short period of time. The client should implement exponential
+ * backoff and retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation. One or more input parameters are invalid, missing, or do not meet the required format or constraints.</p>
+ *
+ * The request failed validation. One or more input parameters are invalid, missing, or do not meet the required format or constraints.
  *
  * @throws {@link PartnerCentralAccountServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralAccount service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralAccount service.
  *
  * @example Update the status and detail of an activity
  * ```javascript

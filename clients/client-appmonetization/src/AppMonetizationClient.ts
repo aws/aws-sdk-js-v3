@@ -441,7 +441,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -481,7 +482,8 @@ export type AppMonetizationClientResolvedConfigType = __SmithyResolvedConfigurat
 /**
  * @public
  *
- *  The resolved configuration interface of AppMonetizationClient class. This is resolved and normalized from the {@link AppMonetizationClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AppMonetizationClient class. This is resolved and normalized from the
+ *  {@link AppMonetizationClientConfig | constructor configuration interface}.
  */
 export interface AppMonetizationClientResolvedConfig extends AppMonetizationClientResolvedConfigType {}
 
@@ -500,7 +502,8 @@ export class AppMonetizationClient extends __Client<
   AppMonetizationClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AppMonetizationClient class. This is resolved and normalized from the {@link AppMonetizationClientConfig | constructor configuration interface}.
+   * The resolved configuration of AppMonetizationClient class. This is resolved and normalized from the
+   * {@link AppMonetizationClientConfig | constructor configuration interface}.
    */
   readonly config: AppMonetizationClientResolvedConfig;
 

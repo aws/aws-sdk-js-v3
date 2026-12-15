@@ -26,7 +26,12 @@ export interface DescribeDataGroupRestoreWindowsCommandInput extends DescribeDat
 export interface DescribeDataGroupRestoreWindowsCommandOutput extends DescribeDataGroupRestoreWindowsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the times to which you can restore a data group.</p> <p>Specify <code>DataGroupIdentifier</code> to return the restore windows of a data group. To return only the restore window that contains a specific time, also specify <code>RestoreToTime</code>. Or specify <code>DBClusterAutomatedBackupsArn</code> and <code>RestoreToTime</code> to return the data groups that an automated backup contains at that time.</p>
+ * Returns the times to which you can restore a data group.
+ *
+ * Specify `DataGroupIdentifier` to return the restore windows of a data group. To return only the restore window that contains a specific
+ * time, also specify `RestoreToTime`. Or specify `DBClusterAutomatedBackupsArn` and `RestoreToTime` to return the data groups that an
+ * automated backup contains at that time.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,14 +77,17 @@ export interface DescribeDataGroupRestoreWindowsCommandOutput extends DescribeDa
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DataGroupRestoreWindowNotFoundFault} (client fault)
- *  <p>Amazon RDS didn't find a restore window for the specified data group or automated backup. If you specified <code>RestoreToTime</code>, no restore window contains that time.</p>
+ *
+ * Amazon RDS didn't find a restore window for the specified data group or automated backup. If you specified `RestoreToTime`, no restore
+ * window contains that time.
  *
  * @throws {@link DBClusterAutomatedBackupNotFoundFault} (client fault)
- *  <p>No automated backup for this DB cluster was found.</p>
+ *
+ * No automated backup for this DB cluster was found.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To describe the restore window of a data group
  * ```javascript

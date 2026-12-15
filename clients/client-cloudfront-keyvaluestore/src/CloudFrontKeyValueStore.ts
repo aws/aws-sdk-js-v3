@@ -159,7 +159,10 @@ export interface CloudFrontKeyValueStore {
 }
 
 /**
- * <p>You can use Amazon CloudFront KeyValueStore to view and update data in a key value store resource. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/kvs-with-functions.html">Using CloudFront KeyValueStore</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+ * You can use Amazon CloudFront KeyValueStore to view and update data in a key value store resource. For more information, see [Using
+ * CloudFront KeyValueStore](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/kvs-with-functions.html) in the *Amazon
+ * CloudFront Developer Guide*.
+ *
  * @public
  */
 export class CloudFrontKeyValueStore extends CloudFrontKeyValueStoreClient implements CloudFrontKeyValueStore {}

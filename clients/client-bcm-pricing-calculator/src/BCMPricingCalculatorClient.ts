@@ -429,7 +429,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -469,12 +470,20 @@ export type BCMPricingCalculatorClientResolvedConfigType = __SmithyResolvedConfi
 /**
  * @public
  *
- *  The resolved configuration interface of BCMPricingCalculatorClient class. This is resolved and normalized from the {@link BCMPricingCalculatorClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BCMPricingCalculatorClient class. This is resolved and normalized from the
+ *  {@link BCMPricingCalculatorClientConfig | constructor configuration interface}.
  */
 export interface BCMPricingCalculatorClientResolvedConfig extends BCMPricingCalculatorClientResolvedConfigType {}
 
 /**
- * <p> You can use the Pricing Calculator API to programmatically create estimates for your planned cloud use. You can model usage and commitments such as Savings Plans and Reserved Instances, and generate estimated costs using your discounts and benefit sharing preferences. </p> <p>The Pricing Calculator API provides the following endpoint:</p> <ul> <li> <p> <code>https://bcm-pricing-calculator.us-east-1.api.aws</code> </p> </li> </ul>
+ * You can use the Pricing Calculator API to programmatically create estimates for your planned cloud use. You can model usage and
+ * commitments such as Savings Plans and Reserved Instances, and generate estimated costs using your discounts and benefit sharing
+ * preferences.
+ *
+ * The Pricing Calculator API provides the following endpoint:
+ *
+ * - `https://bcm-pricing-calculator.us-east-1.api.aws`
+ *
  * @public
  */
 export class BCMPricingCalculatorClient extends __Client<
@@ -484,7 +493,8 @@ export class BCMPricingCalculatorClient extends __Client<
   BCMPricingCalculatorClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BCMPricingCalculatorClient class. This is resolved and normalized from the {@link BCMPricingCalculatorClientConfig | constructor configuration interface}.
+   * The resolved configuration of BCMPricingCalculatorClient class. This is resolved and normalized from the
+   * {@link BCMPricingCalculatorClientConfig | constructor configuration interface}.
    */
   readonly config: BCMPricingCalculatorClientResolvedConfig;
 

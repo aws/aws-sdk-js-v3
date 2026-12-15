@@ -23,7 +23,14 @@ export interface UpdateIntegrationCommandInput extends UpdateIntegrationInput {}
 export interface UpdateIntegrationCommandOutput extends UpdateIntegrationOutput, __MetadataBearer {}
 
 /**
- * <p>Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.</p> <p>The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.</p>
+ * Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified.
+ * The integration's name, provider type, and bucket remain fixed.
+ *
+ * The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies
+ * that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials
+ * atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still
+ * requires authorization and access validation.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -77,26 +84,32 @@ export interface UpdateIntegrationCommandOutput extends UpdateIntegrationOutput,
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+ *
+ * You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the state of the resource and try again.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An unexpected error occurred on the server. Try the request again.</p>
+ *
+ * An unexpected error occurred on the server. Try the request again.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+ *
+ * The resource you requested doesn't exist. Check the identifier and try again.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. Check the request parameters and try again.</p>
+ *
+ * The request isn't valid. Check the request parameters and try again.
  *
  * @throws {@link ContinuumServiceException}
- * <p>Base exception class for all service exceptions from Continuum service.</p>
  *
+ * Base exception class for all service exceptions from Continuum service.
  *
  * @public
  */

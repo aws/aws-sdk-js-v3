@@ -23,7 +23,11 @@ export interface ListModelMonitorExecutionsCommandInput extends ListModelMonitor
 export interface ListModelMonitorExecutionsCommandOutput extends ListModelMonitorExecutionsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use <code>NextToken</code>.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+ * Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use `NextToken`.
+ *
+ * > **Note:** This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not
+ * > recommended for production environments.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,8 +69,8 @@ export interface ListModelMonitorExecutionsCommandOutput extends ListModelMonito
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

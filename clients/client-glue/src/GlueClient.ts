@@ -1692,7 +1692,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -1732,13 +1733,16 @@ export type GlueClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpH
 /**
  * @public
  *
- *  The resolved configuration interface of GlueClient class. This is resolved and normalized from the {@link GlueClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of GlueClient class. This is resolved and normalized from the
+ *  {@link GlueClientConfig | constructor configuration interface}.
  */
 export interface GlueClientResolvedConfig extends GlueClientResolvedConfigType {}
 
 /**
- * <fullname>Glue</fullname>
- *          <p>Defines the public endpoint for the Glue service.</p>
+ * Glue
+ *
+ * Defines the public endpoint for the Glue service.
+ *
  * @public
  */
 export class GlueClient extends __Client<
@@ -1748,7 +1752,8 @@ export class GlueClient extends __Client<
   GlueClientResolvedConfig
 > {
   /**
-   * The resolved configuration of GlueClient class. This is resolved and normalized from the {@link GlueClientConfig | constructor configuration interface}.
+   * The resolved configuration of GlueClient class. This is resolved and normalized from the
+   * {@link GlueClientConfig | constructor configuration interface}.
    */
   readonly config: GlueClientResolvedConfig;
 

@@ -26,7 +26,8 @@ export interface CreateVirtualEdgeNetworkGatewayRouteTableCommandInput extends C
 export interface CreateVirtualEdgeNetworkGatewayRouteTableCommandOutput extends CreateVirtualEdgeNetworkGatewayRouteTableResult, __MetadataBearer {}
 
 /**
- * <p>Creates a route table for a virtual edge network gateway.</p>
+ * Creates a route table for a virtual edge network gateway.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -84,8 +85,8 @@ export interface CreateVirtualEdgeNetworkGatewayRouteTableCommandOutput extends 
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To create a virtual edge network gateway route table
  * ```javascript

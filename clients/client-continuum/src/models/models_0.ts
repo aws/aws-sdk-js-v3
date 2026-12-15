@@ -95,7 +95,8 @@ import type {
 } from "./enums";
 
 /**
- * <p>A software package implicated by a finding.</p>
+ * A software package implicated by a finding.
+ *
  * @public
  */
 export interface AffectedPackage {
@@ -118,7 +119,8 @@ export interface AffectedPackage {
   fixedInVersion?: string | undefined;
 
   /**
-   * <p>The package Manager.</p>
+   * The package Manager.
+   *
    * @public
    */
   packageManager?: string | undefined;
@@ -130,43 +132,50 @@ export interface AffectedPackage {
  */
 export interface AssociateCollectorInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the collector.</p>
+   * The Amazon Resource Name (ARN) of the collector.
+   *
    * @public
    */
   collectorArn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
+   * The Amazon Resource Name (ARN) of the collector Data Access Role.
+   *
    * @public
    */
   collectorDataAccessRoleArn: string | undefined;
 }
 
 /**
- * <p>The associated Collector.</p>
+ * The associated Collector.
+ *
  * @public
  */
 export interface AssociatedCollector {
   /**
-   * <p>The identifier of the collector.</p>
+   * The identifier of the collector.
+   *
    * @public
    */
   collectorId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the collector.</p>
+   * The Amazon Resource Name (ARN) of the collector.
+   *
    * @public
    */
   collectorArn: string | undefined;
@@ -178,242 +187,283 @@ export interface AssociatedCollector {
  */
 export interface AssociateCollectorOutput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The associated Collector.</p>
+   * The associated Collector.
+   *
    * @public
    */
   associatedCollector: AssociatedCollector | undefined;
 }
 
 /**
- * <p>A field that failed validation.</p>
+ * A field that failed validation.
+ *
  * @public
  */
 export interface ValidationExceptionField {
   /**
-   * <p>The path to the field that failed validation.</p>
+   * The path to the field that failed validation.
+   *
    * @public
    */
   path: string | undefined;
 
   /**
-   * <p>Why the field failed validation.</p>
+   * Why the field failed validation.
+   *
    * @public
    */
   message: string | undefined;
 }
 
 /**
- * <p>The associated Environment.</p>
+ * The associated Environment.
+ *
  * @public
  */
 export interface AssociatedEnvironment {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: EnvironmentStatus | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 }
 
 /**
- * <p>Input for deleting multiple pentests.</p>
+ * Input for deleting multiple pentests.
+ *
  * @public
  */
 export interface BatchDeletePentestsInput {
   /**
-   * <p>List of pentest IDs to delete.</p>
+   * List of pentest IDs to delete.
+   *
    * @public
    */
   pentestIds: string[] | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 }
 
 /**
- * <p>Authentication information used to access protected resources.</p>
+ * Authentication information used to access protected resources.
+ *
  * @public
  */
 export interface PentestAuthentication {
   /**
-   * <p>Provider type for the authentication credentials.</p>
+   * Provider type for the authentication credentials.
+   *
    * @public
    */
   providerType?: PentestAuthenticationProviderType | undefined;
 
   /**
-   * <p>Authentication credential value or reference.</p>
+   * Authentication credential value or reference.
+   *
    * @public
    */
   value?: string | undefined;
 }
 
 /**
- * <p>Represents an entity that interacts with the system during security testing.</p>
+ * Represents an entity that interacts with the system during security testing.
+ *
  * @public
  */
 export interface PentestActor {
   /**
-   * <p>Unique identifier for the actor (case-insensitive).</p>
+   * Unique identifier for the actor (case-insensitive).
+   *
    * @public
    */
   identifier?: string | undefined;
 
   /**
-   * <p>List of URIs accessible with the actor's credentials.</p>
+   * List of URIs accessible with the actor's credentials.
+   *
    * @public
    */
   uris?: string[] | undefined;
 
   /**
-   * <p>Authentication information used by the actor to access resources.</p>
+   * Authentication information used by the actor to access resources.
+   *
    * @public
    */
   authentication?: PentestAuthentication | undefined;
 
   /**
-   * <p>Additional description or details about the actor.</p>
+   * Additional description or details about the actor.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>Whether email-based MFA is enabled for this actor.</p>
+   * Whether email-based MFA is enabled for this actor.
+   *
    * @public
    */
   enableEmailMfa?: boolean | undefined;
 
   /**
-   * <p>Server-generated email address that receives this actor's MFA codes, by forwarding or by direct sign-up on the target application.</p>
+   * Server-generated email address that receives this actor's MFA codes, by forwarding or by direct sign-up on the target application.
+   *
    * @public
    */
   mfaForwardingAddress?: string | undefined;
 }
 
 /**
- * <p>Client certificate for mTLS authentication to target hosts.</p>
+ * Client certificate for mTLS authentication to target hosts.
+ *
  * @public
  */
 export interface PentestClientCertificate {
   /**
-   * <p>Customer-chosen name for this client certificate, used in error messages.</p>
+   * Customer-chosen name for this client certificate, used in error messages.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>Secrets Manager ARN containing the certificate and private key.</p>
+   * Secrets Manager ARN containing the certificate and private key.
+   *
    * @public
    */
   secretArn: string | undefined;
 
   /**
-   * <p>Origins (scheme + host + optional port) this certificate applies to. Paths are rejected. Matched to assets.endpoints by hostname. One cert per hostname.</p>
+   * Origins (scheme + host + optional port) this certificate applies to. Paths are rejected. Matched to assets.endpoints by hostname. One
+   * cert per hostname.
+   *
    * @public
    */
   origins: string[] | undefined;
 }
 
 /**
- * <p>Information about a document relevant to security testing.</p>
+ * Information about a document relevant to security testing.
+ *
  * @public
  */
 export interface PentestDocumentInfo {
   /**
-   * <p>S3 storage location of the document.</p>
+   * S3 storage location of the document.
+   *
    * @public
    */
   s3Location?: string | undefined;
 }
 
 /**
- * <p>Represents a web application endpoint to be tested.</p>
+ * Represents a web application endpoint to be tested.
+ *
  * @public
  */
 export interface PentestEndpoint {
   /**
-   * <p>URI of the endpoint to test.</p>
+   * URI of the endpoint to test.
+   *
    * @public
    */
   uri?: string | undefined;
 }
 
 /**
- * <p>Information about an integrated repository.</p>
+ * Information about an integrated repository.
+ *
  * @public
  */
 export interface PentestIntegratedRepository {
   /**
-   * <p>Integration identifier.</p>
+   * Integration identifier.
+   *
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * <p>External provider resource identifier, e.g., Github repository identifier.</p>
+   * External provider resource identifier, e.g., Github repository identifier.
+   *
    * @public
    */
   providerResourceId: string | undefined;
 
   /**
-   * <p>An optional override for the repository branch.</p>
+   * An optional override for the repository branch.
+   *
    * @public
    */
   branch?: string | undefined;
 }
 
 /**
- * <p>Information about a source code repository for static analysis.</p>
+ * Information about a source code repository for static analysis.
+ *
  * @public
  */
 export interface PentestSourceCodeRepository {
   /**
-   * <p>S3 storage location of the repository.</p>
+   * S3 storage location of the repository.
+   *
    * @public
    */
   s3Location?: string | undefined;
 }
 
 /**
- * <p>Source of a trusted CA certificate. Exactly one member must be set.</p>
+ * Source of a trusted CA certificate. Exactly one member must be set.
+ *
  * @public
  */
 export type PentestCaCertificateSource =
@@ -426,7 +476,8 @@ export type PentestCaCertificateSource =
  */
 export namespace PentestCaCertificateSource {
   /**
-   * <p>PEM-encoded X.509 certificate supplied inline.</p>
+   * PEM-encoded X.509 certificate supplied inline.
+   *
    * @public
    */
   export interface InlinePemMember {
@@ -436,7 +487,8 @@ export namespace PentestCaCertificateSource {
   }
 
   /**
-   * <p>S3 location URI string of a customer-staged certificate.</p>
+   * S3 location URI string of a customer-staged certificate.
+   *
    * @public
    */
   export interface S3LocationMember {
@@ -466,1669 +518,1954 @@ export namespace PentestCaCertificateSource {
 }
 
 /**
- * <p>Trust anchor used when validating a target endpoint's TLS certificate.</p>
+ * Trust anchor used when validating a target endpoint's TLS certificate.
+ *
  * @public
  */
 export interface PentestTrustedCaCertificate {
   /**
-   * <p>Where to read the certificate from.</p>
+   * Where to read the certificate from.
+   *
    * @public
    */
   source: PentestCaCertificateSource | undefined;
 }
 
 /**
- * <p>Collection of assets to be tested or used during a penetration test.</p>
+ * Collection of assets to be tested or used during a penetration test.
+ *
  * @public
  */
 export interface PentestAssets {
   /**
-   * <p>List of web application endpoints to test.</p>
+   * List of web application endpoints to test.
+   *
    * @public
    */
   endpoints?: PentestEndpoint[] | undefined;
 
   /**
-   * <p>List of actors that interact with the system.</p>
+   * List of actors that interact with the system.
+   *
    * @public
    */
   actors?: PentestActor[] | undefined;
 
   /**
-   * <p>List of documents providing context for testing.</p>
+   * List of documents providing context for testing.
+   *
    * @public
    */
   documents?: PentestDocumentInfo[] | undefined;
 
   /**
-   * <p>List of source code repositories for static analysis.</p>
+   * List of source code repositories for static analysis.
+   *
    * @public
    */
   sourceCode?: PentestSourceCodeRepository[] | undefined;
 
   /**
-   * <p>List of integrated code repositories.</p>
+   * List of integrated code repositories.
+   *
    * @public
    */
   integratedRepositories?: PentestIntegratedRepository[] | undefined;
 
   /**
-   * <p>Trust anchors for validating target endpoint TLS certificates, for endpoints served by a private/internal CA, an intermediate CA, or a self-signed certificate.</p>
+   * Trust anchors for validating target endpoint TLS certificates, for endpoints served by a private/internal CA, an intermediate CA, or a
+   * self-signed certificate.
+   *
    * @public
    */
   trustedCaCertificates?: PentestTrustedCaCertificate[] | undefined;
 
   /**
-   * <p>Client certificates for mTLS authentication to target hosts.</p>
+   * Client certificates for mTLS authentication to target hosts.
+   *
    * @public
    */
   clientCertificates?: PentestClientCertificate[] | undefined;
 }
 
 /**
- * <p>Reference to logs stored in CloudWatch.</p>
+ * Reference to logs stored in CloudWatch.
+ *
  * @public
  */
 export interface PentestCloudWatchLog {
   /**
-   * <p>Name of the CloudWatch log group.</p>
+   * Name of the CloudWatch log group.
+   *
    * @public
    */
   logGroup?: string | undefined;
 
   /**
-   * <p>Name of the CloudWatch log stream.</p>
+   * Name of the CloudWatch log stream.
+   *
    * @public
    */
   logStream?: string | undefined;
 }
 
 /**
- * <p>Custom headers to be set for network requests.</p>
+ * Custom headers to be set for network requests.
+ *
  * @public
  */
 export interface PentestCustomHeader {
   /**
-   * <p>Name of header to set value for.</p>
+   * Name of header to set value for.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Value to set for header.</p>
+   * Value to set for header.
+   *
    * @public
    */
   value?: string | undefined;
 }
 
 /**
- * <p>Network traffic filtering rules.</p>
+ * Network traffic filtering rules.
+ *
  * @public
  */
 export interface PentestNetworkTrafficRule {
   /**
-   * <p>Action to take when the rule matches.</p>
+   * Action to take when the rule matches.
+   *
    * @public
    */
   effect?: PentestNetworkTrafficRuleEffect | undefined;
 
   /**
-   * <p>Pattern to match against.</p>
+   * Pattern to match against.
+   *
    * @public
    */
   pattern?: string | undefined;
 
   /**
-   * <p>Type of network traffic rule.</p>
+   * Type of network traffic rule.
+   *
    * @public
    */
   networkTrafficRuleType?: PentestNetworkTrafficRuleType | undefined;
 }
 
 /**
- * <p>Configuration for network traffic filtering.</p>
+ * Configuration for network traffic filtering.
+ *
  * @public
  */
 export interface PentestNetworkTrafficConfig {
   /**
-   * <p>The list of network traffic rules that control which URLs are allowed or denied during testing.</p>
+   * The list of network traffic rules that control which URLs are allowed or denied during testing.
+   *
    * @public
    */
   rules?: PentestNetworkTrafficRule[] | undefined;
 
   /**
-   * <p>The list of custom HTTP headers to include in network traffic during testing.</p>
+   * The list of custom HTTP headers to include in network traffic during testing.
+   *
    * @public
    */
   customHeaders?: PentestCustomHeader[] | undefined;
 }
 
 /**
- * <p>Customer VPC configuration that the security testing environment accesses.</p>
+ * Customer VPC configuration that the security testing environment accesses.
+ *
  * @public
  */
 export interface PentestVpcConfig {
   /**
-   * <p>ARN of the customer VPC.</p>
+   * ARN of the customer VPC.
+   *
    * @public
    */
   vpcArn?: string | undefined;
 
   /**
-   * <p>List of security group ARNs in the customer VPC.</p>
+   * List of security group ARNs in the customer VPC.
+   *
    * @public
    */
   securityGroupArns?: string[] | undefined;
 
   /**
-   * <p>List of subnet ARNs in the customer VPC.</p>
+   * List of subnet ARNs in the customer VPC.
+   *
    * @public
    */
   subnetArns?: string[] | undefined;
 }
 
 /**
- * <p>Represents a penetration test configuration and execution details.</p>
+ * Represents a penetration test configuration and execution details.
+ *
  * @public
  */
 export interface Pentest {
   /**
-   * <p>Unique identifier for the pentest.</p>
+   * Unique identifier for the pentest.
+   *
    * @public
    */
   pentestId: string | undefined;
 
   /**
-   * <p>Title or name of the penetration test.</p>
+   * Title or name of the penetration test.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>Timestamp when the pentest was created.</p>
+   * Timestamp when the pentest was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the pentest was last updated.</p>
+   * Timestamp when the pentest was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Collection of assets to be tested or used during the penetration test.</p>
+   * Collection of assets to be tested or used during the penetration test.
+   *
    * @public
    */
   assets: PentestAssets | undefined;
 
   /**
-   * <p>A list of risk types excluded from the pentest execution.</p>
+   * A list of risk types excluded from the pentest execution.
+   *
    * @public
    */
   excludeRiskTypes?: PentestRiskType[] | undefined;
 
   /**
-   * <p>Service role ARN for accessing customer resources.</p>
+   * Service role ARN for accessing customer resources.
+   *
    * @public
    */
   serviceRole?: string | undefined;
 
   /**
-   * <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
+   * CloudWatch log group and stream prefix where pentest execution logs are stored.
+   *
    * @public
    */
   logConfig?: PentestCloudWatchLog | undefined;
 
   /**
-   * <p>VPC configuration that the security testing environment accesses.</p>
+   * VPC configuration that the security testing environment accesses.
+   *
    * @public
    */
   vpcConfig?: PentestVpcConfig | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Configuration for network traffic filtering.</p>
+   * Configuration for network traffic filtering.
+   *
    * @public
    */
   networkTrafficConfig?: PentestNetworkTrafficConfig | undefined;
 
   /**
-   * <p>Strategy for code remediation on findings.</p>
+   * Strategy for code remediation on findings.
+   *
    * @public
    */
   codeRemediationStrategy?: PentestCodeRemediationStrategy | undefined;
 
   /**
-   * <p>Strategy for threat modeling when the pentest runs.</p>
+   * Strategy for threat modeling when the pentest runs.
+   *
    * @public
    */
   threatModelingStrategy?: PentestThreatModelingStrategy | undefined;
 
   /**
-   * <p>Strategy for cleaning up resources after pentest job completion.</p>
+   * Strategy for cleaning up resources after pentest job completion.
+   *
    * @public
    */
   cleanUpStrategy?: PentestCleanUpStrategy | undefined;
 
   /**
-   * <p>List of managed skills to disable for this pentest.</p>
+   * List of managed skills to disable for this pentest.
+   *
    * @public
    */
   disableManagedSkills?: PentestSkillType[] | undefined;
 
   /**
-   * <p>Max billable hours for jobs created from this pentest.</p>
+   * Max billable hours for jobs created from this pentest.
+   *
    * @public
    */
   maxTaskHours?: number | undefined;
 }
 
 /**
- * <p>Information about a failed pentest deletion attempt.</p>
+ * Information about a failed pentest deletion attempt.
+ *
  * @public
  */
 export interface DeletePentestFailure {
   /**
-   * <p>Identifier of the pentest that failed to delete.</p>
+   * Identifier of the pentest that failed to delete.
+   *
    * @public
    */
   pentestId?: string | undefined;
 
   /**
-   * <p>Reason for the deletion failure.</p>
+   * Reason for the deletion failure.
+   *
    * @public
    */
   reason?: string | undefined;
 }
 
 /**
- * <p>Output for the BatchDeletePentests operation.</p>
+ * Output for the BatchDeletePentests operation.
+ *
  * @public
  */
 export interface BatchDeletePentestsOutput {
   /**
-   * <p>List of successfully deleted pentests.</p>
+   * List of successfully deleted pentests.
+   *
    * @public
    */
   deleted?: Pentest[] | undefined;
 
   /**
-   * <p>List of pentests that could not be deleted and the reasons for failure.</p>
+   * List of pentests that could not be deleted and the reasons for failure.
+   *
    * @public
    */
   failed?: DeletePentestFailure[] | undefined;
 }
 
 /**
- * <p>Input for BatchGetPentestFindings operation.</p>
+ * Input for BatchGetPentestFindings operation.
+ *
  * @public
  */
 export interface BatchGetPentestFindingsInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>List of finding IDs to retrieve.</p>
+   * List of finding IDs to retrieve.
+   *
    * @public
    */
   findingIds: string[] | undefined;
 }
 
 /**
- * <p>Code remediation details for a single repository.</p>
+ * Code remediation details for a single repository.
+ *
  * @public
  */
 export interface PentestCodeRemediationTaskDetails {
   /**
-   * <p>The name of an associated repository where the remediation was applied.</p>
+   * The name of an associated repository where the remediation was applied.
+   *
    * @public
    */
   repoName?: string | undefined;
 
   /**
-   * <p>The link to the code diff for the remediation.</p>
+   * The link to the code diff for the remediation.
+   *
    * @public
    */
   codeDiffLink?: string | undefined;
 
   /**
-   * <p>The link to the pull request created for the remediation.</p>
+   * The link to the pull request created for the remediation.
+   *
    * @public
    */
   pullRequestLink?: string | undefined;
 
   /**
-   * <p>Status of the code remediation job for this repository.</p>
+   * Status of the code remediation job for this repository.
+   *
    * @public
    */
   status?: PentestCodeRemediationJobStatus | undefined;
 
   /**
-   * <p>Code that classifies the code remediation job status.</p>
+   * Code that classifies the code remediation job status.
+   *
    * @public
    */
   statusCode?: string | undefined;
 
   /**
-   * <p>Reason for the code remediation job status.</p>
+   * Reason for the code remediation job status.
+   *
    * @public
    */
   statusReason?: string | undefined;
 }
 
 /**
- * <p>Code remediation task for a finding.</p>
+ * Code remediation task for a finding.
+ *
  * @public
  */
 export interface PentestCodeRemediationTask {
   /**
-   * <p>Code remediation task status.</p>
+   * Code remediation task status.
+   *
    * @public
    */
   status: PentestCodeRemediationTaskStatus | undefined;
 
   /**
-   * <p>Reason of the code remediation task status.</p>
+   * Reason of the code remediation task status.
+   *
    * @public
    */
   statusReason?: string | undefined;
 
   /**
-   * <p>Code remediation task details.</p>
+   * Code remediation task details.
+   *
    * @public
    */
   taskDetails?: PentestCodeRemediationTaskDetails[] | undefined;
 }
 
 /**
- * <p>Environment variable for a verification script.</p>
+ * Environment variable for a verification script.
+ *
  * @public
  */
 export interface PentestVerificationScriptEnvVar {
   /**
-   * <p>Environment variable name.</p>
+   * Environment variable name.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Environment variable value.</p>
+   * Environment variable value.
+   *
    * @public
    */
   value?: string | undefined;
 }
 
 /**
- * <p>Verification script metadata for reproducing a finding.</p>
+ * Verification script metadata for reproducing a finding.
+ *
  * @public
  */
 export interface PentestVerificationScript {
   /**
-   * <p>Type of script: python or bash.</p>
+   * Type of script: python or bash.
+   *
    * @public
    */
   scriptType?: string | undefined;
 
   /**
-   * <p>Script URL.</p>
+   * Script URL.
+   *
    * @public
    */
   scriptUrl?: string | undefined;
 
   /**
-   * <p>Instructions for running the script.</p>
+   * Instructions for running the script.
+   *
    * @public
    */
   instructions?: string | undefined;
 
   /**
-   * <p>Environment variables required to run the script (redacted values).</p>
+   * Environment variables required to run the script (redacted values).
+   *
    * @public
    */
   envVars?: PentestVerificationScriptEnvVar[] | undefined;
 }
 
 /**
- * <p>Represents a security vulnerability or issue discovered during testing.</p>
+ * Represents a security vulnerability or issue discovered during testing.
+ *
  * @public
  */
 export interface PentestFinding {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Unique identifier for the finding.</p>
+   * Unique identifier for the finding.
+   *
    * @public
    */
   findingId: string | undefined;
 
   /**
-   * <p>Identifier of the parent penetration test.</p>
+   * Identifier of the parent penetration test.
+   *
    * @public
    */
   pentestId?: string | undefined;
 
   /**
-   * <p>Identifier of the pentest job ID.</p>
+   * Identifier of the pentest job ID.
+   *
    * @public
    */
   pentestJobId?: string | undefined;
 
   /**
-   * <p>Identifier of the associated task.</p>
+   * Identifier of the associated task.
+   *
    * @public
    */
   taskId?: string | undefined;
 
   /**
-   * <p>Name or title of the finding.</p>
+   * Name or title of the finding.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Detailed description of the security vulnerability.</p>
+   * Detailed description of the security vulnerability.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>Current status of the finding.</p>
+   * Current status of the finding.
+   *
    * @public
    */
   status?: PentestFindingStatus | undefined;
 
   /**
-   * <p>Type of security risk identified.</p>
+   * Type of security risk identified.
+   *
    * @public
    */
   riskType?: string | undefined;
 
   /**
-   * <p>Severity level of the identified risk.</p>
+   * Severity level of the identified risk.
+   *
    * @public
    */
   riskLevel?: PentestRiskLevel | undefined;
 
   /**
-   * <p>Risk score associated with the finding.</p>
+   * Risk score associated with the finding.
+   *
    * @public
    */
   riskScore?: string | undefined;
 
   /**
-   * <p>Justification for the assigned risk score.</p>
+   * Justification for the assigned risk score.
+   *
    * @public
    */
   reasoning?: string | undefined;
 
   /**
-   * <p>Confidence level of the finding.</p>
+   * Confidence level of the finding.
+   *
    * @public
    */
   confidence?: PentestConfidenceLevel | undefined;
 
   /**
-   * <p>Proof-of-concept code demonstrating the vulnerability.</p>
+   * Proof-of-concept code demonstrating the vulnerability.
+   *
    * @public
    */
   attackScript?: string | undefined;
 
   /**
-   * <p>Code Remediation Task.</p>
+   * Code Remediation Task.
+   *
    * @public
    */
   codeRemediationTask?: PentestCodeRemediationTask | undefined;
 
   /**
-   * <p>Identifier of the task or agent that last updated this finding.</p>
+   * Identifier of the task or agent that last updated this finding.
+   *
    * @public
    */
   lastUpdatedBy?: string | undefined;
 
   /**
-   * <p>Timestamp when the finding was created.</p>
+   * Timestamp when the finding was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the finding was last updated.</p>
+   * Timestamp when the finding was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Suggested code changes to fix the vulnerability.</p>
+   * Suggested code changes to fix the vulnerability.
+   *
    * @public
    */
   remediationCode?: string | undefined;
 
   /**
-   * <p>Optional customer note for the finding.</p>
+   * Optional customer note for the finding.
+   *
    * @public
    */
   customerNote?: string | undefined;
 
   /**
-   * <p>Verification script metadata for reproducing the finding.</p>
+   * Verification script metadata for reproducing the finding.
+   *
    * @public
    */
   verificationScript?: PentestVerificationScript | undefined;
 
   /**
-   * <p>Sandbox validation status of the finding.</p>
+   * Sandbox validation status of the finding.
+   *
    * @public
    */
   validationStatus?: PentestFindingValidationStatus | undefined;
 
   /**
-   * <p>Summary of automatic adjustments applied to this finding based on learned preferences. Not yet set for pentest findings: the pentest runtime does not send it when it stores the finding.</p>
+   * Summary of automatic adjustments applied to this finding based on learned preferences. Not yet set for pentest findings: the pentest
+   * runtime does not send it when it stores the finding.
+   *
    * @public
    */
   alignmentRationale?: string | undefined;
 
   /**
-   * <p>Identifier of the original finding that this revalidation finding is linked to.</p>
+   * Identifier of the original finding that this revalidation finding is linked to.
+   *
    * @public
    */
   originalFindingId?: string | undefined;
 
   /**
-   * <p>Identifier of the revalidation jobs that retested this finding.</p>
+   * Identifier of the revalidation jobs that retested this finding.
+   *
    * @public
    */
   revalidationJobIds?: string[] | undefined;
 }
 
 /**
- * <p>Output for the BatchGetPentestFindings operation.</p>
+ * Output for the BatchGetPentestFindings operation.
+ *
  * @public
  */
 export interface BatchGetPentestFindingsOutput {
   /**
-   * <p>List of successfully retrieved findings.</p>
+   * List of successfully retrieved findings.
+   *
    * @public
    */
   findings?: PentestFinding[] | undefined;
 
   /**
-   * <p>List of finding IDs that could not be found.</p>
+   * List of finding IDs that could not be found.
+   *
    * @public
    */
   notFound?: string[] | undefined;
 }
 
 /**
- * <p>Input for BatchGetPentestJobs operation.</p>
+ * Input for BatchGetPentestJobs operation.
+ *
  * @public
  */
 export interface BatchGetPentestJobsInput {
   /**
-   * <p>List of pentest job IDs to retrieve.</p>
+   * List of pentest job IDs to retrieve.
+   *
    * @public
    */
   pentestJobIds: string[] | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 }
 
 /**
- * <p>Error information regarding the pentest job.</p>
+ * Error information regarding the pentest job.
+ *
  * @public
  */
 export interface PentestErrorInformation {
   /**
-   * <p>Pentest job failure error code.</p>
+   * Pentest job failure error code.
+   *
    * @public
    */
   code?: PentestErrorCode | undefined;
 
   /**
-   * <p>Pentest job failure error message.</p>
+   * Pentest job failure error message.
+   *
    * @public
    */
   message?: string | undefined;
 }
 
 /**
- * <p>Additional context about a pentest or task execution.</p>
+ * Additional context about a pentest or task execution.
+ *
  * @public
  */
 export interface PentestExecutionContext {
   /**
-   * <p>The category of context.</p>
+   * The category of context.
+   *
    * @public
    */
   contextType?: PentestContextType | undefined;
 
   /**
-   * <p>Context associated with a pentest or task execution.</p>
+   * Context associated with a pentest or task execution.
+   *
    * @public
    */
   context?: string | undefined;
 
   /**
-   * <p>Timestamp associated with a pentest or task execution.</p>
+   * Timestamp associated with a pentest or task execution.
+   *
    * @public
    */
   timestamp?: Date | undefined;
 }
 
 /**
- * <p>Represents a single step in pentest job execution.</p>
+ * Represents a single step in pentest job execution.
+ *
  * @public
  */
 export interface PentestStep {
   /**
-   * <p>Name of the execution step.</p>
+   * Name of the execution step.
+   *
    * @public
    */
   name?: PentestStepName | undefined;
 
   /**
-   * <p>Current status of the step.</p>
+   * Current status of the step.
+   *
    * @public
    */
   status?: PentestStepStatus | undefined;
 
   /**
-   * <p>Timestamp when the step was created.</p>
+   * Timestamp when the step was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the step was last updated.</p>
+   * Timestamp when the step was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 }
 
 /**
- * <p>Represents a pentest job.</p>
+ * Represents a pentest job.
+ *
  * @public
  */
 export interface PentestJob {
   /**
-   * <p>List of web application endpoints to test.</p>
+   * List of web application endpoints to test.
+   *
    * @public
    */
   endpoints?: PentestEndpoint[] | undefined;
 
   /**
-   * <p>List of actors that interact with the system.</p>
+   * List of actors that interact with the system.
+   *
    * @public
    */
   actors?: PentestActor[] | undefined;
 
   /**
-   * <p>List of documents providing context for testing.</p>
+   * List of documents providing context for testing.
+   *
    * @public
    */
   documents?: PentestDocumentInfo[] | undefined;
 
   /**
-   * <p>List of source code repositories for static analysis.</p>
+   * List of source code repositories for static analysis.
+   *
    * @public
    */
   sourceCode?: PentestSourceCodeRepository[] | undefined;
 
   /**
-   * <p>A list of execution context messages associated with the pentest job.</p>
+   * A list of execution context messages associated with the pentest job.
+   *
    * @public
    */
   executionContext?: PentestExecutionContext[] | undefined;
 
   /**
-   * <p>Trust anchors for validating target endpoint TLS certificates, for endpoints served by a private/internal CA, an intermediate CA, or a self-signed certificate.</p>
+   * Trust anchors for validating target endpoint TLS certificates, for endpoints served by a private/internal CA, an intermediate CA, or a
+   * self-signed certificate.
+   *
    * @public
    */
   trustedCaCertificates?: PentestTrustedCaCertificate[] | undefined;
 
   /**
-   * <p>Client certificates for mTLS authentication to target hosts.</p>
+   * Client certificates for mTLS authentication to target hosts.
+   *
    * @public
    */
   clientCertificates?: PentestClientCertificate[] | undefined;
 
   /**
-   * <p>List of execution steps for the pentest job.</p>
+   * List of execution steps for the pentest job.
+   *
    * @public
    */
   steps?: PentestStep[] | undefined;
 
   /**
-   * <p>Unique identifier of the pentest job.</p>
+   * Unique identifier of the pentest job.
+   *
    * @public
    */
   pentestJobId?: string | undefined;
 
   /**
-   * <p>Identifier of the parent penetration test.</p>
+   * Identifier of the parent penetration test.
+   *
    * @public
    */
   pentestId?: string | undefined;
 
   /**
-   * <p>Current status of the pentest job.</p>
+   * Current status of the pentest job.
+   *
    * @public
    */
   status?: PentestJobStatus | undefined;
 
   /**
-   * <p>Timestamp when the pentest job was created.</p>
+   * Timestamp when the pentest job was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the pentest job was last updated.</p>
+   * Timestamp when the pentest job was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Title or name of the penetration test.</p>
+   * Title or name of the penetration test.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>A list of risk types excluded from the pentest job.</p>
+   * A list of risk types excluded from the pentest job.
+   *
    * @public
    */
   excludeRiskTypes?: PentestRiskType[] | undefined;
 
   /**
-   * <p>Service role ARN for accessing customer resources.</p>
+   * Service role ARN for accessing customer resources.
+   *
    * @public
    */
   serviceRole?: string | undefined;
 
   /**
-   * <p>CloudWatch log group and stream prefix where pentest job logs are stored.</p>
+   * CloudWatch log group and stream prefix where pentest job logs are stored.
+   *
    * @public
    */
   logConfig?: PentestCloudWatchLog | undefined;
 
   /**
-   * <p>VPC configuration that the security testing environment accesses.</p>
+   * VPC configuration that the security testing environment accesses.
+   *
    * @public
    */
   vpcConfig?: PentestVpcConfig | undefined;
 
   /**
-   * <p>Configuration for network traffic filtering.</p>
+   * Configuration for network traffic filtering.
+   *
    * @public
    */
   networkTrafficConfig?: PentestNetworkTrafficConfig | undefined;
 
   /**
-   * <p>Overview or description of the pentest job.</p>
+   * Overview or description of the pentest job.
+   *
    * @public
    */
   overview?: string | undefined;
 
   /**
-   * <p>Error information regarding the pentest job.</p>
+   * Error information regarding the pentest job.
+   *
    * @public
    */
   errorInformation?: PentestErrorInformation | undefined;
 
   /**
-   * <p>List of integrated code repositories.</p>
+   * List of integrated code repositories.
+   *
    * @public
    */
   integratedRepositories?: PentestIntegratedRepository[] | undefined;
 
   /**
-   * <p>Strategy for code remediation on findings.</p>
+   * Strategy for code remediation on findings.
+   *
    * @public
    */
   codeRemediationStrategy?: PentestCodeRemediationStrategy | undefined;
 
   /**
-   * <p>Strategy for cleaning up resources after pentest job completion.</p>
+   * Strategy for cleaning up resources after pentest job completion.
+   *
    * @public
    */
   cleanUpStrategy?: PentestCleanUpStrategy | undefined;
 
   /**
-   * <p>Max billable hours for the pentest job.</p>
+   * Max billable hours for the pentest job.
+   *
    * @public
    */
   maxTaskHours?: number | undefined;
 
   /**
-   * <p>List of managed skills to disable for this pentest job.</p>
+   * List of managed skills to disable for this pentest job.
+   *
    * @public
    */
   disableManagedSkills?: PentestSkillType[] | undefined;
 
   /**
-   * <p>Type of pentest job execution (FULL or REVALIDATION). Defaults to FULL.</p>
+   * Type of pentest job execution (FULL or REVALIDATION). Defaults to FULL.
+   *
    * @public
    */
   jobType?: PentestJobType | undefined;
 
   /**
-   * <p>List of finding IDs to revalidate. Required when jobType is REVALIDATION.</p>
+   * List of finding IDs to revalidate. Required when jobType is REVALIDATION.
+   *
    * @public
    */
   selectedFindingIds?: string[] | undefined;
 
   /**
-   * <p>Identifier of the threat model run this pentest job triggered.</p>
+   * Identifier of the threat model run this pentest job triggered.
+   *
    * @public
    */
   pentestThreatModelRunId?: string | undefined;
 }
 
 /**
- * <p>Output for the BatchGetPentestJobs operation.</p>
+ * Output for the BatchGetPentestJobs operation.
+ *
  * @public
  */
 export interface BatchGetPentestJobsOutput {
   /**
-   * <p>List of successfully retrieved pentests jobs.</p>
+   * List of successfully retrieved pentests jobs.
+   *
    * @public
    */
   pentestJobs?: PentestJob[] | undefined;
 
   /**
-   * <p>List of pentest job IDs that could not be found.</p>
+   * List of pentest job IDs that could not be found.
+   *
    * @public
    */
   notFound?: string[] | undefined;
 }
 
 /**
- * <p>Input for retrieving multiple tasks by their IDs for a pentest job.</p>
+ * Input for retrieving multiple tasks by their IDs for a pentest job.
+ *
  * @public
  */
 export interface BatchGetPentestJobTasksInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>List of task IDs to retrieve.</p>
+   * List of task IDs to retrieve.
+   *
    * @public
    */
   taskIds: string[] | undefined;
 }
 
 /**
- * <p>Represents a category classification for tasks.</p>
+ * Represents a category classification for tasks.
+ *
  * @public
  */
 export interface PentestCategory {
   /**
-   * <p>Name of the category.</p>
+   * Name of the category.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Whether this is the primary category for the task.</p>
+   * Whether this is the primary category for the task.
+   *
    * @public
    */
   isPrimary?: boolean | undefined;
 }
 
 /**
- * <p>Location information for execution logs.</p>
+ * Location information for execution logs.
+ *
  * @public
  */
 export interface PentestLogLocation {
   /**
-   * <p>Type of log storage.</p>
+   * Type of log storage.
+   *
    * @public
    */
   logType?: PentestLogType | undefined;
 
   /**
-   * <p>CloudWatch log information if logs are stored in CloudWatch.</p>
+   * CloudWatch log information if logs are stored in CloudWatch.
+   *
    * @public
    */
   cloudWatchLog?: PentestCloudWatchLog | undefined;
 }
 
 /**
- * <p>Represents a specific security testing task within a penetration test.</p>
+ * Represents a specific security testing task within a penetration test.
+ *
  * @public
  */
 export interface PentestTask {
   /**
-   * <p>List of categories associated with this task.</p>
+   * List of categories associated with this task.
+   *
    * @public
    */
   categories?: PentestCategory[] | undefined;
 
   /**
-   * <p>Unique identifier for the task.</p>
+   * Unique identifier for the task.
+   *
    * @public
    */
   taskId: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId?: string | undefined;
 
   /**
-   * <p>Identifier of the parent penetration test.</p>
+   * Identifier of the parent penetration test.
+   *
    * @public
    */
   pentestId?: string | undefined;
 
   /**
-   * <p>Identifier of the pentest job that ran this task.</p>
+   * Identifier of the pentest job that ran this task.
+   *
    * @public
    */
   pentestJobId?: string | undefined;
 
   /**
-   * <p>Title or name of the task.</p>
+   * Title or name of the task.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>Detailed description of the task's purpose and scope.</p>
+   * Detailed description of the task's purpose and scope.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>Type of security risk this task is designed to test.</p>
+   * Type of security risk this task is designed to test.
+   *
    * @public
    */
   riskType?: PentestRiskType | undefined;
 
   /**
-   * <p>Timestamp when the task was created.</p>
+   * Timestamp when the task was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the task was last updated.</p>
+   * Timestamp when the task was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Current status of the task execution.</p>
+   * Current status of the task execution.
+   *
    * @public
    */
   executionStatus?: PentestTaskExecutionStatus | undefined;
 
   /**
-   * <p>Location of execution logs for auditing and review.</p>
+   * Location of execution logs for auditing and review.
+   *
    * @public
    */
   logsLocation?: PentestLogLocation | undefined;
 
   /**
-   * <p>Active work hours for the task.</p>
+   * Active work hours for the task.
+   *
    * @public
    */
   taskHours?: number | undefined;
 }
 
 /**
- * <p>Output for the BatchGetPentestJobTasks operation.</p>
+ * Output for the BatchGetPentestJobTasks operation.
+ *
  * @public
  */
 export interface BatchGetPentestJobTasksOutput {
   /**
-   * <p>List of successfully retrieved tasks.</p>
+   * List of successfully retrieved tasks.
+   *
    * @public
    */
   tasks?: PentestTask[] | undefined;
 
   /**
-   * <p>List of task IDs that could not be found.</p>
+   * List of task IDs that could not be found.
+   *
    * @public
    */
   notFound?: string[] | undefined;
 }
 
 /**
- * <p>Input for retrieving multiple pentests by their IDs.</p>
+ * Input for retrieving multiple pentests by their IDs.
+ *
  * @public
  */
 export interface BatchGetPentestsInput {
   /**
-   * <p>List of pentest IDs to retrieve.</p>
+   * List of pentest IDs to retrieve.
+   *
    * @public
    */
   pentestIds: string[] | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 }
 
 /**
- * <p>Output for the BatchGetPentests operation.</p>
+ * Output for the BatchGetPentests operation.
+ *
  * @public
  */
 export interface BatchGetPentestsOutput {
   /**
-   * <p>List of successfully retrieved pentests.</p>
+   * List of successfully retrieved pentests.
+   *
    * @public
    */
   pentests?: Pentest[] | undefined;
 
   /**
-   * <p>List of pentest IDs that could not be found.</p>
+   * List of pentest IDs that could not be found.
+   *
    * @public
    */
   notFound?: string[] | undefined;
 }
 
 /**
- * <p>Input for batch getting pentest threat model runs.</p>
+ * Input for batch getting pentest threat model runs.
+ *
  * @public
  */
 export interface BatchGetPentestThreatModelRunsInput {
   /**
-   * <p>The list of pentest threat model run identifiers to retrieve.</p>
+   * The list of pentest threat model run identifiers to retrieve.
+   *
    * @public
    */
   pentestThreatModelRunIds: string[] | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 }
 
 /**
- * <p>A pentest threat model run, which identifies the threats to the application under test.</p>
+ * A pentest threat model run, which identifies the threats to the application under test.
+ *
  * @public
  */
 export interface PentestThreatModelRun {
   /**
-   * <p>The unique identifier of the pentest threat model run.</p>
+   * The unique identifier of the pentest threat model run.
+   *
    * @public
    */
   pentestThreatModelRunId?: string | undefined;
 
   /**
-   * <p>The unique identifier of the pentest that the threat model run belongs to.</p>
+   * The unique identifier of the pentest that the threat model run belongs to.
+   *
    * @public
    */
   pentestId?: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment the threat model run is in.</p>
+   * ID of the Continuum Environment the threat model run is in.
+   *
    * @public
    */
   environmentId?: string | undefined;
 
   /**
-   * <p>The title of the pentest threat model run.</p>
+   * The title of the pentest threat model run.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The status of the pentest threat model run.</p>
+   * The status of the pentest threat model run.
+   *
    * @public
    */
   status?: PentestJobStatus | undefined;
 
   /**
-   * <p>The date and time the pentest threat model run was created, in UTC format.</p>
+   * The date and time the pentest threat model run was created, in UTC format.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The date and time the pentest threat model run was last updated, in UTC format.</p>
+   * The date and time the pentest threat model run was last updated, in UTC format.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>The date and time the pentest threat model run execution started, in UTC format.</p>
+   * The date and time the pentest threat model run execution started, in UTC format.
+   *
    * @public
    */
   executionStartTime?: Date | undefined;
 
   /**
-   * <p>The date and time the pentest threat model run execution ended, in UTC format.</p>
+   * The date and time the pentest threat model run execution ended, in UTC format.
+   *
    * @public
    */
   executionEndTime?: Date | undefined;
 
   /**
-   * <p>List of source code repositories for threat modeling.</p>
+   * List of source code repositories for threat modeling.
+   *
    * @public
    */
   sourceCode?: PentestSourceCodeRepository[] | undefined;
 
   /**
-   * <p>List of integrated code repositories for threat modeling.</p>
+   * List of integrated code repositories for threat modeling.
+   *
    * @public
    */
   integratedRepositories?: PentestIntegratedRepository[] | undefined;
 
   /**
-   * <p>List of documents used for threat modeling.</p>
+   * List of documents used for threat modeling.
+   *
    * @public
    */
   documents?: PentestDocumentInfo[] | undefined;
 
   /**
-   * <p>Details of why the pentest threat model run ended without completing.</p>
+   * Details of why the pentest threat model run ended without completing.
+   *
    * @public
    */
   errorInformation?: PentestErrorInformation | undefined;
 
   /**
-   * <p>System overview generated during threat modeling.</p>
+   * System overview generated during threat modeling.
+   *
    * @public
    */
   systemOverview?: string | undefined;
 }
 
 /**
- * <p>Output for batch getting pentest threat model runs.</p>
+ * Output for batch getting pentest threat model runs.
+ *
  * @public
  */
 export interface BatchGetPentestThreatModelRunsOutput {
   /**
-   * <p>The list of pentest threat model runs that were found.</p>
+   * The list of pentest threat model runs that were found.
+   *
    * @public
    */
   pentestThreatModelRuns: PentestThreatModelRun[] | undefined;
 
   /**
-   * <p>The list of pentest threat model run identifiers that were not found.</p>
+   * The list of pentest threat model run identifiers that were not found.
+   *
    * @public
    */
   notFound?: string[] | undefined;
 }
 
 /**
- * <p>Input for batch getting threats.</p>
+ * Input for batch getting threats.
+ *
  * @public
  */
 export interface BatchGetPentestThreatsInput {
   /**
-   * <p>List of threat IDs to retrieve.</p>
+   * List of threat IDs to retrieve.
+   *
    * @public
    */
   threatIds: string[] | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 }
 
 /**
- * <p>The data flow diagram element that a threat is anchored to.</p>
+ * The data flow diagram element that a threat is anchored to.
+ *
  * @public
  */
 export interface PentestThreatAnchorShape {
   /**
-   * <p>The kind of data flow diagram element.</p>
+   * The kind of data flow diagram element.
+   *
    * @public
    */
   kind?: string | undefined;
 
   /**
-   * <p>The identifier of the data flow diagram element.</p>
+   * The identifier of the data flow diagram element.
+   *
    * @public
    */
   id?: string | undefined;
 }
 
 /**
- * <p>A source code file that supports a threat.</p>
+ * A source code file that supports a threat.
+ *
  * @public
  */
 export interface PentestThreatEvidenceShape {
   /**
-   * <p>The package identifier containing the evidence file.</p>
+   * The package identifier containing the evidence file.
+   *
    * @public
    */
   packageId?: string | undefined;
 
   /**
-   * <p>A short statement citing the files that support the threat.</p>
+   * A short statement citing the files that support the threat.
+   *
    * @public
    */
   path?: string | undefined;
 }
 
 /**
- * <p>A threat identified by a pentest threat model run.</p>
+ * A threat identified by a pentest threat model run.
+ *
  * @public
  */
 export interface PentestThreat {
   /**
-   * <p>The unique identifier of the threat.</p>
+   * The unique identifier of the threat.
+   *
    * @public
    */
   threatId?: string | undefined;
 
   /**
-   * <p>The unique identifier of the pentest threat model run that produced the threat.</p>
+   * The unique identifier of the pentest threat model run that produced the threat.
+   *
    * @public
    */
   pentestThreatModelRunId?: string | undefined;
 
   /**
-   * <p>A short title summarizing the threat.</p>
+   * A short title summarizing the threat.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The natural-language threat statement.</p>
+   * The natural-language threat statement.
+   *
    * @public
    */
   statement?: string | undefined;
 
   /**
-   * <p>The severity of the threat.</p>
+   * The severity of the threat.
+   *
    * @public
    */
   severity?: PentestThreatSeverity | undefined;
 
   /**
-   * <p>The status of the threat.</p>
+   * The status of the threat.
+   *
    * @public
    */
   status?: PentestThreatStatus | undefined;
 
   /**
-   * <p>The actor or origin of the threat.</p>
+   * The actor or origin of the threat.
+   *
    * @public
    */
   threatSource?: string | undefined;
 
   /**
-   * <p>The conditions required for the threat to be exploitable.</p>
+   * The conditions required for the threat to be exploitable.
+   *
    * @public
    */
   prerequisites?: string | undefined;
 
   /**
-   * <p>What the threat source can do.</p>
+   * What the threat source can do.
+   *
    * @public
    */
   threatAction?: string | undefined;
 
   /**
-   * <p>The direct consequence of the threat action.</p>
+   * The direct consequence of the threat action.
+   *
    * @public
    */
   threatImpact?: string | undefined;
 
   /**
-   * <p>The specific assets affected by the threat.</p>
+   * The specific assets affected by the threat.
+   *
    * @public
    */
   impactedAssets?: string[] | undefined;
 
   /**
-   * <p>The data flow diagram element this threat is anchored to.</p>
+   * The data flow diagram element this threat is anchored to.
+   *
    * @public
    */
   anchor?: PentestThreatAnchorShape | undefined;
 
   /**
-   * <p>The source code files supporting the threat.</p>
+   * The source code files supporting the threat.
+   *
    * @public
    */
   evidence?: PentestThreatEvidenceShape[] | undefined;
 
   /**
-   * <p>The STRIDE categories applicable to this threat.</p>
+   * The STRIDE categories applicable to this threat.
+   *
    * @public
    */
   stride?: StrideCategory[] | undefined;
 
   /**
-   * <p>The recommended mitigation guidance for this threat.</p>
+   * The recommended mitigation guidance for this threat.
+   *
    * @public
    */
   recommendation?: string | undefined;
 
   /**
-   * <p>Whether a customer or the service created the threat.</p>
+   * Whether a customer or the service created the threat.
+   *
    * @public
    */
   createdBy?: PentestThreatActor | undefined;
 
   /**
-   * <p>The date and time the threat was created, in UTC format.</p>
+   * The date and time the threat was created, in UTC format.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The date and time the threat was last updated, in UTC format.</p>
+   * The date and time the threat was last updated, in UTC format.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 }
 
 /**
- * <p>Output for batch getting threats.</p>
+ * Output for batch getting threats.
+ *
  * @public
  */
 export interface BatchGetPentestThreatsOutput {
   /**
-   * <p>The list of threats that were found.</p>
+   * The list of threats that were found.
+   *
    * @public
    */
   threats: PentestThreat[] | undefined;
 
   /**
-   * <p>The list of threat identifiers that were not found.</p>
+   * The list of threat identifiers that were not found.
+   *
    * @public
    */
   notFound?: string[] | undefined;
 }
 
 /**
- * <p>Input for batch retrieving target domains.</p>
+ * Input for batch retrieving target domains.
+ *
  * @public
  */
 export interface BatchGetTargetDomainsInput {
   /**
-   * <p>List of target domain IDs to retrieve.</p>
+   * List of target domain IDs to retrieve.
+   *
    * @public
    */
   targetDomainIds: string[] | undefined;
 }
 
 /**
- * <p>Represents dns txt verification details.</p>
+ * Represents dns txt verification details.
+ *
  * @public
  */
 export interface TargetDomainDnsVerification {
   /**
-   * <p>Token used to verify domain ownership.</p>
+   * Token used to verify domain ownership.
+   *
    * @public
    */
   token?: string | undefined;
 
   /**
-   * <p>Record name to be added in DNS for target domain.</p>
+   * Record name to be added in DNS for target domain.
+   *
    * @public
    */
   dnsRecordName?: string | undefined;
 
   /**
-   * <p>Type of record to be added in DNS for target domain.</p>
+   * Type of record to be added in DNS for target domain.
+   *
    * @public
    */
   dnsRecordType?: TargetDomainDnsRecordType | undefined;
 }
 
 /**
- * <p>Represents http route verification details.</p>
+ * Represents http route verification details.
+ *
  * @public
  */
 export interface TargetDomainHttpVerification {
   /**
-   * <p>Token used to verify domain ownership.</p>
+   * Token used to verify domain ownership.
+   *
    * @public
    */
   token?: string | undefined;
 
   /**
-   * <p>Route path where verification token should be placed.</p>
+   * Route path where verification token should be placed.
+   *
    * @public
    */
   routePath?: string | undefined;
 }
 
 /**
- * <p>Verification details to verify registered target domain.</p>
+ * Verification details to verify registered target domain.
+ *
  * @public
  */
 export interface TargetDomainVerificationDetails {
   /**
-   * <p>Type of domain ownership verification method.</p>
+   * Type of domain ownership verification method.
+   *
    * @public
    */
   method?: DomainVerificationMethod | undefined;
 
   /**
-   * <p>Represents dns txt verification details.</p>
+   * Represents dns txt verification details.
+   *
    * @public
    */
   dnsTxt?: TargetDomainDnsVerification | undefined;
 
   /**
-   * <p>Represents http route verification details.</p>
+   * Represents http route verification details.
+   *
    * @public
    */
   httpRoute?: TargetDomainHttpVerification | undefined;
 }
 
 /**
- * <p>Represents an target domain.</p>
+ * Represents an target domain.
+ *
  * @public
  */
 export interface TargetDomain {
   /**
-   * <p>Unique identifier of the target domain.</p>
+   * Unique identifier of the target domain.
+   *
    * @public
    */
   targetDomainId: string | undefined;
 
   /**
-   * <p>Name of the registered target domain.</p>
+   * Name of the registered target domain.
+   *
    * @public
    */
   domainName: string | undefined;
 
   /**
-   * <p>Timestamp when the target domain was registered.</p>
+   * Timestamp when the target domain was registered.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the target domain was last successfully verified.</p>
+   * Timestamp when the target domain was last successfully verified.
+   *
    * @public
    */
   verifiedAt?: Date | undefined;
 
   /**
-   * <p>Current verification status of the registered target domain.</p>
+   * Current verification status of the registered target domain.
+   *
    * @public
    */
   verificationStatus?: TargetDomainStatus | undefined;
 
   /**
-   * <p>Reason for the current target domain verification status.</p>
+   * Reason for the current target domain verification status.
+   *
    * @public
    */
   verificationStatusReason?: string | undefined;
 
   /**
-   * <p>Verification details to verify registered target domain.</p>
+   * Verification details to verify registered target domain.
+   *
    * @public
    */
   verificationDetails?: TargetDomainVerificationDetails | undefined;
 }
 
 /**
- * <p>Output for the BatchGetTargetDomains operation.</p>
+ * Output for the BatchGetTargetDomains operation.
+ *
  * @public
  */
 export interface BatchGetTargetDomainsOutput {
   /**
-   * <p>List of retrieved target domains.</p>
+   * List of retrieved target domains.
+   *
    * @public
    */
   targetDomains?: TargetDomain[] | undefined;
 
   /**
-   * <p>List of target domain IDs that could not be found.</p>
+   * List of target domain IDs that could not be found.
+   *
    * @public
    */
   notFound?: string[] | undefined;
 }
 
 /**
- * <p>Collector data access configuration returned for an environment.</p>
+ * Collector data access configuration returned for an environment.
+ *
  * @public
  */
 export interface CollectorDetails {
   /**
-   * <p>The Amazon Resource Name (ARN) of the collector Data Access Role.</p>
+   * The Amazon Resource Name (ARN) of the collector Data Access Role.
+   *
    * @public
    */
   collectorDataAccessRoleArn?: string | undefined;
 }
 
 /**
- * <p>Per-scan cap on new issues. When a scan produces more pursued findings than the cap, Continuum starts issues for the highest-ranked findings (severity, then CVSS base score) after the scan completes, and records the rest as NOT_PURSUED with notPursuedReason ISSUE_BUDGET. Like scan-produced findings not pursued because of the focus mode, those findings are retained by the service but are not returned by GetCodeFinding or ListCodeFindings. The cap applies only to findings a scan produces, never to findings submitted with CreateCodeFinding. 0 removes the cap. The cap in force when a scan starts applies to that scan; a change takes effect at the next scan.</p>
+ * Per-scan cap on new issues. When a scan produces more pursued findings than the cap, Continuum starts issues for the highest-ranked
+ * findings (severity, then CVSS base score) after the scan completes, and records the rest as NOT_PURSUED with notPursuedReason
+ * ISSUE_BUDGET. Like scan-produced findings not pursued because of the focus mode, those findings are retained by the service but are not
+ * returned by GetCodeFinding or ListCodeFindings. The cap applies only to findings a scan produces, never to findings submitted with
+ * CreateCodeFinding. 0 removes the cap. The cap in force when a scan starts applies to that scan; a change takes effect at the next scan.
+ *
  * @public
  */
 export interface IssueBudget {
   /**
-   * <p>Maximum new issues per scan, 1 to 1000. 0 removes the cap.</p>
+   * Maximum new issues per scan, 1 to 1000. 0 removes the cap.
+   *
    * @public
    */
   maxIssuesPerScan: number | undefined;
 }
 
 /**
- * <p>Network policy for agent execution.</p>
+ * Network policy for agent execution.
+ *
  * @public
  */
 export interface EnvironmentNetworkConfiguration {
   /**
-   * <p>The allowed Domains.</p>
+   * The allowed Domains.
+   *
    * @public
    */
   allowedDomains?: string[] | undefined;
 }
 
 /**
- * <p>Environment-level operating policy.</p>
+ * Environment-level operating policy.
+ *
  * @public
  */
 export interface EnvironmentConfiguration {
   /**
-   * <p>Network policy for agent execution.</p>
+   * Network policy for agent execution.
+   *
    * @public
    */
   network?: EnvironmentNetworkConfiguration | undefined;
 
   /**
-   * <p>The scan Frequency.</p>
+   * The scan Frequency.
+   *
    * @public
    */
   scanFrequency?: string | undefined;
 
   /**
-   * <p>The patch Creation Policy.</p>
+   * The patch Creation Policy.
+   *
    * @public
    */
   patchCreationPolicy?: PatchCreationPolicy | undefined;
 
   /**
-   * <p>Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE.</p>
+   * Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE.
+   *
    * @public
    */
   focusMode?: FocusMode | undefined;
 
   /**
-   * <p>Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.</p>
+   * Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.
+   *
    * @public
    */
   issueBudget?: IssueBudget | undefined;
 }
 
 /**
- * <p>The code Scan Summary.</p>
+ * The code Scan Summary.
+ *
  * @public
  */
 export interface CodeScanSummary {
   /**
-   * <p>The identifier of the scan Run.</p>
+   * The identifier of the scan Run.
+   *
    * @public
    */
   scanRunId: string | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: ScanStatus | undefined;
 
   /**
-   * <p>The origin.</p>
+   * The origin.
+   *
    * @public
    */
   origin: ScanOrigin | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The completed At.</p>
+   * The completed At.
+   *
    * @public
    */
   completedAt?: Date | undefined;
 
   /**
-   * <p>The failure Message.</p>
+   * The failure Message.
+   *
    * @public
    */
   failureMessage?: string | undefined;
 
   /**
-   * <p>The failure Stage.</p>
+   * The failure Stage.
+   *
    * @public
    */
   failureStage?: ScanFailureStage | undefined;
 }
 
 /**
- * <p>One repository selected from a previously-created integration.</p>
+ * One repository selected from a previously-created integration.
+ *
  * @public
  */
 export interface EnvironmentRepositorySource {
@@ -2139,20 +2476,23 @@ export interface EnvironmentRepositorySource {
   integrationId: string | undefined;
 
   /**
-   * <p>The repository.</p>
+   * The repository.
+   *
    * @public
    */
   repository: string | undefined;
 
   /**
-   * <p>The default Branch.</p>
+   * The default Branch.
+   *
    * @public
    */
   defaultBranch?: string | undefined;
 }
 
 /**
- * <p>An S3 source for one environment, backed by a previously-created S3 integration.</p>
+ * An S3 source for one environment, backed by a previously-created S3 integration.
+ *
  * @public
  */
 export interface EnvironmentS3IntegrationSource {
@@ -2164,61 +2504,71 @@ export interface EnvironmentS3IntegrationSource {
   integrationId: string | undefined;
 
   /**
-   * <p>The code Prefix.</p>
+   * The code Prefix.
+   *
    * @public
    */
   codePrefix?: string | undefined;
 
   /**
-   * <p>The context Prefix.</p>
+   * The context Prefix.
+   *
    * @public
    */
   contextPrefix?: string | undefined;
 }
 
 /**
- * <p>GA source configuration for code and customer-authored context.</p>
+ * GA source configuration for code and customer-authored context.
+ *
  * @public
  */
 export interface EnvironmentSourceConfiguration {
   /**
-   * <p>The s3 Sources.</p>
+   * The s3 Sources.
+   *
    * @public
    */
   s3Sources?: EnvironmentS3IntegrationSource[] | undefined;
 
   /**
-   * <p>The repository Sources.</p>
+   * The repository Sources.
+   *
    * @public
    */
   repositorySources?: EnvironmentRepositorySource[] | undefined;
 }
 
 /**
- * <p>The code Configuration Details.</p>
+ * The code Configuration Details.
+ *
  * @public
  */
 export interface CodeConfigurationDetails {
   /**
-   * <p>Collector data access configuration returned for an environment.</p>
+   * Collector data access configuration returned for an environment.
+   *
    * @public
    */
   collectorDetails?: CollectorDetails | undefined;
 
   /**
-   * <p>GA source configuration for code and customer-authored context.</p>
+   * GA source configuration for code and customer-authored context.
+   *
    * @public
    */
   sourceConfiguration?: EnvironmentSourceConfiguration | undefined;
 
   /**
-   * <p>Environment-level operating policy.</p>
+   * Environment-level operating policy.
+   *
    * @public
    */
   environmentConfiguration?: EnvironmentConfiguration | undefined;
 
   /**
-   * <p>The latest Scan.</p>
+   * The latest Scan.
+   *
    * @public
    */
   latestScan?: CodeScanSummary | undefined;
@@ -2230,19 +2580,22 @@ export interface CodeConfigurationDetails {
  */
 export interface CreateCodeFindingInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The ocsf Document.</p>
+   * The ocsf Document.
+   *
    * @public
    */
   ocsfDocument: __DocumentType | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -2254,31 +2607,38 @@ export interface CreateCodeFindingInput {
  */
 export interface CreateCodeFindingOutput {
   /**
-   * <p>The identifier of the finding.</p>
+   * The identifier of the finding.
+   *
    * @public
    */
   findingId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the finding.</p>
+   * The Amazon Resource Name (ARN) of the finding.
+   *
    * @public
    */
   findingArn: string | undefined;
 
   /**
-   * <p>The title.</p>
+   * The title.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+   * The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a
+   * CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the
+   * finding's own status does not change after that.
+   *
    * @public
    */
   status: FindingStatus | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -2290,343 +2650,402 @@ export interface CreateCodeFindingOutput {
  */
 export interface GetCodeFindingInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The identifier of the finding.</p>
+   * The identifier of the finding.
+   *
    * @public
    */
   findingId: string | undefined;
 }
 
 /**
- * <p>One compliance check behind a posture finding.</p>
+ * One compliance check behind a posture finding.
+ *
  * @public
  */
 export interface FindingComplianceCheck {
   /**
-   * <p>The identifier of the uid.</p>
+   * The identifier of the uid.
+   *
    * @public
    */
   uid?: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>The description.</p>
+   * The description.
+   *
    * @public
    */
   description?: string | undefined;
 }
 
 /**
- * <p>The compliance posture a finding reports, for the Application Security Posture Finding class. Absent for a vulnerability finding.</p>
+ * The compliance posture a finding reports, for the Application Security Posture Finding class. Absent for a vulnerability finding.
+ *
  * @public
  */
 export interface FindingPosture {
   /**
-   * <p>The application.</p>
+   * The application.
+   *
    * @public
    */
   application?: string | undefined;
 
   /**
-   * <p>The identifier of the application Uid.</p>
+   * The identifier of the application Uid.
+   *
    * @public
    */
   applicationUid?: string | undefined;
 
   /**
-   * <p>The application Version.</p>
+   * The application Version.
+   *
    * @public
    */
   applicationVersion?: string | undefined;
 
   /**
-   * <p>The control.</p>
+   * The control.
+   *
    * @public
    */
   control?: string | undefined;
 
   /**
-   * <p>The description.</p>
+   * The description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The standards.</p>
+   * The standards.
+   *
    * @public
    */
   standards?: string[] | undefined;
 
   /**
-   * <p>The requirements.</p>
+   * The requirements.
+   *
    * @public
    */
   requirements?: string[] | undefined;
 
   /**
-   * <p>The checks.</p>
+   * The checks.
+   *
    * @public
    */
   checks?: FindingComplianceCheck[] | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status?: string | undefined;
 
   /**
-   * <p>The identifier of the status.</p>
+   * The identifier of the status.
+   *
    * @public
    */
   statusId?: number | undefined;
 
   /**
-   * <p>The remediation.</p>
+   * The remediation.
+   *
    * @public
    */
   remediation?: string | undefined;
 
   /**
-   * <p>The remediation References.</p>
+   * The remediation References.
+   *
    * @public
    */
   remediationReferences?: string[] | undefined;
 }
 
 /**
- * <p>A cloud or application resource a finding concerns.</p>
+ * A cloud or application resource a finding concerns.
+ *
  * @public
  */
 export interface FindingResource {
   /**
-   * <p>The identifier of the uid.</p>
+   * The identifier of the uid.
+   *
    * @public
    */
   uid?: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>The type.</p>
+   * The type.
+   *
    * @public
    */
   type?: string | undefined;
 
   /**
-   * <p>The region.</p>
+   * The region.
+   *
    * @public
    */
   region?: string | undefined;
 }
 
 /**
- * <p>A code citation supporting a validation verdict.</p>
+ * A code citation supporting a validation verdict.
+ *
  * @public
  */
 export interface FindingEvidence {
   /**
-   * <p>The file.</p>
+   * The file.
+   *
    * @public
    */
   file?: string | undefined;
 
   /**
-   * <p>The line.</p>
+   * The line.
+   *
    * @public
    */
   line?: number | undefined;
 
   /**
-   * <p>The snippet.</p>
+   * The snippet.
+   *
    * @public
    */
   snippet?: string | undefined;
 }
 
 /**
- * <p>A validator's assessment of a finding. Present only when validation actually ran — absent for finding types that are ingested untested, rather than reporting a verdict Continuum did not reach.</p>
+ * A validator's assessment of a finding. Present only when validation actually ran — absent for finding types that are ingested untested,
+ * rather than reporting a verdict Continuum did not reach.
+ *
  * @public
  */
 export interface FindingValidation {
   /**
-   * <p>A validator's conclusion about whether a finding is real.</p>
+   * A validator's conclusion about whether a finding is real.
+   *
    * @public
    */
   verdict: FindingVerdict | undefined;
 
   /**
-   * <p>Why a validator rejected a finding. NONE accompanies a true positive.</p>
+   * Why a validator rejected a finding. NONE accompanies a true positive.
+   *
    * @public
    */
   blockingReason?: FindingBlockingReason | undefined;
 
   /**
-   * <p>The confidence.</p>
+   * The confidence.
+   *
    * @public
    */
   confidence?: number | undefined;
 
   /**
-   * <p>The rationale.</p>
+   * The rationale.
+   *
    * @public
    */
   rationale?: string | undefined;
 
   /**
-   * <p>A validator's severity conclusion. UNCHANGED means the producer's reported severity stands.</p>
+   * A validator's severity conclusion. UNCHANGED means the producer's reported severity stands.
+   *
    * @public
    */
   severityAdjustment?: FindingSeverityAdjustment | undefined;
 
   /**
-   * <p>The mitigating Controls.</p>
+   * The mitigating Controls.
+   *
    * @public
    */
   mitigatingControls?: string[] | undefined;
 
   /**
-   * <p>The preconditions.</p>
+   * The preconditions.
+   *
    * @public
    */
   preconditions?: string[] | undefined;
 
   /**
-   * <p>The evidence.</p>
+   * The evidence.
+   *
    * @public
    */
   evidence?: FindingEvidence[] | undefined;
 }
 
 /**
- * <p>A code location a finding points at.</p>
+ * A code location a finding points at.
+ *
  * @public
  */
 export interface FindingLocation {
   /**
-   * <p>The file Path.</p>
+   * The file Path.
+   *
    * @public
    */
   filePath?: string | undefined;
 
   /**
-   * <p>The start Line.</p>
+   * The start Line.
+   *
    * @public
    */
   startLine?: number | undefined;
 
   /**
-   * <p>The end Line.</p>
+   * The end Line.
+   *
    * @public
    */
   endLine?: number | undefined;
 }
 
 /**
- * <p>One vulnerability reported by a finding. A customer document may report several; each carries its own identity, locations and remediation.</p>
+ * One vulnerability reported by a finding. A customer document may report several; each carries its own identity, locations and
+ * remediation.
+ *
  * @public
  */
 export interface FindingVulnerability {
   /**
-   * <p>The title.</p>
+   * The title.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The description.</p>
+   * The description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The identifier of the cwe.</p>
+   * The identifier of the cwe.
+   *
    * @public
    */
   cweId?: string | undefined;
 
   /**
-   * <p>The cwe Caption.</p>
+   * The cwe Caption.
+   *
    * @public
    */
   cweCaption?: string | undefined;
 
   /**
-   * <p>The additional Cwe Ids.</p>
+   * The additional Cwe Ids.
+   *
    * @public
    */
   additionalCweIds?: string[] | undefined;
 
   /**
-   * <p>The identifier of the cve.</p>
+   * The identifier of the cve.
+   *
    * @public
    */
   cveId?: string | undefined;
 
   /**
-   * <p>The cvss Base Score.</p>
+   * The cvss Base Score.
+   *
    * @public
    */
   cvssBaseScore?: number | undefined;
 
   /**
-   * <p>The fix Coverage.</p>
+   * The fix Coverage.
+   *
    * @public
    */
   fixCoverage?: string | undefined;
 
   /**
-   * <p>The identifier of the fix Coverage.</p>
+   * The identifier of the fix Coverage.
+   *
    * @public
    */
   fixCoverageId?: number | undefined;
 
   /**
-   * <p>The locations.</p>
+   * The locations.
+   *
    * @public
    */
   locations?: FindingLocation[] | undefined;
 
   /**
-   * <p>The remediation.</p>
+   * The remediation.
+   *
    * @public
    */
   remediation?: string | undefined;
 
   /**
-   * <p>The remediation References.</p>
+   * The remediation References.
+   *
    * @public
    */
   remediationReferences?: string[] | undefined;
 
   /**
-   * <p>The code.</p>
+   * The code.
+   *
    * @public
    */
   code?: string | undefined;
 
   /**
-   * <p>The details.</p>
+   * The details.
+   *
    * @public
    */
   details?: string | undefined;
 
   /**
-   * <p>The affected Packages.</p>
+   * The affected Packages.
+   *
    * @public
    */
   affectedPackages?: AffectedPackage[] | undefined;
@@ -2638,109 +3057,127 @@ export interface FindingVulnerability {
  */
 export interface GetCodeFindingOutput {
   /**
-   * <p>What kind of finding this is, and who produced it.</p>
+   * What kind of finding this is, and who produced it.
+   *
    * @public
    */
   type: FindingType | undefined;
 
   /**
-   * <p>The title.</p>
+   * The title.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>The severity.</p>
+   * The severity.
+   *
    * @public
    */
   severity: FindingSeverityId | undefined;
 
   /**
-   * <p>The summary.</p>
+   * The summary.
+   *
    * @public
    */
   summary?: string | undefined;
 
   /**
-   * <p>The detailed Description.</p>
+   * The detailed Description.
+   *
    * @public
    */
   detailedDescription?: string | undefined;
 
   /**
-   * <p>The category.</p>
+   * The category.
+   *
    * @public
    */
   category?: string | undefined;
 
   /**
-   * <p>The sub Category.</p>
+   * The sub Category.
+   *
    * @public
    */
   subCategory?: string | undefined;
 
   /**
-   * <p>The cwe Ids.</p>
+   * The cwe Ids.
+   *
    * @public
    */
   cweIds?: string[] | undefined;
 
   /**
-   * <p>The owasp Category.</p>
+   * The owasp Category.
+   *
    * @public
    */
   owaspCategory?: string | undefined;
 
   /**
-   * <p>The mitigation.</p>
+   * The mitigation.
+   *
    * @public
    */
   mitigation?: string | undefined;
 
   /**
-   * <p>The file Path.</p>
+   * The file Path.
+   *
    * @public
    */
   filePath?: string | undefined;
 
   /**
-   * <p>The line Number.</p>
+   * The line Number.
+   *
    * @public
    */
   lineNumber?: number | undefined;
 
   /**
-   * <p>The identifier of the cve.</p>
+   * The identifier of the cve.
+   *
    * @public
    */
   cveId?: string | undefined;
 
   /**
-   * <p>The cvss Base Score.</p>
+   * The cvss Base Score.
+   *
    * @public
    */
   cvssBaseScore?: number | undefined;
 
   /**
-   * <p>The affected Packages.</p>
+   * The affected Packages.
+   *
    * @public
    */
   affectedPackages?: AffectedPackage[] | undefined;
 
   /**
-   * <p>The vulnerable Code.</p>
+   * The vulnerable Code.
+   *
    * @public
    */
   vulnerableCode?: string | undefined;
 
   /**
-   * <p>The relevant Inputs.</p>
+   * The relevant Inputs.
+   *
    * @public
    */
   relevantInputs?: string[] | undefined;
 
   /**
-   * <p>The steps To Reproduce.</p>
+   * The steps To Reproduce.
+   *
    * @public
    */
   stepsToReproduce?: string[] | undefined;
@@ -2752,85 +3189,99 @@ export interface GetCodeFindingOutput {
   validation?: FindingValidation | undefined;
 
   /**
-   * <p>The end Line.</p>
+   * The end Line.
+   *
    * @public
    */
   endLine?: number | undefined;
 
   /**
-   * <p>The mitre Techniques.</p>
+   * The mitre Techniques.
+   *
    * @public
    */
   mitreTechniques?: string[] | undefined;
 
   /**
-   * <p>The remediation References.</p>
+   * The remediation References.
+   *
    * @public
    */
   remediationReferences?: string[] | undefined;
 
   /**
-   * <p>The ocsf Class.</p>
+   * The ocsf Class.
+   *
    * @public
    */
   ocsfClass?: FindingOcsfClass | undefined;
 
   /**
-   * <p>The ocsf Schema Version.</p>
+   * The ocsf Schema Version.
+   *
    * @public
    */
   ocsfSchemaVersion?: string | undefined;
 
   /**
-   * <p>The product Name.</p>
+   * The product Name.
+   *
    * @public
    */
   productName?: string | undefined;
 
   /**
-   * <p>The product Vendor Name.</p>
+   * The product Vendor Name.
+   *
    * @public
    */
   productVendorName?: string | undefined;
 
   /**
-   * <p>The product Version.</p>
+   * The product Version.
+   *
    * @public
    */
   productVersion?: string | undefined;
 
   /**
-   * <p>The source Status.</p>
+   * The source Status.
+   *
    * @public
    */
   sourceStatus?: string | undefined;
 
   /**
-   * <p>The identifier of the source Status.</p>
+   * The identifier of the source Status.
+   *
    * @public
    */
   sourceStatusId?: number | undefined;
 
   /**
-   * <p>The first Seen At.</p>
+   * The first Seen At.
+   *
    * @public
    */
   firstSeenAt?: Date | undefined;
 
   /**
-   * <p>The finding Types.</p>
+   * The finding Types.
+   *
    * @public
    */
   findingTypes?: string[] | undefined;
 
   /**
-   * <p>The vulnerabilities.</p>
+   * The vulnerabilities.
+   *
    * @public
    */
   vulnerabilities?: FindingVulnerability[] | undefined;
 
   /**
-   * <p>The resources.</p>
+   * The resources.
+   *
    * @public
    */
   resources?: FindingResource[] | undefined;
@@ -2843,103 +3294,123 @@ export interface GetCodeFindingOutput {
   posture?: FindingPosture | undefined;
 
   /**
-   * <p>The identifier of the finding.</p>
+   * The identifier of the finding.
+   *
    * @public
    */
   findingId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the finding.</p>
+   * The Amazon Resource Name (ARN) of the finding.
+   *
    * @public
    */
   findingArn: string | undefined;
 
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The source.</p>
+   * The source.
+   *
    * @public
    */
   source: string | undefined;
 
   /**
-   * <p>The identifier of the source Finding.</p>
+   * The identifier of the source Finding.
+   *
    * @public
    */
   sourceFindingId: string | undefined;
 
   /**
-   * <p>The reported At.</p>
+   * The reported At.
+   *
    * @public
    */
   reportedAt: Date | undefined;
 
   /**
-   * <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+   * The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a
+   * CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the
+   * finding's own status does not change after that.
+   *
    * @public
    */
   status: FindingStatus | undefined;
 
   /**
-   * <p>The status Updated At.</p>
+   * The status Updated At.
+   *
    * @public
    */
   statusUpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The identifier of the scan Run.</p>
+   * The identifier of the scan Run.
+   *
    * @public
    */
   scanRunId?: string | undefined;
 
   /**
-   * <p>The status Message.</p>
+   * The status Message.
+   *
    * @public
    */
   statusMessage?: string | undefined;
 
   /**
-   * <p>Why a finding was not escalated into an issue. Present only when status is DISCARDED.</p>
+   * Why a finding was not escalated into an issue. Present only when status is DISCARDED.
+   *
    * @public
    */
   discardReason?: FindingDiscardReason | undefined;
 
   /**
-   * <p>The discard Reasoning.</p>
+   * The discard Reasoning.
+   *
    * @public
    */
   discardReasoning?: string | undefined;
 
   /**
-   * <p>The identifier of the duplicate Of Issue.</p>
+   * The identifier of the duplicate Of Issue.
+   *
    * @public
    */
   duplicateOfIssueId?: string | undefined;
 
   /**
-   * <p>The identifier of the created Issue.</p>
+   * The identifier of the created Issue.
+   *
    * @public
    */
   createdIssueId?: string | undefined;
 
   /**
-   * <p>The completed At.</p>
+   * The completed At.
+   *
    * @public
    */
   completedAt?: Date | undefined;
 
   /**
-   * <p>May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.</p>
+   * May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned
+   * when not pursued, so in practice FOCUS_MODE.
+   *
    * @public
    */
   notPursuedReason?: NotPursuedReason | undefined;
@@ -2951,7 +3422,8 @@ export interface GetCodeFindingOutput {
  */
 export interface ListCodeFindingsInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
@@ -2971,138 +3443,165 @@ export interface ListCodeFindingsInput {
 }
 
 /**
- * <p>A summary of a finding returned in list responses. Shares FindingLifecycleFields with the read operations so the list and get projections cannot drift. Carries a lean content subset — fetch the finding for its full contents.</p>
+ * A summary of a finding returned in list responses. Shares FindingLifecycleFields with the read operations so the list and get
+ * projections cannot drift. Carries a lean content subset — fetch the finding for its full contents.
+ *
  * @public
  */
 export interface FindingSummary {
   /**
-   * <p>The identifier of the finding.</p>
+   * The identifier of the finding.
+   *
    * @public
    */
   findingId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the finding.</p>
+   * The Amazon Resource Name (ARN) of the finding.
+   *
    * @public
    */
   findingArn: string | undefined;
 
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The source.</p>
+   * The source.
+   *
    * @public
    */
   source: string | undefined;
 
   /**
-   * <p>The identifier of the source Finding.</p>
+   * The identifier of the source Finding.
+   *
    * @public
    */
   sourceFindingId: string | undefined;
 
   /**
-   * <p>The reported At.</p>
+   * The reported At.
+   *
    * @public
    */
   reportedAt: Date | undefined;
 
   /**
-   * <p>The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.</p>
+   * The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a
+   * CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the
+   * finding's own status does not change after that.
+   *
    * @public
    */
   status: FindingStatus | undefined;
 
   /**
-   * <p>The status Updated At.</p>
+   * The status Updated At.
+   *
    * @public
    */
   statusUpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The identifier of the scan Run.</p>
+   * The identifier of the scan Run.
+   *
    * @public
    */
   scanRunId?: string | undefined;
 
   /**
-   * <p>The status Message.</p>
+   * The status Message.
+   *
    * @public
    */
   statusMessage?: string | undefined;
 
   /**
-   * <p>Why a finding was not escalated into an issue. Present only when status is DISCARDED.</p>
+   * Why a finding was not escalated into an issue. Present only when status is DISCARDED.
+   *
    * @public
    */
   discardReason?: FindingDiscardReason | undefined;
 
   /**
-   * <p>The discard Reasoning.</p>
+   * The discard Reasoning.
+   *
    * @public
    */
   discardReasoning?: string | undefined;
 
   /**
-   * <p>The identifier of the duplicate Of Issue.</p>
+   * The identifier of the duplicate Of Issue.
+   *
    * @public
    */
   duplicateOfIssueId?: string | undefined;
 
   /**
-   * <p>The identifier of the created Issue.</p>
+   * The identifier of the created Issue.
+   *
    * @public
    */
   createdIssueId?: string | undefined;
 
   /**
-   * <p>The completed At.</p>
+   * The completed At.
+   *
    * @public
    */
   completedAt?: Date | undefined;
 
   /**
-   * <p>What kind of finding this is, and who produced it.</p>
+   * What kind of finding this is, and who produced it.
+   *
    * @public
    */
   type: FindingType | undefined;
 
   /**
-   * <p>The title.</p>
+   * The title.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>The severity.</p>
+   * The severity.
+   *
    * @public
    */
   severity: FindingSeverityId | undefined;
 
   /**
-   * <p>The category.</p>
+   * The category.
+   *
    * @public
    */
   category?: string | undefined;
 
   /**
-   * <p>The file Path.</p>
+   * The file Path.
+   *
    * @public
    */
   filePath?: string | undefined;
 
   /**
-   * <p>May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS_MODE.</p>
+   * May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed
+   * when not pursued, so in practice FOCUS_MODE.
+   *
    * @public
    */
   notPursuedReason?: NotPursuedReason | undefined;
@@ -3114,7 +3613,8 @@ export interface FindingSummary {
  */
 export interface ListCodeFindingsOutput {
   /**
-   * <p>The items.</p>
+   * The items.
+   *
    * @public
    */
   items: FindingSummary[] | undefined;
@@ -3133,55 +3633,64 @@ export interface ListCodeFindingsOutput {
  */
 export interface GetCodeIssueInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The identifier of the issue.</p>
+   * The identifier of the issue.
+   *
    * @public
    */
   issueId: string | undefined;
 }
 
 /**
- * <p>The issue Patch Delivery.</p>
+ * The issue Patch Delivery.
+ *
  * @public
  */
 export interface IssuePatchDelivery {
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: IssuePatchDeliveryStatus | undefined;
 
   /**
-   * <p>The patch Count.</p>
+   * The patch Count.
+   *
    * @public
    */
   patchCount: number | undefined;
 
   /**
-   * <p>The succeeded Count.</p>
+   * The succeeded Count.
+   *
    * @public
    */
   succeededCount: number | undefined;
 
   /**
-   * <p>The failed Count.</p>
+   * The failed Count.
+   *
    * @public
    */
   failedCount: number | undefined;
 
   /**
-   * <p>The failure Reasons.</p>
+   * The failure Reasons.
+   *
    * @public
    */
   failureReasons?: DeliveryReason[] | undefined;
 
   /**
-   * <p>Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason.</p>
+   * Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason.
+   *
    * @public
    */
   skippedReasons?: DeliveryReason[] | undefined;
@@ -3193,109 +3702,127 @@ export interface IssuePatchDelivery {
  */
 export interface GetCodeIssueOutput {
   /**
-   * <p>The identifier of the issue.</p>
+   * The identifier of the issue.
+   *
    * @public
    */
   issueId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the issue.</p>
+   * The Amazon Resource Name (ARN) of the issue.
+   *
    * @public
    */
   issueArn: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The synopsis.</p>
+   * The synopsis.
+   *
    * @public
    */
   synopsis: string | undefined;
 
   /**
-   * <p>The severity.</p>
+   * The severity.
+   *
    * @public
    */
   severity?: IssueSeverity | undefined;
 
   /**
-   * <p>The confidence.</p>
+   * The confidence.
+   *
    * @public
    */
   confidence?: number | undefined;
 
   /**
-   * <p>The severity Reasoning.</p>
+   * The severity Reasoning.
+   *
    * @public
    */
   severityReasoning?: string | undefined;
 
   /**
-   * <p>The summary.</p>
+   * The summary.
+   *
    * @public
    */
   summary?: string | undefined;
 
   /**
-   * <p>The finding Ids.</p>
+   * The finding Ids.
+   *
    * @public
    */
   findingIds: string[] | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: IssueStatus | undefined;
 
   /**
-   * <p>The phase.</p>
+   * The phase.
+   *
    * @public
    */
   phase?: IssuePhase | undefined;
 
   /**
-   * <p>The status Reason.</p>
+   * The status Reason.
+   *
    * @public
    */
   statusReason?: IssueStatusReason | undefined;
 
   /**
-   * <p>The status Message.</p>
+   * The status Message.
+   *
    * @public
    */
   statusMessage?: string | undefined;
 
   /**
-   * <p>The status Updated At.</p>
+   * The status Updated At.
+   *
    * @public
    */
   statusUpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was last updated.</p>
+   * The timestamp when the resource was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>The evidence Availability.</p>
+   * The evidence Availability.
+   *
    * @public
    */
   evidenceAvailability?: IssueEvidenceAvailability | undefined;
 
   /**
-   * <p>The patch Delivery.</p>
+   * The patch Delivery.
+   *
    * @public
    */
   patchDelivery?: IssuePatchDelivery | undefined;
@@ -3307,140 +3834,164 @@ export interface GetCodeIssueOutput {
  */
 export interface GetCodeIssueArtifactInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The identifier of the issue.</p>
+   * The identifier of the issue.
+   *
    * @public
    */
   issueId: string | undefined;
 
   /**
-   * <p>The identifier of the artifact.</p>
+   * The identifier of the artifact.
+   *
    * @public
    */
   artifactId: string | undefined;
 }
 
 /**
- * <p>The state of a delivered pull or merge request, as Continuum last read it from GitHub or GitLab. Continuum reads it again each time a scan of the environment is queued.</p>
+ * The state of a delivered pull or merge request, as Continuum last read it from GitHub or GitLab. Continuum reads it again each time a
+ * scan of the environment is queued.
+ *
  * @public
  */
 export interface DeliveredChangeRequest {
   /**
-   * <p>Whether the pull or merge request is still open, was merged, or was closed without being merged.</p>
+   * Whether the pull or merge request is still open, was merged, or was closed without being merged.
+   *
    * @public
    */
   state: DeliveredChangeRequestState | undefined;
 
   /**
-   * <p>When it was merged. Present only when <code>state</code> is MERGED and the provider reported the time.</p>
+   * When it was merged. Present only when `state` is MERGED and the provider reported the time.
+   *
    * @public
    */
   mergedAt?: Date | undefined;
 
   /**
-   * <p>When it was closed, merged or not. Absent while it is open.</p>
+   * When it was closed, merged or not. Absent while it is open.
+   *
    * @public
    */
   closedAt?: Date | undefined;
 
   /**
-   * <p>When Continuum last read it from the provider.</p>
+   * When Continuum last read it from the provider.
+   *
    * @public
    */
   checkedAt: Date | undefined;
 }
 
 /**
- * <p>The git Hub Target.</p>
+ * The git Hub Target.
+ *
  * @public
  */
 export interface GitHubTarget {
   /**
-   * <p>The owner.</p>
+   * The owner.
+   *
    * @public
    */
   owner: string | undefined;
 
   /**
-   * <p>The repository.</p>
+   * The repository.
+   *
    * @public
    */
   repository: string | undefined;
 
   /**
-   * <p>The pull Request Number.</p>
+   * The pull Request Number.
+   *
    * @public
    */
   pullRequestNumber?: number | undefined;
 
   /**
-   * <p>The head Sha.</p>
+   * The head Sha.
+   *
    * @public
    */
   headSha?: string | undefined;
 }
 
 /**
- * <p>The GitLab project a patch is delivered to, and the merge request that carries it once opened.</p>
+ * The GitLab project a patch is delivered to, and the merge request that carries it once opened.
+ *
  * @public
  */
 export interface GitLabTarget {
   /**
-   * <p>The project's full path (for example <code>group/subgroup/project</code>) as the Build recorded it.</p>
+   * The project's full path (for example `group/subgroup/project`) as the Build recorded it.
+   *
    * @public
    */
   projectPath: string | undefined;
 
   /**
-   * <p>Project-scoped merge request number assigned by GitLab (the <code>!N</code> it shows; its API calls it the IID).</p>
+   * Project-scoped merge request number assigned by GitLab (the `!N` it shows; its API calls it the IID).
+   *
    * @public
    */
   mergeRequestNumber?: number | undefined;
 
   /**
-   * <p>Canonical HTTPS URL returned by GitLab for the opened merge request. Absent until publication has returned a merge request.</p>
+   * Canonical HTTPS URL returned by GitLab for the opened merge request. Absent until publication has returned a merge request.
+   *
    * @public
    */
   mergeRequestUri?: string | undefined;
 
   /**
-   * <p>The head commit SHA of the merge request. Absent until the merge request is opened.</p>
+   * The head commit SHA of the merge request. Absent until the merge request is opened.
+   *
    * @public
    */
   headSha?: string | undefined;
 }
 
 /**
- * <p>The s3 Target.</p>
+ * The s3 Target.
+ *
  * @public
  */
 export interface S3Target {
   /**
-   * <p>The bucket.</p>
+   * The bucket.
+   *
    * @public
    */
   bucket: string | undefined;
 
   /**
-   * <p>The key.</p>
+   * The key.
+   *
    * @public
    */
   key: string | undefined;
 
   /**
-   * <p>The version.</p>
+   * The version.
+   *
    * @public
    */
   version?: string | undefined;
 }
 
 /**
- * <p>The destination Target.</p>
+ * The destination Target.
+ *
  * @public
  */
 export type DestinationTarget =
@@ -3454,7 +4005,8 @@ export type DestinationTarget =
  */
 export namespace DestinationTarget {
   /**
-   * <p>The s3.</p>
+   * The s3.
+   *
    * @public
    */
   export interface S3Member {
@@ -3465,7 +4017,8 @@ export namespace DestinationTarget {
   }
 
   /**
-   * <p>The github.</p>
+   * The github.
+   *
    * @public
    */
   export interface GithubMember {
@@ -3476,7 +4029,8 @@ export namespace DestinationTarget {
   }
 
   /**
-   * <p>The GitLab project the patch is delivered to, including the merge request once it is opened.</p>
+   * The GitLab project the patch is delivered to, including the merge request once it is opened.
+   *
    * @public
    */
   export interface GitlabMember {
@@ -3509,907 +4063,1074 @@ export namespace DestinationTarget {
 }
 
 /**
- * <p>Delivery of a patch to a destination the customer owns: an object in the environment's source bucket or a pull request in the source repository.</p>
+ * Delivery of a patch to a destination the customer owns: an object in the environment's source bucket or a pull request in the source
+ * repository.
+ *
  * @public
  */
 export interface PatchDelivery {
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: DeliveryStatus | undefined;
 
   /**
-   * <p>The target.</p>
+   * The target.
+   *
    * @public
    */
   target?: DestinationTarget | undefined;
 
   /**
-   * <p>The timestamp when the resource was last updated.</p>
+   * The timestamp when the resource was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request.</p>
+   * The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent
+   * until Continuum first reads it, and for deliveries that are not a pull or merge request.
+   *
    * @public
    */
   changeRequest?: DeliveredChangeRequest | undefined;
 }
 
 /**
- * <p>Projected content for a PATCH artifact: the remediation patch for one repository, with the descriptors needed to verify and apply it and the state of its delivery to the customer's own bucket or repository.</p>
+ * Projected content for a PATCH artifact: the remediation patch for one repository, with the descriptors needed to verify and apply it
+ * and the state of its delivery to the customer's own bucket or repository.
+ *
  * @public
  */
 export interface PatchBody {
   /**
-   * <p>The patch.</p>
+   * The patch.
+   *
    * @public
    */
   patch: string | undefined;
 
   /**
-   * <p>The format.</p>
+   * The format.
+   *
    * @public
    */
   format?: PatchFormat | undefined;
 
   /**
-   * <p>The repository Name.</p>
+   * The repository Name.
+   *
    * @public
    */
   repositoryName?: string | undefined;
 
   /**
-   * <p>The patch Sha256.</p>
+   * The patch Sha256.
+   *
    * @public
    */
   patchSha256: string | undefined;
 
   /**
-   * <p>The size Bytes.</p>
+   * The size Bytes.
+   *
    * @public
    */
   sizeBytes: number | undefined;
 
   /**
-   * <p>Delivery of a patch to a destination the customer owns: an object in the environment's source bucket or a pull request in the source repository.</p>
+   * Delivery of a patch to a destination the customer owns: an object in the environment's source bucket or a pull request in the source
+   * repository.
+   *
    * @public
    */
   delivery?: PatchDelivery | undefined;
 }
 
 /**
- * <p>Deterministic values the producer computed from its assessment, as distinct from the assessment itself.</p>
+ * Deterministic values the producer computed from its assessment, as distinct from the assessment itself.
+ *
  * @public
  */
 export interface SignalComputation {
   /**
-   * <p>The likelihood Band.</p>
+   * The likelihood Band.
+   *
    * @public
    */
   likelihoodBand?: SignalBand | undefined;
 
   /**
-   * <p>The impact Band.</p>
+   * The impact Band.
+   *
    * @public
    */
   impactBand?: SignalBand | undefined;
 
   /**
-   * <p>The barriers.</p>
+   * The barriers.
+   *
    * @public
    */
   barriers?: number | undefined;
 }
 
 /**
- * <p>A producer's structured rationale for a signal's confidence.</p>
+ * A producer's structured rationale for a signal's confidence.
+ *
  * @public
  */
 export interface SignalConfidenceReasoning {
   /**
-   * <p>The summary.</p>
+   * The summary.
+   *
    * @public
    */
   summary: string | undefined;
 
   /**
-   * <p>The factors.</p>
+   * The factors.
+   *
    * @public
    */
   factors?: string[] | undefined;
 }
 
 /**
- * <p>What validation established about exploitability, as summarized onto the scoring signal derived from it.</p>
+ * What validation established about exploitability, as summarized onto the scoring signal derived from it.
+ *
  * @public
  */
 export interface SignalExploitability {
   /**
-   * <p>The verdict.</p>
+   * The verdict.
+   *
    * @public
    */
   verdict?: ExploitabilityVerdict | undefined;
 
   /**
-   * <p>The reached Crown Jewels.</p>
+   * The reached Crown Jewels.
+   *
    * @public
    */
   reachedCrownJewels?: boolean | undefined;
 
   /**
-   * <p>The highest Layer Reached.</p>
+   * The highest Layer Reached.
+   *
    * @public
    */
   highestLayerReached?: number | undefined;
 
   /**
-   * <p>The confidence Tier.</p>
+   * The confidence Tier.
+   *
    * @public
    */
   confidenceTier?: ValidationConfidenceTier | undefined;
 
   /**
-   * <p>The scriptable.</p>
+   * The scriptable.
+   *
    * @public
    */
   scriptable?: boolean | undefined;
 
   /**
-   * <p>The identifier of the source Validation Artifact.</p>
+   * The identifier of the source Validation Artifact.
+   *
    * @public
    */
   sourceValidationArtifactId?: string | undefined;
 }
 
 /**
- * <p>The assessed attacker-gains dimension with the basis behind it.</p>
+ * The assessed attacker-gains dimension with the basis behind it.
+ *
  * @public
  */
 export interface SignalAttackerGainsDimension {
   /**
-   * <p>The value.</p>
+   * The value.
+   *
    * @public
    */
   value?: SignalAttackerGains | undefined;
 
   /**
-   * <p>The basis.</p>
+   * The basis.
+   *
    * @public
    */
   basis?: SignalBasis | undefined;
 
   /**
-   * <p>The reason.</p>
+   * The reason.
+   *
    * @public
    */
   reason?: string | undefined;
 
   /**
-   * <p>The missing Info.</p>
+   * The missing Info.
+   *
    * @public
    */
   missingInfo?: string | undefined;
 }
 
 /**
- * <p>The assessed blast-radius dimension with the basis behind it.</p>
+ * The assessed blast-radius dimension with the basis behind it.
+ *
  * @public
  */
 export interface SignalBlastRadiusDimension {
   /**
-   * <p>The value.</p>
+   * The value.
+   *
    * @public
    */
   value?: SignalBlastRadius | undefined;
 
   /**
-   * <p>The basis.</p>
+   * The basis.
+   *
    * @public
    */
   basis?: SignalBasis | undefined;
 
   /**
-   * <p>The reason.</p>
+   * The reason.
+   *
    * @public
    */
   reason?: string | undefined;
 
   /**
-   * <p>The missing Info.</p>
+   * The missing Info.
+   *
    * @public
    */
   missingInfo?: string | undefined;
 }
 
 /**
- * <p>The assessed target-value dimension with the basis behind it.</p>
+ * The assessed target-value dimension with the basis behind it.
+ *
  * @public
  */
 export interface SignalTargetValueDimension {
   /**
-   * <p>The value.</p>
+   * The value.
+   *
    * @public
    */
   value?: SignalTargetValue | undefined;
 
   /**
-   * <p>The basis.</p>
+   * The basis.
+   *
    * @public
    */
   basis?: SignalBasis | undefined;
 
   /**
-   * <p>The reason.</p>
+   * The reason.
+   *
    * @public
    */
   reason?: string | undefined;
 
   /**
-   * <p>The missing Info.</p>
+   * The missing Info.
+   *
    * @public
    */
   missingInfo?: string | undefined;
 }
 
 /**
- * <p>The three impact dimensions an impact signal assessed. The computed impact band is derived from attackerGains and blastRadius, then shifted by targetValue.</p>
+ * The three impact dimensions an impact signal assessed. The computed impact band is derived from attackerGains and blastRadius, then
+ * shifted by targetValue.
+ *
  * @public
  */
 export interface SignalImpactDimensions {
   /**
-   * <p>The assessed attacker-gains dimension with the basis behind it.</p>
+   * The assessed attacker-gains dimension with the basis behind it.
+   *
    * @public
    */
   attackerGains?: SignalAttackerGainsDimension | undefined;
 
   /**
-   * <p>The assessed blast-radius dimension with the basis behind it.</p>
+   * The assessed blast-radius dimension with the basis behind it.
+   *
    * @public
    */
   blastRadius?: SignalBlastRadiusDimension | undefined;
 
   /**
-   * <p>The assessed target-value dimension with the basis behind it.</p>
+   * The assessed target-value dimension with the basis behind it.
+   *
    * @public
    */
   targetValue?: SignalTargetValueDimension | undefined;
 }
 
 /**
- * <p>The assessed access-level precondition with the basis behind it.</p>
+ * The assessed access-level precondition with the basis behind it.
+ *
  * @public
  */
 export interface SignalAccessPrecondition {
   /**
-   * <p>The value.</p>
+   * The value.
+   *
    * @public
    */
   value?: SignalAccessLevel | undefined;
 
   /**
-   * <p>The basis.</p>
+   * The basis.
+   *
    * @public
    */
   basis?: SignalBasis | undefined;
 
   /**
-   * <p>The reason.</p>
+   * The reason.
+   *
    * @public
    */
   reason?: string | undefined;
 
   /**
-   * <p>The missing Info.</p>
+   * The missing Info.
+   *
    * @public
    */
   missingInfo?: string | undefined;
 }
 
 /**
- * <p>One assessed precondition with the basis behind it.</p>
+ * One assessed precondition with the basis behind it.
+ *
  * @public
  */
 export interface SignalPrecondition {
   /**
-   * <p>The value.</p>
+   * The value.
+   *
    * @public
    */
   value?: boolean | undefined;
 
   /**
-   * <p>The basis.</p>
+   * The basis.
+   *
    * @public
    */
   basis?: SignalBasis | undefined;
 
   /**
-   * <p>The reason.</p>
+   * The reason.
+   *
    * @public
    */
   reason?: string | undefined;
 
   /**
-   * <p>The missing Info.</p>
+   * The missing Info.
+   *
    * @public
    */
   missingInfo?: string | undefined;
 }
 
 /**
- * <p>The four preconditions a likelihood signal assessed.</p>
+ * The four preconditions a likelihood signal assessed.
+ *
  * @public
  */
 export interface SignalPreconditions {
   /**
-   * <p>One assessed precondition with the basis behind it.</p>
+   * One assessed precondition with the basis behind it.
+   *
    * @public
    */
   reachableFromAttacker?: SignalPrecondition | undefined;
 
   /**
-   * <p>One assessed precondition with the basis behind it.</p>
+   * One assessed precondition with the basis behind it.
+   *
    * @public
    */
   configurationNeeded?: SignalPrecondition | undefined;
 
   /**
-   * <p>The assessed access-level precondition with the basis behind it.</p>
+   * The assessed access-level precondition with the basis behind it.
+   *
    * @public
    */
   accessLevel?: SignalAccessPrecondition | undefined;
 
   /**
-   * <p>One assessed precondition with the basis behind it.</p>
+   * One assessed precondition with the basis behind it.
+   *
    * @public
    */
   userInteractionRequired?: SignalPrecondition | undefined;
 }
 
 /**
- * <p>One producer's conclusion about one subject on one scoring dimension.</p>
+ * One producer's conclusion about one subject on one scoring dimension.
+ *
  * @public
  */
 export interface PrevalidationSignal {
   /**
-   * <p>The subject Ref.</p>
+   * The subject Ref.
+   *
    * @public
    */
   subjectRef?: string | undefined;
 
   /**
-   * <p>The dimension.</p>
+   * The dimension.
+   *
    * @public
    */
   dimension?: SignalDimension | undefined;
 
   /**
-   * <p>The signal Strength.</p>
+   * The signal Strength.
+   *
    * @public
    */
   signalStrength?: SignalStrength | undefined;
 
   /**
-   * <p>The conclusion.</p>
+   * The conclusion.
+   *
    * @public
    */
   conclusion?: string | undefined;
 
   /**
-   * <p>The identifier of the producer.</p>
+   * The identifier of the producer.
+   *
    * @public
    */
   producerId?: string | undefined;
 
   /**
-   * <p>The producer Version.</p>
+   * The producer Version.
+   *
    * @public
    */
   producerVersion?: string | undefined;
 
   /**
-   * <p>The confidence.</p>
+   * The confidence.
+   *
    * @public
    */
   confidence?: number | undefined;
 
   /**
-   * <p>A producer's structured rationale for a signal's confidence.</p>
+   * A producer's structured rationale for a signal's confidence.
+   *
    * @public
    */
   confidenceReasoning?: SignalConfidenceReasoning | undefined;
 
   /**
-   * <p>Deterministic values the producer computed from its assessment, as distinct from the assessment itself.</p>
+   * Deterministic values the producer computed from its assessment, as distinct from the assessment itself.
+   *
    * @public
    */
   computed?: SignalComputation | undefined;
 
   /**
-   * <p>The four preconditions a likelihood signal assessed.</p>
+   * The four preconditions a likelihood signal assessed.
+   *
    * @public
    */
   preconditions?: SignalPreconditions | undefined;
 
   /**
-   * <p>The three impact dimensions an impact signal assessed. The computed impact band is derived from attackerGains and blastRadius, then shifted by targetValue.</p>
+   * The three impact dimensions an impact signal assessed. The computed impact band is derived from attackerGains and blastRadius, then
+   * shifted by targetValue.
+   *
    * @public
    */
   impactDimensions?: SignalImpactDimensions | undefined;
 
   /**
-   * <p>What validation established about exploitability, as summarized onto the scoring signal derived from it.</p>
+   * What validation established about exploitability, as summarized onto the scoring signal derived from it.
+   *
    * @public
    */
   exploitability?: SignalExploitability | undefined;
 }
 
 /**
- * <p>Projected content for an EVIDENCE artifact carrying prioritization's prevalidation signals.</p>
+ * Projected content for an EVIDENCE artifact carrying prioritization's prevalidation signals.
+ *
  * @public
  */
 export interface PrevalidationSignalsBody {
   /**
-   * <p>The produced By.</p>
+   * The produced By.
+   *
    * @public
    */
   producedBy?: string | undefined;
 
   /**
-   * <p>The signals.</p>
+   * The signals.
+   *
    * @public
    */
   signals?: PrevalidationSignal[] | undefined;
 }
 
 /**
- * <p>Projected content for a REMEDIATION_PROPOSAL artifact: the patch the remediation agent produced, with the descriptors needed to apply and verify it.</p>
+ * Projected content for a REMEDIATION_PROPOSAL artifact: the patch the remediation agent produced, with the descriptors needed to apply
+ * and verify it.
+ *
  * @public
  */
 export interface RemediationProposalBody {
   /**
-   * <p>The patch.</p>
+   * The patch.
+   *
    * @public
    */
   patch: string | undefined;
 
   /**
-   * <p>The format.</p>
+   * The format.
+   *
    * @public
    */
   format?: PatchFormat | undefined;
 
   /**
-   * <p>The filename.</p>
+   * The filename.
+   *
    * @public
    */
   filename?: string | undefined;
 
   /**
-   * <p>The patch Sha256.</p>
+   * The patch Sha256.
+   *
    * @public
    */
   patchSha256?: string | undefined;
 }
 
 /**
- * <p>The validation Proof Material.</p>
+ * The validation Proof Material.
+ *
  * @public
  */
 export interface ValidationProofMaterial {
   /**
-   * <p>The content.</p>
+   * The content.
+   *
    * @public
    */
   content: string | undefined;
 
   /**
-   * <p>Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or when not recorded.</p>
+   * Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or
+   * when not recorded.
+   *
    * @public
    */
   path?: string | undefined;
 }
 
 /**
- * <p>The validation Proof Code.</p>
+ * The validation Proof Code.
+ *
  * @public
  */
 export interface ValidationProofCode {
   /**
-   * <p>The proof Code.</p>
+   * The proof Code.
+   *
    * @public
    */
   proofCode: ValidationProofMaterial[] | undefined;
 
   /**
-   * <p>Exact command the existing gate ran. Absent: invocation was not recorded.</p>
+   * Exact command the existing gate ran. Absent: invocation was not recorded.
+   *
    * @public
    */
   command?: string | undefined;
 
   /**
-   * <p>Repository-relative gate directory; a single dot means root. Absent: not recorded.</p>
+   * Repository-relative gate directory; a single dot means root. Absent: not recorded.
+   *
    * @public
    */
   workingDirectory?: string | undefined;
 }
 
 /**
- * <p>The validation Proof Output.</p>
+ * The validation Proof Output.
+ *
  * @public
  */
 export interface ValidationProofOutput {
   /**
-   * <p>The console Output.</p>
+   * The console Output.
+   *
    * @public
    */
   consoleOutput: string | undefined;
 }
 
 /**
- * <p>One predeclared result path, read by the runtime around the existing gate.</p>
+ * One predeclared result path, read by the runtime around the existing gate.
+ *
  * @public
  */
 export interface ValidationProofResultMaterial {
   /**
-   * <p>Canonical workspace-relative path or sandbox /tmp/... path.</p>
+   * Canonical workspace-relative path or sandbox /tmp/... path.
+   *
    * @public
    */
   path: string | undefined;
 
   /**
-   * <p>Computed by comparing runtime reads, never selected by the agent.</p>
+   * Computed by comparing runtime reads, never selected by the agent.
+   *
    * @public
    */
   change: ValidationProofResultChange | undefined;
 
   /**
-   * <p>Present iff the result existed before the gate. Empty text is a real zero-byte file. MODIFIED and DELETED require it. UNCHANGED has both contents present and equal, or both absent.</p>
+   * Present iff the result existed before the gate. Empty text is a real zero-byte file. MODIFIED and DELETED require it. UNCHANGED has
+   * both contents present and equal, or both absent.
+   *
    * @public
    */
   before?: string | undefined;
 
   /**
-   * <p>Present iff the result existed after the gate. Empty text is a real zero-byte file. CREATED and MODIFIED require it. UNCHANGED has both contents present and equal, or both absent.</p>
+   * Present iff the result existed after the gate. Empty text is a real zero-byte file. CREATED and MODIFIED require it. UNCHANGED has both
+   * contents present and equal, or both absent.
+   *
    * @public
    */
   after?: string | undefined;
 }
 
 /**
- * <p>Agent-declared boundary, prerequisites and substitutions, not verified inventory.</p>
+ * Agent-declared boundary, prerequisites and substitutions, not verified inventory.
+ *
  * @public
  */
 export interface ValidationProofSetting {
   /**
-   * <p>What was exercised for real. Plain text, including literal technical expressions.</p>
+   * What was exercised for real. Plain text, including literal technical expressions.
+   *
    * @public
    */
   testBoundary: string | undefined;
 
   /**
-   * <p>Preconditions the agent declared. Empty means none declared.</p>
+   * Preconditions the agent declared. Empty means none declared.
+   *
    * @public
    */
   conditions: string[] | undefined;
 
   /**
-   * <p>Mocks or substitutes the agent declared. Empty means none declared.</p>
+   * Mocks or substitutes the agent declared. Empty means none declared.
+   *
    * @public
    */
   substitutions: string[] | undefined;
 }
 
 /**
- * <p>Proof of exploitability the validation agent produced by executing code against the repository under test, with the output that execution produced.</p>
+ * Proof of exploitability the validation agent produced by executing code against the repository under test, with the output that
+ * execution produced.
+ *
  * @public
  */
 export interface ValidationExecutedProof {
   /**
-   * <p>The code.</p>
+   * The code.
+   *
    * @public
    */
   code: ValidationProofCode | undefined;
 
   /**
-   * <p>The output.</p>
+   * The output.
+   *
    * @public
    */
   output?: ValidationProofOutput | undefined;
 
   /**
-   * <p>The observed Effect.</p>
+   * The observed Effect.
+   *
    * @public
    */
   observedEffect?: ExploitEffect | undefined;
 
   /**
-   * <p>Agent-declared real boundary, conditions and substitutions. Absent: not recorded.</p>
+   * Agent-declared real boundary, conditions and substitutions. Absent: not recorded.
+   *
    * @public
    */
   setting?: ValidationProofSetting | undefined;
 
   /**
-   * <p>Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded.</p>
+   * Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded.
+   *
    * @public
    */
   resultMaterials?: ValidationProofResultMaterial[] | undefined;
 }
 
 /**
- * <p>A concrete exploit payload and the effect validation observed from it.</p>
+ * A concrete exploit payload and the effect validation observed from it.
+ *
  * @public
  */
 export interface ValidationExploitArtifact {
   /**
-   * <p>The payload.</p>
+   * The payload.
+   *
    * @public
    */
   payload: string | undefined;
 
   /**
-   * <p>The target Url.</p>
+   * The target Url.
+   *
    * @public
    */
   targetUrl: string | undefined;
 
   /**
-   * <p>The http Method.</p>
+   * The http Method.
+   *
    * @public
    */
   httpMethod: ArtifactHttpMethod | undefined;
 
   /**
-   * <p>The headers.</p>
+   * The headers.
+   *
    * @public
    */
   headers?: Record<string, string> | undefined;
 
   /**
-   * <p>The response Status.</p>
+   * The response Status.
+   *
    * @public
    */
   responseStatus?: number | undefined;
 
   /**
-   * <p>The response Snippet.</p>
+   * The response Snippet.
+   *
    * @public
    */
   responseSnippet?: string | undefined;
 
   /**
-   * <p>The effect.</p>
+   * The effect.
+   *
    * @public
    */
   effect: ExploitEffect | undefined;
 }
 
 /**
- * <p>Validation's verdict for one attack flow.</p>
+ * Validation's verdict for one attack flow.
+ *
  * @public
  */
 export interface FlowVerdict {
   /**
-   * <p>The identifier of the flow.</p>
+   * The identifier of the flow.
+   *
    * @public
    */
   flowId: string | undefined;
 
   /**
-   * <p>The verdict.</p>
+   * The verdict.
+   *
    * @public
    */
   verdict: FlowVerdictValue | undefined;
 
   /**
-   * <p>The confidence.</p>
+   * The confidence.
+   *
    * @public
    */
   confidence?: number | undefined;
 
   /**
-   * <p>The evidence.</p>
+   * The evidence.
+   *
    * @public
    */
   evidence?: string[] | undefined;
 }
 
 /**
- * <p>One step in the validation agent's reasoning chain.</p>
+ * One step in the validation agent's reasoning chain.
+ *
  * @public
  */
 export interface ReasoningStep {
   /**
-   * <p>The step.</p>
+   * The step.
+   *
    * @public
    */
   step: number | undefined;
 
   /**
-   * <p>The claim.</p>
+   * The claim.
+   *
    * @public
    */
   claim: string | undefined;
 
   /**
-   * <p>The source.</p>
+   * The source.
+   *
    * @public
    */
   source: string | undefined;
 
   /**
-   * <p>The confidence.</p>
+   * The confidence.
+   *
    * @public
    */
   confidence?: number | undefined;
 }
 
 /**
- * <p>Validation's result for one finding within a multi-finding bundle.</p>
+ * Validation's result for one finding within a multi-finding bundle.
+ *
  * @public
  */
 export interface PerFindingResult {
   /**
-   * <p>The identifier of the finding.</p>
+   * The identifier of the finding.
+   *
    * @public
    */
   findingId: string | undefined;
 
   /**
-   * <p>The exploitable.</p>
+   * The exploitable.
+   *
    * @public
    */
   exploitable: ExploitabilityVerdict | undefined;
 
   /**
-   * <p>The confidence.</p>
+   * The confidence.
+   *
    * @public
    */
   confidence?: number | undefined;
 
   /**
-   * <p>The flow Verdicts.</p>
+   * The flow Verdicts.
+   *
    * @public
    */
   flowVerdicts?: FlowVerdict[] | undefined;
 
   /**
-   * <p>The reasoning Chain.</p>
+   * The reasoning Chain.
+   *
    * @public
    */
   reasoningChain?: ReasoningStep[] | undefined;
 
   /**
-   * <p>A concrete exploit payload and the effect validation observed from it.</p>
+   * A concrete exploit payload and the effect validation observed from it.
+   *
    * @public
    */
   exploitArtifact?: ValidationExploitArtifact | undefined;
 }
 
 /**
- * <p>Source lines retained by the runtime, apart from secret redaction.</p>
+ * Source lines retained by the runtime, apart from secret redaction.
+ *
  * @public
  */
 export interface ValidationSourceReference {
   /**
-   * <p>The diagram node supported by these lines.</p>
+   * The diagram node supported by these lines.
+   *
    * @public
    */
   nodeId: string | undefined;
 
   /**
-   * <p>File relative to the validation workspace root.</p>
+   * File relative to the validation workspace root.
+   *
    * @public
    */
   path: string | undefined;
 
   /**
-   * <p>First line, one-based and inclusive.</p>
+   * First line, one-based and inclusive.
+   *
    * @public
    */
   startLine: number | undefined;
 
   /**
-   * <p>Last line, inclusive. Absent means one line.</p>
+   * Last line, inclusive. Absent means one line.
+   *
    * @public
    */
   endLine?: number | undefined;
 
   /**
-   * <p>Exact source text read by the runtime, apart from secret redaction.</p>
+   * Exact source text read by the runtime, apart from secret redaction.
+   *
    * @public
    */
   excerpt: string | undefined;
 }
 
 /**
- * <p>Proof of exploitability the validation agent produced by reading the repository's source, with nothing built or run. Further members, such as diagram and references, can be added later as optional details.</p>
+ * Proof of exploitability the validation agent produced by reading the repository's source, with nothing built or run. Further members,
+ * such as diagram and references, can be added later as optional details.
+ *
  * @public
  */
 export interface ValidationSourceAnalysis {
   /**
-   * <p>The summary.</p>
+   * The summary.
+   *
    * @public
    */
   summary: string | undefined;
 
   /**
-   * <p>The inferred Effect.</p>
+   * The inferred Effect.
+   *
    * @public
    */
   inferredEffect?: ExploitEffect | undefined;
 
   /**
-   * <p>Mermaid flowchart of the entry-to-sink path. Absent: none produced.</p>
+   * Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+   *
    * @public
    */
   diagram?: string | undefined;
 
   /**
-   * <p>Exact source lines cited by diagram nodes. Absent: none retained.</p>
+   * Exact source lines cited by diagram nodes. Absent: none retained.
+   *
    * @public
    */
   references?: ValidationSourceReference[] | undefined;
 }
 
 /**
- * <p>Projected content for a VALIDATION_EVIDENCE artifact: the validation agent's durable proof of exploitability.</p>
+ * Projected content for a VALIDATION_EVIDENCE artifact: the validation agent's durable proof of exploitability.
+ *
  * @public
  */
 export interface ValidationEvidenceBody {
   /**
-   * <p>The exploitable.</p>
+   * The exploitable.
+   *
    * @public
    */
   exploitable: ExploitabilityVerdict | undefined;
 
   /**
-   * <p>The terminal Status.</p>
+   * The terminal Status.
+   *
    * @public
    */
   terminalStatus?: ValidationTerminalStatus | undefined;
 
   /**
-   * <p>The flow Verdicts.</p>
+   * The flow Verdicts.
+   *
    * @public
    */
   flowVerdicts?: FlowVerdict[] | undefined;
 
   /**
-   * <p>The attack Flows Confirmed.</p>
+   * The attack Flows Confirmed.
+   *
    * @public
    */
   attackFlowsConfirmed?: string[] | undefined;
 
   /**
-   * <p>A concrete exploit payload and the effect validation observed from it.</p>
+   * A concrete exploit payload and the effect validation observed from it.
+   *
    * @public
    */
   exploitArtifact?: ValidationExploitArtifact | undefined;
 
   /**
-   * <p>Proof of exploitability the validation agent produced by executing code against the repository under test, with the output that execution produced.</p>
+   * Proof of exploitability the validation agent produced by executing code against the repository under test, with the output that
+   * execution produced.
+   *
    * @public
    */
   executedProof?: ValidationExecutedProof | undefined;
 
   /**
-   * <p>Proof of exploitability the validation agent produced by reading the repository's source, with nothing built or run. Further members, such as diagram and references, can be added later as optional details.</p>
+   * Proof of exploitability the validation agent produced by reading the repository's source, with nothing built or run. Further members,
+   * such as diagram and references, can be added later as optional details.
+   *
    * @public
    */
   sourceAnalysis?: ValidationSourceAnalysis | undefined;
 
   /**
-   * <p>The per Finding Results.</p>
+   * The per Finding Results.
+   *
    * @public
    */
   perFindingResults?: PerFindingResult[] | undefined;
 }
 
 /**
- * <p>The projected body of an artifact. The active member is selected by the artifact's artifactType, and for a type that carries more than one payload kind by the stored content's own discriminator; <code>raw</code> carries content for types with no defined shape yet and for content that did not match its shape.</p>
+ * The projected body of an artifact. The active member is selected by the artifact's artifactType, and for a type that carries more than
+ * one payload kind by the stored content's own discriminator; `raw` carries content for types with no defined shape yet and for content
+ * that did not match its shape.
+ *
  * @public
  */
 export type IssueArtifactBody =
@@ -4425,7 +5146,8 @@ export type IssueArtifactBody =
  */
 export namespace IssueArtifactBody {
   /**
-   * <p>Projected content for a VALIDATION_EVIDENCE artifact: the validation agent's durable proof of exploitability.</p>
+   * Projected content for a VALIDATION_EVIDENCE artifact: the validation agent's durable proof of exploitability.
+   *
    * @public
    */
   export interface ValidationEvidenceMember {
@@ -4438,7 +5160,8 @@ export namespace IssueArtifactBody {
   }
 
   /**
-   * <p>Projected content for an EVIDENCE artifact carrying prioritization's prevalidation signals.</p>
+   * Projected content for an EVIDENCE artifact carrying prioritization's prevalidation signals.
+   *
    * @public
    */
   export interface PrevalidationSignalsMember {
@@ -4451,7 +5174,9 @@ export namespace IssueArtifactBody {
   }
 
   /**
-   * <p>Projected content for a REMEDIATION_PROPOSAL artifact: the patch the remediation agent produced, with the descriptors needed to apply and verify it.</p>
+   * Projected content for a REMEDIATION_PROPOSAL artifact: the patch the remediation agent produced, with the descriptors needed to apply
+   * and verify it.
+   *
    * @public
    */
   export interface RemediationProposalMember {
@@ -4464,7 +5189,9 @@ export namespace IssueArtifactBody {
   }
 
   /**
-   * <p>Projected content for a PATCH artifact: the remediation patch for one repository, with the descriptors needed to verify and apply it and the state of its delivery to the customer's own bucket or repository.</p>
+   * Projected content for a PATCH artifact: the remediation patch for one repository, with the descriptors needed to verify and apply it
+   * and the state of its delivery to the customer's own bucket or repository.
+   *
    * @public
    */
   export interface PatchMember {
@@ -4477,7 +5204,8 @@ export namespace IssueArtifactBody {
   }
 
   /**
-   * <p>The raw.</p>
+   * The raw.
+   *
    * @public
    */
   export interface RawMember {
@@ -4516,12 +5244,14 @@ export namespace IssueArtifactBody {
 }
 
 /**
- * <p>The issue Artifact Producer Summary.</p>
+ * The issue Artifact Producer Summary.
+ *
  * @public
  */
 export interface IssueArtifactProducerSummary {
   /**
-   * <p>The agent.</p>
+   * The agent.
+   *
    * @public
    */
   agent: string | undefined;
@@ -4533,43 +5263,52 @@ export interface IssueArtifactProducerSummary {
  */
 export interface GetCodeIssueArtifactOutput {
   /**
-   * <p>The identifier of the artifact.</p>
+   * The identifier of the artifact.
+   *
    * @public
    */
   artifactId: string | undefined;
 
   /**
-   * <p>The artifact Type.</p>
+   * The artifact Type.
+   *
    * @public
    */
   artifactType: IssueArtifactType | undefined;
 
   /**
-   * <p>The media Type.</p>
+   * The media Type.
+   *
    * @public
    */
   mediaType: string | undefined;
 
   /**
-   * <p>The projected body of an artifact. The active member is selected by the artifact's artifactType, and for a type that carries more than one payload kind by the stored content's own discriminator; <code>raw</code> carries content for types with no defined shape yet and for content that did not match its shape.</p>
+   * The projected body of an artifact. The active member is selected by the artifact's artifactType, and for a type that carries more than
+   * one payload kind by the stored content's own discriminator; `raw` carries content for types with no defined shape yet and for content
+   * that did not match its shape.
+   *
    * @public
    */
   body: IssueArtifactBody | undefined;
 
   /**
-   * <p>The metadata.</p>
+   * The metadata.
+   *
    * @public
    */
   metadata?: __DocumentType | undefined;
 
   /**
-   * <p>The producer.</p>
+   * The producer.
+   *
    * @public
    */
   producer: IssueArtifactProducerSummary | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -4581,19 +5320,22 @@ export interface GetCodeIssueArtifactOutput {
  */
 export interface ListCodeIssueArtifactsInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The identifier of the issue.</p>
+   * The identifier of the issue.
+   *
    * @public
    */
   issueId: string | undefined;
 
   /**
-   * <p>The artifact Type.</p>
+   * The artifact Type.
+   *
    * @public
    */
   artifactType?: IssueArtifactType | undefined;
@@ -4613,42 +5355,49 @@ export interface ListCodeIssueArtifactsInput {
 }
 
 /**
- * <p>A summary of an artifact returned in list responses.</p>
+ * A summary of an artifact returned in list responses.
+ *
  * @public
  */
 export interface IssueArtifactItem {
   /**
-   * <p>The identifier of the artifact.</p>
+   * The identifier of the artifact.
+   *
    * @public
    */
   artifactId: string | undefined;
 
   /**
-   * <p>The artifact Type.</p>
+   * The artifact Type.
+   *
    * @public
    */
   artifactType: IssueArtifactType | undefined;
 
   /**
-   * <p>The media Type.</p>
+   * The media Type.
+   *
    * @public
    */
   mediaType: string | undefined;
 
   /**
-   * <p>The producer.</p>
+   * The producer.
+   *
    * @public
    */
   producer: IssueArtifactProducerSummary | undefined;
 
   /**
-   * <p>The content Size Bytes.</p>
+   * The content Size Bytes.
+   *
    * @public
    */
   contentSizeBytes: number | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -4660,7 +5409,8 @@ export interface IssueArtifactItem {
  */
 export interface ListCodeIssueArtifactsOutput {
   /**
-   * <p>The items.</p>
+   * The items.
+   *
    * @public
    */
   items: IssueArtifactItem[] | undefined;
@@ -4679,7 +5429,8 @@ export interface ListCodeIssueArtifactsOutput {
  */
 export interface ListCodeIssuesInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
@@ -4699,78 +5450,91 @@ export interface ListCodeIssuesInput {
 }
 
 /**
- * <p>A summary of an issue returned in list responses.</p>
+ * A summary of an issue returned in list responses.
+ *
  * @public
  */
 export interface IssueSummary {
   /**
-   * <p>The identifier of the issue.</p>
+   * The identifier of the issue.
+   *
    * @public
    */
   issueId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the issue.</p>
+   * The Amazon Resource Name (ARN) of the issue.
+   *
    * @public
    */
   issueArn: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The severity.</p>
+   * The severity.
+   *
    * @public
    */
   severity?: IssueSeverity | undefined;
 
   /**
-   * <p>The confidence.</p>
+   * The confidence.
+   *
    * @public
    */
   confidence?: number | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: IssueStatus | undefined;
 
   /**
-   * <p>The phase.</p>
+   * The phase.
+   *
    * @public
    */
   phase?: IssuePhase | undefined;
 
   /**
-   * <p>The status Reason.</p>
+   * The status Reason.
+   *
    * @public
    */
   statusReason?: IssueStatusReason | undefined;
 
   /**
-   * <p>The status Message.</p>
+   * The status Message.
+   *
    * @public
    */
   statusMessage?: string | undefined;
 
   /**
-   * <p>The status Updated At.</p>
+   * The status Updated At.
+   *
    * @public
    */
   statusUpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was last updated.</p>
+   * The timestamp when the resource was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
@@ -4782,7 +5546,8 @@ export interface IssueSummary {
  */
 export interface ListCodeIssuesOutput {
   /**
-   * <p>The items.</p>
+   * The items.
+   *
    * @public
    */
   items: IssueSummary[] | undefined;
@@ -4800,13 +5565,15 @@ export interface ListCodeIssuesOutput {
  */
 export interface CreateCodeScanInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -4817,7 +5584,8 @@ export interface CreateCodeScanInput {
  */
 export interface CreateCodeScanOutput {
   /**
-   * <p>The scan.</p>
+   * The scan.
+   *
    * @public
    */
   scan: CodeScanSummary | undefined;
@@ -4828,61 +5596,71 @@ export interface CreateCodeScanOutput {
  */
 export interface GetCodeScanInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The identifier of the scan Run.</p>
+   * The identifier of the scan Run.
+   *
    * @public
    */
   scanRunId: string | undefined;
 }
 
 /**
- * <p>The code Scan Data.</p>
+ * The code Scan Data.
+ *
  * @public
  */
 export interface CodeScanData {
   /**
-   * <p>The identifier of the scan Run.</p>
+   * The identifier of the scan Run.
+   *
    * @public
    */
   scanRunId: string | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: ScanStatus | undefined;
 
   /**
-   * <p>The origin.</p>
+   * The origin.
+   *
    * @public
    */
   origin: ScanOrigin | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The completed At.</p>
+   * The completed At.
+   *
    * @public
    */
   completedAt?: Date | undefined;
 
   /**
-   * <p>The failure Message.</p>
+   * The failure Message.
+   *
    * @public
    */
   failureMessage?: string | undefined;
 
   /**
-   * <p>The failure Stage.</p>
+   * The failure Stage.
+   *
    * @public
    */
   failureStage?: ScanFailureStage | undefined;
@@ -4893,7 +5671,8 @@ export interface CodeScanData {
  */
 export interface GetCodeScanOutput {
   /**
-   * <p>The scan.</p>
+   * The scan.
+   *
    * @public
    */
   scan: CodeScanData | undefined;
@@ -4904,7 +5683,8 @@ export interface GetCodeScanOutput {
  */
 export interface ListCodeScansInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
@@ -4927,7 +5707,8 @@ export interface ListCodeScansInput {
  */
 export interface ListCodeScansOutput {
   /**
-   * <p>The scans.</p>
+   * The scans.
+   *
    * @public
    */
   scans: CodeScanSummary[] | undefined;
@@ -4940,18 +5721,21 @@ export interface ListCodeScansOutput {
 }
 
 /**
- * <p>The kubernetes Cluster Role Configuration.</p>
+ * The kubernetes Cluster Role Configuration.
+ *
  * @public
  */
 export interface KubernetesClusterRoleConfiguration {
   /**
-   * <p>The Amazon Resource Name (ARN) of the role.</p>
+   * The Amazon Resource Name (ARN) of the role.
+   *
    * @public
    */
   roleArn: string | undefined;
 
   /**
-   * <p>The identifier of the external.</p>
+   * The identifier of the external.
+   *
    * @public
    */
   externalId?: string | undefined;
@@ -4963,19 +5747,22 @@ export interface KubernetesClusterRoleConfiguration {
  */
 export interface CreateCollectorInput {
   /**
-   * <p>The type.</p>
+   * The type.
+   *
    * @public
    */
   type?: CollectorType | undefined;
 
   /**
-   * <p>The kubernetes Cluster Role.</p>
+   * The kubernetes Cluster Role.
+   *
    * @public
    */
   kubernetesClusterRole?: KubernetesClusterRoleConfiguration | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -4993,31 +5780,36 @@ export interface CreateCollectorInput {
  */
 export interface CreateCollectorOutput {
   /**
-   * <p>The identifier of the collector.</p>
+   * The identifier of the collector.
+   *
    * @public
    */
   collectorId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the collector.</p>
+   * The Amazon Resource Name (ARN) of the collector.
+   *
    * @public
    */
   collectorArn: string | undefined;
 
   /**
-   * <p>The type.</p>
+   * The type.
+   *
    * @public
    */
   type: CollectorType | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: CollectorStatus | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -5035,7 +5827,8 @@ export interface CreateCollectorOutput {
  */
 export interface DeleteCollectorInput {
   /**
-   * <p>The identifier of the collector.</p>
+   * The identifier of the collector.
+   *
    * @public
    */
   collectorId: string | undefined;
@@ -5047,7 +5840,8 @@ export interface DeleteCollectorInput {
  */
 export interface GetCollectorInput {
   /**
-   * <p>The identifier of the collector.</p>
+   * The identifier of the collector.
+   *
    * @public
    */
   collectorId: string | undefined;
@@ -5059,49 +5853,57 @@ export interface GetCollectorInput {
  */
 export interface GetCollectorOutput {
   /**
-   * <p>The identifier of the collector.</p>
+   * The identifier of the collector.
+   *
    * @public
    */
   collectorId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the collector.</p>
+   * The Amazon Resource Name (ARN) of the collector.
+   *
    * @public
    */
   collectorArn: string | undefined;
 
   /**
-   * <p>The type.</p>
+   * The type.
+   *
    * @public
    */
   type: CollectorType | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: CollectorStatus | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the config Recorder.</p>
+   * The Amazon Resource Name (ARN) of the config Recorder.
+   *
    * @public
    */
   configRecorderArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>
+   * The Amazon Resource Name (ARN) of the kubernetes Cluster Role.
+   *
    * @public
    */
   kubernetesClusterRoleArn?: string | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was last updated.</p>
+   * The timestamp when the resource was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
@@ -5119,19 +5921,22 @@ export interface GetCollectorOutput {
  */
 export interface GetCollectorDataAccessAuthorizationInput {
   /**
-   * <p>The identifier of the account.</p>
+   * The identifier of the account.
+   *
    * @public
    */
   accountId: string | undefined;
 
   /**
-   * <p>The identifier of the collector.</p>
+   * The identifier of the collector.
+   *
    * @public
    */
   collectorId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   environmentArn?: string | undefined;
@@ -5149,7 +5954,8 @@ export interface GetCollectorDataAccessAuthorizationOutput {}
  */
 export interface ListAssociatedEnvironmentsInput {
   /**
-   * <p>The identifier of the collector.</p>
+   * The identifier of the collector.
+   *
    * @public
    */
   collectorId: string | undefined;
@@ -5173,7 +5979,8 @@ export interface ListAssociatedEnvironmentsInput {
  */
 export interface ListAssociatedEnvironmentsOutput {
   /**
-   * <p>The associated Environments.</p>
+   * The associated Environments.
+   *
    * @public
    */
   associatedEnvironments: AssociatedEnvironment[] | undefined;
@@ -5192,36 +5999,42 @@ export interface ListAssociatedEnvironmentsOutput {
 export interface ListCollectorsInput {}
 
 /**
- * <p>The collector Summary.</p>
+ * The collector Summary.
+ *
  * @public
  */
 export interface CollectorSummary {
   /**
-   * <p>The identifier of the collector.</p>
+   * The identifier of the collector.
+   *
    * @public
    */
   collectorId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the collector.</p>
+   * The Amazon Resource Name (ARN) of the collector.
+   *
    * @public
    */
   collectorArn: string | undefined;
 
   /**
-   * <p>The type.</p>
+   * The type.
+   *
    * @public
    */
   type: CollectorType | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: CollectorStatus | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -5233,20 +6046,23 @@ export interface CollectorSummary {
  */
 export interface ListCollectorsOutput {
   /**
-   * <p>The items.</p>
+   * The items.
+   *
    * @public
    */
   items: CollectorSummary[] | undefined;
 }
 
 /**
- * <p>The remove Kubernetes Cluster Role.</p>
+ * The remove Kubernetes Cluster Role.
+ *
  * @public
  */
 export interface RemoveKubernetesClusterRole {}
 
 /**
- * <p>The kubernetes Cluster Role Update.</p>
+ * The kubernetes Cluster Role Update.
+ *
  * @public
  */
 export type KubernetesClusterRoleUpdate =
@@ -5259,7 +6075,8 @@ export type KubernetesClusterRoleUpdate =
  */
 export namespace KubernetesClusterRoleUpdate {
   /**
-   * <p>The set.</p>
+   * The set.
+   *
    * @public
    */
   export interface SetMember {
@@ -5269,7 +6086,8 @@ export namespace KubernetesClusterRoleUpdate {
   }
 
   /**
-   * <p>The remove.</p>
+   * The remove.
+   *
    * @public
    */
   export interface RemoveMember {
@@ -5299,24 +6117,28 @@ export namespace KubernetesClusterRoleUpdate {
 }
 
 /**
- * Specifies the mutable Collector properties. At least one property must be supplied. k8ClusterRole models an atomic set-or-remove mutation, so roleArn and externalId are replaced or removed together.
+ * Specifies the mutable Collector properties. At least one property must be supplied. k8ClusterRole models an atomic set-or-remove
+ * mutation, so roleArn and externalId are replaced or removed together.
  * @public
  */
 export interface UpdateCollectorInput {
   /**
-   * <p>The identifier of the collector.</p>
+   * The identifier of the collector.
+   *
    * @public
    */
   collectorId: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>The kubernetes Cluster Role.</p>
+   * The kubernetes Cluster Role.
+   *
    * @public
    */
   kubernetesClusterRole?: KubernetesClusterRoleUpdate | undefined;
@@ -5328,86 +6150,105 @@ export interface UpdateCollectorInput {
  */
 export interface UpdateCollectorOutput {
   /**
-   * <p>The identifier of the collector.</p>
+   * The identifier of the collector.
+   *
    * @public
    */
   collectorId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the collector.</p>
+   * The Amazon Resource Name (ARN) of the collector.
+   *
    * @public
    */
   collectorArn: string | undefined;
 
   /**
-   * <p>The type.</p>
+   * The type.
+   *
    * @public
    */
   type: CollectorType | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: CollectorStatus | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the config Recorder.</p>
+   * The Amazon Resource Name (ARN) of the config Recorder.
+   *
    * @public
    */
   configRecorderArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the kubernetes Cluster Role.</p>
+   * The Amazon Resource Name (ARN) of the kubernetes Cluster Role.
+   *
    * @public
    */
   kubernetesClusterRoleArn?: string | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was last updated.</p>
+   * The timestamp when the resource was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 }
 
 /**
- * <p>Identifies a package or a set of versions of a package. The ecosystem and name are required; the version members narrow the match when present. Omitting both version members matches every version.</p>
+ * Identifies a package or a set of versions of a package. The ecosystem and name are required; the version members narrow the match when
+ * present. Omitting both version members matches every version.
+ *
  * @public
  */
 export interface PackageIdentity {
   /**
-   * <p>The package ecosystem, such as <code>npm</code> or <code>pypi</code>.</p>
+   * The package ecosystem, such as `npm` or `pypi`.
+   *
    * @public
    */
   ecosystem: string | undefined;
 
   /**
-   * <p>The package name, as used in its ecosystem.</p>
+   * The package name, as used in its ecosystem.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>Exact version. Mutually exclusive with versionRange, validated server-side.</p>
+   * Exact version. Mutually exclusive with versionRange, validated server-side.
+   *
    * @public
    */
   version?: string | undefined;
 
   /**
-   * <p>A version range as one or more comparisons separated by commas, such as <code>&gt;=1.0, &lt;2.0</code>. Each comparison is <code>=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, or <code>&lt;=</code> followed by a version in the ecosystem's own format. Ecosystem shorthands such as <code>^1.0</code> or <code>~=1.2</code> aren't accepted. Mutually exclusive with version.</p>
+   * A version range as one or more comparisons separated by commas, such as `>=1.0, <2.0`. Each comparison is `=`, `>`, `>=`, `<`, or `<=`
+   * followed by a version in the ecosystem's own format. Ecosystem shorthands such as `^1.0` or `~=1.2` aren't accepted. Mutually exclusive
+   * with version.
+   *
    * @public
    */
   versionRange?: string | undefined;
 }
 
 /**
- * <p>The value of a condition. Specify exactly one member, matching the signal and operator: <code>packageIdentity</code> for PACKAGE_IDENTITY with MATCHES, <code>severity</code> for INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or NOT_EQUALS, <code>stringValue</code> for EQUALS or NOT_EQUALS, and <code>stringSet</code> for IN.</p>
+ * The value of a condition. Specify exactly one member, matching the signal and operator: `packageIdentity` for PACKAGE_IDENTITY with
+ * MATCHES, `severity` for INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or NOT_EQUALS, `stringValue` for EQUALS or NOT_EQUALS, and
+ * `stringSet` for IN.
+ *
  * @public
  */
 export type ConditionValue =
@@ -5422,7 +6263,8 @@ export type ConditionValue =
  */
 export namespace ConditionValue {
   /**
-   * <p>The package to match, for the PACKAGE_IDENTITY signal.</p>
+   * The package to match, for the PACKAGE_IDENTITY signal.
+   *
    * @public
    */
   export interface PackageIdentityMember {
@@ -5434,7 +6276,8 @@ export namespace ConditionValue {
   }
 
   /**
-   * <p>An Amazon Inspector severity, for the INSPECTOR_SEVERITY signal.</p>
+   * An Amazon Inspector severity, for the INSPECTOR_SEVERITY signal.
+   *
    * @public
    */
   export interface SeverityMember {
@@ -5446,7 +6289,8 @@ export namespace ConditionValue {
   }
 
   /**
-   * <p>A single value, for the EQUALS and NOT_EQUALS operators.</p>
+   * A single value, for the EQUALS and NOT_EQUALS operators.
+   *
    * @public
    */
   export interface StringValueMember {
@@ -5458,7 +6302,8 @@ export namespace ConditionValue {
   }
 
   /**
-   * <p>A set of up to 20 values, for the IN operator.</p>
+   * A set of up to 20 values, for the IN operator.
+   *
    * @public
    */
   export interface StringSetMember {
@@ -5494,738 +6339,878 @@ export namespace ConditionValue {
 }
 
 /**
- * <p>A single condition: a signal, an operator, and a value. The service checks that the operator and value are valid for the signal when the policy is created or updated.</p>
+ * A single condition: a signal, an operator, and a value. The service checks that the operator and value are valid for the signal when
+ * the policy is created or updated.
+ *
  * @public
  */
 export interface Condition {
   /**
-   * <p>The package attribute that the condition tests.</p>
+   * The package attribute that the condition tests.
+   *
    * @public
    */
   signal: Signal | undefined;
 
   /**
-   * <p>How the signal is compared with the value.</p>
+   * How the signal is compared with the value.
+   *
    * @public
    */
   operator: Operator | undefined;
 
   /**
-   * <p>The value to compare the signal with. Omit it for the PRESENT operator, which takes no value.</p>
+   * The value to compare the signal with. Omit it for the PRESENT operator, which takes no value.
+   *
    * @public
    */
   value?: ConditionValue | undefined;
 }
 
 /**
- * <p>Input for <code>CreatePackageDecision</code>.</p>
+ * Input for `CreatePackageDecision`.
+ *
  * @public
  */
 export interface CreatePackageDecisionRequest {
   /**
-   * <p>The package URL (purl) of the package version to evaluate, such as <code>pkg:npm/lodash@4.17.21</code>.</p>
+   * The package URL (purl) of the package version to evaluate, such as `pkg:npm/lodash@4.17.21`.
+   *
    * @public
    */
   purl: string | undefined;
 
   /**
-   * <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same parameters returns the original decision, and the same token with different parameters returns ValidationException. Requests without a token are rejected with ValidationException.</p>
+   * Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same parameters returns the original
+   * decision, and the same token with different parameters returns ValidationException. Requests without a token are rejected with
+   * ValidationException.
+   *
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * <p>Output for <code>CreatePackageDecision</code>.</p>
+ * Output for `CreatePackageDecision`.
+ *
  * @public
  */
 export interface CreatePackageDecisionResponse {
   /**
-   * <p>The ID of the decision. Use it with GetPackageDecision and ListDecisionEvidence.</p>
+   * The ID of the decision. Use it with GetPackageDecision and ListDecisionEvidence.
+   *
    * @public
    */
   decisionId: string | undefined;
 
   /**
-   * <p>The package URL (purl) that was evaluated, as accepted by the service.</p>
+   * The package URL (purl) that was evaluated, as accepted by the service.
+   *
    * @public
    */
   canonicalPurl: string | undefined;
 
   /**
-   * <p>The result of policy evaluation: DENY when the malicious-package baseline or a deny rule matched and no policy exception suppressed it, otherwise ALLOW.</p>
+   * The result of policy evaluation: DENY when the malicious-package baseline or a deny rule matched and no policy exception suppressed it,
+   * otherwise ALLOW.
+   *
    * @public
    */
   evaluatedAction: PackageAction | undefined;
 
   /**
-   * <p>The action to take. It differs from evaluatedAction only when enforcementMode is AUDIT: evaluatedAction is then DENY and enforcementAction is ALLOW.</p>
+   * The action to take. It differs from evaluatedAction only when enforcementMode is AUDIT: evaluatedAction is then DENY and
+   * enforcementAction is ALLOW.
+   *
    * @public
    */
   enforcementAction: PackageAction | undefined;
 
   /**
-   * <p>The strongest enforcement mode among matches that a policy exception didn't suppress: ENFORCE for the malicious-package baseline or an enforced rule, AUDIT for an audit-mode rule. NONE when there is no such match, including when policy exceptions suppressed every match.</p>
+   * The strongest enforcement mode among matches that a policy exception didn't suppress: ENFORCE for the malicious-package baseline or an
+   * enforced rule, AUDIT for an audit-mode rule. NONE when there is no such match, including when policy exceptions suppressed every match.
+   *
    * @public
    */
   enforcementMode: EnforcementMode | undefined;
 
   /**
-   * <p>Why the decision was made.</p>
+   * Why the decision was made.
+   *
    * @public
    */
   reason: DecisionReason | undefined;
 }
 
 /**
- * <p>Input for creating a new penetration test.</p>
+ * Input for creating a new penetration test.
+ *
  * @public
  */
 export interface CreatePentestInput {
   /**
-   * <p>Title of the penetration test.</p>
+   * Title of the penetration test.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>Assets to be tested during the penetration test.</p>
+   * Assets to be tested during the penetration test.
+   *
    * @public
    */
   assets?: PentestAssets | undefined;
 
   /**
-   * <p>A list of risk types excluded from the pentest execution.</p>
+   * A list of risk types excluded from the pentest execution.
+   *
    * @public
    */
   excludeRiskTypes?: PentestRiskType[] | undefined;
 
   /**
-   * <p>Service role ARN for accessing customer resources.</p>
+   * Service role ARN for accessing customer resources.
+   *
    * @public
    */
   serviceRole?: string | undefined;
 
   /**
-   * <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
+   * CloudWatch log group and stream prefix where pentest execution logs are stored.
+   *
    * @public
    */
   logConfig?: PentestCloudWatchLog | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Configuration for network traffic filtering.</p>
+   * Configuration for network traffic filtering.
+   *
    * @public
    */
   networkTrafficConfig?: PentestNetworkTrafficConfig | undefined;
 
   /**
-   * <p>Strategy for code remediation on findings.</p>
+   * Strategy for code remediation on findings.
+   *
    * @public
    */
   codeRemediationStrategy?: PentestCodeRemediationStrategy | undefined;
 
   /**
-   * <p>Strategy for threat modeling when the pentest runs.</p>
+   * Strategy for threat modeling when the pentest runs.
+   *
    * @public
    */
   threatModelingStrategy?: PentestThreatModelingStrategy | undefined;
 
   /**
-   * <p>Strategy for cleaning up resources after pentest job completion.</p>
+   * Strategy for cleaning up resources after pentest job completion.
+   *
    * @public
    */
   cleanUpStrategy?: PentestCleanUpStrategy | undefined;
 
   /**
-   * <p>List of managed skills to disable for this pentest.</p>
+   * List of managed skills to disable for this pentest.
+   *
    * @public
    */
   disableManagedSkills?: PentestSkillType[] | undefined;
 
   /**
-   * <p>VPC configuration that the security testing environment accesses.</p>
+   * VPC configuration that the security testing environment accesses.
+   *
    * @public
    */
   vpcConfig?: PentestVpcConfig | undefined;
 
   /**
-   * <p>Max billable agent-hours for jobs created from this pentest.</p>
+   * Max billable agent-hours for jobs created from this pentest.
+   *
    * @public
    */
   maxTaskHours?: number | undefined;
 }
 
 /**
- * <p>Output for the CreatePentest operation.</p>
+ * Output for the CreatePentest operation.
+ *
  * @public
  */
 export interface CreatePentestOutput {
   /**
-   * <p>Identifier of the created pentest.</p>
+   * Identifier of the created pentest.
+   *
    * @public
    */
   pentestId?: string | undefined;
 
   /**
-   * <p>Title of the created pentest.</p>
+   * Title of the created pentest.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>Timestamp when the pentest was created.</p>
+   * Timestamp when the pentest was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the pentest was last updated.</p>
+   * Timestamp when the pentest was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Assets to be tested in the created pentest.</p>
+   * Assets to be tested in the created pentest.
+   *
    * @public
    */
   assets?: PentestAssets | undefined;
 
   /**
-   * <p>A list of risk types excluded from the pentest execution.</p>
+   * A list of risk types excluded from the pentest execution.
+   *
    * @public
    */
   excludeRiskTypes?: PentestRiskType[] | undefined;
 
   /**
-   * <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
+   * CloudWatch log group and stream prefix where pentest execution logs are stored.
+   *
    * @public
    */
   logConfig?: PentestCloudWatchLog | undefined;
 
   /**
-   * <p>Service role ARN for accessing customer resources.</p>
+   * Service role ARN for accessing customer resources.
+   *
    * @public
    */
   serviceRole?: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId?: string | undefined;
 
   /**
-   * <p>Strategy for cleaning up resources after pentest job completion.</p>
+   * Strategy for cleaning up resources after pentest job completion.
+   *
    * @public
    */
   cleanUpStrategy?: PentestCleanUpStrategy | undefined;
 
   /**
-   * <p>Max billable agent-hours for jobs created from this pentest.</p>
+   * Max billable agent-hours for jobs created from this pentest.
+   *
    * @public
    */
   maxTaskHours?: number | undefined;
 }
 
 /**
- * <p>The conditions of a rule. All of them must be true for the rule to match.</p>
+ * The conditions of a rule. All of them must be true for the rule to match.
+ *
  * @public
  */
 export interface DenyWhen {
   /**
-   * <p>The conditions, from 1 to 20. All of them must be true for the rule to match.</p>
+   * The conditions, from 1 to 20. All of them must be true for the rule to match.
+   *
    * @public
    */
   allOf: Condition[] | undefined;
 }
 
 /**
- * <p>A single deny rule. The rule matches a package when all of its conditions are true. When several rules match, the strongest enforcement mode wins.</p>
+ * A single deny rule. The rule matches a package when all of its conditions are true. When several rules match, the strongest enforcement
+ * mode wins.
+ *
  * @public
  */
 export interface Rule {
   /**
-   * <p>The identifier of the rule, unique within the policy. Policy exceptions and decision evidence refer to rules by this ID.</p>
+   * The identifier of the rule, unique within the policy. Policy exceptions and decision evidence refer to rules by this ID.
+   *
    * @public
    */
   ruleId: string | undefined;
 
   /**
-   * <p>What happens when the rule matches. ENFORCE denies the package. AUDIT records the match and allows the package.</p>
+   * What happens when the rule matches. ENFORCE denies the package. AUDIT records the match and allows the package.
+   *
    * @public
    */
   enforcementMode: PolicyEnforcementMode | undefined;
 
   /**
-   * <p>The conditions that must all be true for the rule to match.</p>
+   * The conditions that must all be true for the rule to match.
+   *
    * @public
    */
   denyWhen: DenyWhen | undefined;
 }
 
 /**
- * <p>A deny-only policy owned by one account in one Region. A policy holds up to five rules, and each rule is evaluated on its own. A package is denied when an ENFORCE rule matches it and no active policy exception suppresses that rule.</p>
+ * A deny-only policy owned by one account in one Region. A policy holds up to five rules, and each rule is evaluated on its own. A
+ * package is denied when an ENFORCE rule matches it and no active policy exception suppresses that rule.
+ *
  * @public
  */
 export interface SupplyChainPolicy {
   /**
-   * <p>The display name of the policy.</p>
+   * The display name of the policy.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>A description of the policy.</p>
+   * A description of the policy.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The deny rules of the policy, from 1 to 5.</p>
+   * The deny rules of the policy, from 1 to 5.
+   *
    * @public
    */
   rules: Rule[] | undefined;
 }
 
 /**
- * <p>Input for <code>CreateSupplyChainPolicy</code>.</p>
+ * Input for `CreateSupplyChainPolicy`.
+ *
  * @public
  */
 export interface CreateSupplyChainPolicyRequest {
   /**
-   * <p>The policy to create: its name, description, and rules.</p>
+   * The policy to create: its name, description, and rules.
+   *
    * @public
    */
   policy: SupplyChainPolicy | undefined;
 
   /**
-   * <p>Tags to add to the policy when it's created.</p>
+   * Tags to add to the policy when it's created.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same policy returns the policy it created. The same token with a different policy, or after that policy was deleted, returns ConflictException. Tags are not compared, and a repeated create leaves the policy's tags unchanged.</p>
+   * Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same policy returns the policy it
+   * created. The same token with a different policy, or after that policy was deleted, returns ConflictException. Tags are not compared,
+   * and a repeated create leaves the policy's tags unchanged.
+   *
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * <p>Output for <code>CreateSupplyChainPolicy</code>.</p>
+ * Output for `CreateSupplyChainPolicy`.
+ *
  * @public
  */
 export interface CreateSupplyChainPolicyResponse {
   /**
-   * <p>Opaque identifier generated by the service.</p>
+   * Opaque identifier generated by the service.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The ARN of the policy.</p>
+   * The ARN of the policy.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The policy as stored.</p>
+   * The policy as stored.
+   *
    * @public
    */
   policy: SupplyChainPolicy | undefined;
 
   /**
-   * <p>The time the policy was created.</p>
+   * The time the policy was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time the policy was last updated. Equal to createdAt for a new policy.</p>
+   * The time the policy was last updated. Equal to createdAt for a new policy.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The tags on the policy.</p>
+   * The tags on the policy.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Temporarily suppresses specific rules of exactly one referenced customer or service-managed policy. An exception never produces an allow decision.</p>
+ * Temporarily suppresses specific rules of exactly one referenced customer or service-managed policy. An exception never produces an
+ * allow decision.
+ *
  * @public
  */
 export interface SupplyChainPolicyException {
   /**
-   * <p>Customer-chosen display name.</p>
+   * Customer-chosen display name.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The ARN of the policy that the exception applies to, either a customer-managed or a service-managed policy in the same account and Region.</p>
+   * The ARN of the policy that the exception applies to, either a customer-managed or a service-managed policy in the same account and
+   * Region.
+   *
    * @public
    */
   policyArn: string | undefined;
 
   /**
-   * <p>The IDs of the rules in that policy to suppress.</p>
+   * The IDs of the rules in that policy to suppress.
+   *
    * @public
    */
   ruleIds: string[] | undefined;
 
   /**
-   * <p>The package that the exception applies to. Rules are suppressed only for packages that match this identity.</p>
+   * The package that the exception applies to. Rules are suppressed only for packages that match this identity.
+   *
    * @public
    */
   package: PackageIdentity | undefined;
 
   /**
-   * <p>Why the exception is needed.</p>
+   * Why the exception is needed.
+   *
    * @public
    */
   justification: string | undefined;
 
   /**
-   * <p>Must be in the future and no later than 365 days after the exception was originally created.</p>
+   * Must be in the future and no later than 365 days after the exception was originally created.
+   *
    * @public
    */
   expiresAt: Date | undefined;
 }
 
 /**
- * <p>Input for <code>CreateSupplyChainPolicyException</code>.</p>
+ * Input for `CreateSupplyChainPolicyException`.
+ *
  * @public
  */
 export interface CreateSupplyChainPolicyExceptionRequest {
   /**
-   * <p>The exception to create: the policy and rules it suppresses, the package it applies to, a justification, and an expiry time.</p>
+   * The exception to create: the policy and rules it suppresses, the package it applies to, a justification, and an expiry time.
+   *
    * @public
    */
   exception: SupplyChainPolicyException | undefined;
 
   /**
-   * <p>Tags to add to the policy exception when it's created.</p>
+   * Tags to add to the policy exception when it's created.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same exception returns the exception it created. The same token with a different exception, or after that exception was deleted, returns ConflictException. Tags are not compared, and a repeated create leaves the exception's tags unchanged.</p>
+   * Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same exception returns the exception
+   * it created. The same token with a different exception, or after that exception was deleted, returns ConflictException. Tags are not
+   * compared, and a repeated create leaves the exception's tags unchanged.
+   *
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * <p>Output for <code>CreateSupplyChainPolicyException</code>.</p>
+ * Output for `CreateSupplyChainPolicyException`.
+ *
  * @public
  */
 export interface CreateSupplyChainPolicyExceptionResponse {
   /**
-   * <p>Opaque identifier generated by the service.</p>
+   * Opaque identifier generated by the service.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The ARN of the policy exception.</p>
+   * The ARN of the policy exception.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The policy exception as stored.</p>
+   * The policy exception as stored.
+   *
    * @public
    */
   exception: SupplyChainPolicyException | undefined;
 
   /**
-   * <p>Computed from expiresAt at read time.</p>
+   * Computed from expiresAt at read time.
+   *
    * @public
    */
   status: ExceptionStatus | undefined;
 
   /**
-   * <p>The time the policy exception was created.</p>
+   * The time the policy exception was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time the policy exception was last updated. Equal to createdAt for a new exception.</p>
+   * The time the policy exception was last updated. Equal to createdAt for a new exception.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The tags on the policy exception.</p>
+   * The tags on the policy exception.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Input for creating a new target domain.</p>
+ * Input for creating a new target domain.
+ *
  * @public
  */
 export interface CreateTargetDomainInput {
   /**
-   * <p>Domain name of the target domain.</p>
+   * Domain name of the target domain.
+   *
    * @public
    */
   targetDomainName: string | undefined;
 
   /**
-   * <p>Verification method for the target domain.</p>
+   * Verification method for the target domain.
+   *
    * @public
    */
   verificationMethod: DomainVerificationMethod | undefined;
 
   /**
-   * <p>Tags to add to the target domain when it's created.</p>
+   * Tags to add to the target domain when it's created.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Output for the CreateTargetDomain operation.</p>
+ * Output for the CreateTargetDomain operation.
+ *
  * @public
  */
 export interface CreateTargetDomainOutput {
   /**
-   * <p>Unique identifier of the created target domain.</p>
+   * Unique identifier of the created target domain.
+   *
    * @public
    */
   targetDomainId: string | undefined;
 
   /**
-   * <p>Name of the created target domain.</p>
+   * Name of the created target domain.
+   *
    * @public
    */
   domainName: string | undefined;
 
   /**
-   * <p>Current verification status of the registered target domain.</p>
+   * Current verification status of the registered target domain.
+   *
    * @public
    */
   verificationStatus: TargetDomainStatus | undefined;
 
   /**
-   * <p>Reason for the current target domain verification status.</p>
+   * Reason for the current target domain verification status.
+   *
    * @public
    */
   verificationStatusReason?: string | undefined;
 
   /**
-   * <p>Verification details to verify registered target domain.</p>
+   * Verification details to verify registered target domain.
+   *
    * @public
    */
   verificationDetails?: TargetDomainVerificationDetails | undefined;
 
   /**
-   * <p>Timestamp when the target domain was registered.</p>
+   * Timestamp when the target domain was registered.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the target domain was last successfully verified.</p>
+   * Timestamp when the target domain was last successfully verified.
+   *
    * @public
    */
   verifiedAt?: Date | undefined;
 }
 
 /**
- * <p>Input for <code>DeleteSupplyChainPolicy</code>.</p>
+ * Input for `DeleteSupplyChainPolicy`.
+ *
  * @public
  */
 export interface DeleteSupplyChainPolicyRequest {
   /**
-   * <p>The ID of the policy to delete.</p>
+   * The ID of the policy to delete.
+   *
    * @public
    */
   id: string | undefined;
 }
 
 /**
- * <p>Input for <code>DeleteSupplyChainPolicyException</code>.</p>
+ * Input for `DeleteSupplyChainPolicyException`.
+ *
  * @public
  */
 export interface DeleteSupplyChainPolicyExceptionRequest {
   /**
-   * <p>The ID of the policy exception to delete.</p>
+   * The ID of the policy exception to delete.
+   *
    * @public
    */
   id: string | undefined;
 }
 
 /**
- * <p>Input for deleting a target domain.</p>
+ * Input for deleting a target domain.
+ *
  * @public
  */
 export interface DeleteTargetDomainInput {
   /**
-   * <p>Unique identifier of the target domain to delete.</p>
+   * Unique identifier of the target domain to delete.
+   *
    * @public
    */
   targetDomainId: string | undefined;
 }
 
 /**
- * <p>Output for the DeleteTargetDomain operation.</p>
+ * Output for the DeleteTargetDomain operation.
+ *
  * @public
  */
 export interface DeleteTargetDomainOutput {
   /**
-   * <p>Unique identifier of the deleted target domain.</p>
+   * Unique identifier of the deleted target domain.
+   *
    * @public
    */
   targetDomainId?: string | undefined;
 }
 
 /**
- * <p>The create Code Configuration.</p>
+ * The create Code Configuration.
+ *
  * @public
  */
 export interface CreateCodeConfiguration {
   /**
-   * <p>GA source configuration for code and customer-authored context.</p>
+   * GA source configuration for code and customer-authored context.
+   *
    * @public
    */
   sourceConfiguration?: EnvironmentSourceConfiguration | undefined;
 
   /**
-   * <p>Environment-level operating policy.</p>
+   * Environment-level operating policy.
+   *
    * @public
    */
   environmentConfiguration?: EnvironmentConfiguration | undefined;
 }
 
 /**
- * <p>Customer VPC configuration that the security testing environment accesses.</p>
+ * Customer VPC configuration that the security testing environment accesses.
+ *
  * @public
  */
 export interface PentestVpc {
   /**
-   * <p>ARN of the customer VPC.</p>
+   * ARN of the customer VPC.
+   *
    * @public
    */
   vpcArn: string | undefined;
 
   /**
-   * <p>List of security group ARNs in the customer VPC.</p>
+   * List of security group ARNs in the customer VPC.
+   *
    * @public
    */
   securityGroupArns: string[] | undefined;
 
   /**
-   * <p>List of subnet ARNs in the customer VPC.</p>
+   * List of subnet ARNs in the customer VPC.
+   *
    * @public
    */
   subnetArns: string[] | undefined;
 }
 
 /**
- * <p>AWS resource configuration.</p>
+ * AWS resource configuration.
+ *
  * @public
  */
 export interface PentestAwsResources {
   /**
-   * <p>VPC configurations.</p>
+   * VPC configurations.
+   *
    * @public
    */
   vpcs?: PentestVpc[] | undefined;
 
   /**
-   * <p>CloudWatch log group ARNs.</p>
+   * CloudWatch log group ARNs.
+   *
    * @public
    */
   logGroups?: string[] | undefined;
 
   /**
-   * <p>S3 bucket ARNs.</p>
+   * S3 bucket ARNs.
+   *
    * @public
    */
   s3Buckets?: string[] | undefined;
 
   /**
-   * <p>SecretsManager secret ARNs used to store tester credentials for pentests.</p>
+   * SecretsManager secret ARNs used to store tester credentials for pentests.
+   *
    * @public
    */
   secretArns?: string[] | undefined;
 
   /**
-   * <p>Lambda function ARNs used to retrieve tester credentials for pentests.</p>
+   * Lambda function ARNs used to retrieve tester credentials for pentests.
+   *
    * @public
    */
   lambdaFunctionArns?: string[] | undefined;
 
   /**
-   * <p>IAM role ARNs. The caller must have <code>iam:PassRole</code> permission for every role supplied.</p>
+   * IAM role ARNs. The caller must have `iam:PassRole` permission for every role supplied.
+   *
    * @public
    */
   iamRoles?: string[] | undefined;
 }
 
 /**
- * <p>Pentest settings for an environment. Every member is optional. On <code>UpdateEnvironment</code>, an empty object removes the environment's pentest configuration, and each member that is set replaces the stored member while unset members keep their stored values. On <code>CreateEnvironment</code>, an empty object is rejected.</p>
+ * Pentest settings for an environment. Every member is optional. On `UpdateEnvironment`, an empty object removes the environment's
+ * pentest configuration, and each member that is set replaces the stored member while unset members keep their stored values. On
+ * `CreateEnvironment`, an empty object is rejected.
+ *
  * @public
  */
 export interface PentestConfigurationInput {
   /**
-   * <p>AWS resource configurations.</p>
+   * AWS resource configurations.
+   *
    * @public
    */
   awsResources?: PentestAwsResources | undefined;
 
   /**
-   * <p>List of target domain IDs that can be used in pentests. Each ID names a target domain in the caller's account, with the ARN <code>arn:\{partition\}:continuum:\{region\}:\{account\}:pentest-target-domain/\{targetDomainId\}</code>.</p>
+   * List of target domain IDs that can be used in pentests. Each ID names a target domain in the caller's account, with the ARN
+   * `arn:\{partition\}:continuum:\{region\}:\{account\}:pentest-target-domain/\{targetDomainId\}`.
+   *
    * @public
    */
   targetDomainIds?: string[] | undefined;
 }
 
 /**
- * <p>The create Environment Configuration.</p>
+ * The create Environment Configuration.
+ *
  * @public
  */
 export interface CreateEnvironmentConfiguration {
   /**
-   * <p>The code Configuration.</p>
+   * The code Configuration.
+   *
    * @public
    */
   codeConfiguration?: CreateCodeConfiguration | undefined;
 
   /**
-   * <p>Configuration for pentesting. An empty object is rejected.</p>
+   * Configuration for pentesting. An empty object is rejected.
+   *
    * @public
    */
   pentestConfiguration?: PentestConfigurationInput | undefined;
 }
 
 /**
- * Specifies the name and type-specific configuration of the new environment. Source and operating-policy settings belong to configuration.codeConfiguration. Pentest settings belong to configuration.pentestConfiguration.
+ * Specifies the name and type-specific configuration of the new environment. Source and operating-policy settings belong to
+ * configuration.codeConfiguration. Pentest settings belong to configuration.pentestConfiguration.
  * @public
  */
 export interface CreateEnvironmentInput {
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The configuration.</p>
+   * The configuration.
+   *
    * @public
    */
   configuration?: CreateEnvironmentConfiguration | undefined;
@@ -6243,25 +7228,29 @@ export interface CreateEnvironmentInput {
  */
 export interface CreateEnvironmentOutput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: EnvironmentStatus | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -6279,7 +7268,8 @@ export interface CreateEnvironmentOutput {
  */
 export interface DeleteEnvironmentInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
@@ -6291,13 +7281,15 @@ export interface DeleteEnvironmentInput {
  */
 export interface DisassociateCollectorInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the collector.</p>
+   * The Amazon Resource Name (ARN) of the collector.
+   *
    * @public
    */
   collectorArn: string | undefined;
@@ -6309,49 +7301,57 @@ export interface DisassociateCollectorInput {
  */
 export interface GetEnvironmentInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 }
 
 /**
- * <p>Pentest settings stored for an environment. Returned only when the environment has a pentest configuration.</p>
+ * Pentest settings stored for an environment. Returned only when the environment has a pentest configuration.
+ *
  * @public
  */
 export interface PentestConfigurationDetails {
   /**
-   * <p>AWS resource configurations.</p>
+   * AWS resource configurations.
+   *
    * @public
    */
   awsResources?: PentestAwsResources | undefined;
 
   /**
-   * <p>List of target domain IDs that can be used in pentests.</p>
+   * List of target domain IDs that can be used in pentests.
+   *
    * @public
    */
   targetDomainIds?: string[] | undefined;
 
   /**
-   * <p>The timestamp when the pentest configuration was last updated.</p>
+   * The timestamp when the pentest configuration was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 }
 
 /**
- * <p>The environment Configuration Details.</p>
+ * The environment Configuration Details.
+ *
  * @public
  */
 export interface EnvironmentConfigurationDetails {
   /**
-   * <p>The code Configuration.</p>
+   * The code Configuration.
+   *
    * @public
    */
   codeConfiguration?: CodeConfigurationDetails | undefined;
 
   /**
-   * <p>The environment's pentest configuration. Omitted when the environment has no pentest configuration.</p>
+   * The environment's pentest configuration. Omitted when the environment has no pentest configuration.
+   *
    * @public
    */
   pentestConfiguration?: PentestConfigurationDetails | undefined;
@@ -6363,55 +7363,64 @@ export interface EnvironmentConfigurationDetails {
  */
 export interface GetEnvironmentOutput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: EnvironmentStatus | undefined;
 
   /**
-   * <p>The status Message.</p>
+   * The status Message.
+   *
    * @public
    */
   statusMessage?: string | undefined;
 
   /**
-   * <p>The status Updated At.</p>
+   * The status Updated At.
+   *
    * @public
    */
   statusUpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was last updated.</p>
+   * The timestamp when the resource was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The configuration.</p>
+   * The configuration.
+   *
    * @public
    */
   configuration: EnvironmentConfigurationDetails | undefined;
@@ -6429,7 +7438,8 @@ export interface GetEnvironmentOutput {
  */
 export interface ListAssociatedCollectorsInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
@@ -6453,7 +7463,8 @@ export interface ListAssociatedCollectorsInput {
  */
 export interface ListAssociatedCollectorsOutput {
   /**
-   * <p>The associated Collectors.</p>
+   * The associated Collectors.
+   *
    * @public
    */
   associatedCollectors: AssociatedCollector[] | undefined;
@@ -6497,36 +7508,42 @@ export interface ListEnvironmentsInput {
 }
 
 /**
- * <p>The environment List Entry.</p>
+ * The environment List Entry.
+ *
  * @public
  */
 export interface EnvironmentListEntry {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: EnvironmentStatus | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -6538,7 +7555,8 @@ export interface EnvironmentListEntry {
  */
 export interface ListEnvironmentsOutput {
   /**
-   * <p>The items.</p>
+   * The items.
+   *
    * @public
    */
   items: EnvironmentListEntry[] | undefined;
@@ -6552,60 +7570,74 @@ export interface ListEnvironmentsOutput {
 }
 
 /**
- * <p>The update Code Configuration.</p>
+ * The update Code Configuration.
+ *
  * @public
  */
 export interface UpdateCodeConfiguration {
   /**
-   * <p>GA source configuration for code and customer-authored context.</p>
+   * GA source configuration for code and customer-authored context.
+   *
    * @public
    */
   sourceConfiguration?: EnvironmentSourceConfiguration | undefined;
 
   /**
-   * <p>Environment-level operating policy.</p>
+   * Environment-level operating policy.
+   *
    * @public
    */
   environmentConfiguration?: EnvironmentConfiguration | undefined;
 }
 
 /**
- * <p>The update Environment Configuration.</p>
+ * The update Environment Configuration.
+ *
  * @public
  */
 export interface UpdateEnvironmentConfiguration {
   /**
-   * <p>The code Configuration.</p>
+   * The code Configuration.
+   *
    * @public
    */
   codeConfiguration?: UpdateCodeConfiguration | undefined;
 
   /**
-   * <p>Changes to the pentest configuration. Omission or null preserves it. An empty object, or an object whose members are all null, removes it. Each member that is set replaces the stored member; unset members keep their stored values.</p>
+   * Changes to the pentest configuration. Omission or null preserves it. An empty object, or an object whose members are all null, removes
+   * it. Each member that is set replaces the stored member; unset members keep their stored values.
+   *
    * @public
    */
   pentestConfiguration?: PentestConfigurationInput | undefined;
 }
 
 /**
- * Specifies the mutable environment properties. Supply a name, a change under configuration.codeConfiguration, or configuration.pentestConfiguration. Its sourceConfiguration.s3Sources and sourceConfiguration.repositorySources replace the S3 source and repository selections. Its environmentConfiguration has patch semantics: omitted members preserve stored values, scanFrequency updates scan cadence, and network, patchCreationPolicy and focusMode replace the corresponding policies. A focusMode change applies only to findings created after it; findings created before it are unaffected.
+ * Specifies the mutable environment properties. Supply a name, a change under configuration.codeConfiguration, or
+ * configuration.pentestConfiguration. Its sourceConfiguration.s3Sources and sourceConfiguration.repositorySources replace the S3 source
+ * and repository selections. Its environmentConfiguration has patch semantics: omitted members preserve stored values, scanFrequency
+ * updates scan cadence, and network, patchCreationPolicy and focusMode replace the corresponding policies. A focusMode change applies
+ * only to findings created after it; findings created before it are unaffected.
  * @public
  */
 export interface UpdateEnvironmentInput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>The configuration.</p>
+   * The configuration.
+   *
    * @public
    */
   configuration?: UpdateEnvironmentConfiguration | undefined;
@@ -6617,115 +7649,136 @@ export interface UpdateEnvironmentInput {
  */
 export interface UpdateEnvironmentOutput {
   /**
-   * <p>The identifier of the environment.</p>
+   * The identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The current status of the resource.</p>
+   * The current status of the resource.
+   *
    * @public
    */
   status: EnvironmentStatus | undefined;
 
   /**
-   * <p>The status Message.</p>
+   * The status Message.
+   *
    * @public
    */
   statusMessage?: string | undefined;
 
   /**
-   * <p>The status Updated At.</p>
+   * The status Updated At.
+   *
    * @public
    */
   statusUpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The configuration.</p>
+   * The configuration.
+   *
    * @public
    */
   configuration: EnvironmentConfigurationDetails | undefined;
 }
 
 /**
- * <p>Input for <code>GetPackageDecision</code>.</p>
+ * Input for `GetPackageDecision`.
+ *
  * @public
  */
 export interface GetPackageDecisionRequest {
   /**
-   * <p>The ID of the decision, as returned by CreatePackageDecision.</p>
+   * The ID of the decision, as returned by CreatePackageDecision.
+   *
    * @public
    */
   decisionId: string | undefined;
 }
 
 /**
- * <p>Output for <code>GetPackageDecision</code>.</p>
+ * Output for `GetPackageDecision`.
+ *
  * @public
  */
 export interface GetPackageDecisionResponse {
   /**
-   * <p>The ID of the decision.</p>
+   * The ID of the decision.
+   *
    * @public
    */
   decisionId: string | undefined;
 
   /**
-   * <p>The time the package was evaluated. Policy exceptions are applied based on this time.</p>
+   * The time the package was evaluated. Policy exceptions are applied based on this time.
+   *
    * @public
    */
   evaluatedAt: Date | undefined;
 
   /**
-   * <p>The time the decision was recorded.</p>
+   * The time the decision was recorded.
+   *
    * @public
    */
   completedAt: Date | undefined;
 
   /**
-   * <p>The package URL (purl) that was evaluated, as accepted by the service.</p>
+   * The package URL (purl) that was evaluated, as accepted by the service.
+   *
    * @public
    */
   canonicalPurl: string | undefined;
 
   /**
-   * <p>The result of policy evaluation: DENY when the malicious-package baseline or a deny rule matched and no policy exception suppressed it, otherwise ALLOW.</p>
+   * The result of policy evaluation: DENY when the malicious-package baseline or a deny rule matched and no policy exception suppressed it,
+   * otherwise ALLOW.
+   *
    * @public
    */
   evaluatedAction: PackageAction | undefined;
 
   /**
-   * <p>The action the caller was told to take. It differs from evaluatedAction only when enforcementMode is AUDIT.</p>
+   * The action the caller was told to take. It differs from evaluatedAction only when enforcementMode is AUDIT.
+   *
    * @public
    */
   enforcementAction: PackageAction | undefined;
 
   /**
-   * <p>The strongest enforcement mode among matches that a policy exception didn't suppress: ENFORCE for the malicious-package baseline or an enforced rule, AUDIT for an audit-mode rule. NONE when there is no such match, including when policy exceptions suppressed every match.</p>
+   * The strongest enforcement mode among matches that a policy exception didn't suppress: ENFORCE for the malicious-package baseline or an
+   * enforced rule, AUDIT for an audit-mode rule. NONE when there is no such match, including when policy exceptions suppressed every match.
+   *
    * @public
    */
   enforcementMode: EnforcementMode | undefined;
 
   /**
-   * <p>Why the decision was made.</p>
+   * Why the decision was made.
+   *
    * @public
    */
   reason: DecisionReason | undefined;
@@ -6737,7 +7790,8 @@ export interface GetPackageDecisionResponse {
  */
 export interface GetResourcePolicyInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   * The Amazon Resource Name (ARN) of the resource.
+   *
    * @public
    */
   arn: string | undefined;
@@ -6749,338 +7803,397 @@ export interface GetResourcePolicyInput {
  */
 export interface GetResourcePolicyOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   * The Amazon Resource Name (ARN) of the resource.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The policy.</p>
+   * The policy.
+   *
    * @public
    */
   policy: string | undefined;
 
   /**
-   * <p>The identifier of the revision.</p>
+   * The identifier of the revision.
+   *
    * @public
    */
   revisionId: string | undefined;
 }
 
 /**
- * <p>Input for <code>GetSupplyChainManagedPolicy</code>.</p>
+ * Input for `GetSupplyChainManagedPolicy`.
+ *
  * @public
  */
 export interface GetSupplyChainManagedPolicyRequest {
   /**
-   * <p>The ID of the service-managed policy. ListSupplyChainPolicies returns the IDs.</p>
+   * The ID of the service-managed policy. ListSupplyChainPolicies returns the IDs.
+   *
    * @public
    */
   id: string | undefined;
 }
 
 /**
- * <p>Output for <code>GetSupplyChainManagedPolicy</code>.</p>
+ * Output for `GetSupplyChainManagedPolicy`.
+ *
  * @public
  */
 export interface GetSupplyChainManagedPolicyResponse {
   /**
-   * <p>The ID of the service-managed policy.</p>
+   * The ID of the service-managed policy.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The ARN of the service-managed policy.</p>
+   * The ARN of the service-managed policy.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The AWS service that manages the policy, as a service principal.</p>
+   * The AWS service that manages the policy, as a service principal.
+   *
    * @public
    */
   managedBy: string | undefined;
 
   /**
-   * <p>The name, description, and rules of the policy.</p>
+   * The name, description, and rules of the policy.
+   *
    * @public
    */
   policy: SupplyChainPolicy | undefined;
 }
 
 /**
- * <p>Input for <code>GetSupplyChainPolicy</code>.</p>
+ * Input for `GetSupplyChainPolicy`.
+ *
  * @public
  */
 export interface GetSupplyChainPolicyRequest {
   /**
-   * <p>The ID of the policy.</p>
+   * The ID of the policy.
+   *
    * @public
    */
   id: string | undefined;
 }
 
 /**
- * <p>Output for <code>GetSupplyChainPolicy</code>.</p>
+ * Output for `GetSupplyChainPolicy`.
+ *
  * @public
  */
 export interface GetSupplyChainPolicyResponse {
   /**
-   * <p>The ID of the policy.</p>
+   * The ID of the policy.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The ARN of the policy.</p>
+   * The ARN of the policy.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The name, description, and rules of the policy.</p>
+   * The name, description, and rules of the policy.
+   *
    * @public
    */
   policy: SupplyChainPolicy | undefined;
 
   /**
-   * <p>The time the policy was created.</p>
+   * The time the policy was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time the policy was last updated.</p>
+   * The time the policy was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The tags on the policy.</p>
+   * The tags on the policy.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Input for <code>GetSupplyChainPolicyException</code>.</p>
+ * Input for `GetSupplyChainPolicyException`.
+ *
  * @public
  */
 export interface GetSupplyChainPolicyExceptionRequest {
   /**
-   * <p>The ID of the policy exception.</p>
+   * The ID of the policy exception.
+   *
    * @public
    */
   id: string | undefined;
 }
 
 /**
- * <p>Output for <code>GetSupplyChainPolicyException</code>.</p>
+ * Output for `GetSupplyChainPolicyException`.
+ *
  * @public
  */
 export interface GetSupplyChainPolicyExceptionResponse {
   /**
-   * <p>The ID of the policy exception.</p>
+   * The ID of the policy exception.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The ARN of the policy exception.</p>
+   * The ARN of the policy exception.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The definition of the policy exception.</p>
+   * The definition of the policy exception.
+   *
    * @public
    */
   exception: SupplyChainPolicyException | undefined;
 
   /**
-   * <p>Computed from expiresAt at read time.</p>
+   * Computed from expiresAt at read time.
+   *
    * @public
    */
   status: ExceptionStatus | undefined;
 
   /**
-   * <p>The time the policy exception was created.</p>
+   * The time the policy exception was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time the policy exception was last updated.</p>
+   * The time the policy exception was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The tags on the policy exception.</p>
+   * The tags on the policy exception.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Input for <code>GetVulnerability</code>.</p>
+ * Input for `GetVulnerability`.
+ *
  * @public
  */
 export interface GetVulnerabilityRequest {
   /**
-   * <p>The vulnerability ID, such as CVE-2024-1234 or an ID from MandatoryBaselineEvidence.vulnerabilityIds.</p>
+   * The vulnerability ID, such as CVE-2024-1234 or an ID from MandatoryBaselineEvidence.vulnerabilityIds.
+   *
    * @public
    */
   vulnerabilityId: string | undefined;
 }
 
 /**
- * <p>Output for <code>GetVulnerability</code>.</p>
+ * Output for `GetVulnerability`.
+ *
  * @public
  */
 export interface GetVulnerabilityResponse {
   /**
-   * <p>The vulnerability ID.</p>
+   * The vulnerability ID.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>Whether Amazon Inspector classifies this vulnerability as malicious.</p>
+   * Whether Amazon Inspector classifies this vulnerability as malicious.
+   *
    * @public
    */
   malicious?: boolean | undefined;
 
   /**
-   * <p>Amazon Inspector's severity rating.</p>
+   * Amazon Inspector's severity rating.
+   *
    * @public
    */
   severity?: VulnerabilitySeverity | undefined;
 
   /**
-   * <p>Amazon Inspector's analysis state.</p>
+   * Amazon Inspector's analysis state.
+   *
    * @public
    */
   analysisState?: VulnerabilityAnalysisState | undefined;
 
   /**
-   * <p>A description of the vulnerability.</p>
+   * A description of the vulnerability.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The CWE numbers of the weaknesses behind the vulnerability.</p>
+   * The CWE numbers of the weaknesses behind the vulnerability.
+   *
    * @public
    */
   cwes?: number[] | undefined;
 
   /**
-   * <p>URLs of advisories that describe the vulnerability.</p>
+   * URLs of advisories that describe the vulnerability.
+   *
    * @public
    */
   advisoryUrls?: string[] | undefined;
 }
 
 /**
- * <p>Write-only OAuth credentials used to authorize a GitHub.com integration. Not stored or returned after creation.</p>
+ * Write-only OAuth credentials used to authorize a GitHub.com integration. Not stored or returned after creation.
+ *
  * @public
  */
 export interface GitHubAuthorizationConfiguration {
   /**
-   * <p>OAuth authorization code returned by GitHub after the user authorizes the application.</p>
+   * OAuth authorization code returned by GitHub after the user authorizes the application.
+   *
    * @public
    */
   authorizationCode: string | undefined;
 
   /**
-   * <p>Opaque <code>state</code> echoed back by GitHub in its OAuth callback. Must match the state that StartIntegrationAuthorization returned to the same AWS account; the authorization request must have sent that call's codeChallenge. The state can be redeemed once.</p>
+   * Opaque `state` echoed back by GitHub in its OAuth callback. Must match the state that StartIntegrationAuthorization returned to the
+   * same AWS account; the authorization request must have sent that call's codeChallenge. The state can be redeemed once.
+   *
    * @public
    */
   state: string | undefined;
 
   /**
-   * <p>Optional redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned.</p>
+   * Optional redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If
+   * omitted, the App's default redirect URL is used. Not stored or returned.
+   *
    * @public
    */
   redirectUrl?: string | undefined;
 }
 
 /**
- * <p>Configuration for a GitHub.com integration using the OAuth authorization code flow.</p>
+ * Configuration for a GitHub.com integration using the OAuth authorization code flow.
+ *
  * @public
  */
 export interface GitHubConfiguration {
   /**
-   * <p>OAuth authorization used to establish the integration. Required on create; not returned on read operations.</p>
+   * OAuth authorization used to establish the integration. Required on create; not returned on read operations.
+   *
    * @public
    */
   authorization?: GitHubAuthorizationConfiguration | undefined;
 
   /**
-   * <p>Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the authenticated user's personal account.</p>
+   * Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the
+   * authenticated user's personal account.
+   *
    * @public
    */
   organizationName?: string | undefined;
 }
 
 /**
- * <p>Configuration for a GitLab integration using a pasted access token.</p>
+ * Configuration for a GitLab integration using a pasted access token.
+ *
  * @public
  */
 export interface GitLabConfiguration {
   /**
-   * <p>HTTPS base URL of the GitLab instance (gitlab.com or self-managed).</p>
+   * HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
+   *
    * @public
    */
   instanceUrl: string | undefined;
 
   /**
-   * <p>Whether the integration targets a group or a single project.</p>
+   * Whether the integration targets a group or a single project.
+   *
    * @public
    */
   targetType: GitLabTargetType | undefined;
 
   /**
-   * <p>Group or project path the integration targets.</p>
+   * Group or project path the integration targets.
+   *
    * @public
    */
   targetPath: string | undefined;
 
   /**
-   * <p>GitLab access token. Write-only; not stored or returned after creation.</p>
+   * GitLab access token. Write-only; not stored or returned after creation.
+   *
    * @public
    */
   accessToken: string | undefined;
 }
 
 /**
- * <p>Configuration for a customer-managed S3 integration.</p>
+ * Configuration for a customer-managed S3 integration.
+ *
  * @public
  */
 export interface S3Configuration {
   /**
-   * <p>The bucket.</p>
+   * The bucket.
+   *
    * @public
    */
   bucket: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the role.</p>
+   * The Amazon Resource Name (ARN) of the role.
+   *
    * @public
    */
   roleArn: string | undefined;
 
   /**
-   * <p>The identifier of the external.</p>
+   * The identifier of the external.
+   *
    * @public
    */
   externalId: string | undefined;
 }
 
 /**
- * <p>Provider-specific configuration for a Continuum integration. Exactly one member is set.</p>
+ * Provider-specific configuration for a Continuum integration. Exactly one member is set.
+ *
  * @public
  */
 export type ProviderConfiguration =
@@ -7094,7 +8207,8 @@ export type ProviderConfiguration =
  */
 export namespace ProviderConfiguration {
   /**
-   * <p>Configuration for a GitHub.com integration using the OAuth authorization code flow.</p>
+   * Configuration for a GitHub.com integration using the OAuth authorization code flow.
+   *
    * @public
    */
   export interface GithubMember {
@@ -7105,7 +8219,8 @@ export namespace ProviderConfiguration {
   }
 
   /**
-   * <p>Configuration for a GitLab integration using a pasted access token.</p>
+   * Configuration for a GitLab integration using a pasted access token.
+   *
    * @public
    */
   export interface GitlabMember {
@@ -7116,7 +8231,8 @@ export namespace ProviderConfiguration {
   }
 
   /**
-   * <p>Configuration for a customer-managed S3 integration.</p>
+   * Configuration for a customer-managed S3 integration.
+   *
    * @public
    */
   export interface S3Member {
@@ -7149,169 +8265,204 @@ export namespace ProviderConfiguration {
 }
 
 /**
- * <p>Specifies the provider configuration and name for the new integration.</p>
+ * Specifies the provider configuration and name for the new integration.
+ *
  * @public
  */
 export interface CreateIntegrationInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>Provider-specific configuration. Exactly one union member is set.</p>
+   * Provider-specific configuration. Exactly one union member is set.
+   *
    * @public
    */
   providerConfiguration: ProviderConfiguration | undefined;
 
   /**
-   * <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
+   * Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the
+   * resolved key ARN.
+   *
    * @public
    */
   kmsKeyId?: string | undefined;
 
   /**
-   * <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
+   * The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3
+   * `aws:cloudformation:` tags when a CloudFormation stack creates it.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Contains the original identifier, ARN, and creation time of the new or replayed integration. A replay can refer to an integration that has since been deleted.</p>
+ * Contains the original identifier, ARN, and creation time of the new or replayed integration. A replay can refer to an integration that
+ * has since been deleted.
+ *
  * @public
  */
 export interface CreateIntegrationOutput {
   /**
-   * <p>Unique identifier of a Continuum integration.</p>
+   * Unique identifier of a Continuum integration.
+   *
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * <p>ARN of a Continuum integration, of the form <code>arn:\{partition\}:continuum:\{region\}:\{account\}:integrations/\{integrationId\}</code>.</p>
+   * ARN of a Continuum integration, of the form `arn:\{partition\}:continuum:\{region\}:\{account\}:integrations/\{integrationId\}`.
+   *
    * @public
    */
   integrationArn: string | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
+   * Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the
+   * resolved key ARN.
+   *
    * @public
    */
   kmsKeyId?: string | undefined;
 
   /**
-   * <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
+   * The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3
+   * `aws:cloudformation:` tags when a CloudFormation stack creates it.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Specifies the integration to delete.</p>
+ * Specifies the integration to delete.
+ *
  * @public
  */
 export interface DeleteIntegrationInput {
   /**
-   * <p>The identifier of the integration.</p>
+   * The identifier of the integration.
+   *
    * @public
    */
   integrationId: string | undefined;
 }
 
 /**
- * <p>Specifies the integration to retrieve.</p>
+ * Specifies the integration to retrieve.
+ *
  * @public
  */
 export interface GetIntegrationInput {
   /**
-   * <p>The identifier of the integration.</p>
+   * The identifier of the integration.
+   *
    * @public
    */
   integrationId: string | undefined;
 }
 
 /**
- * <p>Details for a GitHub.com integration.</p>
+ * Details for a GitHub.com integration.
+ *
  * @public
  */
 export interface GitHubDetails {
   /**
-   * <p>The name of the GitHub organization associated with the integration.</p>
+   * The name of the GitHub organization associated with the integration.
+   *
    * @public
    */
   organizationName?: string | undefined;
 }
 
 /**
- * <p>Details for a GitLab integration.</p>
+ * Details for a GitLab integration.
+ *
  * @public
  */
 export interface GitLabDetails {
   /**
-   * <p>The HTTPS base URL of the GitLab instance.</p>
+   * The HTTPS base URL of the GitLab instance.
+   *
    * @public
    */
   instanceUrl: string | undefined;
 
   /**
-   * <p>Whether the integration targets a group or a single project.</p>
+   * Whether the integration targets a group or a single project.
+   *
    * @public
    */
   targetType: GitLabTargetType | undefined;
 
   /**
-   * <p>The group or project path the integration targets.</p>
+   * The group or project path the integration targets.
+   *
    * @public
    */
   targetPath: string | undefined;
 
   /**
-   * <p>How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.</p>
+   * How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in
+   * at installation time.
+   *
    * @public
    */
   tokenRotation: GitLabTokenRotation | undefined;
 
   /**
-   * <p>The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.</p>
+   * The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted
+   * when tokenRotation is AUTOMATIC.
+   *
    * @public
    */
   expiresAt?: Date | undefined;
 }
 
 /**
- * <p>Public details for a customer-managed S3 integration. The sensitive external ID is intentionally omitted.</p>
+ * Public details for a customer-managed S3 integration. The sensitive external ID is intentionally omitted.
+ *
  * @public
  */
 export interface S3Details {
   /**
-   * <p>The bucket.</p>
+   * The bucket.
+   *
    * @public
    */
   bucket: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the role.</p>
+   * The Amazon Resource Name (ARN) of the role.
+   *
    * @public
    */
   roleArn: string | undefined;
 }
 
 /**
- * <p>Provider-specific details for an integration. Only one member will be present.</p>
+ * Provider-specific details for an integration. Only one member will be present.
+ *
  * @public
  */
 export type ProviderDetails =
@@ -7325,7 +8476,8 @@ export type ProviderDetails =
  */
 export namespace ProviderDetails {
   /**
-   * <p>Details for a GitHub.com integration.</p>
+   * Details for a GitHub.com integration.
+   *
    * @public
    */
   export interface GithubMember {
@@ -7336,7 +8488,8 @@ export namespace ProviderDetails {
   }
 
   /**
-   * <p>Details for a GitLab integration.</p>
+   * Details for a GitLab integration.
+   *
    * @public
    */
   export interface GitlabMember {
@@ -7347,7 +8500,8 @@ export namespace ProviderDetails {
   }
 
   /**
-   * <p>Public details for a customer-managed S3 integration. The sensitive external ID is intentionally omitted.</p>
+   * Public details for a customer-managed S3 integration. The sensitive external ID is intentionally omitted.
+   *
    * @public
    */
   export interface S3Member {
@@ -7380,175 +8534,206 @@ export namespace ProviderDetails {
 }
 
 /**
- * <p>Contains metadata for the requested integration.</p>
+ * Contains metadata for the requested integration.
+ *
  * @public
  */
 export interface GetIntegrationOutput {
   /**
-   * <p>The identifier of the integration.</p>
+   * The identifier of the integration.
+   *
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the integration.</p>
+   * The Amazon Resource Name (ARN) of the integration.
+   *
    * @public
    */
   integrationArn: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The immutable provider type for the integration.</p>
+   * The immutable provider type for the integration.
+   *
    * @public
    */
   integrationType: IntegrationType | undefined;
 
   /**
-   * <p>Provider-specific details for an integration. Only one member will be present.</p>
+   * Provider-specific details for an integration. Only one member will be present.
+   *
    * @public
    */
   providerDetails: ProviderDetails | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was last updated.</p>
+   * The timestamp when the resource was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.</p>
+   * Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the
+   * resolved key ARN.
+   *
    * @public
    */
   kmsKeyId?: string | undefined;
 
   /**
-   * <p>The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 <code>aws:cloudformation:</code> tags when a CloudFormation stack creates it.</p>
+   * The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3
+   * `aws:cloudformation:` tags when a CloudFormation stack creates it.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Specifies pagination parameters for listing integrations.</p>
+ * Specifies pagination parameters for listing integrations.
+ *
  * @public
  */
 export interface ListIntegrationsInput {
   /**
-   * <p>The maximum number of results to return in a single call. Must be between 1 and 100.</p>
+   * The maximum number of results to return in a single call. Must be between 1 and 100.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>A pagination token returned by a previous call, used to retrieve the next page of results.</p>
+   * A pagination token returned by a previous call, used to retrieve the next page of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A summary of an integration returned in list responses.</p>
+ * A summary of an integration returned in list responses.
+ *
  * @public
  */
 export interface IntegrationSummary {
   /**
-   * <p>The identifier of the integration.</p>
+   * The identifier of the integration.
+   *
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the integration.</p>
+   * The Amazon Resource Name (ARN) of the integration.
+   *
    * @public
    */
   integrationArn: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The immutable provider type for the integration.</p>
+   * The immutable provider type for the integration.
+   *
    * @public
    */
   integrationType: IntegrationType | undefined;
 
   /**
-   * <p>Provider-specific details for an integration. Only one member will be present.</p>
+   * Provider-specific details for an integration. Only one member will be present.
+   *
    * @public
    */
   providerDetails: ProviderDetails | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was last updated.</p>
+   * The timestamp when the resource was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>ARN of the customer managed KMS key, if the integration was created with one.</p>
+   * ARN of the customer managed KMS key, if the integration was created with one.
+   *
    * @public
    */
   kmsKeyId?: string | undefined;
 }
 
 /**
- * <p>Contains the list of integration summaries and an optional pagination token.</p>
+ * Contains the list of integration summaries and an optional pagination token.
+ *
  * @public
  */
 export interface ListIntegrationsOutput {
   /**
-   * <p>The items.</p>
+   * The items.
+   *
    * @public
    */
   items: IntegrationSummary[] | undefined;
 
   /**
-   * <p>A pagination token returned by a previous call, used to retrieve the next page of results.</p>
+   * A pagination token returned by a previous call, used to retrieve the next page of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Replacement credentials for a customer-managed S3 integration. The bucket cannot be changed.</p>
+ * Replacement credentials for a customer-managed S3 integration. The bucket cannot be changed.
+ *
  * @public
  */
 export interface UpdateS3Configuration {
   /**
-   * <p>The Amazon Resource Name (ARN) of the role.</p>
+   * The Amazon Resource Name (ARN) of the role.
+   *
    * @public
    */
   roleArn: string | undefined;
 
   /**
-   * <p>The identifier of the external.</p>
+   * The identifier of the external.
+   *
    * @public
    */
   externalId?: string | undefined;
 }
 
 /**
- * <p>The update Provider Configuration.</p>
+ * The update Provider Configuration.
+ *
  * @public
  */
 export type UpdateProviderConfiguration =
@@ -7560,7 +8745,8 @@ export type UpdateProviderConfiguration =
  */
 export namespace UpdateProviderConfiguration {
   /**
-   * <p>Replacement credentials for a customer-managed S3 integration. The bucket cannot be changed.</p>
+   * Replacement credentials for a customer-managed S3 integration. The bucket cannot be changed.
+   *
    * @public
    */
   export interface S3Member {
@@ -7587,163 +8773,192 @@ export namespace UpdateProviderConfiguration {
 }
 
 /**
- * <p>Specifies the S3 integration and the credentials to validate and save.</p>
+ * Specifies the S3 integration and the credentials to validate and save.
+ *
  * @public
  */
 export interface UpdateIntegrationInput {
   /**
-   * <p>The identifier of the integration.</p>
+   * The identifier of the integration.
+   *
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * <p>Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.</p>
+   * Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be
+   * updated.
+   *
    * @public
    */
   providerConfiguration: UpdateProviderConfiguration | undefined;
 }
 
 /**
- * <p>Contains the current state of the updated S3 integration. The sensitive external ID is omitted.</p>
+ * Contains the current state of the updated S3 integration. The sensitive external ID is omitted.
+ *
  * @public
  */
 export interface UpdateIntegrationOutput {
   /**
-   * <p>Unique identifier of a Continuum integration.</p>
+   * Unique identifier of a Continuum integration.
+   *
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * <p>ARN of a Continuum integration, of the form <code>arn:\{partition\}:continuum:\{region\}:\{account\}:integrations/\{integrationId\}</code>.</p>
+   * ARN of a Continuum integration, of the form `arn:\{partition\}:continuum:\{region\}:\{account\}:integrations/\{integrationId\}`.
+   *
    * @public
    */
   integrationArn: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The immutable provider type for the integration.</p>
+   * The immutable provider type for the integration.
+   *
    * @public
    */
   integrationType: IntegrationType | undefined;
 
   /**
-   * <p>Provider-specific details for an integration. Only one member will be present.</p>
+   * Provider-specific details for an integration. Only one member will be present.
+   *
    * @public
    */
   providerDetails: ProviderDetails | undefined;
 
   /**
-   * <p>The timestamp when the resource was created.</p>
+   * The timestamp when the resource was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the resource was last updated.</p>
+   * The timestamp when the resource was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 }
 
 /**
- * <p>Input for <code>ListDecisionEvidence</code>.</p>
+ * Input for `ListDecisionEvidence`.
+ *
  * @public
  */
 export interface ListDecisionEvidenceRequest {
   /**
-   * <p>The ID of the decision, as returned by CreatePackageDecision.</p>
+   * The ID of the decision, as returned by CreatePackageDecision.
+   *
    * @public
    */
   decisionId: string | undefined;
 
   /**
-   * <p>The maximum number of evidence items to return, from 1 to 100.</p>
+   * The maximum number of evidence items to return, from 1 to 100.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token returned by a previous call, to get the next page of evidence.</p>
+   * The token returned by a previous call, to get the next page of evidence.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Evidence that the service-managed malicious-package baseline matched the package.</p>
+ * Evidence that the service-managed malicious-package baseline matched the package.
+ *
  * @public
  */
 export interface MandatoryBaselineEvidence {
   /**
-   * <p>The ARN of the service-managed policy that matched.</p>
+   * The ARN of the service-managed policy that matched.
+   *
    * @public
    */
   baselineArn: string | undefined;
 
   /**
-   * <p>The vulnerability IDs that Amazon Inspector associated with the package at evaluation time, returned unchanged. The list doesn't say which ID caused the malicious verdict. Pass any of them to GetVulnerability.</p>
+   * The vulnerability IDs that Amazon Inspector associated with the package at evaluation time, returned unchanged. The list doesn't say
+   * which ID caused the malicious verdict. Pass any of them to GetVulnerability.
+   *
    * @public
    */
   vulnerabilityIds?: string[] | undefined;
 }
 
 /**
- * <p>Evidence that a policy exception applied to the decision.</p>
+ * Evidence that a policy exception applied to the decision.
+ *
  * @public
  */
 export interface PolicyExceptionEvidence {
   /**
-   * <p>The ARN of the policy exception.</p>
+   * The ARN of the policy exception.
+   *
    * @public
    */
   exceptionArn: string | undefined;
 
   /**
-   * <p>The ARN of the policy that the exception applies to.</p>
+   * The ARN of the policy that the exception applies to.
+   *
    * @public
    */
   policyArn: string | undefined;
 
   /**
-   * <p>The IDs of the rules that the exception suppressed.</p>
+   * The IDs of the rules that the exception suppressed.
+   *
    * @public
    */
   ruleIds: string[] | undefined;
 }
 
 /**
- * <p>Evidence that a rule in one of your policies matched the package.</p>
+ * Evidence that a rule in one of your policies matched the package.
+ *
  * @public
  */
 export interface PolicyRuleMatchEvidence {
   /**
-   * <p>The ARN of the policy.</p>
+   * The ARN of the policy.
+   *
    * @public
    */
   policyArn: string | undefined;
 
   /**
-   * <p>The ID of the rule that matched.</p>
+   * The ID of the rule that matched.
+   *
    * @public
    */
   ruleId: string | undefined;
 
   /**
-   * <p>The enforcement mode of the rule.</p>
+   * The enforcement mode of the rule.
+   *
    * @public
    */
   enforcementMode: EnforcementMode | undefined;
 }
 
 /**
- * <p>One item of evidence recorded for a decision. Exactly one member is set.</p>
+ * One item of evidence recorded for a decision. Exactly one member is set.
+ *
  * @public
  */
 export type DecisionEvidence =
@@ -7757,7 +8972,8 @@ export type DecisionEvidence =
  */
 export namespace DecisionEvidence {
   /**
-   * <p>The service-managed malicious-package baseline matched the package.</p>
+   * The service-managed malicious-package baseline matched the package.
+   *
    * @public
    */
   export interface MandatoryBaselineMember {
@@ -7768,7 +8984,8 @@ export namespace DecisionEvidence {
   }
 
   /**
-   * <p>A rule in one of your policies matched the package.</p>
+   * A rule in one of your policies matched the package.
+   *
    * @public
    */
   export interface PolicyRuleMatchMember {
@@ -7779,7 +8996,8 @@ export namespace DecisionEvidence {
   }
 
   /**
-   * <p>A policy exception suppressed one or more matching rules.</p>
+   * A policy exception suppressed one or more matching rules.
+   *
    * @public
    */
   export interface PolicyExceptionMember {
@@ -7812,529 +9030,620 @@ export namespace DecisionEvidence {
 }
 
 /**
- * <p>Output for <code>ListDecisionEvidence</code>.</p>
+ * Output for `ListDecisionEvidence`.
+ *
  * @public
  */
 export interface ListDecisionEvidenceResponse {
   /**
-   * <p>The evidence recorded for the decision.</p>
+   * The evidence recorded for the decision.
+   *
    * @public
    */
   evidence: DecisionEvidence[] | undefined;
 
   /**
-   * <p>The token to pass in the next call to get the next page of evidence. Absent when there is no more evidence.</p>
+   * The token to pass in the next call to get the next page of evidence. Absent when there is no more evidence.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for <code>ListPackageDecisions</code>.</p>
+ * Input for `ListPackageDecisions`.
+ *
  * @public
  */
 export interface ListPackageDecisionsRequest {
   /**
-   * <p>Only return decisions completed at or after this time.</p>
+   * Only return decisions completed at or after this time.
+   *
    * @public
    */
   completedAfter?: Date | undefined;
 
   /**
-   * <p>Only return decisions completed before this time.</p>
+   * Only return decisions completed before this time.
+   *
    * @public
    */
   completedBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of decisions to return, from 1 to 100.</p>
+   * The maximum number of decisions to return, from 1 to 100.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token returned by a previous call, to get the next page of decisions.</p>
+   * The token returned by a previous call, to get the next page of decisions.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A package decision returned by ListPackageDecisions.</p>
+ * A package decision returned by ListPackageDecisions.
+ *
  * @public
  */
 export interface PackageDecisionSummary {
   /**
-   * <p>The ID of the decision.</p>
+   * The ID of the decision.
+   *
    * @public
    */
   decisionId: string | undefined;
 
   /**
-   * <p>The time the package was evaluated. Policy exceptions are applied based on this time.</p>
+   * The time the package was evaluated. Policy exceptions are applied based on this time.
+   *
    * @public
    */
   evaluatedAt: Date | undefined;
 
   /**
-   * <p>The time the decision was recorded.</p>
+   * The time the decision was recorded.
+   *
    * @public
    */
   completedAt: Date | undefined;
 
   /**
-   * <p>The package URL (purl) that was evaluated, as accepted by the service.</p>
+   * The package URL (purl) that was evaluated, as accepted by the service.
+   *
    * @public
    */
   canonicalPurl: string | undefined;
 
   /**
-   * <p>The result of policy evaluation: DENY when the malicious-package baseline or a deny rule matched and no policy exception suppressed it, otherwise ALLOW.</p>
+   * The result of policy evaluation: DENY when the malicious-package baseline or a deny rule matched and no policy exception suppressed it,
+   * otherwise ALLOW.
+   *
    * @public
    */
   evaluatedAction: PackageAction | undefined;
 
   /**
-   * <p>The action the caller was told to take. It differs from evaluatedAction only when enforcementMode is AUDIT.</p>
+   * The action the caller was told to take. It differs from evaluatedAction only when enforcementMode is AUDIT.
+   *
    * @public
    */
   enforcementAction: PackageAction | undefined;
 
   /**
-   * <p>The strongest enforcement mode among matches that a policy exception didn't suppress: ENFORCE for the malicious-package baseline or an enforced rule, AUDIT for an audit-mode rule. NONE when there is no such match, including when policy exceptions suppressed every match.</p>
+   * The strongest enforcement mode among matches that a policy exception didn't suppress: ENFORCE for the malicious-package baseline or an
+   * enforced rule, AUDIT for an audit-mode rule. NONE when there is no such match, including when policy exceptions suppressed every match.
+   *
    * @public
    */
   enforcementMode: EnforcementMode | undefined;
 
   /**
-   * <p>Why the decision was made.</p>
+   * Why the decision was made.
+   *
    * @public
    */
   reason: DecisionReason | undefined;
 }
 
 /**
- * <p>Output for <code>ListPackageDecisions</code>.</p>
+ * Output for `ListPackageDecisions`.
+ *
  * @public
  */
 export interface ListPackageDecisionsResponse {
   /**
-   * <p>The decisions, newest first.</p>
+   * The decisions, newest first.
+   *
    * @public
    */
   decisions: PackageDecisionSummary[] | undefined;
 
   /**
-   * <p>The token to pass in the next call to get the next page of decisions. Absent when there are no more decisions.</p>
+   * The token to pass in the next call to get the next page of decisions. Absent when there are no more decisions.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for the ListPentestActorMessages operation.</p>
+ * Input for the ListPentestActorMessages operation.
+ *
  * @public
  */
 export interface ListPentestActorMessagesInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>ID of the pentest the actor belongs to.</p>
+   * ID of the pentest the actor belongs to.
+   *
    * @public
    */
   pentestId: string | undefined;
 
   /**
-   * <p>Identifier of the actor whose messages to list (case-insensitive).</p>
+   * Identifier of the actor whose messages to list (case-insensitive).
+   *
    * @public
    */
   actorIdentifier: string | undefined;
 
   /**
-   * <p>Maximum number of messages to return in a single request.</p>
+   * Maximum number of messages to return in a single request.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Token for pagination.</p>
+   * Token for pagination.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>An MFA message received for an actor on a delivery channel.</p>
+ * An MFA message received for an actor on a delivery channel.
+ *
  * @public
  */
 export interface PentestActorMessage {
   /**
-   * <p>Address the message was sent from: an email address, or an E.164 phone number for SMS.</p>
+   * Address the message was sent from: an email address, or an E.164 phone number for SMS.
+   *
    * @public
    */
   sender?: string | undefined;
 
   /**
-   * <p>Subject line of the message; present for email, absent for channels without a subject.</p>
+   * Subject line of the message; present for email, absent for channels without a subject.
+   *
    * @public
    */
   subject?: string | undefined;
 
   /**
-   * <p>Plain-text body of the message, containing the MFA code or verification link.</p>
+   * Plain-text body of the message, containing the MFA code or verification link.
+   *
    * @public
    */
   body?: string | undefined;
 
   /**
-   * <p>Time the message was received.</p>
+   * Time the message was received.
+   *
    * @public
    */
   receivedAt?: Date | undefined;
 }
 
 /**
- * <p>Output for the ListPentestActorMessages operation.</p>
+ * Output for the ListPentestActorMessages operation.
+ *
  * @public
  */
 export interface ListPentestActorMessagesOutput {
   /**
-   * <p>Messages received for the actor, most recent first.</p>
+   * Messages received for the actor, most recent first.
+   *
    * @public
    */
   messages?: PentestActorMessage[] | undefined;
 
   /**
-   * <p>Token for pagination to retrieve the next set of results.</p>
+   * Token for pagination to retrieve the next set of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for ListPentestDiscoveredEndpoints operation.</p>
+ * Input for ListPentestDiscoveredEndpoints operation.
+ *
  * @public
  */
 export interface ListPentestDiscoveredEndpointsInput {
   /**
-   * <p>Maximum number of discovered endpoints to return in a single request (default: 50).</p>
+   * Maximum number of discovered endpoints to return in a single request (default: 50).
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Identifier of the pentest job ID for which to retrieve discovered endpoints.</p>
+   * Identifier of the pentest job ID for which to retrieve discovered endpoints.
+   *
    * @public
    */
   pentestJobId: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Optional URI prefix filter to narrow down results.</p>
+   * Optional URI prefix filter to narrow down results.
+   *
    * @public
    */
   prefix?: string | undefined;
 
   /**
-   * <p>Token for pagination.</p>
+   * Token for pagination.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Represents a discovered endpoint during pentest execution.</p>
+ * Represents a discovered endpoint during pentest execution.
+ *
  * @public
  */
 export interface PentestDiscoveredEndpoint {
   /**
-   * <p>The URI of the discovered endpoint.</p>
+   * The URI of the discovered endpoint.
+   *
    * @public
    */
   uri: string | undefined;
 
   /**
-   * <p>Identifier of the pentest job that discovered this endpoint.</p>
+   * Identifier of the pentest job that discovered this endpoint.
+   *
    * @public
    */
   pentestJobId: string | undefined;
 
   /**
-   * <p>Identifier of the task that discovered this endpoint.</p>
+   * Identifier of the task that discovered this endpoint.
+   *
    * @public
    */
   taskId: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Optional evidence or additional information about the endpoint.</p>
+   * Optional evidence or additional information about the endpoint.
+   *
    * @public
    */
   evidence?: string | undefined;
 
   /**
-   * <p>Operation or action associated with the endpoint.</p>
+   * Operation or action associated with the endpoint.
+   *
    * @public
    */
   operation?: string | undefined;
 
   /**
-   * <p>Additional description of the endpoint.</p>
+   * Additional description of the endpoint.
+   *
    * @public
    */
   description?: string | undefined;
 }
 
 /**
- * <p>Output for the ListPentestDiscoveredEndpoints operation.</p>
+ * Output for the ListPentestDiscoveredEndpoints operation.
+ *
  * @public
  */
 export interface ListPentestDiscoveredEndpointsOutput {
   /**
-   * <p>List of discovered endpoints for the pentest job.</p>
+   * List of discovered endpoints for the pentest job.
+   *
    * @public
    */
   discoveredEndpoints?: PentestDiscoveredEndpoint[] | undefined;
 
   /**
-   * <p>Token for pagination to retrieve the next set of results.</p>
+   * Token for pagination to retrieve the next set of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for ListPentestFindings operation with filtering support.</p>
+ * Input for ListPentestFindings operation with filtering support.
+ *
  * @public
  */
 export interface ListPentestFindingsInput {
   /**
-   * <p>Maximum number of findings to return in a single request (default: 50).</p>
+   * Maximum number of findings to return in a single request (default: 50).
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Identifier of the pentest job to list findings for.</p>
+   * Identifier of the pentest job to list findings for.
+   *
    * @public
    */
   pentestJobId?: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Token for pagination.</p>
+   * Token for pagination.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>Filter findings by risk level.</p>
+   * Filter findings by risk level.
+   *
    * @public
    */
   riskLevel?: PentestRiskLevel | undefined;
 
   /**
-   * <p>Filter findings by status.</p>
+   * Filter findings by status.
+   *
    * @public
    */
   status?: PentestFindingStatus | undefined;
 
   /**
-   * <p>Filter findings by confidence level.</p>
+   * Filter findings by confidence level.
+   *
    * @public
    */
   confidence?: PentestConfidenceLevel | undefined;
 
   /**
-   * <p>Filter findings by name (case-insensitive substring search).</p>
+   * Filter findings by name (case-insensitive substring search).
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Filter findings by risk type.</p>
+   * Filter findings by risk type.
+   *
    * @public
    */
   riskType?: string | undefined;
 }
 
 /**
- * <p>Summary information for a security finding.</p>
+ * Summary information for a security finding.
+ *
  * @public
  */
 export interface PentestFindingSummary {
   /**
-   * <p>Unique identifier for the finding.</p>
+   * Unique identifier for the finding.
+   *
    * @public
    */
   findingId: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment the finding is in.</p>
+   * ID of the Continuum Environment the finding is in.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Identifier of the parent penetration test.</p>
+   * Identifier of the parent penetration test.
+   *
    * @public
    */
   pentestId?: string | undefined;
 
   /**
-   * <p>Identifier of the pentest job ID.</p>
+   * Identifier of the pentest job ID.
+   *
    * @public
    */
   pentestJobId?: string | undefined;
 
   /**
-   * <p>Name or title of the finding.</p>
+   * Name or title of the finding.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Current status of the finding.</p>
+   * Current status of the finding.
+   *
    * @public
    */
   status?: PentestFindingStatus | undefined;
 
   /**
-   * <p>Type of security risk identified.</p>
+   * Type of security risk identified.
+   *
    * @public
    */
   riskType?: string | undefined;
 
   /**
-   * <p>Severity level of the identified risk.</p>
+   * Severity level of the identified risk.
+   *
    * @public
    */
   riskLevel?: PentestRiskLevel | undefined;
 
   /**
-   * <p>Confidence level of the finding.</p>
+   * Confidence level of the finding.
+   *
    * @public
    */
   confidence?: PentestConfidenceLevel | undefined;
 
   /**
-   * <p>Timestamp when the finding was created.</p>
+   * Timestamp when the finding was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the finding was last updated.</p>
+   * Timestamp when the finding was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Sandbox validation status of the finding.</p>
+   * Sandbox validation status of the finding.
+   *
    * @public
    */
   validationStatus?: PentestFindingValidationStatus | undefined;
 }
 
 /**
- * <p>Output for the ListPentestFindings operation.</p>
+ * Output for the ListPentestFindings operation.
+ *
  * @public
  */
 export interface ListPentestFindingsOutput {
   /**
-   * <p>List of finding summaries matching the filter criteria.</p>
+   * List of finding summaries matching the filter criteria.
+   *
    * @public
    */
   findingsSummaries?: PentestFindingSummary[] | undefined;
 
   /**
-   * <p>Token for pagination to retrieve the next set of results.</p>
+   * Token for pagination to retrieve the next set of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Specifies the Environment whose integrated resources to list, and optional filters by integration and resource type.</p>
+ * Specifies the Environment whose integrated resources to list, and optional filters by integration and resource type.
+ *
  * @public
  */
 export interface ListPentestIntegratedResourcesInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Filter integrated resources by a specific integration.</p>
+   * Filter integrated resources by a specific integration.
+   *
    * @public
    */
   integrationId?: string | undefined;
 
   /**
-   * <p>Filter integrated resources by resource type.</p>
+   * Filter integrated resources by resource type.
+   *
    * @public
    */
   resourceType?: PentestResourceType | undefined;
 
   /**
-   * <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+   * A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request.
+   * For subsequent calls, use the nextToken value returned from the previous request.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single call.</p>
+   * The maximum number of results to return in a single call.
+   *
    * @public
    */
   maxResults?: number | undefined;
 }
 
 /**
- * <p>Capabilities for GitHub repositories.</p>
+ * Capabilities for GitHub repositories.
+ *
  * @public
  */
 export interface PentestGitHubResourceCapabilities {
   /**
-   * <p>Create pull requests with automated fixes.</p>
+   * Create pull requests with automated fixes.
+   *
    * @public
    */
   remediateCode?: boolean | undefined;
 }
 
 /**
- * <p>Capabilities for GitLab repositories.</p>
+ * Capabilities for GitLab repositories.
+ *
  * @public
  */
 export interface PentestGitLabResourceCapabilities {
   /**
-   * <p>Create merge requests with automated fixes.</p>
+   * Create merge requests with automated fixes.
+   *
    * @public
    */
   remediateCode?: boolean | undefined;
 }
 
 /**
- * <p>Provider-specific capabilities for integrated resources.</p>
+ * Provider-specific capabilities for integrated resources.
+ *
  * @public
  */
 export type PentestProviderResourceCapabilities =
@@ -8347,7 +9656,8 @@ export type PentestProviderResourceCapabilities =
  */
 export namespace PentestProviderResourceCapabilities {
   /**
-   * <p>The capabilities of a GitHub repository.</p>
+   * The capabilities of a GitHub repository.
+   *
    * @public
    */
   export interface GithubMember {
@@ -8357,7 +9667,8 @@ export namespace PentestProviderResourceCapabilities {
   }
 
   /**
-   * <p>The capabilities of a GitLab project.</p>
+   * The capabilities of a GitLab project.
+   *
    * @public
    */
   export interface GitlabMember {
@@ -8387,12 +9698,14 @@ export namespace PentestProviderResourceCapabilities {
 }
 
 /**
- * <p>Metadata about an integrated GitHub repository.</p>
+ * Metadata about an integrated GitHub repository.
+ *
  * @public
  */
 export interface PentestGitHubRepositoryMetadata {
   /**
-   * <p>Name of the resource, such as the repository name.</p>
+   * Name of the resource, such as the repository name.
+   *
    * @public
    */
   name: string | undefined;
@@ -8404,37 +9717,43 @@ export interface PentestGitHubRepositoryMetadata {
   providerResourceId: string | undefined;
 
   /**
-   * <p>Owner of the repository.</p>
+   * Owner of the repository.
+   *
    * @public
    */
   owner: string | undefined;
 
   /**
-   * <p>Reference branch e.g. main.</p>
+   * Reference branch e.g. main.
+   *
    * @public
    */
   reference?: string | undefined;
 
   /**
-   * <p>Base URL of the self-hosted GitHub Enterprise Server instance hosting this repository. Absent for GitHub.com.</p>
+   * Base URL of the self-hosted GitHub Enterprise Server instance hosting this repository. Absent for GitHub.com.
+   *
    * @public
    */
   instanceUrl?: string | undefined;
 
   /**
-   * <p>Access / Visibility Type of the integrated resource.</p>
+   * Access / Visibility Type of the integrated resource.
+   *
    * @public
    */
   accessType?: PentestRepositoryAccessType | undefined;
 }
 
 /**
- * <p>Metadata about an integrated GitLab project.</p>
+ * Metadata about an integrated GitLab project.
+ *
  * @public
  */
 export interface PentestGitLabRepositoryMetadata {
   /**
-   * <p>Name of the resource, such as the project name.</p>
+   * Name of the resource, such as the project name.
+   *
    * @public
    */
   name: string | undefined;
@@ -8446,32 +9765,37 @@ export interface PentestGitLabRepositoryMetadata {
   providerResourceId: string | undefined;
 
   /**
-   * <p>Namespace (group or user path) that owns the project.</p>
+   * Namespace (group or user path) that owns the project.
+   *
    * @public
    */
   namespace: string | undefined;
 
   /**
-   * <p>Reference branch e.g. main.</p>
+   * Reference branch e.g. main.
+   *
    * @public
    */
   reference?: string | undefined;
 
   /**
-   * <p>Base URL of the self-managed GitLab instance hosting this project. Absent for GitLab.com.</p>
+   * Base URL of the self-managed GitLab instance hosting this project. Absent for GitLab.com.
+   *
    * @public
    */
   instanceUrl?: string | undefined;
 
   /**
-   * <p>Access / Visibility Type of the integrated resource.</p>
+   * Access / Visibility Type of the integrated resource.
+   *
    * @public
    */
   accessType?: PentestRepositoryAccessType | undefined;
 }
 
 /**
- * <p>Provider-specific metadata about an integrated resource. Exactly one member is set.</p>
+ * Provider-specific metadata about an integrated resource. Exactly one member is set.
+ *
  * @public
  */
 export type PentestIntegratedResourceMetadata =
@@ -8484,7 +9808,8 @@ export type PentestIntegratedResourceMetadata =
  */
 export namespace PentestIntegratedResourceMetadata {
   /**
-   * <p>The GitHub repository metadata.</p>
+   * The GitHub repository metadata.
+   *
    * @public
    */
   export interface GithubRepositoryMember {
@@ -8494,7 +9819,8 @@ export namespace PentestIntegratedResourceMetadata {
   }
 
   /**
-   * <p>The GitLab repository metadata.</p>
+   * The GitLab repository metadata.
+   *
    * @public
    */
   export interface GitlabRepositoryMember {
@@ -8524,667 +9850,779 @@ export namespace PentestIntegratedResourceMetadata {
 }
 
 /**
- * <p>Summary information about an integrated resource.</p>
+ * Summary information about an integrated resource.
+ *
  * @public
  */
 export interface PentestIntegratedResourceSummary {
   /**
-   * <p>The unique identifier of the integration that provides access to the resource.</p>
+   * The unique identifier of the integration that provides access to the resource.
+   *
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * <p>The metadata for the integrated resource.</p>
+   * The metadata for the integrated resource.
+   *
    * @public
    */
   resource: PentestIntegratedResourceMetadata | undefined;
 
   /**
-   * <p>The capabilities enabled for the integrated resource.</p>
+   * The capabilities enabled for the integrated resource.
+   *
    * @public
    */
   capabilities?: PentestProviderResourceCapabilities | undefined;
 }
 
 /**
- * <p>Contains a page of integrated resource summaries.</p>
+ * Contains a page of integrated resource summaries.
+ *
  * @public
  */
 export interface ListPentestIntegratedResourcesOutput {
   /**
-   * <p>The list of integrated resource summaries.</p>
+   * The list of integrated resource summaries.
+   *
    * @public
    */
   integratedResourceSummaries: PentestIntegratedResourceSummary[] | undefined;
 
   /**
-   * <p>A token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
+   * A token to use to retrieve the next page of results. This value is null when there are no more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for ListPentestJobs operation.</p>
+ * Input for ListPentestJobs operation.
+ *
  * @public
  */
 export interface ListPentestJobsInput {
   /**
-   * <p>Maximum number of pentest jobs to return in a single request.</p>
+   * Maximum number of pentest jobs to return in a single request.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Identifier of the pentest for which to retrieve associated jobs.</p>
+   * Identifier of the pentest for which to retrieve associated jobs.
+   *
    * @public
    */
   pentestId: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Token for pagination.</p>
+   * Token for pagination.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>Optional filter that returns only pentest jobs of the given type.</p>
+   * Optional filter that returns only pentest jobs of the given type.
+   *
    * @public
    */
   jobType?: PentestJobType | undefined;
 }
 
 /**
- * <p>Summary information for a pentest job.</p>
+ * Summary information for a pentest job.
+ *
  * @public
  */
 export interface PentestJobSummary {
   /**
-   * <p>Unique identifier of the pentest job.</p>
+   * Unique identifier of the pentest job.
+   *
    * @public
    */
   pentestJobId: string | undefined;
 
   /**
-   * <p>Identifier of the parent penetration test.</p>
+   * Identifier of the parent penetration test.
+   *
    * @public
    */
   pentestId: string | undefined;
 
   /**
-   * <p>Title or name of the penetration test.</p>
+   * Title or name of the penetration test.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>Current status of the pentest job.</p>
+   * Current status of the pentest job.
+   *
    * @public
    */
   status?: PentestJobStatus | undefined;
 
   /**
-   * <p>Timestamp when the pentest job was created.</p>
+   * Timestamp when the pentest job was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the pentest job was last updated.</p>
+   * Timestamp when the pentest job was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Type of pentest job execution.</p>
+   * Type of pentest job execution.
+   *
    * @public
    */
   jobType?: PentestJobType | undefined;
 }
 
 /**
- * <p>Output for the ListPentestJobs operation.</p>
+ * Output for the ListPentestJobs operation.
+ *
  * @public
  */
 export interface ListPentestJobsOutput {
   /**
-   * <p>List of pentest job summaries associated with the pentest.</p>
+   * List of pentest job summaries associated with the pentest.
+   *
    * @public
    */
   pentestJobSummaries?: PentestJobSummary[] | undefined;
 
   /**
-   * <p>Token for pagination to retrieve the next set of results.</p>
+   * Token for pagination to retrieve the next set of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for listing tasks associated with a specific pentest job.</p>
+ * Input for listing tasks associated with a specific pentest job.
+ *
  * @public
  */
 export interface ListPentestJobTasksInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Maximum number of tasks to return in a single request.</p>
+   * Maximum number of tasks to return in a single request.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Identifier of the pentest job whose tasks to list.</p>
+   * Identifier of the pentest job whose tasks to list.
+   *
    * @public
    */
   pentestJobId: string | undefined;
 
   /**
-   * <p>Filter tasks by step name.</p>
+   * Filter tasks by step name.
+   *
    * @public
    */
   stepName?: PentestStepName | undefined;
 
   /**
-   * <p>Filter tasks by category name.</p>
+   * Filter tasks by category name.
+   *
    * @public
    */
   categoryName?: string | undefined;
 
   /**
-   * <p>Token for pagination to retrieve the next set of results.</p>
+   * Token for pagination to retrieve the next set of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information for a security testing task.</p>
+ * Summary information for a security testing task.
+ *
  * @public
  */
 export interface PentestTaskSummary {
   /**
-   * <p>Unique identifier for the task.</p>
+   * Unique identifier for the task.
+   *
    * @public
    */
   taskId: string | undefined;
 
   /**
-   * <p>Identifier of the parent penetration test.</p>
+   * Identifier of the parent penetration test.
+   *
    * @public
    */
   pentestId?: string | undefined;
 
   /**
-   * <p>Identifier of the pentest job that ran this task.</p>
+   * Identifier of the pentest job that ran this task.
+   *
    * @public
    */
   pentestJobId?: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId?: string | undefined;
 
   /**
-   * <p>Title or name of the task.</p>
+   * Title or name of the task.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>Type of security risk this task is designed to test.</p>
+   * Type of security risk this task is designed to test.
+   *
    * @public
    */
   riskType?: PentestRiskType | undefined;
 
   /**
-   * <p>Current status of the task execution.</p>
+   * Current status of the task execution.
+   *
    * @public
    */
   executionStatus?: PentestTaskExecutionStatus | undefined;
 
   /**
-   * <p>Timestamp when the task was created.</p>
+   * Timestamp when the task was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the task was last updated.</p>
+   * Timestamp when the task was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Active work hours for the task.</p>
+   * Active work hours for the task.
+   *
    * @public
    */
   taskHours?: number | undefined;
 }
 
 /**
- * <p>Output for the ListPentestJobTasks operation.</p>
+ * Output for the ListPentestJobTasks operation.
+ *
  * @public
  */
 export interface ListPentestJobTasksOutput {
   /**
-   * <p>List of task summaries associated with the specified pentest job.</p>
+   * List of task summaries associated with the specified pentest job.
+   *
    * @public
    */
   taskSummaries?: PentestTaskSummary[] | undefined;
 
   /**
-   * <p>Token for pagination to retrieve the next set of results.</p>
+   * Token for pagination to retrieve the next set of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for listing pentests with optional filtering.</p>
+ * Input for listing pentests with optional filtering.
+ *
  * @public
  */
 export interface ListPentestsInput {
   /**
-   * <p>Maximum number of pentests to return in a single request.</p>
+   * Maximum number of pentests to return in a single request.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Token for pagination.</p>
+   * Token for pagination.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 }
 
 /**
- * <p>Summary information for a penetration test.</p>
+ * Summary information for a penetration test.
+ *
  * @public
  */
 export interface PentestSummary {
   /**
-   * <p>Unique identifier for the pentest.</p>
+   * Unique identifier for the pentest.
+   *
    * @public
    */
   pentestId: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment the pentest is in.</p>
+   * ID of the Continuum Environment the pentest is in.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Title or name of the penetration test.</p>
+   * Title or name of the penetration test.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>Timestamp when the pentest was created.</p>
+   * Timestamp when the pentest was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the pentest was last updated.</p>
+   * Timestamp when the pentest was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 }
 
 /**
- * <p>Output for the ListPentests operation.</p>
+ * Output for the ListPentests operation.
+ *
  * @public
  */
 export interface ListPentestsOutput {
   /**
-   * <p>The list of pentest summaries.</p>
+   * The list of pentest summaries.
+   *
    * @public
    */
   pentestSummaries?: PentestSummary[] | undefined;
 
   /**
-   * <p>Token for pagination to retrieve the next set of results.</p>
+   * Token for pagination to retrieve the next set of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for listing pentest threat model runs.</p>
+ * Input for listing pentest threat model runs.
+ *
  * @public
  */
 export interface ListPentestThreatModelRunsInput {
   /**
-   * <p>Identifier of the parent pentest whose threat model runs to list.</p>
+   * Identifier of the parent pentest whose threat model runs to list.
+   *
    * @public
    */
   pentestId: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single call.</p>
+   * The maximum number of results to return in a single call.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request. For subsequent calls, use the nextToken value returned from the previous request.</p>
+   * A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request.
+   * For subsequent calls, use the nextToken value returned from the previous request.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information about a pentest threat model run.</p>
+ * Summary information about a pentest threat model run.
+ *
  * @public
  */
 export interface PentestThreatModelRunSummary {
   /**
-   * <p>The unique identifier of the pentest threat model run.</p>
+   * The unique identifier of the pentest threat model run.
+   *
    * @public
    */
   pentestThreatModelRunId: string | undefined;
 
   /**
-   * <p>The unique identifier of the pentest that the threat model run belongs to.</p>
+   * The unique identifier of the pentest that the threat model run belongs to.
+   *
    * @public
    */
   pentestId: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment the threat model run is in.</p>
+   * ID of the Continuum Environment the threat model run is in.
+   *
    * @public
    */
   environmentId?: string | undefined;
 
   /**
-   * <p>The title of the pentest threat model run.</p>
+   * The title of the pentest threat model run.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The status of the pentest threat model run.</p>
+   * The status of the pentest threat model run.
+   *
    * @public
    */
   status?: PentestJobStatus | undefined;
 
   /**
-   * <p>The date and time the pentest threat model run was created, in UTC format.</p>
+   * The date and time the pentest threat model run was created, in UTC format.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The date and time the pentest threat model run was last updated, in UTC format.</p>
+   * The date and time the pentest threat model run was last updated, in UTC format.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 }
 
 /**
- * <p>Output for listing pentest threat model runs.</p>
+ * Output for listing pentest threat model runs.
+ *
  * @public
  */
 export interface ListPentestThreatModelRunsOutput {
   /**
-   * <p>The list of pentest threat model run summaries.</p>
+   * The list of pentest threat model run summaries.
+   *
    * @public
    */
   pentestThreatModelRunSummaries: PentestThreatModelRunSummary[] | undefined;
 
   /**
-   * <p>A token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
+   * A token to use to retrieve the next page of results. This value is null when there are no more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for listing threats.</p>
+ * Input for listing threats.
+ *
  * @public
  */
 export interface ListPentestThreatsInput {
   /**
-   * <p>Identifier of the pentest threat model run.</p>
+   * Identifier of the pentest threat model run.
+   *
    * @public
    */
   pentestThreatModelRunId: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Pagination token.</p>
+   * Pagination token.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>Maximum number of threats to return.</p>
+   * Maximum number of threats to return.
+   *
    * @public
    */
   maxResults?: number | undefined;
 }
 
 /**
- * <p>Summary information about a threat.</p>
+ * Summary information about a threat.
+ *
  * @public
  */
 export interface PentestThreatSummary {
   /**
-   * <p>The unique identifier of the threat.</p>
+   * The unique identifier of the threat.
+   *
    * @public
    */
   threatId?: string | undefined;
 
   /**
-   * <p>The unique identifier of the pentest threat model run that produced the threat.</p>
+   * The unique identifier of the pentest threat model run that produced the threat.
+   *
    * @public
    */
   pentestThreatModelRunId?: string | undefined;
 
   /**
-   * <p>A short title summarizing the threat.</p>
+   * A short title summarizing the threat.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The natural-language threat statement.</p>
+   * The natural-language threat statement.
+   *
    * @public
    */
   statement?: string | undefined;
 
   /**
-   * <p>The severity of the threat.</p>
+   * The severity of the threat.
+   *
    * @public
    */
   severity?: PentestThreatSeverity | undefined;
 
   /**
-   * <p>The status of the threat.</p>
+   * The status of the threat.
+   *
    * @public
    */
   status?: PentestThreatStatus | undefined;
 
   /**
-   * <p>The STRIDE categories applicable to this threat.</p>
+   * The STRIDE categories applicable to this threat.
+   *
    * @public
    */
   stride?: StrideCategory[] | undefined;
 
   /**
-   * <p>Whether a customer or the service created the threat.</p>
+   * Whether a customer or the service created the threat.
+   *
    * @public
    */
   createdBy?: PentestThreatActor | undefined;
 
   /**
-   * <p>The date and time the threat was created, in UTC format.</p>
+   * The date and time the threat was created, in UTC format.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The date and time the threat was last updated, in UTC format.</p>
+   * The date and time the threat was last updated, in UTC format.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 }
 
 /**
- * <p>Output for listing threats.</p>
+ * Output for listing threats.
+ *
  * @public
  */
 export interface ListPentestThreatsOutput {
   /**
-   * <p>The list of threat summaries.</p>
+   * The list of threat summaries.
+   *
    * @public
    */
   threats: PentestThreatSummary[] | undefined;
 
   /**
-   * <p>A token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
+   * A token to use to retrieve the next page of results. This value is null when there are no more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for <code>ListSupplyChainPolicies</code>.</p>
+ * Input for `ListSupplyChainPolicies`.
+ *
  * @public
  */
 export interface ListSupplyChainPoliciesRequest {
   /**
-   * <p>Filters the response by policy ownership. When omitted, both customer-managed and service-managed policies are returned.</p>
+   * Filters the response by policy ownership. When omitted, both customer-managed and service-managed policies are returned.
+   *
    * @public
    */
   policyType?: SupplyChainPolicyType | undefined;
 
   /**
-   * <p>The maximum number of policies to return, from 1 to 100.</p>
+   * The maximum number of policies to return, from 1 to 100.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token returned by a previous call, to get the next page of policies.</p>
+   * The token returned by a previous call, to get the next page of policies.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Metadata for a read-only policy managed by an AWS service.</p>
+ * Metadata for a read-only policy managed by an AWS service.
+ *
  * @public
  */
 export interface ManagedPolicySummary {
   /**
-   * <p>The ID of the service-managed policy.</p>
+   * The ID of the service-managed policy.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>Identifies this entry as a service-managed policy.</p>
+   * Identifies this entry as a service-managed policy.
+   *
    * @public
    */
   policyType: SupplyChainPolicyType | undefined;
 
   /**
-   * <p>The ARN of the service-managed policy.</p>
+   * The ARN of the service-managed policy.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The AWS service that manages the policy, as a service principal.</p>
+   * The AWS service that manages the policy, as a service principal.
+   *
    * @public
    */
   managedBy: string | undefined;
 
   /**
-   * <p>The display name of the policy.</p>
+   * The display name of the policy.
+   *
    * @public
    */
   name: string | undefined;
 }
 
 /**
- * <p>Metadata returned by ListSupplyChainPolicies. Use GetSupplyChainPolicy to retrieve rules and description.</p>
+ * Metadata returned by ListSupplyChainPolicies. Use GetSupplyChainPolicy to retrieve rules and description.
+ *
  * @public
  */
 export interface PolicySummary {
   /**
-   * <p>The ID of the policy.</p>
+   * The ID of the policy.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>Identifies this entry as a customer-managed policy.</p>
+   * Identifies this entry as a customer-managed policy.
+   *
    * @public
    */
   policyType: SupplyChainPolicyType | undefined;
 
   /**
-   * <p>The ARN of the policy.</p>
+   * The ARN of the policy.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The display name of the policy.</p>
+   * The display name of the policy.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The time the policy was created.</p>
+   * The time the policy was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time the policy was last updated.</p>
+   * The time the policy was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 }
 
 /**
- * <p>One customer-owned or service-managed policy returned by the list operation.</p>
+ * One customer-owned or service-managed policy returned by the list operation.
+ *
  * @public
  */
 export type PolicyListEntry =
@@ -9197,7 +10635,8 @@ export type PolicyListEntry =
  */
 export namespace PolicyListEntry {
   /**
-   * <p>A customer-managed policy.</p>
+   * A customer-managed policy.
+   *
    * @public
    */
   export interface PolicyMember {
@@ -9207,7 +10646,8 @@ export namespace PolicyListEntry {
   }
 
   /**
-   * <p>A service-managed policy.</p>
+   * A service-managed policy.
+   *
    * @public
    */
   export interface ManagedPolicyMember {
@@ -9237,114 +10677,133 @@ export namespace PolicyListEntry {
 }
 
 /**
- * <p>Output for <code>ListSupplyChainPolicies</code>.</p>
+ * Output for `ListSupplyChainPolicies`.
+ *
  * @public
  */
 export interface ListSupplyChainPoliciesResponse {
   /**
-   * <p>The policies, one entry per policy.</p>
+   * The policies, one entry per policy.
+   *
    * @public
    */
   policies: PolicyListEntry[] | undefined;
 
   /**
-   * <p>The token to pass in the next call to get the next page of policies. Absent when there are no more policies.</p>
+   * The token to pass in the next call to get the next page of policies. Absent when there are no more policies.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for <code>ListSupplyChainPolicyExceptions</code>.</p>
+ * Input for `ListSupplyChainPolicyExceptions`.
+ *
  * @public
  */
 export interface ListSupplyChainPolicyExceptionsRequest {
   /**
-   * <p>The maximum number of policy exceptions to return, from 1 to 100.</p>
+   * The maximum number of policy exceptions to return, from 1 to 100.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token returned by a previous call, to get the next page of policy exceptions.</p>
+   * The token returned by a previous call, to get the next page of policy exceptions.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Metadata returned by ListSupplyChainPolicyExceptions. Use GetSupplyChainPolicyException to retrieve package scope and justification.</p>
+ * Metadata returned by ListSupplyChainPolicyExceptions. Use GetSupplyChainPolicyException to retrieve package scope and justification.
+ *
  * @public
  */
 export interface PolicyExceptionSummary {
   /**
-   * <p>The ID of the policy exception.</p>
+   * The ID of the policy exception.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The ARN of the policy exception.</p>
+   * The ARN of the policy exception.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The display name of the policy exception.</p>
+   * The display name of the policy exception.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The ARN of the policy that the exception applies to.</p>
+   * The ARN of the policy that the exception applies to.
+   *
    * @public
    */
   policyArn: string | undefined;
 
   /**
-   * <p>The IDs of the rules that the exception suppresses.</p>
+   * The IDs of the rules that the exception suppresses.
+   *
    * @public
    */
   ruleIds: string[] | undefined;
 
   /**
-   * <p>Computed from expiresAt at read time.</p>
+   * Computed from expiresAt at read time.
+   *
    * @public
    */
   status: ExceptionStatus | undefined;
 
   /**
-   * <p>The time the policy exception expires.</p>
+   * The time the policy exception expires.
+   *
    * @public
    */
   expiresAt: Date | undefined;
 
   /**
-   * <p>The time the policy exception was created.</p>
+   * The time the policy exception was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time the policy exception was last updated.</p>
+   * The time the policy exception was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 }
 
 /**
- * <p>Output for <code>ListSupplyChainPolicyExceptions</code>.</p>
+ * Output for `ListSupplyChainPolicyExceptions`.
+ *
  * @public
  */
 export interface ListSupplyChainPolicyExceptionsResponse {
   /**
-   * <p>The policy exceptions.</p>
+   * The policy exceptions.
+   *
    * @public
    */
   exceptions: PolicyExceptionSummary[] | undefined;
 
   /**
-   * <p>The token to pass in the next call to get the next page of policy exceptions. Absent when there are no more policy exceptions.</p>
+   * The token to pass in the next call to get the next page of policy exceptions. Absent when there are no more policy exceptions.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -9355,7 +10814,8 @@ export interface ListSupplyChainPolicyExceptionsResponse {
  */
 export interface ListTagsForResourceInput {
   /**
-   * <p>The ARN of the resource whose tags to return.</p>
+   * The ARN of the resource whose tags to return.
+   *
    * @public
    */
   resourceArn: string | undefined;
@@ -9366,67 +10826,78 @@ export interface ListTagsForResourceInput {
  */
 export interface ListTagsForResourceOutput {
   /**
-   * <p>The tags on the resource, as a map of tag keys to tag values.</p>
+   * The tags on the resource, as a map of tag keys to tag values.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Input for listing target domains.</p>
+ * Input for listing target domains.
+ *
  * @public
  */
 export interface ListTargetDomainsInput {
   /**
-   * <p>Token for pagination.</p>
+   * Token for pagination.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>Maximum number of target domains to return.</p>
+   * Maximum number of target domains to return.
+   *
    * @public
    */
   maxResults?: number | undefined;
 }
 
 /**
- * <p>Summary information for a target domain.</p>
+ * Summary information for a target domain.
+ *
  * @public
  */
 export interface TargetDomainSummary {
   /**
-   * <p>Unique identifier of the target domain.</p>
+   * Unique identifier of the target domain.
+   *
    * @public
    */
   targetDomainId: string | undefined;
 
   /**
-   * <p>Name of the registered target domain.</p>
+   * Name of the registered target domain.
+   *
    * @public
    */
   domainName: string | undefined;
 
   /**
-   * <p>Current verification status of the registered target domain.</p>
+   * Current verification status of the registered target domain.
+   *
    * @public
    */
   verificationStatus?: TargetDomainStatus | undefined;
 }
 
 /**
- * <p>Output for the ListTargetDomains operation.</p>
+ * Output for the ListTargetDomains operation.
+ *
  * @public
  */
 export interface ListTargetDomainsOutput {
   /**
-   * <p>List of target domain summaries.</p>
+   * List of target domain summaries.
+   *
    * @public
    */
   targetDomainSummaries?: TargetDomainSummary[] | undefined;
 
   /**
-   * <p>Token for next page of results.</p>
+   * Token for next page of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -9438,19 +10909,26 @@ export interface ListTargetDomainsOutput {
  */
 export interface PutResourcePolicyInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   * The Amazon Resource Name (ARN) of the resource.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The resource policy document to attach.</p> <p>The following example policy allows the specified AWS account (the environment account) to call <code>continuum:GetCollectorDataAccessAuthorization</code> on the collector identified by the resource ARN. This authorizes cross-account collector data access.</p>
+   * The resource policy document to attach.
+   *
+   * The following example policy allows the specified AWS account (the environment account) to call
+   * `continuum:GetCollectorDataAccessAuthorization` on the collector identified by the resource ARN. This authorizes cross-account
+   * collector data access.
+   *
    * @public
    */
   policy?: string | undefined;
 
   /**
-   * <p>The identifier of the expected Revision.</p>
+   * The identifier of the expected Revision.
+   *
    * @public
    */
   expectedRevisionId?: string | undefined;
@@ -9462,290 +10940,339 @@ export interface PutResourcePolicyInput {
  */
 export interface PutResourcePolicyOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   * The Amazon Resource Name (ARN) of the resource.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The policy.</p>
+   * The policy.
+   *
    * @public
    */
   policy: string | undefined;
 
   /**
-   * <p>The identifier of the revision.</p>
+   * The identifier of the revision.
+   *
    * @public
    */
   revisionId: string | undefined;
 }
 
 /**
- * <p>Specifies the provider to authorize and, optionally, the name the new integration will use.</p>
+ * Specifies the provider to authorize and, optionally, the name the new integration will use.
+ *
  * @public
  */
 export interface StartIntegrationAuthorizationInput {
   /**
-   * <p>Provider to authorize.</p>
+   * Provider to authorize.
+   *
    * @public
    */
   providerType: IntegrationAuthorizationProviderType | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   name?: string | undefined;
 }
 
 /**
- * <p>Contains the values to send to the provider's authorization endpoint.</p>
+ * Contains the values to send to the provider's authorization endpoint.
+ *
  * @public
  */
 export interface StartIntegrationAuthorizationOutput {
   /**
-   * <p>An opaque OAuth <code>state</code> value that binds the authorization callback to the request that started it.</p>
+   * An opaque OAuth `state` value that binds the authorization callback to the request that started it.
+   *
    * @public
    */
   state: string | undefined;
 
   /**
-   * <p>PKCE code challenge to send as the OAuth <code>code_challenge</code> parameter.</p>
+   * PKCE code challenge to send as the OAuth `code_challenge` parameter.
+   *
    * @public
    */
   codeChallenge: string | undefined;
 
   /**
-   * <p>The code Challenge Method.</p>
+   * The code Challenge Method.
+   *
    * @public
    */
   codeChallengeMethod: OAuthCodeChallengeMethod | undefined;
 
   /**
-   * <p>Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.</p>
+   * Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum
+   * integration timestamp.
+   *
    * @public
    */
   expiresAt: Date | undefined;
 }
 
 /**
- * <p>Input for the StartPentestCodeRemediation operation.</p>
+ * Input for the StartPentestCodeRemediation operation.
+ *
  * @public
  */
 export interface StartPentestCodeRemediationInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Identifier of the pentest job to start code remediation for.</p>
+   * Identifier of the pentest job to start code remediation for.
+   *
    * @public
    */
   pentestJobId: string | undefined;
 
   /**
-   * <p>Identifiers of the findings to start code remediation for.</p>
+   * Identifiers of the findings to start code remediation for.
+   *
    * @public
    */
   findingIds: string[] | undefined;
 }
 
 /**
- * <p>Output for the StartPentestCodeRemediation operation.</p>
+ * Output for the StartPentestCodeRemediation operation.
+ *
  * @public
  */
 export interface StartPentestCodeRemediationOutput {}
 
 /**
- * <p>Input for starting the execution of a pentest.</p>
+ * Input for starting the execution of a pentest.
+ *
  * @public
  */
 export interface StartPentestJobInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Identifier of the pentest to execute.</p>
+   * Identifier of the pentest to execute.
+   *
    * @public
    */
   pentestId: string | undefined;
 
   /**
-   * <p>Type of job execution. Defaults to FULL if not specified.</p>
+   * Type of job execution. Defaults to FULL if not specified.
+   *
    * @public
    */
   jobType?: PentestJobType | undefined;
 
   /**
-   * <p>List of finding IDs to revalidate. Required when jobType is REVALIDATION.</p>
+   * List of finding IDs to revalidate. Required when jobType is REVALIDATION.
+   *
    * @public
    */
   selectedFindingIds?: string[] | undefined;
 }
 
 /**
- * <p>Output for the StartPentestJob operation.</p>
+ * Output for the StartPentestJob operation.
+ *
  * @public
  */
 export interface StartPentestJobOutput {
   /**
-   * <p>Title of the pentest job.</p>
+   * Title of the pentest job.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>Current status of the pentest job.</p>
+   * Current status of the pentest job.
+   *
    * @public
    */
   status?: PentestJobStatus | undefined;
 
   /**
-   * <p>Timestamp when the pentest job was created.</p>
+   * Timestamp when the pentest job was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the pentest job was last updated.</p>
+   * Timestamp when the pentest job was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Unique identifier of the pentest.</p>
+   * Unique identifier of the pentest.
+   *
    * @public
    */
   pentestId?: string | undefined;
 
   /**
-   * <p>Unique identifier of the pentest job.</p>
+   * Unique identifier of the pentest job.
+   *
    * @public
    */
   pentestJobId?: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId?: string | undefined;
 }
 
 /**
- * <p>Input for starting a pentest threat model run.</p>
+ * Input for starting a pentest threat model run.
+ *
  * @public
  */
 export interface StartPentestThreatModelRunInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Identifier of the pentest to generate a threat model run for.</p>
+   * Identifier of the pentest to generate a threat model run for.
+   *
    * @public
    */
   pentestId: string | undefined;
 }
 
 /**
- * <p>Output for the StartPentestThreatModelRun operation.</p>
+ * Output for the StartPentestThreatModelRun operation.
+ *
  * @public
  */
 export interface StartPentestThreatModelRunOutput {
   /**
-   * <p>Unique identifier of the pentest threat model run.</p>
+   * Unique identifier of the pentest threat model run.
+   *
    * @public
    */
   pentestThreatModelRunId: string | undefined;
 
   /**
-   * <p>Identifier of the pentest.</p>
+   * Identifier of the pentest.
+   *
    * @public
    */
   pentestId?: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId?: string | undefined;
 
   /**
-   * <p>Title of the pentest threat model run.</p>
+   * Title of the pentest threat model run.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>Current status of the pentest threat model run.</p>
+   * Current status of the pentest threat model run.
+   *
    * @public
    */
   status?: PentestJobStatus | undefined;
 
   /**
-   * <p>Timestamp when the pentest threat model run was created.</p>
+   * Timestamp when the pentest threat model run was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the pentest threat model run was last updated.</p>
+   * Timestamp when the pentest threat model run was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 }
 
 /**
- * <p>Input for stopping the execution of a pentest.</p>
+ * Input for stopping the execution of a pentest.
+ *
  * @public
  */
 export interface StopPentestJobInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Identifier of the pentest job to stop.</p>
+   * Identifier of the pentest job to stop.
+   *
    * @public
    */
   pentestJobId: string | undefined;
 }
 
 /**
- * <p>Output for the StopPentestJob operation.</p>
+ * Output for the StopPentestJob operation.
+ *
  * @public
  */
 export interface StopPentestJobOutput {}
 
 /**
- * <p>Input for stopping a pentest threat model run.</p>
+ * Input for stopping a pentest threat model run.
+ *
  * @public
  */
 export interface StopPentestThreatModelRunInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Unique identifier of the pentest threat model run to stop.</p>
+   * Unique identifier of the pentest threat model run to stop.
+   *
    * @public
    */
   pentestThreatModelRunId: string | undefined;
 }
 
 /**
- * <p>Output for the StopPentestThreatModelRun operation.</p>
+ * Output for the StopPentestThreatModelRun operation.
+ *
  * @public
  */
 export interface StopPentestThreatModelRunOutput {}
@@ -9755,13 +11282,15 @@ export interface StopPentestThreatModelRunOutput {}
  */
 export interface TagResourceInput {
   /**
-   * <p>The ARN of the resource to tag.</p>
+   * The ARN of the resource to tag.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The tags to add, as a map of tag keys to tag values.</p>
+   * The tags to add, as a map of tag keys to tag values.
+   *
    * @public
    */
   tags: Record<string, string> | undefined;
@@ -9777,13 +11306,15 @@ export interface TagResourceOutput {}
  */
 export interface UntagResourceInput {
   /**
-   * <p>The ARN of the resource to untag.</p>
+   * The ARN of the resource to untag.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The keys of the tags to remove.</p>
+   * The keys of the tags to remove.
+   *
    * @public
    */
   tagKeys: string[] | undefined;

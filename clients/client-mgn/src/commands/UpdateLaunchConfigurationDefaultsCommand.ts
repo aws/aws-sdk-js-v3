@@ -26,7 +26,9 @@ export interface UpdateLaunchConfigurationDefaultsCommandInput extends UpdateLau
 export interface UpdateLaunchConfigurationDefaultsCommandOutput extends UpdateLaunchConfigurationDefaultsResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the launch configuration defaults of a source server. They apply only to disk mappings created later in the source server's Amazon Elastic Compute Cloud (Amazon EC2) launch template, and members you omit keep their current values.</p>
+ * Updates the launch configuration defaults of a source server. They apply only to disk mappings created later in the source server's
+ * Amazon Elastic Compute Cloud (Amazon EC2) launch template, and members you omit keep their current values.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -84,17 +86,20 @@ export interface UpdateLaunchConfigurationDefaultsCommandOutput extends UpdateLa
  * @see {@link MgnClientResolvedConfig | config} for MgnClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>Resource not found exception.</p>
+ *
+ * Resource not found exception.
  *
  * @throws {@link UninitializedAccountException} (client fault)
- *  <p>Uninitialized account exception.</p>
+ *
+ * Uninitialized account exception.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Validate exception.</p>
+ *
+ * Validate exception.
  *
  * @throws {@link MgnServiceException}
- * <p>Base exception class for all service exceptions from Mgn service.</p>
  *
+ * Base exception class for all service exceptions from Mgn service.
  *
  * @public
  */

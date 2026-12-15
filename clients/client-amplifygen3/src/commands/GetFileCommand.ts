@@ -23,7 +23,9 @@ export interface GetFileCommandInput extends GetFileRequest {}
 export interface GetFileCommandOutput extends GetFileResponse, __MetadataBearer {}
 
 /**
- * <p>Gets the contents of a file from a repository branch. Files can be up to 1 MiB. The AWS Management Console uses this operation when you create an app from a repository. To view files in detail, use your Git provider.</p>
+ * Gets the contents of a file from a repository branch. Files can be up to 1 MiB. The AWS Management Console uses this operation when you
+ * create an app from a repository. To view files in detail, use your Git provider.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -58,23 +60,29 @@ export interface GetFileCommandOutput extends GetFileResponse, __MetadataBearer 
  * @see {@link AmplifyGen3ClientResolvedConfig | config} for AmplifyGen3Client's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this action.</p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link GitConnectionDisconnectedException} (client fault)
- *  <p>The Git connection doesn't exist, or the Git provider no longer accepts its access. For example, the app was uninstalled or access was revoked. Reconnect the Git provider account, and then try again.</p>
+ *
+ * The Git connection doesn't exist, or the Git provider no longer accepts its access. For example, the app was uninstalled or access was
+ * revoked. Reconnect the Git provider account, and then try again.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal error occurred. Retry the request.</p>
+ *
+ * An internal error occurred. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the request rate exceeds the allowed limit.</p>
+ *
+ * The request was denied because the request rate exceeds the allowed limit.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request contains invalid parameters or is otherwise malformed.</p>
+ *
+ * The request contains invalid parameters or is otherwise malformed.
  *
  * @throws {@link AmplifyGen3ServiceException}
- * <p>Base exception class for all service exceptions from AmplifyGen3 service.</p>
  *
+ * Base exception class for all service exceptions from AmplifyGen3 service.
  *
  * @public
  */

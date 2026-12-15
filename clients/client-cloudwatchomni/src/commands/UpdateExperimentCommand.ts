@@ -184,8 +184,8 @@ export interface UpdateExperimentCommandOutput extends UpdateExperimentOutput, _
  *  A parameter is specified incorrectly.
  *
  * @throws {@link CloudWatchOmniServiceException}
- * <p>Base exception class for all service exceptions from CloudWatchOmni service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatchOmni service.
  *
  * @example Set an experiment's baseline run and description
  * ```javascript

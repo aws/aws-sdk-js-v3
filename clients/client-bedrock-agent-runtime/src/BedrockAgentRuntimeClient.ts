@@ -389,7 +389,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -431,12 +432,19 @@ export type BedrockAgentRuntimeClientResolvedConfigType = __SmithyResolvedConfig
 /**
  * @public
  *
- *  The resolved configuration interface of BedrockAgentRuntimeClient class. This is resolved and normalized from the {@link BedrockAgentRuntimeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BedrockAgentRuntimeClient class. This is resolved and normalized from the
+ *  {@link BedrockAgentRuntimeClientConfig | constructor configuration interface}.
  */
 export interface BedrockAgentRuntimeClientResolvedConfig extends BedrockAgentRuntimeClientResolvedConfigType {}
 
 /**
- * <note> <p>Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html">Amazon Bedrock Agents Classic availability change</a>.</p> </note> <p>Contains APIs related to model invocation and querying of knowledge bases.</p>
+ * > **Note:** Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to
+ * > Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more
+ * > information, see [Amazon Bedrock Agents Classic availability
+ * > change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
+ *
+ * Contains APIs related to model invocation and querying of knowledge bases.
+ *
  * @public
  */
 export class BedrockAgentRuntimeClient extends __Client<
@@ -446,7 +454,8 @@ export class BedrockAgentRuntimeClient extends __Client<
   BedrockAgentRuntimeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BedrockAgentRuntimeClient class. This is resolved and normalized from the {@link BedrockAgentRuntimeClientConfig | constructor configuration interface}.
+   * The resolved configuration of BedrockAgentRuntimeClient class. This is resolved and normalized from the
+   * {@link BedrockAgentRuntimeClientConfig | constructor configuration interface}.
    */
   readonly config: BedrockAgentRuntimeClientResolvedConfig;
 

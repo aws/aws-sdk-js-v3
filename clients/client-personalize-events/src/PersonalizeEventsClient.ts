@@ -240,7 +240,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -280,14 +281,16 @@ export type PersonalizeEventsClientResolvedConfigType = __SmithyResolvedConfigur
 /**
  * @public
  *
- *  The resolved configuration interface of PersonalizeEventsClient class. This is resolved and normalized from the {@link PersonalizeEventsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PersonalizeEventsClient class. This is resolved and normalized from the
+ *  {@link PersonalizeEventsClientConfig | constructor configuration interface}.
  */
 export interface PersonalizeEventsClientResolvedConfig extends PersonalizeEventsClientResolvedConfigType {}
 
 /**
- * <p>Amazon Personalize can consume real-time user event data, such as <i>stream</i> or <i>click</i> data, and use
- *       it for model training either alone or combined with historical data. For more information see
- *       <a href="https://docs.aws.amazon.com/personalize/latest/dg/recording-item-interaction-events.html">Recording item interaction events</a>.</p>
+ * Amazon Personalize can consume real-time user event data, such as *stream* or *click* data, and use it for model training either alone
+ * or combined with historical data. For more information see [Recording item interaction
+ * events](https://docs.aws.amazon.com/personalize/latest/dg/recording-item-interaction-events.html).
+ *
  * @public
  */
 export class PersonalizeEventsClient extends __Client<
@@ -297,7 +300,8 @@ export class PersonalizeEventsClient extends __Client<
   PersonalizeEventsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PersonalizeEventsClient class. This is resolved and normalized from the {@link PersonalizeEventsClientConfig | constructor configuration interface}.
+   * The resolved configuration of PersonalizeEventsClient class. This is resolved and normalized from the
+   * {@link PersonalizeEventsClientConfig | constructor configuration interface}.
    */
   readonly config: PersonalizeEventsClientResolvedConfig;
 

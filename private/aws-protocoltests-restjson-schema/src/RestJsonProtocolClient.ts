@@ -835,7 +835,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   md5?: __ChecksumConstructor | __HashConstructor;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -895,7 +896,8 @@ export type RestJsonProtocolClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of RestJsonProtocolClient class. This is resolved and normalized from the {@link RestJsonProtocolClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of RestJsonProtocolClient class. This is resolved and normalized from the
+ *  {@link RestJsonProtocolClientConfig | constructor configuration interface}.
  */
 export interface RestJsonProtocolClientResolvedConfig extends RestJsonProtocolClientResolvedConfigType {}
 
@@ -909,7 +911,8 @@ export class RestJsonProtocolClient extends __Client<
   RestJsonProtocolClientResolvedConfig
 > {
   /**
-   * The resolved configuration of RestJsonProtocolClient class. This is resolved and normalized from the {@link RestJsonProtocolClientConfig | constructor configuration interface}.
+   * The resolved configuration of RestJsonProtocolClient class. This is resolved and normalized from the
+   * {@link RestJsonProtocolClientConfig | constructor configuration interface}.
    */
   readonly config: RestJsonProtocolClientResolvedConfig;
 

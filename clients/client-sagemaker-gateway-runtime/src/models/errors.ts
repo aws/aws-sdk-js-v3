@@ -44,7 +44,7 @@ export class AccessDeniedException extends __BaseException {
  * 502 -- The gateway could not get a usable response from the inference
  * gateway. The `Message` prefix says why:
  *
- * * `Global Inference Gateway: could not reach the inference gateway: <reason>`
+ * * `Global Inference Gateway: could not reach the inference gateway: &lt;reason&gt;`
  *   -- the request could not be sent, or the connection closed before a
  *   response arrived (for example, the connection failed, or the inference
  *   gateway closed it after reading the request).
@@ -56,7 +56,7 @@ export class AccessDeniedException extends __BaseException {
  *   response before it was complete, for example because it exceeded the
  *   10 MiB limit of the buffered operation, the request exceeded its maximum
  *   duration, or the inference gateway was taken out of service.
- * * `inference gateway: <status> <message>` -- the inference gateway serving
+ * * `inference gateway: &lt;status&gt; &lt;message&gt;` -- the inference gateway serving
  *   the model returned a 502, 500, 503 or another 5xx error. Its status code
  *   is in the message (the response status is 502), and up to 256 bytes of its
  *   error message are quoted.
@@ -64,7 +64,7 @@ export class AccessDeniedException extends __BaseException {
  *   gateway's connection failed while it was sending the response.
  *
  * The inference gateway names a component in the prefix when it reports one:
- * `inference gateway (<component>): `, where the component is `config` (the
+ * `inference gateway (&lt;component&gt;): `, where the component is `config` (the
  * inference gateway's configuration and proxy layer), `scheduler` (its request
  * scheduler), `model selector` (its model selector) or `model server` (the
  * model server).
@@ -106,14 +106,14 @@ export class BadGatewayException extends __BaseException {
  *
  * * `Global Inference Gateway: timed out waiting for the inference gateway`
  *   -- the gateway's limit on the wait for the first part of the response.
- * * `inference gateway: <status> <message>` -- the inference gateway serving
+ * * `inference gateway: &lt;status&gt; &lt;message&gt;` -- the inference gateway serving
  *   the model returned a 504, or a 408 because it timed out waiting for the
  *   request to arrive. Its status code is
  *   in the message (the response status is 504), and up to 256 bytes of its
  *   error message are quoted.
  *
  * The inference gateway names a component in the prefix when it reports one:
- * `inference gateway (<component>): `, where the component is `config` (the
+ * `inference gateway (&lt;component&gt;): `, where the component is `config` (the
  * inference gateway's configuration and proxy layer), `scheduler` (its request
  * scheduler), `model selector` (its model selector) or `model server` (the
  * model server).

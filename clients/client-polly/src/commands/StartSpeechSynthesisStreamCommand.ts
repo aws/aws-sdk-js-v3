@@ -23,30 +23,20 @@ export interface StartSpeechSynthesisStreamCommandInput extends StartSpeechSynth
 export interface StartSpeechSynthesisStreamCommandOutput extends StartSpeechSynthesisStreamOutput, __MetadataBearer {}
 
 /**
- * <p>Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection.
- *       Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream,
- *        and receive synthesized audio as it becomes available.</p>
- *          <p>This operation serves as a bidirectional counterpart to <code>SynthesizeSpeech</code>:</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/polly/latest/dg/API_SynthesizeSpeech.html">SynthesizeSpeech</a>
- *                </p>
- *             </li>
- *          </ul>
- *          <p>To use a custom voice, specify its ID in <code>VoiceId</code>. The
- *       voice must be in <code>active</code> status. If the voice is in
- *       <code>pending</code> or <code>failed</code> status, the request fails with
- *       <code>ConflictException</code>. If no custom voice with the specified ID
- *       exists in your account and Region, the request fails with
- *       <code>ResourceNotFoundException</code>. If the custom voice uses a
- *       customer managed key, you need <code>kms:Decrypt</code> permission on the
- *       key. If you disabled the key or scheduled it for deletion, the request
- *       fails with <code>ValidationException</code>. If you don't have permission
- *       to use the key, the request fails with
- *       <code>AccessDeniedException</code>. If Amazon Web Services KMS throttles Amazon Polly's
- *       request to use the key, the request fails with
- *       <code>ThrottlingException</code>.</p>
+ * Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection. Specify synthesis parameters in HTTP/2 headers,
+ * send text incrementally as events on the input stream, and receive synthesized audio as it becomes available.
+ *
+ * This operation serves as a bidirectional counterpart to `SynthesizeSpeech`:
+ *
+ * - [SynthesizeSpeech](https://docs.aws.amazon.com/polly/latest/dg/API_SynthesizeSpeech.html)
+ *
+ * To use a custom voice, specify its ID in `VoiceId`. The voice must be in `active` status. If the voice is in `pending` or `failed`
+ * status, the request fails with `ConflictException`. If no custom voice with the specified ID exists in your account and Region, the
+ * request fails with `ResourceNotFoundException`. If the custom voice uses a customer managed key, you need `kms:Decrypt` permission on
+ * the key. If you disabled the key or scheduled it for deletion, the request fails with `ValidationException`. If you don't have
+ * permission to use the key, the request fails with `AccessDeniedException`. If Amazon Web Services KMS throttles Amazon Polly's request
+ * to use the key, the request fails with `ThrottlingException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -124,31 +114,34 @@ export interface StartSpeechSynthesisStreamCommandOutput extends StartSpeechSynt
  * @see {@link PollyClientResolvedConfig | config} for PollyClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. For
- *       a custom voice, the voice isn't in the status that the operation
- *       requires. Check the status with <code>GetVoice</code>, and then try
- *       again.</p>
+ *
+ * The request conflicts with the current state of the resource. For a custom voice, the voice isn't in the status that the operation
+ * requires. Check the status with `GetVoice`, and then try again.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>Amazon Polly can't find the specified resource. Verify that the resource
- *       exists in the Amazon Web Services account and Region of the request and that its ARN or
- *       ID is spelled correctly, and then try again.</p>
+ *
+ * Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the
+ * request and that its ARN or ID is spelled correctly, and then try again.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>An unknown condition has caused a service failure.</p>
+ *
+ * An unknown condition has caused a service failure.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would cause a service quota to be exceeded.</p>
+ *
+ * The request would cause a service quota to be exceeded.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because of request throttling.</p>
+ *
+ * The request was denied because of request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link PollyServiceException}
- * <p>Base exception class for all service exceptions from Polly service.</p>
  *
+ * Base exception class for all service exceptions from Polly service.
  *
  * @public
  */

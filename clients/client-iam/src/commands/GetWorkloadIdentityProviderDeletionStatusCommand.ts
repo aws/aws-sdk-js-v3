@@ -26,8 +26,10 @@ export interface GetWorkloadIdentityProviderDeletionStatusCommandInput extends G
 export interface GetWorkloadIdentityProviderDeletionStatusCommandOutput extends GetWorkloadIdentityProviderDeletionStatusResponse, __MetadataBearer {}
 
 /**
- * <p>Reads the status of the deletion whose identifier <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a> returned. Only the account that sent the
- *             delete can read it, and only until the identifier expires.</p>
+ * Reads the status of the deletion whose identifier
+ * [DeleteWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html) returned.
+ * Only the account that sent the delete can read it, and only until the identifier expires.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -55,20 +57,20 @@ export interface GetWorkloadIdentityProviderDeletionStatusCommandOutput extends 
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link NoSuchEntityException} (client fault)
- *  <p>The request was rejected because it referenced a resource entity that does not exist. The
- *       error message describes the resource.</p>
+ *
+ * The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

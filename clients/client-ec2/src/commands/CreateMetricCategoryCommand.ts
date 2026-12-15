@@ -24,9 +24,13 @@ export interface CreateMetricCategoryCommandInput extends CreateMetricCategoryRe
 export interface CreateMetricCategoryCommandOutput extends CreateMetricCategoryResult, __MetadataBearer {}
 
 /**
- * <p>Creates a metric category. A metric category is a set of additional metrics that you
- *             can associate with an instance that has detailed monitoring enabled.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html#detailed-monitoring-metric-categories">Use metric categories for additional metrics</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * Creates a metric category. A metric category is a set of additional metrics that you can associate with an instance that has detailed
+ * monitoring enabled.
+ *
+ * For more information, see [Use metric categories for additional
+ * metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html#detailed-monitoring-metric-categories) in
+ * the *Amazon EC2 User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -79,8 +83,8 @@ export interface CreateMetricCategoryCommandOutput extends CreateMetricCategoryR
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

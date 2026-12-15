@@ -1074,7 +1074,7 @@ export var ActiveDirectoryBackupAttributes$: StaticStructureSchema = [3, n0, _AD
 export var AdministrativeAction$: StaticStructureSchema = [3, n0, _AA,
   0,
   [_AAT, _PP, _RT, _S, _TFSV, _FD, _TVV, _TSV, _TTB, _RTB, _M],
-  [0, 1, 4, 0, [() => FileSystem$, 0], () => AdministrativeActionFailureDetails$, () => Volume$, () => Snapshot$, 1, 1, 0]
+  [0, 1, 4, 0, [() => FileSystem$, 0], () => AdministrativeActionFailureDetails$, [() => Volume$, 0], [() => Snapshot$, 0], 1, 1, 0]
 ];
 export var AdministrativeActionFailureDetails$: StaticStructureSchema = [3, n0, _AAFD,
   0,
@@ -1119,7 +1119,7 @@ export var AutoImportPolicy$: StaticStructureSchema = [3, n0, _AIP,
 export var Backup$: StaticStructureSchema = [3, n0, _B,
   0,
   [_BI, _Li, _T, _CT, _FS, _FD, _PP, _KKI, _RARN, _Ta, _DI, _OI, _SBI, _SBR, _RTe, _Vo, _SIB],
-  [0, 0, 0, 4, [() => FileSystem$, 0], () => BackupFailureDetails$, 1, 0, 0, () => Tags, () => ActiveDirectoryBackupAttributes$, 0, 0, 0, 0, () => Volume$, 1], 5
+  [0, 0, 0, 4, [() => FileSystem$, 0], () => BackupFailureDetails$, 1, 0, 0, () => Tags, () => ActiveDirectoryBackupAttributes$, 0, 0, 0, 0, [() => Volume$, 0], 1], 5
 ];
 export var BackupFailureDetails$: StaticStructureSchema = [3, n0, _BFD,
   0,
@@ -1389,7 +1389,7 @@ export var CreateSnapshotRequest$: StaticStructureSchema = [3, n0, _CSR,
 export var CreateSnapshotResponse$: StaticStructureSchema = [3, n0, _CSRr,
   0,
   [_Sn],
-  [() => Snapshot$]
+  [[() => Snapshot$, 0]]
 ];
 export var CreateStorageVirtualMachinePeerRequest$: StaticStructureSchema = [3, n0, _CSVMPR,
   0,
@@ -1424,7 +1424,7 @@ export var CreateVolumeFromBackupRequest$: StaticStructureSchema = [3, n0, _CVFB
 export var CreateVolumeFromBackupResponse$: StaticStructureSchema = [3, n0, _CVFBRr,
   0,
   [_Vo],
-  [() => Volume$]
+  [[() => Volume$, 0]]
 ];
 export var CreateVolumeRequest$: StaticStructureSchema = [3, n0, _CVR,
   0,
@@ -1434,7 +1434,7 @@ export var CreateVolumeRequest$: StaticStructureSchema = [3, n0, _CVR,
 export var CreateVolumeResponse$: StaticStructureSchema = [3, n0, _CVRr,
   0,
   [_Vo],
-  [() => Volume$]
+  [[() => Volume$, 0]]
 ];
 export var DataRepositoryAssociation$: StaticStructureSchema = [3, n0, _DRAa,
   0,
@@ -1764,7 +1764,7 @@ export var DescribeSnapshotsRequest$: StaticStructureSchema = [3, n0, _DSRes,
 export var DescribeSnapshotsResponse$: StaticStructureSchema = [3, n0, _DSResc,
   0,
   [_Sna, _NTe],
-  [() => Snapshots, 0]
+  [[() => Snapshots, 0], 0]
 ];
 export var DescribeStorageVirtualMachinePeersRequest$: StaticStructureSchema = [3, n0, _DSVMPRes,
   0,
@@ -1794,7 +1794,7 @@ export var DescribeVolumesRequest$: StaticStructureSchema = [3, n0, _DVRes,
 export var DescribeVolumesResponse$: StaticStructureSchema = [3, n0, _DVResc,
   0,
   [_Vol, _NTe],
-  [() => Volumes, 0]
+  [[() => Volumes, 0], 0]
 ];
 export var DetachAndDeleteS3AccessPointRequest$: StaticStructureSchema = [3, n0, _DADSAPR,
   0,
@@ -2409,7 +2409,7 @@ export var UpdateSnapshotRequest$: StaticStructureSchema = [3, n0, _USR,
 export var UpdateSnapshotResponse$: StaticStructureSchema = [3, n0, _USRp,
   0,
   [_Sn],
-  [() => Snapshot$]
+  [[() => Snapshot$, 0]]
 ];
 export var UpdateStorageVirtualMachinePeerRequest$: StaticStructureSchema = [3, n0, _USVMPR,
   0,
@@ -2444,7 +2444,7 @@ export var UpdateVolumeRequest$: StaticStructureSchema = [3, n0, _UVR,
 export var UpdateVolumeResponse$: StaticStructureSchema = [3, n0, _UVRp,
   0,
   [_Vo],
-  [() => Volume$]
+  [[() => Volume$, 0]]
 ];
 export var Volume$: StaticStructureSchema = [3, n0, _Vo,
   0,
@@ -2595,7 +2595,8 @@ var SnapshotPolicyScheduleList: StaticListSchema = [1, n0, _SPSL,
   0, () => SnapshotPolicySchedule$
 ];
 var Snapshots: StaticListSchema = [1, n0, _Sna,
-  0, () => Snapshot$
+  0, [() => Snapshot$,
+    0]
 ];
 var StorageVirtualMachineFilters: StaticListSchema = [1, n0, _SVMFt,
   0, () => StorageVirtualMachineFilter$
@@ -2628,7 +2629,8 @@ var VolumeFilters: StaticListSchema = [1, n0, _VFo,
 var VolumeFilterValues = 64 | 0;
 var VolumeIds = 64 | 0;
 var Volumes: StaticListSchema = [1, n0, _Vol,
-  0, () => Volume$
+  0, [() => Volume$,
+    0]
 ];
 export var AssociateFileSystemAliases$: StaticOperationSchema = [9, n0, _AFSA,
   0, () => AssociateFileSystemAliasesRequest$, () => AssociateFileSystemAliasesResponse$

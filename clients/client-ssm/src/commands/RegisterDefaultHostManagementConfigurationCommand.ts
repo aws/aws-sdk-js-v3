@@ -26,24 +26,19 @@ export interface RegisterDefaultHostManagementConfigurationCommandInput extends 
 export interface RegisterDefaultHostManagementConfigurationCommandOutput extends RegisterDefaultHostManagementConfigurationResult, __MetadataBearer {}
 
 /**
- * <p>Enables Default Host Management Configuration (DHMC) for the current Amazon Web Services account and
- *    Amazon Web Services Region. With DHMC enabled, you don't need to configure additional resources, such as an
- *    instance profile, to use your Amazon EC2 instances as managed nodes in Amazon Web Services Systems Manager.</p>
- *          <p>To use this operation, you must have the following permissions:</p>
- *          <ul>
- *             <li>
- *                <p>You need the <code>ssm:GetServiceSetting</code> and <code>ssm:UpdateServiceSetting</code>
- *       permissions for the <code>/ssm/managed-instance/default-ec2-instance-management-role</code>
- *       service setting.</p>
- *             </li>
- *             <li>
- *                <p>You need the <code>iam:GetRole</code> and <code>iam:PassRole</code> permissions for the
- *       role used for Default Host Management Configuration.</p>
- *             </li>
- *          </ul>
- *          <p>If <code>PermissionModel</code> is <code>SERVICE_MANAGED</code>, you also need the
- *    <code>iam:CreateRole</code> and <code>iam:AttachRolePolicy</code> permissions so that Amazon Web Services Systems Manager
- *    can create and configure the role on your behalf.</p>
+ * Enables Default Host Management Configuration (DHMC) for the current Amazon Web Services account and Amazon Web Services Region. With
+ * DHMC enabled, you don't need to configure additional resources, such as an instance profile, to use your Amazon EC2 instances as
+ * managed nodes in Amazon Web Services Systems Manager.
+ *
+ * To use this operation, you must have the following permissions:
+ *
+ * - You need the `ssm:GetServiceSetting` and `ssm:UpdateServiceSetting` permissions for the
+ *   `/ssm/managed-instance/default-ec2-instance-management-role` service setting.
+ * - You need the `iam:GetRole` and `iam:PassRole` permissions for the role used for Default Host Management Configuration.
+ *
+ * If `PermissionModel` is `SERVICE_MANAGED`, you also need the `iam:CreateRole` and `iam:AttachRolePolicy` permissions so that Amazon Web
+ * Services Systems Manager can create and configure the role on your behalf.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,11 +67,12 @@ export interface RegisterDefaultHostManagementConfigurationCommandOutput extends
  * @see {@link SSMClientResolvedConfig | config} for SSMClient's `config` shape.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>An error occurred on the server side.</p>
+ *
+ * An error occurred on the server side.
  *
  * @throws {@link SSMServiceException}
- * <p>Base exception class for all service exceptions from SSM service.</p>
  *
+ * Base exception class for all service exceptions from SSM service.
  *
  * @public
  */

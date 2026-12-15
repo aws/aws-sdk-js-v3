@@ -252,7 +252,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -272,7 +273,8 @@ export type BedrockDataAutomationRuntimeClientConfigType = Partial<__SmithyConfi
 /**
  * @public
  *
- *  The configuration interface of BedrockDataAutomationRuntimeClient class constructor that set the region, credentials and other options.
+ *  The configuration interface of BedrockDataAutomationRuntimeClient class constructor that set the region, credentials and other
+ *  options.
  */
 export interface BedrockDataAutomationRuntimeClientConfig extends BedrockDataAutomationRuntimeClientConfigType {}
 
@@ -292,7 +294,8 @@ export type BedrockDataAutomationRuntimeClientResolvedConfigType = __SmithyResol
 /**
  * @public
  *
- *  The resolved configuration interface of BedrockDataAutomationRuntimeClient class. This is resolved and normalized from the {@link BedrockDataAutomationRuntimeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BedrockDataAutomationRuntimeClient class. This is resolved and normalized from the
+ *  {@link BedrockDataAutomationRuntimeClientConfig | constructor configuration interface}.
  */
 export interface BedrockDataAutomationRuntimeClientResolvedConfig extends BedrockDataAutomationRuntimeClientResolvedConfigType {}
 
@@ -307,7 +310,8 @@ export class BedrockDataAutomationRuntimeClient extends __Client<
   BedrockDataAutomationRuntimeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BedrockDataAutomationRuntimeClient class. This is resolved and normalized from the {@link BedrockDataAutomationRuntimeClientConfig | constructor configuration interface}.
+   * The resolved configuration of BedrockDataAutomationRuntimeClient class. This is resolved and normalized from the
+   * {@link BedrockDataAutomationRuntimeClientConfig | constructor configuration interface}.
    */
   readonly config: BedrockDataAutomationRuntimeClientResolvedConfig;
 

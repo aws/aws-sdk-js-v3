@@ -534,7 +534,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -574,12 +575,14 @@ export type KendraClientResolvedConfigType = __SmithyResolvedConfiguration<__Htt
 /**
  * @public
  *
- *  The resolved configuration interface of KendraClient class. This is resolved and normalized from the {@link KendraClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KendraClient class. This is resolved and normalized from the
+ *  {@link KendraClientConfig | constructor configuration interface}.
  */
 export interface KendraClientResolvedConfig extends KendraClientResolvedConfigType {}
 
 /**
- * <p>Amazon Kendra is a service for indexing large document sets.</p>
+ * Amazon Kendra is a service for indexing large document sets.
+ *
  * @public
  */
 export class KendraClient extends __Client<
@@ -589,7 +592,8 @@ export class KendraClient extends __Client<
   KendraClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KendraClient class. This is resolved and normalized from the {@link KendraClientConfig | constructor configuration interface}.
+   * The resolved configuration of KendraClient class. This is resolved and normalized from the
+   * {@link KendraClientConfig | constructor configuration interface}.
    */
   readonly config: KendraClientResolvedConfig;
 

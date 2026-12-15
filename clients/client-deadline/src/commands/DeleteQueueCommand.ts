@@ -23,7 +23,10 @@ export interface DeleteQueueCommandInput extends DeleteQueueRequest {}
 export interface DeleteQueueCommandOutput extends DeleteQueueResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes a queue.</p> <important> <p>You can't recover the jobs in a queue if you delete the queue. Deleting the queue also deletes the jobs in that queue.</p> </important>
+ * Deletes a queue.
+ *
+ * > **Important:** You can't recover the jobs in a queue if you delete the queue. Deleting the queue also deletes the jobs in that queue.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,7 +55,8 @@ export interface DeleteQueueCommandOutput extends DeleteQueueResponse, __Metadat
  *  You don't have permission to perform the action.
  *
  * @throws {@link ConflictException} (client fault)
- *  Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.
+ *  Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at
+ *  the same time.
  *
  * @throws {@link InternalServerErrorException} (server fault)
  *  Deadline Cloud can't process your request right now. Try again later.
@@ -67,8 +71,8 @@ export interface DeleteQueueCommandOutput extends DeleteQueueResponse, __Metadat
  *  The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters.
  *
  * @throws {@link DeadlineServiceException}
- * <p>Base exception class for all service exceptions from Deadline service.</p>
  *
+ * Base exception class for all service exceptions from Deadline service.
  *
  * @public
  */

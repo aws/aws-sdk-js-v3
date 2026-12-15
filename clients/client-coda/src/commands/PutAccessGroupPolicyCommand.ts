@@ -23,7 +23,12 @@ export interface PutAccessGroupPolicyCommandInput extends PutAccessGroupPolicyIn
 export interface PutAccessGroupPolicyCommandOutput extends PutAccessGroupPolicyOutput, __MetadataBearer {}
 
 /**
- * <p>Sets the resource policy of the specified access group. The change can take a short time to apply to calls to the IssueGrantContext operation of IAM CODA Access.</p> <p>An empty policy document resets the access group to its default policy, which allows principals in the owning account to call that operation if their identity-based policies also allow it.</p>
+ * Sets the resource policy of the specified access group. The change can take a short time to apply to calls to the IssueGrantContext
+ * operation of IAM CODA Access.
+ *
+ * An empty policy document resets the access group to its default policy, which allows principals in the owning account to call that
+ * operation if their identity-based policies also allow it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -50,26 +55,32 @@ export interface PutAccessGroupPolicyCommandOutput extends PutAccessGroupPolicyO
  * @see {@link CODAClientResolvedConfig | config} for CODAClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action.</p>
+ *
+ * You don't have permission to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request was rejected because it conflicts with the current state of the resource.</p>
+ *
+ * The request was rejected because it conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected server-side error.</p>
+ *
+ * The request failed because of an unexpected server-side error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The request was rejected because it referenced a resource that does not exist.</p>
+ *
+ * The request was rejected because it referenced a resource that does not exist.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was rejected because of throttling.</p>
+ *
+ * The request was rejected because of throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request was rejected because the input is not valid.</p>
+ *
+ * The request was rejected because the input is not valid.
  *
  * @throws {@link CODAServiceException}
- * <p>Base exception class for all service exceptions from CODA service.</p>
  *
+ * Base exception class for all service exceptions from CODA service.
  *
  * @public
  */

@@ -62,11 +62,14 @@ export enum EngineVersion {
  */
 export const OnBehalfOfIdentity = {
   /**
-   * <p>Specifies that scheduled runs use only the execution role of the workflow. This is the default value.</p>
+   * Specifies that scheduled runs use only the execution role of the workflow. This is the default value.
    */
   EXECUTION_ROLE: "EXECUTION_ROLE",
   /**
-   * <p>Specifies that scheduled runs use the execution role of the workflow, with the identity context from the request that created the workflow version attached. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. To set this value, sign the request with credentials that include identity context.</p>
+   * Specifies that scheduled runs use the execution role of the workflow, with the identity context from the request that created the
+   * workflow version attached. Identity context is information about your user identity that Amazon Web Services propagates with your
+   * credentials, for example when you sign in through IAM Identity Center. To set this value, sign the request with credentials that
+   * include identity context.
    */
   ORIGIN_IDENTITY: "ORIGIN_IDENTITY",
 } as const;

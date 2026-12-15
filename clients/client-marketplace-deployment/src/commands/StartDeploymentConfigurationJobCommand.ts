@@ -26,7 +26,12 @@ export interface StartDeploymentConfigurationJobCommandInput extends StartDeploy
 export interface StartDeploymentConfigurationJobCommandOutput extends StartDeploymentConfigurationJobResponse, __MetadataBearer {}
 
 /**
- * <p>Starts a job that publishes a deployment configuration for a product and delivery option. The job runs asynchronously. Use <code>GetDeploymentConfigurationJob</code> to track its status. When the job reaches the <code>SUCCEEDED</code> status, its configuration becomes the active deployment configuration for the product and delivery option.</p> <p>The populated member of <code>configuration</code> must match the <code>deliveryOptionType</code> in the request path.</p>
+ * Starts a job that publishes a deployment configuration for a product and delivery option. The job runs asynchronously. Use
+ * `GetDeploymentConfigurationJob` to track its status. When the job reaches the `SUCCEEDED` status, its configuration becomes the active
+ * deployment configuration for the product and delivery option.
+ *
+ * The populated member of `configuration` must match the `deliveryOptionType` in the request path.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -71,26 +76,32 @@ export interface StartDeploymentConfigurationJobCommandOutput extends StartDeplo
  * @see {@link MarketplaceDeploymentClientResolvedConfig | config} for MarketplaceDeploymentClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
+ *
+ * The request configuration has conflicts. For details, see the accompanying error message.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>There was an internal service exception.</p>
+ *
+ * There was an internal service exception.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource wasn't found.</p>
+ *
+ * The specified resource wasn't found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Too many requests.</p>
+ *
+ * Too many requests.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>An error occurred during validation.</p>
+ *
+ * An error occurred during validation.
  *
  * @throws {@link MarketplaceDeploymentServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceDeployment service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceDeployment service.
  *
  * @example Start a Data-as-a-Service deployment configuration job
  * ```javascript

@@ -23,7 +23,8 @@ export interface ClaimDeviceCommandInput extends ClaimDeviceRequest {}
 export interface ClaimDeviceCommandOutput extends ClaimDeviceResponse, __MetadataBearer {}
 
 /**
- * Send a request to claim an AWS Elemental device that you have purchased from a third-party vendor. After the request succeeds, you will own the device.
+ * Send a request to claim an AWS Elemental device that you have purchased from a third-party vendor. After the request succeeds, you will
+ * own the device.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,8 +73,8 @@ export interface ClaimDeviceCommandOutput extends ClaimDeviceResponse, __Metadat
  *  Placeholder documentation for UnprocessableEntityException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

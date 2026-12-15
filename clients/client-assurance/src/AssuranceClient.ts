@@ -617,7 +617,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -659,12 +660,15 @@ export type AssuranceClientResolvedConfigType = __SmithyResolvedConfiguration<__
 /**
  * @public
  *
- *  The resolved configuration interface of AssuranceClient class. This is resolved and normalized from the {@link AssuranceClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AssuranceClient class. This is resolved and normalized from the
+ *  {@link AssuranceClientConfig | constructor configuration interface}.
  */
 export interface AssuranceClientResolvedConfig extends AssuranceClientResolvedConfigType {}
 
 /**
- * <p>AWS Assurance is a compliance service that helps you achieve and maintain compliance with security and governance frameworks by discovering in-scope resources, running assessments against framework controls, capturing evidence, and tracking remediation tasks.</p>
+ * AWS Assurance is a compliance service that helps you achieve and maintain compliance with security and governance frameworks by
+ * discovering in-scope resources, running assessments against framework controls, capturing evidence, and tracking remediation tasks.
+ *
  * @public
  */
 export class AssuranceClient extends __Client<
@@ -674,7 +678,8 @@ export class AssuranceClient extends __Client<
   AssuranceClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AssuranceClient class. This is resolved and normalized from the {@link AssuranceClientConfig | constructor configuration interface}.
+   * The resolved configuration of AssuranceClient class. This is resolved and normalized from the
+   * {@link AssuranceClientConfig | constructor configuration interface}.
    */
   readonly config: AssuranceClientResolvedConfig;
 

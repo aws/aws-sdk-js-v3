@@ -90,11 +90,13 @@ export type EncryptionConflictResolutionStrategy =
  */
 export const EncryptionScope = {
   /**
-   * <p>Only destination log groups whose source log group is encrypted with a customer managed KMS key use the configured <code>KmsKeyArn</code>. This is the default behavior.</p>
+   * Only destination log groups whose source log group is encrypted with a customer managed KMS key use the configured `KmsKeyArn`. This is
+   * the default behavior.
    */
   ENCRYPTED_SOURCE_ONLY: "ENCRYPTED_SOURCE_ONLY",
   /**
-   * <p>Every new destination log group created by this rule uses the configured <code>KmsKeyArn</code>, regardless of whether the source log group is encrypted with a customer managed key or Amazon Web Services owned encryption.</p>
+   * Every new destination log group created by this rule uses the configured `KmsKeyArn`, regardless of whether the source log group is
+   * encrypted with a customer managed key or Amazon Web Services owned encryption.
    */
   NEW_DESTINATION_LOG_GROUPS: "NEW_DESTINATION_LOG_GROUPS",
 } as const;
@@ -505,19 +507,19 @@ export type TelemetryPipelineStatus = (typeof TelemetryPipelineStatus)[keyof typ
  */
 export const ThirdPartyTelemetryEnrichmentStatus = {
   /**
-   * <p>The enrichment has a problem that prevents it from working as expected. <code>StatusReason</code> describes the problem.</p>
+   * The enrichment has a problem that prevents it from working as expected. `StatusReason` describes the problem.
    */
   IMPAIRED: "Impaired",
   /**
-   * <p>CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.</p>
+   * CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.
    */
   INITIALIZING: "Initializing",
   /**
-   * <p>The enrichment is active. CloudWatch adds resource metadata from the telemetry source to your telemetry.</p>
+   * The enrichment is active. CloudWatch adds resource metadata from the telemetry source to your telemetry.
    */
   RUNNING: "Running",
   /**
-   * <p>The enrichment is stopped. CloudWatch no longer adds resource metadata from the telemetry source to your telemetry.</p>
+   * The enrichment is stopped. CloudWatch no longer adds resource metadata from the telemetry source to your telemetry.
    */
   STOPPED: "Stopped",
 } as const;
@@ -547,7 +549,7 @@ export type TelemetryState = (typeof TelemetryState)[keyof typeof TelemetryState
  */
 export const ThirdPartyTelemetrySource = {
   /**
-   * <p> <code>AZURE</code> - Microsoft Azure.</p>
+   * `AZURE` - Microsoft Azure.
    */
   AZURE: "Azure",
 } as const;
@@ -575,11 +577,11 @@ export type RecordFormat = (typeof RecordFormat)[keyof typeof RecordFormat];
  */
 export const SignalType = {
   /**
-   * <p>Log signal type. The pipeline processes log records.</p>
+   * Log signal type. The pipeline processes log records.
    */
   LOG: "LOG",
   /**
-   * <p>Metric signal type. The pipeline processes metric records.</p>
+   * Metric signal type. The pipeline processes metric records.
    */
   METRIC: "METRIC",
 } as const;

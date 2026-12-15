@@ -26,12 +26,13 @@ export interface CreateTransitGatewayNetworkFunctionAttachmentCommandInput exten
 export interface CreateTransitGatewayNetworkFunctionAttachmentCommandOutput extends CreateTransitGatewayNetworkFunctionAttachmentResult, __MetadataBearer {}
 
 /**
- * <p>Creates a network function attachment that connects the specified transit gateway to a Gateway Load Balancer endpoint service.
- *             Traffic that you route to the attachment is sent to the network function appliances behind the endpoint service.
- *             To use this operation, you must be the owner of the transit gateway.</p>
- *          <p>You can create one network function attachment for each combination of transit gateway and endpoint service.
- *             The attachment remains in the <code>pendingAcceptance</code> state until the endpoint service owner
- *             accepts the endpoint connection.</p>
+ * Creates a network function attachment that connects the specified transit gateway to a Gateway Load Balancer endpoint service. Traffic
+ * that you route to the attachment is sent to the network function appliances behind the endpoint service. To use this operation, you
+ * must be the owner of the transit gateway.
+ *
+ * You can create one network function attachment for each combination of transit gateway and endpoint service. The attachment remains in
+ * the `pendingAcceptance` state until the endpoint service owner accepts the endpoint connection.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -97,8 +98,8 @@ export interface CreateTransitGatewayNetworkFunctionAttachmentCommandOutput exte
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

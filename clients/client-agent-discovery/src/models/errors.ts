@@ -7,10 +7,10 @@ import type { ArdErrorCode } from "./enums";
 /**
  * Thrown on an internal defect — a bug or malformed state, not a failed dependency.
  *
- * <p>⚠️ Deliberately a **permanent** failure. Repeating a request that failed to serialize will fail
- * identically, so treating a 500 as retryable would spin a poison message through redelivery forever
- * instead of letting it reach a dead-letter queue. Dependency failures that *are* worth retrying use
- * `ServiceUnavailableException` and its 503 instead.
+ * ⚠️ Deliberately a **permanent** failure. Repeating a request that failed to serialize will fail identically, so treating a 500 as
+ * retryable would spin a poison message through redelivery forever instead of letting it reach a dead-letter queue. Dependency failures
+ * that *are* worth retrying use `ServiceUnavailableException` and its 503 instead.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -71,8 +71,9 @@ export class ThrottlingException extends __BaseException {
 /**
  * Thrown when a request fails input validation.
  *
- * <p>`errorCode` carries ARD's Appendix B code, `INVALID_ARGUMENT`, which ARD's OpenAPI makes a required
- * member of every error body on the ARD surface. The Amazon-shaped and internal surfaces leave it unset.
+ * `errorCode` carries ARD's Appendix B code, `INVALID_ARGUMENT`, which ARD's OpenAPI makes a required member of every error body on the
+ * ARD surface. The Amazon-shaped and internal surfaces leave it unset.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {

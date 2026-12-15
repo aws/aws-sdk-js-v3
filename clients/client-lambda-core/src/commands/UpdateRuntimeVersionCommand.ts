@@ -23,7 +23,8 @@ export interface UpdateRuntimeVersionCommandInput extends UpdateRuntimeVersionRe
 export interface UpdateRuntimeVersionCommandOutput extends UpdateRuntimeVersionResponse, __MetadataBearer {}
 
 /**
- * Updates the runtime version release notes. The runtime version must be in the ACTIVE state. The runtime version image is immutable. To change the runtime contents, create a new runtime version.
+ * Updates the runtime version release notes. The runtime version must be in the ACTIVE state. The runtime version image is immutable. To
+ * change the runtime contents, create a new runtime version.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,23 +75,29 @@ export interface UpdateRuntimeVersionCommandOutput extends UpdateRuntimeVersionR
  * @see {@link LambdaCoreClientResolvedConfig | config} for LambdaCoreClient's `config` shape.
  *
  * @throws {@link InvalidParameterValueException} (client fault)
- *  <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
+ *
+ * One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.
  *
  * @throws {@link ResourceConflictException} (client fault)
- *  <p>The request could not be completed due to a conflict with the current state of the resource. For example, attempting to modify a resource that is not in a state that permits the operation.</p>
+ *
+ * The request could not be completed due to a conflict with the current state of the resource. For example, attempting to modify a
+ * resource that is not in a state that permits the operation.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource does not exist. Verify the identifier and Region.</p>
+ *
+ * The specified resource does not exist. Verify the identifier and Region.
  *
  * @throws {@link ServiceException} (server fault)
- *  <p>An internal service error occurred. Retry the request with exponential backoff.</p>
+ *
+ * An internal service error occurred. Retry the request with exponential backoff.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>The request was throttled due to exceeding the allowed request rate. Retry the request after a brief wait using exponential backoff.</p>
+ *
+ * The request was throttled due to exceeding the allowed request rate. Retry the request after a brief wait using exponential backoff.
  *
  * @throws {@link LambdaCoreServiceException}
- * <p>Base exception class for all service exceptions from LambdaCore service.</p>
  *
+ * Base exception class for all service exceptions from LambdaCore service.
  *
  * @example Update a runtime version's release notes
  * ```javascript

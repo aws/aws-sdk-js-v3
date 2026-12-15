@@ -23,7 +23,13 @@ export interface ListConnectionItemsCommandInput extends ListConnectionItemsInpu
 export interface ListConnectionItemsCommandOutput extends ListConnectionItemsOutput, __MetadataBearer {}
 
 /**
- * <p>Lists the items that a connection can access, one level at a time, to help you find a document without knowing its URL. The list contains only items that the connection is authorized to access. If more results are available, the response includes <code>nextToken</code>. To get the next page, call this operation again with that token.</p> <p>To list the top level, omit <code>parentId</code>. To list the contents of an item, such as a repository, site, library, or folder, specify its <code>id</code>. You can't list the contents of a <code>FILE</code>.</p>
+ * Lists the items that a connection can access, one level at a time, to help you find a document without knowing its URL. The list
+ * contains only items that the connection is authorized to access. If more results are available, the response includes `nextToken`. To
+ * get the next page, call this operation again with that token.
+ *
+ * To list the top level, omit `parentId`. To list the contents of an item, such as a repository, site, library, or folder, specify its
+ * `id`. You can't list the contents of a `FILE`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -75,23 +81,29 @@ export interface ListConnectionItemsCommandOutput extends ListConnectionItemsOut
  * @see {@link AssuranceClientResolvedConfig | config} for AssuranceClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.</p>
+ *
+ * You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated
+ * but lacks permission to invoke the operation.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred.</p>
+ *
+ * An internal server error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled.</p>
+ *
+ * The request was throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation.</p>
+ *
+ * The request failed validation.
  *
  * @throws {@link AssuranceServiceException}
- * <p>Base exception class for all service exceptions from Assurance service.</p>
  *
+ * Base exception class for all service exceptions from Assurance service.
  *
  * @example Browse an S3 connection
  * ```javascript

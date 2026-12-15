@@ -26,11 +26,11 @@ export interface CreateStorageVirtualMachinePeerCommandInput extends CreateStora
 export interface CreateStorageVirtualMachinePeerCommandOutput extends CreateStorageVirtualMachinePeerResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a storage virtual machine (SVM) peer relationship between an SVM on an
- *             Amazon FSx for NetApp ONTAP file system and another SVM.</p>
- *          <p>The <code>CreateStorageVirtualMachinePeer</code> operation returns while the SVM peer's
- *             lifecycle state is still <code>CREATING</code>. You can check the SVM peer creation
- *             status by calling the DescribeStorageVirtualMachinePeers operation.</p>
+ * Creates a storage virtual machine (SVM) peer relationship between an SVM on an Amazon FSx for NetApp ONTAP file system and another SVM.
+ *
+ * The `CreateStorageVirtualMachinePeer` operation returns while the SVM peer's lifecycle state is still `CREATING`. You can check the SVM
+ * peer creation status by calling the DescribeStorageVirtualMachinePeers operation.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -97,29 +97,34 @@ export interface CreateStorageVirtualMachinePeerCommandOutput extends CreateStor
  * @see {@link FSxClientResolvedConfig | config} for FSxClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>A generic error indicating a failure with a client request.</p>
+ *
+ * A generic error indicating a failure with a client request.
  *
  * @throws {@link IncompatibleParameterError} (client fault)
- *  <p>The error returned when a second request is received with the same client request
- *             token but different parameters settings. A client request token should always uniquely
- *             identify a single request.</p>
+ *
+ * The error returned when a second request is received with the same client request token but different parameters settings. A client
+ * request token should always uniquely identify a single request.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>A generic error indicating a server-side failure.</p>
+ *
+ * A generic error indicating a server-side failure.
  *
  * @throws {@link ServiceLimitExceeded} (client fault)
- *  <p>An error indicating that a particular service limit was exceeded. You can increase
- *             some service limits by contacting Amazon Web Services Support.</p>
+ *
+ * An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web
+ * Services Support.
  *
  * @throws {@link StorageVirtualMachineNotFound} (client fault)
- *  <p>No FSx for ONTAP SVMs were found based upon the supplied parameters.</p>
+ *
+ * No FSx for ONTAP SVMs were found based upon the supplied parameters.
  *
  * @throws {@link UnsupportedOperation} (client fault)
- *  <p>The requested operation is not supported for this resource or API.</p>
+ *
+ * The requested operation is not supported for this resource or API.
  *
  * @throws {@link FSxServiceException}
- * <p>Base exception class for all service exceptions from FSx service.</p>
  *
+ * Base exception class for all service exceptions from FSx service.
  *
  * @public
  */

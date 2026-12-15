@@ -228,7 +228,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -268,12 +269,14 @@ export type AppConfigCloudExtensionClientResolvedConfigType = __SmithyResolvedCo
 /**
  * @public
  *
- *  The resolved configuration interface of AppConfigCloudExtensionClient class. This is resolved and normalized from the {@link AppConfigCloudExtensionClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AppConfigCloudExtensionClient class. This is resolved and normalized from the
+ *  {@link AppConfigCloudExtensionClientConfig | constructor configuration interface}.
  */
 export interface AppConfigCloudExtensionClientResolvedConfig extends AppConfigCloudExtensionClientResolvedConfigType {}
 
 /**
- * Serves AWS AppConfig configurations and feature flags from a local cache through the AWS Cloud Extensions runtime. By default, send requests to http://localhost:5333/appconfig.
+ * Serves AWS AppConfig configurations and feature flags from a local cache through the AWS Cloud Extensions runtime. By default, send
+ * requests to http://localhost:5333/appconfig.
  * @public
  */
 export class AppConfigCloudExtensionClient extends __Client<
@@ -283,7 +286,8 @@ export class AppConfigCloudExtensionClient extends __Client<
   AppConfigCloudExtensionClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AppConfigCloudExtensionClient class. This is resolved and normalized from the {@link AppConfigCloudExtensionClientConfig | constructor configuration interface}.
+   * The resolved configuration of AppConfigCloudExtensionClient class. This is resolved and normalized from the
+   * {@link AppConfigCloudExtensionClientConfig | constructor configuration interface}.
    */
   readonly config: AppConfigCloudExtensionClientResolvedConfig;
 

@@ -26,7 +26,8 @@ export interface DescribeServerlessV2PlatformVersionsCommandInput extends Descri
 export interface DescribeServerlessV2PlatformVersionsCommandOutput extends ServerlessV2PlatformVersionsMessage, __MetadataBearer {}
 
 /**
- * <p>Describes the properties of specific platform versions for Neptune Serverless.</p>
+ * Describes the properties of specific platform versions for Neptune Serverless.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -79,8 +80,8 @@ export interface DescribeServerlessV2PlatformVersionsCommandOutput extends Serve
  * @see {@link NeptuneClientResolvedConfig | config} for NeptuneClient's `config` shape.
  *
  * @throws {@link NeptuneServiceException}
- * <p>Base exception class for all service exceptions from Neptune service.</p>
  *
+ * Base exception class for all service exceptions from Neptune service.
  *
  * @public
  */

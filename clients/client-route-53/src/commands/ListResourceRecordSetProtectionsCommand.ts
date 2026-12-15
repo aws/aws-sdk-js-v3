@@ -26,8 +26,12 @@ export interface ListResourceRecordSetProtectionsCommandInput extends ListResour
 export interface ListResourceRecordSetProtectionsCommandOutput extends ListResourceRecordSetProtectionsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the resource record set protections in a hosted zone. We recommend using pagination to ensure that the operation returns quickly and successfully.</p>
- *          <p>If the response includes a <code>NextToken</code> element, there are more protections to list. To get the next page of results, submit another request and specify the value of <code>NextToken</code> in the <code>NextToken</code> parameter.</p>
+ * Lists the resource record set protections in a hosted zone. We recommend using pagination to ensure that the operation returns quickly
+ * and successfully.
+ *
+ * If the response includes a `NextToken` element, there are more protections to list. To get the next page of results, submit another
+ * request and specify the value of `NextToken` in the `NextToken` parameter.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,18 +69,20 @@ export interface ListResourceRecordSetProtectionsCommandOutput extends ListResou
  * @see {@link Route53ClientResolvedConfig | config} for Route53Client's `config` shape.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The input is not valid.</p>
+ *
+ * The input is not valid.
  *
  * @throws {@link InvalidPaginationToken} (client fault)
- *  <p>The value that you specified to get the second or subsequent page of results is
- * 			invalid.</p>
+ *
+ * The value that you specified to get the second or subsequent page of results is invalid.
  *
  * @throws {@link NoSuchHostedZone} (client fault)
- *  <p>No hosted zone exists with the ID that you specified.</p>
+ *
+ * No hosted zone exists with the ID that you specified.
  *
  * @throws {@link Route53ServiceException}
- * <p>Base exception class for all service exceptions from Route53 service.</p>
  *
+ * Base exception class for all service exceptions from Route53 service.
  *
  * @public
  */

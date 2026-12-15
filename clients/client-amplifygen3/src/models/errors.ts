@@ -4,7 +4,8 @@ import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/
 import { AmplifyGen3ServiceException as __BaseException } from "./AmplifyGen3ServiceException";
 
 /**
- * <p>You do not have sufficient permissions to perform this action.</p>
+ * You do not have sufficient permissions to perform this action.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -25,7 +26,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>An internal error occurred. Retry the request.</p>
+ * An internal error occurred. Retry the request.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -34,7 +36,8 @@ export class InternalServerException extends __BaseException {
   readonly $fault = "server" as const;
   $retryable = {};
   /**
-   * <p>The number of seconds to wait before you retry the request.</p>
+   * The number of seconds to wait before you retry the request.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -54,7 +57,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The requested resource was not found.</p>
+ * The requested resource was not found.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -75,7 +79,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The request was denied because the request rate exceeds the allowed limit.</p>
+ * The request was denied because the request rate exceeds the allowed limit.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -86,19 +91,22 @@ export class ThrottlingException extends __BaseException {
     throttling: true,
   };
   /**
-   * <p>The code of the service quota that caused the throttling.</p>
+   * The code of the service quota that caused the throttling.
+   *
    * @public
    */
   quotaCode?: string | undefined;
 
   /**
-   * <p>The code of the service that the quota belongs to.</p>
+   * The code of the service that the quota belongs to.
+   *
    * @public
    */
   serviceCode?: string | undefined;
 
   /**
-   * <p>The number of seconds to wait before you retry the request.</p>
+   * The number of seconds to wait before you retry the request.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -120,7 +128,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request contains invalid parameters or is otherwise malformed.</p>
+ * The request contains invalid parameters or is otherwise malformed.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -141,7 +150,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The request conflicts with the current state of the resource.</p>
+ * The request conflicts with the current state of the resource.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -162,7 +172,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>The request would exceed a service quota for your account.</p>
+ * The request would exceed a service quota for your account.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -170,13 +181,15 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The code of the service quota that was exceeded.</p>
+   * The code of the service quota that was exceeded.
+   *
    * @public
    */
   quotaCode?: string | undefined;
 
   /**
-   * <p>The code of the service that the quota belongs to.</p>
+   * The code of the service that the quota belongs to.
+   *
    * @public
    */
   serviceCode?: string | undefined;
@@ -197,7 +210,8 @@ export class ServiceQuotaExceededException extends __BaseException {
 }
 
 /**
- * <p>The specified IAM role cannot be assumed. Verify the role and its trust policy, and try again.</p>
+ * The specified IAM role cannot be assumed. Verify the role and its trust policy, and try again.
+ *
  * @public
  */
 export class RoleNotAssumableException extends __BaseException {
@@ -218,7 +232,9 @@ export class RoleNotAssumableException extends __BaseException {
 }
 
 /**
- * <p>The Git connection doesn't exist, or the Git provider no longer accepts its access. For example, the app was uninstalled or access was revoked. Reconnect the Git provider account, and then try again.</p>
+ * The Git connection doesn't exist, or the Git provider no longer accepts its access. For example, the app was uninstalled or access was
+ * revoked. Reconnect the Git provider account, and then try again.
+ *
  * @public
  */
 export class GitConnectionDisconnectedException extends __BaseException {

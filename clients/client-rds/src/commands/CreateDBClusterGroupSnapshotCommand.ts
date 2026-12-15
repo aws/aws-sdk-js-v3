@@ -23,7 +23,8 @@ export interface CreateDBClusterGroupSnapshotCommandInput extends CreateDBCluste
 export interface CreateDBClusterGroupSnapshotCommandOutput extends CreateDBClusterGroupSnapshotResult, __MetadataBearer {}
 
 /**
- * <p>Creates a snapshot of a DB cluster group. The snapshot contains a consistent snapshot of each member DB cluster.</p>
+ * Creates a snapshot of a DB cluster group. The snapshot contains a consistent snapshot of each member DB cluster.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -85,20 +86,25 @@ export interface CreateDBClusterGroupSnapshotCommandOutput extends CreateDBClust
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupNotFoundFault} (client fault)
- *  <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+ *
+ * The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.
  *
  * @throws {@link DBClusterGroupSnapshotAlreadyExistsFault} (client fault)
- *  <p>A DB cluster group snapshot with the specified identifier already exists.</p>
+ *
+ * A DB cluster group snapshot with the specified identifier already exists.
  *
  * @throws {@link DBClusterGroupSnapshotQuotaExceededFault} (client fault)
- *  <p>The request would result in you exceeding the allowed number of DB cluster group snapshots. Delete DB cluster group snapshots that you no longer need, or request a quota increase.</p>
+ *
+ * The request would result in you exceeding the allowed number of DB cluster group snapshots. Delete DB cluster group snapshots that you
+ * no longer need, or request a quota increase.
  *
  * @throws {@link InvalidDBClusterGroupStateFault} (client fault)
- *  <p>The DB cluster group isn't in a valid state.</p>
+ *
+ * The DB cluster group isn't in a valid state.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To create a DB cluster group snapshot
  * ```javascript

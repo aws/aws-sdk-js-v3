@@ -234,7 +234,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -274,12 +275,14 @@ export type IAMToolboxClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of IAMToolboxClient class. This is resolved and normalized from the {@link IAMToolboxClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of IAMToolboxClient class. This is resolved and normalized from the
+ *  {@link IAMToolboxClientConfig | constructor configuration interface}.
  */
 export interface IAMToolboxClientResolvedConfig extends IAMToolboxClientResolvedConfigType {}
 
 /**
- * <p>Contains APIs to work with AWS Identity and Access Management (IAM).</p>
+ * Contains APIs to work with AWS Identity and Access Management (IAM).
+ *
  * @public
  */
 export class IAMToolboxClient extends __Client<
@@ -289,7 +292,8 @@ export class IAMToolboxClient extends __Client<
   IAMToolboxClientResolvedConfig
 > {
   /**
-   * The resolved configuration of IAMToolboxClient class. This is resolved and normalized from the {@link IAMToolboxClientConfig | constructor configuration interface}.
+   * The resolved configuration of IAMToolboxClient class. This is resolved and normalized from the
+   * {@link IAMToolboxClientConfig | constructor configuration interface}.
    */
   readonly config: IAMToolboxClientResolvedConfig;
 

@@ -23,7 +23,15 @@ export interface CompleteTableMigrationCommandInput extends CompleteTableMigrati
 export interface CompleteTableMigrationCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Completes the migration of a table. The table's most recent migration must be in the <code>succeeded</code>, <code>failed</code> or <code>cancelled</code> state. After you complete the migration, you can't sync the table again, and you can write to and maintain the table as you do any other table: compaction starts, and unreferenced file removal follows the table bucket's configuration. You can't undo this operation. Calling it again for the same table returns a <code>ConflictException</code>.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:CompleteTableMigration</code> permission to use this operation.</p> </li> </ul> </dd> </dl>
+ * Completes the migration of a table. The table's most recent migration must be in the `succeeded`, `failed` or `cancelled` state. After
+ * you complete the migration, you can't sync the table again, and you can write to and maintain the table as you do any other table:
+ * compaction starts, and unreferenced file removal follows the table bucket's configuration. You can't undo this operation. Calling it
+ * again for the same table returns a `ConflictException`.
+ *
+ * - **Permissions**
+ *
+ *   - You must have the `s3tables:CompleteTableMigration` permission to use this operation.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -48,29 +56,37 @@ export interface CompleteTableMigrationCommandOutput extends __MetadataBearer {}
  * @see {@link S3TablesClientResolvedConfig | config} for S3TablesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The action cannot be performed because you do not have the required permission.</p>
+ *
+ * The action cannot be performed because you do not have the required permission.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The request is invalid or malformed.</p>
+ *
+ * The request is invalid or malformed.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.</p>
+ *
+ * The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress
+ * or already in the requested state. If the conflict is with a concurrent write, you can retry the request.
  *
  * @throws {@link ForbiddenException} (client fault)
- *  <p>The caller isn't authorized to make the request.</p>
+ *
+ * The caller isn't authorized to make the request.
  *
  * @throws {@link InternalServerErrorException} (server fault)
- *  <p>The request failed due to an internal server error.</p>
+ *
+ * The request failed due to an internal server error.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>The request was rejected because the specified resource could not be found.</p>
+ *
+ * The request was rejected because the specified resource could not be found.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>The limit on the number of requests per second was exceeded.</p>
+ *
+ * The limit on the number of requests per second was exceeded.
  *
  * @throws {@link S3TablesServiceException}
- * <p>Base exception class for all service exceptions from S3Tables service.</p>
  *
+ * Base exception class for all service exceptions from S3Tables service.
  *
  * @public
  */

@@ -26,8 +26,13 @@ export interface CreateDataQualityEvaluationConfigCommandInput extends CreateDat
 export interface CreateDataQualityEvaluationConfigCommandOutput extends CreateDataQualityEvaluationConfigResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a data quality evaluation configuration, which evaluates the data quality of a collection of tables in the Glue Data Catalog once, on a schedule, or when table metadata changes. A configuration applies to a catalog, a database, or a single table, and evaluates every table in scope, including tables added later, without per-table setup.</p>
- *          <p>When configurations at more than one level apply to the same table, the most specific configuration applies. Each table is evaluated at most once an hour, whichever triggers you choose.</p>
+ * Creates a data quality evaluation configuration, which evaluates the data quality of a collection of tables in the Glue Data Catalog
+ * once, on a schedule, or when table metadata changes. A configuration applies to a catalog, a database, or a single table, and evaluates
+ * every table in scope, including tables added later, without per-table setup.
+ *
+ * When configurations at more than one level apply to the same table, the most specific configuration applies. Each table is evaluated at
+ * most once an hour, whichever triggers you choose.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -160,32 +165,40 @@ export interface CreateDataQualityEvaluationConfigCommandOutput extends CreateDa
  * @see {@link GlueClientResolvedConfig | config} for GlueClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access to a resource was denied.</p>
+ *
+ * Access to a resource was denied.
  *
  * @throws {@link AlreadyExistsException} (client fault)
- *  <p>A resource to be created or added already exists.</p>
+ *
+ * A resource to be created or added already exists.
  *
  * @throws {@link EntityNotFoundException} (client fault)
- *  <p>A specified entity does not exist</p>
+ *
+ * A specified entity does not exist
  *
  * @throws {@link IdempotentParameterMismatchException} (client fault)
- *  <p>The same unique identifier was associated with two different records.</p>
+ *
+ * The same unique identifier was associated with two different records.
  *
  * @throws {@link InternalServiceException} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The input provided was not valid.</p>
+ *
+ * The input provided was not valid.
  *
  * @throws {@link OperationTimeoutException} (client fault)
- *  <p>The operation timed out.</p>
+ *
+ * The operation timed out.
  *
  * @throws {@link ResourceNumberLimitExceededException} (client fault)
- *  <p>A resource numerical limit was exceeded.</p>
+ *
+ * A resource numerical limit was exceeded.
  *
  * @throws {@link GlueServiceException}
- * <p>Base exception class for all service exceptions from Glue service.</p>
  *
+ * Base exception class for all service exceptions from Glue service.
  *
  * @public
  */

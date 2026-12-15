@@ -23,9 +23,14 @@ export interface CreateSecondaryNetworkAclCommandInput extends CreateSecondaryNe
 export interface CreateSecondaryNetworkAclCommandOutput extends CreateSecondaryNetworkAclResult, __MetadataBearer {}
 
 /**
- * <p>Creates a secondary network ACL in a secondary network.</p>
- *          <p>A secondary network ACL provides stateless filtering of inbound and outbound traffic for the secondary subnets that it is associated with.</p>
- *          <p>A secondary network ACL doesn't filter traffic between instances in the same secondary subnet. Traffic that matches no entry is denied. This operation is supported only for <code>virtual-edge</code> secondary networks.</p>
+ * Creates a secondary network ACL in a secondary network.
+ *
+ * A secondary network ACL provides stateless filtering of inbound and outbound traffic for the secondary subnets that it is associated
+ * with.
+ *
+ * A secondary network ACL doesn't filter traffic between instances in the same secondary subnet. Traffic that matches no entry is denied.
+ * This operation is supported only for `virtual-edge` secondary networks.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -83,8 +88,8 @@ export interface CreateSecondaryNetworkAclCommandOutput extends CreateSecondaryN
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To create a secondary network ACL
  * ```javascript

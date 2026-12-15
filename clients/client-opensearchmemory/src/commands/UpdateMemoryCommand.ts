@@ -23,7 +23,26 @@ export interface UpdateMemoryCommandInput extends UpdateMemoryInput {}
 export interface UpdateMemoryCommandOutput extends UpdateMemoryOutput, __MetadataBearer {}
 
 /**
- * <p>Updates a memory in place. Supply only the fields to change. Omitted fields keep their stored values. A request must supply <code>content</code> or <code>metadata</code>, or it fails with <code>ValidationException</code>. Supplying <code>content</code> re-embeds the memory. A change to metadata alone doesn't.</p> <p>The memory keeps its <code>memoryId</code> across updates. Shortly after an update, searches stop returning the previous content.</p> <p> <code>memoryType</code> can't be changed. To change it, delete the memory and create a new one.</p> <p>A memory past its expiry (set from the space's <code>memoryExpiryDays</code> when the memory is written) reads as not found: the operation fails with <code>ResourceNotFoundException</code> and changes nothing. An update does not move the expiry.</p> <p>Concurrent updates to one memory are last-writer-wins. There is no version check. To avoid lost updates, serialize your updates to a memory.</p> <p>If you supply <code>content</code> and the request would exceed the service's rate for embedding requests, it fails with <code>ThrottlingException</code>. Retry with exponential backoff.</p> <p>If the space uses a customer managed AWS KMS key, the call can also fail because of the key. It fails with <code>AccessDeniedException</code> if you aren't allowed to use the key, and with <code>ThrottlingException</code> if AWS KMS throttles the request. It fails with <code>ValidationException</code> if the key is disabled, pending deletion, or deleted.</p>
+ * Updates a memory in place. Supply only the fields to change. Omitted fields keep their stored values. A request must supply `content`
+ * or `metadata`, or it fails with `ValidationException`. Supplying `content` re-embeds the memory. A change to metadata alone doesn't.
+ *
+ * The memory keeps its `memoryId` across updates. Shortly after an update, searches stop returning the previous content.
+ *
+ * `memoryType` can't be changed. To change it, delete the memory and create a new one.
+ *
+ * A memory past its expiry (set from the space's `memoryExpiryDays` when the memory is written) reads as not found: the operation fails
+ * with `ResourceNotFoundException` and changes nothing. An update does not move the expiry.
+ *
+ * Concurrent updates to one memory are last-writer-wins. There is no version check. To avoid lost updates, serialize your updates to a
+ * memory.
+ *
+ * If you supply `content` and the request would exceed the service's rate for embedding requests, it fails with `ThrottlingException`.
+ * Retry with exponential backoff.
+ *
+ * If the space uses a customer managed AWS KMS key, the call can also fail because of the key. It fails with `AccessDeniedException` if
+ * you aren't allowed to use the key, and with `ThrottlingException` if AWS KMS throttles the request. It fails with `ValidationException`
+ * if the key is disabled, pending deletion, or deleted.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,26 +91,36 @@ export interface UpdateMemoryCommandOutput extends UpdateMemoryOutput, __Metadat
  * @see {@link OpenSearchMemoryClientResolvedConfig | config} for OpenSearchMemoryClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. To use this operation, you must have AWS Identity and Access Management (IAM) permissions for the operation, and on the resource it acts on. If the space uses a customer managed AWS Key Management Service (AWS KMS) key, you must also have permission to use the key.</p>
+ *
+ * You don't have sufficient access to perform this operation. To use this operation, you must have AWS Identity and Access Management
+ * (IAM) permissions for the operation, and on the resource it acts on. If the space uses a customer managed AWS Key Management Service
+ * (AWS KMS) key, you must also have permission to use the key.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. For example, the space is being created, updated, or deleted, a space with the same name already exists, or you reused a client token with different parameters. Wait for the space to finish being created, updated, or deleted, or use a different name or client token, and then retry.</p>
+ *
+ * The request conflicts with the current state of the resource. For example, the space is being created, updated, or deleted, a space
+ * with the same name already exists, or you reused a client token with different parameters. Wait for the space to finish being created,
+ * updated, or deleted, or use a different name or client token, and then retry.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The service couldn't process the request because of an internal error. Retry the request.</p>
+ *
+ * The service couldn't process the request because of an internal error. Retry the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource doesn't exist. Check the IDs in the request.</p>
+ *
+ * The specified resource doesn't exist. Check the IDs in the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The service throttled the request. Retry the request with exponential backoff.</p>
+ *
+ * The service throttled the request. Retry the request with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. The <code>reason</code>, <code>message</code>, and <code>fieldList</code> members describe the problem. Fix the request, and then try again.</p>
+ *
+ * The request isn't valid. The `reason`, `message`, and `fieldList` members describe the problem. Fix the request, and then try again.
  *
  * @throws {@link OpenSearchMemoryServiceException}
- * <p>Base exception class for all service exceptions from OpenSearchMemory service.</p>
  *
+ * Base exception class for all service exceptions from OpenSearchMemory service.
  *
  * @public
  */

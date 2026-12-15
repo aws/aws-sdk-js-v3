@@ -771,7 +771,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -811,14 +812,18 @@ export type DeadlineClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of DeadlineClient class. This is resolved and normalized from the {@link DeadlineClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DeadlineClient class. This is resolved and normalized from the
+ *  {@link DeadlineClientConfig | constructor configuration interface}.
  */
 export interface DeadlineClientResolvedConfig extends DeadlineClientResolvedConfigType {}
 
 /**
- * The Amazon Web Services Deadline Cloud API provides infrastructure and centralized management for your projects. Use the Deadline Cloud API to onboard users, assign projects, and attach permissions specific to their job function.
+ * The Amazon Web Services Deadline Cloud API provides infrastructure and centralized management for your projects. Use the Deadline Cloud
+ * API to onboard users, assign projects, and attach permissions specific to their job function.
  *
- * With Deadline Cloud, content production teams can deploy resources for their workforce securely in the cloud, reducing the costs of added physical infrastructure. Keep your content production operations secure, while allowing your contributors to access the tools they need, such as scalable high-speed storage, licenses, and cost management services.
+ * With Deadline Cloud, content production teams can deploy resources for their workforce securely in the cloud, reducing the costs of
+ * added physical infrastructure. Keep your content production operations secure, while allowing your contributors to access the tools
+ * they need, such as scalable high-speed storage, licenses, and cost management services.
  *
  * @public
  */
@@ -829,7 +834,8 @@ export class DeadlineClient extends __Client<
   DeadlineClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DeadlineClient class. This is resolved and normalized from the {@link DeadlineClientConfig | constructor configuration interface}.
+   * The resolved configuration of DeadlineClient class. This is resolved and normalized from the
+   * {@link DeadlineClientConfig | constructor configuration interface}.
    */
   readonly config: DeadlineClientResolvedConfig;
 

@@ -23,7 +23,32 @@ export interface PutVectorBucketLoggingCommandInput extends PutVectorBucketLoggi
 export interface PutVectorBucketLoggingCommandOutput extends PutVectorBucketLoggingOutput, __MetadataBearer {}
 
 /**
- * <p>Sets, updates, or removes the server access logging configuration for a vector bucket. When logging is enabled, Amazon S3 delivers a record of the requests made to the vector bucket and its vector indexes to the target general purpose bucket that you specify. To disable logging, call this operation with an empty <code>vectorBucketLoggingStatus</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <p>To specify the vector bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).</p> <p>When you enable or update logging, <code>PutVectorBucketLogging</code> checks that the target bucket is in the same Amazon Web Services Region and owned by the same Amazon Web Services account as the vector bucket, doesn't use SSE-KMS or DSSE-KMS default encryption, and doesn't have S3 Object Lock enabled. If a check fails, the request returns a <code>ValidationException</code> that identifies the failed requirement.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3vectors:PutVectorBucketLogging</code> permission to use this operation.</p> <p>To enable or update logging, you also need the <code>s3:ListBucket</code>, <code>s3:GetBucketLocation</code>, <code>s3:GetEncryptionConfiguration</code>, and <code>s3:GetBucketObjectLockConfiguration</code> permissions on the target bucket. S3 Vectors uses your permissions to check the target bucket requirements.</p> <p>To deliver logs, the target bucket must have a bucket policy that grants <code>s3:PutObject</code> to the logging service principal (<code>logging.s3.amazonaws.com</code>). If you enable logging with the Amazon Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors API, you must add this bucket policy. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html">Server access logging for vector buckets</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
+ * Sets, updates, or removes the server access logging configuration for a vector bucket. When logging is enabled, Amazon S3 delivers a
+ * record of the requests made to the vector bucket and its vector indexes to the target general purpose bucket that you specify. To
+ * disable logging, call this operation with an empty `vectorBucketLoggingStatus`. For more information, see [Server access logging for
+ * vector buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html) in the *Amazon Simple Storage
+ * Service User Guide*.
+ *
+ * To specify the vector bucket, use either the vector bucket name or the vector bucket Amazon Resource Name (ARN).
+ *
+ * When you enable or update logging, `PutVectorBucketLogging` checks that the target bucket is in the same Amazon Web Services Region and
+ * owned by the same Amazon Web Services account as the vector bucket, doesn't use SSE-KMS or DSSE-KMS default encryption, and doesn't
+ * have S3 Object Lock enabled. If a check fails, the request returns a `ValidationException` that identifies the failed requirement.
+ *
+ * - **Permissions**
+ *
+ *   You must have the `s3vectors:PutVectorBucketLogging` permission to use this operation.
+ *
+ *   To enable or update logging, you also need the `s3:ListBucket`, `s3:GetBucketLocation`, `s3:GetEncryptionConfiguration`, and
+ *   `s3:GetBucketObjectLockConfiguration` permissions on the target bucket. S3 Vectors uses your permissions to check the target bucket
+ *   requirements.
+ *
+ *   To deliver logs, the target bucket must have a bucket policy that grants `s3:PutObject` to the logging service principal
+ *   (`logging.s3.amazonaws.com`). If you enable logging with the Amazon Web Services SDKs, the Amazon Web Services CLI, or the S3 Vectors
+ *   API, you must add this bucket policy. For more information, see [Server access logging for vector
+ *   buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html) in the *Amazon Simple Storage Service
+ *   User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -60,32 +85,42 @@ export interface PutVectorBucketLoggingCommandOutput extends PutVectorBucketLogg
  * @see {@link S3VectorsClientResolvedConfig | config} for S3VectorsClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request failed because a vector bucket name or a vector index name already exists. Vector bucket names must be unique within your Amazon Web Services account for each Amazon Web Services Region. Vector index names must be unique within your vector bucket. Choose a different vector bucket name or vector index name, and try again.</p>
+ *
+ * The request failed because a vector bucket name or a vector index name already exists. Vector bucket names must be unique within your
+ * Amazon Web Services account for each Amazon Web Services Region. Vector index names must be unique within your vector bucket. Choose a
+ * different vector bucket name or vector index name, and try again.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>The request was rejected because the specified resource can't be found.</p>
+ *
+ * The request was rejected because the specified resource can't be found.
  *
  * @throws {@link ServiceUnavailableException} (server fault)
- *  <p>The service is unavailable. Wait briefly and retry your request. If it continues to fail, increase your waiting time between retries.</p>
+ *
+ * The service is unavailable. Wait briefly and retry your request. If it continues to fail, increase your waiting time between retries.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access denied.</p>
+ *
+ * Access denied.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed due to an internal server error.</p>
+ *
+ * The request failed due to an internal server error.
  *
  * @throws {@link RequestTimeoutException} (client fault)
- *  <p>The request timed out. Retry your request.</p>
+ *
+ * The request timed out. Retry your request.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The requested action isn't valid.</p>
+ *
+ * The requested action isn't valid.
  *
  * @throws {@link S3VectorsServiceException}
- * <p>Base exception class for all service exceptions from S3Vectors service.</p>
  *
+ * Base exception class for all service exceptions from S3Vectors service.
  *
  * @public
  */

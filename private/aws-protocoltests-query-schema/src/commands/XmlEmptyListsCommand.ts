@@ -95,9 +95,8 @@ export interface XmlEmptyListsCommandOutput extends XmlListsOutput, __MetadataBe
  * @see {@link QueryProtocolClientResolvedConfig | config} for QueryProtocolClient's `config` shape.
  *
  * @throws {@link QueryProtocolServiceException}
- * <p>Base exception class for all service exceptions from QueryProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from QueryProtocol service.
  */
 export class XmlEmptyListsCommand extends command<XmlEmptyListsCommandInput, XmlEmptyListsCommandOutput>(
   _ep0,

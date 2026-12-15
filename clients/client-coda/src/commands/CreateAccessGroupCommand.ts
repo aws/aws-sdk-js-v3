@@ -23,7 +23,9 @@ export interface CreateAccessGroupCommandInput extends CreateAccessGroupInput {}
 export interface CreateAccessGroupCommandOutput extends CreateAccessGroupOutput, __MetadataBearer {}
 
 /**
- * <p>Creates an access group. The default resource policy of the access group allows principals in your account to call the IssueGrantContext operation of IAM CODA Access if their identity-based policies also allow it.</p>
+ * Creates an access group. The default resource policy of the access group allows principals in your account to call the
+ * IssueGrantContext operation of IAM CODA Access if their identity-based policies also allow it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -64,26 +66,32 @@ export interface CreateAccessGroupCommandOutput extends CreateAccessGroupOutput,
  * @see {@link CODAClientResolvedConfig | config} for CODAClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action.</p>
+ *
+ * You don't have permission to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request was rejected because it conflicts with the current state of the resource.</p>
+ *
+ * The request was rejected because it conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected server-side error.</p>
+ *
+ * The request failed because of an unexpected server-side error.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request was rejected because it would exceed a service quota.</p>
+ *
+ * The request was rejected because it would exceed a service quota.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was rejected because of throttling.</p>
+ *
+ * The request was rejected because of throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request was rejected because the input is not valid.</p>
+ *
+ * The request was rejected because the input is not valid.
  *
  * @throws {@link CODAServiceException}
- * <p>Base exception class for all service exceptions from CODA service.</p>
  *
+ * Base exception class for all service exceptions from CODA service.
  *
  * @public
  */

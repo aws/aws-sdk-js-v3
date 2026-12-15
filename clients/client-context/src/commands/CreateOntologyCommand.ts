@@ -23,7 +23,9 @@ export interface CreateOntologyCommandInput extends CreateOntologyRequest {}
 export interface CreateOntologyCommandOutput extends CreateOntologyResponse, __MetadataBearer {}
 
 /**
- * <p>Creates an ontology from an OWL ontology document. An ontology defines the types of nodes and edges in an agent context. Returns the new ontology's ID and ARN.</p>
+ * Creates an ontology from an OWL ontology document. An ontology defines the types of nodes and edges in an agent context. Returns the
+ * new ontology's ID and ARN.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -70,26 +72,32 @@ export interface CreateOntologyCommandOutput extends CreateOntologyResponse, __M
  * @see {@link ContextClientResolvedConfig | config} for ContextClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota. Check the quota that <code>quotaCode</code> names, reduce your usage, and then retry the request.</p>
+ *
+ * The request would exceed a service quota. Check the quota that `quotaCode` names, reduce your usage, and then retry the request.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.</p>
+ *
+ * You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an internal error. Retry the request.</p>
+ *
+ * The request failed because of an internal error. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because it exceeded a request rate quota. Wait, then retry the request.</p>
+ *
+ * The request was denied because it exceeded a request rate quota. Wait, then retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.</p>
+ *
+ * The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.
  *
  * @throws {@link ContextServiceException}
- * <p>Base exception class for all service exceptions from Context service.</p>
  *
+ * Base exception class for all service exceptions from Context service.
  *
  * @example Create an ontology
  * ```javascript

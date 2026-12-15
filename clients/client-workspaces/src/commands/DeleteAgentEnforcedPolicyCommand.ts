@@ -23,7 +23,10 @@ export interface DeleteAgentEnforcedPolicyCommandInput extends DeleteAgentEnforc
 export interface DeleteAgentEnforcedPolicyCommandOutput extends DeleteAgentEnforcedPolicyResult, __MetadataBearer {}
 
 /**
- * <p>Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try, the operation returns <code>ValidationException</code>. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try, the operation returns <code>ConflictException</code>, and its <code>ResourceId</code> identifies a persona configuration or WorkSpace that uses the policy.</p>
+ * Deletes an agent-enforced policy that you created. You can't undo this action. You can't delete a policy that Amazon owns. If you try,
+ * the operation returns `ValidationException`. You can't delete a policy that a persona configuration or a WorkSpace uses. If you try,
+ * the operation returns `ConflictException`, and its `ResourceId` identifies a persona configuration or WorkSpace that uses the policy.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -48,23 +51,29 @@ export interface DeleteAgentEnforcedPolicyCommandOutput extends DeleteAgentEnfor
  * @see {@link WorkSpacesClientResolvedConfig | config} for WorkSpacesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The user is not authorized to access a resource.</p>
+ *
+ * The user is not authorized to access a resource.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+ *
+ * The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in
+ * use. Resolve the conflict, and then retry your request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource could not be found.</p>
+ *
+ * The resource could not be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled. Retry the request with exponential backoff.</p>
+ *
+ * The request was throttled. Retry the request with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+ *
+ * Your request failed validation. Check the error message for the parameter that isn't valid.
  *
  * @throws {@link WorkSpacesServiceException}
- * <p>Base exception class for all service exceptions from WorkSpaces service.</p>
  *
+ * Base exception class for all service exceptions from WorkSpaces service.
  *
  * @example Example – Deleting an agent-enforced policy
  * ```javascript

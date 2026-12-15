@@ -6,13 +6,17 @@ import type { DeliveryMethod, DeliveryStatus } from "./enums";
  */
 export interface GetBuyerDashboardInput {
   /**
-   * <p>The ARN of the requested dashboard.</p>
+   * The ARN of the requested dashboard.
+   *
    * @public
    */
   dashboardIdentifier: string | undefined;
 
   /**
-   * <p>Fully qualified domains that you add to the allow list for access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use <code>*</code>. For example, <code>https://*.amazon.com</code> includes all subdomains under <code>https://aws.amazon.com</code>.</p>
+   * Fully qualified domains that you add to the allow list for access to the generated URL that is then embedded. You can list up to two
+   * domains or subdomains in each API call. To include all subdomains under a specific domain, use `*`. For example, `https://*.amazon.com`
+   * includes all subdomains under `https://aws.amazon.com`.
+   *
    * @public
    */
   embeddingDomains: string[] | undefined;
@@ -23,19 +27,24 @@ export interface GetBuyerDashboardInput {
  */
 export interface GetBuyerDashboardOutput {
   /**
-   * <p>The dashboard's embedding URL.</p>
+   * The dashboard's embedding URL.
+   *
    * @public
    */
   embedUrl: string | undefined;
 
   /**
-   * <p>The ARN of the returned dashboard.</p>
+   * The ARN of the returned dashboard.
+   *
    * @public
    */
   dashboardIdentifier: string | undefined;
 
   /**
-   * <p>The fully qualified domains specified in the request. The domains enable access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use <code>*</code>. For example, <code>https://*.amazon.com</code> includes all subdomains under <code>https://aws.amazon.com</code>.</p>
+   * The fully qualified domains specified in the request. The domains enable access to the generated URL that is then embedded. You can
+   * list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use `*`. For example,
+   * `https://*.amazon.com` includes all subdomains under `https://aws.amazon.com`.
+   *
    * @public
    */
   embeddingDomains: string[] | undefined;
@@ -70,13 +79,15 @@ export interface CreateDataSubscriptionInput {
   kmsKeyArn: string | undefined;
 
   /**
-   * A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
+   * A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same
+   * parameters returns the original subscription; reusing it with different parameters is rejected.
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+   * Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:`
+   * prefix are rejected.
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -270,7 +281,8 @@ export interface TagResourceInput {
   resourceArn: string | undefined;
 
   /**
-   * The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+   * The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are
+   * rejected.
    * @public
    */
   tags: Record<string, string> | undefined;

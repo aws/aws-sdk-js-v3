@@ -23,7 +23,8 @@ export interface DisassociateCertificateCommandInput extends DisassociateCertifi
 export interface DisassociateCertificateCommandOutput extends DisassociateCertificateResponse, __MetadataBearer {}
 
 /**
- * Removes an association between the Amazon Resource Name (ARN) of an AWS Certificate Manager (ACM) certificate and an AWS Elemental MediaConvert resource.
+ * Removes an association between the Amazon Resource Name (ARN) of an AWS Certificate Manager (ACM) certificate and an AWS Elemental
+ * MediaConvert resource.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,8 +70,8 @@ export interface DisassociateCertificateCommandOutput extends DisassociateCertif
  *  Too many requests have been sent in too short of a time. The service limits the rate at which it will accept requests.
  *
  * @throws {@link MediaConvertServiceException}
- * <p>Base exception class for all service exceptions from MediaConvert service.</p>
  *
+ * Base exception class for all service exceptions from MediaConvert service.
  *
  * @public
  */

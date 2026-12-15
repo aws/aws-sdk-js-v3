@@ -80,8 +80,8 @@ export interface ListProxiesCommandOutput extends ListProxiesResponse, __Metadat
  *  The limit on the number of requests per second was exceeded.
  *
  * @throws {@link ELBProxyServiceException}
- * <p>Base exception class for all service exceptions from ELBProxy service.</p>
  *
+ * Base exception class for all service exceptions from ELBProxy service.
  *
  * @example To list your proxies
  * ```javascript

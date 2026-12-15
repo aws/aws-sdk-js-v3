@@ -402,7 +402,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -442,15 +443,16 @@ export type WisdomClientResolvedConfigType = __SmithyResolvedConfiguration<__Htt
 /**
  * @public
  *
- *  The resolved configuration interface of WisdomClient class. This is resolved and normalized from the {@link WisdomClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of WisdomClient class. This is resolved and normalized from the
+ *  {@link WisdomClientConfig | constructor configuration interface}.
  */
 export interface WisdomClientResolvedConfig extends WisdomClientResolvedConfigType {}
 
 /**
- * <p>Amazon Connect Wisdom delivers agents the information they need to solve customer issues as they're
- *       actively speaking with customers. Agents can search across connected repositories from within
- *       their agent desktop to find answers quickly. Use Amazon Connect Wisdom to create an assistant and a
- *       knowledge base, for example, or manage content by uploading custom files.</p>
+ * Amazon Connect Wisdom delivers agents the information they need to solve customer issues as they're actively speaking with customers.
+ * Agents can search across connected repositories from within their agent desktop to find answers quickly. Use Amazon Connect Wisdom to
+ * create an assistant and a knowledge base, for example, or manage content by uploading custom files.
+ *
  * @public
  */
 export class WisdomClient extends __Client<
@@ -460,7 +462,8 @@ export class WisdomClient extends __Client<
   WisdomClientResolvedConfig
 > {
   /**
-   * The resolved configuration of WisdomClient class. This is resolved and normalized from the {@link WisdomClientConfig | constructor configuration interface}.
+   * The resolved configuration of WisdomClient class. This is resolved and normalized from the
+   * {@link WisdomClientConfig | constructor configuration interface}.
    */
   readonly config: WisdomClientResolvedConfig;
 

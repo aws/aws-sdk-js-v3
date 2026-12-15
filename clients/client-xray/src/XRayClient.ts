@@ -405,7 +405,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -445,13 +446,15 @@ export type XRayClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpH
 /**
  * @public
  *
- *  The resolved configuration interface of XRayClient class. This is resolved and normalized from the {@link XRayClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of XRayClient class. This is resolved and normalized from the
+ *  {@link XRayClientConfig | constructor configuration interface}.
  */
 export interface XRayClientResolvedConfig extends XRayClientResolvedConfigType {}
 
 /**
- * <p>Amazon Web Services X-Ray provides APIs for managing debug traces and retrieving service maps
- *       and other data created by processing those traces.</p>
+ * Amazon Web Services X-Ray provides APIs for managing debug traces and retrieving service maps and other data created by processing
+ * those traces.
+ *
  * @public
  */
 export class XRayClient extends __Client<
@@ -461,7 +464,8 @@ export class XRayClient extends __Client<
   XRayClientResolvedConfig
 > {
   /**
-   * The resolved configuration of XRayClient class. This is resolved and normalized from the {@link XRayClientConfig | constructor configuration interface}.
+   * The resolved configuration of XRayClient class. This is resolved and normalized from the
+   * {@link XRayClientConfig | constructor configuration interface}.
    */
   readonly config: XRayClientResolvedConfig;
 

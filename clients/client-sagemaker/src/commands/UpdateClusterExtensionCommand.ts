@@ -23,7 +23,19 @@ export interface UpdateClusterExtensionCommandInput extends UpdateClusterExtensi
 export interface UpdateClusterExtensionCommandOutput extends UpdateClusterExtensionResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the configuration or the version of an extension installed on a SageMaker HyperPod cluster. SageMaker HyperPod applies the change to every node in the cluster. You can change the configuration, the version, or both in one request.</p> <ul> <li> <p> <b>Configuration:</b> You can change settings by sending <code>ConfigurationValues</code>. Settings that you include are changed. Settings that you omit keep their current values. A setting with the value <code>null</code> is removed and returns to its default value.</p> </li> <li> <p> <b>Version:</b> You can update to a later version. You can't update to an earlier version. To use an earlier version, delete the extension and create it again with that version.</p> </li> </ul> <p>To retry the operation on nodes where it failed, fix the cause that <code>DescribeClusterExtension</code> reports in <code>Health</code>, and then send an <code>UpdateClusterExtension</code> request that doesn't change the version or the configuration.</p> <p>You can't update an extension while it is being deleted.</p>
+ * Updates the configuration or the version of an extension installed on a SageMaker HyperPod cluster. SageMaker HyperPod applies the
+ * change to every node in the cluster. You can change the configuration, the version, or both in one request.
+ *
+ * - **Configuration:** You can change settings by sending `ConfigurationValues`. Settings that you include are changed. Settings that you
+ *   omit keep their current values. A setting with the value `null` is removed and returns to its default value.
+ * - **Version:** You can update to a later version. You can't update to an earlier version. To use an earlier version, delete the
+ *   extension and create it again with that version.
+ *
+ * To retry the operation on nodes where it failed, fix the cause that `DescribeClusterExtension` reports in `Health`, and then send an
+ * `UpdateClusterExtension` request that doesn't change the version or the configuration.
+ *
+ * You can't update an extension while it is being deleted.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,14 +66,16 @@ export interface UpdateClusterExtensionCommandOutput extends UpdateClusterExtens
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+ *
+ * There was a conflict when you attempted to modify a SageMaker entity such as an `Experiment` or `Artifact`.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

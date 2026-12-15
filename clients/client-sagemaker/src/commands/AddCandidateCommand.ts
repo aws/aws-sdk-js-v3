@@ -23,7 +23,18 @@ export interface AddCandidateCommandInput extends AddCandidateRequest {}
 export interface AddCandidateCommandOutput extends AddCandidateResponse, __MetadataBearer {}
 
 /**
- * <p>Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate.</p> <p>The candidate configuration (<code>CandidateConfig</code>) identifies the candidate. SageMaker derives the <code>CandidateId</code> from the configuration, so the same configuration always produces the same <code>CandidateId</code> on a leaderboard. The display name and labels aren't part of the identity.</p> <p>If a candidate with the same configuration already exists on the leaderboard, <code>AddCandidate</code> updates it as follows:</p> <ul> <li> <p>Adds the evaluation metrics in the request to the candidate's existing metrics.</p> </li> <li> <p>Replaces the candidate's labels if you specify <code>Labels</code>. If you don't specify <code>Labels</code>, the existing labels are kept.</p> </li> <li> <p>Keeps the existing display name. <code>DisplayName</code> takes effect only when the candidate is created.</p> </li> </ul>
+ * Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate.
+ *
+ * The candidate configuration (`CandidateConfig`) identifies the candidate. SageMaker derives the `CandidateId` from the configuration,
+ * so the same configuration always produces the same `CandidateId` on a leaderboard. The display name and labels aren't part of the
+ * identity.
+ *
+ * If a candidate with the same configuration already exists on the leaderboard, `AddCandidate` updates it as follows:
+ *
+ * - Adds the evaluation metrics in the request to the candidate's existing metrics.
+ * - Replaces the candidate's labels if you specify `Labels`. If you don't specify `Labels`, the existing labels are kept.
+ * - Keeps the existing display name. `DisplayName` takes effect only when the candidate is created.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -85,17 +96,20 @@ export interface AddCandidateCommandOutput extends AddCandidateResponse, __Metad
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+ *
+ * There was a conflict when you attempted to modify a SageMaker entity such as an `Experiment` or `Artifact`.
  *
  * @throws {@link ResourceLimitExceeded} (client fault)
- *  <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
+ *
+ * You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

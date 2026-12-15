@@ -10,38 +10,46 @@ import type {
  */
 export interface GetDeploymentConfigurationRequest {
   /**
-   * <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+   * The catalog related to the request. Fixed value: `AWSMarketplace`
+   *
    * @public
    */
   catalog: string | undefined;
 
   /**
-   * <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+   * The ID of the AWS Marketplace product, for example `prod-1234567890abc`.
+   *
    * @public
    */
   productId: string | undefined;
 
   /**
-   * <p>The delivery option type of the deployment configuration.</p>
+   * The delivery option type of the deployment configuration.
+   *
    * @public
    */
   deliveryOptionType: DeliveryOptionType | undefined;
 }
 
 /**
- * <p>Contains the deployment configuration settings for the Data as a Service delivery option, including the fulfillment URL that AWS Marketplace redirects buyers to after they subscribe.</p>
+ * Contains the deployment configuration settings for the Data as a Service delivery option, including the fulfillment URL that AWS
+ * Marketplace redirects buyers to after they subscribe.
+ *
  * @public
  */
 export interface DataAsAServiceConfigurationDetail {
   /**
-   * <p>The HTTPS URL that AWS Marketplace redirects buyers to after they subscribe to the product. The value must be a valid URI that uses the HTTPS scheme. Maximum length: 2,048 characters.</p>
+   * The HTTPS URL that AWS Marketplace redirects buyers to after they subscribe to the product. The value must be a valid URI that uses the
+   * HTTPS scheme. Maximum length: 2,048 characters.
+   *
    * @public
    */
   fulfillmentUrl: string | undefined;
 }
 
 /**
- * <p>The deployment configuration. Exactly one member must be set, and it must match the delivery option type.</p>
+ * The deployment configuration. Exactly one member must be set, and it must match the delivery option type.
+ *
  * @public
  */
 export type DeploymentConfigurationDetail =
@@ -53,7 +61,9 @@ export type DeploymentConfigurationDetail =
  */
 export namespace DeploymentConfigurationDetail {
   /**
-   * <p>The deployment configuration settings for the Data as a Service delivery option, including the fulfillment URL that AWS Marketplace redirects buyers to after they subscribe.</p>
+   * The deployment configuration settings for the Data as a Service delivery option, including the fulfillment URL that AWS Marketplace
+   * redirects buyers to after they subscribe.
+   *
    * @public
    */
   export interface DataAsAServiceMember {
@@ -84,25 +94,33 @@ export namespace DeploymentConfigurationDetail {
  */
 export interface GetDeploymentConfigurationResponse {
   /**
-   * <p>The active deployment configuration.</p>
+   * The active deployment configuration.
+   *
    * @public
    */
   configuration: DeploymentConfigurationDetail | undefined;
 }
 
 /**
- * <p>The shape containing the requested deployment parameter name and secretString.</p> <note> <p>To support AWS CloudFormation dynamic references to this resource using Quick Launch, this value must match a parameter defined in the CloudFormation template provided to buyers.</p> </note>
+ * The shape containing the requested deployment parameter name and secretString.
+ *
+ * > **Note:** To support AWS CloudFormation dynamic references to this resource using Quick Launch, this value must match a parameter
+ * > defined in the CloudFormation template provided to buyers.
+ *
  * @public
  */
 export interface DeploymentParameterInput {
   /**
-   * <p>The desired name of the deployment parameter. This is the identifier on which deployment parameters are keyed for a given buyer and product. If this name matches an existing deployment parameter, this request will update the existing resource.</p>
+   * The desired name of the deployment parameter. This is the identifier on which deployment parameters are keyed for a given buyer and
+   * product. If this name matches an existing deployment parameter, this request will update the existing resource.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The text to encrypt and store in the secret.</p>
+   * The text to encrypt and store in the secret.
+   *
    * @public
    */
   secretString: string | undefined;
@@ -113,43 +131,54 @@ export interface DeploymentParameterInput {
  */
 export interface PutDeploymentParameterRequest {
   /**
-   * <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+   * The catalog related to the request. Fixed value: `AWSMarketplace`
+   *
    * @public
    */
   catalog: string | undefined;
 
   /**
-   * <p>The product for which AWS Marketplace will save secrets for the buyer’s account.</p>
+   * The product for which AWS Marketplace will save secrets for the buyer’s account.
+   *
    * @public
    */
   productId: string | undefined;
 
   /**
-   * <p>The unique identifier of the agreement.</p>
+   * The unique identifier of the agreement.
+   *
    * @public
    */
   agreementId: string | undefined;
 
   /**
-   * <p>The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.</p>
+   * The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.
+   *
    * @public
    */
   deploymentParameter: DeploymentParameterInput | undefined;
 
   /**
-   * <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
+   * A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and
+   * they'll be ignored if the resource already exists.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The date when deployment parameters expire and are scheduled for deletion.</p>
+   * The date when deployment parameters expire and are scheduled for deletion.
+   *
    * @public
    */
   expirationDate?: Date | undefined;
 
   /**
-   * <p>The idempotency token for deployment parameters. A unique identifier for the new version.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
+   * The idempotency token for deployment parameters. A unique identifier for the new version.
+   *
+   * > **Note:** This field is not required if you're calling using an AWS SDK. Otherwise, a `clientToken` must be provided with the
+   * > request.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -160,25 +189,30 @@ export interface PutDeploymentParameterRequest {
  */
 export interface PutDeploymentParameterResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) associated with the deployment parameter resource you want to create or update.</p>
+   * The Amazon Resource Name (ARN) associated with the deployment parameter resource you want to create or update.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The unique identifier of the agreement.</p>
+   * The unique identifier of the agreement.
+   *
    * @public
    */
   agreementId: string | undefined;
 
   /**
-   * <p>The unique identifier of the deployment parameter.</p>
+   * The unique identifier of the deployment parameter.
+   *
    * @public
    */
   deploymentParameterId: string | undefined;
 
   /**
-   * <p>A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.</p>
+   * A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and
+   * they'll be ignored if the resource already exists.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -189,25 +223,29 @@ export interface PutDeploymentParameterResponse {
  */
 export interface GetDeploymentConfigurationJobRequest {
   /**
-   * <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+   * The catalog related to the request. Fixed value: `AWSMarketplace`
+   *
    * @public
    */
   catalog: string | undefined;
 
   /**
-   * <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+   * The ID of the AWS Marketplace product, for example `prod-1234567890abc`.
+   *
    * @public
    */
   productId: string | undefined;
 
   /**
-   * <p>The delivery option type of the deployment configuration.</p>
+   * The delivery option type of the deployment configuration.
+   *
    * @public
    */
   deliveryOptionType: DeliveryOptionType | undefined;
 
   /**
-   * <p>The unique identifier of the deployment configuration job.</p>
+   * The unique identifier of the deployment configuration job.
+   *
    * @public
    */
   jobId: string | undefined;
@@ -218,49 +256,57 @@ export interface GetDeploymentConfigurationJobRequest {
  */
 export interface GetDeploymentConfigurationJobResponse {
   /**
-   * <p>The unique identifier of the deployment configuration job.</p>
+   * The unique identifier of the deployment configuration job.
+   *
    * @public
    */
   jobId: string | undefined;
 
   /**
-   * <p>The deployment configuration submitted with the job.</p>
+   * The deployment configuration submitted with the job.
+   *
    * @public
    */
   configuration: DeploymentConfigurationDetail | undefined;
 
   /**
-   * <p>The status of the deployment configuration job.</p>
+   * The status of the deployment configuration job.
+   *
    * @public
    */
   status: DeploymentConfigurationJobStatus | undefined;
 
   /**
-   * <p>The date and time when the job was created.</p>
+   * The date and time when the job was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the deployment configuration. This field is present only when the job status is <code>SUCCEEDED</code>.</p>
+   * The Amazon Resource Name (ARN) of the deployment configuration. This field is present only when the job status is `SUCCEEDED`.
+   *
    * @public
    */
   configurationArn?: string | undefined;
 
   /**
-   * <p>The date and time when the job reached the <code>SUCCEEDED</code> or <code>FAILED</code> status.</p>
+   * The date and time when the job reached the `SUCCEEDED` or `FAILED` status.
+   *
    * @public
    */
   endedAt?: Date | undefined;
 
   /**
-   * <p>The error code that describes why the job failed. This field is present only when the job status is <code>FAILED</code>.</p>
+   * The error code that describes why the job failed. This field is present only when the job status is `FAILED`.
+   *
    * @public
    */
   errorCode?: DeploymentConfigurationJobErrorCode | undefined;
 
   /**
-   * <p>A message that describes why the job failed. This field is present only when the job status is <code>FAILED</code>.</p>
+   * A message that describes why the job failed. This field is present only when the job status is `FAILED`.
+   *
    * @public
    */
   message?: string | undefined;
@@ -271,61 +317,71 @@ export interface GetDeploymentConfigurationJobResponse {
  */
 export interface ListDeploymentConfigurationJobsRequest {
   /**
-   * <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+   * The catalog related to the request. Fixed value: `AWSMarketplace`
+   *
    * @public
    */
   catalog: string | undefined;
 
   /**
-   * <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+   * The ID of the AWS Marketplace product, for example `prod-1234567890abc`.
+   *
    * @public
    */
   productId: string | undefined;
 
   /**
-   * <p>The delivery option type of the deployment configuration.</p>
+   * The delivery option type of the deployment configuration.
+   *
    * @public
    */
   deliveryOptionType: DeliveryOptionType | undefined;
 
   /**
-   * <p>The maximum number of jobs to return in a single page. Valid values are 1 through 100. The default is 20.</p>
+   * The maximum number of jobs to return in a single page. Valid values are 1 through 100. The default is 20.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results. Use the value returned in the previous response.</p>
+   * The token for the next page of results. Use the value returned in the previous response.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Contains summary information about a deployment configuration job, including its identifier, status, configuration, and creation time.</p>
+ * Contains summary information about a deployment configuration job, including its identifier, status, configuration, and creation time.
+ *
  * @public
  */
 export interface DeploymentConfigurationJobSummary {
   /**
-   * <p>The unique identifier of the deployment configuration job.</p>
+   * The unique identifier of the deployment configuration job.
+   *
    * @public
    */
   jobId: string | undefined;
 
   /**
-   * <p>The status of the deployment configuration job.</p>
+   * The status of the deployment configuration job.
+   *
    * @public
    */
   status: DeploymentConfigurationJobStatus | undefined;
 
   /**
-   * <p>The deployment configuration submitted with the job.</p>
+   * The deployment configuration submitted with the job.
+   *
    * @public
    */
   configuration: DeploymentConfigurationDetail | undefined;
 
   /**
-   * <p>The date and time when the job was created.</p>
+   * The date and time when the job was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -336,13 +392,15 @@ export interface DeploymentConfigurationJobSummary {
  */
 export interface ListDeploymentConfigurationJobsResponse {
   /**
-   * <p>A list of deployment configuration job summaries, ordered from newest to oldest.</p>
+   * A list of deployment configuration job summaries, ordered from newest to oldest.
+   *
    * @public
    */
   jobs: DeploymentConfigurationJobSummary[] | undefined;
 
   /**
-   * <p>The token for the next page of results. This value is absent when there are no more results.</p>
+   * The token for the next page of results. This value is absent when there are no more results.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -353,7 +411,8 @@ export interface ListDeploymentConfigurationJobsResponse {
  */
 export interface ListTagsForResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource you want to list tags on.</p>
+   * The Amazon Resource Name (ARN) of the resource you want to list tags on.
+   *
    * @public
    */
   resourceArn: string | undefined;
@@ -364,7 +423,8 @@ export interface ListTagsForResourceRequest {
  */
 export interface ListTagsForResourceResponse {
   /**
-   * <p>A map of key-value pairs, where each pair represents a tag present on the resource.</p>
+   * A map of key-value pairs, where each pair represents a tag present on the resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -375,37 +435,50 @@ export interface ListTagsForResourceResponse {
  */
 export interface StartDeploymentConfigurationJobRequest {
   /**
-   * <p>The catalog related to the request. Fixed value: <code>AWSMarketplace</code> </p>
+   * The catalog related to the request. Fixed value: `AWSMarketplace`
+   *
    * @public
    */
   catalog: string | undefined;
 
   /**
-   * <p>The ID of the AWS Marketplace product, for example <code>prod-1234567890abc</code>.</p>
+   * The ID of the AWS Marketplace product, for example `prod-1234567890abc`.
+   *
    * @public
    */
   productId: string | undefined;
 
   /**
-   * <p>The delivery option type of the deployment configuration.</p>
+   * The delivery option type of the deployment configuration.
+   *
    * @public
    */
   deliveryOptionType: DeliveryOptionType | undefined;
 
   /**
-   * <p>The deployment configuration to publish.</p>
+   * The deployment configuration to publish.
+   *
    * @public
    */
   configuration: DeploymentConfigurationDetail | undefined;
 
   /**
-   * <p>A map of key-value pairs, where each pair represents a tag to apply to the deployment configuration. Only the request that creates the deployment configuration can apply tags. If the deployment configuration already exists, a request that includes one or more tags fails with a <code>ValidationException</code>. To change tags on an existing deployment configuration, use <code>TagResource</code> and <code>UntagResource</code>.</p>
+   * A map of key-value pairs, where each pair represents a tag to apply to the deployment configuration. Only the request that creates the
+   * deployment configuration can apply tags. If the deployment configuration already exists, a request that includes one or more tags fails
+   * with a `ValidationException`. To change tags on an existing deployment configuration, use `TagResource` and `UntagResource`.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same input, the service returns the original job instead of starting a new one. If you reuse a token with different input, the request fails with a <code>ConflictException</code>.</p> <note> <p>This field is not required if you're calling using an AWS SDK. Otherwise, a <code>clientToken</code> must be provided with the request.</p> </note>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same token and the same input, the service returns the original job instead of starting a new one. If you reuse a
+   * token with different input, the request fails with a `ConflictException`.
+   *
+   * > **Note:** This field is not required if you're calling using an AWS SDK. Otherwise, a `clientToken` must be provided with the
+   * > request.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -416,25 +489,29 @@ export interface StartDeploymentConfigurationJobRequest {
  */
 export interface StartDeploymentConfigurationJobResponse {
   /**
-   * <p>The unique identifier of the deployment configuration job.</p>
+   * The unique identifier of the deployment configuration job.
+   *
    * @public
    */
   jobId: string | undefined;
 
   /**
-   * <p>The deployment configuration submitted with the job.</p>
+   * The deployment configuration submitted with the job.
+   *
    * @public
    */
   configuration: DeploymentConfigurationDetail | undefined;
 
   /**
-   * <p>The status of the deployment configuration job. The value is <code>IN_PROGRESS</code>.</p>
+   * The status of the deployment configuration job. The value is `IN_PROGRESS`.
+   *
    * @public
    */
   status: DeploymentConfigurationJobStatus | undefined;
 
   /**
-   * <p>The date and time when the job was created.</p>
+   * The date and time when the job was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -445,13 +522,15 @@ export interface StartDeploymentConfigurationJobResponse {
  */
 export interface TagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) associated with the resource you want to tag.</p>
+   * The Amazon Resource Name (ARN) associated with the resource you want to tag.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>A map of key-value pairs, where each pair represents a tag present on the resource.</p>
+   * A map of key-value pairs, where each pair represents a tag present on the resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -467,13 +546,15 @@ export interface TagResourceResponse {}
  */
 export interface UntagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) associated with the resource you want to remove the tag from.</p>
+   * The Amazon Resource Name (ARN) associated with the resource you want to remove the tag from.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>A list of key names of tags to be removed.</p>
+   * A list of key names of tags to be removed.
+   *
    * @public
    */
   tagKeys: string[] | undefined;

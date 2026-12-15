@@ -26,7 +26,8 @@ export interface CreateCloudWatchAlarmTemplateGroupCommandInput extends CreateCl
 export interface CreateCloudWatchAlarmTemplateGroupCommandOutput extends CreateCloudWatchAlarmTemplateGroupResponse, __MetadataBearer {}
 
 /**
- * Creates a cloudwatch alarm template group to group your cloudwatch alarm templates and to attach to signal maps for dynamically creating alarms.
+ * Creates a cloudwatch alarm template group to group your cloudwatch alarm templates and to attach to signal maps for dynamically
+ * creating alarms.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -84,8 +85,8 @@ export interface CreateCloudWatchAlarmTemplateGroupCommandOutput extends CreateC
  *  Placeholder documentation for TooManyRequestsException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

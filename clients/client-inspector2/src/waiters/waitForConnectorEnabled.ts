@@ -70,7 +70,9 @@ const checkState = async (client: Inspector2Client, input: ListConnectorsCommand
   return { state: WaiterState.RETRY, reason };
 };
 /**
- * Wait until a connector reaches the ENABLED state, whether after CreateConnector or UpdateConnector. Caller MUST filter ListConnectors by the specific connector ARN so the matchers apply only to the target connector. Success when all returned items have enablementStatus == ENABLED. Failure when any item is in FAILED_TO_ENABLE or FAILED_TO_UPDATE.
+ * Wait until a connector reaches the ENABLED state, whether after CreateConnector or UpdateConnector. Caller MUST filter ListConnectors
+ * by the specific connector ARN so the matchers apply only to the target connector. Success when all returned items have enablementStatus
+ * == ENABLED. Failure when any item is in FAILED_TO_ENABLE or FAILED_TO_UPDATE.
  *  @deprecated Use waitUntilConnectorEnabled instead. waitForConnectorEnabled does not throw error in non-success cases.
  */
 export const waitForConnectorEnabled = async (
@@ -81,7 +83,9 @@ export const waitForConnectorEnabled = async (
   return createWaiter({ ...serviceDefaults, ...params }, input, checkState);
 };
 /**
- * Wait until a connector reaches the ENABLED state, whether after CreateConnector or UpdateConnector. Caller MUST filter ListConnectors by the specific connector ARN so the matchers apply only to the target connector. Success when all returned items have enablementStatus == ENABLED. Failure when any item is in FAILED_TO_ENABLE or FAILED_TO_UPDATE.
+ * Wait until a connector reaches the ENABLED state, whether after CreateConnector or UpdateConnector. Caller MUST filter ListConnectors
+ * by the specific connector ARN so the matchers apply only to the target connector. Success when all returned items have enablementStatus
+ * == ENABLED. Failure when any item is in FAILED_TO_ENABLE or FAILED_TO_UPDATE.
  *  @param params - Waiter configuration options.
  *  @param input - The input to ListConnectorsCommand for polling.
  */

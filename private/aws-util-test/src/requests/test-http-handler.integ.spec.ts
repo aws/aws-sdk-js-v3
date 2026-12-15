@@ -1,6 +1,6 @@
 import { describe, expect, test as it } from "vitest";
 
-// import { JsonProtocol } from "@aws-sdk/aws-protocoltests-json";
+// import { JsonProtocol } from "@aws-sdk/aws-protocoltests-json-schema";
 // CI has difficult importing a named private client from the workspace.
 // This file remains as a code sample.
 import { TestHttpHandler } from "./test-http-handler";

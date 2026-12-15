@@ -23,7 +23,21 @@ export interface IssueGrantContextCommandInput extends IssueGrantContextInput {}
 export interface IssueGrantContextCommandOutput extends IssueGrantContextOutput, __MetadataBearer {}
 
 /**
- * <p>Returns a grant context for a capability grant. To assume the grant's role, call the STS AssumeRole operation with the grant context's <code>RoleArn</code> as the role to assume and its <code>ProvidedContext</code> as an entry in <code>ProvidedContexts</code>. You must have permission for <code>sts:AssumeRole</code> and <code>sts:SetContext</code> on the role.</p> <p>The access group's resource policy must allow you, and the grant must be associated with the access group. The grant must be <code>ACTIVE</code> and of type <code>DELEGATION_AND_ACCESS</code>, and its delegation must be <code>ACCEPTED</code> and not about to expire. Otherwise, or if the access group or the grant does not exist or is not in your account, the operation fails with <code>AccessDeniedException</code>. The session context mapping of your account must set <code>Operator</code> and <code>OperatorEntity</code>, and both must resolve for the calling principal; otherwise, the operation fails with <code>ValidationException</code>.</p> <p>The grant context is valid only for the calling principal and only for the role in its <code>RoleArn</code>. The session that you obtain lasts up to 1 hour and ends no later than the delegation's <code>ExpiresAt</code>. IAM CODA does not issue credentials, and a grant context does not guarantee that the role's trust policy allows you to assume the role. Each call returns a new grant context, and an unused grant context expires.</p>
+ * Returns a grant context for a capability grant. To assume the grant's role, call the STS AssumeRole operation with the grant context's
+ * `RoleArn` as the role to assume and its `ProvidedContext` as an entry in `ProvidedContexts`. You must have permission for
+ * `sts:AssumeRole` and `sts:SetContext` on the role.
+ *
+ * The access group's resource policy must allow you, and the grant must be associated with the access group. The grant must be `ACTIVE`
+ * and of type `DELEGATION_AND_ACCESS`, and its delegation must be `ACCEPTED` and not about to expire. Otherwise, or if the access group
+ * or the grant does not exist or is not in your account, the operation fails with `AccessDeniedException`. The session context mapping of
+ * your account must set `Operator` and `OperatorEntity`, and both must resolve for the calling principal; otherwise, the operation fails
+ * with `ValidationException`.
+ *
+ * The grant context is valid only for the calling principal and only for the role in its `RoleArn`. The session that you obtain lasts up
+ * to 1 hour and ends no later than the delegation's `ExpiresAt`. IAM CODA does not issue credentials, and a grant context does not
+ * guarantee that the role's trust policy allows you to assume the role. Each call returns a new grant context, and an unused grant
+ * context expires.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,20 +73,24 @@ export interface IssueGrantContextCommandOutput extends IssueGrantContextOutput,
  * @see {@link CODAAccessClientResolvedConfig | config} for CODAAccessClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action.</p>
+ *
+ * You don't have permission to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected server-side error.</p>
+ *
+ * The request failed because of an unexpected server-side error.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was rejected because of throttling.</p>
+ *
+ * The request was rejected because of throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request was rejected because the input is not valid.</p>
+ *
+ * The request was rejected because the input is not valid.
  *
  * @throws {@link CODAAccessServiceException}
- * <p>Base exception class for all service exceptions from CODAAccess service.</p>
  *
+ * Base exception class for all service exceptions from CODAAccess service.
  *
  * @public
  */

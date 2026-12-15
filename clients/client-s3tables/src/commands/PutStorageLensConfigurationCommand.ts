@@ -23,7 +23,35 @@ export interface PutStorageLensConfigurationCommandInput extends PutStorageLensC
 export interface PutStorageLensConfigurationCommandOutput extends PutStorageLensConfigurationResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a new Amazon S3 Storage Lens for Tables configuration, or replaces an existing configuration that has the same ID. A configuration reports daily metrics about how the data in your table buckets is stored, accessed, and maintained. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>. For a complete list of S3 Storage Lens for Tables metrics, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html">Amazon S3 Storage Lens for Tables metrics glossary</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <p>The Amazon Web Services Region that you send the request to becomes the configuration's home Region, and you can't change it later. You can create a configuration only in a supported home Region.</p> <dl> <dt>Permissions</dt> <dd> <p>To use this operation, you must have the following permissions:</p> <ul> <li> <p> <code>s3tables:PutStorageLensConfiguration</code> </p> </li> <li> <p> <code>s3tables:TagResource</code> – Required if you specify <code>tags</code>.</p> </li> <li> <p> <code>s3tables:UntagResource</code> – Required if the request removes tags from an existing configuration.</p> </li> <li> <p> <code>s3tables:CreateTableBucket</code> and <code>s3tables:PutTableBucketPolicy</code> – Required if you enable <code>storageLensTableDestination</code>. S3 Storage Lens uses them to create the Amazon Web Services managed table bucket <code>aws-s3</code> in your account.</p> </li> <li> <p> <code>organizations:DescribeOrganization</code> and <code>organizations:ListAWSServiceAccessForOrganization</code> – Required if you specify <code>awsOrg</code>.</p> </li> <li> <p> <code>organizations:ListDelegatedAdministrators</code> – Required if you specify <code>awsOrg</code> in a delegated administrator account.</p> </li> <li> <p> <code>iam:CreateServiceLinkedRole</code> – Required if you specify <code>awsOrg</code> and the service-linked role <code>AWSServiceRoleForS3StorageLens</code> doesn't exist in your account.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
+ * Creates a new Amazon S3 Storage Lens for Tables configuration, or replaces an existing configuration that has the same ID. A
+ * configuration reports daily metrics about how the data in your table buckets is stored, accessed, and maintained. For more information,
+ * see [Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for
+ * Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html) in the *Amazon Simple Storage Service User
+ * Guide*. For a complete list of S3 Storage Lens for Tables metrics, see [Amazon S3 Storage Lens for Tables metrics
+ * glossary](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-metrics-glossary.html) in the *Amazon Simple
+ * Storage Service User Guide*.
+ *
+ * The Amazon Web Services Region that you send the request to becomes the configuration's home Region, and you can't change it later. You
+ * can create a configuration only in a supported home Region.
+ *
+ * - **Permissions**
+ *
+ *   To use this operation, you must have the following permissions:
+ *
+ *   - `s3tables:PutStorageLensConfiguration`
+ *   - `s3tables:TagResource` – Required if you specify `tags`.
+ *   - `s3tables:UntagResource` – Required if the request removes tags from an existing configuration.
+ *   - `s3tables:CreateTableBucket` and `s3tables:PutTableBucketPolicy` – Required if you enable `storageLensTableDestination`. S3 Storage
+ *     Lens uses them to create the Amazon Web Services managed table bucket `aws-s3` in your account.
+ *   - `organizations:DescribeOrganization` and `organizations:ListAWSServiceAccessForOrganization` – Required if you specify `awsOrg`.
+ *   - `organizations:ListDelegatedAdministrators` – Required if you specify `awsOrg` in a delegated administrator account.
+ *   - `iam:CreateServiceLinkedRole` – Required if you specify `awsOrg` and the service-linked role `AWSServiceRoleForS3StorageLens`
+ *     doesn't exist in your account.
+ *
+ *   For more information, see [Setting Amazon S3 Storage Lens for Tables
+ *   permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html) in the *Amazon Simple
+ *   Storage Service User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -103,26 +131,33 @@ export interface PutStorageLensConfigurationCommandOutput extends PutStorageLens
  * @see {@link S3TablesClientResolvedConfig | config} for S3TablesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The action cannot be performed because you do not have the required permission.</p>
+ *
+ * The action cannot be performed because you do not have the required permission.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The request is invalid or malformed.</p>
+ *
+ * The request is invalid or malformed.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.</p>
+ *
+ * The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress
+ * or already in the requested state. If the conflict is with a concurrent write, you can retry the request.
  *
  * @throws {@link ForbiddenException} (client fault)
- *  <p>The caller isn't authorized to make the request.</p>
+ *
+ * The caller isn't authorized to make the request.
  *
  * @throws {@link InternalServerErrorException} (server fault)
- *  <p>The request failed due to an internal server error.</p>
+ *
+ * The request failed due to an internal server error.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>The limit on the number of requests per second was exceeded.</p>
+ *
+ * The limit on the number of requests per second was exceeded.
  *
  * @throws {@link S3TablesServiceException}
- * <p>Base exception class for all service exceptions from S3Tables service.</p>
  *
+ * Base exception class for all service exceptions from S3Tables service.
  *
  * @public
  */

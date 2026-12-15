@@ -41,259 +41,306 @@ import type {
 } from "./enums";
 
 /**
- * <p> Condition that matches based on the specific WAF action taken on the request. </p>
+ * Condition that matches based on the specific WAF action taken on the request.
+ *
  * @public
  */
 export interface ActionCondition {
   /**
-   * <p> The WAF action to match against (ALLOW, BLOCK, COUNT, CAPTCHA, CHALLENGE, EXCLUDED_AS_COUNT). </p>
+   * The WAF action to match against (ALLOW, BLOCK, COUNT, CAPTCHA, CHALLENGE, EXCLUDED_AS_COUNT).
+   *
    * @public
    */
   Action?: Action | undefined;
 }
 
 /**
- * <p> Defines criteria for selecting resources based on field values. </p>
+ * Defines criteria for selecting resources based on field values.
+ *
  * @public
  */
 export interface AdvancedFieldSelector {
   /**
-   * <p> The name of the field to use for selection. </p>
+   * The name of the field to use for selection.
+   *
    * @public
    */
   Field: string | undefined;
 
   /**
-   * <p> Matches if the field value equals the specified value. </p>
+   * Matches if the field value equals the specified value.
+   *
    * @public
    */
   Equals?: string[] | undefined;
 
   /**
-   * <p> Matches if the field value starts with the specified value. </p>
+   * Matches if the field value starts with the specified value.
+   *
    * @public
    */
   StartsWith?: string[] | undefined;
 
   /**
-   * <p> Matches if the field value ends with the specified value. </p>
+   * Matches if the field value ends with the specified value.
+   *
    * @public
    */
   EndsWith?: string[] | undefined;
 
   /**
-   * <p> Matches if the field value does not equal the specified value. </p>
+   * Matches if the field value does not equal the specified value.
+   *
    * @public
    */
   NotEquals?: string[] | undefined;
 
   /**
-   * <p> Matches if the field value does not start with the specified value. </p>
+   * Matches if the field value does not start with the specified value.
+   *
    * @public
    */
   NotStartsWith?: string[] | undefined;
 
   /**
-   * <p> Matches if the field value does not end with the specified value. </p>
+   * Matches if the field value does not end with the specified value.
+   *
    * @public
    */
   NotEndsWith?: string[] | undefined;
 }
 
 /**
- * <p>Advanced event selectors let you create fine-grained selectors for management, data, and network activity events.</p>
+ * Advanced event selectors let you create fine-grained selectors for management, data, and network activity events.
+ *
  * @public
  */
 export interface AdvancedEventSelector {
   /**
-   * <p>An optional, descriptive name for an advanced event selector, such as "Log data events for only two S3 buckets".</p>
+   * An optional, descriptive name for an advanced event selector, such as "Log data events for only two S3 buckets".
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>Contains all selector statements in an advanced event selector.</p>
+   * Contains all selector statements in an advanced event selector.
+   *
    * @public
    */
   FieldSelectors: AdvancedFieldSelector[] | undefined;
 }
 
 /**
- * <p>Selects every Azure subscription that Azure role-based access control (Azure RBAC) allows the connector to read. Subscriptions that the connector can read later are included automatically.</p>
+ * Selects every Azure subscription that Azure role-based access control (Azure RBAC) allows the connector to read. Subscriptions that the
+ * connector can read later are included automatically.
+ *
  * @public
  */
 export interface AllSubscriptions {}
 
 /**
- * <p>Configuration for Flow Log Storage Accounts that the setup creates, one in each Region that ingests Flow Logs.</p>
+ * Configuration for Flow Log Storage Accounts that the setup creates, one in each Region that ingests Flow Logs.
+ *
  * @public
  */
 export interface AzureAwsManagedFlowLogs {
   /**
-   * <p>The number of days that the created Storage Accounts keep Flow Logs.</p>
+   * The number of days that the created Storage Accounts keep Flow Logs.
+   *
    * @public
    */
   RetentionDays: number | undefined;
 }
 
 /**
- * <p>The configuration of a connector to Microsoft Azure.</p>
+ * The configuration of a connector to Microsoft Azure.
+ *
  * @public
  */
 export interface AzureConnectorConfiguration {
   /**
-   * <p>The ID of the Microsoft Entra ID tenant.</p>
+   * The ID of the Microsoft Entra ID tenant.
+   *
    * @public
    */
   TenantIdentifier: string | undefined;
 
   /**
-   * <p>The application (client) ID of the Azure app registration. The app registration must have a federated identity credential that trusts the Amazon Web Services OpenID Connect (OIDC) issuer for your account.</p>
+   * The application (client) ID of the Azure app registration. The app registration must have a federated identity credential that trusts
+   * the Amazon Web Services OpenID Connect (OIDC) issuer for your account.
+   *
    * @public
    */
   ClientIdentifier: string | undefined;
 }
 
 /**
- * <p>Limits a query to a management group or to specific subscriptions.</p>
+ * Limits a query to a management group or to specific subscriptions.
+ *
  * @public
  */
 export interface AzureQueryScope {
   /**
-   * <p>Limits the query to resources under this management group.</p>
+   * Limits the query to resources under this management group.
+   *
    * @public
    */
   ManagementGroupId?: string | undefined;
 
   /**
-   * <p>Limits the query to these subscriptions. You can specify 1–1000 subscriptions.</p>
+   * Limits the query to these subscriptions. You can specify 1–1000 subscriptions.
+   *
    * @public
    */
   SubscriptionIds?: string[] | undefined;
 }
 
 /**
- * <p>A query that lists Azure Event Hubs.</p>
+ * A query that lists Azure Event Hubs.
+ *
  * @public
  */
 export interface AzureEventHubsQuery {
   /**
-   * <p>Limits the query to a management group or to specific subscriptions.</p>
+   * Limits the query to a management group or to specific subscriptions.
+   *
    * @public
    */
   Scope?: AzureQueryScope | undefined;
 
   /**
-   * <p>Limits the results to Event Hubs in this namespace.</p>
+   * Limits the results to Event Hubs in this namespace.
+   *
    * @public
    */
   NamespaceName?: string | undefined;
 
   /**
-   * <p>Limits the results to one Azure Region, for example <code>eastus</code>.</p>
+   * Limits the results to one Azure Region, for example `eastus`.
+   *
    * @public
    */
   Region?: string | undefined;
 }
 
 /**
- * <p>A query that lists Azure management groups.</p>
+ * A query that lists Azure management groups.
+ *
  * @public
  */
 export interface AzureManagementGroupsQuery {
   /**
-   * <p>Lists the management groups under this management group. If you omit this value, the query starts at the tenant root group.</p>
+   * Lists the management groups under this management group. If you omit this value, the query starts at the tenant root group.
+   *
    * @public
    */
   ParentManagementGroupId?: string | undefined;
 }
 
 /**
- * <p>A query that lists the Azure Regions that have resources in scope.</p>
+ * A query that lists the Azure Regions that have resources in scope.
+ *
  * @public
  */
 export interface AzureRegionsQuery {
   /**
-   * <p>Limits the query to a management group or to specific subscriptions.</p>
+   * Limits the query to a management group or to specific subscriptions.
+   *
    * @public
    */
   Scope?: AzureQueryScope | undefined;
 }
 
 /**
- * <p>A tag filter. A resource matches only if it has the tag. Filters for different tag keys must all match; for one tag key, any of the values can match.</p>
+ * A tag filter. A resource matches only if it has the tag. Filters for different tag keys must all match; for one tag key, any of the
+ * values can match.
+ *
  * @public
  */
 export interface TagFilter {
   /**
-   * <p>The tag key. Up to 512 characters. The characters &lt; &gt; % &amp; \ ? / $ \{ \} ' " ` and control characters aren't allowed.</p>
+   * The tag key. Up to 512 characters. The characters &lt; &gt; % &amp; \ ? / $ \{ \} ' " ` and control characters aren't allowed.
+   *
    * @public
    */
   Key: string | undefined;
 
   /**
-   * <p>The tag values to match. A resource matches if it has any of these values for the tag key.</p>
+   * The tag values to match. A resource matches if it has any of these values for the tag key.
+   *
    * @public
    */
   Values: string[] | undefined;
 }
 
 /**
- * <p>A query that lists Azure resources.</p>
+ * A query that lists Azure resources.
+ *
  * @public
  */
 export interface AzureResourceIdsQuery {
   /**
-   * <p>Limits the query to a management group or to specific subscriptions.</p>
+   * Limits the query to a management group or to specific subscriptions.
+   *
    * @public
    */
   Scope?: AzureQueryScope | undefined;
 
   /**
-   * <p>Limits the results to one Azure resource type, for example <code>Microsoft.Compute/virtualMachines</code>.</p>
+   * Limits the results to one Azure resource type, for example `Microsoft.Compute/virtualMachines`.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>Limits the results to one Azure Region, for example <code>eastus</code>.</p>
+   * Limits the results to one Azure Region, for example `eastus`.
+   *
    * @public
    */
   Region?: string | undefined;
 
   /**
-   * <p>Limits the results to resources that have these tags. A resource must match the filters for all tag keys, and any of the values for each key. The service matches tag keys and values case-insensitively, as Azure does.</p>
+   * Limits the results to resources that have these tags. A resource must match the filters for all tag keys, and any of the values for
+   * each key. The service matches tag keys and values case-insensitively, as Azure does.
+   *
    * @public
    */
   TagFilters?: TagFilter[] | undefined;
 }
 
 /**
- * <p>A query that lists the Azure resource types that have resources in scope.</p>
+ * A query that lists the Azure resource types that have resources in scope.
+ *
  * @public
  */
 export interface AzureResourceTypesQuery {
   /**
-   * <p>Limits the query to a management group or to specific subscriptions.</p>
+   * Limits the query to a management group or to specific subscriptions.
+   *
    * @public
    */
   Scope?: AzureQueryScope | undefined;
 }
 
 /**
- * <p>A query that lists Azure subscriptions.</p>
+ * A query that lists Azure subscriptions.
+ *
  * @public
  */
 export interface AzureSubscriptionsQuery {
   /**
-   * <p>Limits the results to subscriptions under this management group.</p>
+   * Limits the results to subscriptions under this management group.
+   *
    * @public
    */
   ManagementGroupId?: string | undefined;
 }
 
 /**
- * <p>The type of Azure resource to list. Specify one type.</p>
+ * The type of Azure resource to list. Specify one type.
+ *
  * @public
  */
 export type AzureConnectorQuery =
@@ -310,7 +357,8 @@ export type AzureConnectorQuery =
  */
 export namespace AzureConnectorQuery {
   /**
-   * <p>Lists Azure management groups.</p>
+   * Lists Azure management groups.
+   *
    * @public
    */
   export interface ManagementGroupsMember {
@@ -324,7 +372,8 @@ export namespace AzureConnectorQuery {
   }
 
   /**
-   * <p>Lists Azure subscriptions.</p>
+   * Lists Azure subscriptions.
+   *
    * @public
    */
   export interface SubscriptionsMember {
@@ -338,7 +387,8 @@ export namespace AzureConnectorQuery {
   }
 
   /**
-   * <p>Lists the Azure resource types that have resources in scope.</p>
+   * Lists the Azure resource types that have resources in scope.
+   *
    * @public
    */
   export interface ResourceTypesMember {
@@ -352,7 +402,8 @@ export namespace AzureConnectorQuery {
   }
 
   /**
-   * <p>Lists the Azure Regions that have resources in scope.</p>
+   * Lists the Azure Regions that have resources in scope.
+   *
    * @public
    */
   export interface RegionsMember {
@@ -366,7 +417,8 @@ export namespace AzureConnectorQuery {
   }
 
   /**
-   * <p>Lists Azure resources.</p>
+   * Lists Azure resources.
+   *
    * @public
    */
   export interface ResourceIdsMember {
@@ -380,7 +432,8 @@ export namespace AzureConnectorQuery {
   }
 
   /**
-   * <p>Lists Azure Event Hubs.</p>
+   * Lists Azure Event Hubs.
+   *
    * @public
    */
   export interface EventHubsMember {
@@ -422,139 +475,163 @@ export namespace AzureConnectorQuery {
 }
 
 /**
- * <p>Information about an Azure Event Hub.</p>
+ * Information about an Azure Event Hub.
+ *
  * @public
  */
 export interface AzureEventHubSummary {
   /**
-   * <p>The Azure Resource Manager ID of the Event Hub.</p>
+   * The Azure Resource Manager ID of the Event Hub.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The name of the Event Hub.</p>
+   * The name of the Event Hub.
+   *
    * @public
    */
   EventHubName: string | undefined;
 
   /**
-   * <p>The name of the Event Hubs namespace that contains the Event Hub.</p>
+   * The name of the Event Hubs namespace that contains the Event Hub.
+   *
    * @public
    */
   NamespaceName: string | undefined;
 
   /**
-   * <p>The fully qualified host name of the Event Hubs namespace, for example <code>&lt;namespace&gt;.servicebus.windows.net</code>. The suffix differs in sovereign clouds.</p>
+   * The fully qualified host name of the Event Hubs namespace, for example `<namespace>.servicebus.windows.net`. The suffix differs in
+   * sovereign clouds.
+   *
    * @public
    */
   FullyQualifiedNamespace: string | undefined;
 
   /**
-   * <p>The Azure Region of the Event Hub, for example <code>eastus</code>.</p>
+   * The Azure Region of the Event Hub, for example `eastus`.
+   *
    * @public
    */
   Region?: string | undefined;
 
   /**
-   * <p>The Azure subscription that contains the Event Hub.</p>
+   * The Azure subscription that contains the Event Hub.
+   *
    * @public
    */
   SubscriptionId?: string | undefined;
 }
 
 /**
- * <p>Information about an Azure management group.</p>
+ * Information about an Azure management group.
+ *
  * @public
  */
 export interface AzureManagementGroupSummary {
   /**
-   * <p>The ID of the management group.</p>
+   * The ID of the management group.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The name of the management group.</p>
+   * The name of the management group.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The display name of the management group.</p>
+   * The display name of the management group.
+   *
    * @public
    */
   DisplayName?: string | undefined;
 }
 
 /**
- * <p>Information about an Azure resource.</p>
+ * Information about an Azure resource.
+ *
  * @public
  */
 export interface AzureResourceIdentifierSummary {
   /**
-   * <p>The Azure Resource Manager ID of the resource.</p>
+   * The Azure Resource Manager ID of the resource.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The Azure resource type, for example <code>Microsoft.Compute/virtualMachines</code>.</p>
+   * The Azure resource type, for example `Microsoft.Compute/virtualMachines`.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The Azure Region of the resource, for example <code>eastus</code>.</p>
+   * The Azure Region of the resource, for example `eastus`.
+   *
    * @public
    */
   Region?: string | undefined;
 
   /**
-   * <p>The Azure subscription that contains the resource.</p>
+   * The Azure subscription that contains the resource.
+   *
    * @public
    */
   SubscriptionId?: string | undefined;
 
   /**
-   * <p>The tags on the resource. Absent if the resource has no tags.</p>
+   * The tags on the resource. Absent if the resource has no tags.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Information about an Azure subscription.</p>
+ * Information about an Azure subscription.
+ *
  * @public
  */
 export interface AzureSubscriptionSummary {
   /**
-   * <p>The ID of the subscription.</p>
+   * The ID of the subscription.
+   *
    * @public
    */
   SubscriptionId: string | undefined;
 
   /**
-   * <p>The display name of the subscription.</p>
+   * The display name of the subscription.
+   *
    * @public
    */
   DisplayName?: string | undefined;
 
   /**
-   * <p>The state of the subscription in Azure, for example <code>Enabled</code>.</p>
+   * The state of the subscription in Azure, for example `Enabled`.
+   *
    * @public
    */
   State?: string | undefined;
 
   /**
-   * <p>The ID of the management group that contains the subscription.</p>
+   * The ID of the management group that contains the subscription.
+   *
    * @public
    */
   ManagementGroupId?: string | undefined;
 }
 
 /**
- * <p>The results of an Azure discovery query. The populated member matches the member of the query.</p>
+ * The results of an Azure discovery query. The populated member matches the member of the query.
+ *
  * @public
  */
 export type AzureConnectorQueryResults =
@@ -571,7 +648,8 @@ export type AzureConnectorQueryResults =
  */
 export namespace AzureConnectorQueryResults {
   /**
-   * <p>The Azure management groups.</p>
+   * The Azure management groups.
+   *
    * @public
    */
   export interface ManagementGroupsMember {
@@ -585,7 +663,8 @@ export namespace AzureConnectorQueryResults {
   }
 
   /**
-   * <p>The Azure subscriptions.</p>
+   * The Azure subscriptions.
+   *
    * @public
    */
   export interface SubscriptionsMember {
@@ -599,7 +678,8 @@ export namespace AzureConnectorQueryResults {
   }
 
   /**
-   * <p>The Azure resource types.</p>
+   * The Azure resource types.
+   *
    * @public
    */
   export interface ResourceTypesMember {
@@ -613,7 +693,8 @@ export namespace AzureConnectorQueryResults {
   }
 
   /**
-   * <p>The Azure Regions.</p>
+   * The Azure Regions.
+   *
    * @public
    */
   export interface RegionsMember {
@@ -627,7 +708,8 @@ export namespace AzureConnectorQueryResults {
   }
 
   /**
-   * <p>The Azure resources.</p>
+   * The Azure resources.
+   *
    * @public
    */
   export interface ResourceIdsMember {
@@ -641,7 +723,8 @@ export namespace AzureConnectorQueryResults {
   }
 
   /**
-   * <p>The Azure Event Hubs.</p>
+   * The Azure Event Hubs.
+   *
    * @public
    */
   export interface EventHubsMember {
@@ -683,55 +766,66 @@ export namespace AzureConnectorQueryResults {
 }
 
 /**
- * <p>The Azure Storage Accounts in one Azure Region that store Flow Logs.</p>
+ * The Azure Storage Accounts in one Azure Region that store Flow Logs.
+ *
  * @public
  */
 export interface AzureFlowLogStorageAccountScope {
   /**
-   * <p>The Azure Region of the Storage Accounts, for example <code>eastus</code>.</p>
+   * The Azure Region of the Storage Accounts, for example `eastus`.
+   *
    * @public
    */
   Region: string | undefined;
 
   /**
-   * <p>The Azure Resource Manager IDs of the Storage Accounts.</p>
+   * The Azure Resource Manager IDs of the Storage Accounts.
+   *
    * @public
    */
   StorageAccountIds: string[] | undefined;
 }
 
 /**
- * <p>Configuration for existing Azure Storage Accounts that already receive your Flow Logs.</p>
+ * Configuration for existing Azure Storage Accounts that already receive your Flow Logs.
+ *
  * @public
  */
 export interface AzureCustomerManagedFlowLogs {
   /**
-   * <p>The Storage Accounts that store your Flow Logs, listed by Azure Region. Each Region can appear only once, and each Storage Account can appear only once across all Regions.</p>
+   * The Storage Accounts that store your Flow Logs, listed by Azure Region. Each Region can appear only once, and each Storage Account can
+   * appear only once across all Regions.
+   *
    * @public
    */
   StorageAccounts: AzureFlowLogStorageAccountScope[] | undefined;
 }
 
 /**
- * <p>Configuration of the Azure Event Hubs that the setup creates to deliver resource logs.</p>
+ * Configuration of the Azure Event Hubs that the setup creates to deliver resource logs.
+ *
  * @public
  */
 export interface AzureEventHubConfiguration {
   /**
-   * <p>The Event Hubs namespace tier.</p>
+   * The Event Hubs namespace tier.
+   *
    * @public
    */
   Tier: AzureEventHubTier | undefined;
 
   /**
-   * <p>The number of partitions in each Event Hub. The Standard tier allows 1–32 partitions and the Premium tier allows 1–100. On the Standard tier, you can't change this value after the setup creates the Event Hub.</p>
+   * The number of partitions in each Event Hub. The Standard tier allows 1–32 partitions and the Premium tier allows 1–100. On the Standard
+   * tier, you can't change this value after the setup creates the Event Hub.
+   *
    * @public
    */
   PartitionCount: number | undefined;
 }
 
 /**
- * <p>The location of your Flow Logs: your existing Storage Accounts, or Storage Accounts that the setup creates. Specify one.</p>
+ * The location of your Flow Logs: your existing Storage Accounts, or Storage Accounts that the setup creates. Specify one.
+ *
  * @public
  */
 export type AzureFlowLogsInfrastructure =
@@ -744,7 +838,8 @@ export type AzureFlowLogsInfrastructure =
  */
 export namespace AzureFlowLogsInfrastructure {
   /**
-   * <p>Use your existing Storage Accounts that already store Flow Logs.</p>
+   * Use your existing Storage Accounts that already store Flow Logs.
+   *
    * @public
    */
   export interface CustomerManagedMember {
@@ -754,7 +849,8 @@ export namespace AzureFlowLogsInfrastructure {
   }
 
   /**
-   * <p>Create one Storage Account in each Azure Region that ingests Flow Logs, in the subscription specified by <code>SubscriptionId</code>.</p>
+   * Create one Storage Account in each Azure Region that ingests Flow Logs, in the subscription specified by `SubscriptionId`.
+   *
    * @public
    */
   export interface AwsManagedMember {
@@ -784,49 +880,60 @@ export namespace AzureFlowLogsInfrastructure {
 }
 
 /**
- * <p>The choices for the Azure infrastructure that the setup creates.</p>
+ * The choices for the Azure infrastructure that the setup creates.
+ *
  * @public
  */
 export interface AzureInfrastructure {
   /**
-   * <p>The Azure subscription in which the setup creates the Event Hubs namespaces and, for <code>AwsManaged</code> Flow Logs, the Storage Accounts. You must specify this value if an <code>AzureScopeItem</code> collects <code>ResourceLogs</code>, or if you specify <code>EventHubs</code> or <code>AwsManaged</code> Flow Logs.</p>
+   * The Azure subscription in which the setup creates the Event Hubs namespaces and, for `AwsManaged` Flow Logs, the Storage Accounts. You
+   * must specify this value if an `AzureScopeItem` collects `ResourceLogs`, or if you specify `EventHubs` or `AwsManaged` Flow Logs.
+   *
    * @public
    */
   SubscriptionId?: string | undefined;
 
   /**
-   * <p>The Event Hubs configuration. Specify exactly one entry, which applies to the Event Hubs in every Azure Region. This value applies only if an <code>AzureScopeItem</code> collects <code>ResourceLogs</code>. If you omit it, the setup uses default settings.</p>
+   * The Event Hubs configuration. Specify exactly one entry, which applies to the Event Hubs in every Azure Region. This value applies only
+   * if an `AzureScopeItem` collects `ResourceLogs`. If you omit it, the setup uses default settings.
+   *
    * @public
    */
   EventHubs?: AzureEventHubConfiguration[] | undefined;
 
   /**
-   * <p>The location of your Flow Logs. You must specify this value if an <code>AzureScopeItem</code> collects <code>FlowLogs</code>, and you can specify it only in that case.</p>
+   * The location of your Flow Logs. You must specify this value if an `AzureScopeItem` collects `FlowLogs`, and you can specify it only in
+   * that case.
+   *
    * @public
    */
   FlowLogs?: AzureFlowLogsInfrastructure | undefined;
 }
 
 /**
- * <p>Azure resources in one Azure Region.</p>
+ * Azure resources in one Azure Region.
+ *
  * @public
  */
 export interface AzureResourceIdScope {
   /**
-   * <p>The Azure Region of the resources, for example <code>eastus</code>. Required because an Azure resource ID doesn't include the Region.</p>
+   * The Azure Region of the resources, for example `eastus`. Required because an Azure resource ID doesn't include the Region.
+   *
    * @public
    */
   Region: string | undefined;
 
   /**
-   * <p>The Azure Resource Manager IDs of the resources.</p>
+   * The Azure Resource Manager IDs of the resources.
+   *
    * @public
    */
   ResourceIds: string[] | undefined;
 }
 
 /**
- * <p>The subscriptions to find resources in: all subscriptions that the connector can read, or a list of subscriptions. Specify one.</p>
+ * The subscriptions to find resources in: all subscriptions that the connector can read, or a list of subscriptions. Specify one.
+ *
  * @public
  */
 export type AzureSubscriptionScope =
@@ -839,7 +946,9 @@ export type AzureSubscriptionScope =
  */
 export namespace AzureSubscriptionScope {
   /**
-   * <p>All subscriptions that Azure role-based access control (Azure RBAC) allows the connector to read. Subscriptions that the connector can read later are included automatically.</p>
+   * All subscriptions that Azure role-based access control (Azure RBAC) allows the connector to read. Subscriptions that the connector can
+   * read later are included automatically.
+   *
    * @public
    */
   export interface AllMember {
@@ -849,7 +958,8 @@ export namespace AzureSubscriptionScope {
   }
 
   /**
-   * <p>A list of 1–1000 subscription IDs.</p>
+   * A list of 1–1000 subscription IDs.
+   *
    * @public
    */
   export interface IdsMember {
@@ -879,601 +989,783 @@ export namespace AzureSubscriptionScope {
 }
 
 /**
- * <p>The Azure resources to collect telemetry from. These are the resources found by <code>Subscriptions</code>, <code>Regions</code>, and <code>ResourceTypes</code>, optionally narrowed by <code>TagFilters</code>, plus any resources listed in <code>Resources</code>. You can specify:</p> <ul> <li> <p> <code>Subscriptions</code>, <code>Regions</code>, and <code>ResourceTypes</code> together</p> </li> <li> <p> <code>Resources</code> </p> </li> <li> <p>Both</p> </li> </ul>
+ * The Azure resources to collect telemetry from. These are the resources found by `Subscriptions`, `Regions`, and `ResourceTypes`,
+ * optionally narrowed by `TagFilters`, plus any resources listed in `Resources`. You can specify:
+ *
+ * - `Subscriptions`, `Regions`, and `ResourceTypes` together
+ * - `Resources`
+ * - Both
+ *
  * @public
  */
 export interface AzureScope {
   /**
-   * <p>The subscriptions to find resources in: all subscriptions that the connector can read, or a list of subscriptions. Required when you use <code>Regions</code> and <code>ResourceTypes</code>.</p>
+   * The subscriptions to find resources in: all subscriptions that the connector can read, or a list of subscriptions. Required when you
+   * use `Regions` and `ResourceTypes`.
+   *
    * @public
    */
   Subscriptions?: AzureSubscriptionScope | undefined;
 
   /**
-   * <p>The Azure Regions to find resources in. Required when you use <code>Subscriptions</code> and <code>ResourceTypes</code>.</p>
+   * The Azure Regions to find resources in. Required when you use `Subscriptions` and `ResourceTypes`.
+   *
    * @public
    */
   Regions?: string[] | undefined;
 
   /**
-   * <p>The Azure resource types to find. Required when you use <code>Subscriptions</code> and <code>Regions</code>.</p>
+   * The Azure resource types to find. Required when you use `Subscriptions` and `Regions`.
+   *
    * @public
    */
   ResourceTypes?: string[] | undefined;
 
   /**
-   * <p>Limits the resources found by <code>Subscriptions</code>, <code>Regions</code>, and <code>ResourceTypes</code> to those that have these tags. You can specify up to 50 filters.</p>
+   * Limits the resources found by `Subscriptions`, `Regions`, and `ResourceTypes` to those that have these tags. You can specify up to 50
+   * filters.
+   *
    * @public
    */
   TagFilters?: TagFilter[] | undefined;
 
   /**
-   * <p>Specific Azure resources, listed by Azure Region.</p>
+   * Specific Azure resources, listed by Azure Region.
+   *
    * @public
    */
   Resources?: AzureResourceIdScope[] | undefined;
 }
 
 /**
- * <p>The telemetry types to collect from a set of Azure resources.</p>
+ * The telemetry types to collect from a set of Azure resources.
+ *
  * @public
  */
 export interface AzureScopeItem {
   /**
-   * <p>The telemetry types to collect.</p>
+   * The telemetry types to collect.
+   *
    * @public
    */
   TelemetryTypes: AzureTelemetryType[] | undefined;
 
   /**
-   * <p>The Azure resources to collect telemetry from.</p>
+   * The Azure resources to collect telemetry from.
+   *
    * @public
    */
   Scope: AzureScope | undefined;
 }
 
 /**
- * <p>The Microsoft Azure source configuration for a third-party telemetry enrichment.</p>
+ * The Microsoft Azure source configuration for a third-party telemetry enrichment.
+ *
  * @public
  */
 export interface AzureTelemetrySourceConfigurationInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Config connector for the Microsoft Azure tenant to collect resource metadata from.</p>
+   * The Amazon Resource Name (ARN) of the Amazon Web Services Config connector for the Microsoft Azure tenant to collect resource metadata
+   * from.
+   *
    * @public
    */
   AwsConfigConnectorArn: string | undefined;
 }
 
 /**
- * <p>The Microsoft Azure source configuration of a third-party telemetry enrichment.</p>
+ * The Microsoft Azure source configuration of a third-party telemetry enrichment.
+ *
  * @public
  */
 export interface AzureTelemetrySourceConfigurationOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Config connector that the enrichment uses.</p>
+   * The Amazon Resource Name (ARN) of the Amazon Web Services Config connector that the enrichment uses.
+   *
    * @public
    */
   AwsConfigConnectorArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the service-linked configuration recorder that CloudWatch created in your account for the enrichment.</p>
+   * The Amazon Resource Name (ARN) of the service-linked configuration recorder that CloudWatch created in your account for the enrichment.
+   *
    * @public
    */
   ServiceLinkedRecorderArn?: string | undefined;
 }
 
 /**
- * <p>Configuration for backing up centralized log data to a secondary region.</p>
+ * Configuration for backing up centralized log data to a secondary region.
+ *
  * @public
  */
 export interface LogsBackupConfiguration {
   /**
-   * <p>Logs specific backup destination region within the primary destination account to which log data should be centralized.</p>
+   * Logs specific backup destination region within the primary destination account to which log data should be centralized.
+   *
    * @public
    */
   Region: string | undefined;
 
   /**
-   * <p>KMS Key ARN belonging to the primary destination account and backup region, to encrypt newly created central log groups in the backup destination.</p>
+   * KMS Key ARN belonging to the primary destination account and backup region, to encrypt newly created central log groups in the backup
+   * destination.
+   *
    * @public
    */
   KmsKeyArn?: string | undefined;
 }
 
 /**
- * <p>Configuration that specifies a naming pattern for destination log groups created during centralization. The pattern supports static text and dynamic variables that are replaced with source attributes when log groups are created.</p>
+ * Configuration that specifies a naming pattern for destination log groups created during centralization. The pattern supports static
+ * text and dynamic variables that are replaced with source attributes when log groups are created.
+ *
  * @public
  */
 export interface LogGroupNameConfiguration {
   /**
-   * <p>The pattern used to generate destination log group names during centralization. The pattern can contain static text and dynamic variables that are replaced with source attributes. If a variable cannot be resolved, it inherits the value from its parent variable in the hierarchy. The pattern must be between 1 and 512 characters.</p> <p>Supported variables:</p> <ul> <li> <p> <b>$\{source.logGroup\}</b> — The original log group name from the source account.</p> </li> <li> <p> <b>$\{source.accountId\}</b> — The Amazon Web Services account ID where the log originated.</p> </li> <li> <p> <b>$\{source.region\}</b> — The Amazon Web Services Region where the log originated.</p> </li> <li> <p> <b>$\{source.org.id\}</b> — The Amazon Web Services Organization ID of the source account.</p> </li> <li> <p> <b>$\{source.org.ouId\}</b> — The organizational unit ID of the source account.</p> </li> <li> <p> <b>$\{source.org.rootId\}</b> — The organization Root ID.</p> </li> <li> <p> <b>$\{source.org.path\}</b> — The organizational path from account to root.</p> </li> </ul>
+   * The pattern used to generate destination log group names during centralization. The pattern can contain static text and dynamic
+   * variables that are replaced with source attributes. If a variable cannot be resolved, it inherits the value from its parent variable in
+   * the hierarchy. The pattern must be between 1 and 512 characters.
+   *
+   * Supported variables:
+   *
+   * - **$\{source.logGroup\}** — The original log group name from the source account.
+   * - **$\{source.accountId\}** — The Amazon Web Services account ID where the log originated.
+   * - **$\{source.region\}** — The Amazon Web Services Region where the log originated.
+   * - **$\{source.org.id\}** — The Amazon Web Services Organization ID of the source account.
+   * - **$\{source.org.ouId\}** — The organizational unit ID of the source account.
+   * - **$\{source.org.rootId\}** — The organization Root ID.
+   * - **$\{source.org.path\}** — The organizational path from account to root.
+   *
    * @public
    */
   LogGroupNamePattern: string | undefined;
 }
 
 /**
- * <p>Configuration for encrypting centralized destination log groups. By default, this configuration applies only to destination log groups whose corresponding source log groups are encrypted using customer managed KMS keys. To encrypt all destination log groups created by the rule, set <code>EncryptionScope</code> to <code>NEW_DESTINATION_LOG_GROUPS</code>.</p>
+ * Configuration for encrypting centralized destination log groups. By default, this configuration applies only to destination log groups
+ * whose corresponding source log groups are encrypted using customer managed KMS keys. To encrypt all destination log groups created by
+ * the rule, set `EncryptionScope` to `NEW_DESTINATION_LOG_GROUPS`.
+ *
  * @public
  */
 export interface LogsEncryptionConfiguration {
   /**
-   * <p>Configuration that determines the encryption strategy of the destination log groups. CUSTOMER_MANAGED uses the configured KmsKeyArn to encrypt newly created destination log groups.</p>
+   * Configuration that determines the encryption strategy of the destination log groups. CUSTOMER_MANAGED uses the configured KmsKeyArn to
+   * encrypt newly created destination log groups.
+   *
    * @public
    */
   EncryptionStrategy: EncryptionStrategy | undefined;
 
   /**
-   * <p>KMS Key ARN belonging to the primary destination account and region, to encrypt newly created central log groups in the primary destination.</p>
+   * KMS Key ARN belonging to the primary destination account and region, to encrypt newly created central log groups in the primary
+   * destination.
+   *
    * @public
    */
   KmsKeyArn?: string | undefined;
 
   /**
-   * <p>Conflict resolution strategy for centralization if the encryption strategy is set to CUSTOMER_MANAGED and the destination log group is encrypted with an AWS_OWNED KMS Key. ALLOW lets centralization go through while SKIP prevents centralization into the destination log group.</p>
+   * Conflict resolution strategy for centralization if the encryption strategy is set to CUSTOMER_MANAGED and the destination log group is
+   * encrypted with an AWS_OWNED KMS Key. ALLOW lets centralization go through while SKIP prevents centralization into the destination log
+   * group.
+   *
    * @public
    */
   EncryptionConflictResolutionStrategy?: EncryptionConflictResolutionStrategy | undefined;
 
   /**
-   * <p>Determines which newly created destination log groups are encrypted with the configured <code>KmsKeyArn</code> when <code>EncryptionStrategy</code> is <code>CUSTOMER_MANAGED</code>.</p> <p>If you set this to <code>ENCRYPTED_SOURCE_ONLY</code> (the default), only destination log groups whose source log group is encrypted with a customer managed KMS key use the configured <code>KmsKeyArn</code>. Destination log groups derived from Amazon Web Services owned encrypted source log groups remain Amazon Web Services owned encrypted.</p> <p>If you set this to <code>NEW_DESTINATION_LOG_GROUPS</code>, every new destination log group created by this rule uses the configured <code>KmsKeyArn</code>, regardless of the source log group's encryption posture.</p> <p>This field is not valid when <code>EncryptionStrategy</code> is <code>AWS_OWNED</code>.</p>
+   * Determines which newly created destination log groups are encrypted with the configured `KmsKeyArn` when `EncryptionStrategy` is
+   * `CUSTOMER_MANAGED`.
+   *
+   * If you set this to `ENCRYPTED_SOURCE_ONLY` (the default), only destination log groups whose source log group is encrypted with a
+   * customer managed KMS key use the configured `KmsKeyArn`. Destination log groups derived from Amazon Web Services owned encrypted source
+   * log groups remain Amazon Web Services owned encrypted.
+   *
+   * If you set this to `NEW_DESTINATION_LOG_GROUPS`, every new destination log group created by this rule uses the configured `KmsKeyArn`,
+   * regardless of the source log group's encryption posture.
+   *
+   * This field is not valid when `EncryptionStrategy` is `AWS_OWNED`.
+   *
    * @public
    */
   EncryptionScope?: EncryptionScope | undefined;
 }
 
 /**
- * <p>Specifies configuration for propagating resource tags from source log groups to centralized destination log groups. The service uses a customer-managed IAM role in the destination account to add, update, and remove tags on destination log groups.</p>
+ * Specifies configuration for propagating resource tags from source log groups to centralized destination log groups. The service uses a
+ * customer-managed IAM role in the destination account to add, update, and remove tags on destination log groups.
+ *
  * @public
  */
 export interface TagPropagationConfiguration {
   /**
-   * <p>The ARN of a customer-managed IAM role in the destination account. The service assumes this role to propagate tags to destination log groups. You must have <code>iam:PassRole</code> permission on this role.</p>
+   * The ARN of a customer-managed IAM role in the destination account. The service assumes this role to propagate tags to destination log
+   * groups. You must have `iam:PassRole` permission on this role.
+   *
    * @public
    */
   DestinationRoleArn: string | undefined;
 
   /**
-   * <p>The strategy for resolving conflicts when a tag key exists on both the source and destination log groups. If not specified, defaults to <code>UPDATE_SYNC</code>.</p> <ul> <li> <p> <code>ADD_ONLY</code> – Only adds new tags from the source without modifying existing destination tags.</p> </li> <li> <p> <code>UPDATE_SYNC</code> – Adds new tags and updates existing tags from the source. Does not remove destination tags that are absent from the source.</p> </li> <li> <p> <code>IN_SYNC</code> – Keeps destination tags fully synchronized with source tags, including removing destination tags that do not exist on the source.</p> </li> </ul>
+   * The strategy for resolving conflicts when a tag key exists on both the source and destination log groups. If not specified, defaults to
+   * `UPDATE_SYNC`.
+   *
+   * - `ADD_ONLY` – Only adds new tags from the source without modifying existing destination tags.
+   * - `UPDATE_SYNC` – Adds new tags and updates existing tags from the source. Does not remove destination tags that are absent from the
+   *   source.
+   * - `IN_SYNC` – Keeps destination tags fully synchronized with source tags, including removing destination tags that do not exist on the
+   *   source.
+   *
    * @public
    */
   TagConflictResolutionStrategy?: TagConflictResolutionStrategy | undefined;
 }
 
 /**
- * <p>Configuration for centralization destination log groups, including encryption and backup settings.</p>
+ * Configuration for centralization destination log groups, including encryption and backup settings.
+ *
  * @public
  */
 export interface DestinationLogsConfiguration {
   /**
-   * <p>The encryption configuration for centralization destination log groups.</p>
+   * The encryption configuration for centralization destination log groups.
+   *
    * @public
    */
   LogsEncryptionConfiguration?: LogsEncryptionConfiguration | undefined;
 
   /**
-   * <p>Configuration defining the backup region and an optional KMS key for the backup destination.</p>
+   * Configuration defining the backup region and an optional KMS key for the backup destination.
+   *
    * @public
    */
   BackupConfiguration?: LogsBackupConfiguration | undefined;
 
   /**
-   * <p>Configuration that specifies a naming pattern for destination log groups created during centralization. The pattern supports static text and dynamic variables that are replaced with source attributes when log groups are created.</p>
+   * Configuration that specifies a naming pattern for destination log groups created during centralization. The pattern supports static
+   * text and dynamic variables that are replaced with source attributes when log groups are created.
+   *
    * @public
    */
   LogGroupNameConfiguration?: LogGroupNameConfiguration | undefined;
 
   /**
-   * <p>Specifies the tag propagation configuration for this centralization rule. When present, <code>LogGroupNameConfiguration</code> must use a <code>LogGroupNamePattern</code> that contains <code>$\{source.logGroup\}</code>, <code>$\{source.accountId\}</code>, and <code>$\{source.region\}</code>.</p>
+   * Specifies the tag propagation configuration for this centralization rule. When present, `LogGroupNameConfiguration` must use a
+   * `LogGroupNamePattern` that contains `$\{source.logGroup\}`, `$\{source.accountId\}`, and `$\{source.region\}`.
+   *
    * @public
    */
   TagPropagationConfiguration?: TagPropagationConfiguration | undefined;
 
   /**
-   * <p>Specifies whether this centralization rule enables deletion protection on the destination log groups that it creates. If you don't specify this setting, the rule doesn't enable deletion protection on the log groups that it creates. If you specify a backup Region in <code>BackupConfiguration</code>, the setting also applies to the log groups that the rule creates in the backup Region.</p> <p>When you set this to <code>ENABLED</code>, the rule enables deletion protection only on log groups that it creates after you enable the setting. It does not add deletion protection to log groups the rule created before you enabled the setting.</p> <p>If you remove this setting from the rule or delete the rule, deletion protection stays enabled on log groups that already have it. To delete one of these log groups, first disable deletion protection on the log group in the destination account.</p>
+   * Specifies whether this centralization rule enables deletion protection on the destination log groups that it creates. If you don't
+   * specify this setting, the rule doesn't enable deletion protection on the log groups that it creates. If you specify a backup Region in
+   * `BackupConfiguration`, the setting also applies to the log groups that the rule creates in the backup Region.
+   *
+   * When you set this to `ENABLED`, the rule enables deletion protection only on log groups that it creates after you enable the setting.
+   * It does not add deletion protection to log groups the rule created before you enabled the setting.
+   *
+   * If you remove this setting from the rule or delete the rule, deletion protection stays enabled on log groups that already have it. To
+   * delete one of these log groups, first disable deletion protection on the log group in the destination account.
+   *
    * @public
    */
   LogGroupDeletionProtection?: DeletionProtection | undefined;
 }
 
 /**
- * <p>Configuration for backing up centralized metrics data to a secondary region.</p>
+ * Configuration for backing up centralized metrics data to a secondary region.
+ *
  * @public
  */
 export interface MetricsBackupConfiguration {
   /**
-   * <p>Metrics specific backup destination region within the primary destination account to which metrics data should be centralized.</p>
+   * Metrics specific backup destination region within the primary destination account to which metrics data should be centralized.
+   *
    * @public
    */
   Region: string | undefined;
 }
 
 /**
- * <p>Configuration for centralization destination metrics, including backup settings.</p>
+ * Configuration for centralization destination metrics, including backup settings.
+ *
  * @public
  */
 export interface DestinationMetricsConfiguration {
   /**
-   * <p>Configuration defining the backup region for the metrics backup destination.</p>
+   * Configuration defining the backup region for the metrics backup destination.
+   *
    * @public
    */
   BackupConfiguration?: MetricsBackupConfiguration | undefined;
 }
 
 /**
- * <p>Configuration for backing up centralized profiles data to a secondary Region.</p>
+ * Configuration for backing up centralized profiles data to a secondary Region.
+ *
  * @public
  */
 export interface ProfilesBackupConfiguration {
   /**
-   * <p>The backup Region for profiles, within the primary destination account, to which the service centralizes profiles data.</p>
+   * The backup Region for profiles, within the primary destination account, to which the service centralizes profiles data.
+   *
    * @public
    */
   Region: string | undefined;
 }
 
 /**
- * <p>Configuration for centralization destination profiles, including backup settings.</p>
+ * Configuration for centralization destination profiles, including backup settings.
+ *
  * @public
  */
 export interface DestinationProfilesConfiguration {
   /**
-   * <p>Configuration that defines the backup Region for the profiles backup destination.</p>
+   * Configuration that defines the backup Region for the profiles backup destination.
+   *
    * @public
    */
   BackupConfiguration?: ProfilesBackupConfiguration | undefined;
 }
 
 /**
- * <p>Configuration specifying the primary destination for centralized telemetry data.</p>
+ * Configuration specifying the primary destination for centralized telemetry data.
+ *
  * @public
  */
 export interface CentralizationRuleDestination {
   /**
-   * <p>The primary destination region to which telemetry data should be centralized.</p>
+   * The primary destination region to which telemetry data should be centralized.
+   *
    * @public
    */
   Region: string | undefined;
 
   /**
-   * <p>The destination account (within the organization) to which the telemetry data should be centralized.</p>
+   * The destination account (within the organization) to which the telemetry data should be centralized.
+   *
    * @public
    */
   Account?: string | undefined;
 
   /**
-   * <p>Log specific configuration for centralization destination log groups.</p>
+   * Log specific configuration for centralization destination log groups.
+   *
    * @public
    */
   DestinationLogsConfiguration?: DestinationLogsConfiguration | undefined;
 
   /**
-   * <p>Metric specific configuration for centralization destination metrics.</p>
+   * Metric specific configuration for centralization destination metrics.
+   *
    * @public
    */
   DestinationMetricsConfiguration?: DestinationMetricsConfiguration | undefined;
 
   /**
-   * <p>Profile-specific configuration for centralization destination profiles.</p>
+   * Profile-specific configuration for centralization destination profiles.
+   *
    * @public
    */
   DestinationProfilesConfiguration?: DestinationProfilesConfiguration | undefined;
 }
 
 /**
- * <p>Configuration that enables centralization of the context graph for the selected sources. Including this configuration in a rule's source opts the rule into centralizing the context graph for the selected sources.</p>
+ * Configuration that enables centralization of the context graph for the selected sources. Including this configuration in a rule's
+ * source opts the rule into centralizing the context graph for the selected sources.
+ *
  * @public
  */
 export interface SourceContextGraphConfiguration {}
 
 /**
- * <p>Configuration for selecting and handling source log groups for centralization.</p>
+ * Configuration for selecting and handling source log groups for centralization.
+ *
  * @public
  */
 export interface SourceLogsConfiguration {
   /**
-   * <p>The selection criteria that specifies which source log groups to centralize. The selection criteria uses the same format as OAM link filters.</p>
+   * The selection criteria that specifies which source log groups to centralize. The selection criteria uses the same format as OAM link
+   * filters.
+   *
    * @public
    */
   LogGroupSelectionCriteria?: string | undefined;
 
   /**
-   * <p>The selection criteria that specifies which data sources to centralize. The selection criteria uses the same filter expression format as <code>LogGroupSelectionCriteria</code>, but operates on <code>DataSourceName</code> and <code>DataSourceType</code> operands. When both <code>LogGroupSelectionCriteria</code> and <code>DataSourceSelectionCriteria</code> are specified, a log event must match both criteria to be centralized.</p>
+   * The selection criteria that specifies which data sources to centralize. The selection criteria uses the same filter expression format
+   * as `LogGroupSelectionCriteria`, but operates on `DataSourceName` and `DataSourceType` operands. When both `LogGroupSelectionCriteria`
+   * and `DataSourceSelectionCriteria` are specified, a log event must match both criteria to be centralized.
+   *
    * @public
    */
   DataSourceSelectionCriteria?: string | undefined;
 
   /**
-   * <p>A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.</p>
+   * A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will
+   * consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
+   *
    * @public
    */
   EncryptedLogGroupStrategy: EncryptedLogGroupStrategy | undefined;
 
   /**
-   * <p>Specifies whether this centralization rule centralizes log events with data protection applied. If you don't specify this setting, or you set it to <code>DISABLED</code>, the rule centralizes the original log events, including any sensitive data that a data protection policy on the source log group masks.</p> <p>When you set this to <code>ENABLED</code>, the rule centralizes the same masked data that anyone in the source account without the <code>logs:Unmask</code> permission sees. The rule doesn't copy the original values to the destination, so you can't unmask them in the destination account. The rule centralizes log events from source log groups that don't have a data protection policy without changes.</p> <p>The setting applies only to log events that the rule centralizes after you enable it. It doesn't change log events that the rule already centralized.</p>
+   * Specifies whether this centralization rule centralizes log events with data protection applied. If you don't specify this setting, or
+   * you set it to `DISABLED`, the rule centralizes the original log events, including any sensitive data that a data protection policy on
+   * the source log group masks.
+   *
+   * When you set this to `ENABLED`, the rule centralizes the same masked data that anyone in the source account without the `logs:Unmask`
+   * permission sees. The rule doesn't copy the original values to the destination, so you can't unmask them in the destination account. The
+   * rule centralizes log events from source log groups that don't have a data protection policy without changes.
+   *
+   * The setting applies only to log events that the rule centralizes after you enable it. It doesn't change log events that the rule
+   * already centralized.
+   *
    * @public
    */
   CentralizeWithDataProtection?: CentralizeWithDataProtection | undefined;
 }
 
 /**
- * <p>Configuration for selecting source metrics for centralization.</p>
+ * Configuration for selecting source metrics for centralization.
+ *
  * @public
  */
 export interface SourceMetricsConfiguration {
   /**
-   * <p>The filter expression that selects which source metrics to centralize. Currently, only <code>*</code> (all metrics) is supported. Other values return a validation error.</p>
+   * The filter expression that selects which source metrics to centralize. Currently, only `*` (all metrics) is supported. Other values
+   * return a validation error.
+   *
    * @public
    */
   MetricsSelectionCriteria?: string | undefined;
 }
 
 /**
- * <p>Configuration for selecting source profiles for centralization.</p>
+ * Configuration for selecting source profiles for centralization.
+ *
  * @public
  */
 export interface SourceProfilesConfiguration {
   /**
-   * <p>The filter expression that selects which source profiles to centralize.</p>
+   * The filter expression that selects which source profiles to centralize.
+   *
    * @public
    */
   ProfilesSelectionCriteria?: string | undefined;
 }
 
 /**
- * <p>Configuration specifying the source of telemetry data to be centralized.</p>
+ * Configuration specifying the source of telemetry data to be centralized.
+ *
  * @public
  */
 export interface CentralizationRuleSource {
   /**
-   * <p>The list of source regions from which telemetry data should be centralized.</p>
+   * The list of source regions from which telemetry data should be centralized.
+   *
    * @public
    */
   Regions: string[] | undefined;
 
   /**
-   * <p>The organizational scope from which telemetry data should be centralized, specified using organization id, accounts or organizational unit ids.</p>
+   * The organizational scope from which telemetry data should be centralized, specified using organization id, accounts or organizational
+   * unit ids.
+   *
    * @public
    */
   Scope?: string | undefined;
 
   /**
-   * <p>Log specific configuration for centralization source log groups.</p>
+   * Log specific configuration for centralization source log groups.
+   *
    * @public
    */
   SourceLogsConfiguration?: SourceLogsConfiguration | undefined;
 
   /**
-   * <p>Metric specific configuration for centralization source metrics.</p>
+   * Metric specific configuration for centralization source metrics.
+   *
    * @public
    */
   SourceMetricsConfiguration?: SourceMetricsConfiguration | undefined;
 
   /**
-   * <p>Profile-specific configuration for centralization source profiles.</p>
+   * Profile-specific configuration for centralization source profiles.
+   *
    * @public
    */
   SourceProfilesConfiguration?: SourceProfilesConfiguration | undefined;
 
   /**
-   * <p>Configuration that enables centralization of the context graph for the selected sources. Including this configuration in a rule's source opts the rule into centralizing the context graph for the selected sources.</p>
+   * Configuration that enables centralization of the context graph for the selected sources. Including this configuration in a rule's
+   * source opts the rule into centralizing the context graph for the selected sources.
+   *
    * @public
    */
   SourceContextGraphConfiguration?: SourceContextGraphConfiguration | undefined;
 }
 
 /**
- * <p>Defines how telemetry data should be centralized across an Amazon Web Services Organization, including source and destination configurations.</p>
+ * Defines how telemetry data should be centralized across an Amazon Web Services Organization, including source and destination
+ * configurations.
+ *
  * @public
  */
 export interface CentralizationRule {
   /**
-   * <p>Configuration determining the source of the telemetry data to be centralized.</p>
+   * Configuration determining the source of the telemetry data to be centralized.
+   *
    * @public
    */
   Source: CentralizationRuleSource | undefined;
 
   /**
-   * <p>Configuration determining where the telemetry data should be centralized, backed up, as well as encryption configuration for the primary and backup destinations.</p>
+   * Configuration determining where the telemetry data should be centralized, backed up, as well as encryption configuration for the
+   * primary and backup destinations.
+   *
    * @public
    */
   Destination: CentralizationRuleDestination | undefined;
 }
 
 /**
- * <p>A summary of a centralization rule's key properties and status.</p>
+ * A summary of a centralization rule's key properties and status.
+ *
  * @public
  */
 export interface CentralizationRuleSummary {
   /**
-   * <p>The name of the organization centralization rule.</p>
+   * The name of the organization centralization rule.
+   *
    * @public
    */
   RuleName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the organization centralization rule.</p>
+   * The Amazon Resource Name (ARN) of the organization centralization rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services Account that created the organization centralization rule.</p>
+   * The Amazon Web Services Account that created the organization centralization rule.
+   *
    * @public
    */
   CreatorAccountId?: string | undefined;
 
   /**
-   * <p>The timestamp when the organization centralization rule was created.</p>
+   * The timestamp when the organization centralization rule was created.
+   *
    * @public
    */
   CreatedTimeStamp?: number | undefined;
 
   /**
-   * <p>The Amazon Web Services region where the organization centralization rule was created.</p>
+   * The Amazon Web Services region where the organization centralization rule was created.
+   *
    * @public
    */
   CreatedRegion?: string | undefined;
 
   /**
-   * <p>The timestamp when the organization centralization rule was last updated.</p>
+   * The timestamp when the organization centralization rule was last updated.
+   *
    * @public
    */
   LastUpdateTimeStamp?: number | undefined;
 
   /**
-   * <p>The health status of the organization centralization rule.</p>
+   * The health status of the organization centralization rule.
+   *
    * @public
    */
   RuleHealth?: RuleHealth | undefined;
 
   /**
-   * <p>The reason why an organization centralization rule is marked UNHEALTHY.</p>
+   * The reason why an organization centralization rule is marked UNHEALTHY.
+   *
    * @public
    */
   FailureReason?: CentralizationFailureReason | undefined;
 
   /**
-   * <p>The health status of tag propagation for this rule. This status is independent of the overall <code>RuleHealth</code> for log delivery. Returns <code>Healthy</code> when the most recent tag-propagation attempt succeeded, or <code>Unhealthy</code> when the most recent attempt failed.</p>
+   * The health status of tag propagation for this rule. This status is independent of the overall `RuleHealth` for log delivery. Returns
+   * `Healthy` when the most recent tag-propagation attempt succeeded, or `Unhealthy` when the most recent attempt failed.
+   *
    * @public
    */
   TagPropagationStatus?: TagPropagationStatus | undefined;
 
   /**
-   * <p>The reason tag propagation is unhealthy for this rule. Only present when <code>TagPropagationStatus</code> is <code>Unhealthy</code>.</p>
+   * The reason tag propagation is unhealthy for this rule. Only present when `TagPropagationStatus` is `Unhealthy`.
+   *
    * @public
    */
   TagPropagationFailureReason?: TagPropagationFailureReason | undefined;
 
   /**
-   * <p>The status of context graph centralization for this rule. Returns <code>Provisioning</code> while the context graph is being set up, <code>Healthy</code> once it is active, or <code>Unhealthy</code> if provisioning failed. This status is independent of the overall <code>RuleHealth</code> for log delivery.</p>
+   * The status of context graph centralization for this rule. Returns `Provisioning` while the context graph is being set up, `Healthy`
+   * once it is active, or `Unhealthy` if provisioning failed. This status is independent of the overall `RuleHealth` for log delivery.
+   *
    * @public
    */
   ContextGraphStatus?: ContextGraphStatus | undefined;
 
   /**
-   * <p>The primary destination account of the organization centralization rule.</p>
+   * The primary destination account of the organization centralization rule.
+   *
    * @public
    */
   DestinationAccountId?: string | undefined;
 
   /**
-   * <p>The primary destination region of the organization centralization rule.</p>
+   * The primary destination region of the organization centralization rule.
+   *
    * @public
    */
   DestinationRegion?: string | undefined;
 }
 
 /**
- * <p> Parameters specific to Amazon Web Services CloudTrail telemetry configuration. </p>
+ * Parameters specific to Amazon Web Services CloudTrail telemetry configuration.
+ *
  * @public
  */
 export interface CloudtrailParameters {
   /**
-   * <p> The advanced event selectors to use for filtering Amazon Web Services CloudTrail events. </p>
+   * The advanced event selectors to use for filtering Amazon Web Services CloudTrail events.
+   *
    * @public
    */
   AdvancedEventSelectors: AdvancedEventSelector[] | undefined;
 }
 
 /**
- * <p> Condition that matches based on WAF rule labels, with label names limited to 1024 characters. </p>
+ * Condition that matches based on WAF rule labels, with label names limited to 1024 characters.
+ *
  * @public
  */
 export interface LabelNameCondition {
   /**
-   * <p> The label name to match, supporting alphanumeric characters, underscores, hyphens, colons, and periods. </p>
+   * The label name to match, supporting alphanumeric characters, underscores, hyphens, colons, and periods.
+   *
    * @public
    */
   LabelName?: string | undefined;
 }
 
 /**
- * <p> A single condition that can match based on WAF rule action or label name. </p>
+ * A single condition that can match based on WAF rule action or label name.
+ *
  * @public
  */
 export interface Condition {
   /**
-   * <p> Matches log records based on the WAF rule action taken (ALLOW, BLOCK, COUNT, etc.). </p>
+   * Matches log records based on the WAF rule action taken (ALLOW, BLOCK, COUNT, etc.).
+   *
    * @public
    */
   ActionCondition?: ActionCondition | undefined;
 
   /**
-   * <p> Matches log records based on WAF rule labels applied to the request. </p>
+   * Matches log records based on WAF rule labels applied to the request.
+   *
    * @public
    */
   LabelNameCondition?: LabelNameCondition | undefined;
 }
 
 /**
- * <p>Information about a data source associated with the telemetry pipeline. For CloudWatch Logs sources, this includes both a name and type extracted from the log event metadata. For third-party sources (such as S3), this includes only a name, with the type field left empty.</p>
+ * Information about a data source associated with the telemetry pipeline. For CloudWatch Logs sources, this includes both a name and type
+ * extracted from the log event metadata. For third-party sources (such as S3), this includes only a name, with the type field left empty.
+ *
  * @public
  */
 export interface DataSource {
   /**
-   * <p>The name of the data source. For CloudWatch Logs sources, this corresponds to the <code>data_source_name</code> from the log event metadata. For third-party sources, this is either the configured <code>data_source_name</code> or defaults to the plugin name if not specified.</p>
+   * The name of the data source. For CloudWatch Logs sources, this corresponds to the `data_source_name` from the log event metadata. For
+   * third-party sources, this is either the configured `data_source_name` or defaults to the plugin name if not specified.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The type of the data source. For CloudWatch Logs sources, this corresponds to the <code>data_source_type</code> from the log event metadata. For third-party sources, this field is empty.</p>
+   * The type of the data source. For CloudWatch Logs sources, this corresponds to the `data_source_type` from the log event metadata. For
+   * third-party sources, this field is empty.
+   *
    * @public
    */
   Type?: string | undefined;
 }
 
 /**
- * <p>A list of source plugin types used in the pipeline configuration (such as <code>cloudwatch_logs</code> or <code>s3</code>). Currently supports a single source per pipeline, but is structured as a list to accommodate multiple pipelines in the configuration.</p>
+ * A list of source plugin types used in the pipeline configuration (such as `cloudwatch_logs` or `s3`). Currently supports a single
+ * source per pipeline, but is structured as a list to accommodate multiple pipelines in the configuration.
+ *
  * @public
  */
 export interface Source {
   /**
-   * <p>The plugin name of the source, such as <code>cloudwatch_logs</code> or <code>s3</code>.</p>
+   * The plugin name of the source, such as `cloudwatch_logs` or `s3`.
+   *
    * @public
    */
   Type?: string | undefined;
 }
 
 /**
- * <p>Provides a summary of pipeline configuration components including sources, processors, and destinations.</p>
+ * Provides a summary of pipeline configuration components including sources, processors, and destinations.
+ *
  * @public
  */
 export interface ConfigurationSummary {
   /**
-   * <p>The list of data sources configured in the pipeline.</p>
+   * The list of data sources configured in the pipeline.
+   *
    * @public
    */
   Sources?: Source[] | undefined;
 
   /**
-   * <p>The list of data sources that provide telemetry data to the pipeline.</p>
+   * The list of data sources that provide telemetry data to the pipeline.
+   *
    * @public
    */
   DataSources?: DataSource[] | undefined;
 
   /**
-   * <p>The list of processors configured in the pipeline for data transformation.</p>
+   * The list of processors configured in the pipeline for data transformation.
+   *
    * @public
    */
   Processors?: string[] | undefined;
 
   /**
-   * <p>The total number of processors configured in the pipeline.</p>
+   * The total number of processors configured in the pipeline.
+   *
    * @public
    */
   ProcessorCount?: number | undefined;
 
   /**
-   * <p>The list of destinations where processed data is sent.</p>
+   * The list of destinations where processed data is sent.
+   *
    * @public
    */
   Sinks?: string[] | undefined;
 }
 
 /**
- * <p>The configuration for connecting to a third-party cloud provider. Specify one provider.</p>
+ * The configuration for connecting to a third-party cloud provider. Specify one provider.
+ *
  * @public
  */
 export type ConnectorConfiguration =
@@ -1485,7 +1777,8 @@ export type ConnectorConfiguration =
  */
 export namespace ConnectorConfiguration {
   /**
-   * <p>The configuration of a connector to Microsoft Azure.</p>
+   * The configuration of a connector to Microsoft Azure.
+   *
    * @public
    */
   export interface AzureMember {
@@ -1512,49 +1805,58 @@ export namespace ConnectorConfiguration {
 }
 
 /**
- * <p>A connector to a third-party cloud provider.</p>
+ * A connector to a third-party cloud provider.
+ *
  * @public
  */
 export interface Connector {
   /**
-   * <p>The Amazon Resource Name (ARN) of the connector.</p>
+   * The Amazon Resource Name (ARN) of the connector.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The cloud provider that the connector connects to.</p>
+   * The cloud provider that the connector connects to.
+   *
    * @public
    */
   Provider: ConnectorProvider | undefined;
 
   /**
-   * <p>The configuration for connecting to the third-party cloud provider.</p>
+   * The configuration for connecting to the third-party cloud provider.
+   *
    * @public
    */
   ConnectorConfiguration: ConnectorConfiguration | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that CloudWatch assumes to obtain credentials for the third-party cloud provider.</p>
+   * The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that CloudWatch assumes to obtain
+   * credentials for the third-party cloud provider.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>The name of the connector.</p>
+   * The name of the connector.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The time when the connector was created, in milliseconds since the Unix epoch.</p>
+   * The time when the connector was created, in milliseconds since the Unix epoch.
+   *
    * @public
    */
   CreatedTimeStamp?: number | undefined;
 }
 
 /**
- * <p>What to list in a cloud provider. Specify one provider.</p>
+ * What to list in a cloud provider. Specify one provider.
+ *
  * @public
  */
 export type ConnectorQuery =
@@ -1566,7 +1868,8 @@ export type ConnectorQuery =
  */
 export namespace ConnectorQuery {
   /**
-   * <p>The type of Azure resource to list.</p>
+   * The type of Azure resource to list.
+   *
    * @public
    */
   export interface AzureMember {
@@ -1593,7 +1896,8 @@ export namespace ConnectorQuery {
 }
 
 /**
- * <p>The results of a query. The populated member matches the member of the query.</p>
+ * The results of a query. The populated member matches the member of the query.
+ *
  * @public
  */
 export type ConnectorQueryResults =
@@ -1605,7 +1909,8 @@ export type ConnectorQueryResults =
  */
 export namespace ConnectorQueryResults {
   /**
-   * <p>The results of an Azure discovery query.</p>
+   * The results of an Azure discovery query.
+   *
    * @public
    */
   export interface AzureMember {
@@ -1632,30 +1937,35 @@ export namespace ConnectorQueryResults {
 }
 
 /**
- * <p>Summary information about a connector.</p>
+ * Summary information about a connector.
+ *
  * @public
  */
 export interface ConnectorSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the connector.</p>
+   * The Amazon Resource Name (ARN) of the connector.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The cloud provider that the connector connects to.</p>
+   * The cloud provider that the connector connects to.
+   *
    * @public
    */
   Provider: ConnectorProvider | undefined;
 
   /**
-   * <p>The name of the connector.</p>
+   * The name of the connector.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The time when the connector was created, in milliseconds since the Unix epoch.</p>
+   * The time when the connector was created, in milliseconds since the Unix epoch.
+   *
    * @public
    */
   CreatedTimeStamp?: number | undefined;
@@ -1666,19 +1976,23 @@ export interface ConnectorSummary {
  */
 export interface CreateCentralizationRuleForOrganizationInput {
   /**
-   * <p>A unique name for the organization-wide centralization rule being created.</p>
+   * A unique name for the organization-wide centralization rule being created.
+   *
    * @public
    */
   RuleName: string | undefined;
 
   /**
-   * <p>The configuration details for the organization-wide centralization rule, including the source configuration and the destination configuration to centralize telemetry data across the organization.</p>
+   * The configuration details for the organization-wide centralization rule, including the source configuration and the destination
+   * configuration to centralize telemetry data across the organization.
+   *
    * @public
    */
   Rule: CentralizationRule | undefined;
 
   /**
-   * <p>The key-value pairs to associate with the organization telemetry rule resource for categorization and management purposes.</p>
+   * The key-value pairs to associate with the organization telemetry rule resource for categorization and management purposes.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -1689,31 +2003,36 @@ export interface CreateCentralizationRuleForOrganizationInput {
  */
 export interface CreateCentralizationRuleForOrganizationOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the created organization centralization rule.</p>
+   * The Amazon Resource Name (ARN) of the created organization centralization rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
 }
 
 /**
- * <p>Represents a detailed validation error with message, reason, and field mapping for comprehensive error reporting.</p>
+ * Represents a detailed validation error with message, reason, and field mapping for comprehensive error reporting.
+ *
  * @public
  */
 export interface ValidationError {
   /**
-   * <p>The error message describing the validation issue.</p>
+   * The error message describing the validation issue.
+   *
    * @public
    */
   Message?: string | undefined;
 
   /**
-   * <p>The reason code or category for the validation error.</p>
+   * The reason code or category for the validation error.
+   *
    * @public
    */
   Reason?: string | undefined;
 
   /**
-   * <p>A mapping of field names to specific validation issues within the configuration.</p>
+   * A mapping of field names to specific validation issues within the configuration.
+   *
    * @public
    */
   FieldMap?: Record<string, string> | undefined;
@@ -1724,31 +2043,45 @@ export interface ValidationError {
  */
 export interface CreateConnectorInput {
   /**
-   * <p>The configuration for connecting to the third-party cloud provider.</p>
+   * The configuration for connecting to the third-party cloud provider.
+   *
    * @public
    */
   ConnectorConfiguration: ConnectorConfiguration | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that CloudWatch assumes to get credentials for the third-party cloud provider. The role must trust the Amazon CloudWatch Observability Admin service principal, <code>observabilityadmin.amazonaws.com</code>. The role must also allow <code>sts:GetWebIdentityToken</code> for the provider's token exchange audience.</p>
+   * The Amazon Resource Name (ARN) of the Amazon Web Services Identity and Access Management (IAM) role that CloudWatch assumes to get
+   * credentials for the third-party cloud provider. The role must trust the Amazon CloudWatch Observability Admin service principal,
+   * `observabilityadmin.amazonaws.com`. The role must also allow `sts:GetWebIdentityToken` for the provider's token exchange audience.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>The name of the connector. The name must be unique in the account and Region (case-sensitive). If another connector already uses the name, the request fails with a <code>ConflictException</code>.</p> <p>The name can contain letters, digits, hyphens (-), underscores (_) and periods (.), and must start with a letter.</p>
+   * The name of the connector. The name must be unique in the account and Region (case-sensitive). If another connector already uses the
+   * name, the request fails with a `ConflictException`.
+   *
+   * The name can contain letters, digits, hyphens (-), underscores (_) and periods (.), and must start with a letter.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The tags that you want to apply to the connector.</p>
+   * The tags that you want to apply to the connector.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same parameters, the service returns the connector from the first request without an error. If you use the same token with different parameters, including different tags, the service returns a <code>ValidationException</code>. This operation is idempotent when you use the same token and parameters.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web
+   * Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same parameters,
+   * the service returns the connector from the first request without an error. If you use the same token with different parameters,
+   * including different tags, the service returns a `ValidationException`. This operation is idempotent when you use the same token and
+   * parameters.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -1759,7 +2092,8 @@ export interface CreateConnectorInput {
  */
 export interface CreateConnectorOutput {
   /**
-   * <p>The connector that this request created.</p>
+   * The connector that this request created.
+   *
    * @public
    */
   Connector: Connector | undefined;
@@ -1770,13 +2104,16 @@ export interface CreateConnectorOutput {
  */
 export interface CreateDatasetIntegrationInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role that grants Amazon CloudWatch permission to access the resources needed for the dataset integration.</p>
+   * The Amazon Resource Name (ARN) of the IAM role that grants Amazon CloudWatch permission to access the resources needed for the dataset
+   * integration.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>The key-value pairs to associate with the dataset integration resource for categorization and management purposes.</p>
+   * The key-value pairs to associate with the dataset integration resource for categorization and management purposes.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -1787,43 +2124,50 @@ export interface CreateDatasetIntegrationInput {
  */
 export interface CreateDatasetIntegrationOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the created dataset integration.</p>
+   * The Amazon Resource Name (ARN) of the created dataset integration.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role associated with the dataset integration.</p>
+   * The Amazon Resource Name (ARN) of the IAM role associated with the dataset integration.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>The timestamp when the dataset integration was created.</p>
+   * The timestamp when the dataset integration was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the dataset integration was last updated.</p>
+   * The timestamp when the dataset integration was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 }
 
 /**
- * <p>Defines the encryption configuration for S3 Table integrations, including the encryption algorithm and KMS key settings.</p>
+ * Defines the encryption configuration for S3 Table integrations, including the encryption algorithm and KMS key settings.
+ *
  * @public
  */
 export interface Encryption {
   /**
-   * <p>The server-side encryption algorithm used for encrypting data in the S3 Table integration.</p>
+   * The server-side encryption algorithm used for encrypting data in the S3 Table integration.
+   *
    * @public
    */
   SseAlgorithm: SSEAlgorithm | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the KMS key used for encryption when using customer-managed keys.</p>
+   * The Amazon Resource Name (ARN) of the KMS key used for encryption when using customer-managed keys.
+   *
    * @public
    */
   KmsKeyArn?: string | undefined;
@@ -1834,19 +2178,22 @@ export interface Encryption {
  */
 export interface CreateS3TableIntegrationInput {
   /**
-   * <p>The encryption configuration for the S3 Table integration, including the encryption algorithm and KMS key settings.</p>
+   * The encryption configuration for the S3 Table integration, including the encryption algorithm and KMS key settings.
+   *
    * @public
    */
   Encryption: Encryption | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role that grants permissions for the S3 Table integration to access necessary resources.</p>
+   * The Amazon Resource Name (ARN) of the IAM role that grants permissions for the S3 Table integration to access necessary resources.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>The key-value pairs to associate with the S3 Table integration resource for categorization and management purposes.</p>
+   * The key-value pairs to associate with the S3 Table integration resource for categorization and management purposes.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -1857,19 +2204,40 @@ export interface CreateS3TableIntegrationInput {
  */
 export interface CreateS3TableIntegrationOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the created S3 Table integration.</p>
+   * The Amazon Resource Name (ARN) of the created S3 Table integration.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>Defines the configuration for a pipeline, including how data flows from sources through processors to destinations. The configuration is specified in YAML format and must include a valid pipeline definition with required source and sink components. This pipeline enables end-to-end telemetry data collection, transformation, and delivery while supporting optional processing steps and extensions for enhanced functionality.</p> <p>The primary pipeline configuration section are:</p> <ul> <li> <p> <b>Source:</b> Defines where log data originates from (S3 buckets, CloudWatch Logs, third-party APIs). Each pipeline must have exactly one source.</p> </li> <li> <p> <b>Processors (optional):</b> Transform, parse, and enrich log data as it flows through the pipeline. Processors are applied sequentially in the order they are defined.</p> </li> <li> <p> <b>Sink:</b> Defines the destination where processed log data is sent. Each pipeline must have exactly one sink.</p> </li> <li> <p> <b>Extensions (optional):</b> Provide additional functionality such as Amazon Web Services Secrets Manager integration for credential management.</p> </li> </ul> <p>For more details on each configuration section see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-pipelines.html">CloudWatch pipelines User Guide</a>. Additional comprehensive configuration examples can be found in the <a href="https://docs.aws.amazon.com/cloudwatch/latest/observabilityadmin/API_CreateTelemetryPipeline.html#API_CreateTelemetryPipeline_Examples">CreateTelemetryPipeline API docs</a>.</p>
+ * Defines the configuration for a pipeline, including how data flows from sources through processors to destinations. The configuration
+ * is specified in YAML format and must include a valid pipeline definition with required source and sink components. This pipeline
+ * enables end-to-end telemetry data collection, transformation, and delivery while supporting optional processing steps and extensions
+ * for enhanced functionality.
+ *
+ * The primary pipeline configuration section are:
+ *
+ * - **Source:** Defines where log data originates from (S3 buckets, CloudWatch Logs, third-party APIs). Each pipeline must have exactly
+ *   one source.
+ * - **Processors (optional):** Transform, parse, and enrich log data as it flows through the pipeline. Processors are applied
+ *   sequentially in the order they are defined.
+ * - **Sink:** Defines the destination where processed log data is sent. Each pipeline must have exactly one sink.
+ * - **Extensions (optional):** Provide additional functionality such as Amazon Web Services Secrets Manager integration for credential
+ *   management.
+ *
+ * For more details on each configuration section see [CloudWatch pipelines User
+ * Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-pipelines.html). Additional comprehensive
+ * configuration examples can be found in the [CreateTelemetryPipeline API
+ * docs](https://docs.aws.amazon.com/cloudwatch/latest/observabilityadmin/API_CreateTelemetryPipeline.html#API_CreateTelemetryPipeline_Examples).
+ *
  * @public
  */
 export interface TelemetryPipelineConfiguration {
   /**
-   * <p>The pipeline configuration body that defines the data processing rules and transformations.</p>
+   * The pipeline configuration body that defines the data processing rules and transformations.
+   *
    * @public
    */
   Body: string | undefined;
@@ -1880,19 +2248,24 @@ export interface TelemetryPipelineConfiguration {
  */
 export interface CreateTelemetryPipelineInput {
   /**
-   * <p>The name of the telemetry pipeline to create. The name must be unique within your account.</p>
+   * The name of the telemetry pipeline to create. The name must be unique within your account.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The configuration that defines how the telemetry pipeline processes data, including sources, processors, and destinations. For more information about pipeline components, see the <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/pipeline-components-reference.html">Amazon CloudWatch User Guide</a> </p>
+   * The configuration that defines how the telemetry pipeline processes data, including sources, processors, and destinations. For more
+   * information about pipeline components, see the [Amazon CloudWatch User
+   * Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/pipeline-components-reference.html)
+   *
    * @public
    */
   Configuration: TelemetryPipelineConfiguration | undefined;
 
   /**
-   * <p>The key-value pairs to associate with the telemetry pipeline resource for categorization and management purposes.</p>
+   * The key-value pairs to associate with the telemetry pipeline resource for categorization and management purposes.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -1903,331 +2276,416 @@ export interface CreateTelemetryPipelineInput {
  */
 export interface CreateTelemetryPipelineOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the created telemetry pipeline.</p>
+   * The Amazon Resource Name (ARN) of the created telemetry pipeline.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p> Configuration parameters for ELB load balancer logging, including output format and field delimiter settings. </p>
+ * Configuration parameters for ELB load balancer logging, including output format and field delimiter settings.
+ *
  * @public
  */
 export interface ELBLoadBalancerLoggingParameters {
   /**
-   * <p> The format for ELB access log entries (plain text or JSON format). </p>
+   * The format for ELB access log entries (plain text or JSON format).
+   *
    * @public
    */
   OutputFormat?: OutputFormat | undefined;
 
   /**
-   * <p> The delimiter character used to separate fields in ELB access log entries when using plain text format. </p>
+   * The delimiter character used to separate fields in ELB access log entries when using plain text format.
+   *
    * @public
    */
   FieldDelimiter?: string | undefined;
 }
 
 /**
- * <p>The configuration parameters for log delivery, including <code>logType</code> settings. Applies to resource types that support configurable log delivery, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, Amazon Web Services Config configuration recorders, and Elastic Load Balancing Application Load Balancers.</p>
+ * The configuration parameters for log delivery, including `logType` settings. Applies to resource types that support configurable log
+ * delivery, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall
+ * firewalls, Amazon Web Services Config configuration recorders, and Elastic Load Balancing Application Load Balancers.
+ *
  * @public
  */
 export interface LogDeliveryParameters {
   /**
-   * <p>The types of logs to collect from the resource.</p>
+   * The types of logs to collect from the resource.
+   *
    * @public
    */
   LogTypes?: LogType[] | undefined;
 }
 
 /**
- * <p> Configuration parameters for Amazon MSK cluster monitoring, including enhanced monitoring level settings. </p>
+ * Configuration parameters for Amazon MSK cluster monitoring, including enhanced monitoring level settings.
+ *
  * @public
  */
 export interface MskMonitoringParameters {
   /**
-   * <p> The level of enhanced monitoring for the MSK cluster. </p>
+   * The level of enhanced monitoring for the MSK cluster.
+   *
    * @public
    */
   EnhancedMonitoring?: MskEnhancedMonitoringLevel | undefined;
 }
 
 /**
- * <p> Specifies the tag keys to include in the flow log records for one resource type. The <code>ResourceType</code> field identifies the resource type, and the <code>TagKeys</code> field lists the tag keys whose values are included. </p>
+ * Specifies the tag keys to include in the flow log records for one resource type. The `ResourceType` field identifies the resource type,
+ * and the `TagKeys` field lists the tag keys whose values are included.
+ *
  * @public
  */
 export interface VPCFlowLogTagFieldSpecification {
   /**
-   * <p> Specify the resource type whose tags are included in the flow log records. Each resource type can appear only once. Valid values are the following: </p> <ul> <li> <p> <code>network-interface</code> - Used for <code>$\{interface-tag\}</code> and <code>$\{interface-tag-2\}</code>. </p> </li> <li> <p> <code>instance</code> - Used for <code>$\{instance-tag\}</code> and <code>$\{instance-tag-2\}</code>. </p> </li> <li> <p> <code>auto-scaling-group</code> - Used for <code>$\{asg-tag\}</code> and <code>$\{asg-tag-2\}</code>. </p> </li> </ul>
+   * Specify the resource type whose tags are included in the flow log records. Each resource type can appear only once. Valid values are
+   * the following:
+   *
+   * - `network-interface` - Used for `$\{interface-tag\}` and `$\{interface-tag-2\}`.
+   * - `instance` - Used for `$\{instance-tag\}` and `$\{instance-tag-2\}`.
+   * - `auto-scaling-group` - Used for `$\{asg-tag\}` and `$\{asg-tag-2\}`.
+   *
    * @public
    */
   ResourceType: VPCFlowLogTagFieldResourceType | undefined;
 
   /**
-   * <p> Specify one or two tag keys whose values are included in the flow log records. The first key populates the first tag field of the resource type, for example <code>$\{instance-tag\}</code>. The second key populates the second tag field, for example <code>$\{instance-tag-2\}</code>. </p> <p> The number of keys must equal the number of tag fields for the resource type in <code>LogFormat</code>. You can use the second tag field only together with the first. Each key must be unique within the entry. </p>
+   * Specify one or two tag keys whose values are included in the flow log records. The first key populates the first tag field of the
+   * resource type, for example `$\{instance-tag\}`. The second key populates the second tag field, for example `$\{instance-tag-2\}`.
+   *
+   * The number of keys must equal the number of tag fields for the resource type in `LogFormat`. You can use the second tag field only
+   * together with the first. Each key must be unique within the entry.
+   *
    * @public
    */
   TagKeys: string[] | undefined;
 }
 
 /**
- * <p> Configuration parameters specific to VPC Flow Logs. </p>
+ * Configuration parameters specific to VPC Flow Logs.
+ *
  * @public
  */
 export interface VPCFlowLogParameters {
   /**
-   * <p> The format in which VPC Flow Log entries should be logged. </p>
+   * The format in which VPC Flow Log entries should be logged.
+   *
    * @public
    */
   LogFormat?: string | undefined;
 
   /**
-   * <p> The type of traffic to log (ACCEPT, REJECT, or ALL). </p>
+   * The type of traffic to log (ACCEPT, REJECT, or ALL).
+   *
    * @public
    */
   TrafficType?: string | undefined;
 
   /**
-   * <p> The maximum interval in seconds between the capture of flow log records. </p>
+   * The maximum interval in seconds between the capture of flow log records.
+   *
    * @public
    */
   MaxAggregationInterval?: number | undefined;
 
   /**
-   * <p> The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when <code>LogFormat</code> includes any of the following fields: <code>$\{interface-tag\}</code>, <code>$\{interface-tag-2\}</code>, <code>$\{instance-tag\}</code>, <code>$\{instance-tag-2\}</code>, <code>$\{asg-tag\}</code>, or <code>$\{asg-tag-2\}</code>. </p> <p> Specify one entry for each resource type whose tag fields are used in <code>LogFormat</code>. Don't specify entries for resource types whose tag fields aren't used. </p>
+   * The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when
+   * `LogFormat` includes any of the following fields: `$\{interface-tag\}`, `$\{interface-tag-2\}`, `$\{instance-tag\}`,
+   * `$\{instance-tag-2\}`, `$\{asg-tag\}`, or `$\{asg-tag-2\}`.
+   *
+   * Specify one entry for each resource type whose tag fields are used in `LogFormat`. Don't specify entries for resource types whose tag
+   * fields aren't used.
+   *
    * @public
    */
   TagFieldSpecifications?: VPCFlowLogTagFieldSpecification[] | undefined;
 }
 
 /**
- * <p> A single filter condition that specifies behavior, requirement, and matching conditions for WAF log records. </p>
+ * A single filter condition that specifies behavior, requirement, and matching conditions for WAF log records.
+ *
  * @public
  */
 export interface Filter {
   /**
-   * <p> The action to take for log records matching this filter (KEEP or DROP). </p>
+   * The action to take for log records matching this filter (KEEP or DROP).
+   *
    * @public
    */
   Behavior?: FilterBehavior | undefined;
 
   /**
-   * <p> Whether the log record must meet all conditions (MEETS_ALL) or any condition (MEETS_ANY) to match this filter. </p>
+   * Whether the log record must meet all conditions (MEETS_ALL) or any condition (MEETS_ANY) to match this filter.
+   *
    * @public
    */
   Requirement?: FilterRequirement | undefined;
 
   /**
-   * <p> The list of conditions that determine if a log record matches this filter. </p>
+   * The list of conditions that determine if a log record matches this filter.
+   *
    * @public
    */
   Conditions?: Condition[] | undefined;
 }
 
 /**
- * <p> Configuration that determines which WAF log records to keep or drop based on specified conditions. </p>
+ * Configuration that determines which WAF log records to keep or drop based on specified conditions.
+ *
  * @public
  */
 export interface LoggingFilter {
   /**
-   * <p> A list of filter conditions that determine log record handling behavior. </p>
+   * A list of filter conditions that determine log record handling behavior.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p> The default action (KEEP or DROP) for log records that don't match any filter conditions. </p>
+   * The default action (KEEP or DROP) for log records that don't match any filter conditions.
+   *
    * @public
    */
   DefaultBehavior?: FilterBehavior | undefined;
 }
 
 /**
- * <p> Structure containing a name field limited to 64 characters for header or query parameter identification. </p>
+ * Structure containing a name field limited to 64 characters for header or query parameter identification.
+ *
  * @public
  */
 export interface SingleHeader {
   /**
-   * <p> The name value, limited to 64 characters. </p>
+   * The name value, limited to 64 characters.
+   *
    * @public
    */
   Name?: string | undefined;
 }
 
 /**
- * <p> Specifies a field in the request to redact from WAF logs, such as headers, query parameters, or body content. </p>
+ * Specifies a field in the request to redact from WAF logs, such as headers, query parameters, or body content.
+ *
  * @public
  */
 export interface FieldToMatch {
   /**
-   * <p> Redacts a specific header field by name from WAF logs. </p>
+   * Redacts a specific header field by name from WAF logs.
+   *
    * @public
    */
   SingleHeader?: SingleHeader | undefined;
 
   /**
-   * <p> Redacts the URI path from WAF logs. </p>
+   * Redacts the URI path from WAF logs.
+   *
    * @public
    */
   UriPath?: string | undefined;
 
   /**
-   * <p> Redacts the entire query string from WAF logs. </p>
+   * Redacts the entire query string from WAF logs.
+   *
    * @public
    */
   QueryString?: string | undefined;
 
   /**
-   * <p> Redacts the HTTP method from WAF logs. </p>
+   * Redacts the HTTP method from WAF logs.
+   *
    * @public
    */
   Method?: string | undefined;
 }
 
 /**
- * <p> Configuration parameters for WAF logging, including redacted fields and logging filters. </p>
+ * Configuration parameters for WAF logging, including redacted fields and logging filters.
+ *
  * @public
  */
 export interface WAFLoggingParameters {
   /**
-   * <p> The fields to redact from WAF logs to protect sensitive information. </p>
+   * The fields to redact from WAF logs to protect sensitive information.
+   *
    * @public
    */
   RedactedFields?: FieldToMatch[] | undefined;
 
   /**
-   * <p> A filter configuration that determines which WAF log records to include or exclude. </p>
+   * A filter configuration that determines which WAF log records to include or exclude.
+   *
    * @public
    */
   LoggingFilter?: LoggingFilter | undefined;
 
   /**
-   * <p> The type of WAF logs to collect (currently supports WAF_LOGS). </p>
+   * The type of WAF logs to collect (currently supports WAF_LOGS).
+   *
    * @public
    */
   LogType?: WAFLogType | undefined;
 }
 
 /**
- * <p> Configuration specifying where and how telemetry data should be delivered for Amazon Web Services resources. </p>
+ * Configuration specifying where and how telemetry data should be delivered for Amazon Web Services resources.
+ *
  * @public
  */
 export interface TelemetryDestinationConfiguration {
   /**
-   * <p> The type of destination for the telemetry data (e.g., "Amazon CloudWatch Logs", "S3"). </p>
+   * The type of destination for the telemetry data (e.g., "Amazon CloudWatch Logs", "S3").
+   *
    * @public
    */
   DestinationType?: DestinationType | undefined;
 
   /**
-   * <p> The pattern used to generate the destination path or name, supporting macros like &lt;resourceId&gt; and &lt;accountId&gt;. </p>
+   * The pattern used to generate the destination path or name, supporting macros like &lt;resourceId&gt; and &lt;accountId&gt;.
+   *
    * @public
    */
   DestinationPattern?: string | undefined;
 
   /**
-   * <p> The number of days to retain the telemetry data in the destination. </p>
+   * The number of days to retain the telemetry data in the destination.
+   *
    * @public
    */
   RetentionInDays?: number | undefined;
 
   /**
-   * <p> Configuration parameters specific to VPC Flow Logs when VPC is the resource type. </p>
+   * Configuration parameters specific to VPC Flow Logs when VPC is the resource type.
+   *
    * @public
    */
   VPCFlowLogParameters?: VPCFlowLogParameters | undefined;
 
   /**
-   * <p> Configuration parameters specific to Amazon Web Services CloudTrail when CloudTrail is the source type. </p>
+   * Configuration parameters specific to Amazon Web Services CloudTrail when CloudTrail is the source type.
+   *
    * @public
    */
   CloudtrailParameters?: CloudtrailParameters | undefined;
 
   /**
-   * <p> Configuration parameters specific to ELB load balancer logging when ELB is the resource type. </p>
+   * Configuration parameters specific to ELB load balancer logging when ELB is the resource type.
+   *
    * @public
    */
   ELBLoadBalancerLoggingParameters?: ELBLoadBalancerLoggingParameters | undefined;
 
   /**
-   * <p> Configuration parameters specific to WAF logging when WAF is the resource type. </p>
+   * Configuration parameters specific to WAF logging when WAF is the resource type.
+   *
    * @public
    */
   WAFLoggingParameters?: WAFLoggingParameters | undefined;
 
   /**
-   * <p>The configuration parameters for log delivery when the resource type supports configurable log types, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, Amazon Web Services Config configuration recorders, or Elastic Load Balancing Application Load Balancers.</p>
+   * The configuration parameters for log delivery when the resource type supports configurable log types, such as Amazon Bedrock Knowledge
+   * Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, Amazon Web Services Config
+   * configuration recorders, or Elastic Load Balancing Application Load Balancers.
+   *
    * @public
    */
   LogDeliveryParameters?: LogDeliveryParameters | undefined;
 
   /**
-   * <p> Configuration parameters specific to MSK monitoring when MSK is the resource type. </p>
+   * Configuration parameters specific to MSK monitoring when MSK is the resource type.
+   *
    * @public
    */
   MskMonitoringParameters?: MskMonitoringParameters | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the customer-managed Amazon Web Services KMS key used to encrypt the log groups created during telemetry rule remediation. </p>
+   * The Amazon Resource Name (ARN) of the customer-managed Amazon Web Services KMS key used to encrypt the log groups created during
+   * telemetry rule remediation.
+   *
    * @public
    */
   KmsKeyArn?: string | undefined;
 }
 
 /**
- * <p> Defines how telemetry should be configured for specific Amazon Web Services resources. </p>
+ * Defines how telemetry should be configured for specific Amazon Web Services resources.
+ *
  * @public
  */
 export interface TelemetryRule {
   /**
-   * <p> The type of Amazon Web Services resource to configure telemetry for (for example, <code>AWS::EC2::VPC</code>, <code>AWS::EKS::Cluster</code>, <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code>, <code>AWS::Bedrock::KnowledgeBase</code>, <code>AWS::BedrockAgentCore::PaymentManager</code>, <code>AWS::XRay::TransactionSearchConfig</code>, <code>AWS::CloudWatchOmni</code>, <code>AWS::NetworkFirewall::Firewall</code>, or <code>AWS::Config::ConfigurationRecorder</code>). </p>
+   * The type of Amazon Web Services resource to configure telemetry for (for example, `AWS::EC2::VPC`, `AWS::EKS::Cluster`,
+   * `AWS::ElasticLoadBalancingV2::LoadBalancer`, `AWS::Bedrock::KnowledgeBase`, `AWS::BedrockAgentCore::PaymentManager`,
+   * `AWS::XRay::TransactionSearchConfig`, `AWS::CloudWatchOmni`, `AWS::NetworkFirewall::Firewall`, or
+   * `AWS::Config::ConfigurationRecorder`).
+   *
    * @public
    */
   ResourceType?: ResourceType | undefined;
 
   /**
-   * <p> The type of telemetry to collect (Logs, Metrics, Traces, or Insights). </p>
+   * The type of telemetry to collect (Logs, Metrics, Traces, or Insights).
+   *
    * @public
    */
   TelemetryType: TelemetryType | undefined;
 
   /**
-   * <p> The specific telemetry source types to configure for the resource, such as VPC_FLOW_LOGS or EKS_AUDIT_LOGS. TelemetrySourceTypes must be correlated with the specific resource type. </p>
+   * The specific telemetry source types to configure for the resource, such as VPC_FLOW_LOGS or EKS_AUDIT_LOGS. TelemetrySourceTypes must
+   * be correlated with the specific resource type.
+   *
    * @public
    */
   TelemetrySourceTypes?: TelemetrySourceType[] | undefined;
 
   /**
-   * <p> Configuration specifying where and how the telemetry data should be delivered. </p>
+   * Configuration specifying where and how the telemetry data should be delivered.
+   *
    * @public
    */
   DestinationConfiguration?: TelemetryDestinationConfiguration | undefined;
 
   /**
-   * <p> The organizational scope to which the rule applies, specified using accounts or organizational units. </p>
+   * The organizational scope to which the rule applies, specified using accounts or organizational units.
+   *
    * @public
    */
   Scope?: string | undefined;
 
   /**
-   * <p> Criteria for selecting which resources the rule applies to, such as resource tags. </p>
+   * Criteria for selecting which resources the rule applies to, such as resource tags.
+   *
    * @public
    */
   SelectionCriteria?: string | undefined;
 
   /**
-   * <p> If set to <code>true</code>, Amazon CloudWatch Observability Admin detects and remediates configuration drift in telemetry resources that it manages. For example, if a VPC flow log's format, traffic type, or aggregation interval no longer matches the rule's destination configuration, the flow log is replaced with one that matches. Only Observability Admin-managed resources are updated; customer-created resources are never modified. Currently supported for <code>AWS::EC2::VPC</code> resources (VPC flow logs). </p>
+   * If set to `true`, Amazon CloudWatch Observability Admin detects and remediates configuration drift in telemetry resources that it
+   * manages. For example, if a VPC flow log's format, traffic type, or aggregation interval no longer matches the rule's destination
+   * configuration, the flow log is replaced with one that matches. Only Observability Admin-managed resources are updated; customer-created
+   * resources are never modified. Currently supported for `AWS::EC2::VPC` resources (VPC flow logs).
+   *
    * @public
    */
   AllowFieldUpdates?: boolean | undefined;
 
   /**
-   * <p> An optional list of Amazon Web Services Regions where this telemetry rule should be replicated. When specified, the rule is created in the home region and automatically replicated to all listed regions. Mutually exclusive with <code>AllRegions</code>. </p>
+   * An optional list of Amazon Web Services Regions where this telemetry rule should be replicated. When specified, the rule is created in
+   * the home region and automatically replicated to all listed regions. Mutually exclusive with `AllRegions`.
+   *
    * @public
    */
   Regions?: string[] | undefined;
 
   /**
-   * <p> If set to <code>true</code>, the telemetry rule is replicated to all Amazon Web Services Regions where Amazon CloudWatch Observability Admin is available in the current partition. When new regions become available, the rule automatically replicates to them. Mutually exclusive with <code>Regions</code>. </p>
+   * If set to `true`, the telemetry rule is replicated to all Amazon Web Services Regions where Amazon CloudWatch Observability Admin is
+   * available in the current partition. When new regions become available, the rule automatically replicates to them. Mutually exclusive
+   * with `Regions`.
+   *
    * @public
    */
   AllRegions?: boolean | undefined;
@@ -2238,19 +2696,23 @@ export interface TelemetryRule {
  */
 export interface CreateTelemetryRuleInput {
   /**
-   * <p> A unique name for the telemetry rule being created. </p>
+   * A unique name for the telemetry rule being created.
+   *
    * @public
    */
   RuleName: string | undefined;
 
   /**
-   * <p> The configuration details for the telemetry rule, including the resource type, telemetry type, destination configuration, and selection criteria for which resources the rule applies to. </p>
+   * The configuration details for the telemetry rule, including the resource type, telemetry type, destination configuration, and selection
+   * criteria for which resources the rule applies to.
+   *
    * @public
    */
   Rule: TelemetryRule | undefined;
 
   /**
-   * <p> The key-value pairs to associate with the telemetry rule resource for categorization and management purposes. </p>
+   * The key-value pairs to associate with the telemetry rule resource for categorization and management purposes.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -2261,7 +2723,8 @@ export interface CreateTelemetryRuleInput {
  */
 export interface CreateTelemetryRuleOutput {
   /**
-   * <p> The Amazon Resource Name (ARN) of the created telemetry rule. </p>
+   * The Amazon Resource Name (ARN) of the created telemetry rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
@@ -2272,19 +2735,23 @@ export interface CreateTelemetryRuleOutput {
  */
 export interface CreateTelemetryRuleForOrganizationInput {
   /**
-   * <p> A unique name for the organization-wide telemetry rule being created. </p>
+   * A unique name for the organization-wide telemetry rule being created.
+   *
    * @public
    */
   RuleName: string | undefined;
 
   /**
-   * <p> The configuration details for the organization-wide telemetry rule, including the resource type, telemetry type, destination configuration, and selection criteria for which resources the rule applies to across the organization. </p>
+   * The configuration details for the organization-wide telemetry rule, including the resource type, telemetry type, destination
+   * configuration, and selection criteria for which resources the rule applies to across the organization.
+   *
    * @public
    */
   Rule: TelemetryRule | undefined;
 
   /**
-   * <p> The key-value pairs to associate with the organization telemetry rule resource for categorization and management purposes. </p>
+   * The key-value pairs to associate with the organization telemetry rule resource for categorization and management purposes.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -2295,37 +2762,44 @@ export interface CreateTelemetryRuleForOrganizationInput {
  */
 export interface CreateTelemetryRuleForOrganizationOutput {
   /**
-   * <p> The Amazon Resource Name (ARN) of the created organization telemetry rule. </p>
+   * The Amazon Resource Name (ARN) of the created organization telemetry rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
 }
 
 /**
- * <p>Contains summary information about a dataset integration, including its ARN, associated IAM role, and creation and update timestamps, as returned by <code>ListDatasetIntegrations</code>.</p>
+ * Contains summary information about a dataset integration, including its ARN, associated IAM role, and creation and update timestamps,
+ * as returned by `ListDatasetIntegrations`.
+ *
  * @public
  */
 export interface DatasetIntegrationSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the dataset integration.</p>
+   * The Amazon Resource Name (ARN) of the dataset integration.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role associated with the dataset integration.</p>
+   * The Amazon Resource Name (ARN) of the IAM role associated with the dataset integration.
+   *
    * @public
    */
   RoleArn?: string | undefined;
 
   /**
-   * <p>The timestamp when the dataset integration was created.</p>
+   * The timestamp when the dataset integration was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the dataset integration was last updated.</p>
+   * The timestamp when the dataset integration was last updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -2336,7 +2810,8 @@ export interface DatasetIntegrationSummary {
  */
 export interface DeleteCentralizationRuleForOrganizationInput {
   /**
-   * <p>The identifier (name or ARN) of the organization centralization rule to delete.</p>
+   * The identifier (name or ARN) of the organization centralization rule to delete.
+   *
    * @public
    */
   RuleIdentifier: string | undefined;
@@ -2347,7 +2822,11 @@ export interface DeleteCentralizationRuleForOrganizationInput {
  */
 export interface DeleteConnectorInput {
   /**
-   * <p>The connector to delete. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+   * The connector to delete. Specify one of the following:
+   *
+   * - The Amazon Resource Name (ARN) of the connector
+   * - The ID of the connector
+   *
    * @public
    */
   ConnectorIdentifier: string | undefined;
@@ -2363,7 +2842,8 @@ export interface DeleteConnectorOutput {}
  */
 export interface DeleteDatasetIntegrationInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the dataset integration to delete.</p>
+   * The Amazon Resource Name (ARN) of the dataset integration to delete.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -2374,7 +2854,8 @@ export interface DeleteDatasetIntegrationInput {
  */
 export interface DeleteS3TableIntegrationInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the S3 Table integration to delete.</p>
+   * The Amazon Resource Name (ARN) of the S3 Table integration to delete.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -2385,7 +2866,8 @@ export interface DeleteS3TableIntegrationInput {
  */
 export interface DeleteTelemetryPipelineInput {
   /**
-   * <p>The ARN of the telemetry pipeline to delete.</p>
+   * The ARN of the telemetry pipeline to delete.
+   *
    * @public
    */
   PipelineIdentifier: string | undefined;
@@ -2401,7 +2883,8 @@ export interface DeleteTelemetryPipelineOutput {}
  */
 export interface DeleteTelemetryRuleInput {
   /**
-   * <p> The identifier (name or ARN) of the telemetry rule to delete. </p>
+   * The identifier (name or ARN) of the telemetry rule to delete.
+   *
    * @public
    */
   RuleIdentifier: string | undefined;
@@ -2412,7 +2895,8 @@ export interface DeleteTelemetryRuleInput {
  */
 export interface DeleteTelemetryRuleForOrganizationInput {
   /**
-   * <p> The identifier (name or ARN) of the organization telemetry rule to delete. </p>
+   * The identifier (name or ARN) of the organization telemetry rule to delete.
+   *
    * @public
    */
   RuleIdentifier: string | undefined;
@@ -2423,7 +2907,8 @@ export interface DeleteTelemetryRuleForOrganizationInput {
  */
 export interface GetCentralizationRuleForOrganizationInput {
   /**
-   * <p>The identifier (name or ARN) of the organization centralization rule to retrieve.</p>
+   * The identifier (name or ARN) of the organization centralization rule to retrieve.
+   *
    * @public
    */
   RuleIdentifier: string | undefined;
@@ -2434,73 +2919,87 @@ export interface GetCentralizationRuleForOrganizationInput {
  */
 export interface GetCentralizationRuleForOrganizationOutput {
   /**
-   * <p>The name of the organization centralization rule.</p>
+   * The name of the organization centralization rule.
+   *
    * @public
    */
   RuleName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the organization centralization rule.</p>
+   * The Amazon Resource Name (ARN) of the organization centralization rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services Account that created the organization centralization rule.</p>
+   * The Amazon Web Services Account that created the organization centralization rule.
+   *
    * @public
    */
   CreatorAccountId?: string | undefined;
 
   /**
-   * <p>The timestamp when the organization centralization rule was created.</p>
+   * The timestamp when the organization centralization rule was created.
+   *
    * @public
    */
   CreatedTimeStamp?: number | undefined;
 
   /**
-   * <p>The Amazon Web Services region where the organization centralization rule was created.</p>
+   * The Amazon Web Services region where the organization centralization rule was created.
+   *
    * @public
    */
   CreatedRegion?: string | undefined;
 
   /**
-   * <p>The timestamp when the organization centralization rule was last updated.</p>
+   * The timestamp when the organization centralization rule was last updated.
+   *
    * @public
    */
   LastUpdateTimeStamp?: number | undefined;
 
   /**
-   * <p>The health status of the organization centralization rule.</p>
+   * The health status of the organization centralization rule.
+   *
    * @public
    */
   RuleHealth?: RuleHealth | undefined;
 
   /**
-   * <p>The reason why an organization centralization rule is marked UNHEALTHY.</p>
+   * The reason why an organization centralization rule is marked UNHEALTHY.
+   *
    * @public
    */
   FailureReason?: CentralizationFailureReason | undefined;
 
   /**
-   * <p>The health status of tag propagation for this rule. This status is independent of the overall <code>RuleHealth</code> for log delivery. Returns <code>Healthy</code> when the most recent tag-propagation attempt succeeded, or <code>Unhealthy</code> when the most recent attempt failed.</p>
+   * The health status of tag propagation for this rule. This status is independent of the overall `RuleHealth` for log delivery. Returns
+   * `Healthy` when the most recent tag-propagation attempt succeeded, or `Unhealthy` when the most recent attempt failed.
+   *
    * @public
    */
   TagPropagationStatus?: TagPropagationStatus | undefined;
 
   /**
-   * <p>The reason tag propagation is unhealthy for this rule. Only present when <code>TagPropagationStatus</code> is <code>Unhealthy</code>.</p>
+   * The reason tag propagation is unhealthy for this rule. Only present when `TagPropagationStatus` is `Unhealthy`.
+   *
    * @public
    */
   TagPropagationFailureReason?: TagPropagationFailureReason | undefined;
 
   /**
-   * <p>The status of context graph centralization for this rule. Returns <code>Provisioning</code> while the context graph is being set up, <code>Healthy</code> once it is active, or <code>Unhealthy</code> if provisioning failed. This status is independent of the overall <code>RuleHealth</code> for log delivery.</p>
+   * The status of context graph centralization for this rule. Returns `Provisioning` while the context graph is being set up, `Healthy`
+   * once it is active, or `Unhealthy` if provisioning failed. This status is independent of the overall `RuleHealth` for log delivery.
+   *
    * @public
    */
   ContextGraphStatus?: ContextGraphStatus | undefined;
 
   /**
-   * <p>The configuration details for the organization centralization rule.</p>
+   * The configuration details for the organization centralization rule.
+   *
    * @public
    */
   CentralizationRule?: CentralizationRule | undefined;
@@ -2511,7 +3010,11 @@ export interface GetCentralizationRuleForOrganizationOutput {
  */
 export interface GetConnectorInput {
   /**
-   * <p>The connector. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+   * The connector. Specify one of the following:
+   *
+   * - The Amazon Resource Name (ARN) of the connector
+   * - The ID of the connector
+   *
    * @public
    */
   ConnectorIdentifier: string | undefined;
@@ -2522,7 +3025,8 @@ export interface GetConnectorInput {
  */
 export interface GetConnectorOutput {
   /**
-   * <p>The connector.</p>
+   * The connector.
+   *
    * @public
    */
   Connector: Connector | undefined;
@@ -2533,14 +3037,19 @@ export interface GetConnectorOutput {
  */
 export interface GetConnectorTelemetryManifestInput {
   /**
-   * <p>The connector. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+   * The connector. Specify one of the following:
+   *
+   * - The Amazon Resource Name (ARN) of the connector
+   * - The ID of the connector
+   *
    * @public
    */
   ConnectorIdentifier: string | undefined;
 }
 
 /**
- * <p>The choices for the infrastructure that the setup creates. Specify one provider, which must match the provider in <code>Source</code>.</p>
+ * The choices for the infrastructure that the setup creates. Specify one provider, which must match the provider in `Source`.
+ *
  * @public
  */
 export type TelemetryManifestInfrastructure =
@@ -2552,7 +3061,8 @@ export type TelemetryManifestInfrastructure =
  */
 export namespace TelemetryManifestInfrastructure {
   /**
-   * <p>The choices for the Azure infrastructure that the setup creates.</p>
+   * The choices for the Azure infrastructure that the setup creates.
+   *
    * @public
    */
   export interface AzureMember {
@@ -2579,7 +3089,8 @@ export namespace TelemetryManifestInfrastructure {
 }
 
 /**
- * <p>The resources to collect telemetry from, for one cloud provider. Specify one provider.</p>
+ * The resources to collect telemetry from, for one cloud provider. Specify one provider.
+ *
  * @public
  */
 export type TelemetryManifestSource =
@@ -2591,7 +3102,9 @@ export type TelemetryManifestSource =
  */
 export namespace TelemetryManifestSource {
   /**
-   * <p>The Azure scope items. Each <code>AzureScopeItem</code> specifies a set of Azure resources and the telemetry types to collect from them. You can specify up to 100 scope items.</p>
+   * The Azure scope items. Each `AzureScopeItem` specifies a set of Azure resources and the telemetry types to collect from them. You can
+   * specify up to 100 scope items.
+   *
    * @public
    */
   export interface AzureMember {
@@ -2618,18 +3131,23 @@ export namespace TelemetryManifestSource {
 }
 
 /**
- * <p>Declares which resources in a cloud provider to collect telemetry from and which telemetry types to collect.</p>
+ * Declares which resources in a cloud provider to collect telemetry from and which telemetry types to collect.
+ *
  * @public
  */
 export interface TelemetryManifest {
   /**
-   * <p>The resources to collect telemetry from and the telemetry types to collect.</p>
+   * The resources to collect telemetry from and the telemetry types to collect.
+   *
    * @public
    */
   Source: TelemetryManifestSource | undefined;
 
   /**
-   * <p>The choices for the infrastructure that the setup creates in your cloud provider, such as the subscription that contains the Event Hubs and their size. If you omit this value, the setup uses default settings. If an <code>AzureScopeItem</code> collects <code>ResourceLogs</code>, you must specify at least the Azure <code>SubscriptionId</code>.</p>
+   * The choices for the infrastructure that the setup creates in your cloud provider, such as the subscription that contains the Event Hubs
+   * and their size. If you omit this value, the setup uses default settings. If an `AzureScopeItem` collects `ResourceLogs`, you must
+   * specify at least the Azure `SubscriptionId`.
+   *
    * @public
    */
   Infrastructure?: TelemetryManifestInfrastructure | undefined;
@@ -2640,19 +3158,22 @@ export interface TelemetryManifest {
  */
 export interface GetConnectorTelemetryManifestOutput {
   /**
-   * <p>The telemetry manifest.</p>
+   * The telemetry manifest.
+   *
    * @public
    */
   Manifest: TelemetryManifest | undefined;
 
   /**
-   * <p>The current version of the telemetry manifest. Pass this value as <code>ExpectedVersion</code> when you next call <code>PutConnectorTelemetryManifest</code>.</p>
+   * The current version of the telemetry manifest. Pass this value as `ExpectedVersion` when you next call `PutConnectorTelemetryManifest`.
+   *
    * @public
    */
   Version: number | undefined;
 
   /**
-   * <p>The time when the telemetry manifest was last updated, in milliseconds since the Unix epoch.</p>
+   * The time when the telemetry manifest was last updated, in milliseconds since the Unix epoch.
+   *
    * @public
    */
   LastUpdateTimeStamp?: number | undefined;
@@ -2663,43 +3184,54 @@ export interface GetConnectorTelemetryManifestOutput {
  */
 export interface GetConnectorTelemetrySetupInput {
   /**
-   * <p>The connector whose telemetry manifest you want to generate the setup from. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+   * The connector whose telemetry manifest you want to generate the setup from. Specify one of the following:
+   *
+   * - The Amazon Resource Name (ARN) of the connector
+   * - The ID of the connector
+   *
    * @public
    */
   ConnectorIdentifier: string | undefined;
 
   /**
-   * <p>The format of the setup artifacts. If you omit this value, the service uses the default format for the connector's provider (<code>BICEP</code> for an Azure connector). If the provider doesn't support the format, the service returns a <code>ValidationException</code>.</p>
+   * The format of the setup artifacts. If you omit this value, the service uses the default format for the connector's provider (`BICEP`
+   * for an Azure connector). If the provider doesn't support the format, the service returns a `ValidationException`.
+   *
    * @public
    */
   Format?: SetupFormat | undefined;
 }
 
 /**
- * <p>A setup artifact, which is one file in the requested format.</p>
+ * A setup artifact, which is one file in the requested format.
+ *
  * @public
  */
 export interface SetupArtifact {
   /**
-   * <p>The suggested file name, for example <code>main.bicep</code>.</p>
+   * The suggested file name, for example `main.bicep`.
+   *
    * @public
    */
   FileName: string | undefined;
 
   /**
-   * <p>The content of the artifact.</p>
+   * The content of the artifact.
+   *
    * @public
    */
   Content: string | undefined;
 
   /**
-   * <p>The format of the artifact.</p>
+   * The format of the artifact.
+   *
    * @public
    */
   Format: SetupFormat | undefined;
 
   /**
-   * <p>The content type of the artifact, for example <code>text/plain</code>.</p>
+   * The content type of the artifact, for example `text/plain`.
+   *
    * @public
    */
   ContentType?: string | undefined;
@@ -2710,31 +3242,37 @@ export interface SetupArtifact {
  */
 export interface GetConnectorTelemetrySetupOutput {
   /**
-   * <p>The setup artifacts to apply in your cloud provider.</p>
+   * The setup artifacts to apply in your cloud provider.
+   *
    * @public
    */
   Artifacts: SetupArtifact[] | undefined;
 
   /**
-   * <p>The permissions or roles in your cloud provider that you need to apply the artifacts, for example Azure Contributor and User Access Administrator.</p>
+   * The permissions or roles in your cloud provider that you need to apply the artifacts, for example Azure Contributor and User Access
+   * Administrator.
+   *
    * @public
    */
   RequiredPermissionsToApply?: string[] | undefined;
 
   /**
-   * <p>The format of the setup artifacts.</p>
+   * The format of the setup artifacts.
+   *
    * @public
    */
   Format: SetupFormat | undefined;
 
   /**
-   * <p>The cloud provider that the setup artifacts are for.</p>
+   * The cloud provider that the setup artifacts are for.
+   *
    * @public
    */
   Provider?: ConnectorProvider | undefined;
 
   /**
-   * <p>The version of the telemetry manifest that the service generated the setup artifacts from.</p>
+   * The version of the telemetry manifest that the service generated the setup artifacts from.
+   *
    * @public
    */
   ManifestVersion?: number | undefined;
@@ -2745,7 +3283,8 @@ export interface GetConnectorTelemetrySetupOutput {
  */
 export interface GetDatasetIntegrationInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the dataset integration to retrieve.</p>
+   * The Amazon Resource Name (ARN) of the dataset integration to retrieve.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -2756,25 +3295,29 @@ export interface GetDatasetIntegrationInput {
  */
 export interface GetDatasetIntegrationOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the dataset integration.</p>
+   * The Amazon Resource Name (ARN) of the dataset integration.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role associated with the dataset integration.</p>
+   * The Amazon Resource Name (ARN) of the IAM role associated with the dataset integration.
+   *
    * @public
    */
   RoleArn?: string | undefined;
 
   /**
-   * <p>The timestamp when the dataset integration was created.</p>
+   * The timestamp when the dataset integration was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the dataset integration was last updated.</p>
+   * The timestamp when the dataset integration was last updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -2785,7 +3328,8 @@ export interface GetDatasetIntegrationOutput {
  */
 export interface GetS3TableIntegrationInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the S3 Table integration to retrieve.</p>
+   * The Amazon Resource Name (ARN) of the S3 Table integration to retrieve.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -2796,37 +3340,43 @@ export interface GetS3TableIntegrationInput {
  */
 export interface GetS3TableIntegrationOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the S3 Table integration.</p>
+   * The Amazon Resource Name (ARN) of the S3 Table integration.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role used by the S3 Table integration.</p>
+   * The Amazon Resource Name (ARN) of the IAM role used by the S3 Table integration.
+   *
    * @public
    */
   RoleArn?: string | undefined;
 
   /**
-   * <p>The current status of the S3 Table integration.</p>
+   * The current status of the S3 Table integration.
+   *
    * @public
    */
   Status?: IntegrationStatus | undefined;
 
   /**
-   * <p>The encryption configuration for the S3 Table integration.</p>
+   * The encryption configuration for the S3 Table integration.
+   *
    * @public
    */
   Encryption?: Encryption | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the S3 bucket used as the destination for the table data.</p>
+   * The Amazon Resource Name (ARN) of the S3 bucket used as the destination for the table data.
+   *
    * @public
    */
   DestinationTableBucketArn?: string | undefined;
 
   /**
-   * <p>The timestamp when the S3 Table integration was created.</p>
+   * The timestamp when the S3 Table integration was created.
+   *
    * @public
    */
   CreatedTimeStamp?: number | undefined;
@@ -2837,43 +3387,53 @@ export interface GetS3TableIntegrationOutput {
  */
 export interface GetTelemetryEnrichmentStatusOutput {
   /**
-   * <p> The current status of the resource tags for telemetry feature (<code>Running</code>, <code>Stopped</code>, or <code>Impaired</code>). </p>
+   * The current status of the resource tags for telemetry feature (`Running`, `Stopped`, or `Impaired`).
+   *
    * @public
    */
   Status?: TelemetryEnrichmentStatus | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the Resource Explorer managed view used for resource tags for telemetry, if the feature is enabled. </p>
+   * The Amazon Resource Name (ARN) of the Resource Explorer managed view used for resource tags for telemetry, if the feature is enabled.
+   *
    * @public
    */
   AwsResourceExplorerManagedViewArn?: string | undefined;
 }
 
 /**
- * <p> Represents the status of a multi-region operation in a specific Amazon Web Services Region. This structure is used to report per-region progress for both telemetry evaluation and telemetry rule replication. </p>
+ * Represents the status of a multi-region operation in a specific Amazon Web Services Region. This structure is used to report per-region
+ * progress for both telemetry evaluation and telemetry rule replication.
+ *
  * @public
  */
 export interface RegionStatus {
   /**
-   * <p> The Amazon Web Services Region code (for example, <code>eu-west-1</code> or <code>us-west-2</code>) that this status applies to. </p>
+   * The Amazon Web Services Region code (for example, `eu-west-1` or `us-west-2`) that this status applies to.
+   *
    * @public
    */
   Region?: string | undefined;
 
   /**
-   * <p> The status of the operation in this region. For telemetry evaluation, valid values include <code>STARTING</code>, <code>RUNNING</code>, and <code>FAILED_START</code>. For telemetry rules, valid values include <code>PENDING</code>, <code>ACTIVE</code>, and <code>FAILED</code>. </p>
+   * The status of the operation in this region. For telemetry evaluation, valid values include `STARTING`, `RUNNING`, and `FAILED_START`.
+   * For telemetry rules, valid values include `PENDING`, `ACTIVE`, and `FAILED`.
+   *
    * @public
    */
   Status?: string | undefined;
 
   /**
-   * <p> The reason for a failure status in this region. This field is only populated when <code>Status</code> indicates a failure. </p>
+   * The reason for a failure status in this region. This field is only populated when `Status` indicates a failure.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the telemetry rule in this spoke region. This field is only present for telemetry rule region statuses and is populated when the rule has been successfully created in the spoke region (status is <code>ACTIVE</code>). </p>
+   * The Amazon Resource Name (ARN) of the telemetry rule in this spoke region. This field is only present for telemetry rule region
+   * statuses and is populated when the rule has been successfully created in the spoke region (status is `ACTIVE`).
+   *
    * @public
    */
   RuleArn?: string | undefined;
@@ -2884,25 +3444,32 @@ export interface RegionStatus {
  */
 export interface GetTelemetryEvaluationStatusOutput {
   /**
-   * <p> The onboarding status of the telemetry config feature. </p>
+   * The onboarding status of the telemetry config feature.
+   *
    * @public
    */
   Status?: Status | undefined;
 
   /**
-   * <p> Describes the reason for the failure status. The field will only be populated if <code>Status</code> is <code>FAILED_START</code> or <code>FAILED_STOP</code>. </p>
+   * Describes the reason for the failure status. The field will only be populated if `Status` is `FAILED_START` or `FAILED_STOP`.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p> The Amazon Web Services Region that is designated as the home region for multi-region telemetry evaluation. The home region is the single management point for all multi-region operations on this account. This field is only present when multi-region telemetry evaluation is active. </p>
+   * The Amazon Web Services Region that is designated as the home region for multi-region telemetry evaluation. The home region is the
+   * single management point for all multi-region operations on this account. This field is only present when multi-region telemetry
+   * evaluation is active.
+   *
    * @public
    */
   HomeRegion?: string | undefined;
 
   /**
-   * <p> A list of per-region telemetry evaluation statuses. Each entry indicates the evaluation status for a specific spoke region included in the multi-region configuration. This field is only present when multi-region telemetry evaluation is active. </p>
+   * A list of per-region telemetry evaluation statuses. Each entry indicates the evaluation status for a specific spoke region included in
+   * the multi-region configuration. This field is only present when multi-region telemetry evaluation is active.
+   *
    * @public
    */
   RegionStatuses?: RegionStatus[] | undefined;
@@ -2913,25 +3480,33 @@ export interface GetTelemetryEvaluationStatusOutput {
  */
 export interface GetTelemetryEvaluationStatusForOrganizationOutput {
   /**
-   * <p> The onboarding status of the telemetry config feature for the organization. </p>
+   * The onboarding status of the telemetry config feature for the organization.
+   *
    * @public
    */
   Status?: Status | undefined;
 
   /**
-   * <p> This field describes the reason for the failure status. The field will only be populated if <code>Status</code> is <code>FAILED_START</code> or <code>FAILED_STOP</code>. </p>
+   * This field describes the reason for the failure status. The field will only be populated if `Status` is `FAILED_START` or
+   * `FAILED_STOP`.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p> The Amazon Web Services Region that is designated as the home region for multi-region telemetry evaluation for the organization. The home region is the single management point for all multi-region operations on this organization. This field is only present when multi-region telemetry evaluation is active. </p>
+   * The Amazon Web Services Region that is designated as the home region for multi-region telemetry evaluation for the organization. The
+   * home region is the single management point for all multi-region operations on this organization. This field is only present when
+   * multi-region telemetry evaluation is active.
+   *
    * @public
    */
   HomeRegion?: string | undefined;
 
   /**
-   * <p> A list of per-region telemetry evaluation statuses for the organization. Each entry indicates the evaluation status for a specific spoke region included in the multi-region configuration. This field is only present when multi-region telemetry evaluation is active. </p>
+   * A list of per-region telemetry evaluation statuses for the organization. Each entry indicates the evaluation status for a specific
+   * spoke region included in the multi-region configuration. This field is only present when multi-region telemetry evaluation is active.
+   *
    * @public
    */
   RegionStatuses?: RegionStatus[] | undefined;
@@ -2942,109 +3517,129 @@ export interface GetTelemetryEvaluationStatusForOrganizationOutput {
  */
 export interface GetTelemetryPipelineInput {
   /**
-   * <p>The identifier (name or ARN) of the telemetry pipeline to retrieve.</p>
+   * The identifier (name or ARN) of the telemetry pipeline to retrieve.
+   *
    * @public
    */
   PipelineIdentifier: string | undefined;
 }
 
 /**
- * <p>A summary of source activation for an external-cloud telemetry pipeline, with the number of active sources and the total number of discovered sources.</p>
+ * A summary of source activation for an external-cloud telemetry pipeline, with the number of active sources and the total number of
+ * discovered sources.
+ *
  * @public
  */
 export interface SourceProgress {
   /**
-   * <p>The number of discovered sources that are active and sending telemetry to the pipeline.</p>
+   * The number of discovered sources that are active and sending telemetry to the pipeline.
+   *
    * @public
    */
   Active?: number | undefined;
 
   /**
-   * <p>The total number of sources discovered for the pipeline.</p>
+   * The total number of sources discovered for the pipeline.
+   *
    * @public
    */
   Total?: number | undefined;
 }
 
 /**
- * <p>Provides detailed information about the status of a telemetry pipeline, including reasons for specific states.</p>
+ * Provides detailed information about the status of a telemetry pipeline, including reasons for specific states.
+ *
  * @public
  */
 export interface TelemetryPipelineStatusReason {
   /**
-   * <p>A description of the pipeline status reason, providing additional context about the current state.</p>
+   * A description of the pipeline status reason, providing additional context about the current state.
+   *
    * @public
    */
   Description?: string | undefined;
 }
 
 /**
- * <p>Represents a complete telemetry pipeline resource with configuration, status, and metadata for data processing and transformation.</p>
+ * Represents a complete telemetry pipeline resource with configuration, status, and metadata for data processing and transformation.
+ *
  * @public
  */
 export interface TelemetryPipeline {
   /**
-   * <p>The timestamp when the telemetry pipeline was created.</p>
+   * The timestamp when the telemetry pipeline was created.
+   *
    * @public
    */
   CreatedTimeStamp?: number | undefined;
 
   /**
-   * <p>The timestamp when the telemetry pipeline was last updated.</p>
+   * The timestamp when the telemetry pipeline was last updated.
+   *
    * @public
    */
   LastUpdateTimeStamp?: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the telemetry pipeline.</p>
+   * The Amazon Resource Name (ARN) of the telemetry pipeline.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The name of the telemetry pipeline.</p>
+   * The name of the telemetry pipeline.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The configuration that defines how the telemetry pipeline processes data.</p>
+   * The configuration that defines how the telemetry pipeline processes data.
+   *
    * @public
    */
   Configuration?: TelemetryPipelineConfiguration | undefined;
 
   /**
-   * <p>The current status of the telemetry pipeline.</p>
+   * The current status of the telemetry pipeline.
+   *
    * @public
    */
   Status?: TelemetryPipelineStatus | undefined;
 
   /**
-   * <p>Additional information about the pipeline status, including reasons for failure states.</p>
+   * Additional information about the pipeline status, including reasons for failure states.
+   *
    * @public
    */
   StatusReason?: TelemetryPipelineStatusReason | undefined;
 
   /**
-   * <p>The key-value pairs associated with the telemetry pipeline resource.</p>
+   * The key-value pairs associated with the telemetry pipeline resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The timestamp when the most recent refresh of the telemetry pipeline started. This field is only present for external-cloud pipelines that you have refreshed.</p>
+   * The timestamp when the most recent refresh of the telemetry pipeline started. This field is only present for external-cloud pipelines
+   * that you have refreshed.
+   *
    * @public
    */
   LastRefreshTimeStamp?: number | undefined;
 
   /**
-   * <p>The progress of source activation for the telemetry pipeline. This field is only present for external-cloud pipelines.</p>
+   * The progress of source activation for the telemetry pipeline. This field is only present for external-cloud pipelines.
+   *
    * @public
    */
   SourceProgress?: SourceProgress | undefined;
 
   /**
-   * <p>A summary of the pipeline configuration components.</p>
+   * A summary of the pipeline configuration components.
+   *
    * @public
    */
   ConfigurationSummary?: ConfigurationSummary | undefined;
@@ -3055,7 +3650,8 @@ export interface TelemetryPipeline {
  */
 export interface GetTelemetryPipelineOutput {
   /**
-   * <p>The complete telemetry pipeline resource information, including configuration, status, and metadata.</p>
+   * The complete telemetry pipeline resource information, including configuration, status, and metadata.
+   *
    * @public
    */
   Pipeline?: TelemetryPipeline | undefined;
@@ -3066,7 +3662,8 @@ export interface GetTelemetryPipelineOutput {
  */
 export interface GetTelemetryRuleInput {
   /**
-   * <p> The identifier (name or ARN) of the telemetry rule to retrieve. </p>
+   * The identifier (name or ARN) of the telemetry rule to retrieve.
+   *
    * @public
    */
   RuleIdentifier: string | undefined;
@@ -3077,49 +3674,61 @@ export interface GetTelemetryRuleInput {
  */
 export interface GetTelemetryRuleOutput {
   /**
-   * <p> The name of the telemetry rule. </p>
+   * The name of the telemetry rule.
+   *
    * @public
    */
   RuleName?: string | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the telemetry rule. </p>
+   * The Amazon Resource Name (ARN) of the telemetry rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
 
   /**
-   * <p> The timestamp when the telemetry rule was created. </p>
+   * The timestamp when the telemetry rule was created.
+   *
    * @public
    */
   CreatedTimeStamp?: number | undefined;
 
   /**
-   * <p> The timestamp when the telemetry rule was last updated. </p>
+   * The timestamp when the telemetry rule was last updated.
+   *
    * @public
    */
   LastUpdateTimeStamp?: number | undefined;
 
   /**
-   * <p> The configuration details of the telemetry rule. </p>
+   * The configuration details of the telemetry rule.
+   *
    * @public
    */
   TelemetryRule?: TelemetryRule | undefined;
 
   /**
-   * <p> The Amazon Web Services Region where the telemetry rule was originally created. For replicated rules in spoke regions, this indicates the region that manages the rule. For rules created without multi-region scope, this field is not present. </p>
+   * The Amazon Web Services Region where the telemetry rule was originally created. For replicated rules in spoke regions, this indicates
+   * the region that manages the rule. For rules created without multi-region scope, this field is not present.
+   *
    * @public
    */
   HomeRegion?: string | undefined;
 
   /**
-   * <p> Indicates whether this telemetry rule is a replica that was created in this region through multi-region fan-out from the home region. Replicated rules cannot be directly updated or deleted in the spoke region. To modify a replicated rule, make changes in the home region. </p>
+   * Indicates whether this telemetry rule is a replica that was created in this region through multi-region fan-out from the home region.
+   * Replicated rules cannot be directly updated or deleted in the spoke region. To modify a replicated rule, make changes in the home
+   * region.
+   *
    * @public
    */
   IsReplicated?: boolean | undefined;
 
   /**
-   * <p> A list of per-region replication statuses for the telemetry rule. Each entry indicates the replication status of the rule in a specific spoke region. This field is only present for rules created with multi-region scope. </p>
+   * A list of per-region replication statuses for the telemetry rule. Each entry indicates the replication status of the rule in a specific
+   * spoke region. This field is only present for rules created with multi-region scope.
+   *
    * @public
    */
   RegionStatuses?: RegionStatus[] | undefined;
@@ -3130,7 +3739,8 @@ export interface GetTelemetryRuleOutput {
  */
 export interface GetTelemetryRuleForOrganizationInput {
   /**
-   * <p> The identifier (name or ARN) of the organization telemetry rule to retrieve. </p>
+   * The identifier (name or ARN) of the organization telemetry rule to retrieve.
+   *
    * @public
    */
   RuleIdentifier: string | undefined;
@@ -3141,49 +3751,61 @@ export interface GetTelemetryRuleForOrganizationInput {
  */
 export interface GetTelemetryRuleForOrganizationOutput {
   /**
-   * <p> The name of the organization telemetry rule. </p>
+   * The name of the organization telemetry rule.
+   *
    * @public
    */
   RuleName?: string | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the organization telemetry rule. </p>
+   * The Amazon Resource Name (ARN) of the organization telemetry rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
 
   /**
-   * <p> The timestamp when the organization telemetry rule was created. </p>
+   * The timestamp when the organization telemetry rule was created.
+   *
    * @public
    */
   CreatedTimeStamp?: number | undefined;
 
   /**
-   * <p> The timestamp when the organization telemetry rule was last updated. </p>
+   * The timestamp when the organization telemetry rule was last updated.
+   *
    * @public
    */
   LastUpdateTimeStamp?: number | undefined;
 
   /**
-   * <p> The configuration details of the organization telemetry rule. </p>
+   * The configuration details of the organization telemetry rule.
+   *
    * @public
    */
   TelemetryRule?: TelemetryRule | undefined;
 
   /**
-   * <p> The Amazon Web Services Region where the organization telemetry rule was originally created. For replicated rules in spoke regions, this indicates the region that manages the rule. For rules created without multi-region scope, this field is not present. </p>
+   * The Amazon Web Services Region where the organization telemetry rule was originally created. For replicated rules in spoke regions,
+   * this indicates the region that manages the rule. For rules created without multi-region scope, this field is not present.
+   *
    * @public
    */
   HomeRegion?: string | undefined;
 
   /**
-   * <p> Indicates whether this organization telemetry rule is a replica that was created in this region through multi-region fan-out from the home region. Replicated rules cannot be directly updated or deleted in the spoke region. To modify a replicated rule, make changes in the home region. </p>
+   * Indicates whether this organization telemetry rule is a replica that was created in this region through multi-region fan-out from the
+   * home region. Replicated rules cannot be directly updated or deleted in the spoke region. To modify a replicated rule, make changes in
+   * the home region.
+   *
    * @public
    */
   IsReplicated?: boolean | undefined;
 
   /**
-   * <p> A list of per-region replication statuses for the organization telemetry rule. Each entry indicates the replication status of the rule in a specific spoke region. This field is only present for rules created with multi-region scope. </p>
+   * A list of per-region replication statuses for the organization telemetry rule. Each entry indicates the replication status of the rule
+   * in a specific spoke region. This field is only present for rules created with multi-region scope.
+   *
    * @public
    */
   RegionStatuses?: RegionStatus[] | undefined;
@@ -3194,14 +3816,19 @@ export interface GetTelemetryRuleForOrganizationOutput {
  */
 export interface GetThirdPartyTelemetryEnrichmentInput {
   /**
-   * <p>The identifier of the enrichment to return. You can specify one of the following:</p> <ul> <li> <p>The name of the enrichment.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the enrichment.</p> </li> </ul>
+   * The identifier of the enrichment to return. You can specify one of the following:
+   *
+   * - The name of the enrichment.
+   * - The Amazon Resource Name (ARN) of the enrichment.
+   *
    * @public
    */
   TelemetryEnrichmentIdentifier: string | undefined;
 }
 
 /**
- * <p>The third-party source configuration of an enrichment.</p>
+ * The third-party source configuration of an enrichment.
+ *
  * @public
  */
 export type TelemetrySourceConfigurationOutput =
@@ -3213,7 +3840,8 @@ export type TelemetrySourceConfigurationOutput =
  */
 export namespace TelemetrySourceConfigurationOutput {
   /**
-   * <p>The configuration of the Microsoft Azure source.</p>
+   * The configuration of the Microsoft Azure source.
+   *
    * @public
    */
   export interface AzureMember {
@@ -3244,55 +3872,69 @@ export namespace TelemetrySourceConfigurationOutput {
  */
 export interface GetThirdPartyTelemetryEnrichmentOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the enrichment.</p>
+   * The Amazon Resource Name (ARN) of the enrichment.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The name of the enrichment.</p>
+   * The name of the enrichment.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The current status of the enrichment. Valid values:</p> <ul> <li> <p> <code>Initializing</code> - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.</p> </li> <li> <p> <code>Running</code> - The enrichment is active.</p> </li> <li> <p> <code>Stopped</code> - The enrichment is stopped.</p> </li> <li> <p> <code>Impaired</code> - The enrichment has a problem. <code>StatusReason</code> describes the problem.</p> </li> </ul>
+   * The current status of the enrichment. Valid values:
+   *
+   * - `Initializing` - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.
+   * - `Running` - The enrichment is active.
+   * - `Stopped` - The enrichment is stopped.
+   * - `Impaired` - The enrichment has a problem. `StatusReason` describes the problem.
+   *
    * @public
    */
   Status: ThirdPartyTelemetryEnrichmentStatus | undefined;
 
   /**
-   * <p>The reason for the current status. This field is present when the status is <code>Impaired</code>.</p>
+   * The reason for the current status. This field is present when the status is `Impaired`.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>The source configuration of the enrichment.</p>
+   * The source configuration of the enrichment.
+   *
    * @public
    */
   TelemetrySourceConfiguration: TelemetrySourceConfigurationOutput | undefined;
 
   /**
-   * <p>The tags associated with the enrichment.</p>
+   * The tags associated with the enrichment.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Contains summary information about an S3 Table integration for listing operations.</p>
+ * Contains summary information about an S3 Table integration for listing operations.
+ *
  * @public
  */
 export interface IntegrationSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the S3 Table integration.</p>
+   * The Amazon Resource Name (ARN) of the S3 Table integration.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The current status of the S3 Table integration.</p>
+   * The current status of the S3 Table integration.
+   *
    * @public
    */
   Status?: IntegrationStatus | undefined;
@@ -3303,25 +3945,29 @@ export interface IntegrationSummary {
  */
 export interface ListCentralizationRulesForOrganizationInput {
   /**
-   * <p>A string to filter organization centralization rules whose names begin with the specified prefix.</p>
+   * A string to filter organization centralization rules whose names begin with the specified prefix.
+   *
    * @public
    */
   RuleNamePrefix?: string | undefined;
 
   /**
-   * <p>A flag determining whether to return organization centralization rules from all regions or only the current region.</p>
+   * A flag determining whether to return organization centralization rules from all regions or only the current region.
+   *
    * @public
    */
   AllRegions?: boolean | undefined;
 
   /**
-   * <p>The maximum number of organization centralization rules to return in a single call.</p>
+   * The maximum number of organization centralization rules to return in a single call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next set of results. A previous call generates this token.</p>
+   * The token for the next set of results. A previous call generates this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3332,13 +3978,15 @@ export interface ListCentralizationRulesForOrganizationInput {
  */
 export interface ListCentralizationRulesForOrganizationOutput {
   /**
-   * <p>A list of centralization rule summaries.</p>
+   * A list of centralization rule summaries.
+   *
    * @public
    */
   CentralizationRuleSummaries?: CentralizationRuleSummary[] | undefined;
 
   /**
-   * <p>A token to resume pagination of results.</p>
+   * A token to resume pagination of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3349,13 +3997,15 @@ export interface ListCentralizationRulesForOrganizationOutput {
  */
 export interface ListConnectorsInput {
   /**
-   * <p>The maximum number of connectors to return in one call. The default is 100.</p>
+   * The maximum number of connectors to return in one call. The default is 100.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, returned by a previous call.</p>
+   * The token for the next page of results, returned by a previous call.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3366,13 +4016,15 @@ export interface ListConnectorsInput {
  */
 export interface ListConnectorsOutput {
   /**
-   * <p>The connectors in the account and Region.</p>
+   * The connectors in the account and Region.
+   *
    * @public
    */
   ConnectorSummaries: ConnectorSummary[] | undefined;
 
   /**
-   * <p>The token to use in the next call to get the next page of results. Absent when there are no more results.</p>
+   * The token to use in the next call to get the next page of results. Absent when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3383,13 +4035,15 @@ export interface ListConnectorsOutput {
  */
 export interface ListDatasetIntegrationsInput {
   /**
-   * <p>The maximum number of results to return in a single call.</p>
+   * The maximum number of results to return in a single call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next set of results. A previous call generates this token.</p>
+   * The token for the next set of results. A previous call generates this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3400,13 +4054,15 @@ export interface ListDatasetIntegrationsInput {
  */
 export interface ListDatasetIntegrationsOutput {
   /**
-   * <p>The dataset integrations in your account.</p>
+   * The dataset integrations in your account.
+   *
    * @public
    */
   DatasetIntegrationSummaries: DatasetIntegrationSummary[] | undefined;
 
   /**
-   * <p>A token to resume pagination of results.</p>
+   * A token to resume pagination of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3417,25 +4073,32 @@ export interface ListDatasetIntegrationsOutput {
  */
 export interface ListResourcesByConnectorInput {
   /**
-   * <p>The connector to use for the query. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+   * The connector to use for the query. Specify one of the following:
+   *
+   * - The Amazon Resource Name (ARN) of the connector
+   * - The ID of the connector
+   *
    * @public
    */
   ConnectorIdentifier: string | undefined;
 
   /**
-   * <p>What to list: one cloud provider, and one type of resource in that provider.</p>
+   * What to list: one cloud provider, and one type of resource in that provider.
+   *
    * @public
    */
   Selector: ConnectorQuery | undefined;
 
   /**
-   * <p>The maximum number of results to return in one call. For an <code>EventHubs</code> query, a page can contain more results than this value.</p>
+   * The maximum number of results to return in one call. For an `EventHubs` query, a page can contain more results than this value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, returned by a previous call.</p>
+   * The token for the next page of results, returned by a previous call.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3446,13 +4109,15 @@ export interface ListResourcesByConnectorInput {
  */
 export interface ListResourcesByConnectorOutput {
   /**
-   * <p>The results, in the same shape as the <code>Selector</code> that you specified.</p>
+   * The results, in the same shape as the `Selector` that you specified.
+   *
    * @public
    */
   Results: ConnectorQueryResults | undefined;
 
   /**
-   * <p>The token to use in the next call to get the next page of results. Absent when there are no more results.</p>
+   * The token to use in the next call to get the next page of results. Absent when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3463,85 +4128,110 @@ export interface ListResourcesByConnectorOutput {
  */
 export interface ListResourceTelemetryInput {
   /**
-   * <p> A string used to filter resources which have a <code>ResourceIdentifier</code> starting with the <code>ResourceIdentifierPrefix</code>. </p>
+   * A string used to filter resources which have a `ResourceIdentifier` starting with the `ResourceIdentifierPrefix`.
+   *
    * @public
    */
   ResourceIdentifierPrefix?: string | undefined;
 
   /**
-   * <p> A list of resource types used to filter resources supported by telemetry config. If this parameter is provided, the service returns the resources in the same order as specified in the request. Currently supported resource types for discovery are:</p> <ul> <li> <p> <code>AWS::EC2::Instance</code> </p> </li> <li> <p> <code>AWS::EC2::VPC</code> </p> </li> <li> <p> <code>AWS::Lambda::Function</code> </p> </li> <li> <p> <code>AWS::EKS::Cluster</code> </p> </li> <li> <p> <code>AWS::WAFv2::WebACL</code> </p> </li> <li> <p> <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code> (Network Load Balancers only)</p> </li> </ul>
+   * A list of resource types used to filter resources supported by telemetry config. If this parameter is provided, the service returns the
+   * resources in the same order as specified in the request. Currently supported resource types for discovery are:
+   *
+   * - `AWS::EC2::Instance`
+   * - `AWS::EC2::VPC`
+   * - `AWS::Lambda::Function`
+   * - `AWS::EKS::Cluster`
+   * - `AWS::WAFv2::WebACL`
+   * - `AWS::ElasticLoadBalancingV2::LoadBalancer` (Network Load Balancers only)
+   *
    * @public
    */
   ResourceTypes?: ResourceType[] | undefined;
 
   /**
-   * <p> A key-value pair to filter resources based on the telemetry type and the state of the telemetry configuration. The key is the telemetry type and the value is the state. </p>
+   * A key-value pair to filter resources based on the telemetry type and the state of the telemetry configuration. The key is the telemetry
+   * type and the value is the state.
+   *
    * @public
    */
   TelemetryConfigurationState?: Partial<Record<TelemetryType, TelemetryState>> | undefined;
 
   /**
-   * <p> A key-value pair to filter resources based on tags associated with the resource. For more information about tags, see <a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/what-are-tags.html">What are tags?</a> </p>
+   * A key-value pair to filter resources based on tags associated with the resource. For more information about tags, see [What are
+   * tags?](https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/what-are-tags.html)
+   *
    * @public
    */
   ResourceTags?: Record<string, string> | undefined;
 
   /**
-   * <p> A number field used to limit the number of results within the returned list. </p>
+   * A number field used to limit the number of results within the returned list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> The token for the next set of items to return. A previous call generates this token. </p>
+   * The token for the next set of items to return. A previous call generates this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p> A model representing the state of a resource within an account according to telemetry config. </p>
+ * A model representing the state of a resource within an account according to telemetry config.
+ *
  * @public
  */
 export interface TelemetryConfiguration {
   /**
-   * <p> The account ID which contains the resource managed in telemetry configuration. An example of a valid account ID is <code>012345678901</code>. </p>
+   * The account ID which contains the resource managed in telemetry configuration. An example of a valid account ID is `012345678901`.
+   *
    * @public
    */
   AccountIdentifier?: string | undefined;
 
   /**
-   * <p> The configuration state for the resource, for example <code>\{ Logs: NotApplicable; Metrics: Enabled; Traces: NotApplicable; Insights: NotApplicable; \}</code>. </p>
+   * The configuration state for the resource, for example
+   * `\{ Logs: NotApplicable; Metrics: Enabled; Traces: NotApplicable; Insights: NotApplicable; \}`.
+   *
    * @public
    */
   TelemetryConfigurationState?: Partial<Record<TelemetryType, TelemetryState>> | undefined;
 
   /**
-   * <p> The type of resource, for example <code>Amazon Web Services::EC2::Instance</code>, or <code>Amazon Web Services::EKS::Cluster</code>, etc. </p>
+   * The type of resource, for example `Amazon Web Services::EC2::Instance`, or `Amazon Web Services::EKS::Cluster`, etc.
+   *
    * @public
    */
   ResourceType?: ResourceType | undefined;
 
   /**
-   * <p> The identifier of the resource, for example for Amazon VPC, it would be <code>vpc-1a2b3c4d5e6f1a2b3</code>. </p>
+   * The identifier of the resource, for example for Amazon VPC, it would be `vpc-1a2b3c4d5e6f1a2b3`.
+   *
    * @public
    */
   ResourceIdentifier?: string | undefined;
 
   /**
-   * <p> Tags associated with the resource, for example <code>\{ Name: "ExampleInstance", Environment: "Development" \}</code>. </p>
+   * Tags associated with the resource, for example `\{ Name: "ExampleInstance", Environment: "Development" \}`.
+   *
    * @public
    */
   ResourceTags?: Record<string, string> | undefined;
 
   /**
-   * <p> The timestamp of the last change to the telemetry configuration for the resource. For example, <code>1728679196318</code>. </p>
+   * The timestamp of the last change to the telemetry configuration for the resource. For example, `1728679196318`.
+   *
    * @public
    */
   LastUpdateTimeStamp?: number | undefined;
 
   /**
-   * <p> Specifies the type of telemetry source for a resource, such as EKS cluster logs. </p>
+   * Specifies the type of telemetry source for a resource, such as EKS cluster logs.
+   *
    * @public
    */
   TelemetrySourceType?: TelemetrySourceType | undefined;
@@ -3552,13 +4242,15 @@ export interface TelemetryConfiguration {
  */
 export interface ListResourceTelemetryOutput {
   /**
-   * <p> A list of telemetry configurations for Amazon Web Services resources supported by telemetry config in the caller's account. </p>
+   * A list of telemetry configurations for Amazon Web Services resources supported by telemetry config in the caller's account.
+   *
    * @public
    */
   TelemetryConfigurations?: TelemetryConfiguration[] | undefined;
 
   /**
-   * <p> The token for the next set of items to return. A previous call generates this token. </p>
+   * The token for the next set of items to return. A previous call generates this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3569,43 +4261,60 @@ export interface ListResourceTelemetryOutput {
  */
 export interface ListResourceTelemetryForOrganizationInput {
   /**
-   * <p> A list of Amazon Web Services accounts used to filter the resources to those associated with the specified accounts. </p>
+   * A list of Amazon Web Services accounts used to filter the resources to those associated with the specified accounts.
+   *
    * @public
    */
   AccountIdentifiers?: string[] | undefined;
 
   /**
-   * <p> A string used to filter resources in the organization which have a <code>ResourceIdentifier</code> starting with the <code>ResourceIdentifierPrefix</code>. </p>
+   * A string used to filter resources in the organization which have a `ResourceIdentifier` starting with the `ResourceIdentifierPrefix`.
+   *
    * @public
    */
   ResourceIdentifierPrefix?: string | undefined;
 
   /**
-   * <p> A list of resource types used to filter resources in the organization. If this parameter is provided, the service returns the resources in the same order as specified in the request. Currently supported resource types for discovery are:</p> <ul> <li> <p> <code>AWS::EC2::Instance</code> </p> </li> <li> <p> <code>AWS::EC2::VPC</code> </p> </li> <li> <p> <code>AWS::Lambda::Function</code> </p> </li> <li> <p> <code>AWS::EKS::Cluster</code> </p> </li> <li> <p> <code>AWS::WAFv2::WebACL</code> </p> </li> <li> <p> <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code> (Network Load Balancers only)</p> </li> </ul>
+   * A list of resource types used to filter resources in the organization. If this parameter is provided, the service returns the resources
+   * in the same order as specified in the request. Currently supported resource types for discovery are:
+   *
+   * - `AWS::EC2::Instance`
+   * - `AWS::EC2::VPC`
+   * - `AWS::Lambda::Function`
+   * - `AWS::EKS::Cluster`
+   * - `AWS::WAFv2::WebACL`
+   * - `AWS::ElasticLoadBalancingV2::LoadBalancer` (Network Load Balancers only)
+   *
    * @public
    */
   ResourceTypes?: ResourceType[] | undefined;
 
   /**
-   * <p> A key-value pair to filter resources in the organization based on the telemetry type and the state of the telemetry configuration. The key is the telemetry type and the value is the state. </p>
+   * A key-value pair to filter resources in the organization based on the telemetry type and the state of the telemetry configuration. The
+   * key is the telemetry type and the value is the state.
+   *
    * @public
    */
   TelemetryConfigurationState?: Partial<Record<TelemetryType, TelemetryState>> | undefined;
 
   /**
-   * <p> A key-value pair to filter resources in the organization based on tags associated with the resource. Fore more information about tags, see <a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/what-are-tags.html">What are tags?</a> </p>
+   * A key-value pair to filter resources in the organization based on tags associated with the resource. Fore more information about tags,
+   * see [What are tags?](https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/what-are-tags.html)
+   *
    * @public
    */
   ResourceTags?: Record<string, string> | undefined;
 
   /**
-   * <p> A number field used to limit the number of results within the returned list. </p>
+   * A number field used to limit the number of results within the returned list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> The token for the next set of items to return. A previous call provides this token. </p>
+   * The token for the next set of items to return. A previous call provides this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3616,13 +4325,15 @@ export interface ListResourceTelemetryForOrganizationInput {
  */
 export interface ListResourceTelemetryForOrganizationOutput {
   /**
-   * <p> A list of telemetry configurations for Amazon Web Services resources supported by telemetry config in the organization. </p>
+   * A list of telemetry configurations for Amazon Web Services resources supported by telemetry config in the organization.
+   *
    * @public
    */
   TelemetryConfigurations?: TelemetryConfiguration[] | undefined;
 
   /**
-   * <p> The token for the next set of items to return. A previous call provides this token. </p>
+   * The token for the next set of items to return. A previous call provides this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3633,13 +4344,15 @@ export interface ListResourceTelemetryForOrganizationOutput {
  */
 export interface ListS3TableIntegrationsInput {
   /**
-   * <p>The maximum number of S3 Table integrations to return in a single call.</p>
+   * The maximum number of S3 Table integrations to return in a single call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next set of results. A previous call generates this token.</p>
+   * The token for the next set of results. A previous call generates this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3650,13 +4363,15 @@ export interface ListS3TableIntegrationsInput {
  */
 export interface ListS3TableIntegrationsOutput {
   /**
-   * <p>A list of S3 Table integration summaries containing key information about each integration.</p>
+   * A list of S3 Table integration summaries containing key information about each integration.
+   *
    * @public
    */
   IntegrationSummaries?: IntegrationSummary[] | undefined;
 
   /**
-   * <p>A token to resume pagination of results.</p>
+   * A token to resume pagination of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3667,7 +4382,8 @@ export interface ListS3TableIntegrationsOutput {
  */
 export interface ListTagsForResourceInput {
   /**
-   * <p> The Amazon Resource Name (ARN) of the telemetry rule resource whose tags you want to list. </p>
+   * The Amazon Resource Name (ARN) of the telemetry rule resource whose tags you want to list.
+   *
    * @public
    */
   ResourceARN: string | undefined;
@@ -3678,7 +4394,8 @@ export interface ListTagsForResourceInput {
  */
 export interface ListTagsForResourceOutput {
   /**
-   * <p> The list of tags associated with the telemetry rule resource. </p>
+   * The list of tags associated with the telemetry rule resource.
+   *
    * @public
    */
   Tags: Record<string, string> | undefined;
@@ -3689,61 +4406,71 @@ export interface ListTagsForResourceOutput {
  */
 export interface ListTelemetryPipelinesInput {
   /**
-   * <p>The maximum number of telemetry pipelines to return in a single call.</p>
+   * The maximum number of telemetry pipelines to return in a single call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next set of results. A previous call generates this token.</p>
+   * The token for the next set of results. A previous call generates this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Contains summary information about a telemetry pipeline for listing operations.</p>
+ * Contains summary information about a telemetry pipeline for listing operations.
+ *
  * @public
  */
 export interface TelemetryPipelineSummary {
   /**
-   * <p>The timestamp when the telemetry pipeline was created.</p>
+   * The timestamp when the telemetry pipeline was created.
+   *
    * @public
    */
   CreatedTimeStamp?: number | undefined;
 
   /**
-   * <p>The timestamp when the telemetry pipeline was last updated.</p>
+   * The timestamp when the telemetry pipeline was last updated.
+   *
    * @public
    */
   LastUpdateTimeStamp?: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the telemetry pipeline.</p>
+   * The Amazon Resource Name (ARN) of the telemetry pipeline.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The name of the telemetry pipeline.</p>
+   * The name of the telemetry pipeline.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The current status of the telemetry pipeline.</p>
+   * The current status of the telemetry pipeline.
+   *
    * @public
    */
   Status?: TelemetryPipelineStatus | undefined;
 
   /**
-   * <p>The key-value pairs associated with the telemetry pipeline resource.</p>
+   * The key-value pairs associated with the telemetry pipeline resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>A summary of the pipeline configuration components.</p>
+   * A summary of the pipeline configuration components.
+   *
    * @public
    */
   ConfigurationSummary?: ConfigurationSummary | undefined;
@@ -3754,13 +4481,15 @@ export interface TelemetryPipelineSummary {
  */
 export interface ListTelemetryPipelinesOutput {
   /**
-   * <p>A list of telemetry pipeline summaries containing key information about each pipeline.</p>
+   * A list of telemetry pipeline summaries containing key information about each pipeline.
+   *
    * @public
    */
   PipelineSummaries?: TelemetryPipelineSummary[] | undefined;
 
   /**
-   * <p>A token to resume pagination of results.</p>
+   * A token to resume pagination of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3771,67 +4500,79 @@ export interface ListTelemetryPipelinesOutput {
  */
 export interface ListTelemetryRulesInput {
   /**
-   * <p> A string to filter telemetry rules whose names begin with the specified prefix. </p>
+   * A string to filter telemetry rules whose names begin with the specified prefix.
+   *
    * @public
    */
   RuleNamePrefix?: string | undefined;
 
   /**
-   * <p> The maximum number of telemetry rules to return in a single call. </p>
+   * The maximum number of telemetry rules to return in a single call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> The token for the next set of results. A previous call generates this token. </p>
+   * The token for the next set of results. A previous call generates this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p> A summary of a telemetry rule's key properties. </p>
+ * A summary of a telemetry rule's key properties.
+ *
  * @public
  */
 export interface TelemetryRuleSummary {
   /**
-   * <p> The name of the telemetry rule. </p>
+   * The name of the telemetry rule.
+   *
    * @public
    */
   RuleName?: string | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the telemetry rule. </p>
+   * The Amazon Resource Name (ARN) of the telemetry rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
 
   /**
-   * <p> The timestamp when the telemetry rule was created. </p>
+   * The timestamp when the telemetry rule was created.
+   *
    * @public
    */
   CreatedTimeStamp?: number | undefined;
 
   /**
-   * <p> The timestamp when the telemetry rule was last modified. </p>
+   * The timestamp when the telemetry rule was last modified.
+   *
    * @public
    */
   LastUpdateTimeStamp?: number | undefined;
 
   /**
-   * <p> The type of Amazon Web Services resource the rule applies to. </p>
+   * The type of Amazon Web Services resource the rule applies to.
+   *
    * @public
    */
   ResourceType?: ResourceType | undefined;
 
   /**
-   * <p> The type of telemetry (Logs, Metrics, Traces, or Insights) the rule configures. </p>
+   * The type of telemetry (Logs, Metrics, Traces, or Insights) the rule configures.
+   *
    * @public
    */
   TelemetryType?: TelemetryType | undefined;
 
   /**
-   * <p> The types of telemetry sources configured for this rule, such as VPC Flow Logs or EKS audit logs. TelemetrySourceTypes must be correlated with the specific resource type. </p>
+   * The types of telemetry sources configured for this rule, such as VPC Flow Logs or EKS audit logs. TelemetrySourceTypes must be
+   * correlated with the specific resource type.
+   *
    * @public
    */
   TelemetrySourceTypes?: TelemetrySourceType[] | undefined;
@@ -3842,13 +4583,15 @@ export interface TelemetryRuleSummary {
  */
 export interface ListTelemetryRulesOutput {
   /**
-   * <p> A list of telemetry rule summaries. </p>
+   * A list of telemetry rule summaries.
+   *
    * @public
    */
   TelemetryRuleSummaries?: TelemetryRuleSummary[] | undefined;
 
   /**
-   * <p> A token to resume pagination of results. </p>
+   * A token to resume pagination of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3859,31 +4602,36 @@ export interface ListTelemetryRulesOutput {
  */
 export interface ListTelemetryRulesForOrganizationInput {
   /**
-   * <p> A string to filter organization telemetry rules whose names begin with the specified prefix. </p>
+   * A string to filter organization telemetry rules whose names begin with the specified prefix.
+   *
    * @public
    */
   RuleNamePrefix?: string | undefined;
 
   /**
-   * <p> The list of account IDs to filter organization telemetry rules by their source accounts. </p>
+   * The list of account IDs to filter organization telemetry rules by their source accounts.
+   *
    * @public
    */
   SourceAccountIds?: string[] | undefined;
 
   /**
-   * <p> The list of organizational unit IDs to filter organization telemetry rules by their source organizational units. </p>
+   * The list of organizational unit IDs to filter organization telemetry rules by their source organizational units.
+   *
    * @public
    */
   SourceOrganizationUnitIds?: string[] | undefined;
 
   /**
-   * <p> The maximum number of organization telemetry rules to return in a single call. </p>
+   * The maximum number of organization telemetry rules to return in a single call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> The token for the next set of results. A previous call generates this token. </p>
+   * The token for the next set of results. A previous call generates this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3894,13 +4642,15 @@ export interface ListTelemetryRulesForOrganizationInput {
  */
 export interface ListTelemetryRulesForOrganizationOutput {
   /**
-   * <p> A list of organization telemetry rule summaries. </p>
+   * A list of organization telemetry rule summaries.
+   *
    * @public
    */
   TelemetryRuleSummaries?: TelemetryRuleSummary[] | undefined;
 
   /**
-   * <p> A token to resume pagination of results. </p>
+   * A token to resume pagination of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3911,49 +4661,68 @@ export interface ListTelemetryRulesForOrganizationOutput {
  */
 export interface ListThirdPartyTelemetryEnrichmentsInput {
   /**
-   * <p>Returns only the enrichments that have this status. Valid values:</p> <ul> <li> <p> <code>Initializing</code> - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.</p> </li> <li> <p> <code>Running</code> - The enrichment is active.</p> </li> <li> <p> <code>Stopped</code> - The enrichment is stopped.</p> </li> <li> <p> <code>Impaired</code> - The enrichment has a problem. <code>StatusReason</code> describes the problem.</p> </li> </ul>
+   * Returns only the enrichments that have this status. Valid values:
+   *
+   * - `Initializing` - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.
+   * - `Running` - The enrichment is active.
+   * - `Stopped` - The enrichment is stopped.
+   * - `Impaired` - The enrichment has a problem. `StatusReason` describes the problem.
+   *
    * @public
    */
   Status?: ThirdPartyTelemetryEnrichmentStatus | undefined;
 
   /**
-   * <p>Returns only the enrichments for this third-party telemetry source.</p>
+   * Returns only the enrichments for this third-party telemetry source.
+   *
    * @public
    */
   TelemetrySource?: ThirdPartyTelemetrySource | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single call. If you omit this parameter, the operation returns up to 100 results.</p>
+   * The maximum number of results to return in a single call. If you omit this parameter, the operation returns up to 100 results.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next set of results. A previous call generates this token. If you omit this parameter, the operation returns the first page of results.</p>
+   * The token for the next set of results. A previous call generates this token. If you omit this parameter, the operation returns the
+   * first page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information about a third-party telemetry enrichment, as returned by <code>ListThirdPartyTelemetryEnrichments</code>.</p>
+ * Summary information about a third-party telemetry enrichment, as returned by `ListThirdPartyTelemetryEnrichments`.
+ *
  * @public
  */
 export interface ThirdPartyTelemetryEnrichmentSummary {
   /**
-   * <p>The name of the enrichment.</p>
+   * The name of the enrichment.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The third-party telemetry source of the enrichment.</p>
+   * The third-party telemetry source of the enrichment.
+   *
    * @public
    */
   TelemetrySource?: ThirdPartyTelemetrySource | undefined;
 
   /**
-   * <p>The current status of the enrichment. Valid values:</p> <ul> <li> <p> <code>Initializing</code> - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.</p> </li> <li> <p> <code>Running</code> - The enrichment is active.</p> </li> <li> <p> <code>Stopped</code> - The enrichment is stopped.</p> </li> <li> <p> <code>Impaired</code> - The enrichment has a problem. <code>StatusReason</code> describes the problem.</p> </li> </ul>
+   * The current status of the enrichment. Valid values:
+   *
+   * - `Initializing` - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.
+   * - `Running` - The enrichment is active.
+   * - `Stopped` - The enrichment is stopped.
+   * - `Impaired` - The enrichment has a problem. `StatusReason` describes the problem.
+   *
    * @public
    */
   Status?: ThirdPartyTelemetryEnrichmentStatus | undefined;
@@ -3964,13 +4733,15 @@ export interface ThirdPartyTelemetryEnrichmentSummary {
  */
 export interface ListThirdPartyTelemetryEnrichmentsOutput {
   /**
-   * <p>The enrichments in your account and Region.</p>
+   * The enrichments in your account and Region.
+   *
    * @public
    */
   TelemetryEnrichments?: ThirdPartyTelemetryEnrichmentSummary[] | undefined;
 
   /**
-   * <p>A token to resume pagination of results.</p>
+   * A token to resume pagination of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3981,25 +4752,36 @@ export interface ListThirdPartyTelemetryEnrichmentsOutput {
  */
 export interface PutConnectorTelemetryManifestInput {
   /**
-   * <p>The connector. Specify one of the following:</p> <ul> <li> <p>The Amazon Resource Name (ARN) of the connector</p> </li> <li> <p>The ID of the connector</p> </li> </ul>
+   * The connector. Specify one of the following:
+   *
+   * - The Amazon Resource Name (ARN) of the connector
+   * - The ID of the connector
+   *
    * @public
    */
   ConnectorIdentifier: string | undefined;
 
   /**
-   * <p>The telemetry manifest.</p>
+   * The telemetry manifest.
+   *
    * @public
    */
   Manifest: TelemetryManifest | undefined;
 
   /**
-   * <p>The version of the telemetry manifest that you expect to replace, as returned by <code>GetConnectorTelemetryManifest</code>. Omit this value when you create the first telemetry manifest. If the value doesn't match the current version, the request fails with a <code>ConflictException</code>.</p>
+   * The version of the telemetry manifest that you expect to replace, as returned by `GetConnectorTelemetryManifest`. Omit this value when
+   * you create the first telemetry manifest. If the value doesn't match the current version, the request fails with a `ConflictException`.
+   *
    * @public
    */
   ExpectedVersion?: number | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same telemetry manifest, the service returns the stored version without an error. If you use the same token with a different telemetry manifest, the service returns a <code>ValidationException</code>. This operation is idempotent when you use the same token and parameters.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If you use an Amazon Web
+   * Services SDK, the SDK generates this value and reuses it on retries. If this token matches a previous request with the same telemetry
+   * manifest, the service returns the stored version without an error. If you use the same token with a different telemetry manifest, the
+   * service returns a `ValidationException`. This operation is idempotent when you use the same token and parameters.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -4010,7 +4792,8 @@ export interface PutConnectorTelemetryManifestInput {
  */
 export interface PutConnectorTelemetryManifestOutput {
   /**
-   * <p>The version of the telemetry manifest after this update.</p>
+   * The version of the telemetry manifest after this update.
+   *
    * @public
    */
   Version: number | undefined;
@@ -4021,13 +4804,15 @@ export interface PutConnectorTelemetryManifestOutput {
  */
 export interface StartTelemetryEnrichmentOutput {
   /**
-   * <p> The status of the resource tags for telemetry feature after the start operation (<code>Running</code>, <code>Stopped</code>, or <code>Impaired</code>). </p>
+   * The status of the resource tags for telemetry feature after the start operation (`Running`, `Stopped`, or `Impaired`).
+   *
    * @public
    */
   Status?: TelemetryEnrichmentStatus | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the Resource Explorer managed view created for resource tags for telemetry. </p>
+   * The Amazon Resource Name (ARN) of the Resource Explorer managed view created for resource tags for telemetry.
+   *
    * @public
    */
   AwsResourceExplorerManagedViewArn?: string | undefined;
@@ -4038,13 +4823,20 @@ export interface StartTelemetryEnrichmentOutput {
  */
 export interface StartTelemetryEvaluationInput {
   /**
-   * <p> An optional list of Amazon Web Services Regions to include in multi-region telemetry evaluation. The current region is always implicitly included and must not be specified in this list. When provided, telemetry evaluation starts in the current region and propagates to all specified regions. Mutually exclusive with <code>AllRegions</code>. If neither <code>Regions</code> nor <code>AllRegions</code> is provided, the operation applies only to the current region. </p>
+   * An optional list of Amazon Web Services Regions to include in multi-region telemetry evaluation. The current region is always
+   * implicitly included and must not be specified in this list. When provided, telemetry evaluation starts in the current region and
+   * propagates to all specified regions. Mutually exclusive with `AllRegions`. If neither `Regions` nor `AllRegions` is provided, the
+   * operation applies only to the current region.
+   *
    * @public
    */
   Regions?: string[] | undefined;
 
   /**
-   * <p> If set to <code>true</code>, telemetry evaluation starts in all Amazon Web Services Regions where Amazon CloudWatch Observability Admin is available in the current partition. The current region becomes the home region for managing multi-region evaluation. When new regions become available, evaluation automatically expands to include them. Mutually exclusive with <code>Regions</code>. </p>
+   * If set to `true`, telemetry evaluation starts in all Amazon Web Services Regions where Amazon CloudWatch Observability Admin is
+   * available in the current partition. The current region becomes the home region for managing multi-region evaluation. When new regions
+   * become available, evaluation automatically expands to include them. Mutually exclusive with `Regions`.
+   *
    * @public
    */
   AllRegions?: boolean | undefined;
@@ -4055,20 +4847,30 @@ export interface StartTelemetryEvaluationInput {
  */
 export interface StartTelemetryEvaluationForOrganizationInput {
   /**
-   * <p> An optional list of Amazon Web Services Regions to include in multi-region telemetry evaluation for the organization. The current region is always implicitly included and must not be specified in this list. When provided, telemetry evaluation starts in the current region and propagates to all specified regions for the organization. Mutually exclusive with <code>AllRegions</code>. If neither <code>Regions</code> nor <code>AllRegions</code> is provided, the operation applies only to the current region. </p>
+   * An optional list of Amazon Web Services Regions to include in multi-region telemetry evaluation for the organization. The current
+   * region is always implicitly included and must not be specified in this list. When provided, telemetry evaluation starts in the current
+   * region and propagates to all specified regions for the organization. Mutually exclusive with `AllRegions`. If neither `Regions` nor
+   * `AllRegions` is provided, the operation applies only to the current region.
+   *
    * @public
    */
   Regions?: string[] | undefined;
 
   /**
-   * <p> If set to <code>true</code>, telemetry evaluation for the organization starts in all Amazon Web Services Regions where Amazon CloudWatch Observability Admin is available in the current partition. The current region becomes the home region for managing multi-region evaluation for the organization. When new regions become available, evaluation automatically expands to include them. Mutually exclusive with <code>Regions</code>. </p>
+   * If set to `true`, telemetry evaluation for the organization starts in all Amazon Web Services Regions where Amazon CloudWatch
+   * Observability Admin is available in the current partition. The current region becomes the home region for managing multi-region
+   * evaluation for the organization. When new regions become available, evaluation automatically expands to include them. Mutually
+   * exclusive with `Regions`.
+   *
    * @public
    */
   AllRegions?: boolean | undefined;
 }
 
 /**
- * <p>The configuration of the third-party telemetry source that a new enrichment collects resource metadata from. Specify exactly one member.</p>
+ * The configuration of the third-party telemetry source that a new enrichment collects resource metadata from. Specify exactly one
+ * member.
+ *
  * @public
  */
 export type TelemetrySourceConfigurationInput =
@@ -4080,7 +4882,8 @@ export type TelemetrySourceConfigurationInput =
  */
 export namespace TelemetrySourceConfigurationInput {
   /**
-   * <p>The configuration for a Microsoft Azure source.</p>
+   * The configuration for a Microsoft Azure source.
+   *
    * @public
    */
   export interface AzureMember {
@@ -4111,19 +4914,23 @@ export namespace TelemetrySourceConfigurationInput {
  */
 export interface StartThirdPartyTelemetryEnrichmentInput {
   /**
-   * <p>A name for the enrichment. The name must be unique in your account and Region. You can use the name instead of the ARN to identify the enrichment in other operations.</p>
+   * A name for the enrichment. The name must be unique in your account and Region. You can use the name instead of the ARN to identify the
+   * enrichment in other operations.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The third-party telemetry source to collect resource metadata from. Specify exactly one telemetry source.</p>
+   * The third-party telemetry source to collect resource metadata from. Specify exactly one telemetry source.
+   *
    * @public
    */
   TelemetrySourceConfiguration: TelemetrySourceConfigurationInput | undefined;
 
   /**
-   * <p>The tags to associate with the enrichment resource.</p>
+   * The tags to associate with the enrichment resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -4134,37 +4941,48 @@ export interface StartThirdPartyTelemetryEnrichmentInput {
  */
 export interface StartThirdPartyTelemetryEnrichmentOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the enrichment.</p>
+   * The Amazon Resource Name (ARN) of the enrichment.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The name of the enrichment.</p>
+   * The name of the enrichment.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The status of the enrichment after the start operation. Valid values:</p> <ul> <li> <p> <code>Initializing</code> - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.</p> </li> <li> <p> <code>Running</code> - The enrichment is active.</p> </li> <li> <p> <code>Stopped</code> - The enrichment is stopped.</p> </li> <li> <p> <code>Impaired</code> - The enrichment has a problem. <code>StatusReason</code> describes the problem.</p> </li> </ul>
+   * The status of the enrichment after the start operation. Valid values:
+   *
+   * - `Initializing` - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.
+   * - `Running` - The enrichment is active.
+   * - `Stopped` - The enrichment is stopped.
+   * - `Impaired` - The enrichment has a problem. `StatusReason` describes the problem.
+   *
    * @public
    */
   Status: ThirdPartyTelemetryEnrichmentStatus | undefined;
 
   /**
-   * <p>The reason for the current status. This field is present when the status is <code>Impaired</code>.</p>
+   * The reason for the current status. This field is present when the status is `Impaired`.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>The source configuration of the enrichment.</p>
+   * The source configuration of the enrichment.
+   *
    * @public
    */
   TelemetrySourceConfiguration: TelemetrySourceConfigurationOutput | undefined;
 
   /**
-   * <p>The tags associated with the enrichment.</p>
+   * The tags associated with the enrichment.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -4175,7 +4993,8 @@ export interface StartThirdPartyTelemetryEnrichmentOutput {
  */
 export interface StopTelemetryEnrichmentOutput {
   /**
-   * <p> The status of the resource tags for telemetry feature after the stop operation (<code>Running</code>, <code>Stopped</code>, or <code>Impaired</code>). </p>
+   * The status of the resource tags for telemetry feature after the stop operation (`Running`, `Stopped`, or `Impaired`).
+   *
    * @public
    */
   Status?: TelemetryEnrichmentStatus | undefined;
@@ -4186,7 +5005,11 @@ export interface StopTelemetryEnrichmentOutput {
  */
 export interface StopThirdPartyTelemetryEnrichmentInput {
   /**
-   * <p>The identifier of the enrichment to stop. You can specify one of the following:</p> <ul> <li> <p>The name of the enrichment.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the enrichment.</p> </li> </ul>
+   * The identifier of the enrichment to stop. You can specify one of the following:
+   *
+   * - The name of the enrichment.
+   * - The Amazon Resource Name (ARN) of the enrichment.
+   *
    * @public
    */
   TelemetryEnrichmentIdentifier: string | undefined;
@@ -4197,25 +5020,34 @@ export interface StopThirdPartyTelemetryEnrichmentInput {
  */
 export interface StopThirdPartyTelemetryEnrichmentOutput {
   /**
-   * <p>The name of the enrichment.</p>
+   * The name of the enrichment.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The third-party telemetry source of the enrichment.</p>
+   * The third-party telemetry source of the enrichment.
+   *
    * @public
    */
   TelemetrySource: ThirdPartyTelemetrySource | undefined;
 
   /**
-   * <p>The status of the enrichment after the stop operation. Valid values:</p> <ul> <li> <p> <code>Initializing</code> - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.</p> </li> <li> <p> <code>Running</code> - The enrichment is active.</p> </li> <li> <p> <code>Stopped</code> - The enrichment is stopped.</p> </li> <li> <p> <code>Impaired</code> - The enrichment has a problem. <code>StatusReason</code> describes the problem.</p> </li> </ul>
+   * The status of the enrichment after the stop operation. Valid values:
+   *
+   * - `Initializing` - CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.
+   * - `Running` - The enrichment is active.
+   * - `Stopped` - The enrichment is stopped.
+   * - `Impaired` - The enrichment has a problem. `StatusReason` describes the problem.
+   *
    * @public
    */
   Status: ThirdPartyTelemetryEnrichmentStatus | undefined;
 
   /**
-   * <p>The reason for the current status. This field is present when the status is <code>Impaired</code>.</p>
+   * The reason for the current status. This field is present when the status is `Impaired`.
+   *
    * @public
    */
   StatusReason?: string | undefined;
@@ -4226,13 +5058,15 @@ export interface StopThirdPartyTelemetryEnrichmentOutput {
  */
 export interface TagResourceInput {
   /**
-   * <p> The Amazon Resource Name (ARN) of the telemetry rule resource to tag. </p>
+   * The Amazon Resource Name (ARN) of the telemetry rule resource to tag.
+   *
    * @public
    */
   ResourceARN: string | undefined;
 
   /**
-   * <p> The key-value pairs to add or update for the telemetry rule resource. </p>
+   * The key-value pairs to add or update for the telemetry rule resource.
+   *
    * @public
    */
   Tags: Record<string, string> | undefined;
@@ -4243,7 +5077,8 @@ export interface TagResourceInput {
  */
 export interface StartTelemetryPipelineRefreshInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the telemetry pipeline to refresh.</p>
+   * The Amazon Resource Name (ARN) of the telemetry pipeline to refresh.
+   *
    * @public
    */
   PipelineIdentifier: string | undefined;
@@ -4259,13 +5094,15 @@ export interface StartTelemetryPipelineRefreshOutput {}
  */
 export interface UpdateTelemetryPipelineInput {
   /**
-   * <p>The ARN of the telemetry pipeline to update.</p>
+   * The ARN of the telemetry pipeline to update.
+   *
    * @public
    */
   PipelineIdentifier: string | undefined;
 
   /**
-   * <p>The new configuration for the telemetry pipeline, including updated sources, processors, and destinations.</p>
+   * The new configuration for the telemetry pipeline, including updated sources, processors, and destinations.
+   *
    * @public
    */
   Configuration: TelemetryPipelineConfiguration | undefined;
@@ -4277,18 +5114,21 @@ export interface UpdateTelemetryPipelineInput {
 export interface UpdateTelemetryPipelineOutput {}
 
 /**
- * <p>Represents a test record structure used for pipeline testing operations to validate data processing.</p>
+ * Represents a test record structure used for pipeline testing operations to validate data processing.
+ *
  * @public
  */
 export interface _Record {
   /**
-   * <p>The data content of the test record used for pipeline validation.</p>
+   * The data content of the test record used for pipeline validation.
+   *
    * @public
    */
   Data?: string | undefined;
 
   /**
-   * <p>The type of the test record, indicating the format or category of the data.</p>
+   * The type of the test record, indicating the format or category of the data.
+   *
    * @public
    */
   Type?: RecordFormat | undefined;
@@ -4299,49 +5139,58 @@ export interface _Record {
  */
 export interface TestTelemetryPipelineInput {
   /**
-   * <p>The sample records to process through the pipeline configuration for testing purposes.</p>
+   * The sample records to process through the pipeline configuration for testing purposes.
+   *
    * @public
    */
   Records: _Record[] | undefined;
 
   /**
-   * <p>The pipeline configuration to test with the provided sample records.</p>
+   * The pipeline configuration to test with the provided sample records.
+   *
    * @public
    */
   Configuration: TelemetryPipelineConfiguration | undefined;
 
   /**
-   * <p>The type of telemetry signal to test. If not specified, defaults to log processing.</p>
+   * The type of telemetry signal to test. If not specified, defaults to log processing.
+   *
    * @public
    */
   SignalType?: SignalType | undefined;
 }
 
 /**
- * <p>Contains detailed error information from pipeline test operations, providing structured error responses for better debugging and troubleshooting capabilities.</p>
+ * Contains detailed error information from pipeline test operations, providing structured error responses for better debugging and
+ * troubleshooting capabilities.
+ *
  * @public
  */
 export interface PipelineOutputError {
   /**
-   * <p>The detailed error message describing what went wrong during the pipeline test operation for this record.</p>
+   * The detailed error message describing what went wrong during the pipeline test operation for this record.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>Contains the output from pipeline test operations, including processed records and any errors encountered.</p>
+ * Contains the output from pipeline test operations, including processed records and any errors encountered.
+ *
  * @public
  */
 export interface PipelineOutput {
   /**
-   * <p>The processed record output from the pipeline test operation.</p>
+   * The processed record output from the pipeline test operation.
+   *
    * @public
    */
   Record?: _Record | undefined;
 
   /**
-   * <p>Any error that occurred during the pipeline test operation for this record.</p>
+   * Any error that occurred during the pipeline test operation for this record.
+   *
    * @public
    */
   Error?: PipelineOutputError | undefined;
@@ -4352,7 +5201,8 @@ export interface PipelineOutput {
  */
 export interface TestTelemetryPipelineOutput {
   /**
-   * <p>The results of processing the test records through the pipeline configuration, including any outputs or errors.</p>
+   * The results of processing the test records through the pipeline configuration, including any outputs or errors.
+   *
    * @public
    */
   Results?: PipelineOutput[] | undefined;
@@ -4363,13 +5213,15 @@ export interface TestTelemetryPipelineOutput {
  */
 export interface UntagResourceInput {
   /**
-   * <p> The Amazon Resource Name (ARN) of the telemetry rule resource to remove tags from. </p>
+   * The Amazon Resource Name (ARN) of the telemetry rule resource to remove tags from.
+   *
    * @public
    */
   ResourceARN: string | undefined;
 
   /**
-   * <p> The list of tag keys to remove from the telemetry rule resource. </p>
+   * The list of tag keys to remove from the telemetry rule resource.
+   *
    * @public
    */
   TagKeys: string[] | undefined;
@@ -4380,13 +5232,16 @@ export interface UntagResourceInput {
  */
 export interface UpdateCentralizationRuleForOrganizationInput {
   /**
-   * <p>The identifier (name or ARN) of the organization centralization rule to update.</p>
+   * The identifier (name or ARN) of the organization centralization rule to update.
+   *
    * @public
    */
   RuleIdentifier: string | undefined;
 
   /**
-   * <p>The configuration details for the organization-wide centralization rule, including the source configuration and the destination configuration to centralize telemetry data across the organization.</p>
+   * The configuration details for the organization-wide centralization rule, including the source configuration and the destination
+   * configuration to centralize telemetry data across the organization.
+   *
    * @public
    */
   Rule: CentralizationRule | undefined;
@@ -4397,7 +5252,8 @@ export interface UpdateCentralizationRuleForOrganizationInput {
  */
 export interface UpdateCentralizationRuleForOrganizationOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the updated organization centralization rule.</p>
+   * The Amazon Resource Name (ARN) of the updated organization centralization rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
@@ -4408,13 +5264,15 @@ export interface UpdateCentralizationRuleForOrganizationOutput {
  */
 export interface UpdateDatasetIntegrationInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the dataset integration to update.</p>
+   * The Amazon Resource Name (ARN) of the dataset integration to update.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role to associate with the dataset integration.</p>
+   * The Amazon Resource Name (ARN) of the IAM role to associate with the dataset integration.
+   *
    * @public
    */
   RoleArn: string | undefined;
@@ -4425,25 +5283,29 @@ export interface UpdateDatasetIntegrationInput {
  */
 export interface UpdateDatasetIntegrationOutput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the updated dataset integration.</p>
+   * The Amazon Resource Name (ARN) of the updated dataset integration.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role associated with the updated dataset integration.</p>
+   * The Amazon Resource Name (ARN) of the IAM role associated with the updated dataset integration.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>The timestamp when the dataset integration was created.</p>
+   * The timestamp when the dataset integration was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the dataset integration was last updated.</p>
+   * The timestamp when the dataset integration was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -4454,13 +5316,15 @@ export interface UpdateDatasetIntegrationOutput {
  */
 export interface UpdateTelemetryRuleInput {
   /**
-   * <p> The identifier (name or ARN) of the telemetry rule to update. </p>
+   * The identifier (name or ARN) of the telemetry rule to update.
+   *
    * @public
    */
   RuleIdentifier: string | undefined;
 
   /**
-   * <p> The new configuration details for the telemetry rule. </p>
+   * The new configuration details for the telemetry rule.
+   *
    * @public
    */
   Rule: TelemetryRule | undefined;
@@ -4471,7 +5335,8 @@ export interface UpdateTelemetryRuleInput {
  */
 export interface UpdateTelemetryRuleOutput {
   /**
-   * <p> The Amazon Resource Name (ARN) of the updated telemetry rule. </p>
+   * The Amazon Resource Name (ARN) of the updated telemetry rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
@@ -4482,13 +5347,16 @@ export interface UpdateTelemetryRuleOutput {
  */
 export interface UpdateTelemetryRuleForOrganizationInput {
   /**
-   * <p> The identifier (name or ARN) of the organization telemetry rule to update. </p>
+   * The identifier (name or ARN) of the organization telemetry rule to update.
+   *
    * @public
    */
   RuleIdentifier: string | undefined;
 
   /**
-   * <p> The new configuration details for the organization telemetry rule, including resource type, telemetry type, and destination configuration. </p>
+   * The new configuration details for the organization telemetry rule, including resource type, telemetry type, and destination
+   * configuration.
+   *
    * @public
    */
   Rule: TelemetryRule | undefined;
@@ -4499,7 +5367,8 @@ export interface UpdateTelemetryRuleForOrganizationInput {
  */
 export interface UpdateTelemetryRuleForOrganizationOutput {
   /**
-   * <p> The Amazon Resource Name (ARN) of the updated organization telemetry rule. </p>
+   * The Amazon Resource Name (ARN) of the updated organization telemetry rule.
+   *
    * @public
    */
   RuleArn?: string | undefined;
@@ -4510,7 +5379,8 @@ export interface UpdateTelemetryRuleForOrganizationOutput {
  */
 export interface ValidateTelemetryPipelineConfigurationInput {
   /**
-   * <p>The pipeline configuration to validate for syntax and compatibility.</p>
+   * The pipeline configuration to validate for syntax and compatibility.
+   *
    * @public
    */
   Configuration: TelemetryPipelineConfiguration | undefined;
@@ -4521,7 +5391,8 @@ export interface ValidateTelemetryPipelineConfigurationInput {
  */
 export interface ValidateTelemetryPipelineConfigurationOutput {
   /**
-   * <p>A list of validation errors found in the pipeline configuration, if any.</p>
+   * A list of validation errors found in the pipeline configuration, if any.
+   *
    * @public
    */
   Errors?: ValidationError[] | undefined;

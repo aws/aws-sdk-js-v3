@@ -49,9 +49,8 @@ export interface EndpointWithHostLabelOperationCommandOutput extends __MetadataB
  * @see {@link QueryProtocolClientResolvedConfig | config} for QueryProtocolClient's `config` shape.
  *
  * @throws {@link QueryProtocolServiceException}
- * <p>Base exception class for all service exceptions from QueryProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from QueryProtocol service.
  */
 export class EndpointWithHostLabelOperationCommand extends command<EndpointWithHostLabelOperationCommandInput, EndpointWithHostLabelOperationCommandOutput>(
   _ep0,

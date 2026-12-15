@@ -23,14 +23,13 @@ export interface CreateSnapmirrorPolicyCommandInput extends CreateSnapmirrorPoli
 export interface CreateSnapmirrorPolicyCommandOutput extends CreateSnapmirrorPolicyResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a SnapMirror policy for an Amazon FSx for NetApp ONTAP file system or storage
- *             virtual machine (SVM). A SnapMirror policy defines how the SnapMirror relationships that
- *             use the policy replicate data, including which snapshots to transfer, the maximum
- *             number of snapshots to retain on the destination volume, and when to transfer
- *             data.</p>
- *          <p>The <code>CreateSnapmirrorPolicy</code> operation returns while the SnapMirror policy's
- *             lifecycle state is still <code>CREATING</code>. You can check the SnapMirror policy
- *             creation status by calling the DescribeSnapmirrorPolicies operation.</p>
+ * Creates a SnapMirror policy for an Amazon FSx for NetApp ONTAP file system or storage virtual machine (SVM). A SnapMirror policy
+ * defines how the SnapMirror relationships that use the policy replicate data, including which snapshots to transfer, the maximum number
+ * of snapshots to retain on the destination volume, and when to transfer data.
+ *
+ * The `CreateSnapmirrorPolicy` operation returns while the SnapMirror policy's lifecycle state is still `CREATING`. You can check the
+ * SnapMirror policy creation status by calling the DescribeSnapmirrorPolicies operation.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -110,29 +109,34 @@ export interface CreateSnapmirrorPolicyCommandOutput extends CreateSnapmirrorPol
  * @see {@link FSxClientResolvedConfig | config} for FSxClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>A generic error indicating a failure with a client request.</p>
+ *
+ * A generic error indicating a failure with a client request.
  *
  * @throws {@link FileSystemNotFound} (client fault)
- *  <p>No Amazon FSx file systems were found based upon supplied parameters.</p>
+ *
+ * No Amazon FSx file systems were found based upon supplied parameters.
  *
  * @throws {@link IncompatibleParameterError} (client fault)
- *  <p>The error returned when a second request is received with the same client request
- *             token but different parameters settings. A client request token should always uniquely
- *             identify a single request.</p>
+ *
+ * The error returned when a second request is received with the same client request token but different parameters settings. A client
+ * request token should always uniquely identify a single request.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>A generic error indicating a server-side failure.</p>
+ *
+ * A generic error indicating a server-side failure.
  *
  * @throws {@link ServiceLimitExceeded} (client fault)
- *  <p>An error indicating that a particular service limit was exceeded. You can increase
- *             some service limits by contacting Amazon Web Services Support.</p>
+ *
+ * An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web
+ * Services Support.
  *
  * @throws {@link StorageVirtualMachineNotFound} (client fault)
- *  <p>No FSx for ONTAP SVMs were found based upon the supplied parameters.</p>
+ *
+ * No FSx for ONTAP SVMs were found based upon the supplied parameters.
  *
  * @throws {@link FSxServiceException}
- * <p>Base exception class for all service exceptions from FSx service.</p>
  *
+ * Base exception class for all service exceptions from FSx service.
  *
  * @public
  */

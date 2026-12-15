@@ -315,7 +315,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -355,12 +356,14 @@ export type TranslateClientResolvedConfigType = __SmithyResolvedConfiguration<__
 /**
  * @public
  *
- *  The resolved configuration interface of TranslateClient class. This is resolved and normalized from the {@link TranslateClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of TranslateClient class. This is resolved and normalized from the
+ *  {@link TranslateClientConfig | constructor configuration interface}.
  */
 export interface TranslateClientResolvedConfig extends TranslateClientResolvedConfigType {}
 
 /**
- * <p>Provides translation of the input content from the source language to the target language.</p>
+ * Provides translation of the input content from the source language to the target language.
+ *
  * @public
  */
 export class TranslateClient extends __Client<
@@ -370,7 +373,8 @@ export class TranslateClient extends __Client<
   TranslateClientResolvedConfig
 > {
   /**
-   * The resolved configuration of TranslateClient class. This is resolved and normalized from the {@link TranslateClientConfig | constructor configuration interface}.
+   * The resolved configuration of TranslateClient class. This is resolved and normalized from the
+   * {@link TranslateClientConfig | constructor configuration interface}.
    */
   readonly config: TranslateClientResolvedConfig;
 

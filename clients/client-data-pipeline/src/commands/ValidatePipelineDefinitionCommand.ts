@@ -23,15 +23,15 @@ export interface ValidatePipelineDefinitionCommandInput extends ValidatePipeline
 export interface ValidatePipelineDefinitionCommandOutput extends ValidatePipelineDefinitionOutput, __MetadataBearer {}
 
 /**
- * <p>Validates the specified pipeline definition to ensure that it is well formed and can be run without error.</p>
+ * Validates the specified pipeline definition to ensure that it is well formed and can be run without error.
  *
- *         <examples>
- *             <example>
- *                 <name>Example 1</name>
- *                 <description>
+ *         &lt;examples&gt;
+ *             &lt;example&gt;
+ *                 &lt;name&gt;Example 1&lt;/name&gt;
+ *                 &lt;description&gt;
  *                     This example sets an valid pipeline configuration and returns success.
- *                 </description>
- *             <request>
+ *                 &lt;/description&gt;
+ *             &lt;request&gt;
  *
  * POST / HTTP/1.1
  * Content-Type: application/x-amz-json-1.1
@@ -84,8 +84,8 @@ export interface ValidatePipelineDefinitionCommandOutput extends ValidatePipelin
  *   ]
  * \}
  *
- *             </request>
- *             <response>
+ *             &lt;/request&gt;
+ *             &lt;response&gt;
  *
  * x-amzn-RequestId: 92c9f347-0776-11e2-8a14-21bb8a1f50ef
  * Content-Type: application/x-amz-json-1.1
@@ -94,15 +94,15 @@ export interface ValidatePipelineDefinitionCommandOutput extends ValidatePipelin
  *
  * \{"errored": false\}
  *
- *             </response>
- *             </example>
- *             <example>
- *              <name>Example 2</name>
- *             <description>
+ *             &lt;/response&gt;
+ *             &lt;/example&gt;
+ *             &lt;example&gt;
+ *              &lt;name&gt;Example 2&lt;/name&gt;
+ *             &lt;description&gt;
  *                 This example sets an invalid pipeline configuration and returns the associated set of validation errors.
- *             </description>
+ *             &lt;/description&gt;
  *
- *             <request>
+ *             &lt;request&gt;
  *
  * POST / HTTP/1.1
  * Content-Type: application/x-amz-json-1.1
@@ -155,8 +155,8 @@ export interface ValidatePipelineDefinitionCommandOutput extends ValidatePipelin
  *   ]
  * \}
  *
- *             </request>
- *             <response>
+ *             &lt;/request&gt;
+ *             &lt;response&gt;
  *
  * x-amzn-RequestId: 496a1f5a-0e6a-11e2-a61c-bd6312c92ddd
  * Content-Type: application/x-amz-json-1.1
@@ -172,9 +172,9 @@ export interface ValidatePipelineDefinitionCommandOutput extends ValidatePipelin
  *   ]
  * \}
  *
- *             </response>
- *                 </example>
- *         </examples>
+ *             &lt;/response&gt;
+ *                 &lt;/example&gt;
+ *         &lt;/examples&gt;
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -247,20 +247,25 @@ export interface ValidatePipelineDefinitionCommandOutput extends ValidatePipelin
  * @see {@link DataPipelineClientResolvedConfig | config} for DataPipelineClient's `config` shape.
  *
  * @throws {@link InternalServiceError} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link InvalidRequestException} (client fault)
- *  <p>The request was not valid. Verify that your request was properly formatted, that the signature was generated with the correct credentials, and that you haven't exceeded any of the service limits for your account.</p>
+ *
+ * The request was not valid. Verify that your request was properly formatted, that the signature was generated with the correct
+ * credentials, and that you haven't exceeded any of the service limits for your account.
  *
  * @throws {@link PipelineDeletedException} (client fault)
- *  <p>The specified pipeline has been deleted.</p>
+ *
+ * The specified pipeline has been deleted.
  *
  * @throws {@link PipelineNotFoundException} (client fault)
- *  <p>The specified pipeline was not found. Verify that you used the correct user and account identifiers.</p>
+ *
+ * The specified pipeline was not found. Verify that you used the correct user and account identifiers.
  *
  * @throws {@link DataPipelineServiceException}
- * <p>Base exception class for all service exceptions from DataPipeline service.</p>
  *
+ * Base exception class for all service exceptions from DataPipeline service.
  *
  * @public
  */

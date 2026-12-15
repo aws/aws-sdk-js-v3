@@ -231,7 +231,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -271,12 +272,14 @@ export type ForecastqueryClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of ForecastqueryClient class. This is resolved and normalized from the {@link ForecastqueryClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ForecastqueryClient class. This is resolved and normalized from the
+ *  {@link ForecastqueryClientConfig | constructor configuration interface}.
  */
 export interface ForecastqueryClientResolvedConfig extends ForecastqueryClientResolvedConfigType {}
 
 /**
- * <p>Provides APIs for creating and managing Amazon Forecast resources.</p>
+ * Provides APIs for creating and managing Amazon Forecast resources.
+ *
  * @public
  */
 export class ForecastqueryClient extends __Client<
@@ -286,7 +289,8 @@ export class ForecastqueryClient extends __Client<
   ForecastqueryClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ForecastqueryClient class. This is resolved and normalized from the {@link ForecastqueryClientConfig | constructor configuration interface}.
+   * The resolved configuration of ForecastqueryClient class. This is resolved and normalized from the
+   * {@link ForecastqueryClientConfig | constructor configuration interface}.
    */
   readonly config: ForecastqueryClientResolvedConfig;
 

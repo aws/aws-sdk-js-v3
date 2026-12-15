@@ -228,7 +228,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -268,12 +269,19 @@ export type BCMRecommendedActionsClientResolvedConfigType = __SmithyResolvedConf
 /**
  * @public
  *
- *  The resolved configuration interface of BCMRecommendedActionsClient class. This is resolved and normalized from the {@link BCMRecommendedActionsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BCMRecommendedActionsClient class. This is resolved and normalized from the
+ *  {@link BCMRecommendedActionsClientConfig | constructor configuration interface}.
  */
 export interface BCMRecommendedActionsClientResolvedConfig extends BCMRecommendedActionsClientResolvedConfigType {}
 
 /**
- * <p>You can use the Billing and Cost Management Recommended Actions API to programmatically query your best practices and recommendations to optimize your costs.</p> <p>The Billing and Cost Management Recommended Actions API provides the following endpoint:</p> <ul> <li> <p> https://bcm-recommended-actions.us-east-1.api.aws</p> </li> </ul>
+ * You can use the Billing and Cost Management Recommended Actions API to programmatically query your best practices and recommendations
+ * to optimize your costs.
+ *
+ * The Billing and Cost Management Recommended Actions API provides the following endpoint:
+ *
+ * - https://bcm-recommended-actions.us-east-1.api.aws
+ *
  * @public
  */
 export class BCMRecommendedActionsClient extends __Client<
@@ -283,7 +291,8 @@ export class BCMRecommendedActionsClient extends __Client<
   BCMRecommendedActionsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BCMRecommendedActionsClient class. This is resolved and normalized from the {@link BCMRecommendedActionsClientConfig | constructor configuration interface}.
+   * The resolved configuration of BCMRecommendedActionsClient class. This is resolved and normalized from the
+   * {@link BCMRecommendedActionsClientConfig | constructor configuration interface}.
    */
   readonly config: BCMRecommendedActionsClientResolvedConfig;
 

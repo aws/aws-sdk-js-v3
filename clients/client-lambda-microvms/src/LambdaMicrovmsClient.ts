@@ -336,7 +336,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -376,12 +377,14 @@ export type LambdaMicrovmsClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of LambdaMicrovmsClient class. This is resolved and normalized from the {@link LambdaMicrovmsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LambdaMicrovmsClient class. This is resolved and normalized from the
+ *  {@link LambdaMicrovmsClientConfig | constructor configuration interface}.
  */
 export interface LambdaMicrovmsClientResolvedConfig extends LambdaMicrovmsClientResolvedConfigType {}
 
 /**
- * <p>Provides APIs to create, manage, and operate AWS Lambda MicroVMs and their associated MicroVM Image environments.</p>
+ * Provides APIs to create, manage, and operate AWS Lambda MicroVMs and their associated MicroVM Image environments.
+ *
  * @public
  */
 export class LambdaMicrovmsClient extends __Client<
@@ -391,7 +394,8 @@ export class LambdaMicrovmsClient extends __Client<
   LambdaMicrovmsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LambdaMicrovmsClient class. This is resolved and normalized from the {@link LambdaMicrovmsClientConfig | constructor configuration interface}.
+   * The resolved configuration of LambdaMicrovmsClient class. This is resolved and normalized from the
+   * {@link LambdaMicrovmsClientConfig | constructor configuration interface}.
    */
   readonly config: LambdaMicrovmsClientResolvedConfig;
 

@@ -342,7 +342,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -382,12 +383,26 @@ export type BackupGatewayClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of BackupGatewayClient class. This is resolved and normalized from the {@link BackupGatewayClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BackupGatewayClient class. This is resolved and normalized from the
+ *  {@link BackupGatewayClientConfig | constructor configuration interface}.
  */
 export interface BackupGatewayClientResolvedConfig extends BackupGatewayClientResolvedConfigType {}
 
 /**
- * <fullname>Backup gateway</fullname> <p>Backup gateway connects Backup to your hypervisor, so you can create, store, and restore backups of your virtual machines (VMs) anywhere, whether on-premises or in the VMware Cloud (VMC) on Amazon Web Services.</p> <p>Add on-premises resources by connecting to a hypervisor through a gateway. Backup will automatically discover the resources in your hypervisor.</p> <p>Use Backup to assign virtual or on-premises resources to a backup plan, or run on-demand backups. Once you have backed up your resources, you can view them and restore them like any resource supported by Backup.</p> <p>To download the Amazon Web Services software to get started, navigate to the Backup console, choose <b>Gateways</b>, then choose <b>Create gateway</b>.</p>
+ * Backup gateway
+ *
+ * Backup gateway connects Backup to your hypervisor, so you can create, store, and restore backups of your virtual machines (VMs)
+ * anywhere, whether on-premises or in the VMware Cloud (VMC) on Amazon Web Services.
+ *
+ * Add on-premises resources by connecting to a hypervisor through a gateway. Backup will automatically discover the resources in your
+ * hypervisor.
+ *
+ * Use Backup to assign virtual or on-premises resources to a backup plan, or run on-demand backups. Once you have backed up your
+ * resources, you can view them and restore them like any resource supported by Backup.
+ *
+ * To download the Amazon Web Services software to get started, navigate to the Backup console, choose **Gateways**, then choose **Create
+ * gateway**.
+ *
  * @public
  */
 export class BackupGatewayClient extends __Client<
@@ -397,7 +412,8 @@ export class BackupGatewayClient extends __Client<
   BackupGatewayClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BackupGatewayClient class. This is resolved and normalized from the {@link BackupGatewayClientConfig | constructor configuration interface}.
+   * The resolved configuration of BackupGatewayClient class. This is resolved and normalized from the
+   * {@link BackupGatewayClientConfig | constructor configuration interface}.
    */
   readonly config: BackupGatewayClientResolvedConfig;
 

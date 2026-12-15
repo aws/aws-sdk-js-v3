@@ -312,7 +312,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -352,12 +353,15 @@ export type PartnerCentralBenefitsClientResolvedConfigType = __SmithyResolvedCon
 /**
  * @public
  *
- *  The resolved configuration interface of PartnerCentralBenefitsClient class. This is resolved and normalized from the {@link PartnerCentralBenefitsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PartnerCentralBenefitsClient class. This is resolved and normalized from the
+ *  {@link PartnerCentralBenefitsClientConfig | constructor configuration interface}.
  */
 export interface PartnerCentralBenefitsClientResolvedConfig extends PartnerCentralBenefitsClientResolvedConfigType {}
 
 /**
- * <p>AWS Partner Central Benefits Service provides APIs for managing partner benefits, applications, and allocations within the AWS Partner Network ecosystem.</p>
+ * AWS Partner Central Benefits Service provides APIs for managing partner benefits, applications, and allocations within the AWS Partner
+ * Network ecosystem.
+ *
  * @public
  */
 export class PartnerCentralBenefitsClient extends __Client<
@@ -367,7 +371,8 @@ export class PartnerCentralBenefitsClient extends __Client<
   PartnerCentralBenefitsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PartnerCentralBenefitsClient class. This is resolved and normalized from the {@link PartnerCentralBenefitsClientConfig | constructor configuration interface}.
+   * The resolved configuration of PartnerCentralBenefitsClient class. This is resolved and normalized from the
+   * {@link PartnerCentralBenefitsClientConfig | constructor configuration interface}.
    */
   readonly config: PartnerCentralBenefitsClientResolvedConfig;
 

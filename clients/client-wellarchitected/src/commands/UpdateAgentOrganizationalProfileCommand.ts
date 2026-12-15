@@ -26,7 +26,19 @@ export interface UpdateAgentOrganizationalProfileCommandInput extends UpdateAgen
 export interface UpdateAgentOrganizationalProfileCommandOutput extends UpdateAgentOrganizationalProfileResponse, __MetadataBearer {}
 
 /**
- * <p>Updates an Organizational Profile. Organizational Profiles are specific to Profiles created using AWS Organizations integration. Include only the fields you want to change; any field you omit from the request keeps its current value.</p> <p>To clear an optional text field, supply an empty string for it; the field is then unset, and a subsequent read omits it rather than returning an empty string. Omitting the field from the request leaves the stored value in place. <code>description</code> and <code>businessOverview</code> can be cleared this way. <code>displayName</code> cannot be cleared because a display name is required, though you can change it. <code>pillars</code> cannot be cleared because a profile must target at least one pillar.</p> <p> <code>organizationalAggregationConfiguration</code> behaves differently because it is a structure rather than a text field. Supplying it with both its <code>organizationalUnits</code> and <code>accounts</code> lists empty removes every monitored organizational unit and account, but the field itself remains set: a subsequent read returns the structure with two empty lists rather than omitting it. Omitting the field from the request keeps the stored boundary.</p>
+ * Updates an Organizational Profile. Organizational Profiles are specific to Profiles created using AWS Organizations integration.
+ * Include only the fields you want to change; any field you omit from the request keeps its current value.
+ *
+ * To clear an optional text field, supply an empty string for it; the field is then unset, and a subsequent read omits it rather than
+ * returning an empty string. Omitting the field from the request leaves the stored value in place. `description` and `businessOverview`
+ * can be cleared this way. `displayName` cannot be cleared because a display name is required, though you can change it. `pillars` cannot
+ * be cleared because a profile must target at least one pillar.
+ *
+ * `organizationalAggregationConfiguration` behaves differently because it is a structure rather than a text field. Supplying it with both
+ * its `organizationalUnits` and `accounts` lists empty removes every monitored organizational unit and account, but the field itself
+ * remains set: a subsequent read returns the structure with two empty lists rather than omitting it. Omitting the field from the request
+ * keeps the stored boundary.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -115,23 +127,28 @@ export interface UpdateAgentOrganizationalProfileCommandOutput extends UpdateAge
  * @see {@link WellArchitectedClientResolvedConfig | config} for WellArchitectedClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>User does not have sufficient access to perform this action.</p>
+ *
+ * User does not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>There is a problem with the Well-Architected Tool API service.</p>
+ *
+ * There is a problem with the Well-Architected Tool API service.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Request was denied due to request throttling.</p>
+ *
+ * Request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The user input is not valid.</p>
+ *
+ * The user input is not valid.
  *
  * @throws {@link WellArchitectedServiceException}
- * <p>Base exception class for all service exceptions from WellArchitected service.</p>
  *
+ * Base exception class for all service exceptions from WellArchitected service.
  *
  * @public
  */

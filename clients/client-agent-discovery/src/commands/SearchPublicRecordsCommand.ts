@@ -106,10 +106,9 @@ export interface SearchPublicRecordsCommandOutput extends SearchPublicRecordsRes
  * @throws {@link InternalServerException} (server fault)
  *  Thrown on an internal defect — a bug or malformed state, not a failed dependency.
  *
- * <p>⚠️ Deliberately a **permanent** failure. Repeating a request that failed to serialize will fail
- * identically, so treating a 500 as retryable would spin a poison message through redelivery forever
- * instead of letting it reach a dead-letter queue. Dependency failures that *are* worth retrying use
- * `ServiceUnavailableException` and its 503 instead.
+ * ⚠️ Deliberately a **permanent** failure. Repeating a request that failed to serialize will fail identically, so treating a 500 as
+ * retryable would spin a poison message through redelivery forever instead of letting it reach a dead-letter queue. Dependency failures
+ * that *are* worth retrying use `ServiceUnavailableException` and its 503 instead.
  *
  * @throws {@link ThrottlingException} (client fault)
  *  Thrown when the caller exceeds a rate/burst limit (D-9). ARD's code for it is `RATE_LIMIT_EXCEEDED`.
@@ -117,12 +116,12 @@ export interface SearchPublicRecordsCommandOutput extends SearchPublicRecordsRes
  * @throws {@link ValidationException} (client fault)
  *  Thrown when a request fails input validation.
  *
- * <p>`errorCode` carries ARD's Appendix B code, `INVALID_ARGUMENT`, which ARD's OpenAPI makes a required
- * member of every error body on the ARD surface. The Amazon-shaped and internal surfaces leave it unset.
+ * `errorCode` carries ARD's Appendix B code, `INVALID_ARGUMENT`, which ARD's OpenAPI makes a required member of every error body on the
+ * ARD surface. The Amazon-shaped and internal surfaces leave it unset.
  *
  * @throws {@link AgentDiscoveryServiceException}
- * <p>Base exception class for all service exceptions from AgentDiscovery service.</p>
  *
+ * Base exception class for all service exceptions from AgentDiscovery service.
  *
  * @example To search for agents by keyword
  * ```javascript

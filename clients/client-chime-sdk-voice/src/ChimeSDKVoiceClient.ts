@@ -765,7 +765,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -805,13 +806,16 @@ export type ChimeSDKVoiceClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of ChimeSDKVoiceClient class. This is resolved and normalized from the {@link ChimeSDKVoiceClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ChimeSDKVoiceClient class. This is resolved and normalized from the
+ *  {@link ChimeSDKVoiceClientConfig | constructor configuration interface}.
  */
 export interface ChimeSDKVoiceClientResolvedConfig extends ChimeSDKVoiceClientResolvedConfigType {}
 
 /**
- * <p>The Amazon Chime SDK telephony APIs in this section enable developers to create PSTN calling solutions that use Amazon Chime SDK Voice Connectors, and Amazon Chime SDK SIP media applications. Developers can
- *           also order and manage phone numbers, create and manage Voice Connectors and SIP media applications, and run voice analytics.</p>
+ * The Amazon Chime SDK telephony APIs in this section enable developers to create PSTN calling solutions that use Amazon Chime SDK Voice
+ * Connectors, and Amazon Chime SDK SIP media applications. Developers can also order and manage phone numbers, create and manage Voice
+ * Connectors and SIP media applications, and run voice analytics.
+ *
  * @public
  */
 export class ChimeSDKVoiceClient extends __Client<
@@ -821,7 +825,8 @@ export class ChimeSDKVoiceClient extends __Client<
   ChimeSDKVoiceClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ChimeSDKVoiceClient class. This is resolved and normalized from the {@link ChimeSDKVoiceClientConfig | constructor configuration interface}.
+   * The resolved configuration of ChimeSDKVoiceClient class. This is resolved and normalized from the
+   * {@link ChimeSDKVoiceClientConfig | constructor configuration interface}.
    */
   readonly config: ChimeSDKVoiceClientResolvedConfig;
 

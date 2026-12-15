@@ -26,7 +26,8 @@ export interface GetNetworkingFlexCostAllocationPolicyVersionsCommandInput exten
 export interface GetNetworkingFlexCostAllocationPolicyVersionsCommandOutput extends GetNetworkingFlexCostAllocationPolicyVersionsResult, __MetadataBearer {}
 
 /**
- * <p>Retrieves the versions of a flex cost allocation policy.</p>
+ * Retrieves the versions of a flex cost allocation policy.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -118,8 +119,8 @@ export interface GetNetworkingFlexCostAllocationPolicyVersionsCommandOutput exte
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

@@ -23,7 +23,10 @@ export interface GetOfferTermsCommandInput extends GetOfferTermsInput {}
 export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __MetadataBearer {}
 
 /**
- * <p>Retrieves the terms attached to an offer, such as pricing terms (usage-based, contract, Bring Your Own License (BYOL), free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>
+ * Retrieves the terms attached to an offer, such as pricing terms (usage-based, contract, Bring Your Own License (BYOL), free trial),
+ * legal terms, payment schedules, validity terms, support terms, and renewal terms. The operation returns results in pages. Use
+ * `nextToken` to retrieve the next page.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -269,23 +272,30 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * @see {@link MarketplaceDiscoveryClientResolvedConfig | config} for MarketplaceDiscoveryClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
+ *
+ * The specified resource doesn't exist. Verify that the identifier is correct.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+ *
+ * You don't have sufficient access to perform this operation. For the permissions that each operation requires, see [Access control for
+ * the AWS Marketplace Discovery API](https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html) in
+ * the *AWS Marketplace Developer Guide*.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Unexpected error during processing of the request.</p>
+ *
+ * Unexpected error during processing of the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+ *
+ * The request was denied due to request throttling. Reduce the frequency of your requests and retry.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service. Check the `reason` field for the constraint that failed.
  *
  * @throws {@link MarketplaceDiscoveryServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceDiscovery service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceDiscovery service.
  *
  * @example GetOfferTerms for Usage-based ML Model offer
  * ```javascript

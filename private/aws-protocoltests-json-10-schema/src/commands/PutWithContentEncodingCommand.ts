@@ -50,9 +50,8 @@ export interface PutWithContentEncodingCommandOutput extends __MetadataBearer {}
  * @see {@link JSONRPC10ClientResolvedConfig | config} for JSONRPC10Client's `config` shape.
  *
  * @throws {@link JSONRPC10ServiceException}
- * <p>Base exception class for all service exceptions from JSONRPC10 service.</p>
  *
- *
+ * Base exception class for all service exceptions from JSONRPC10 service.
  */
 export class PutWithContentEncodingCommand extends command<PutWithContentEncodingCommandInput, PutWithContentEncodingCommandOutput>(
   _ep0,

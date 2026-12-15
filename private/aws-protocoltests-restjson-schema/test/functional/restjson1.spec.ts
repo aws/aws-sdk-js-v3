@@ -10,6 +10,8 @@ import { DatetimeOffsetsCommand } from "../../src/commands/DatetimeOffsetsComman
 import { DocumentTypeAsMapValueCommand } from "../../src/commands/DocumentTypeAsMapValueCommand";
 import { DocumentTypeAsPayloadCommand } from "../../src/commands/DocumentTypeAsPayloadCommand";
 import { DocumentTypeCommand } from "../../src/commands/DocumentTypeCommand";
+import { DuplexStreamCommand } from "../../src/commands/DuplexStreamCommand";
+import { DuplexStreamWithInitialMessagesCommand } from "../../src/commands/DuplexStreamWithInitialMessagesCommand";
 import { EmptyInputAndEmptyOutputCommand } from "../../src/commands/EmptyInputAndEmptyOutputCommand";
 import { EndpointOperationCommand } from "../../src/commands/EndpointOperationCommand";
 import { EndpointWithHostLabelOperationCommand } from "../../src/commands/EndpointWithHostLabelOperationCommand";
@@ -37,6 +39,8 @@ import { HttpResponseCodeCommand } from "../../src/commands/HttpResponseCodeComm
 import { HttpStringPayloadCommand } from "../../src/commands/HttpStringPayloadCommand";
 import { IgnoreQueryParamsInResponseCommand } from "../../src/commands/IgnoreQueryParamsInResponseCommand";
 import { InputAndOutputWithHeadersCommand } from "../../src/commands/InputAndOutputWithHeadersCommand";
+import { InputStreamCommand } from "../../src/commands/InputStreamCommand";
+import { InputStreamWithInitialRequestCommand } from "../../src/commands/InputStreamWithInitialRequestCommand";
 import { JsonBlobsCommand } from "../../src/commands/JsonBlobsCommand";
 import { JsonEnumsCommand } from "../../src/commands/JsonEnumsCommand";
 import { JsonIntEnumsCommand } from "../../src/commands/JsonIntEnumsCommand";
@@ -52,6 +56,8 @@ import { OmitsNullSerializesEmptyStringCommand } from "../../src/commands/OmitsN
 import { OmitsSerializingEmptyListsCommand } from "../../src/commands/OmitsSerializingEmptyListsCommand";
 import { OperationWithDefaultsCommand } from "../../src/commands/OperationWithDefaultsCommand";
 import { OperationWithNestedStructureCommand } from "../../src/commands/OperationWithNestedStructureCommand";
+import { OutputStreamCommand } from "../../src/commands/OutputStreamCommand";
+import { OutputStreamWithInitialResponseCommand } from "../../src/commands/OutputStreamWithInitialResponseCommand";
 import { PostPlayerActionCommand } from "../../src/commands/PostPlayerActionCommand";
 import { PostUnionWithJsonNameCommand } from "../../src/commands/PostUnionWithJsonNameCommand";
 import { PutWithContentEncodingCommand } from "../../src/commands/PutWithContentEncodingCommand";
@@ -195,6 +201,10 @@ const equivalentContents = (expected: any, generated: any): boolean => {
     return expected === generated;
   }
 
+  if (expected instanceof Date || generated instanceof Date) {
+    return expected instanceof Date && generated instanceof Date && expected.getTime() === generated.getTime();
+  }
+
   // If a test fails with an issue in the below 6 lines, it's likely
   // due to an issue in the nestedness or existence of the property
   // being compared.
@@ -262,6 +272,9 @@ function normalizeByteArrayType(data: any) {
   }
   if (data instanceof Uint8Array) {
     return Uint8Array.from(data);
+  }
+  if (data instanceof Date) {
+    return new Date(data.getTime());
   }
   if (data instanceof String || data instanceof Boolean || data instanceof Number) {
     return data.valueOf();
@@ -858,10 +871,7 @@ it("RestJsonDateTimeWithNegativeOffset:Response", async () => {
       true,
       200,
       undefined,
-      `      {
-                "datetime": "2019-12-16T22:48:18-01:00"
-            }
-      `
+      "      {\n          \"datetime\": \"2019-12-16T22:48:18-01:00\"\n      }\n"
     ),
   });
 
@@ -904,10 +914,7 @@ it("RestJsonDateTimeWithPositiveOffset:Response", async () => {
       true,
       200,
       undefined,
-      `      {
-                "datetime": "2019-12-17T00:48:18+01:00"
-            }
-      `
+      "      {\n          \"datetime\": \"2019-12-17T00:48:18+01:00\"\n      }\n"
     ),
   });
 
@@ -973,12 +980,7 @@ it("DocumentTypeInputWithObject:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"stringValue\": \"string\",
-        \"documentValue\": {
-            \"foo\": \"bar\"
-        }
-    }`;
+    const bodyString = "{\n    \"stringValue\": \"string\",\n    \"documentValue\": {\n        \"foo\": \"bar\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1016,10 +1018,7 @@ it("DocumentInputWithString:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"stringValue\": \"string\",
-        \"documentValue\": \"hello\"
-    }`;
+    const bodyString = "{\n    \"stringValue\": \"string\",\n    \"documentValue\": \"hello\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1057,10 +1056,7 @@ it("DocumentInputWithNumber:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"stringValue\": \"string\",
-        \"documentValue\": 10
-    }`;
+    const bodyString = "{\n    \"stringValue\": \"string\",\n    \"documentValue\": 10\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1098,10 +1094,7 @@ it("DocumentInputWithBoolean:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"stringValue\": \"string\",
-        \"documentValue\": true
-    }`;
+    const bodyString = "{\n    \"stringValue\": \"string\",\n    \"documentValue\": true\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1153,25 +1146,7 @@ it("DocumentInputWithList:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"stringValue\": \"string\",
-        \"documentValue\": [
-            true,
-            \"hi\",
-            [
-                1,
-                2
-            ],
-            {
-                \"foo\": {
-                    \"baz\": [
-                        3,
-                        4
-                    ]
-                }
-            }
-        ]
-    }`;
+    const bodyString = "{\n    \"stringValue\": \"string\",\n    \"documentValue\": [\n        true,\n        \"hi\",\n        [\n            1,\n            2\n        ],\n        {\n            \"foo\": {\n                \"baz\": [\n                    3,\n                    4\n                ]\n            }\n        }\n    ]\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1189,12 +1164,7 @@ it("DocumentOutput:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "stringValue": "string",
-          "documentValue": {
-              "foo": "bar"
-          }
-      }`
+      "{\n    \"stringValue\": \"string\",\n    \"documentValue\": {\n        \"foo\": \"bar\"\n    }\n}"
     ),
   });
 
@@ -1241,10 +1211,7 @@ it("DocumentOutputString:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "stringValue": "string",
-          "documentValue": "hello"
-      }`
+      "{\n    \"stringValue\": \"string\",\n    \"documentValue\": \"hello\"\n}"
     ),
   });
 
@@ -1290,10 +1257,7 @@ it("DocumentOutputNumber:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "stringValue": "string",
-          "documentValue": 10
-      }`
+      "{\n    \"stringValue\": \"string\",\n    \"documentValue\": 10\n}"
     ),
   });
 
@@ -1339,10 +1303,7 @@ it("DocumentOutputBoolean:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "stringValue": "string",
-          "documentValue": false
-      }`
+      "{\n    \"stringValue\": \"string\",\n    \"documentValue\": false\n}"
     ),
   });
 
@@ -1388,13 +1349,7 @@ it("DocumentOutputArray:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "stringValue": "string",
-          "documentValue": [
-              true,
-              false
-          ]
-      }`
+      "{\n    \"stringValue\": \"string\",\n    \"documentValue\": [\n        true,\n        false\n    ]\n}"
     ),
   });
 
@@ -1472,13 +1427,7 @@ it("DocumentTypeAsMapValueInput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"docValuedMap\": {
-            \"foo\": { \"f\": 1, \"o\": 2 },
-            \"bar\": [ \"b\", \"a\", \"r\" ],
-            \"baz\": \"BAZ\"
-        }
-    }`;
+    const bodyString = "{\n    \"docValuedMap\": {\n        \"foo\": { \"f\": 1, \"o\": 2 },\n        \"bar\": [ \"b\", \"a\", \"r\" ],\n        \"baz\": \"BAZ\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1496,13 +1445,7 @@ it("DocumentTypeAsMapValueOutput:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "docValuedMap": {
-              "foo": { "f": 1, "o": 2 },
-              "bar": [ "b", "a", "r" ],
-              "baz": "BAZ"
-          }
-      }`
+      "{\n    \"docValuedMap\": {\n        \"foo\": { \"f\": 1, \"o\": 2 },\n        \"bar\": [ \"b\", \"a\", \"r\" ],\n        \"baz\": \"BAZ\"\n    }\n}"
     ),
   });
 
@@ -1577,9 +1520,7 @@ it("DocumentTypeAsPayloadInput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"foo\": \"bar\"
-    }`;
+    const bodyString = "{\n    \"foo\": \"bar\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1616,7 +1557,7 @@ it("DocumentTypeAsPayloadInputString:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `\"hello\"`;
+    const bodyString = "\"hello\"";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1634,9 +1575,7 @@ it("DocumentTypeAsPayloadOutput:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "foo": "bar"
-      }`
+      "{\n    \"foo\": \"bar\"\n}"
     ),
   });
 
@@ -1682,7 +1621,7 @@ it("DocumentTypeAsPayloadOutputString:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `"hello"`
+      "\"hello\""
     ),
   });
 
@@ -1713,6 +1652,2040 @@ it("DocumentTypeAsPayloadOutputString:Response", async () => {
     ).toBeDefined();
     expect(equivalentContents(paramsToValidate[param], r[param])).toBe(true);
   });
+});
+
+import { cbor } from "@smithy/core/cbor";
+import { EventStreamCodec, Int64 } from "@smithy/core/event-streams";
+import { fromUtf8, toUtf8 } from "@smithy/core/serde";
+import type { Message, MessageHeaders } from "@smithy/types";
+
+/**
+ * Event header as written in the protocol test model. Binary values are
+ * base64 and timestamps are epoch milliseconds.
+ */
+type EventHeaderSpec =
+  | { type: "boolean"; value: boolean }
+  | { type: "byte"; value: number }
+  | { type: "short"; value: number }
+  | { type: "integer"; value: number }
+  | { type: "long"; value: number }
+  | { type: "timestamp"; value: number }
+  | { type: "binary"; value: string }
+  | { type: "string"; value: string };
+
+/**
+ * Expected or scripted event stream message from the protocol test model.
+ * Bodies are base64.
+ */
+interface EventMessageSpec {
+  headers: Record<string, EventHeaderSpec>;
+  body?: string;
+  bodyMediaType?: string;
+  bytes?: string;
+  forbidHeaders?: string[];
+  requireHeaders?: string[];
+}
+
+const eventStreamCodec = new EventStreamCodec(toUtf8, fromUtf8);
+
+/**
+ * Responds with the scripted event stream and records the request, decoding
+ * its body as an event stream when the test sends events.
+ */
+class EventStreamTestHandler implements HttpHandler {
+  public request?: HttpRequest;
+  public requestMessages: Message[] = [];
+
+  constructor(
+    private readonly response: {
+      statusCode: number;
+      headers: Record<string, string>;
+      body?: string;
+      messages?: EventMessageSpec[];
+      decodeRequestEvents: boolean;
+    }
+  ) {}
+
+  async handle(request: HttpRequest, options?: HttpHandlerOptions): Promise<{ response: HttpResponse }> {
+    this.request = request;
+    if (this.response.decodeRequestEvents) {
+      this.requestMessages = decodeEventStreamMessages(await collectBody(request.body));
+    }
+    const messages = this.response.messages;
+    const body =
+      this.response.body !== undefined
+        ? Buffer.from(this.response.body, "base64")
+        : messages
+          ? Buffer.concat(messages.map((message) => Buffer.from(encodeEventStreamMessage(message))))
+          : Buffer.from(cbor.serialize({}));
+    return {
+      response: new HttpResponse({
+        statusCode: this.response.statusCode,
+        headers: this.response.headers,
+        body: Readable.from([body]),
+      }),
+    };
+  }
+
+  updateHttpClientConfig(key: never, value: never): void {}
+
+  httpHandlerConfigs() {
+    return {};
+  }
+}
+
+function encodeEventStreamMessage(spec: EventMessageSpec): Uint8Array {
+  if (spec.bytes !== undefined) {
+    return Buffer.from(spec.bytes, "base64");
+  }
+  const headers: MessageHeaders = {};
+  for (const [name, header] of Object.entries(spec.headers)) {
+    headers[name] = toMessageHeaderValue(header);
+  }
+  return eventStreamCodec.encode({
+    headers,
+    body: spec.body ? Buffer.from(spec.body, "base64") : new Uint8Array(0),
+  });
+}
+
+function toMessageHeaderValue(header: EventHeaderSpec): MessageHeaders[string] {
+  switch (header.type) {
+    case "long":
+      return { type: "long", value: Int64.fromNumber(header.value) };
+    case "timestamp":
+      return { type: "timestamp", value: new Date(header.value) };
+    case "binary":
+      return { type: "binary", value: Buffer.from(header.value, "base64") };
+    default:
+      return header;
+  }
+}
+
+function describeHeaderValue(header: MessageHeaders[string]): string {
+  switch (header.type) {
+    case "binary":
+      return `binary:${Buffer.from(header.value).toString("base64")}`;
+    case "timestamp":
+      return `timestamp:${header.value.getTime()}`;
+    default:
+      return `${header.type}:${String(header.value)}`;
+  }
+}
+
+async function collectBody(body: unknown): Promise<Uint8Array> {
+  const chunks: Uint8Array[] = [];
+  for await (const chunk of body as AsyncIterable<Uint8Array | string>) {
+    chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
+  }
+  return Buffer.concat(chunks);
+}
+
+function decodeEventStreamMessages(bytes: Uint8Array): Message[] {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const messages: Message[] = [];
+  for (let offset = 0; offset < bytes.byteLength;) {
+    const length = view.getUint32(offset);
+    const message = eventStreamCodec.decode(bytes.subarray(offset, offset + length));
+    offset += length;
+    if (message.headers[":chunk-signature"]) {
+      // SigV4 event stream signing wraps each message in a signed frame and ends with an empty signed frame.
+      messages.push(...decodeEventStreamMessages(message.body));
+    } else {
+      messages.push(message);
+    }
+  }
+  return messages;
+}
+
+function assertEventStreamMessages(actual: Message[], expected: EventMessageSpec[]) {
+  expect.soft(actual.length, "number of event stream messages").toBe(expected.length);
+  expected.forEach((spec, index) => {
+    if (actual[index]) {
+      assertEventStreamMessage(actual[index], spec, index);
+    }
+  });
+}
+
+function assertEventStreamMessage(actual: Message, expected: EventMessageSpec, index: number) {
+  const label = `message ${index}`;
+  for (const [name, header] of Object.entries(expected.headers)) {
+    const actualHeader = actual.headers[name];
+    expect.soft(actualHeader, `${label} header ${name}`).toBeDefined();
+    if (actualHeader) {
+      expect
+        .soft(describeHeaderValue(actualHeader), `${label} header ${name}`)
+        .toEqual(describeHeaderValue(toMessageHeaderValue(header)));
+    }
+  }
+  for (const name of expected.forbidHeaders ?? []) {
+    expect.soft(actual.headers[name], `${label} forbidden header ${name}`).toBeUndefined();
+  }
+  for (const name of expected.requireHeaders ?? []) {
+    expect.soft(actual.headers[name], `${label} required header ${name}`).toBeDefined();
+  }
+  if (expected.body !== undefined) {
+    assertEventBody(actual.body, Buffer.from(expected.body, "base64"), expected.bodyMediaType, label);
+  }
+}
+
+function assertEventBody(actual: Uint8Array, expected: Uint8Array, mediaType: string | undefined, label: string) {
+  if (expected.byteLength === 0) {
+    expect.soft(actual.byteLength, `${label} body`).toBe(0);
+  } else if (mediaType === "application/cbor") {
+    expect.soft(cbor.deserialize(actual), `${label} body`).toEqual(cbor.deserialize(expected));
+  } else if (mediaType === "application/json") {
+    expect.soft(JSON.parse(toUtf8(actual)), `${label} body`).toEqual(JSON.parse(toUtf8(expected)));
+  } else {
+    expect
+      .soft(Buffer.from(actual).toString("base64"), `${label} body`)
+      .toEqual(Buffer.from(expected).toString("base64"));
+  }
+}
+
+function assertInitialHttpRequest(
+  request: HttpRequest | undefined,
+  expected: {
+    method?: string;
+    uri?: string;
+    headers?: Record<string, string>;
+    forbidHeaders?: string[];
+    requireHeaders?: string[];
+  }
+) {
+  expect(request, "the handler should have received a request").toBeDefined();
+  if (expected.method !== undefined) {
+    expect.soft(request!.method).toBe(expected.method);
+  }
+  if (expected.uri !== undefined) {
+    expect.soft(request!.path).toBe(expected.uri);
+  }
+  const headers = Object.fromEntries(Object.entries(request!.headers).map(([k, v]) => [k.toLowerCase(), v]));
+  for (const [name, value] of Object.entries(expected.headers ?? {})) {
+    expect.soft(headers[name.toLowerCase()], `request header ${name}`).toBe(value);
+  }
+  for (const name of expected.forbidHeaders ?? []) {
+    expect.soft(headers[name.toLowerCase()], `forbidden request header ${name}`).toBeUndefined();
+  }
+  for (const name of expected.requireHeaders ?? []) {
+    expect.soft(headers[name.toLowerCase()], `required request header ${name}`).toBeDefined();
+  }
+}
+
+it("DuplexBooleanHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        booleanHeader: true,
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "booleanHeader": { type: "boolean", value: true },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMNYm9vbGVhbkhlYWRlcgC4J9Ws",
+    },
+  ]);
+});
+
+it.skip("DuplexByteHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        byteHeader: 1,
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "byteHeader": { type: "byte", value: 1 },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAASQAAADlvxG1ZDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKYnl0ZUhlYWRlcgIBKFTmjg==",
+    },
+  ]);
+});
+
+it.skip("DuplexShortHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        shortHeader: 2,
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "shortHeader": { type: "short", value: 2 },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMLc2hvcnRIZWFkZXIDAAL1ETsK",
+    },
+  ]);
+});
+
+it("DuplexIntegerHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        intHeader: 3,
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "intHeader": { type: "integer", value: 3 },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMJaW50SGVhZGVyBAAAAAPlyUrb",
+    },
+  ]);
+});
+
+it("DuplexLongHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        longHeader: 4294967294,
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+        "longHeader": { type: "long", value: 4294967294 },
+      },
+      bytes: "AAAAUAAAAEAr7VEyDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKbG9uZ0hlYWRlcgUAAAAA/////udnd/I=",
+    },
+  ]);
+});
+
+it("DuplexBlobHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        blobHeader: Uint8Array.from("foo", (c) => c.charCodeAt(0)),
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "blobHeader": { type: "binary", value: "Zm9v" },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAATQAAAD2dKQ+ADTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKYmxvYkhlYWRlcgYAA2Zvb5sbbGM=",
+    },
+  ]);
+});
+
+it("DuplexStringHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        stringHeader: "foo",
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+        "stringHeader": { type: "string", value: "foo" },
+      },
+      bytes: "AAAATwAAAD8J5z3MDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMMc3RyaW5nSGVhZGVyBwADZm9vxT+2MA==",
+    },
+  ]);
+});
+
+it("DuplexTimestampHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        timestampHeader: new Date("2024-10-31T14:15:14Z"),
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "timestampHeader": { type: "timestamp", value: 1730384114000 },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAAVQAAAEWTZyrNDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMPdGltZXN0YW1wSGVhZGVyCAAAAZLi7jFQ6uV3Eg==",
+    },
+  ]);
+});
+
+it("DuplexMultipleHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        booleanHeader: true,
+        stringHeader: "foo",
+        blobHeader: Uint8Array.from("bar", (c) => c.charCodeAt(0)),
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "blobHeader": { type: "binary", value: "YmFy" },
+        "booleanHeader": { type: "boolean", value: true },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+        "stringHeader": { type: "string", value: "foo" },
+      },
+      bytes: "AAAAbwAAAF+FlHOQDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMNYm9vbGVhbkhlYWRlcgAMc3RyaW5nSGVhZGVyBwADZm9vCmJsb2JIZWFkZXIGAANiYXIDXbo7",
+    },
+  ]);
+});
+
+it("DuplexStringPayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      stringPayload: {
+        payload: "foo",
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "stringPayload" },
+        ":content-type": { type: "string", value: "text/plain" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "Zm9v",
+      bodyMediaType: "text/plain",
+      bytes: "AAAAYAAAAE30fZUJDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADXN0cmluZ1BheWxvYWQNOmNvbnRlbnQtdHlwZQcACnRleHQvcGxhaW5mb29G1ELr",
+    },
+  ]);
+});
+
+it("DuplexBlobPayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      blobPayload: {
+        payload: Uint8Array.from("bar", (c) => c.charCodeAt(0)),
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "blobPayload" },
+        ":content-type": { type: "string", value: "application/octet-stream" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "YmFy",
+      bodyMediaType: "application/octet-stream",
+      bytes: "AAAAbAAAAFkrV6x1DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAC2Jsb2JQYXlsb2FkDTpjb250ZW50LXR5cGUHABhhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW1iYXJv5nGJ",
+    },
+  ]);
+});
+
+it("DuplexStructurePayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      structurePayload: {
+        payload: {
+          structureMember: "foo",
+        } as any,
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "structurePayload" },
+        ":content-type": { type: "string", value: "application/json" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJmb28ifQ==",
+      bodyMediaType: "application/json",
+      bytes: "AAAAfwAAAFacqFy2DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAEHN0cnVjdHVyZVBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb257InN0cnVjdHVyZU1lbWJlciI6ImZvbyJ9rcIRVA==",
+    },
+  ]);
+});
+
+it("DuplexUnionPayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      unionPayload: {
+        payload: {
+          unionMember: "bar",
+        } as any,
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "unionPayload" },
+        ":content-type": { type: "string", value: "application/json" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "eyJ1bmlvbk1lbWJlciI6ImJhciJ9",
+      bodyMediaType: "application/json",
+      bytes: "AAAAdwAAAFKrtdNuDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADHVuaW9uUGF5bG9hZA06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbnsidW5pb25NZW1iZXIiOiJiYXIifcZDMD4=",
+    },
+  ]);
+});
+
+it("DuplexHeadersAndExplicitPayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headersAndExplicitPayload: {
+        header: "foo",
+        payload: {
+          structureMember: "bar",
+        } as any,
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "header": { type: "string", value: "foo" },
+        ":event-type": { type: "string", value: "headersAndExplicitPayload" },
+        ":content-type": { type: "string", value: "application/json" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+      bodyMediaType: "application/json",
+      bytes: "AAAAlQAAAGw4wFp6DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAGWhlYWRlcnNBbmRFeHBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifTafKXs=",
+    },
+  ]);
+});
+
+it("DuplexHeadersAndImplicitPayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headersAndImplicitPayload: {
+        header: "foo",
+        payload: "bar",
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "header": { type: "string", value: "foo" },
+        ":event-type": { type: "string", value: "headersAndImplicitPayload" },
+        ":content-type": { type: "string", value: "application/json" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "eyJwYXlsb2FkIjoiYmFyIn0=",
+      bodyMediaType: "application/json",
+      bytes: "AAAAjQAAAGxoUIY5DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAGWhlYWRlcnNBbmRJbXBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJwYXlsb2FkIjoiYmFyIn15lZtT",
+    },
+  ]);
+});
+
+it("DuplexClientErrorInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      error: {
+        message: "foo",
+      } as any,
+    } as any,
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":exception-type": { type: "string", value: "error" },
+        ":content-type": { type: "string", value: "application/json" },
+        ":message-type": { type: "string", value: "exception" },
+      },
+      body: "eyJtZXNzYWdlIjoiZm9vIn0=",
+      bodyMediaType: "application/json",
+      bytes: "AAAAdAAAAFObEpkoDTptZXNzYWdlLXR5cGUHAAlleGNlcHRpb24POmV4Y2VwdGlvbi10eXBlBwAFZXJyb3INOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb257Im1lc3NhZ2UiOiJmb28ifTua1S8=",
+    },
+  ]);
+});
+
+it("DuplexBooleanHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "booleanHeader": { type: "boolean", value: true },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMNYm9vbGVhbkhlYWRlcgC4J9Ws",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        booleanHeader: true,
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexByteHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "byteHeader": { type: "byte", value: 1 },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAASQAAADlvxG1ZDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKYnl0ZUhlYWRlcgIBKFTmjg==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        byteHeader: 1,
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexShortHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "shortHeader": { type: "short", value: 2 },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMLc2hvcnRIZWFkZXIDAAL1ETsK",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        shortHeader: 2,
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexIntegerHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "intHeader": { type: "integer", value: 3 },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMJaW50SGVhZGVyBAAAAAPlyUrb",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        intHeader: 3,
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexLongHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+          "longHeader": { type: "long", value: 4294967294 },
+        },
+        bytes: "AAAAUAAAAEAr7VEyDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKbG9uZ0hlYWRlcgUAAAAA/////udnd/I=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        longHeader: BigInt("4294967294"),
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexBlobHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "blobHeader": { type: "binary", value: "Zm9v" },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAATQAAAD2dKQ+ADTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKYmxvYkhlYWRlcgYAA2Zvb5sbbGM=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        blobHeader: Uint8Array.from("foo", (c) => c.charCodeAt(0)),
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexStringHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+          "stringHeader": { type: "string", value: "foo" },
+        },
+        bytes: "AAAATwAAAD8J5z3MDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMMc3RyaW5nSGVhZGVyBwADZm9vxT+2MA==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        stringHeader: "foo",
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexTimestampHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "timestampHeader": { type: "timestamp", value: 1730384114000 },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAAVQAAAEWTZyrNDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMPdGltZXN0YW1wSGVhZGVyCAAAAZLi7jFQ6uV3Eg==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        timestampHeader: new Date("2024-10-31T14:15:14Z"),
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexMultipleHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "blobHeader": { type: "binary", value: "YmFy" },
+          "booleanHeader": { type: "boolean", value: true },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+          "stringHeader": { type: "string", value: "foo" },
+        },
+        bytes: "AAAAbwAAAF+FlHOQDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMNYm9vbGVhbkhlYWRlcgAMc3RyaW5nSGVhZGVyBwADZm9vCmJsb2JIZWFkZXIGAANiYXIDXbo7",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        booleanHeader: true,
+        stringHeader: "foo",
+        blobHeader: Uint8Array.from("bar", (c) => c.charCodeAt(0)),
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexStringPayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "stringPayload" },
+          ":content-type": { type: "string", value: "text/plain" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "Zm9v",
+        bodyMediaType: "text/plain",
+        bytes: "AAAAYAAAAE30fZUJDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADXN0cmluZ1BheWxvYWQNOmNvbnRlbnQtdHlwZQcACnRleHQvcGxhaW5mb29G1ELr",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      stringPayload: {
+        payload: "foo",
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexBlobPayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "blobPayload" },
+          ":content-type": { type: "string", value: "application/octet-stream" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "YmFy",
+        bodyMediaType: "application/octet-stream",
+        bytes: "AAAAbAAAAFkrV6x1DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAC2Jsb2JQYXlsb2FkDTpjb250ZW50LXR5cGUHABhhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW1iYXJv5nGJ",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      blobPayload: {
+        payload: Uint8Array.from("bar", (c) => c.charCodeAt(0)),
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexStructurePayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "structurePayload" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJmb28ifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAfwAAAFacqFy2DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAEHN0cnVjdHVyZVBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb257InN0cnVjdHVyZU1lbWJlciI6ImZvbyJ9rcIRVA==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      structurePayload: {
+        payload: {
+          structureMember: "foo",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexUnionPayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "unionPayload" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJ1bmlvbk1lbWJlciI6ImJhciJ9",
+        bodyMediaType: "application/json",
+        bytes: "AAAAdwAAAFKrtdNuDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADHVuaW9uUGF5bG9hZA06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbnsidW5pb25NZW1iZXIiOiJiYXIifcZDMD4=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      unionPayload: {
+        payload: {
+          unionMember: "bar",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexHeadersAndExplicitPayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":event-type": { type: "string", value: "headersAndExplicitPayload" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAlQAAAGw4wFp6DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAGWhlYWRlcnNBbmRFeHBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifTafKXs=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headersAndExplicitPayload: {
+        header: "foo",
+        payload: {
+          structureMember: "bar",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexHeadersAndImplicitPayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":event-type": { type: "string", value: "headersAndImplicitPayload" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJwYXlsb2FkIjoiYmFyIn0=",
+        bodyMediaType: "application/json",
+        bytes: "AAAAjQAAAGxoUIY5DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAGWhlYWRlcnNBbmRJbXBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJwYXlsb2FkIjoiYmFyIn15lZtT",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headersAndImplicitPayload: {
+        header: "foo",
+        payload: "bar",
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("DuplexClientErrorOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":exception-type": { type: "string", value: "error" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "exception" },
+        },
+        body: "eyJtZXNzYWdlIjoiZm9vIn0=",
+        bodyMediaType: "application/json",
+        bytes: "AAAAdAAAAFObEpkoDTptZXNzYWdlLXR5cGUHAAlleGNlcHRpb24POmV4Y2VwdGlvbi10eXBlBwAFZXJyb3INOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb257Im1lc3NhZ2UiOiJmb28ifTua1S8=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  expect(thrown.name).toBe("ErrorEvent");
+  const expectedError: any = [
+    {
+      message: "foo",
+    },
+  ][0];
+  Object.keys(expectedError).forEach((key) => expect(thrown[key]).toEqual(expectedError[key]));
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+/**
+ * Clients must be able to handle structured, but unmodeled errors.
+ */
+it("DuplexClientUnexpectedErrorOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":error-code": { type: "string", value: "internal-error" },
+          ":message-type": { type: "string", value: "error" },
+          ":error-message": { type: "string", value: "An unknown error occurred." },
+        },
+        bytes: "AAAAbwAAAF+FlHOQDTptZXNzYWdlLXR5cGUHAAVlcnJvcgs6ZXJyb3ItY29kZQcADmludGVybmFsLWVycm9yDjplcnJvci1tZXNzYWdlBwAaQW4gdW5rbm93biBlcnJvciBvY2N1cnJlZC4kun0t",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+/**
+ * Clients must reject events that don't contain a :message-type header.
+ */
+it("DuplexMissingMessageTypeOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":event-type": { type: "string", value: "headersAndExplicitPayload" },
+          ":content-type": { type: "string", value: "application/json" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAfwAAAFacqFy2CzpldmVudC10eXBlBwAZaGVhZGVyc0FuZEV4cGxpY2l0UGF5bG9hZA06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbgZoZWFkZXIHAANmb297InN0cnVjdHVyZU1lbWJlciI6ImJhciJ98LexJg==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+    {
+      headersAndExplicitPayload: {
+        header: "foo",
+        payload: {
+          structureMember: "bar",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+/**
+ * Client must reject events that contain a malformed :message-type header.
+ */
+it("DuplexMalformedMessageTypeOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":event-type": { type: "string", value: "headersAndExplicitPayload" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "binary", value: "ZXZlbnQ=" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAlQAAAGw4wFp6DTptZXNzYWdlLXR5cGUGAAVldmVudAs6ZXZlbnQtdHlwZQcAGWhlYWRlcnNBbmRFeHBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifVwdfzU=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+/**
+ * Clients must reject message events that don't contain an :event-type header.
+ */
+it("DuplexMissingEventTypeOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAbQAAAER1MekcDTptZXNzYWdlLXR5cGUHAAVldmVudA06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbgZoZWFkZXIHAANmb297InN0cnVjdHVyZU1lbWJlciI6ImJhciJ9riy0Gg==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+    {
+      headersAndExplicitPayload: {
+        header: "foo",
+        payload: {
+          structureMember: "bar",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+/**
+ * Clients must reject message events that contain a malformed :event-type header.
+ */
+it.skip("DuplexMalformedEventTypeOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":event-type": { type: "binary", value: "aGVhZGVyc0FuZEV4cGxpY2l0UGF5bG9hZA==" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAlQAAAGw4wFp6DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQYAGWhlYWRlcnNBbmRFeHBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifcP6KLk=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+    {
+      headersAndExplicitPayload: {
+        header: "foo",
+        payload: {
+          structureMember: "bar",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+it("DuplexInitialRequestInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = [
+    {
+      initialRequestMember: "foo",
+    } as any,
+  ][0];
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamWithInitialMessagesCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  assertInitialHttpRequest(handler.request, {"method":"POST","uri":"/DuplexStreamWithInitialMessages","headers":{"initial-request-member":"foo"}});
+});
+
+it("DuplexInitialResponseOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {"initial-response-member":"foo"},
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamWithInitialMessagesCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  expect(output).toBeDefined();
+  const expectedInitialResponse: any = [
+    {
+      initialResponseMember: "foo",
+    },
+  ][0];
+  Object.keys(expectedInitialResponse).forEach((key) => expect(output[key]).toEqual(expectedInitialResponse[key]));
+});
+
+it.skip("DuplexMissingRequiredInitialResponseOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "booleanHeader": { type: "boolean", value: true },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMNYm9vbGVhbkhlYWRlcgC4J9Ws",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamWithInitialMessagesCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        booleanHeader: true,
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+it("DuplexModeledProtocolError:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 500,
+    headers: {"content-type":"application/json","x-amzn-errortype":"ServiceUnavailableError"},
+    body: "eyJtZXNzYWdlIjogImZvbyJ9",
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamWithInitialMessagesCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  expect(thrown.name).toBe("ServiceUnavailableError");
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+it("DuplexUnmodeledProtocolError:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 500,
+    headers: {"content-type":"text/plain"},
+    body: "c2VydmljZSB1bmF2YWlsYWJsZQ==",
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+  ];
+  const command = new DuplexStreamWithInitialMessagesCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
 });
 
 /**
@@ -1761,7 +3734,7 @@ it("RestJsonEmptyInputAndEmptyOutput:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -1789,7 +3762,7 @@ it("RestJsonEmptyInputAndEmptyOutputJsonObjectOutput:Response", async () => {
       true,
       200,
       undefined,
-      ``
+      ""
     ),
   });
 
@@ -1871,7 +3844,7 @@ it("RestJsonEndpointTraitWithHostLabel:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{\"label\": \"bar\"}`;
+    const bodyString = "{\"label\": \"bar\"}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1887,10 +3860,7 @@ it("RestJsonDateTimeWithFractionalSeconds:Response", async () => {
       true,
       200,
       undefined,
-      `      {
-                "datetime": "2000-01-02T20:34:56.123Z"
-            }
-      `
+      "      {\n          \"datetime\": \"2000-01-02T20:34:56.123Z\"\n      }\n"
     ),
   });
 
@@ -1939,7 +3909,7 @@ it("RestJsonGreetingWithErrors:Response", async () => {
       {
         "x-greeting": "Hello",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -1986,7 +3956,7 @@ it("RestJsonGreetingWithErrorsNoPayload:Response", async () => {
       {
         "x-greeting": "Hello",
       },
-      ``
+      ""
     ),
   });
 
@@ -2032,9 +4002,7 @@ it("RestJsonInvalidGreetingError:Error:GreetingWithErrors", async () => {
         "x-amzn-errortype": "InvalidGreeting",
         "content-type": "application/json",
       },
-      `{
-          "Message": "Hi"
-      }`
+      "{\n    \"Message\": \"Hi\"\n}"
     ),
   });
 
@@ -2086,12 +4054,7 @@ it("RestJsonComplexErrorWithNoMessage:Error:GreetingWithErrors", async () => {
         "x-header": "Header",
         "content-type": "application/json",
       },
-      `{
-          "TopLevel": "Top level",
-          "Nested": {
-              "Fooooo": "bar"
-          }
-      }`
+      "{\n    \"TopLevel\": \"Top level\",\n    \"Nested\": {\n        \"Fooooo\": \"bar\"\n    }\n}"
     ),
   });
 
@@ -2143,7 +4106,7 @@ it("RestJsonEmptyComplexErrorWithNoMessage:Error:GreetingWithErrors", async () =
         "x-amzn-errortype": "ComplexError",
         "content-type": "application/json",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -2199,7 +4162,8 @@ it("RestJsonFooErrorUsingXAmznErrorType:Error:GreetingWithErrors", async () => {
 });
 
 /**
- * Some X-Amzn-Errortype headers contain URLs. Clients need to split the URL on ':' and take only the first half of the string. For example, 'ValidationException:http://internal.amazon.com/coral/com.amazon.coral.validate/'
+ * Some X-Amzn-Errortype headers contain URLs. Clients need to split the URL on ':' and take only the first half of the string. For
+ * example, 'ValidationException:http://internal.amazon.com/coral/com.amazon.coral.validate/'
  * is to be interpreted as 'ValidationException'.
  *
  * For an example service see Amazon Polly.
@@ -2235,7 +4199,8 @@ it("RestJsonFooErrorUsingXAmznErrorTypeWithUri:Error:GreetingWithErrors", async 
 });
 
 /**
- * X-Amzn-Errortype might contain a URL and a namespace. Client should extract only the shape name. This is a pathalogical case that might not actually happen in any deployed AWS service.
+ * X-Amzn-Errortype might contain a URL and a namespace. Client should extract only the shape name. This is a pathalogical case that might
+ * not actually happen in any deployed AWS service.
  */
 it("RestJsonFooErrorUsingXAmznErrorTypeWithUriAndNamespace:Error:GreetingWithErrors", async () => {
   const client = new RestJsonProtocolClient({
@@ -2301,7 +4266,8 @@ it("RestJsonFooErrorUsingXAmznErrorTypeWithUriAndDifferentNamespace:Error:Greeti
 });
 
 /**
- * This example uses the 'code' property in the output rather than X-Amzn-Errortype. Some services do this though it's preferable to send the X-Amzn-Errortype. Client implementations must first check for the X-Amzn-Errortype and then check for a top-level 'code' property.
+ * This example uses the 'code' property in the output rather than X-Amzn-Errortype. Some services do this though it's preferable to send
+ * the X-Amzn-Errortype. Client implementations must first check for the X-Amzn-Errortype and then check for a top-level 'code' property.
  *
  * For example service see Amazon S3 Glacier.
  */
@@ -2314,9 +4280,7 @@ it("RestJsonFooErrorUsingCode:Error:GreetingWithErrors", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "code": "FooError"
-      }`
+      "{\n    \"code\": \"FooError\"\n}"
     ),
   });
 
@@ -2339,7 +4303,8 @@ it("RestJsonFooErrorUsingCode:Error:GreetingWithErrors", async () => {
 });
 
 /**
- * Some services serialize errors using code, and it might contain a namespace. Clients should just take the last part of the string after '#'.
+ * Some services serialize errors using code, and it might contain a namespace. Clients should just take the last part of the string after
+ * '#'.
  */
 it("RestJsonFooErrorUsingCodeAndNamespace:Error:GreetingWithErrors", async () => {
   const client = new RestJsonProtocolClient({
@@ -2350,9 +4315,7 @@ it("RestJsonFooErrorUsingCodeAndNamespace:Error:GreetingWithErrors", async () =>
       {
         "content-type": "application/json",
       },
-      `{
-          "code": "aws.protocoltests.restjson#FooError"
-      }`
+      "{\n    \"code\": \"aws.protocoltests.restjson#FooError\"\n}"
     ),
   });
 
@@ -2375,7 +4338,8 @@ it("RestJsonFooErrorUsingCodeAndNamespace:Error:GreetingWithErrors", async () =>
 });
 
 /**
- * Some services serialize errors using code, and it might contain a namespace. It also might contain a URI. Clients should just take the last part of the string after '#' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.
+ * Some services serialize errors using code, and it might contain a namespace. It also might contain a URI. Clients should just take the
+ * last part of the string after '#' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.
  */
 it("RestJsonFooErrorUsingCodeUriAndNamespace:Error:GreetingWithErrors", async () => {
   const client = new RestJsonProtocolClient({
@@ -2386,9 +4350,7 @@ it("RestJsonFooErrorUsingCodeUriAndNamespace:Error:GreetingWithErrors", async ()
       {
         "content-type": "application/json",
       },
-      `{
-          "code": "aws.protocoltests.restjson#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/"
-      }`
+      "{\n    \"code\": \"aws.protocoltests.restjson#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/\"\n}"
     ),
   });
 
@@ -2422,9 +4384,7 @@ it("RestJsonFooErrorWithDunderType:Error:GreetingWithErrors", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "__type": "FooError"
-      }`
+      "{\n    \"__type\": \"FooError\"\n}"
     ),
   });
 
@@ -2447,7 +4407,8 @@ it("RestJsonFooErrorWithDunderType:Error:GreetingWithErrors", async () => {
 });
 
 /**
- * Some services serialize errors using __type, and it might contain a namespace. Clients should just take the last part of the string after '#'.
+ * Some services serialize errors using __type, and it might contain a namespace. Clients should just take the last part of the string
+ * after '#'.
  */
 it("RestJsonFooErrorWithDunderTypeAndNamespace:Error:GreetingWithErrors", async () => {
   const client = new RestJsonProtocolClient({
@@ -2458,9 +4419,7 @@ it("RestJsonFooErrorWithDunderTypeAndNamespace:Error:GreetingWithErrors", async 
       {
         "content-type": "application/json",
       },
-      `{
-          "__type": "aws.protocoltests.restjson#FooError"
-      }`
+      "{\n    \"__type\": \"aws.protocoltests.restjson#FooError\"\n}"
     ),
   });
 
@@ -2483,7 +4442,8 @@ it("RestJsonFooErrorWithDunderTypeAndNamespace:Error:GreetingWithErrors", async 
 });
 
 /**
- * Some services serialize errors using __type, and it might contain a namespace. It also might contain a URI. Clients should just take the last part of the string after '#' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.
+ * Some services serialize errors using __type, and it might contain a namespace. It also might contain a URI. Clients should just take
+ * the last part of the string after '#' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.
  */
 it("RestJsonFooErrorWithDunderTypeUriAndNamespace:Error:GreetingWithErrors", async () => {
   const client = new RestJsonProtocolClient({
@@ -2494,9 +4454,7 @@ it("RestJsonFooErrorWithDunderTypeUriAndNamespace:Error:GreetingWithErrors", asy
       {
         "content-type": "application/json",
       },
-      `{
-          "__type": "aws.protocoltests.restjson#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/"
-      }`
+      "{\n    \"__type\": \"aws.protocoltests.restjson#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/\"\n}"
     ),
   });
 
@@ -2519,7 +4477,8 @@ it("RestJsonFooErrorWithDunderTypeUriAndNamespace:Error:GreetingWithErrors", asy
 });
 
 /**
- * Some services serialize errors using __type, and if the response includes additional shapes that belong to a different namespace there'll be a nested __type property that must not be considered when determining which error to be surfaced.
+ * Some services serialize errors using __type, and if the response includes additional shapes that belong to a different namespace
+ * there'll be a nested __type property that must not be considered when determining which error to be surfaced.
  *
  * For an example service see Amazon DynamoDB.
  */
@@ -2532,15 +4491,7 @@ it("RestJsonFooErrorWithNestedTypeProperty:Error:GreetingWithErrors", async () =
       {
         "content-type": "application/json",
       },
-      `{
-          "__type": "aws.protocoltests.restjson#FooError",
-          "ErrorDetails": [
-            {
-                "__type": "com.amazon.internal#ErrorDetails",
-                "reason": "Some reason"
-            }
-          ]
-      }`
+      "{\n    \"__type\": \"aws.protocoltests.restjson#FooError\",\n    \"ErrorDetails\": [\n      {\n          \"__type\": \"com.amazon.internal#ErrorDetails\",\n          \"reason\": \"Some reason\"\n      }\n    ]\n}"
     ),
   });
 
@@ -2622,10 +4573,7 @@ it("RestJsonHttpChecksumRequired:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"foo\":\"base64 encoded md5 checksum\"
-    }
-    `;
+    const bodyString = "{\n    \"foo\":\"base64 encoded md5 checksum\"\n}\n";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2746,7 +4694,7 @@ it("RestJsonEnumPayloadRequest:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `enumvalue`;
+    const bodyString = "enumvalue";
     const unequalParts: any = compareEquivalentUnknownTypeBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -2761,7 +4709,7 @@ it("RestJsonEnumPayloadResponse:Response", async () => {
       {
         "content-type": "text/plain",
       },
-      `enumvalue`
+      "enumvalue"
     ),
   });
 
@@ -2831,7 +4779,7 @@ it("RestJsonHttpPayloadTraitsWithBlob:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `blobby blob blob`;
+    const bodyString = "blobby blob blob";
     const unequalParts: any = compareEquivalentOctetStreamBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -2882,7 +4830,7 @@ it("RestJsonHttpPayloadTraitsWithBlob:Response", async () => {
       {
         "x-foo": "Foo",
       },
-      `blobby blob blob`
+      "blobby blob blob"
     ),
   });
 
@@ -2928,7 +4876,7 @@ it("RestJsonHttpPayloadTraitsWithNoBlobBody:Response", async () => {
       {
         "x-foo": "Foo",
       },
-      ``
+      ""
     ),
   });
 
@@ -2998,7 +4946,7 @@ it("RestJsonHttpPayloadTraitsWithMediaTypeWithBlob:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `blobby blob blob`;
+    const bodyString = "blobby blob blob";
     const unequalParts: any = compareEquivalentOctetStreamBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -3017,7 +4965,7 @@ it("RestJsonHttpPayloadTraitsWithMediaTypeWithBlob:Response", async () => {
         "x-foo": "Foo",
         "content-type": "text/plain",
       },
-      `blobby blob blob`
+      "blobby blob blob"
     ),
   });
 
@@ -3089,10 +5037,7 @@ it("RestJsonHttpPayloadWithStructure:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"greeting\": \"hello\",
-        \"name\": \"Phreddy\"
-    }`;
+    const bodyString = "{\n    \"greeting\": \"hello\",\n    \"name\": \"Phreddy\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -3110,10 +5055,7 @@ it("RestJsonHttpPayloadWithStructure:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "greeting": "hello",
-          "name": "Phreddy"
-      }`
+      "{\n    \"greeting\": \"hello\",\n    \"name\": \"Phreddy\"\n}"
     ),
   });
 
@@ -3159,7 +5101,7 @@ it.skip("RestJsonHttpPayloadWithStructureAndEmptyResponseBody:Response", async (
       true,
       200,
       undefined,
-      ``
+      ""
     ),
   });
 
@@ -3229,9 +5171,7 @@ it("RestJsonHttpPayloadWithUnion:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"greeting\": \"hello\"
-    }`;
+    const bodyString = "{\n    \"greeting\": \"hello\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -3279,9 +5219,7 @@ it("RestJsonHttpPayloadWithUnion:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "greeting": "hello"
-      }`
+      "{\n    \"greeting\": \"hello\"\n}"
     ),
   });
 
@@ -3328,7 +5266,7 @@ it("RestJsonHttpPayloadWithUnsetUnion:Response", async () => {
       {
         "content-length": "0",
       },
-      ``
+      ""
     ),
   });
 
@@ -3908,7 +5846,7 @@ it("RestJsonHttpResponseCode:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -3953,7 +5891,7 @@ it("RestJsonHttpResponseCodeWithNoPayload:Response", async () => {
       true,
       201,
       undefined,
-      ``
+      ""
     ),
   });
 
@@ -4018,7 +5956,7 @@ it("RestJsonStringPayloadRequest:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `rawstring`;
+    const bodyString = "rawstring";
     const unequalParts: any = compareEquivalentTextBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -4033,7 +5971,7 @@ it("RestJsonStringPayloadResponse:Response", async () => {
       {
         "content-type": "text/plain",
       },
-      `rawstring`
+      "rawstring"
     ),
   });
 
@@ -4081,7 +6019,7 @@ it("RestJsonIgnoreQueryParamsInResponse:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{"baz":"bam"}`
+      "{\"baz\":\"bam\"}"
     ),
   });
 
@@ -5006,6 +6944,686 @@ it("RestJsonSupportsNegativeInfinityFloatHeaderOutputs:Response", async () => {
   });
 });
 
+it("BooleanHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        booleanHeader: true,
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "booleanHeader": { type: "boolean", value: true },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMNYm9vbGVhbkhlYWRlcgC4J9Ws",
+    },
+  ]);
+});
+
+it.skip("ByteHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        byteHeader: 1,
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "byteHeader": { type: "byte", value: 1 },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAASQAAADlvxG1ZDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKYnl0ZUhlYWRlcgIBKFTmjg==",
+    },
+  ]);
+});
+
+it.skip("ShortHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        shortHeader: 2,
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "shortHeader": { type: "short", value: 2 },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMLc2hvcnRIZWFkZXIDAAL1ETsK",
+    },
+  ]);
+});
+
+it("IntegerHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        intHeader: 3,
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "intHeader": { type: "integer", value: 3 },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMJaW50SGVhZGVyBAAAAAPlyUrb",
+    },
+  ]);
+});
+
+it("LongHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        longHeader: 4294967294,
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+        "longHeader": { type: "long", value: 4294967294 },
+      },
+      bytes: "AAAAUAAAAEAr7VEyDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKbG9uZ0hlYWRlcgUAAAAA/////udnd/I=",
+    },
+  ]);
+});
+
+it("BlobHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        blobHeader: Uint8Array.from("foo", (c) => c.charCodeAt(0)),
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "blobHeader": { type: "binary", value: "Zm9v" },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAATQAAAD2dKQ+ADTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKYmxvYkhlYWRlcgYAA2Zvb5sbbGM=",
+    },
+  ]);
+});
+
+it("StringHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        stringHeader: "foo",
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+        "stringHeader": { type: "string", value: "foo" },
+      },
+      bytes: "AAAATwAAAD8J5z3MDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMMc3RyaW5nSGVhZGVyBwADZm9vxT+2MA==",
+    },
+  ]);
+});
+
+it("TimestampHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        timestampHeader: new Date("2024-10-31T14:15:14Z"),
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "timestampHeader": { type: "timestamp", value: 1730384114000 },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      bytes: "AAAAVQAAAEWTZyrNDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMPdGltZXN0YW1wSGVhZGVyCAAAAZLi7jFQ6uV3Eg==",
+    },
+  ]);
+});
+
+it("MultipleHeaderInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headers: {
+        booleanHeader: true,
+        stringHeader: "foo",
+        blobHeader: Uint8Array.from("bar", (c) => c.charCodeAt(0)),
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "blobHeader": { type: "binary", value: "YmFy" },
+        "booleanHeader": { type: "boolean", value: true },
+        ":event-type": { type: "string", value: "headers" },
+        ":message-type": { type: "string", value: "event" },
+        "stringHeader": { type: "string", value: "foo" },
+      },
+      bytes: "AAAAbwAAAF+FlHOQDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMNYm9vbGVhbkhlYWRlcgAMc3RyaW5nSGVhZGVyBwADZm9vCmJsb2JIZWFkZXIGAANiYXIDXbo7",
+    },
+  ]);
+});
+
+it("StringPayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      stringPayload: {
+        payload: "foo",
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "stringPayload" },
+        ":content-type": { type: "string", value: "text/plain" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "Zm9v",
+      bodyMediaType: "text/plain",
+      bytes: "AAAAYAAAAE30fZUJDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADXN0cmluZ1BheWxvYWQNOmNvbnRlbnQtdHlwZQcACnRleHQvcGxhaW5mb29G1ELr",
+    },
+  ]);
+});
+
+it("BlobPayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      blobPayload: {
+        payload: Uint8Array.from("bar", (c) => c.charCodeAt(0)),
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "blobPayload" },
+        ":content-type": { type: "string", value: "application/octet-stream" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "YmFy",
+      bodyMediaType: "application/octet-stream",
+      bytes: "AAAAbAAAAFkrV6x1DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAC2Jsb2JQYXlsb2FkDTpjb250ZW50LXR5cGUHABhhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW1iYXJv5nGJ",
+    },
+  ]);
+});
+
+it("StructurePayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      structurePayload: {
+        payload: {
+          structureMember: "foo",
+        } as any,
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "structurePayload" },
+        ":content-type": { type: "string", value: "application/json" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJmb28ifQ==",
+      bodyMediaType: "application/json",
+      bytes: "AAAAfwAAAFacqFy2DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAEHN0cnVjdHVyZVBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb257InN0cnVjdHVyZU1lbWJlciI6ImZvbyJ9rcIRVA==",
+    },
+  ]);
+});
+
+it("UnionPayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      unionPayload: {
+        payload: {
+          unionMember: "bar",
+        } as any,
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":event-type": { type: "string", value: "unionPayload" },
+        ":content-type": { type: "string", value: "application/json" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "eyJ1bmlvbk1lbWJlciI6ImJhciJ9",
+      bodyMediaType: "application/json",
+      bytes: "AAAAdwAAAFKrtdNuDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADHVuaW9uUGF5bG9hZA06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbnsidW5pb25NZW1iZXIiOiJiYXIifcZDMD4=",
+    },
+  ]);
+});
+
+it("HeadersAndExplicitPayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headersAndExplicitPayload: {
+        header: "foo",
+        payload: {
+          structureMember: "bar",
+        } as any,
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "header": { type: "string", value: "foo" },
+        ":event-type": { type: "string", value: "headersAndExplicitPayload" },
+        ":content-type": { type: "string", value: "application/json" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+      bodyMediaType: "application/json",
+      bytes: "AAAAlQAAAGw4wFp6DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAGWhlYWRlcnNBbmRFeHBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifTafKXs=",
+    },
+  ]);
+});
+
+it("HeadersAndImplicitPayloadInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      headersAndImplicitPayload: {
+        header: "foo",
+        payload: "bar",
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        "header": { type: "string", value: "foo" },
+        ":event-type": { type: "string", value: "headersAndImplicitPayload" },
+        ":content-type": { type: "string", value: "application/json" },
+        ":message-type": { type: "string", value: "event" },
+      },
+      body: "eyJwYXlsb2FkIjoiYmFyIn0=",
+      bodyMediaType: "application/json",
+      bytes: "AAAAjQAAAGxoUIY5DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAGWhlYWRlcnNBbmRJbXBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJwYXlsb2FkIjoiYmFyIn15lZtT",
+    },
+  ]);
+});
+
+it("ClientErrorInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: true,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const requestEvents: any[] = [
+    {
+      error: {
+        message: "foo",
+      } as any,
+    } as any,
+  ];
+  const command = new InputStreamCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {});
+  assertEventStreamMessages(handler.requestMessages, [
+    {
+      headers: {
+        ":exception-type": { type: "string", value: "error" },
+        ":content-type": { type: "string", value: "application/json" },
+        ":message-type": { type: "string", value: "exception" },
+      },
+      body: "eyJtZXNzYWdlIjoiZm9vIn0=",
+      bodyMediaType: "application/json",
+      bytes: "AAAAdAAAAFObEpkoDTptZXNzYWdlLXR5cGUHAAlleGNlcHRpb24POmV4Y2VwdGlvbi10eXBlBwAFZXJyb3INOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb257Im1lc3NhZ2UiOiJmb28ifTua1S8=",
+    },
+  ]);
+});
+
+it("InitialRequestInput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = [
+    {
+      initialRequestMember: "foo",
+    } as any,
+  ][0];
+  const requestEvents: any[] = [
+  ];
+  const command = new InputStreamWithInitialRequestCommand({ ...initialRequestParams, stream: (async function* () { yield* requestEvents; })() });
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  assertInitialHttpRequest(handler.request, {"method":"POST","uri":"/InputStreamWithInitialRequest","headers":{"initial-request-member":"foo"}});
+});
+
 /**
  * Blobs are base64 encoded
  */
@@ -5037,9 +7655,7 @@ it("RestJsonJsonBlobs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"data\": \"dmFsdWU=\"
-    }`;
+    const bodyString = "{\n    \"data\": \"dmFsdWU=\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -5057,9 +7673,7 @@ it("RestJsonJsonBlobs:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "data": "dmFsdWU="
-      }`
+      "{\n    \"data\": \"dmFsdWU=\"\n}"
     ),
   });
 
@@ -5137,23 +7751,7 @@ it("RestJsonJsonEnums:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"fooEnum1\": \"Foo\",
-        \"fooEnum2\": \"0\",
-        \"fooEnum3\": \"1\",
-        \"fooEnumList\": [
-            \"Foo\",
-            \"0\"
-        ],
-        \"fooEnumSet\": [
-            \"Foo\",
-            \"0\"
-        ],
-        \"fooEnumMap\": {
-            \"hi\": \"Foo\",
-            \"zero\": \"0\"
-        }
-    }`;
+    const bodyString = "{\n    \"fooEnum1\": \"Foo\",\n    \"fooEnum2\": \"0\",\n    \"fooEnum3\": \"1\",\n    \"fooEnumList\": [\n        \"Foo\",\n        \"0\"\n    ],\n    \"fooEnumSet\": [\n        \"Foo\",\n        \"0\"\n    ],\n    \"fooEnumMap\": {\n        \"hi\": \"Foo\",\n        \"zero\": \"0\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -5171,23 +7769,7 @@ it("RestJsonJsonEnums:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "fooEnum1": "Foo",
-          "fooEnum2": "0",
-          "fooEnum3": "1",
-          "fooEnumList": [
-              "Foo",
-              "0"
-          ],
-          "fooEnumSet": [
-              "Foo",
-              "0"
-          ],
-          "fooEnumMap": {
-              "hi": "Foo",
-              "zero": "0"
-          }
-      }`
+      "{\n    \"fooEnum1\": \"Foo\",\n    \"fooEnum2\": \"0\",\n    \"fooEnum3\": \"1\",\n    \"fooEnumList\": [\n        \"Foo\",\n        \"0\"\n    ],\n    \"fooEnumSet\": [\n        \"Foo\",\n        \"0\"\n    ],\n    \"fooEnumMap\": {\n        \"hi\": \"Foo\",\n        \"zero\": \"0\"\n    }\n}"
     ),
   });
 
@@ -5280,24 +7862,7 @@ it("RestJsonJsonIntEnums:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"integerEnum1\": 1,
-        \"integerEnum2\": 2,
-        \"integerEnum3\": 3,
-        \"integerEnumList\": [
-            1,
-            2,
-            3
-        ],
-        \"integerEnumSet\": [
-            1,
-            2
-        ],
-        \"integerEnumMap\": {
-            \"abc\": 1,
-            \"def\": 2
-        }
-    }`;
+    const bodyString = "{\n    \"integerEnum1\": 1,\n    \"integerEnum2\": 2,\n    \"integerEnum3\": 3,\n    \"integerEnumList\": [\n        1,\n        2,\n        3\n    ],\n    \"integerEnumSet\": [\n        1,\n        2\n    ],\n    \"integerEnumMap\": {\n        \"abc\": 1,\n        \"def\": 2\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -5315,24 +7880,7 @@ it("RestJsonJsonIntEnums:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "integerEnum1": 1,
-          "integerEnum2": 2,
-          "integerEnum3": 3,
-          "integerEnumList": [
-              1,
-              2,
-              3
-          ],
-          "integerEnumSet": [
-              1,
-              2
-          ],
-          "integerEnumMap": {
-              "abc": 1,
-              "def": 2
-          }
-      }`
+      "{\n    \"integerEnum1\": 1,\n    \"integerEnum2\": 2,\n    \"integerEnum3\": 3,\n    \"integerEnumList\": [\n        1,\n        2,\n        3\n    ],\n    \"integerEnumSet\": [\n        1,\n        2\n    ],\n    \"integerEnumMap\": {\n        \"abc\": 1,\n        \"def\": 2\n    }\n}"
     ),
   });
 
@@ -5458,56 +8006,7 @@ it("RestJsonLists:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"stringList\": [
-            \"foo\",
-            \"bar\"
-        ],
-        \"stringSet\": [
-            \"foo\",
-            \"bar\"
-        ],
-        \"integerList\": [
-            1,
-            2
-        ],
-        \"booleanList\": [
-            true,
-            false
-        ],
-        \"timestampList\": [
-            1398796238,
-            1398796238
-        ],
-        \"enumList\": [
-            \"Foo\",
-            \"0\"
-        ],
-        \"intEnumList\": [
-            1,
-            2
-        ],
-        \"nestedStringList\": [
-            [
-                \"foo\",
-                \"bar\"
-            ],
-            [
-                \"baz\",
-                \"qux\"
-            ]
-        ],
-        \"myStructureList\": [
-            {
-                \"value\": \"1\",
-                \"other\": \"2\"
-            },
-            {
-                \"value\": \"3\",
-                \"other\": \"4\"
-            }
-        ]
-    }`;
+    const bodyString = "{\n    \"stringList\": [\n        \"foo\",\n        \"bar\"\n    ],\n    \"stringSet\": [\n        \"foo\",\n        \"bar\"\n    ],\n    \"integerList\": [\n        1,\n        2\n    ],\n    \"booleanList\": [\n        true,\n        false\n    ],\n    \"timestampList\": [\n        1398796238,\n        1398796238\n    ],\n    \"enumList\": [\n        \"Foo\",\n        \"0\"\n    ],\n    \"intEnumList\": [\n        1,\n        2\n    ],\n    \"nestedStringList\": [\n        [\n            \"foo\",\n            \"bar\"\n        ],\n        [\n            \"baz\",\n            \"qux\"\n        ]\n    ],\n    \"myStructureList\": [\n        {\n            \"value\": \"1\",\n            \"other\": \"2\"\n        },\n        {\n            \"value\": \"3\",\n            \"other\": \"4\"\n        }\n    ]\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -5545,9 +8044,7 @@ it("RestJsonListsEmpty:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"stringList\": []
-    }`;
+    const bodyString = "{\n    \"stringList\": []\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -5565,56 +8062,7 @@ it("RestJsonLists:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "stringList": [
-              "foo",
-              "bar"
-          ],
-          "stringSet": [
-              "foo",
-              "bar"
-          ],
-          "integerList": [
-              1,
-              2
-          ],
-          "booleanList": [
-              true,
-              false
-          ],
-          "timestampList": [
-              1398796238,
-              1398796238
-          ],
-          "enumList": [
-              "Foo",
-              "0"
-          ],
-          "intEnumList": [
-              1,
-              2
-          ],
-          "nestedStringList": [
-              [
-                  "foo",
-                  "bar"
-              ],
-              [
-                  "baz",
-                  "qux"
-              ]
-          ],
-          "myStructureList": [
-              {
-                  "value": "1",
-                  "other": "2"
-              },
-              {
-                  "value": "3",
-                  "other": "4"
-              }
-          ]
-      }`
+      "{\n    \"stringList\": [\n        \"foo\",\n        \"bar\"\n    ],\n    \"stringSet\": [\n        \"foo\",\n        \"bar\"\n    ],\n    \"integerList\": [\n        1,\n        2\n    ],\n    \"booleanList\": [\n        true,\n        false\n    ],\n    \"timestampList\": [\n        1398796238,\n        1398796238\n    ],\n    \"enumList\": [\n        \"Foo\",\n        \"0\"\n    ],\n    \"intEnumList\": [\n        1,\n        2\n    ],\n    \"nestedStringList\": [\n        [\n            \"foo\",\n            \"bar\"\n        ],\n        [\n            \"baz\",\n            \"qux\"\n        ]\n    ],\n    \"myStructureList\": [\n        {\n            \"value\": \"1\",\n            \"other\": \"2\"\n        },\n        {\n            \"value\": \"3\",\n            \"other\": \"4\"\n        }\n    ]\n}"
     ),
   });
 
@@ -5706,9 +8154,7 @@ it("RestJsonListsEmpty:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "stringList": []
-      }`
+      "{\n    \"stringList\": []\n}"
     ),
   });
 
@@ -5780,16 +8226,7 @@ it("RestJsonJsonMaps:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"denseStructMap\": {
-            \"foo\": {
-                \"hi\": \"there\"
-            },
-            \"baz\": {
-                \"hi\": \"bye\"
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"denseStructMap\": {\n        \"foo\": {\n            \"hi\": \"there\"\n        },\n        \"baz\": {\n            \"hi\": \"bye\"\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -5831,14 +8268,7 @@ it("RestJsonSerializesZeroValuesInMaps:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"denseNumberMap\": {
-            \"x\": 0
-        },
-        \"denseBooleanMap\": {
-            \"x\": false
-        }
-    }`;
+    const bodyString = "{\n    \"denseNumberMap\": {\n        \"x\": 0\n    },\n    \"denseBooleanMap\": {\n        \"x\": false\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -5882,12 +8312,7 @@ it("RestJsonSerializesDenseSetMap:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"denseSetMap\": {
-            \"x\": [],
-            \"y\": [\"a\", \"b\"]
-        }
-    }`;
+    const bodyString = "{\n    \"denseSetMap\": {\n        \"x\": [],\n        \"y\": [\"a\", \"b\"]\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -5905,16 +8330,7 @@ it("RestJsonJsonMaps:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "denseStructMap": {
-              "foo": {
-                  "hi": "there"
-              },
-              "baz": {
-                  "hi": "bye"
-              }
-          }
-      }`
+      "{\n    \"denseStructMap\": {\n        \"foo\": {\n            \"hi\": \"there\"\n        },\n        \"baz\": {\n            \"hi\": \"bye\"\n        }\n    }\n}"
     ),
   });
 
@@ -5966,14 +8382,7 @@ it("RestJsonDeserializesZeroValuesInMaps:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "denseNumberMap": {
-              "x": 0
-          },
-          "denseBooleanMap": {
-              "x": false
-          }
-      }`
+      "{\n    \"denseNumberMap\": {\n        \"x\": 0\n    },\n    \"denseBooleanMap\": {\n        \"x\": false\n    }\n}"
     ),
   });
 
@@ -6023,12 +8432,7 @@ it("RestJsonDeserializesDenseSetMap:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "denseSetMap": {
-              "x": [],
-              "y": ["a", "b"]
-          }
-      }`
+      "{\n    \"denseSetMap\": {\n        \"x\": [],\n        \"y\": [\"a\", \"b\"]\n    }\n}"
     ),
   });
 
@@ -6099,9 +8503,7 @@ it("RestJsonJsonTimestamps:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"normal\": 1398796238
-    }`;
+    const bodyString = "{\n    \"normal\": 1398796238\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6138,9 +8540,7 @@ it("RestJsonJsonTimestampsWithDateTimeFormat:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"dateTime\": \"2014-04-29T18:30:38Z\"
-    }`;
+    const bodyString = "{\n    \"dateTime\": \"2014-04-29T18:30:38Z\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6177,9 +8577,7 @@ it("RestJsonJsonTimestampsWithDateTimeOnTargetFormat:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"dateTimeOnTarget\": \"2014-04-29T18:30:38Z\"
-    }`;
+    const bodyString = "{\n    \"dateTimeOnTarget\": \"2014-04-29T18:30:38Z\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6216,9 +8614,7 @@ it("RestJsonJsonTimestampsWithEpochSecondsFormat:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"epochSeconds\": 1398796238
-    }`;
+    const bodyString = "{\n    \"epochSeconds\": 1398796238\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6255,9 +8651,7 @@ it("RestJsonJsonTimestampsWithEpochSecondsOnTargetFormat:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"epochSecondsOnTarget\": 1398796238
-    }`;
+    const bodyString = "{\n    \"epochSecondsOnTarget\": 1398796238\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6294,9 +8688,7 @@ it("RestJsonJsonTimestampsWithHttpDateFormat:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"httpDate\": \"Tue, 29 Apr 2014 18:30:38 GMT\"
-    }`;
+    const bodyString = "{\n    \"httpDate\": \"Tue, 29 Apr 2014 18:30:38 GMT\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6333,9 +8725,7 @@ it("RestJsonJsonTimestampsWithHttpDateOnTargetFormat:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"httpDateOnTarget\": \"Tue, 29 Apr 2014 18:30:38 GMT\"
-    }`;
+    const bodyString = "{\n    \"httpDateOnTarget\": \"Tue, 29 Apr 2014 18:30:38 GMT\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6353,9 +8743,7 @@ it("RestJsonJsonTimestamps:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "normal": 1398796238
-      }`
+      "{\n    \"normal\": 1398796238\n}"
     ),
   });
 
@@ -6400,9 +8788,7 @@ it("RestJsonJsonTimestampsWithDateTimeFormat:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "dateTime": "2014-04-29T18:30:38Z"
-      }`
+      "{\n    \"dateTime\": \"2014-04-29T18:30:38Z\"\n}"
     ),
   });
 
@@ -6447,9 +8833,7 @@ it("RestJsonJsonTimestampsWithDateTimeOnTargetFormat:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "dateTimeOnTarget": "2014-04-29T18:30:38Z"
-      }`
+      "{\n    \"dateTimeOnTarget\": \"2014-04-29T18:30:38Z\"\n}"
     ),
   });
 
@@ -6494,9 +8878,7 @@ it("RestJsonJsonTimestampsWithEpochSecondsFormat:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "epochSeconds": 1398796238
-      }`
+      "{\n    \"epochSeconds\": 1398796238\n}"
     ),
   });
 
@@ -6541,9 +8923,7 @@ it("RestJsonJsonTimestampsWithEpochSecondsOnTargetFormat:Response", async () => 
       {
         "content-type": "application/json",
       },
-      `{
-          "epochSecondsOnTarget": 1398796238
-      }`
+      "{\n    \"epochSecondsOnTarget\": 1398796238\n}"
     ),
   });
 
@@ -6588,9 +8968,7 @@ it("RestJsonJsonTimestampsWithHttpDateFormat:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "httpDate": "Tue, 29 Apr 2014 18:30:38 GMT"
-      }`
+      "{\n    \"httpDate\": \"Tue, 29 Apr 2014 18:30:38 GMT\"\n}"
     ),
   });
 
@@ -6635,9 +9013,7 @@ it("RestJsonJsonTimestampsWithHttpDateOnTargetFormat:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "httpDateOnTarget": "Tue, 29 Apr 2014 18:30:38 GMT"
-      }`
+      "{\n    \"httpDateOnTarget\": \"Tue, 29 Apr 2014 18:30:38 GMT\"\n}"
     ),
   });
 
@@ -6703,11 +9079,7 @@ it("RestJsonSerializeStringUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"stringValue\": \"foo\"
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"stringValue\": \"foo\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6746,11 +9118,7 @@ it("RestJsonSerializeBooleanUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"booleanValue\": true
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"booleanValue\": true\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6789,11 +9157,7 @@ it("RestJsonSerializeNumberUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"numberValue\": 1
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"numberValue\": 1\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6832,11 +9196,7 @@ it("RestJsonSerializeBlobUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"blobValue\": \"Zm9v\"
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"blobValue\": \"Zm9v\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6875,11 +9235,7 @@ it("RestJsonSerializeTimestampUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"timestampValue\": 1398796238
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"timestampValue\": 1398796238\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6918,11 +9274,7 @@ it("RestJsonSerializeEnumUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"enumValue\": \"Foo\"
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"enumValue\": \"Foo\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -6964,11 +9316,7 @@ it("RestJsonSerializeListUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"listValue\": [\"foo\", \"bar\"]
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"listValue\": [\"foo\", \"bar\"]\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -7010,14 +9358,7 @@ it("RestJsonSerializeMapUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"mapValue\": {
-                \"foo\": \"bar\",
-                \"spam\": \"eggs\"
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"mapValue\": {\n            \"foo\": \"bar\",\n            \"spam\": \"eggs\"\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -7058,13 +9399,7 @@ it("RestJsonSerializeStructureUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"structureValue\": {
-                \"hi\": \"hello\"
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"structureValue\": {\n            \"hi\": \"hello\"\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -7105,13 +9440,7 @@ it("RestJsonSerializeRenamedStructureUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"renamedStructureValue\": {
-                \"salutation\": \"hello!\"
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"renamedStructureValue\": {\n            \"salutation\": \"hello!\"\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -7152,13 +9481,7 @@ it("RestJsonSerializeNestedUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"unionValue\": {
-                \"stringValue\": \"foo\"
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"unionValue\": {\n            \"stringValue\": \"foo\"\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -7176,11 +9499,7 @@ it("RestJsonDeserializeStringUnionValue:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "stringValue": "foo"
-          }
-      }`
+      "{\n    \"contents\": {\n        \"stringValue\": \"foo\"\n    }\n}"
     ),
   });
 
@@ -7227,11 +9546,7 @@ it("RestJsonDeserializeBooleanUnionValue:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "booleanValue": true
-          }
-      }`
+      "{\n    \"contents\": {\n        \"booleanValue\": true\n    }\n}"
     ),
   });
 
@@ -7278,11 +9593,7 @@ it("RestJsonDeserializeNumberUnionValue:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "numberValue": 1
-          }
-      }`
+      "{\n    \"contents\": {\n        \"numberValue\": 1\n    }\n}"
     ),
   });
 
@@ -7329,11 +9640,7 @@ it("RestJsonDeserializeBlobUnionValue:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "blobValue": "Zm9v"
-          }
-      }`
+      "{\n    \"contents\": {\n        \"blobValue\": \"Zm9v\"\n    }\n}"
     ),
   });
 
@@ -7380,11 +9687,7 @@ it("RestJsonDeserializeTimestampUnionValue:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "timestampValue": 1398796238
-          }
-      }`
+      "{\n    \"contents\": {\n        \"timestampValue\": 1398796238\n    }\n}"
     ),
   });
 
@@ -7431,11 +9734,7 @@ it("RestJsonDeserializeEnumUnionValue:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "enumValue": "Foo"
-          }
-      }`
+      "{\n    \"contents\": {\n        \"enumValue\": \"Foo\"\n    }\n}"
     ),
   });
 
@@ -7482,11 +9781,7 @@ it("RestJsonDeserializeListUnionValue:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "listValue": ["foo", "bar"]
-          }
-      }`
+      "{\n    \"contents\": {\n        \"listValue\": [\"foo\", \"bar\"]\n    }\n}"
     ),
   });
 
@@ -7536,14 +9831,7 @@ it("RestJsonDeserializeMapUnionValue:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "mapValue": {
-                  "foo": "bar",
-                  "spam": "eggs"
-              }
-          }
-      }`
+      "{\n    \"contents\": {\n        \"mapValue\": {\n            \"foo\": \"bar\",\n            \"spam\": \"eggs\"\n        }\n    }\n}"
     ),
   });
 
@@ -7593,13 +9881,7 @@ it("RestJsonDeserializeStructureUnionValue:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "structureValue": {
-                  "hi": "hello"
-              }
-          }
-      }`
+      "{\n    \"contents\": {\n        \"structureValue\": {\n            \"hi\": \"hello\"\n        }\n    }\n}"
     ),
   });
 
@@ -7648,13 +9930,7 @@ it("RestJsonDeserializeNestedUnionValue:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "unionValue": {
-                  "stringValue": "foo"
-              }
-          }
-      }`
+      "{\n    \"contents\": {\n        \"unionValue\": {\n            \"stringValue\": \"foo\"\n        }\n    }\n}"
     ),
   });
 
@@ -7703,14 +9979,7 @@ it("RestJsonDeserializeIgnoreType:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "contents": {
-              "__type": "aws.protocoltests.json10#MyUnion",
-              "structureValue": {
-                  "hi": "hello"
-              }
-          }
-      }`
+      "{\n    \"contents\": {\n        \"__type\": \"aws.protocoltests.json10#MyUnion\",\n        \"structureValue\": {\n            \"hi\": \"hello\"\n        }\n    }\n}"
     ),
   });
 
@@ -7865,7 +10134,7 @@ it("RestJsonNoInputAndNoOutput:Response", async () => {
       true,
       200,
       undefined,
-      ``
+      ""
     ),
   });
 
@@ -7924,7 +10193,7 @@ it("RestJsonNoInputAndOutputWithJson:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -7953,7 +10222,7 @@ it("RestJsonNoInputAndOutputNoPayload:Response", async () => {
       true,
       200,
       undefined,
-      ``
+      ""
     ),
   });
 
@@ -8153,37 +10422,7 @@ it.skip("RestJsonClientPopulatesDefaultValuesInInput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"defaults\": {
-            \"defaultString\": \"hi\",
-            \"defaultBoolean\": true,
-            \"defaultList\": [],
-            \"defaultDocumentMap\": {},
-            \"defaultDocumentString\": \"hi\",
-            \"defaultDocumentBoolean\": true,
-            \"defaultDocumentList\": [],
-            \"defaultTimestamp\": 0,
-            \"defaultBlob\": \"YWJj\",
-            \"defaultByte\": 1,
-            \"defaultShort\": 1,
-            \"defaultInteger\": 10,
-            \"defaultLong\": 100,
-            \"defaultFloat\": 1.0,
-            \"defaultDouble\": 1.0,
-            \"defaultMap\": {},
-            \"defaultEnum\": \"FOO\",
-            \"defaultIntEnum\": 1,
-            \"emptyString\": \"\",
-            \"falseBoolean\": false,
-            \"emptyBlob\": \"\",
-            \"zeroByte\": 0,
-            \"zeroShort\": 0,
-            \"zeroInteger\": 0,
-            \"zeroLong\": 0,
-            \"zeroFloat\": 0.0,
-            \"zeroDouble\": 0.0
-        }
-    }`;
+    const bodyString = "{\n    \"defaults\": {\n        \"defaultString\": \"hi\",\n        \"defaultBoolean\": true,\n        \"defaultList\": [],\n        \"defaultDocumentMap\": {},\n        \"defaultDocumentString\": \"hi\",\n        \"defaultDocumentBoolean\": true,\n        \"defaultDocumentList\": [],\n        \"defaultTimestamp\": 0,\n        \"defaultBlob\": \"YWJj\",\n        \"defaultByte\": 1,\n        \"defaultShort\": 1,\n        \"defaultInteger\": 10,\n        \"defaultLong\": 100,\n        \"defaultFloat\": 1.0,\n        \"defaultDouble\": 1.0,\n        \"defaultMap\": {},\n        \"defaultEnum\": \"FOO\",\n        \"defaultIntEnum\": 1,\n        \"emptyString\": \"\",\n        \"falseBoolean\": false,\n        \"emptyBlob\": \"\",\n        \"zeroByte\": 0,\n        \"zeroShort\": 0,\n        \"zeroInteger\": 0,\n        \"zeroLong\": 0,\n        \"zeroFloat\": 0.0,\n        \"zeroDouble\": 0.0\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -8219,8 +10458,7 @@ it.skip("RestJsonClientSkipsTopLevelDefaultValuesInInput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-    }`;
+    const bodyString = "{\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -8293,38 +10531,7 @@ it.skip("RestJsonClientUsesExplicitlyProvidedMemberValuesOverDefaults:Request", 
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"defaults\": {
-            \"defaultString\": \"bye\",
-            \"defaultBoolean\": true,
-            \"defaultList\": [\"a\"],
-            \"defaultDocumentMap\": {\"name\": \"Jack\"},
-            \"defaultDocumentString\": \"bye\",
-            \"defaultDocumentBoolean\": true,
-            \"defaultDocumentList\": [\"b\"],
-            \"defaultNullDocument\": \"notNull\",
-            \"defaultTimestamp\": 1,
-            \"defaultBlob\": \"aGk=\",
-            \"defaultByte\": 2,
-            \"defaultShort\": 2,
-            \"defaultInteger\": 20,
-            \"defaultLong\": 200,
-            \"defaultFloat\": 2.0,
-            \"defaultDouble\": 2.0,
-            \"defaultMap\": {\"name\": \"Jack\"},
-            \"defaultEnum\": \"BAR\",
-            \"defaultIntEnum\": 2,
-            \"emptyString\": \"foo\",
-            \"falseBoolean\": true,
-            \"emptyBlob\": \"aGk=\",
-            \"zeroByte\": 1,
-            \"zeroShort\": 1,
-            \"zeroInteger\": 1,
-            \"zeroLong\": 1,
-            \"zeroFloat\": 1.0,
-            \"zeroDouble\": 1.0
-        }
-    }`;
+    const bodyString = "{\n    \"defaults\": {\n        \"defaultString\": \"bye\",\n        \"defaultBoolean\": true,\n        \"defaultList\": [\"a\"],\n        \"defaultDocumentMap\": {\"name\": \"Jack\"},\n        \"defaultDocumentString\": \"bye\",\n        \"defaultDocumentBoolean\": true,\n        \"defaultDocumentList\": [\"b\"],\n        \"defaultNullDocument\": \"notNull\",\n        \"defaultTimestamp\": 1,\n        \"defaultBlob\": \"aGk=\",\n        \"defaultByte\": 2,\n        \"defaultShort\": 2,\n        \"defaultInteger\": 20,\n        \"defaultLong\": 200,\n        \"defaultFloat\": 2.0,\n        \"defaultDouble\": 2.0,\n        \"defaultMap\": {\"name\": \"Jack\"},\n        \"defaultEnum\": \"BAR\",\n        \"defaultIntEnum\": 2,\n        \"emptyString\": \"foo\",\n        \"falseBoolean\": true,\n        \"emptyBlob\": \"aGk=\",\n        \"zeroByte\": 1,\n        \"zeroShort\": 1,\n        \"zeroInteger\": 1,\n        \"zeroLong\": 1,\n        \"zeroFloat\": 1.0,\n        \"zeroDouble\": 1.0\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -8362,17 +10569,15 @@ it.skip("RestJsonClientUsesExplicitlyProvidedValuesInTopLevel:Request", async ()
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"topLevelDefault\": \"hi\",
-        \"otherTopLevelDefault\": 0
-    }`;
+    const bodyString = "{\n    \"topLevelDefault\": \"hi\",\n    \"otherTopLevelDefault\": 0\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
 });
 
 /**
- * Typically, non top-level members would have defaults filled in, but if they have the clientOptional trait, the defaults should be ignored.
+ * Typically, non top-level members would have defaults filled in, but if they have the clientOptional trait, the defaults should be
+ * ignored.
  */
 it.skip("RestJsonClientIgnoresNonTopLevelDefaultsOnMembersWithClientOptional:Request", async () => {
   const client = new RestJsonProtocolClient({
@@ -8403,9 +10608,7 @@ it.skip("RestJsonClientIgnoresNonTopLevelDefaultsOnMembersWithClientOptional:Req
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"clientOptionalDefaults\": {}
-    }`;
+    const bodyString = "{\n    \"clientOptionalDefaults\": {}\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -8423,7 +10626,7 @@ it.skip("RestJsonClientPopulatesDefaultsValuesWhenMissingInResponse:Response", a
       {
         "content-type": "application/json",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -8496,36 +10699,7 @@ it.skip("RestJsonClientIgnoresDefaultValuesIfMemberValuesArePresentInResponse:Re
       {
         "content-type": "application/json",
       },
-      `{
-          "defaultString": "bye",
-          "defaultBoolean": false,
-          "defaultList": ["a"],
-          "defaultDocumentMap": {"name": "Jack"},
-          "defaultDocumentString": "bye",
-          "defaultDocumentBoolean": false,
-          "defaultDocumentList": ["b"],
-          "defaultNullDocument": "notNull",
-          "defaultTimestamp": 2,
-          "defaultBlob": "aGk=",
-          "defaultByte": 2,
-          "defaultShort": 2,
-          "defaultInteger": 20,
-          "defaultLong": 200,
-          "defaultFloat": 2.0,
-          "defaultDouble": 2.0,
-          "defaultMap": {"name": "Jack"},
-          "defaultEnum": "BAR",
-          "defaultIntEnum": 2,
-          "emptyString": "foo",
-          "falseBoolean": true,
-          "emptyBlob": "aGk=",
-          "zeroByte": 1,
-          "zeroShort": 1,
-          "zeroInteger": 1,
-          "zeroLong": 1,
-          "zeroFloat": 1.0,
-          "zeroDouble": 1.0
-      }`
+      "{\n    \"defaultString\": \"bye\",\n    \"defaultBoolean\": false,\n    \"defaultList\": [\"a\"],\n    \"defaultDocumentMap\": {\"name\": \"Jack\"},\n    \"defaultDocumentString\": \"bye\",\n    \"defaultDocumentBoolean\": false,\n    \"defaultDocumentList\": [\"b\"],\n    \"defaultNullDocument\": \"notNull\",\n    \"defaultTimestamp\": 2,\n    \"defaultBlob\": \"aGk=\",\n    \"defaultByte\": 2,\n    \"defaultShort\": 2,\n    \"defaultInteger\": 20,\n    \"defaultLong\": 200,\n    \"defaultFloat\": 2.0,\n    \"defaultDouble\": 2.0,\n    \"defaultMap\": {\"name\": \"Jack\"},\n    \"defaultEnum\": \"BAR\",\n    \"defaultIntEnum\": 2,\n    \"emptyString\": \"foo\",\n    \"falseBoolean\": true,\n    \"emptyBlob\": \"aGk=\",\n    \"zeroByte\": 1,\n    \"zeroShort\": 1,\n    \"zeroInteger\": 1,\n    \"zeroLong\": 1,\n    \"zeroFloat\": 1.0,\n    \"zeroDouble\": 1.0\n}"
     ),
   });
 
@@ -8657,50 +10831,7 @@ it.skip("RestJsonClientPopulatesNestedDefaultValuesWhenMissing:Request", async (
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"topLevel\": {
-            \"dialog\": {
-                \"language\": \"en\",
-                \"greeting\": \"hi\"
-            },
-            \"dialogList\": [
-                {
-                    \"greeting\": \"hi\"
-                },
-                {
-                    \"greeting\": \"hi\",
-                    \"farewell\": {
-                        \"phrase\": \"bye\"
-                    }
-                },
-                {
-                    \"language\": \"it\",
-                    \"greeting\": \"ciao\",
-                    \"farewell\": {
-                        \"phrase\": \"arrivederci\"
-                    }
-                }
-            ],
-            \"dialogMap\": {
-                \"emptyDialog\": {
-                    \"greeting\": \"hi\"
-                },
-                \"partialEmptyDialog\": {
-                    \"language\": \"en\",
-                    \"greeting\": \"hi\",
-                    \"farewell\": {
-                        \"phrase\": \"bye\"
-                    }
-                },
-                \"nonEmptyDialog\": {
-                    \"greeting\": \"konnichiwa\",
-                    \"farewell\": {
-                        \"phrase\": \"sayonara\"
-                    }
-                }
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"topLevel\": {\n        \"dialog\": {\n            \"language\": \"en\",\n            \"greeting\": \"hi\"\n        },\n        \"dialogList\": [\n            {\n                \"greeting\": \"hi\"\n            },\n            {\n                \"greeting\": \"hi\",\n                \"farewell\": {\n                    \"phrase\": \"bye\"\n                }\n            },\n            {\n                \"language\": \"it\",\n                \"greeting\": \"ciao\",\n                \"farewell\": {\n                    \"phrase\": \"arrivederci\"\n                }\n            }\n        ],\n        \"dialogMap\": {\n            \"emptyDialog\": {\n                \"greeting\": \"hi\"\n            },\n            \"partialEmptyDialog\": {\n                \"language\": \"en\",\n                \"greeting\": \"hi\",\n                \"farewell\": {\n                    \"phrase\": \"bye\"\n                }\n            },\n            \"nonEmptyDialog\": {\n                \"greeting\": \"konnichiwa\",\n                \"farewell\": {\n                    \"phrase\": \"sayonara\"\n                }\n            }\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -8718,39 +10849,7 @@ it.skip("RestJsonClientPopulatesNestedDefaultsWhenMissingInResponseBody:Response
       {
         "content-type": "application/json",
       },
-      `{
-          "dialog": {
-              "language": "en"
-          },
-          "dialogList": [
-              {
-              },
-              {
-                  "farewell": {}
-              },
-              {
-                  "language": "it",
-                  "greeting": "ciao",
-                  "farewell": {
-                      "phrase": "arrivederci"
-                  }
-              }
-          ],
-          "dialogMap": {
-              "emptyDialog": {
-              },
-              "partialEmptyDialog": {
-                  "language": "en",
-                  "farewell": {}
-              },
-              "nonEmptyDialog": {
-                  "greeting": "konnichiwa",
-                  "farewell": {
-                      "phrase": "sayonara"
-                  }
-              }
-          }
-      }`
+      "{\n    \"dialog\": {\n        \"language\": \"en\"\n    },\n    \"dialogList\": [\n        {\n        },\n        {\n            \"farewell\": {}\n        },\n        {\n            \"language\": \"it\",\n            \"greeting\": \"ciao\",\n            \"farewell\": {\n                \"phrase\": \"arrivederci\"\n            }\n        }\n    ],\n    \"dialogMap\": {\n        \"emptyDialog\": {\n        },\n        \"partialEmptyDialog\": {\n            \"language\": \"en\",\n            \"farewell\": {}\n        },\n        \"nonEmptyDialog\": {\n            \"greeting\": \"konnichiwa\",\n            \"farewell\": {\n                \"phrase\": \"sayonara\"\n            }\n        }\n    }\n}"
     ),
   });
 
@@ -8822,6 +10921,1025 @@ it.skip("RestJsonClientPopulatesNestedDefaultsWhenMissingInResponseBody:Response
   });
 });
 
+it("BooleanHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "booleanHeader": { type: "boolean", value: true },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMNYm9vbGVhbkhlYWRlcgC4J9Ws",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        booleanHeader: true,
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("ByteHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "byteHeader": { type: "byte", value: 1 },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAASQAAADlvxG1ZDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKYnl0ZUhlYWRlcgIBKFTmjg==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        byteHeader: 1,
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("ShortHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "shortHeader": { type: "short", value: 2 },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMLc2hvcnRIZWFkZXIDAAL1ETsK",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        shortHeader: 2,
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("IntegerHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "intHeader": { type: "integer", value: 3 },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMJaW50SGVhZGVyBAAAAAPlyUrb",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        intHeader: 3,
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("LongHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+          "longHeader": { type: "long", value: 4294967294 },
+        },
+        bytes: "AAAAUAAAAEAr7VEyDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKbG9uZ0hlYWRlcgUAAAAA/////udnd/I=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        longHeader: BigInt("4294967294"),
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("BlobHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "blobHeader": { type: "binary", value: "Zm9v" },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAATQAAAD2dKQ+ADTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMKYmxvYkhlYWRlcgYAA2Zvb5sbbGM=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        blobHeader: Uint8Array.from("foo", (c) => c.charCodeAt(0)),
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("StringHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+          "stringHeader": { type: "string", value: "foo" },
+        },
+        bytes: "AAAATwAAAD8J5z3MDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMMc3RyaW5nSGVhZGVyBwADZm9vxT+2MA==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        stringHeader: "foo",
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("TimestampHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "timestampHeader": { type: "timestamp", value: 1730384114000 },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAAVQAAAEWTZyrNDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMPdGltZXN0YW1wSGVhZGVyCAAAAZLi7jFQ6uV3Eg==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        timestampHeader: new Date("2024-10-31T14:15:14Z"),
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("MultipleHeaderOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "blobHeader": { type: "binary", value: "YmFy" },
+          "booleanHeader": { type: "boolean", value: true },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+          "stringHeader": { type: "string", value: "foo" },
+        },
+        bytes: "AAAAbwAAAF+FlHOQDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMNYm9vbGVhbkhlYWRlcgAMc3RyaW5nSGVhZGVyBwADZm9vCmJsb2JIZWFkZXIGAANiYXIDXbo7",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        booleanHeader: true,
+        stringHeader: "foo",
+        blobHeader: Uint8Array.from("bar", (c) => c.charCodeAt(0)),
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("StringPayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "stringPayload" },
+          ":content-type": { type: "string", value: "text/plain" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "Zm9v",
+        bodyMediaType: "text/plain",
+        bytes: "AAAAYAAAAE30fZUJDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADXN0cmluZ1BheWxvYWQNOmNvbnRlbnQtdHlwZQcACnRleHQvcGxhaW5mb29G1ELr",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      stringPayload: {
+        payload: "foo",
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("BlobPayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "blobPayload" },
+          ":content-type": { type: "string", value: "application/octet-stream" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "YmFy",
+        bodyMediaType: "application/octet-stream",
+        bytes: "AAAAbAAAAFkrV6x1DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAC2Jsb2JQYXlsb2FkDTpjb250ZW50LXR5cGUHABhhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW1iYXJv5nGJ",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      blobPayload: {
+        payload: Uint8Array.from("bar", (c) => c.charCodeAt(0)),
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("StructurePayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "structurePayload" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJmb28ifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAfwAAAFacqFy2DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAEHN0cnVjdHVyZVBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb257InN0cnVjdHVyZU1lbWJlciI6ImZvbyJ9rcIRVA==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      structurePayload: {
+        payload: {
+          structureMember: "foo",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("UnionPayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":event-type": { type: "string", value: "unionPayload" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJ1bmlvbk1lbWJlciI6ImJhciJ9",
+        bodyMediaType: "application/json",
+        bytes: "AAAAdwAAAFKrtdNuDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADHVuaW9uUGF5bG9hZA06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbnsidW5pb25NZW1iZXIiOiJiYXIifcZDMD4=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      unionPayload: {
+        payload: {
+          unionMember: "bar",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("HeadersAndExplicitPayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":event-type": { type: "string", value: "headersAndExplicitPayload" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAlQAAAGw4wFp6DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAGWhlYWRlcnNBbmRFeHBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifTafKXs=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headersAndExplicitPayload: {
+        header: "foo",
+        payload: {
+          structureMember: "bar",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("HeadersAndImplicitPayloadOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":event-type": { type: "string", value: "headersAndImplicitPayload" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJwYXlsb2FkIjoiYmFyIn0=",
+        bodyMediaType: "application/json",
+        bytes: "AAAAjQAAAGxoUIY5DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAGWhlYWRlcnNBbmRJbXBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJwYXlsb2FkIjoiYmFyIn15lZtT",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+    {
+      headersAndImplicitPayload: {
+        header: "foo",
+        payload: "bar",
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents);
+});
+
+it("ClientErrorOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":exception-type": { type: "string", value: "error" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "exception" },
+        },
+        body: "eyJtZXNzYWdlIjoiZm9vIn0=",
+        bodyMediaType: "application/json",
+        bytes: "AAAAdAAAAFObEpkoDTptZXNzYWdlLXR5cGUHAAlleGNlcHRpb24POmV4Y2VwdGlvbi10eXBlBwAFZXJyb3INOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb257Im1lc3NhZ2UiOiJmb28ifTua1S8=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  expect(thrown.name).toBe("ErrorEvent");
+  const expectedError: any = [
+    {
+      message: "foo",
+    },
+  ][0];
+  Object.keys(expectedError).forEach((key) => expect(thrown[key]).toEqual(expectedError[key]));
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+/**
+ * Clients must be able to handle structured, but unmodeled errors.
+ */
+it("ClientUnexpectedErrorOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          ":error-code": { type: "string", value: "internal-error" },
+          ":message-type": { type: "string", value: "error" },
+          ":error-message": { type: "string", value: "An unknown error occurred." },
+        },
+        bytes: "AAAAbwAAAF+FlHOQDTptZXNzYWdlLXR5cGUHAAVlcnJvcgs6ZXJyb3ItY29kZQcADmludGVybmFsLWVycm9yDjplcnJvci1tZXNzYWdlBwAaQW4gdW5rbm93biBlcnJvciBvY2N1cnJlZC4kun0t",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+/**
+ * Clients must reject events that don't contain a :message-type header.
+ */
+it("MissingMessageTypeOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":event-type": { type: "string", value: "headersAndExplicitPayload" },
+          ":content-type": { type: "string", value: "application/json" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAfwAAAFacqFy2CzpldmVudC10eXBlBwAZaGVhZGVyc0FuZEV4cGxpY2l0UGF5bG9hZA06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbgZoZWFkZXIHAANmb297InN0cnVjdHVyZU1lbWJlciI6ImJhciJ98LexJg==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+    {
+      headersAndExplicitPayload: {
+        header: "foo",
+        payload: {
+          structureMember: "bar",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+/**
+ * Client must reject events that contain a malformed :message-type header.
+ */
+it("MalformedMessageTypeOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":event-type": { type: "string", value: "headersAndExplicitPayload" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "binary", value: "ZXZlbnQ=" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAlQAAAGw4wFp6DTptZXNzYWdlLXR5cGUGAAVldmVudAs6ZXZlbnQtdHlwZQcAGWhlYWRlcnNBbmRFeHBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifVwdfzU=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+/**
+ * Clients must reject message events that don't contain an :event-type header.
+ */
+it("MissingEventTypeOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAbQAAAER1MekcDTptZXNzYWdlLXR5cGUHAAVldmVudA06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbgZoZWFkZXIHAANmb297InN0cnVjdHVyZU1lbWJlciI6ImJhciJ9riy0Gg==",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+    {
+      headersAndExplicitPayload: {
+        header: "foo",
+        payload: {
+          structureMember: "bar",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+/**
+ * Clients must reject message events that contain a malformed :event-type header.
+ */
+it.skip("MalformedEventTypeOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "header": { type: "string", value: "foo" },
+          ":event-type": { type: "binary", value: "aGVhZGVyc0FuZEV4cGxpY2l0UGF5bG9hZA==" },
+          ":content-type": { type: "string", value: "application/json" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        body: "eyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifQ==",
+        bodyMediaType: "application/json",
+        bytes: "AAAAlQAAAGw4wFp6DTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQYAGWhlYWRlcnNBbmRFeHBsaWNpdFBheWxvYWQNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24GaGVhZGVyBwADZm9veyJzdHJ1Y3R1cmVNZW1iZXIiOiJiYXIifcP6KLk=",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+    {
+      headersAndExplicitPayload: {
+        header: "foo",
+        payload: {
+          structureMember: "bar",
+        },
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+it("ModeledProtocolError:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 500,
+    headers: {"content-type":"application/json","x-amzn-errortype":"ServiceUnavailableError"},
+    body: "eyJtZXNzYWdlIjogImZvbyJ9",
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  expect(thrown.name).toBe("ServiceUnavailableError");
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+it("UnmodeledProtocolError:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 500,
+    headers: {"content-type":"text/plain"},
+    body: "c2VydmljZSB1bmF2YWlsYWJsZQ==",
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
+it("InitialResponseOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {"initial-response-member":"foo"},
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamWithInitialResponseCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  if (thrown) { throw thrown; }
+  const expectedEvents: any[] = [
+  ];
+  expect(received).toEqual(expectedEvents);
+  expect(output).toBeDefined();
+  const expectedInitialResponse: any = [
+    {
+      initialResponseMember: "foo",
+    },
+  ][0];
+  Object.keys(expectedInitialResponse).forEach((key) => expect(output[key]).toEqual(expectedInitialResponse[key]));
+});
+
+it.skip("MissingRequiredInitialResponseOutput:EventStream", async () => {
+  const handler = new EventStreamTestHandler({
+    statusCode: 200,
+    headers: {},
+    messages: [
+      {
+        headers: {
+          "booleanHeader": { type: "boolean", value: true },
+          ":event-type": { type: "string", value: "headers" },
+          ":message-type": { type: "string", value: "event" },
+        },
+        bytes: "AAAASwAAADv7Cl8VDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB2hlYWRlcnMNYm9vbGVhbkhlYWRlcgC4J9Ws",
+      },
+    ],
+    decodeRequestEvents: false,
+  });
+  const client = new RestJsonProtocolClient({ ...clientParams, requestHandler: handler });
+  const initialRequestParams: any = {};
+  const command = new OutputStreamWithInitialResponseCommand(initialRequestParams);
+  let output: any;
+  let thrown: any;
+  const received: any[] = [];
+  try {
+    output = await client.send(command);
+    for await (const event of output.stream) { received.push(event); }
+  }
+   catch (err) {
+    thrown = err;
+  }
+  expect(thrown, "the operation should have failed").toBeDefined();
+  const expectedEvents: any[] = [
+    {
+      headers: {
+        booleanHeader: true,
+      },
+    },
+  ];
+  expect(received).toEqual(expectedEvents.slice(0, received.length));
+});
+
 /**
  * Unit types in unions are serialized like normal structures in requests.
  */
@@ -8856,11 +11974,7 @@ it("RestJsonInputUnionWithUnitMember:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"action\": {
-            \"quit\": {}
-        }
-    }`;
+    const bodyString = "{\n    \"action\": {\n        \"quit\": {}\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -8878,11 +11992,7 @@ it("RestJsonOutputUnionWithUnitMember:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "action": {
-              "quit": {}
-          }
-      }`
+      "{\n    \"action\": {\n        \"quit\": {}\n    }\n}"
     ),
   });
 
@@ -8951,11 +12061,7 @@ it("PostUnionWithJsonNameRequest1:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"value\": {
-            \"FOO\": \"hi\"
-        }
-    }`;
+    const bodyString = "{\n    \"value\": {\n        \"FOO\": \"hi\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -8994,11 +12100,7 @@ it("PostUnionWithJsonNameRequest2:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"value\": {
-            \"_baz\": \"hi\"
-        }
-    }`;
+    const bodyString = "{\n    \"value\": {\n        \"_baz\": \"hi\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -9037,11 +12139,7 @@ it("PostUnionWithJsonNameRequest3:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"value\": {
-            \"bar\": \"hi\"
-        }
-    }`;
+    const bodyString = "{\n    \"value\": {\n        \"bar\": \"hi\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -9059,11 +12157,7 @@ it("PostUnionWithJsonNameResponse1:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "value": {
-              "FOO": "hi"
-          }
-      }`
+      "{\n    \"value\": {\n        \"FOO\": \"hi\"\n    }\n}"
     ),
   });
 
@@ -9110,11 +12204,7 @@ it("PostUnionWithJsonNameResponse2:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "value": {
-              "_baz": "hi"
-          }
-      }`
+      "{\n    \"value\": {\n        \"_baz\": \"hi\"\n    }\n}"
     ),
   });
 
@@ -9161,11 +12251,7 @@ it("PostUnionWithJsonNameResponse3:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "value": {
-              "bar": "hi"
-          }
-      }`
+      "{\n    \"value\": {\n        \"bar\": \"hi\"\n    }\n}"
     ),
   });
 
@@ -9459,20 +12545,7 @@ it("RestJsonRecursiveShapes:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"nested\": {
-            \"foo\": \"Foo1\",
-            \"nested\": {
-                \"bar\": \"Bar1\",
-                \"recursiveMember\": {
-                    \"foo\": \"Foo2\",
-                    \"nested\": {
-                        \"bar\": \"Bar2\"
-                    }
-                }
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"nested\": {\n        \"foo\": \"Foo1\",\n        \"nested\": {\n            \"bar\": \"Bar1\",\n            \"recursiveMember\": {\n                \"foo\": \"Foo2\",\n                \"nested\": {\n                    \"bar\": \"Bar2\"\n                }\n            }\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -9490,20 +12563,7 @@ it("RestJsonRecursiveShapes:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "nested": {
-              "foo": "Foo1",
-              "nested": {
-                  "bar": "Bar1",
-                  "recursiveMember": {
-                      "foo": "Foo2",
-                      "nested": {
-                          "bar": "Bar2"
-                      }
-                  }
-              }
-          }
-      }`
+      "{\n    \"nested\": {\n        \"foo\": \"Foo1\",\n        \"nested\": {\n            \"bar\": \"Bar1\",\n            \"recursiveMember\": {\n                \"foo\": \"Foo2\",\n                \"nested\": {\n                    \"bar\": \"Bar2\"\n                }\n            }\n        }\n    }\n}"
     ),
   });
 
@@ -9588,17 +12648,7 @@ it("RestJsonSimpleScalarProperties:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"stringValue\": \"string\",
-        \"trueBooleanValue\": true,
-        \"falseBooleanValue\": false,
-        \"byteValue\": 1,
-        \"shortValue\": 2,
-        \"integerValue\": 3,
-        \"longValue\": 4,
-        \"floatValue\": 5.5,
-        \"DoubleDribble\": 6.5
-    }`;
+    const bodyString = "{\n    \"stringValue\": \"string\",\n    \"trueBooleanValue\": true,\n    \"falseBooleanValue\": false,\n    \"byteValue\": 1,\n    \"shortValue\": 2,\n    \"integerValue\": 3,\n    \"longValue\": 4,\n    \"floatValue\": 5.5,\n    \"DoubleDribble\": 6.5\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -9635,7 +12685,7 @@ it("RestJsonDoesntSerializeNullStructureValues:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{}`;
+    const bodyString = "{}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -9673,10 +12723,7 @@ it("RestJsonSupportsNaNFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"floatValue\": \"NaN\",
-        \"DoubleDribble\": \"NaN\"
-    }`;
+    const bodyString = "{\n    \"floatValue\": \"NaN\",\n    \"DoubleDribble\": \"NaN\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -9714,10 +12761,7 @@ it("RestJsonSupportsInfinityFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"floatValue\": \"Infinity\",
-        \"DoubleDribble\": \"Infinity\"
-    }`;
+    const bodyString = "{\n    \"floatValue\": \"Infinity\",\n    \"DoubleDribble\": \"Infinity\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -9755,10 +12799,7 @@ it("RestJsonSupportsNegativeInfinityFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"floatValue\": \"-Infinity\",
-        \"DoubleDribble\": \"-Infinity\"
-    }`;
+    const bodyString = "{\n    \"floatValue\": \"-Infinity\",\n    \"DoubleDribble\": \"-Infinity\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -9777,17 +12818,7 @@ it("RestJsonSimpleScalarProperties:Response", async () => {
         "x-foo": "Foo",
         "content-type": "application/json",
       },
-      `{
-          "stringValue": "string",
-          "trueBooleanValue": true,
-          "falseBooleanValue": false,
-          "byteValue": 1,
-          "shortValue": 2,
-          "integerValue": 3,
-          "longValue": 4,
-          "floatValue": 5.5,
-          "DoubleDribble": 6.5
-      }`
+      "{\n    \"stringValue\": \"string\",\n    \"trueBooleanValue\": true,\n    \"falseBooleanValue\": false,\n    \"byteValue\": 1,\n    \"shortValue\": 2,\n    \"integerValue\": 3,\n    \"longValue\": 4,\n    \"floatValue\": 5.5,\n    \"DoubleDribble\": 6.5\n}"
     ),
   });
 
@@ -9841,9 +12872,7 @@ it("RestJsonDoesntDeserializeNullStructureValues:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "stringValue": null
-      }`
+      "{\n    \"stringValue\": null\n}"
     ),
   });
 
@@ -9872,10 +12901,7 @@ it("RestJsonSupportsNaNFloatInputs:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "floatValue": "NaN",
-          "DoubleDribble": "NaN"
-      }`
+      "{\n    \"floatValue\": \"NaN\",\n    \"DoubleDribble\": \"NaN\"\n}"
     ),
   });
 
@@ -9921,10 +12947,7 @@ it("RestJsonSupportsInfinityFloatInputs:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "floatValue": "Infinity",
-          "DoubleDribble": "Infinity"
-      }`
+      "{\n    \"floatValue\": \"Infinity\",\n    \"DoubleDribble\": \"Infinity\"\n}"
     ),
   });
 
@@ -9970,10 +12993,7 @@ it("RestJsonSupportsNegativeInfinityFloatInputs:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "floatValue": "-Infinity",
-          "DoubleDribble": "-Infinity"
-      }`
+      "{\n    \"floatValue\": \"-Infinity\",\n    \"DoubleDribble\": \"-Infinity\"\n}"
     ),
   });
 
@@ -10045,16 +13065,7 @@ it("RestJsonSparseListsSerializeNull:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"sparseStringList\": [
-            null,
-            \"hi\"
-        ],
-        \"sparseShortList\": [
-            null,
-            2
-        ]
-    }`;
+    const bodyString = "{\n    \"sparseStringList\": [\n        null,\n        \"hi\"\n    ],\n    \"sparseShortList\": [\n        null,\n        2\n    ]\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -10072,16 +13083,7 @@ it("RestJsonSparseListsSerializeNull:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "sparseStringList": [
-              null,
-              "hi"
-          ],
-          "sparseShortList": [
-              null,
-              2
-          ]
-      }`
+      "{\n    \"sparseStringList\": [\n        null,\n        \"hi\"\n    ],\n    \"sparseShortList\": [\n        null,\n        2\n    ]\n}"
     ),
   });
 
@@ -10159,16 +13161,7 @@ it("RestJsonSparseJsonMaps:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"sparseStructMap\": {
-            \"foo\": {
-                \"hi\": \"there\"
-            },
-            \"baz\": {
-                \"hi\": \"bye\"
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"sparseStructMap\": {\n        \"foo\": {\n            \"hi\": \"there\"\n        },\n        \"baz\": {\n            \"hi\": \"bye\"\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -10216,20 +13209,7 @@ it("RestJsonSerializesSparseNullMapValues:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"sparseBooleanMap\": {
-            \"x\": null
-        },
-        \"sparseNumberMap\": {
-            \"x\": null
-        },
-        \"sparseStringMap\": {
-            \"x\": null
-        },
-        \"sparseStructMap\": {
-            \"x\": null
-        }
-    }`;
+    const bodyString = "{\n    \"sparseBooleanMap\": {\n        \"x\": null\n    },\n    \"sparseNumberMap\": {\n        \"x\": null\n    },\n    \"sparseStringMap\": {\n        \"x\": null\n    },\n    \"sparseStructMap\": {\n        \"x\": null\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -10271,14 +13251,7 @@ it("RestJsonSerializesZeroValuesInSparseMaps:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"sparseNumberMap\": {
-            \"x\": 0
-        },
-        \"sparseBooleanMap\": {
-            \"x\": false
-        }
-    }`;
+    const bodyString = "{\n    \"sparseNumberMap\": {\n        \"x\": 0\n    },\n    \"sparseBooleanMap\": {\n        \"x\": false\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -10322,12 +13295,7 @@ it("RestJsonSerializesSparseSetMap:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"sparseSetMap\": {
-            \"x\": [],
-            \"y\": [\"a\", \"b\"]
-        }
-    }`;
+    const bodyString = "{\n    \"sparseSetMap\": {\n        \"x\": [],\n        \"y\": [\"a\", \"b\"]\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -10372,13 +13340,7 @@ it("RestJsonSerializesSparseSetMapAndRetainsNull:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"sparseSetMap\": {
-            \"x\": [],
-            \"y\": [\"a\", \"b\"],
-            \"z\": null
-        }
-    }`;
+    const bodyString = "{\n    \"sparseSetMap\": {\n        \"x\": [],\n        \"y\": [\"a\", \"b\"],\n        \"z\": null\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -10396,16 +13358,7 @@ it("RestJsonSparseJsonMaps:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "sparseStructMap": {
-              "foo": {
-                  "hi": "there"
-              },
-              "baz": {
-                  "hi": "bye"
-              }
-         }
-      }`
+      "{\n    \"sparseStructMap\": {\n        \"foo\": {\n            \"hi\": \"there\"\n        },\n        \"baz\": {\n            \"hi\": \"bye\"\n        }\n   }\n}"
     ),
   });
 
@@ -10457,20 +13410,7 @@ it("RestJsonDeserializesSparseNullMapValues:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "sparseBooleanMap": {
-              "x": null
-          },
-          "sparseNumberMap": {
-              "x": null
-          },
-          "sparseStringMap": {
-              "x": null
-          },
-          "sparseStructMap": {
-              "x": null
-          }
-      }`
+      "{\n    \"sparseBooleanMap\": {\n        \"x\": null\n    },\n    \"sparseNumberMap\": {\n        \"x\": null\n    },\n    \"sparseStringMap\": {\n        \"x\": null\n    },\n    \"sparseStructMap\": {\n        \"x\": null\n    }\n}"
     ),
   });
 
@@ -10526,14 +13466,7 @@ it("RestJsonDeserializesZeroValuesInSparseMaps:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "sparseNumberMap": {
-              "x": 0
-          },
-          "sparseBooleanMap": {
-              "x": false
-          }
-      }`
+      "{\n    \"sparseNumberMap\": {\n        \"x\": 0\n    },\n    \"sparseBooleanMap\": {\n        \"x\": false\n    }\n}"
     ),
   });
 
@@ -10583,12 +13516,7 @@ it("RestJsonDeserializesSparseSetMap:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "sparseSetMap": {
-              "x": [],
-              "y": ["a", "b"]
-          }
-      }`
+      "{\n    \"sparseSetMap\": {\n        \"x\": [],\n        \"y\": [\"a\", \"b\"]\n    }\n}"
     ),
   });
 
@@ -10640,13 +13568,7 @@ it("RestJsonDeserializesSparseSetMapAndRetainsNull:Response", async () => {
       {
         "content-type": "application/json",
       },
-      `{
-          "sparseSetMap": {
-              "x": [],
-              "y": ["a", "b"],
-              "z": null
-          }
-      }`
+      "{\n    \"sparseSetMap\": {\n        \"x\": [],\n        \"y\": [\"a\", \"b\"],\n        \"z\": null\n    }\n}"
     ),
   });
 
@@ -10720,7 +13642,7 @@ it("RestJsonStreamingTraitsWithBlob:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `blobby blob blob`;
+    const bodyString = "blobby blob blob";
     const unequalParts: any = compareEquivalentOctetStreamBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -10772,7 +13694,7 @@ it("RestJsonStreamingTraitsWithBlob:Response", async () => {
         "x-foo": "Foo",
         "content-type": "application/octet-stream",
       },
-      `blobby blob blob`
+      "blobby blob blob"
     ),
   });
 
@@ -10824,7 +13746,7 @@ it("RestJsonStreamingTraitsWithNoBlobBody:Response", async () => {
       {
         "x-foo": "Foo",
       },
-      ``
+      ""
     ),
   });
 
@@ -10900,7 +13822,7 @@ it("RestJsonStreamingTraitsRequireLengthWithBlob:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `blobby blob blob`;
+    const bodyString = "blobby blob blob";
     const unequalParts: any = compareEquivalentOctetStreamBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -10972,7 +13894,7 @@ it("RestJsonStreamingTraitsWithMediaTypeWithBlob:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `blobby blob blob`;
+    const bodyString = "blobby blob blob";
     const unequalParts: any = compareEquivalentOctetStreamBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -10991,7 +13913,7 @@ it("RestJsonStreamingTraitsWithMediaTypeWithBlob:Response", async () => {
         "x-foo": "Foo",
         "content-type": "text/plain",
       },
-      `blobby blob blob`
+      "blobby blob blob"
     ),
   });
 
@@ -11068,9 +13990,7 @@ it("RestJsonTestBodyStructure:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{\"testConfig\":
-        {\"timeout\": 10}
-    }`;
+    const bodyString = "{\"testConfig\":\n    {\"timeout\": 10}\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -11110,7 +14030,7 @@ it("RestJsonHttpWithEmptyBody:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{}`;
+    const bodyString = "{}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -11299,7 +14219,7 @@ it("RestJsonTestPayloadBlob:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `1234`;
+    const bodyString = "1234";
     const unequalParts: any = compareEquivalentUnknownTypeBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -11339,7 +14259,7 @@ it("RestJsonHttpWithEmptyStructurePayload:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{}`;
+    const bodyString = "{}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -11382,8 +14302,7 @@ it("RestJsonTestPayloadStructure:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{\"data\": 25
-    }`;
+    const bodyString = "{\"data\": 25\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -11425,7 +14344,7 @@ it("RestJsonHttpWithHeadersButNoPayload:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{}`;
+    const bodyString = "{}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -11678,7 +14597,7 @@ it("RestJsonUnitInputAndOutputNoOutput:Response", async () => {
       true,
       200,
       undefined,
-      ``
+      ""
     ),
   });
 

@@ -23,7 +23,23 @@ export interface UpdateCaseStatusCommandInput extends UpdateCaseStatusRequest {}
 export interface UpdateCaseStatusCommandOutput extends UpdateCaseStatusResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the state transitions for a designated cases.</p> <p> <b>Self-managed</b>: the following states are available for self-managed cases. </p> <ul> <li> <p>Submitted → Detection and Analysis</p> </li> <li> <p>Submitted → Post-incident Activities</p> </li> <li> <p>Submitted → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Containment, Eradication, and Recovery</p> </li> <li> <p>Detection and Analysis → Post-incident Activities</p> </li> <li> <p>Containment, Eradication, and Recovery → Detection and Analysis</p> </li> <li> <p>Containment, Eradication, and Recovery → Post-incident Activities</p> </li> <li> <p>Post-incident Activities → Containment, Eradication, and Recovery</p> </li> <li> <p>Post-incident Activities → Detection and Analysis</p> </li> <li> <p>Any → Closed</p> </li> </ul> <p> <b>AWS supported</b>: You must use the <code>CloseCase</code> API to close. </p>
+ * Updates the state transitions for a designated cases.
+ *
+ * **Self-managed**: the following states are available for self-managed cases.
+ *
+ * - Submitted → Detection and Analysis
+ * - Submitted → Post-incident Activities
+ * - Submitted → Containment, Eradication, and Recovery
+ * - Detection and Analysis → Containment, Eradication, and Recovery
+ * - Detection and Analysis → Post-incident Activities
+ * - Containment, Eradication, and Recovery → Detection and Analysis
+ * - Containment, Eradication, and Recovery → Post-incident Activities
+ * - Post-incident Activities → Containment, Eradication, and Recovery
+ * - Post-incident Activities → Detection and Analysis
+ * - Any → Closed
+ *
+ * **AWS supported**: You must use the `CloseCase` API to close.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -51,35 +67,34 @@ export interface UpdateCaseStatusCommandOutput extends UpdateCaseStatusResponse,
  * @see {@link SecurityIRClientResolvedConfig | config} for SecurityIRClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p/>
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
+ *
+ * Returned when there is a conflict with the current state of the resource.
+ *
+ * For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p/>
  *
  * @throws {@link InvalidTokenException} (client fault)
- *  <p/>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p/>
  *
  * @throws {@link SecurityIncidentResponseNotActiveException} (client fault)
- *  <p/>
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p/>
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p/>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
+ *
+ * Returned when the request contains invalid parameters.
+ *
+ * For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.
  *
  * @throws {@link SecurityIRServiceException}
- * <p>Base exception class for all service exceptions from SecurityIR service.</p>
  *
+ * Base exception class for all service exceptions from SecurityIR service.
  *
  * @example Invoke UpdateCaseStatus
  * ```javascript

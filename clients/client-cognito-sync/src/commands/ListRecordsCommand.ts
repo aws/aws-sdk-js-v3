@@ -23,24 +23,25 @@ export interface ListRecordsCommandInput extends ListRecordsRequest {}
 export interface ListRecordsCommandOutput extends ListRecordsResponse, __MetadataBearer {}
 
 /**
- * <p>Gets paginated records, optionally changed after a particular sync count for a dataset and
- *          identity. With Amazon Cognito Sync, each identity has access only to its own data. Thus,
- *          the credentials used to make this API call need to have access to the identity data.</p>
- *       <p>ListRecords can be called with temporary user credentials provided by Cognito
- *          Identity or with developer credentials. You should use Cognito Identity credentials to make
- *          this API call.</p>
- *       <examples>
- *          <example>
- *             <name>ListRecords</name>
- *             <description>The following examples have been edited for readability.</description>
- *             <request>
+ * Gets paginated records, optionally changed after a particular sync count for a dataset and identity. With Amazon Cognito Sync, each
+ * identity has access only to its own data. Thus, the credentials used to make this API call need to have access to the identity data.
+ *
+ * ListRecords can be called with temporary user credentials provided by Cognito Identity or with developer credentials. You should use
+ * Cognito Identity credentials to make this API call.
+ *
+ *       &lt;examples&gt;
+ *          &lt;example&gt;
+ *             &lt;name&gt;ListRecords&lt;/name&gt;
+ *             &lt;description&gt;The following examples have been edited for readability.&lt;/description&gt;
+ *             &lt;request&gt;
  * POST / HTTP/1.1
  * CONTENT-TYPE: application/json
  * X-AMZN-REQUESTID: b3d2e31e-d6b7-4612-8e84-c9ba288dab5d
  * X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.ListRecords
  * HOST: cognito-sync.us-east-1.amazonaws.com:443
  * X-AMZ-DATE: 20141111T183230Z
- * AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;host;x-amz-date;x-amz-target;x-amzn-requestid, Signature=<signature>
+ * AUTHORIZATION: AWS4-HMAC-SHA256 Credential=&lt;credential&gt;,
+ * SignedHeaders=content-type;host;x-amz-date;x-amz-target;x-amzn-requestid, Signature=&lt;signature&gt;
  *
  * \{
  *     "Operation": "com.amazonaws.cognito.sync.model#ListRecords",
@@ -52,8 +53,8 @@ export interface ListRecordsCommandOutput extends ListRecordsResponse, __Metadat
  *         "DatasetName": "newDataSet"
  *     \}
  * \}
- *                </request>
- *             <response>
+ *                &lt;/request&gt;
+ *             &lt;response&gt;
  * 1.1 200 OK
  * x-amzn-requestid: b3d2e31e-d6b7-4612-8e84-c9ba288dab5d
  * content-type: application/json
@@ -76,9 +77,9 @@ export interface ListRecordsCommandOutput extends ListRecordsResponse, __Metadat
  *     \},
  *     "Version": "1.0"
  * \}
- *                </response>
- *          </example>
- *       </examples>
+ *                &lt;/response&gt;
+ *          &lt;/example&gt;
+ *       &lt;/examples&gt;
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -146,8 +147,8 @@ export interface ListRecordsCommandOutput extends ListRecordsResponse, __Metadat
  *       throttled.
  *
  * @throws {@link CognitoSyncServiceException}
- * <p>Base exception class for all service exceptions from CognitoSync service.</p>
  *
+ * Base exception class for all service exceptions from CognitoSync service.
  *
  * @public
  */

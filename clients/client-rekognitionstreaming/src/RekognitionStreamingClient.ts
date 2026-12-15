@@ -250,7 +250,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -302,33 +303,20 @@ export type RekognitionStreamingClientResolvedConfigType = __SmithyResolvedConfi
 /**
  * @public
  *
- *  The resolved configuration interface of RekognitionStreamingClient class. This is resolved and normalized from the {@link RekognitionStreamingClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of RekognitionStreamingClient class. This is resolved and normalized from the
+ *  {@link RekognitionStreamingClientConfig | constructor configuration interface}.
  */
 export interface RekognitionStreamingClientResolvedConfig extends RekognitionStreamingClientResolvedConfigType {}
 
 /**
- * <p>A real-time video processing service based on Rekognition. This section documents the API
- *       operations for Rekognition Face Liveness.</p>
- *          <p>
- *             <b>Amazon Rekognition Face Liveness</b>
- *          </p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateFaceLivenessSession.html">CreateFaceLivenessSession</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetFaceLivenessSessionResults.html">GetFaceLivenessSessionResults</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/rekognition/latest/APIReference/API_rekognitionstreaming_StartFaceLivenessSession.html">StartFaceLivenessSession</a>
- *                </p>
- *             </li>
- *          </ul>
+ * A real-time video processing service based on Rekognition. This section documents the API operations for Rekognition Face Liveness.
+ *
+ * **Amazon Rekognition Face Liveness**
+ *
+ * - [CreateFaceLivenessSession](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_CreateFaceLivenessSession.html)
+ * - [GetFaceLivenessSessionResults](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_GetFaceLivenessSessionResults.html)
+ * - [StartFaceLivenessSession](https://docs.aws.amazon.com/rekognition/latest/APIReference/API_rekognitionstreaming_StartFaceLivenessSession.html)
+ *
  * @public
  */
 export class RekognitionStreamingClient extends __Client<
@@ -338,7 +326,8 @@ export class RekognitionStreamingClient extends __Client<
   RekognitionStreamingClientResolvedConfig
 > {
   /**
-   * The resolved configuration of RekognitionStreamingClient class. This is resolved and normalized from the {@link RekognitionStreamingClientConfig | constructor configuration interface}.
+   * The resolved configuration of RekognitionStreamingClient class. This is resolved and normalized from the
+   * {@link RekognitionStreamingClientConfig | constructor configuration interface}.
    */
   readonly config: RekognitionStreamingClientResolvedConfig;
 

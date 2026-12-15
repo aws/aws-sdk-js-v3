@@ -23,7 +23,12 @@ export interface DeleteOntologyCommandInput extends DeleteOntologyRequest {}
 export interface DeleteOntologyCommandOutput extends DeleteOntologyResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes an ontology that you own and all of its versions. You can't delete an AWS managed ontology. While an agent context maps the ontology, the request fails with <code>ConflictException</code>. Remove the ontology from the agent context's connection mappings with UpdateAgentContext first. If an agent context mapped the ontology in the last 5 minutes, the request also fails with <code>ConflictException</code>, and you can retry later. A <code>DRAFT</code> ontology that an induction created is deleted together with its induction. Deleting an ontology that is already deleted succeeds. AWS Context never reuses the ID of a deleted ontology.</p>
+ * Deletes an ontology that you own and all of its versions. You can't delete an AWS managed ontology. While an agent context maps the
+ * ontology, the request fails with `ConflictException`. Remove the ontology from the agent context's connection mappings with
+ * UpdateAgentContext first. If an agent context mapped the ontology in the last 5 minutes, the request also fails with
+ * `ConflictException`, and you can retry later. A `DRAFT` ontology that an induction created is deleted together with its induction.
+ * Deleting an ontology that is already deleted succeeds. AWS Context never reuses the ID of a deleted ontology.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -48,26 +53,32 @@ export interface DeleteOntologyCommandOutput extends DeleteOntologyResponse, __M
  * @see {@link ContextClientResolvedConfig | config} for ContextClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.</p>
+ *
+ * The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.</p>
+ *
+ * You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an internal error. Retry the request.</p>
+ *
+ * The request failed because of an internal error. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because it exceeded a request rate quota. Wait, then retry the request.</p>
+ *
+ * The request was denied because it exceeded a request rate quota. Wait, then retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.</p>
+ *
+ * The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.
  *
  * @throws {@link ContextServiceException}
- * <p>Base exception class for all service exceptions from Context service.</p>
  *
+ * Base exception class for all service exceptions from Context service.
  *
  * @example Delete an ontology
  * ```javascript

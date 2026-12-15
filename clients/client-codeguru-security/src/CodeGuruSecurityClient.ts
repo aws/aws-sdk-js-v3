@@ -276,7 +276,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -316,12 +317,24 @@ export type CodeGuruSecurityClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of CodeGuruSecurityClient class. This is resolved and normalized from the {@link CodeGuruSecurityClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CodeGuruSecurityClient class. This is resolved and normalized from the
+ *  {@link CodeGuruSecurityClientConfig | constructor configuration interface}.
  */
 export interface CodeGuruSecurityClientResolvedConfig extends CodeGuruSecurityClientResolvedConfigType {}
 
 /**
- * <note> <p>On November 20, 2025, AWS will discontinue support for Amazon CodeGuru Security. After November 20, 2025, you will no longer be able to access the /codeguru/security console, service resources, or documentation. For more information, see <a href="https://docs.aws.amazon.com/codeguru/latest/security-ug/end-of-support.html">https://docs.aws.amazon.com/codeguru/latest/security-ug/end-of-support.html</a>.</p> </note> <p>This section provides documentation for the Amazon CodeGuru Security API operations. CodeGuru Security is a service that uses program analysis and machine learning to detect security policy violations and vulnerabilities, and recommends ways to address these security risks.</p> <p>By proactively detecting and providing recommendations for addressing security risks, CodeGuru Security improves the overall security of your application code. For more information about CodeGuru Security, see the <a href="https://docs.aws.amazon.com/codeguru/latest/security-ug/what-is-codeguru-security.html">Amazon CodeGuru Security User Guide</a>. </p>
+ * > **Note:** On November 20, 2025, AWS will discontinue support for Amazon CodeGuru Security. After November 20, 2025, you will no
+ * > longer be able to access the /codeguru/security console, service resources, or documentation. For more information, see
+ * > [https://docs.aws.amazon.com/codeguru/latest/security-ug/end-of-support.html](https://docs.aws.amazon.com/codeguru/latest/security-ug/end-of-support.html).
+ *
+ * This section provides documentation for the Amazon CodeGuru Security API operations. CodeGuru Security is a service that uses program
+ * analysis and machine learning to detect security policy violations and vulnerabilities, and recommends ways to address these security
+ * risks.
+ *
+ * By proactively detecting and providing recommendations for addressing security risks, CodeGuru Security improves the overall security
+ * of your application code. For more information about CodeGuru Security, see the [Amazon CodeGuru Security User
+ * Guide](https://docs.aws.amazon.com/codeguru/latest/security-ug/what-is-codeguru-security.html).
+ *
  * @public
  */
 export class CodeGuruSecurityClient extends __Client<
@@ -331,7 +344,8 @@ export class CodeGuruSecurityClient extends __Client<
   CodeGuruSecurityClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CodeGuruSecurityClient class. This is resolved and normalized from the {@link CodeGuruSecurityClientConfig | constructor configuration interface}.
+   * The resolved configuration of CodeGuruSecurityClient class. This is resolved and normalized from the
+   * {@link CodeGuruSecurityClientConfig | constructor configuration interface}.
    */
   readonly config: CodeGuruSecurityClientResolvedConfig;
 

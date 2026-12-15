@@ -23,7 +23,8 @@ export interface AssumeFleetRoleForReadCommandInput extends AssumeFleetRoleForRe
 export interface AssumeFleetRoleForReadCommandOutput extends AssumeFleetRoleForReadResponse, __MetadataBearer {}
 
 /**
- * Get Amazon Web Services credentials from the fleet role. The IAM permissions of the credentials are scoped down to have read-only access.
+ * Get Amazon Web Services credentials from the fleet role. The IAM permissions of the credentials are scoped down to have read-only
+ * access.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -71,8 +72,8 @@ export interface AssumeFleetRoleForReadCommandOutput extends AssumeFleetRoleForR
  *  The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters.
  *
  * @throws {@link DeadlineServiceException}
- * <p>Base exception class for all service exceptions from Deadline service.</p>
  *
+ * Base exception class for all service exceptions from Deadline service.
  *
  * @public
  */

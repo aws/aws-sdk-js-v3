@@ -23,7 +23,13 @@ export interface GetPlanRecommendationCommandInput extends GetPlanRecommendation
 export interface GetPlanRecommendationCommandOutput extends GetPlanRecommendationResponse, __MetadataBearer {}
 
 /**
- * Returns a recommended pricing model and plan set for an app, calculated from the billable actions, costs, customer types, alternatives and preferences in the request. Built to be called by an agent working with the developer: most inputs are estimates the agent gathers from the app's code and from the developer (who the users are, what an action saves them, what it costs to serve), and each optional member's documentation says what its absence means, so send only the inputs you have a basis for. Stateless: nothing is stored, no app is required, and repeating a request returns the same recommendation unless the service has been updated in between. Every response carries the rendered texts summary and details. Smallest call (MEDIUM confidence): \{"segment":"CONSUMER","appType":"DAILY_WORKFLOW","actions":[\{"unitCost":0.02,"typicalMonthlyUsage":30,"valuePerUse":0.40\}]\}.
+ * Returns a recommended pricing model and plan set for an app, calculated from the billable actions, costs, customer types, alternatives
+ * and preferences in the request. Built to be called by an agent working with the developer: most inputs are estimates the agent gathers
+ * from the app's code and from the developer (who the users are, what an action saves them, what it costs to serve), and each optional
+ * member's documentation says what its absence means, so send only the inputs you have a basis for. Stateless: nothing is stored, no app
+ * is required, and repeating a request returns the same recommendation unless the service has been updated in between. Every response
+ * carries the rendered texts summary and details. Smallest call (MEDIUM confidence):
+ * \{"segment":"CONSUMER","appType":"DAILY_WORKFLOW","actions":[\{"unitCost":0.02,"typicalMonthlyUsage":30,"valuePerUse":0.40\}]\}.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -347,8 +353,8 @@ export interface GetPlanRecommendationCommandOutput extends GetPlanRecommendatio
  *  The request failed input validation.
  *
  * @throws {@link AppMonetizationServiceException}
- * <p>Base exception class for all service exceptions from AppMonetization service.</p>
  *
+ * Base exception class for all service exceptions from AppMonetization service.
  *
  * @public
  */

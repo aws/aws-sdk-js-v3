@@ -306,7 +306,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -346,7 +347,8 @@ export type MediaPackageClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of MediaPackageClient class. This is resolved and normalized from the {@link MediaPackageClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MediaPackageClient class. This is resolved and normalized from the
+ *  {@link MediaPackageClientConfig | constructor configuration interface}.
  */
 export interface MediaPackageClientResolvedConfig extends MediaPackageClientResolvedConfigType {}
 
@@ -361,7 +363,8 @@ export class MediaPackageClient extends __Client<
   MediaPackageClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MediaPackageClient class. This is resolved and normalized from the {@link MediaPackageClientConfig | constructor configuration interface}.
+   * The resolved configuration of MediaPackageClient class. This is resolved and normalized from the
+   * {@link MediaPackageClientConfig | constructor configuration interface}.
    */
   readonly config: MediaPackageClientResolvedConfig;
 

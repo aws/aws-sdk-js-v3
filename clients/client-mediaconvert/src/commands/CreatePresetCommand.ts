@@ -23,7 +23,8 @@ export interface CreatePresetCommandInput extends CreatePresetRequest {}
 export interface CreatePresetCommandOutput extends CreatePresetResponse, __MetadataBearer {}
 
 /**
- * Create a new preset. For information about job templates see the User Guide at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
+ * Create a new preset. For information about job templates see the User Guide at
+ * http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -1954,8 +1955,8 @@ export interface CreatePresetCommandOutput extends CreatePresetResponse, __Metad
  *  Too many requests have been sent in too short of a time. The service limits the rate at which it will accept requests.
  *
  * @throws {@link MediaConvertServiceException}
- * <p>Base exception class for all service exceptions from MediaConvert service.</p>
  *
+ * Base exception class for all service exceptions from MediaConvert service.
  *
  * @public
  */

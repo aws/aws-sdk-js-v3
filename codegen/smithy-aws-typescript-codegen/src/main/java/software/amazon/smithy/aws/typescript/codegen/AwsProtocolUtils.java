@@ -33,6 +33,7 @@ import software.amazon.smithy.model.traits.TimestampFormatTrait.Format;
 import software.amazon.smithy.model.traits.XmlNamespaceTrait;
 import software.amazon.smithy.protocoltests.traits.HttpMalformedRequestTestCase;
 import software.amazon.smithy.protocoltests.traits.HttpMessageTestCase;
+import software.amazon.smithy.protocoltests.traits.eventstream.EventStreamTestCase;
 import software.amazon.smithy.typescript.codegen.HttpProtocolTestGenerator;
 import software.amazon.smithy.typescript.codegen.SmithyCoreSubmodules;
 import software.amazon.smithy.typescript.codegen.TypeScriptDependency;
@@ -297,7 +298,8 @@ final class AwsProtocolUtils {
             context,
             generator,
             AwsProtocolUtils::filterProtocolTests,
-            AwsProtocolUtils::filterMalformedRequestTests
+            AwsProtocolUtils::filterMalformedRequestTests,
+            AwsProtocolUtils::filterEventStreamTests
         ).run();
     }
 
@@ -359,6 +361,33 @@ final class AwsProtocolUtils {
         }
 
         return false;
+    }
+
+    private static boolean filterEventStreamTests(
+        ServiceShape service,
+        OperationShape operation,
+        EventStreamTestCase testCase,
+        TypeScriptSettings settings
+    ) {
+        // Schemas do not distinguish byte and short from integer, so these headers are sent as integer.
+        if (
+            SetUtils.of(
+                "ByteHeaderInput",
+                "DuplexByteHeaderInput",
+                "ShortHeaderInput",
+                "DuplexShortHeaderInput"
+            ).contains(testCase.getId())
+        ) {
+            return true;
+        }
+
+        // The client does not reject a malformed :event-type or validate required output members.
+        return SetUtils.of(
+            "MalformedEventTypeOutput",
+            "DuplexMalformedEventTypeOutput",
+            "MissingRequiredInitialResponseOutput",
+            "DuplexMissingRequiredInitialResponseOutput"
+        ).contains(testCase.getId());
     }
 
     private static boolean filterMalformedRequestTests(

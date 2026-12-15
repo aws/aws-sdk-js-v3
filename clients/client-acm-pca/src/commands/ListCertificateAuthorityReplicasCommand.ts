@@ -26,7 +26,11 @@ export interface ListCertificateAuthorityReplicasCommandInput extends ListCertif
 export interface ListCertificateAuthorityReplicasCommandOutput extends ListCertificateAuthorityReplicasResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the replicas of a multi-Region private certificate authority (CA). Call this operation in the Region of the primary CA, and specify the ARN of the primary CA. The response does not include deleted replicas. We recommend using pagination to ensure that the operation returns quickly and successfully. To retrieve additional replicas, use the <code>NextToken</code> value from the response in a subsequent request.</p>
+ * Lists the replicas of a multi-Region private certificate authority (CA). Call this operation in the Region of the primary CA, and
+ * specify the ARN of the primary CA. The response does not include deleted replicas. We recommend using pagination to ensure that the
+ * operation returns quickly and successfully. To retrieve additional replicas, use the `NextToken` value from the response in a
+ * subsequent request.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -63,20 +67,25 @@ export interface ListCertificateAuthorityReplicasCommandOutput extends ListCerti
  * @see {@link ACMPCAClientResolvedConfig | config} for ACMPCAClient's `config` shape.
  *
  * @throws {@link InvalidArgsException} (client fault)
- *  <p>One or more of the specified arguments was not valid.</p>
+ *
+ * One or more of the specified arguments was not valid.
  *
  * @throws {@link InvalidArnException} (client fault)
- *  <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+ *
+ * The requested Amazon Resource Name (ARN) does not refer to an existing resource.
  *
  * @throws {@link InvalidNextTokenException} (client fault)
- *  <p>The token specified in the <code>NextToken</code> argument is not valid. Use the token returned from your previous call to <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html">ListCertificateAuthorities</a>.</p>
+ *
+ * The token specified in the `NextToken` argument is not valid. Use the token returned from your previous call to
+ * [ListCertificateAuthorities](https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html).
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
+ *
+ * A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.
  *
  * @throws {@link ACMPCAServiceException}
- * <p>Base exception class for all service exceptions from ACMPCA service.</p>
  *
+ * Base exception class for all service exceptions from ACMPCA service.
  *
  * @public
  */

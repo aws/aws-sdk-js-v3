@@ -780,7 +780,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -820,12 +821,39 @@ export type WellArchitectedClientResolvedConfigType = __SmithyResolvedConfigurat
 /**
  * @public
  *
- *  The resolved configuration interface of WellArchitectedClient class. This is resolved and normalized from the {@link WellArchitectedClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of WellArchitectedClient class. This is resolved and normalized from the
+ *  {@link WellArchitectedClientConfig | constructor configuration interface}.
  */
 export interface WellArchitectedClientResolvedConfig extends WellArchitectedClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Web Services Well-Architected</fullname> <p>This is the <i>Amazon Web Services Well-Architected API Reference</i>. Amazon Web Services Well-Architected helps you evaluate your architectures against Amazon Web Services best practices across operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability.</p> <p>To view API actions organized by service, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/wa-api-actions.html">API actions</a>.</p> <p> <b>Amazon Web Services Well-Architected Agent (preview)</b> </p> <p>Describes the API operations for managing optimization profiles, goals, application context, and recommendations in the Amazon Web Services Well-Architected Agent. Through this API, you can create and configure agent profiles that define the scope of your Amazon Web Services environment to analyze, set optimization goals across cost, security, performance, and resilience pillars, start recommendation generation, retrieve prioritized recommendations with ready-to-deploy remediation scripts, and provide feedback to improve future recommendations.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent.html">What is Amazon Web Services Well-Architected Agent?</a> </p> <p> <b>Well-Architected Tool</b> </p> <p>Describes the API operations for creating and managing workloads, conducting lens reviews, tracking milestones, managing custom lenses, sharing workloads across accounts, and managing profiles with the Well-Architected Tool.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html">What is Well-Architected Tool?</a> </p>
+ * Amazon Web Services Well-Architected
+ *
+ * This is the *Amazon Web Services Well-Architected API Reference*. Amazon Web Services Well-Architected helps you evaluate your
+ * architectures against Amazon Web Services best practices across operational excellence, security, reliability, performance efficiency,
+ * cost optimization, and sustainability.
+ *
+ * To view API actions organized by service, see [API
+ * actions](https://docs.aws.amazon.com/wellarchitected/latest/userguide/wa-api-actions.html).
+ *
+ * **Amazon Web Services Well-Architected Agent (preview)**
+ *
+ * Describes the API operations for managing optimization profiles, goals, application context, and recommendations in the Amazon Web
+ * Services Well-Architected Agent. Through this API, you can create and configure agent profiles that define the scope of your Amazon Web
+ * Services environment to analyze, set optimization goals across cost, security, performance, and resilience pillars, start
+ * recommendation generation, retrieve prioritized recommendations with ready-to-deploy remediation scripts, and provide feedback to
+ * improve future recommendations.
+ *
+ * For more information, see [What is Amazon Web Services Well-Architected
+ * Agent?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent.html)
+ *
+ * **Well-Architected Tool**
+ *
+ * Describes the API operations for creating and managing workloads, conducting lens reviews, tracking milestones, managing custom lenses,
+ * sharing workloads across accounts, and managing profiles with the Well-Architected Tool.
+ *
+ * For more information, see [What is Well-Architected Tool?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html)
+ *
  * @public
  */
 export class WellArchitectedClient extends __Client<
@@ -835,7 +863,8 @@ export class WellArchitectedClient extends __Client<
   WellArchitectedClientResolvedConfig
 > {
   /**
-   * The resolved configuration of WellArchitectedClient class. This is resolved and normalized from the {@link WellArchitectedClientConfig | constructor configuration interface}.
+   * The resolved configuration of WellArchitectedClient class. This is resolved and normalized from the
+   * {@link WellArchitectedClientConfig | constructor configuration interface}.
    */
   readonly config: WellArchitectedClientResolvedConfig;
 

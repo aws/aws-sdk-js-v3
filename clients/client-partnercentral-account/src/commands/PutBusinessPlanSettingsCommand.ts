@@ -23,7 +23,15 @@ export interface PutBusinessPlanSettingsCommandInput extends PutBusinessPlanSett
 export interface PutBusinessPlanSettingsCommandOutput extends PutBusinessPlanSettingsResponse, __MetadataBearer {}
 
 /**
- * <p>Updates your business plan settings for a catalog. To allow AWS to make changes to your business plans in the catalog, set <code>AllowAwsEngagement</code> to <code>ENABLED</code>. To stop allowing changes, set it to <code>DISABLED</code>. The setting doesn't affect AWS access to view your plans.</p> <p>AWS can make changes only when your account also has the <code>AWSServiceRoleForPartnerCentralAccount</code> service-linked role. This operation doesn't create the role. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/getting-started/using-roles-for-partner-central-account.html">Managing service-linked roles for business plans</a> in the <i>AWS Partner Central Getting Started Guide</i>.</p>
+ * Updates your business plan settings for a catalog. To allow AWS to make changes to your business plans in the catalog, set
+ * `AllowAwsEngagement` to `ENABLED`. To stop allowing changes, set it to `DISABLED`. The setting doesn't affect AWS access to view your
+ * plans.
+ *
+ * AWS can make changes only when your account also has the `AWSServiceRoleForPartnerCentralAccount` service-linked role. This operation
+ * doesn't create the role. For more information, see [Managing service-linked roles for business
+ * plans](https://docs.aws.amazon.com/partner-central/latest/getting-started/using-roles-for-partner-central-account.html) in the *AWS
+ * Partner Central Getting Started Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -53,23 +61,30 @@ export interface PutBusinessPlanSettingsCommandOutput extends PutBusinessPlanSet
  * @see {@link PartnerCentralAccountClientResolvedConfig | config} for PartnerCentralAccountClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
+ *
+ * The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request could not be completed due to a conflict with the current state of the resource. This typically occurs when trying to create a resource that already exists or modify a resource that has been changed by another process.</p>
+ *
+ * The request could not be completed due to a conflict with the current state of the resource. This typically occurs when trying to
+ * create a resource that already exists or modify a resource that has been changed by another process.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred while processing the request. This is typically a temporary condition and the request may be retried.</p>
+ *
+ * An internal server error occurred while processing the request. This is typically a temporary condition and the request may be retried.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled due to too many requests being sent in a short period of time. The client should implement exponential backoff and retry the request.</p>
+ *
+ * The request was throttled due to too many requests being sent in a short period of time. The client should implement exponential
+ * backoff and retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation. One or more input parameters are invalid, missing, or do not meet the required format or constraints.</p>
+ *
+ * The request failed validation. One or more input parameters are invalid, missing, or do not meet the required format or constraints.
  *
  * @throws {@link PartnerCentralAccountServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralAccount service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralAccount service.
  *
  * @example Allow AWS to engage on business plans in a catalog
  * ```javascript

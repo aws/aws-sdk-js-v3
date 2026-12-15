@@ -252,7 +252,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -292,16 +293,19 @@ export type IoTSecureTunnelingClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of IoTSecureTunnelingClient class. This is resolved and normalized from the {@link IoTSecureTunnelingClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of IoTSecureTunnelingClient class. This is resolved and normalized from the
+ *  {@link IoTSecureTunnelingClientConfig | constructor configuration interface}.
  */
 export interface IoTSecureTunnelingClientResolvedConfig extends IoTSecureTunnelingClientResolvedConfigType {}
 
 /**
- * <fullname>IoT Secure Tunneling</fullname>
- *          <p>IoT Secure Tunneling creates remote connections to devices deployed in the
- * 			field.</p>
- *          <p>For more information about how IoT Secure Tunneling works, see <a href="https://docs.aws.amazon.com/iot/latest/developerguide/secure-tunneling.html">IoT
- * 				Secure Tunneling</a>.</p>
+ * IoT Secure Tunneling
+ *
+ * IoT Secure Tunneling creates remote connections to devices deployed in the field.
+ *
+ * For more information about how IoT Secure Tunneling works, see [IoT Secure
+ * Tunneling](https://docs.aws.amazon.com/iot/latest/developerguide/secure-tunneling.html).
+ *
  * @public
  */
 export class IoTSecureTunnelingClient extends __Client<
@@ -311,7 +315,8 @@ export class IoTSecureTunnelingClient extends __Client<
   IoTSecureTunnelingClientResolvedConfig
 > {
   /**
-   * The resolved configuration of IoTSecureTunnelingClient class. This is resolved and normalized from the {@link IoTSecureTunnelingClientConfig | constructor configuration interface}.
+   * The resolved configuration of IoTSecureTunnelingClient class. This is resolved and normalized from the
+   * {@link IoTSecureTunnelingClientConfig | constructor configuration interface}.
    */
   readonly config: IoTSecureTunnelingClientResolvedConfig;
 

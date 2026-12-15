@@ -306,7 +306,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -346,7 +347,8 @@ export type ELBProxyClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of ELBProxyClient class. This is resolved and normalized from the {@link ELBProxyClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ELBProxyClient class. This is resolved and normalized from the
+ *  {@link ELBProxyClientConfig | constructor configuration interface}.
  */
 export interface ELBProxyClientResolvedConfig extends ELBProxyClientResolvedConfigType {}
 
@@ -366,7 +368,8 @@ export class ELBProxyClient extends __Client<
   ELBProxyClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ELBProxyClient class. This is resolved and normalized from the {@link ELBProxyClientConfig | constructor configuration interface}.
+   * The resolved configuration of ELBProxyClient class. This is resolved and normalized from the
+   * {@link ELBProxyClientConfig | constructor configuration interface}.
    */
   readonly config: ELBProxyClientResolvedConfig;
 

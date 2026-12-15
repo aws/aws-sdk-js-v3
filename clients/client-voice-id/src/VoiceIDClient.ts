@@ -342,7 +342,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -382,13 +383,15 @@ export type VoiceIDClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of VoiceIDClient class. This is resolved and normalized from the {@link VoiceIDClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of VoiceIDClient class. This is resolved and normalized from the
+ *  {@link VoiceIDClientConfig | constructor configuration interface}.
  */
 export interface VoiceIDClientResolvedConfig extends VoiceIDClientResolvedConfigType {}
 
 /**
- * <p>Amazon Connect Voice ID provides real-time caller authentication and fraud risk detection, which
- *             make voice interactions in contact centers more secure and efficient.</p>
+ * Amazon Connect Voice ID provides real-time caller authentication and fraud risk detection, which make voice interactions in contact
+ * centers more secure and efficient.
+ *
  * @public
  */
 export class VoiceIDClient extends __Client<
@@ -398,7 +401,8 @@ export class VoiceIDClient extends __Client<
   VoiceIDClientResolvedConfig
 > {
   /**
-   * The resolved configuration of VoiceIDClient class. This is resolved and normalized from the {@link VoiceIDClientConfig | constructor configuration interface}.
+   * The resolved configuration of VoiceIDClient class. This is resolved and normalized from the
+   * {@link VoiceIDClientConfig | constructor configuration interface}.
    */
   readonly config: VoiceIDClientResolvedConfig;
 

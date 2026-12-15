@@ -408,7 +408,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -448,17 +449,23 @@ export type IoTThingsGraphClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of IoTThingsGraphClient class. This is resolved and normalized from the {@link IoTThingsGraphClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of IoTThingsGraphClient class. This is resolved and normalized from the
+ *  {@link IoTThingsGraphClientConfig | constructor configuration interface}.
  */
 export interface IoTThingsGraphClientResolvedConfig extends IoTThingsGraphClientResolvedConfigType {}
 
 /**
- * <fullname>AWS IoT Things Graph</fullname>
- *          <p>AWS IoT Things Graph provides an integrated set of tools that enable developers to connect devices and services that use different standards,
- *        such as units of measure and communication protocols. AWS IoT Things Graph makes it possible to build IoT applications with little to no code by connecting devices and services
- *        and defining how they interact at an abstract level.</p>
- *          <p>For more information about how AWS IoT Things Graph works, see the <a href="https://docs.aws.amazon.com/thingsgraph/latest/ug/iot-tg-whatis.html">User Guide</a>.</p>
- *          <p>The AWS IoT Things Graph service is discontinued.</p>
+ * AWS IoT Things Graph
+ *
+ * AWS IoT Things Graph provides an integrated set of tools that enable developers to connect devices and services that use different
+ * standards, such as units of measure and communication protocols. AWS IoT Things Graph makes it possible to build IoT applications with
+ * little to no code by connecting devices and services and defining how they interact at an abstract level.
+ *
+ * For more information about how AWS IoT Things Graph works, see the [User
+ * Guide](https://docs.aws.amazon.com/thingsgraph/latest/ug/iot-tg-whatis.html).
+ *
+ * The AWS IoT Things Graph service is discontinued.
+ *
  * @public
  */
 export class IoTThingsGraphClient extends __Client<
@@ -468,7 +475,8 @@ export class IoTThingsGraphClient extends __Client<
   IoTThingsGraphClientResolvedConfig
 > {
   /**
-   * The resolved configuration of IoTThingsGraphClient class. This is resolved and normalized from the {@link IoTThingsGraphClientConfig | constructor configuration interface}.
+   * The resolved configuration of IoTThingsGraphClient class. This is resolved and normalized from the
+   * {@link IoTThingsGraphClientConfig | constructor configuration interface}.
    */
   readonly config: IoTThingsGraphClientResolvedConfig;
 

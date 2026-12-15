@@ -23,16 +23,14 @@ export interface DescribeSnapshotPoliciesCommandInput extends DescribeSnapshotPo
 export interface DescribeSnapshotPoliciesCommandOutput extends DescribeSnapshotPoliciesResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the description of specific Amazon FSx for NetApp ONTAP snapshot policies, if
- *             a <code>SnapshotPolicyIds</code> value is provided. Otherwise, this operation returns
- *             all snapshot policies owned by your Amazon Web Services account in the
- *             Amazon Web Services Region of the endpoint that you're calling.</p>
- *          <p>When retrieving all snapshot policies, you can optionally specify the
- *             <code>MaxResults</code> parameter to limit the number of snapshot policies in a
- *             response. If more snapshot policies remain, Amazon FSx returns a
- *             <code>NextToken</code> value in the response. In this case, send a later request with
- *             the <code>NextToken</code> request parameter set to the value of <code>NextToken</code>
- *             from the last response.</p>
+ * Returns the description of specific Amazon FSx for NetApp ONTAP snapshot policies, if a `SnapshotPolicyIds` value is provided.
+ * Otherwise, this operation returns all snapshot policies owned by your Amazon Web Services account in the Amazon Web Services Region of
+ * the endpoint that you're calling.
+ *
+ * When retrieving all snapshot policies, you can optionally specify the `MaxResults` parameter to limit the number of snapshot policies
+ * in a response. If more snapshot policies remain, Amazon FSx returns a `NextToken` value in the response. In this case, send a later
+ * request with the `NextToken` request parameter set to the value of `NextToken` from the last response.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -109,18 +107,20 @@ export interface DescribeSnapshotPoliciesCommandOutput extends DescribeSnapshotP
  * @see {@link FSxClientResolvedConfig | config} for FSxClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>A generic error indicating a failure with a client request.</p>
+ *
+ * A generic error indicating a failure with a client request.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>A generic error indicating a server-side failure.</p>
+ *
+ * A generic error indicating a server-side failure.
  *
  * @throws {@link SnapshotPolicyNotFound} (client fault)
- *  <p>No Amazon FSx snapshot policies were found based on the supplied
- *             parameters.</p>
+ *
+ * No Amazon FSx snapshot policies were found based on the supplied parameters.
  *
  * @throws {@link FSxServiceException}
- * <p>Base exception class for all service exceptions from FSx service.</p>
  *
+ * Base exception class for all service exceptions from FSx service.
  *
  * @public
  */

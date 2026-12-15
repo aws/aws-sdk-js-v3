@@ -23,7 +23,8 @@ export interface ListDataSubscriptionsCommandInput extends ListDataSubscriptions
 export interface ListDataSubscriptionsCommandOutput extends ListDataSubscriptionsOutput, __MetadataBearer {}
 
 /**
- * Lists the data subscriptions owned by the calling account. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.
+ * Lists the data subscriptions owned by the calling account. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a
+ * deleted subscription by its ARN.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -57,23 +58,27 @@ export interface ListDataSubscriptionsCommandOutput extends ListDataSubscription
  * @see {@link MarketplaceReportingClientResolvedConfig | config} for MarketplaceReportingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The request is malformed, or it contains an error such as an invalid parameter. Ensure the request has all required parameters.</p>
+ *
+ * The request is malformed, or it contains an error such as an invalid parameter. Ensure the request has all required parameters.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The operation failed due to a server error.</p>
+ *
+ * The operation failed due to a server error.
  *
  * @throws {@link ThrottlingException} (client fault)
  *  The request was throttled. Retry with exponential backoff.
  *
  * @throws {@link UnauthorizedException} (client fault)
- *  <p>You do not have permission to perform this action.</p>
+ *
+ * You do not have permission to perform this action.
  *
  * @throws {@link MarketplaceReportingServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceReporting service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceReporting service.
  *
  * @example Listing data subscriptions
  * ```javascript

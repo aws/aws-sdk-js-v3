@@ -23,7 +23,9 @@ export interface ChatCommandInput extends ChatInput {}
 export interface ChatCommandOutput extends ChatOutput, __MetadataBearer {}
 
 /**
- * <p>Starts a streaming chat turn with the AWS Assurance agent. Returns an event stream of chat events, including chunks, tool calls, and errors.</p>
+ * Starts a streaming chat turn with the AWS Assurance agent. Returns an event stream of chat events, including chunks, tool calls, and
+ * errors.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -67,29 +69,37 @@ export interface ChatCommandOutput extends ChatOutput, __MetadataBearer {}
  * @see {@link AssuranceClientResolvedConfig | config} for AssuranceClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.</p>
+ *
+ * You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated
+ * but lacks permission to invoke the operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>A conflict occurred (for example, resource already exists).</p>
+ *
+ * A conflict occurred (for example, resource already exists).
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred.</p>
+ *
+ * An internal server error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota.</p>
+ *
+ * The request would exceed a service quota.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled.</p>
+ *
+ * The request was throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation.</p>
+ *
+ * The request failed validation.
  *
  * @throws {@link AssuranceServiceException}
- * <p>Base exception class for all service exceptions from Assurance service.</p>
  *
+ * Base exception class for all service exceptions from Assurance service.
  *
  * @example Continue a chat session
  * ```javascript

@@ -23,7 +23,8 @@ export interface RemoveDBClusterFromDBClusterGroupCommandInput extends RemoveDBC
 export interface RemoveDBClusterFromDBClusterGroupCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a standalone DB cluster.</p>
+ * Removes a DB cluster from a DB cluster group. The DB cluster continues to run as a standalone DB cluster.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -49,20 +50,24 @@ export interface RemoveDBClusterFromDBClusterGroupCommandOutput extends __Metada
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupNotFoundFault} (client fault)
- *  <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+ *
+ * The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.
  *
  * @throws {@link DBClusterNotFoundFault} (client fault)
- *  <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+ *
+ * `DBClusterIdentifier` doesn't refer to an existing DB cluster.
  *
  * @throws {@link InvalidDBClusterGroupStateFault} (client fault)
- *  <p>The DB cluster group isn't in a valid state.</p>
+ *
+ * The DB cluster group isn't in a valid state.
  *
  * @throws {@link InvalidDBClusterStateFault} (client fault)
- *  <p>The requested operation can't be performed while the cluster is in this state.</p>
+ *
+ * The requested operation can't be performed while the cluster is in this state.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To remove a DB cluster from a DB cluster group
  * ```javascript

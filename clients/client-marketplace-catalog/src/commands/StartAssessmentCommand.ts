@@ -23,14 +23,12 @@ export interface StartAssessmentCommandInput extends StartAssessmentRequest {}
 export interface StartAssessmentCommandOutput extends StartAssessmentResponse, __MetadataBearer {}
 
 /**
- * <p>Starts an assessment of a product entity against a framework. An
- *             <i>assessment</i> is the result of evaluating an entity against the
- *             controls of a framework. You choose the controls to run and provide the input that each
- *             control needs.</p>
- *          <p>The assessment runs asynchronously. This action returns the ID of the assessment
- *             immediately. To get its status and the results of each control, use the
- *             <code>DescribeAssessment</code> action. To find assessments that you started earlier,
- *             use the <code>ListAssessments</code> action.</p>
+ * Starts an assessment of a product entity against a framework. An *assessment* is the result of evaluating an entity against the
+ * controls of a framework. You choose the controls to run and provide the input that each control needs.
+ *
+ * The assessment runs asynchronously. This action returns the ID of the assessment immediately. To get its status and the results of each
+ * control, use the `DescribeAssessment` action. To find assessments that you started earlier, use the `ListAssessments` action.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,34 +67,46 @@ export interface StartAssessmentCommandOutput extends StartAssessmentResponse, _
  * @see {@link MarketplaceCatalogClientResolvedConfig | config} for MarketplaceCatalogClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access is denied.</p>
- *          <p>HTTP status code: 403</p>
+ *
+ * Access is denied.
+ *
+ * HTTP status code: 403
  *
  * @throws {@link InternalServiceException} (server fault)
- *  <p>There was an internal service exception.</p>
- *          <p>HTTP status code: 500</p>
+ *
+ * There was an internal service exception.
+ *
+ * HTTP status code: 500
  *
  * @throws {@link ResourceInUseException} (client fault)
- *  <p>The resource is currently in use.</p>
+ *
+ * The resource is currently in use.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource wasn't found.</p>
- *          <p>HTTP status code: 404</p>
+ *
+ * The specified resource wasn't found.
+ *
+ * HTTP status code: 404
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The maximum number of open requests per account has been exceeded.</p>
+ *
+ * The maximum number of open requests per account has been exceeded.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Too many requests.</p>
- *          <p>HTTP status code: 429</p>
+ *
+ * Too many requests.
+ *
+ * HTTP status code: 429
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>An error occurred during validation.</p>
- *          <p>HTTP status code: 422</p>
+ *
+ * An error occurred during validation.
+ *
+ * HTTP status code: 422
  *
  * @throws {@link MarketplaceCatalogServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceCatalog service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceCatalog service.
  *
  * @public
  */

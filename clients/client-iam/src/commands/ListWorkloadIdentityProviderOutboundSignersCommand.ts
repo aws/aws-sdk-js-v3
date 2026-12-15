@@ -26,47 +26,25 @@ export interface ListWorkloadIdentityProviderOutboundSignersCommandInput extends
 export interface ListWorkloadIdentityProviderOutboundSignersCommandOutput extends ListWorkloadIdentityProviderOutboundSignersResponse, __MetadataBearer {}
 
 /**
- * <p>Lists every outbound signer of a workload identity provider: X.509 and JWT, in every
- *             status, including retired (<code>INACTIVE</code>) entries.</p>
- *          <p>For an organization-scoped provider, any account in the organization can call this
- *             operation.</p>
- *          <p>
- *             <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html">GetWorkloadIdentityProvider</a> also returns the provider's signers, but at
- *             most ten per credential format and without retired entries. Use this operation to see
- *             every entry, for example to find retired entries to delete.</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <b>One flat list</b> –
- *                     <code>SignerType</code> on each entry tells you its format and which member of
- *                     <code>Configuration</code> is set.</p>
- *             </li>
- *             <li>
- *                <p>
- *                   <b>Consistent order, not chronological</b> –
- *                     Signers are returned in the same order on every call, but that order is not by
- *                     signing time, so a signer recorded later can appear before one recorded
- *                     earlier. Sort on
- *                     <code>StartSigningTime</code> if you need time order.</p>
- *             </li>
- *             <li>
- *                <p>
- *                   <b>Consistent paging</b> – Signers created or
- *                     deleted between calls do not shift the page boundary, so each entry appears at
- *                     most once.</p>
- *             </li>
- *             <li>
- *                <p>
- *                   <b>Markers are tied to the request</b> – A
- *                     marker only works with the same provider ARN, spelled exactly as in the request
- *                     that returned it.</p>
- *             </li>
- *          </ul>
- *          <p>A provider with no signers returns an empty list with <code>IsTruncated</code> set to
- *             <code>false</code>. You can paginate the results using the <code>MaxItems</code> and
- *             <code>Marker</code> parameters. If <code>IsTruncated</code> is <code>true</code>, pass
- *             the returned <code>Marker</code> in the next request to retrieve the next page, and
- *             repeat until <code>IsTruncated</code> is <code>false</code>.</p>
+ * Lists every outbound signer of a workload identity provider: X.509 and JWT, in every status, including retired (`INACTIVE`) entries.
+ *
+ * For an organization-scoped provider, any account in the organization can call this operation.
+ *
+ * [GetWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html) also returns
+ * the provider's signers, but at most ten per credential format and without retired entries. Use this operation to see every entry, for
+ * example to find retired entries to delete.
+ *
+ * - **One flat list** – `SignerType` on each entry tells you its format and which member of `Configuration` is set.
+ * - **Consistent order, not chronological** – Signers are returned in the same order on every call, but that order is not by signing
+ *   time, so a signer recorded later can appear before one recorded earlier. Sort on `StartSigningTime` if you need time order.
+ * - **Consistent paging** – Signers created or deleted between calls do not shift the page boundary, so each entry appears at most once.
+ * - **Markers are tied to the request** – A marker only works with the same provider ARN, spelled exactly as in the request that returned
+ *   it.
+ *
+ * A provider with no signers returns an empty list with `IsTruncated` set to `false`. You can paginate the results using the `MaxItems`
+ * and `Marker` parameters. If `IsTruncated` is `true`, pass the returned `Marker` in the next request to retrieve the next page, and
+ * repeat until `IsTruncated` is `false`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -115,20 +93,20 @@ export interface ListWorkloadIdentityProviderOutboundSignersCommandOutput extend
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link NoSuchEntityException} (client fault)
- *  <p>The request was rejected because it referenced a resource entity that does not exist. The
- *       error message describes the resource.</p>
+ *
+ * The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

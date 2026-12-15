@@ -85,8 +85,8 @@ export interface ListApiInventoryItemsCommandOutput extends ListApiInventoryItem
  *  The service encountered an internal error. Try the request again.
  *
  * @throws {@link APIPortalServiceException}
- * <p>Base exception class for all service exceptions from APIPortal service.</p>
  *
+ * Base exception class for all service exceptions from APIPortal service.
  *
  * @public
  */

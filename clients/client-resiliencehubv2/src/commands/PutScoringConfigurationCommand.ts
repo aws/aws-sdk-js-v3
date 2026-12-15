@@ -23,7 +23,8 @@ export interface PutScoringConfigurationCommandInput extends PutScoringConfigura
 export interface PutScoringConfigurationCommandOutput extends PutScoringConfigurationResponse, __MetadataBearer {}
 
 /**
- * <p>Sets the resilience scoring configuration for your account.</p>
+ * Sets the resilience scoring configuration for your account.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -120,17 +121,20 @@ export interface PutScoringConfigurationCommandOutput extends PutScoringConfigur
  * @see {@link Resiliencehubv2ClientResolvedConfig | config} for Resiliencehubv2Client's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access denied — caller lacks required permissions.</p>
+ *
+ * Access denied — caller lacks required permissions.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Internal service error.</p>
+ *
+ * Internal service error.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Validation error — invalid input parameters.</p>
+ *
+ * Validation error — invalid input parameters.
  *
  * @throws {@link Resiliencehubv2ServiceException}
- * <p>Base exception class for all service exceptions from Resiliencehubv2 service.</p>
  *
+ * Base exception class for all service exceptions from Resiliencehubv2 service.
  *
  * @public
  */

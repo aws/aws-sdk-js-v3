@@ -23,7 +23,8 @@ export interface PutIdentityProviderConfigCommandInput extends PutIdentityProvid
 export interface PutIdentityProviderConfigCommandOutput extends PutIdentityProviderConfigResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the identity provider configuration for a Gen 3 app.</p>
+ * Updates the identity provider configuration for a Gen 3 app.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -78,26 +79,32 @@ export interface PutIdentityProviderConfigCommandOutput extends PutIdentityProvi
  * @see {@link AmplifyGen3ClientResolvedConfig | config} for AmplifyGen3Client's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this action.</p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource.</p>
+ *
+ * The request conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal error occurred. Retry the request.</p>
+ *
+ * An internal error occurred. Retry the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the request rate exceeds the allowed limit.</p>
+ *
+ * The request was denied because the request rate exceeds the allowed limit.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request contains invalid parameters or is otherwise malformed.</p>
+ *
+ * The request contains invalid parameters or is otherwise malformed.
  *
  * @throws {@link AmplifyGen3ServiceException}
- * <p>Base exception class for all service exceptions from AmplifyGen3 service.</p>
  *
+ * Base exception class for all service exceptions from AmplifyGen3 service.
  *
  * @public
  */

@@ -102,15 +102,18 @@ export type Pillar = (typeof Pillar)[keyof typeof Pillar];
  */
 export const ProfileType = {
   /**
-   * <p>A zero-configuration profile that generates recommendations without requiring an execution role or aggregation setup. Limited to one basic profile per Region.</p>
+   * A zero-configuration profile that generates recommendations without requiring an execution role or aggregation setup. Limited to one
+   * basic profile per Region.
    */
   BASIC: "BASIC",
   /**
-   * <p>A profile that uses Amazon Web Services Organizations to define its monitoring boundary, enabling analysis across large multi-account environments without per-account role configuration.</p>
+   * A profile that uses Amazon Web Services Organizations to define its monitoring boundary, enabling analysis across large multi-account
+   * environments without per-account role configuration.
    */
   ORGANIZATIONAL: "ORGANIZATIONAL",
   /**
-   * <p>A standard profile that uses an execution role and aggregation configuration to analyze resources across one or more Amazon Web Services accounts.</p>
+   * A standard profile that uses an execution role and aggregation configuration to analyze resources across one or more Amazon Web
+   * Services accounts.
    */
   STANDARD: "STANDARD",
 } as const;
@@ -620,24 +623,24 @@ export type PreferenceStatus = (typeof PreferenceStatus)[keyof typeof Preference
  */
 export const RecommendationSource = {
   /**
-   * <p>Recommendation sourced from Amazon CloudWatch metrics analysis.</p>
+   * Recommendation sourced from Amazon CloudWatch metrics analysis.
    */
   CLOUDWATCH: "CLOUDWATCH",
   /**
-   * <p>Recommendation sourced from Amazon Web Services Cost Explorer analysis.</p>
+   * Recommendation sourced from Amazon Web Services Cost Explorer analysis.
    */
   COST_EXPLORER: "COST_EXPLORER",
   /**
-   * <p>Recommendation sourced from customer infrastructure-as-code analysis.</p>
+   * Recommendation sourced from customer infrastructure-as-code analysis.
    */
   CUSTOMER_IAC: "CUSTOMER_IAC",
   TRUSTED_ADVISOR: "TRUSTED_ADVISOR",
   /**
-   * <p>Recommendation sourced from Well-Architected Agent.</p>
+   * Recommendation sourced from Well-Architected Agent.
    */
   WELL_ARCHITECTED_AGENT: "WELL_ARCHITECTED_AGENT",
   /**
-   * <p>Recommendation sourced from Well-Architected Tool.</p>
+   * Recommendation sourced from Well-Architected Tool.
    */
   WELL_ARCHITECTED_TOOL: "WELL_ARCHITECTED_TOOL",
 } as const;

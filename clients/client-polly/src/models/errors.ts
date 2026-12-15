@@ -6,10 +6,9 @@ import type { ThrottlingReason, ValidationExceptionField } from "./models_0";
 import { PollyServiceException as __BaseException } from "./PollyServiceException";
 
 /**
- * <p>You don't have sufficient permissions to perform this action. For a
- *       custom voice that uses a customer managed key, Amazon Polly also returns this
- *       exception if you don't have the required Amazon Web Services KMS permissions on the
- *       key.</p>
+ * You don't have sufficient permissions to perform this action. For a custom voice that uses a customer managed key, Amazon Polly also
+ * returns this exception if you don't have the required Amazon Web Services KMS permissions on the key.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -32,10 +31,9 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request conflicts with the current state of the resource. For
- *       a custom voice, the voice isn't in the status that the operation
- *       requires. Check the status with <code>GetVoice</code>, and then try
- *       again.</p>
+ * The request conflicts with the current state of the resource. For a custom voice, the voice isn't in the status that the operation
+ * requires. Check the status with `GetVoice`, and then try again.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -43,13 +41,15 @@ export class ConflictException extends __BaseException {
   readonly name = "ConflictException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The ID of the resource that the request conflicts with.</p>
+   * The ID of the resource that the request conflicts with.
+   *
    * @public
    */
   resourceId: string | undefined;
 
   /**
-   * <p>The type of the resource that the request conflicts with.</p>
+   * The type of the resource that the request conflicts with.
+   *
    * @public
    */
   resourceType: ResourceType | undefined;
@@ -70,11 +70,10 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>The resource ARN or a tag in the request isn't valid. Specify the ARN
- *       of a supported resource in the Amazon Web Services account and Region of the request.
- *       Tag keys can have a maximum length of 128 characters, and tag values can
- *       have a maximum length of 256 characters. Correct the ARN or the tags, and
- *       then try again.</p>
+ * The resource ARN or a tag in the request isn't valid. Specify the ARN of a supported resource in the Amazon Web Services account and
+ * Region of the request. Tag keys can have a maximum length of 128 characters, and tag values can have a maximum length of 256
+ * characters. Correct the ARN or the tags, and then try again.
+ *
  * @public
  */
 export class InvalidTagParameterException extends __BaseException {
@@ -95,7 +94,8 @@ export class InvalidTagParameterException extends __BaseException {
 }
 
 /**
- * <p>An unknown condition has caused a service failure.</p>
+ * An unknown condition has caused a service failure.
+ *
  * @public
  */
 export class ServiceFailureException extends __BaseException {
@@ -116,7 +116,8 @@ export class ServiceFailureException extends __BaseException {
 }
 
 /**
- * <p>The request would cause a service quota to be exceeded.</p>
+ * The request would cause a service quota to be exceeded.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -124,13 +125,15 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The quota code identifying the specific quota.</p>
+   * The quota code identifying the specific quota.
+   *
    * @public
    */
   quotaCode: QuotaCode | undefined;
 
   /**
-   * <p>The service code identifying the originating service.</p>
+   * The service code identifying the originating service.
+   *
    * @public
    */
   serviceCode: ServiceCode | undefined;
@@ -151,7 +154,8 @@ export class ServiceQuotaExceededException extends __BaseException {
 }
 
 /**
- * <p>The request was denied because of request throttling.</p>
+ * The request was denied because of request throttling.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -159,7 +163,8 @@ export class ThrottlingException extends __BaseException {
   readonly name = "ThrottlingException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A list of reasons explaining why the request was throttled.</p>
+   * A list of reasons explaining why the request was throttled.
+   *
    * @public
    */
   throttlingReasons?: ThrottlingReason[] | undefined;
@@ -179,9 +184,9 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The list of tags on the resource is over the limit. The maximum number
- *       of tags that can be applied to a resource is 50. Remove unused tags or
- *       reduce the number of tags in the request, and then try again.</p>
+ * The list of tags on the resource is over the limit. The maximum number of tags that can be applied to a resource is 50. Remove unused
+ * tags or reduce the number of tags in the request, and then try again.
+ *
  * @public
  */
 export class TooManyTagsException extends __BaseException {
@@ -202,7 +207,8 @@ export class TooManyTagsException extends __BaseException {
 }
 
 /**
- * <p>The input fails to satisfy the constraints specified by the service.</p>
+ * The input fails to satisfy the constraints specified by the service.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -210,27 +216,24 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The reason the request failed validation. If Amazon Polly can't use the
-   *       Amazon Web Services KMS key that you specified in <code>CreateVoice</code>,
-   *       <code>fields</code> names <code>CustomerManagedEncryption.KmsKeyArn</code>
-   *       and the reason is one of the following:</p>
-   *          <dl>
-   *             <dt>kmsKeyNotFound</dt>
-   *             <dd>
-   *                <p>No key with the specified ARN exists.</p>
-   *             </dd>
-   *             <dt>kmsKeyUnusable</dt>
-   *             <dd>
-   *                <p>The key is disabled, scheduled for deletion, or missing its
-   *             key material, or it isn't a symmetric encryption key.</p>
-   *             </dd>
-   *          </dl>
+   * The reason the request failed validation. If Amazon Polly can't use the Amazon Web Services KMS key that you specified in
+   * `CreateVoice`, `fields` names `CustomerManagedEncryption.KmsKeyArn` and the reason is one of the following:
+   *
+   * - **kmsKeyNotFound**
+   *
+   *   No key with the specified ARN exists.
+   *
+   * - **kmsKeyUnusable**
+   *
+   *   The key is disabled, scheduled for deletion, or missing its key material, or it isn't a symmetric encryption key.
+   *
    * @public
    */
   reason: ValidationExceptionReason | undefined;
 
   /**
-   * <p>The fields that caused the validation error.</p>
+   * The fields that caused the validation error.
+   *
    * @public
    */
   fields?: ValidationExceptionField[] | undefined;
@@ -251,11 +254,11 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>Amazon Polly can't find the specified lexicon. This could be caused by a
- *       lexicon that is missing, its name is misspelled or specifying a lexicon
- *       that is in a different region.</p>
- *          <p>Verify that the lexicon exists, is in the region (see <a>ListLexicons</a>) and that you spelled its name is spelled
- *       correctly. Then try again.</p>
+ * Amazon Polly can't find the specified lexicon. This could be caused by a lexicon that is missing, its name is misspelled or specifying
+ * a lexicon that is in a different region.
+ *
+ * Verify that the lexicon exists, is in the region (see ListLexicons) and that you spelled its name is spelled correctly. Then try again.
+ *
  * @public
  */
 export class LexiconNotFoundException extends __BaseException {
@@ -276,9 +279,9 @@ export class LexiconNotFoundException extends __BaseException {
 }
 
 /**
- * <p>Amazon Polly can't find the specified resource. Verify that the resource
- *       exists in the Amazon Web Services account and Region of the request and that its ARN or
- *       ID is spelled correctly, and then try again.</p>
+ * Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the
+ * request and that its ARN or ID is spelled correctly, and then try again.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -286,13 +289,15 @@ export class ResourceNotFoundException extends __BaseException {
   readonly name = "ResourceNotFoundException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The identifier of the resource that wasn't found.</p>
+   * The identifier of the resource that wasn't found.
+   *
    * @public
    */
   resourceId: string | undefined;
 
   /**
-   * <p>The type of the resource that wasn't found.</p>
+   * The type of the resource that wasn't found.
+   *
    * @public
    */
   resourceType: ResourceType | undefined;
@@ -313,8 +318,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The NextToken is invalid. Verify that it's spelled correctly, and
- *       then try again.</p>
+ * The NextToken is invalid. Verify that it's spelled correctly, and then try again.
+ *
  * @public
  */
 export class InvalidNextTokenException extends __BaseException {
@@ -335,9 +340,9 @@ export class InvalidNextTokenException extends __BaseException {
 }
 
 /**
- * <p>This engine is not compatible with the voice that you have designated.
- *       Choose a new voice that is compatible with the engine or change the engine
- *       and restart the operation.</p>
+ * This engine is not compatible with the voice that you have designated. Choose a new voice that is compatible with the engine or change
+ * the engine and restart the operation.
+ *
  * @public
  */
 export class EngineNotSupportedException extends __BaseException {
@@ -358,8 +363,8 @@ export class EngineNotSupportedException extends __BaseException {
 }
 
 /**
- * <p>The provided Task ID is not valid. Please provide a valid Task ID and
- *       try again.</p>
+ * The provided Task ID is not valid. Please provide a valid Task ID and try again.
+ *
  * @public
  */
 export class InvalidTaskIdException extends __BaseException {
@@ -380,8 +385,8 @@ export class InvalidTaskIdException extends __BaseException {
 }
 
 /**
- * <p>The Speech Synthesis task with requested Task ID cannot be
- *       found.</p>
+ * The Speech Synthesis task with requested Task ID cannot be found.
+ *
  * @public
  */
 export class SynthesisTaskNotFoundException extends __BaseException {
@@ -402,8 +407,8 @@ export class SynthesisTaskNotFoundException extends __BaseException {
 }
 
 /**
- * <p>Amazon Polly can't find the specified lexicon. Verify that the lexicon's
- *       name is spelled correctly, and then try again.</p>
+ * Amazon Polly can't find the specified lexicon. Verify that the lexicon's name is spelled correctly, and then try again.
+ *
  * @public
  */
 export class InvalidLexiconException extends __BaseException {
@@ -424,8 +429,8 @@ export class InvalidLexiconException extends __BaseException {
 }
 
 /**
- * <p>The provided Amazon S3 bucket name is invalid. Please check your input
- *       with S3 bucket naming requirements and try again.</p>
+ * The provided Amazon S3 bucket name is invalid. Please check your input with S3 bucket naming requirements and try again.
+ *
  * @public
  */
 export class InvalidS3BucketException extends __BaseException {
@@ -446,8 +451,8 @@ export class InvalidS3BucketException extends __BaseException {
 }
 
 /**
- * <p>The provided Amazon S3 key prefix is invalid. Please provide a valid
- *       S3 object key name.</p>
+ * The provided Amazon S3 key prefix is invalid. Please provide a valid S3 object key name.
+ *
  * @public
  */
 export class InvalidS3KeyException extends __BaseException {
@@ -468,7 +473,8 @@ export class InvalidS3KeyException extends __BaseException {
 }
 
 /**
- * <p>The specified sample rate is not valid.</p>
+ * The specified sample rate is not valid.
+ *
  * @public
  */
 export class InvalidSampleRateException extends __BaseException {
@@ -489,8 +495,8 @@ export class InvalidSampleRateException extends __BaseException {
 }
 
 /**
- * <p>The provided SNS topic ARN is invalid. Please provide a valid SNS
- *       topic ARN and try again.</p>
+ * The provided SNS topic ARN is invalid. Please provide a valid SNS topic ARN and try again.
+ *
  * @public
  */
 export class InvalidSnsTopicArnException extends __BaseException {
@@ -511,8 +517,8 @@ export class InvalidSnsTopicArnException extends __BaseException {
 }
 
 /**
- * <p>The SSML you provided is invalid. Verify the SSML syntax, spelling
- *       of tags and values, and then try again.</p>
+ * The SSML you provided is invalid. Verify the SSML syntax, spelling of tags and values, and then try again.
+ *
  * @public
  */
 export class InvalidSsmlException extends __BaseException {
@@ -533,8 +539,8 @@ export class InvalidSsmlException extends __BaseException {
 }
 
 /**
- * <p>The language specified is not currently supported by Amazon Polly in this
- *       capacity.</p>
+ * The language specified is not currently supported by Amazon Polly in this capacity.
+ *
  * @public
  */
 export class LanguageNotSupportedException extends __BaseException {
@@ -555,8 +561,8 @@ export class LanguageNotSupportedException extends __BaseException {
 }
 
 /**
- * <p>The maximum size of the specified lexicon would be exceeded by this
- *       operation.</p>
+ * The maximum size of the specified lexicon would be exceeded by this operation.
+ *
  * @public
  */
 export class LexiconSizeExceededException extends __BaseException {
@@ -577,9 +583,8 @@ export class LexiconSizeExceededException extends __BaseException {
 }
 
 /**
- * <p>Speech marks are not supported for the <code>OutputFormat</code>
- *       selected. Speech marks are only available for content in <code>json</code>
- *       format.</p>
+ * Speech marks are not supported for the `OutputFormat` selected. Speech marks are only available for content in `json` format.
+ *
  * @public
  */
 export class MarksNotSupportedForFormatException extends __BaseException {
@@ -600,8 +605,8 @@ export class MarksNotSupportedForFormatException extends __BaseException {
 }
 
 /**
- * <p>The maximum size of the lexeme would be exceeded by this
- *       operation.</p>
+ * The maximum size of the lexeme would be exceeded by this operation.
+ *
  * @public
  */
 export class MaxLexemeLengthExceededException extends __BaseException {
@@ -622,8 +627,8 @@ export class MaxLexemeLengthExceededException extends __BaseException {
 }
 
 /**
- * <p>The maximum number of lexicons would be exceeded by this
- *       operation.</p>
+ * The maximum number of lexicons would be exceeded by this operation.
+ *
  * @public
  */
 export class MaxLexiconsNumberExceededException extends __BaseException {
@@ -644,12 +649,10 @@ export class MaxLexiconsNumberExceededException extends __BaseException {
 }
 
 /**
- * <p>The alphabet specified by the lexicon is not a supported alphabet.
- *       Valid values are <code>ipa</code>, <code>x-sampa</code>,
- *       <code>x-amazon-pinyin</code>, <code>x-amazon-jyutping</code>,
- *       <code>x-amazon-pron-kana</code>, and
- *       <code>x-amazon-yomigana</code>. Replace the unsupported alphabet
- *       with one of the valid values and resubmit your request.</p>
+ * The alphabet specified by the lexicon is not a supported alphabet. Valid values are `ipa`, `x-sampa`, `x-amazon-pinyin`,
+ * `x-amazon-jyutping`, `x-amazon-pron-kana`, and `x-amazon-yomigana`. Replace the unsupported alphabet with one of the valid values and
+ * resubmit your request.
+ *
  * @public
  */
 export class UnsupportedPlsAlphabetException extends __BaseException {
@@ -670,8 +673,9 @@ export class UnsupportedPlsAlphabetException extends __BaseException {
 }
 
 /**
- * <p>The language specified in the lexicon is unsupported. For a list of
- *       supported languages, see <a href="https://docs.aws.amazon.com/polly/latest/dg/API_LexiconAttributes.html">Lexicon Attributes</a>.</p>
+ * The language specified in the lexicon is unsupported. For a list of supported languages, see [Lexicon
+ * Attributes](https://docs.aws.amazon.com/polly/latest/dg/API_LexiconAttributes.html).
+ *
  * @public
  */
 export class UnsupportedPlsLanguageException extends __BaseException {
@@ -692,8 +696,8 @@ export class UnsupportedPlsLanguageException extends __BaseException {
 }
 
 /**
- * <p>SSML speech marks are not supported for plain text-type
- *       input.</p>
+ * SSML speech marks are not supported for plain text-type input.
+ *
  * @public
  */
 export class SsmlMarksNotSupportedForTextTypeException extends __BaseException {
@@ -714,13 +718,10 @@ export class SsmlMarksNotSupportedForTextTypeException extends __BaseException {
 }
 
 /**
- * <p>The value of the "Text" parameter is longer than the accepted
- *       limits. For the <code>SynthesizeSpeech</code> API, the limit for input
- *       text is a maximum of 6000 characters total, of which no more than 3000 can
- *       be billed characters. For the <code>StartSpeechSynthesisTask</code> API,
- *       the maximum is 200,000 characters, of which no more than 100,000 can be
- *       billed characters. SSML tags are not counted as billed
- *       characters.</p>
+ * The value of the "Text" parameter is longer than the accepted limits. For the `SynthesizeSpeech` API, the limit for input text is a
+ * maximum of 6000 characters total, of which no more than 3000 can be billed characters. For the `StartSpeechSynthesisTask` API, the
+ * maximum is 200,000 characters, of which no more than 100,000 can be billed characters. SSML tags are not counted as billed characters.
+ *
  * @public
  */
 export class TextLengthExceededException extends __BaseException {

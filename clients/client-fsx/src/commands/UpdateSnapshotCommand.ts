@@ -23,10 +23,11 @@ export interface UpdateSnapshotCommandInput extends UpdateSnapshotRequest {}
 export interface UpdateSnapshotCommandOutput extends UpdateSnapshotResponse, __MetadataBearer {}
 
 /**
- * <p>Updates an Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP snapshot.</p>
- *          <p>For Amazon FSx for OpenZFS snapshots, you can update only the name. For
- *             Amazon FSx for NetApp ONTAP snapshots, you can update the name and the properties in
- *             <code>OntapConfiguration</code>.</p>
+ * Updates an Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP snapshot.
+ *
+ * For Amazon FSx for OpenZFS snapshots, you can update only the name. For Amazon FSx for NetApp ONTAP snapshots, you can update the name
+ * and the properties in `OntapConfiguration`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -706,22 +707,25 @@ export interface UpdateSnapshotCommandOutput extends UpdateSnapshotResponse, __M
  * @see {@link FSxClientResolvedConfig | config} for FSxClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>A generic error indicating a failure with a client request.</p>
+ *
+ * A generic error indicating a failure with a client request.
  *
  * @throws {@link IncompatibleParameterError} (client fault)
- *  <p>The error returned when a second request is received with the same client request
- *             token but different parameters settings. A client request token should always uniquely
- *             identify a single request.</p>
+ *
+ * The error returned when a second request is received with the same client request token but different parameters settings. A client
+ * request token should always uniquely identify a single request.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>A generic error indicating a server-side failure.</p>
+ *
+ * A generic error indicating a server-side failure.
  *
  * @throws {@link SnapshotNotFound} (client fault)
- *  <p>No Amazon FSx snapshots were found based on the supplied parameters.</p>
+ *
+ * No Amazon FSx snapshots were found based on the supplied parameters.
  *
  * @throws {@link FSxServiceException}
- * <p>Base exception class for all service exceptions from FSx service.</p>
  *
+ * Base exception class for all service exceptions from FSx service.
  *
  * @public
  */

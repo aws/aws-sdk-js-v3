@@ -23,18 +23,16 @@ export interface CreateDBClusterParameterGroupCommandInput extends CreateDBClust
 export interface CreateDBClusterParameterGroupCommandOutput extends CreateDBClusterParameterGroupResult, __MetadataBearer {}
 
 /**
- * <p>Creates a new DB cluster parameter group.</p>
- *          <p>Parameters in a DB cluster parameter group apply to all of the instances in a DB
- *       cluster.</p>
- *          <p> A DB cluster parameter group is initially created with the default
- *       parameters for the database engine used by instances in the DB cluster.
- *       To provide custom values for any of the parameters, you must modify the
- *       group after creating it using <a>ModifyDBClusterParameterGroup</a>.
- *       Once you've created a DB cluster parameter group, you need to associate it
- *       with your DB cluster using <a>ModifyDBCluster</a>.
- *       When you associate a new DB cluster parameter group with a running DB cluster,
- *       you need to reboot the DB instances in the DB cluster without failover for the
- *       new DB cluster parameter group and associated settings to take effect.</p>
+ * Creates a new DB cluster parameter group.
+ *
+ * Parameters in a DB cluster parameter group apply to all of the instances in a DB cluster.
+ *
+ * A DB cluster parameter group is initially created with the default parameters for the database engine used by instances in the DB
+ * cluster. To provide custom values for any of the parameters, you must modify the group after creating it using
+ * ModifyDBClusterParameterGroup. Once you've created a DB cluster parameter group, you need to associate it with your DB cluster using
+ * ModifyDBCluster. When you associate a new DB cluster parameter group with a running DB cluster, you need to reboot the DB instances in
+ * the DB cluster without failover for the new DB cluster parameter group and associated settings to take effect.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,14 +72,16 @@ export interface CreateDBClusterParameterGroupCommandOutput extends CreateDBClus
  * @see {@link NeptuneClientResolvedConfig | config} for NeptuneClient's `config` shape.
  *
  * @throws {@link DBParameterGroupAlreadyExistsFault} (client fault)
- *  <p>A DB parameter group with the same name exists.</p>
+ *
+ * A DB parameter group with the same name exists.
  *
  * @throws {@link DBParameterGroupQuotaExceededFault} (client fault)
- *  <p>Request would result in user exceeding the allowed number of DB parameter groups.</p>
+ *
+ * Request would result in user exceeding the allowed number of DB parameter groups.
  *
  * @throws {@link NeptuneServiceException}
- * <p>Base exception class for all service exceptions from Neptune service.</p>
  *
+ * Base exception class for all service exceptions from Neptune service.
  *
  * @public
  */

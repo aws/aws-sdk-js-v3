@@ -52,8 +52,8 @@ export interface XmlMapsCommandOutput extends XmlMapsOutput, __MetadataBearer {}
  * @see {@link QueryProtocolClientResolvedConfig | config} for QueryProtocolClient's `config` shape.
  *
  * @throws {@link QueryProtocolServiceException}
- * <p>Base exception class for all service exceptions from QueryProtocol service.</p>
  *
+ * Base exception class for all service exceptions from QueryProtocol service.
  *
  * @public
  */

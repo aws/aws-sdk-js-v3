@@ -23,7 +23,9 @@ export interface DescribeCapacityReservationCommandInput extends DescribeCapacit
 export interface DescribeCapacityReservationCommandOutput extends DescribeCapacityReservationResponse, __MetadataBearer {}
 
 /**
- * <p>Returns details about a SageMaker Capacity Reservation, such as its instance type, instance count, Availability Zone, and start and end times.</p>
+ * Returns details about a SageMaker Capacity Reservation, such as its instance type, instance count, Availability Zone, and start and end
+ * times.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -62,11 +64,12 @@ export interface DescribeCapacityReservationCommandOutput extends DescribeCapaci
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

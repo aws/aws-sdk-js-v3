@@ -175,13 +175,15 @@ import type { Filter, IdFormat, InstanceTagNotificationAttribute } from "./model
  */
 export interface DescribeByoipCidrsResult {
   /**
-   * <p>Information about your address ranges.</p>
+   * Information about your address ranges.
+   *
    * @public
    */
   ByoipCidrs?: ByoipCidr[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -192,177 +194,157 @@ export interface DescribeByoipCidrsResult {
  */
 export interface DescribeCapacityBlockExtensionHistoryRequest {
   /**
-   * <p>The IDs of Capacity Block reservations that you want to display the history
-   * 			for.</p>
+   * The IDs of Capacity Block reservations that you want to display the history for.
+   *
    * @public
    */
   CapacityReservationIds?: string[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>One or more filters</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone of the
-   * 					extension.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone-id</code> - The Availability Zone ID of the
-   * 					extension.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-block-extension-offering-id</code> - The ID of the extension
-   * 					offering.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-block-extension-status</code> - The status of the extension
-   * 						(<code>payment-pending</code> | <code>payment-failed</code> |
-   * 						<code>payment-succeeded</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-reservation-id</code> - The reservation ID of the
-   * 					extension.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type of the extension.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters
+   *
+   * - `availability-zone` - The Availability Zone of the extension.
+   * - `availability-zone-id` - The Availability Zone ID of the extension.
+   * - `capacity-block-extension-offering-id` - The ID of the extension offering.
+   * - `capacity-block-extension-status` - The status of the extension (`payment-pending` | `payment-failed` | `payment-succeeded`).
+   * - `capacity-reservation-id` - The reservation ID of the extension.
+   * - `instance-type` - The instance type of the extension.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes a Capacity Block extension. With an extension, you can extend the duration
- * 			of time for an existing Capacity Block.</p>
+ * Describes a Capacity Block extension. With an extension, you can extend the duration of time for an existing Capacity Block.
+ *
  * @public
  */
 export interface CapacityBlockExtension {
   /**
-   * <p>The reservation ID of the Capacity Block extension.</p>
+   * The reservation ID of the Capacity Block extension.
+   *
    * @public
    */
   CapacityReservationId?: string | undefined;
 
   /**
-   * <p>The instance type of the Capacity Block extension.</p>
+   * The instance type of the Capacity Block extension.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The number of instances in the Capacity Block extension.</p>
+   * The number of instances in the Capacity Block extension.
+   *
    * @public
    */
   InstanceCount?: number | undefined;
 
   /**
-   * <p>The Availability Zone of the Capacity Block extension.</p>
+   * The Availability Zone of the Capacity Block extension.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The Availability Zone ID of the Capacity Block extension.</p>
+   * The Availability Zone ID of the Capacity Block extension.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The ID of the Capacity Block extension offering.</p>
+   * The ID of the Capacity Block extension offering.
+   *
    * @public
    */
   CapacityBlockExtensionOfferingId?: string | undefined;
 
   /**
-   * <p>The duration of the Capacity Block extension in hours.</p>
+   * The duration of the Capacity Block extension in hours.
+   *
    * @public
    */
   CapacityBlockExtensionDurationHours?: number | undefined;
 
   /**
-   * <p>The status of the Capacity Block extension. A Capacity Block extension can have one of
-   * 			the following statuses:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>payment-pending</code> - The Capacity Block extension payment is
-   * 					processing. If your payment can't be processed within 12 hours, the Capacity
-   * 					Block extension is failed.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>payment-failed</code> - Payment for the Capacity Block extension request
-   * 					was not successful.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>payment-succeeded</code> - Payment for the Capacity Block extension
-   * 					request was successful. You receive an invoice that reflects the one-time
-   * 					upfront payment. In the invoice, you can associate the paid amount with the
-   * 					Capacity Block reservation ID.</p>
-   *             </li>
-   *          </ul>
+   * The status of the Capacity Block extension. A Capacity Block extension can have one of the following statuses:
+   *
+   * - `payment-pending` - The Capacity Block extension payment is processing. If your payment can't be processed within 12 hours, the
+   *   Capacity Block extension is failed.
+   * - `payment-failed` - Payment for the Capacity Block extension request was not successful.
+   * - `payment-succeeded` - Payment for the Capacity Block extension request was successful. You receive an invoice that reflects the
+   *   one-time upfront payment. In the invoice, you can associate the paid amount with the Capacity Block reservation ID.
+   *
    * @public
    */
   CapacityBlockExtensionStatus?: CapacityBlockExtensionStatus | undefined;
 
   /**
-   * <p>The date when the Capacity Block extension was purchased.</p>
+   * The date when the Capacity Block extension was purchased.
+   *
    * @public
    */
   CapacityBlockExtensionPurchaseDate?: Date | undefined;
 
   /**
-   * <p>The start date of the Capacity Block extension.</p>
+   * The start date of the Capacity Block extension.
+   *
    * @public
    */
   CapacityBlockExtensionStartDate?: Date | undefined;
 
   /**
-   * <p>The end date of the Capacity Block extension.</p>
+   * The end date of the Capacity Block extension.
+   *
    * @public
    */
   CapacityBlockExtensionEndDate?: Date | undefined;
 
   /**
-   * <p>The total price to be paid up front.</p>
+   * The total price to be paid up front.
+   *
    * @public
    */
   UpfrontFee?: string | undefined;
 
   /**
-   * <p>The currency of the payment for the Capacity Block extension.</p>
+   * The currency of the payment for the Capacity Block extension.
+   *
    * @public
    */
   CurrencyCode?: string | undefined;
 
   /**
-   * <p>The type of zone where the Capacity Block extension is located.</p>
+   * The type of zone where the Capacity Block extension is located.
+   *
    * @public
    */
   ZoneType?: string | undefined;
@@ -373,14 +355,16 @@ export interface CapacityBlockExtension {
  */
 export interface DescribeCapacityBlockExtensionHistoryResult {
   /**
-   * <p>Describes one or more of your Capacity Block extensions. The results describe only the
-   * 			Capacity Block extensions in the Amazon Web Services Region that you're currently using.</p>
+   * Describes one or more of your Capacity Block extensions. The results describe only the Capacity Block extensions in the Amazon Web
+   * Services Region that you're currently using.
+   *
    * @public
    */
   CapacityBlockExtensions?: CapacityBlockExtension[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -391,133 +375,142 @@ export interface DescribeCapacityBlockExtensionHistoryResult {
  */
 export interface DescribeCapacityBlockExtensionOfferingsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The duration of the Capacity Block extension offering in hours.</p>
+   * The duration of the Capacity Block extension offering in hours.
+   *
    * @public
    */
   CapacityBlockExtensionDurationHours: number | undefined;
 
   /**
-   * <p>The ID of the Capacity reservation to be extended.</p>
+   * The ID of the Capacity reservation to be extended.
+   *
    * @public
    */
   CapacityReservationId: string | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>The recommended Capacity Block extension that fits your search requirements.</p>
+ * The recommended Capacity Block extension that fits your search requirements.
+ *
  * @public
  */
 export interface CapacityBlockExtensionOffering {
   /**
-   * <p>The ID of the Capacity Block extension offering.</p>
+   * The ID of the Capacity Block extension offering.
+   *
    * @public
    */
   CapacityBlockExtensionOfferingId?: string | undefined;
 
   /**
-   * <p>The instance type of the Capacity Block that will be extended.</p>
+   * The instance type of the Capacity Block that will be extended.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The number of instances in the Capacity Block extension offering.</p>
+   * The number of instances in the Capacity Block extension offering.
+   *
    * @public
    */
   InstanceCount?: number | undefined;
 
   /**
-   * <p>The Availability Zone of the Capacity Block that will be extended.</p>
+   * The Availability Zone of the Capacity Block that will be extended.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The Availability Zone ID of the Capacity Block that will be extended.</p>
+   * The Availability Zone ID of the Capacity Block that will be extended.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The start date of the Capacity Block that will be extended.</p>
+   * The start date of the Capacity Block that will be extended.
+   *
    * @public
    */
   StartDate?: Date | undefined;
 
   /**
-   * <p>The date and time at which the Capacity Block extension will start. This date is also
-   * 			the same as the end date of the Capacity Block that will be extended.</p>
+   * The date and time at which the Capacity Block extension will start. This date is also the same as the end date of the Capacity Block
+   * that will be extended.
+   *
    * @public
    */
   CapacityBlockExtensionStartDate?: Date | undefined;
 
   /**
-   * <p>The date and time at which the Capacity Block extension expires. When a Capacity Block
-   * 			expires, the reserved capacity is released and you can no longer launch instances into
-   * 			it. The Capacity Block's state changes to <code>expired</code> when it reaches its end
-   * 			date</p>
+   * The date and time at which the Capacity Block extension expires. When a Capacity Block expires, the reserved capacity is released and
+   * you can no longer launch instances into it. The Capacity Block's state changes to `expired` when it reaches its end date
+   *
    * @public
    */
   CapacityBlockExtensionEndDate?: Date | undefined;
 
   /**
-   * <p>The amount of time of the Capacity Block extension offering in hours.</p>
+   * The amount of time of the Capacity Block extension offering in hours.
+   *
    * @public
    */
   CapacityBlockExtensionDurationHours?: number | undefined;
 
   /**
-   * <p>The total price of the Capacity Block extension offering, to be paid up front.</p>
+   * The total price of the Capacity Block extension offering, to be paid up front.
+   *
    * @public
    */
   UpfrontFee?: string | undefined;
 
   /**
-   * <p>The currency of the payment for the Capacity Block extension offering.</p>
+   * The currency of the payment for the Capacity Block extension offering.
+   *
    * @public
    */
   CurrencyCode?: string | undefined;
 
   /**
-   * <p>Indicates the tenancy of the Capacity Block extension offering. A Capacity Block can
-   * 			have one of the following tenancy settings:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>default</code> - The Capacity Block is created on hardware that is
-   * 					shared with other Amazon Web Services accounts.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dedicated</code> - The Capacity Block is created on single-tenant
-   * 					hardware that is dedicated to a single Amazon Web Services account.</p>
-   *             </li>
-   *          </ul>
+   * Indicates the tenancy of the Capacity Block extension offering. A Capacity Block can have one of the following tenancy settings:
+   *
+   * - `default` - The Capacity Block is created on hardware that is shared with other Amazon Web Services accounts.
+   * - `dedicated` - The Capacity Block is created on single-tenant hardware that is dedicated to a single Amazon Web Services account.
+   *
    * @public
    */
   Tenancy?: CapacityReservationTenancy | undefined;
 
   /**
-   * <p>The type of zone where the Capacity Block extension offering is available.</p>
+   * The type of zone where the Capacity Block extension offering is available.
+   *
    * @public
    */
   ZoneType?: string | undefined;
@@ -528,26 +521,30 @@ export interface CapacityBlockExtensionOffering {
  */
 export interface DescribeCapacityBlockExtensionOfferingsResult {
   /**
-   * <p>The recommended Capacity Block extension offerings for the dates specified.</p>
+   * The recommended Capacity Block extension offerings for the dates specified.
+   *
    * @public
    */
   CapacityBlockExtensionOfferings?: CapacityBlockExtensionOffering[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Instance type preference for a Capacity Block search. Specifies one or more instance
- * 			types to evaluate when searching for available Capacity Blocks.</p>
+ * Instance type preference for a Capacity Block search. Specifies one or more instance types to evaluate when searching for available
+ * Capacity Blocks.
+ *
  * @public
  */
 export interface CapacityBlockInstanceTypePreference {
   /**
-   * <p>The instance type to consider in the Capacity Block search.</p>
+   * The instance type to consider in the Capacity Block search.
+   *
    * @public
    */
   InstanceType?: string | undefined;
@@ -558,258 +555,292 @@ export interface CapacityBlockInstanceTypePreference {
  */
 export interface DescribeCapacityBlockOfferingsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The type of instance for which the Capacity Block offering reserves capacity.</p>
+   * The type of instance for which the Capacity Block offering reserves capacity.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The number of instances for which to reserve capacity. Each Capacity Block can have up
-   * 			to 64 instances, and you can have up to 256 instances across Capacity Blocks.</p>
+   * The number of instances for which to reserve capacity. Each Capacity Block can have up to 64 instances, and you can have up to 256
+   * instances across Capacity Blocks.
+   *
    * @public
    */
   InstanceCount?: number | undefined;
 
   /**
-   * <p>The earliest start date for the Capacity Block offering.</p>
+   * The earliest start date for the Capacity Block offering.
+   *
    * @public
    */
   StartDateRange?: Date | undefined;
 
   /**
-   * <p>The latest end date for the Capacity Block offering.</p>
+   * The latest end date for the Capacity Block offering.
+   *
    * @public
    */
   EndDateRange?: Date | undefined;
 
   /**
-   * <p>The reservation duration for the Capacity Block, in hours. You must specify the
-   * 			duration in 1-day increments up 14 days, and in 7-day increments up to 182 days.</p>
+   * The reservation duration for the Capacity Block, in hours. You must specify the duration in 1-day increments up 14 days, and in 7-day
+   * increments up to 182 days.
+   *
    * @public
    */
   CapacityDurationHours: number | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The EC2 UltraServer type of the Capacity Block offerings.</p>
+   * The EC2 UltraServer type of the Capacity Block offerings.
+   *
    * @public
    */
   UltraserverType?: string | undefined;
 
   /**
-   * <p>The number of EC2 UltraServers in the offerings.</p>
+   * The number of EC2 UltraServers in the offerings.
+   *
    * @public
    */
   UltraserverCount?: number | undefined;
 
   /**
-   * <p>
-   * 			Include all Availability Zones and Local Zones, regardless of your opt-in status.
-   * 			If you do not use this parameter, the results include available offerings from all
-   * 			Availability Zones in the Amazon Web Services Region and Local Zones you are opted into.
-   * 		</p>
+   * Include all Availability Zones and Local Zones, regardless of your opt-in status. If you do not use this parameter, the results include
+   * available offerings from all Availability Zones in the Amazon Web Services Region and Local Zones you are opted into.
+   *
    * @public
    */
   AllAvailabilityZones?: boolean | undefined;
 
   /**
-   * <p>List of instance type preferences for the Capacity Block offering search. Accepts one
-   * 			or more instance type names. Either this or the legacy <code>InstanceType</code> parameter is
-   * 			required.</p>
+   * List of instance type preferences for the Capacity Block offering search. Accepts one or more instance type names. Either this or the
+   * legacy `InstanceType` parameter is required.
+   *
    * @public
    */
   InstanceTypePreferences?: CapacityBlockInstanceTypePreference[] | undefined;
 }
 
 /**
- * <p>Describes an individual segment within a Capacity Block offering. Each segment
- * 			represents a distinct block of capacity with its own Availability Zone, instance type,
- * 			duration, pricing, and schedule.</p>
+ * Describes an individual segment within a Capacity Block offering. Each segment represents a distinct block of capacity with its own
+ * Availability Zone, instance type, duration, pricing, and schedule.
+ *
  * @public
  */
 export interface CapacityBlockOfferingSegment {
   /**
-   * <p>The instance type of the Capacity Block offering segment.</p>
+   * The instance type of the Capacity Block offering segment.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The Availability Zone of the Capacity Block offering segment.</p>
+   * The Availability Zone of the Capacity Block offering segment.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone for the Capacity Block offering segment.</p>
+   * The ID of the Availability Zone for the Capacity Block offering segment.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The number of instances in the Capacity Block offering segment.</p>
+   * The number of instances in the Capacity Block offering segment.
+   *
    * @public
    */
   InstanceCount?: number | undefined;
 
   /**
-   * <p>The start date of the Capacity Block offering segment.</p>
+   * The start date of the Capacity Block offering segment.
+   *
    * @public
    */
   StartDate?: Date | undefined;
 
   /**
-   * <p>The end date of the Capacity Block offering segment.</p>
+   * The end date of the Capacity Block offering segment.
+   *
    * @public
    */
   EndDate?: Date | undefined;
 
   /**
-   * <p>The number of hours for the duration of the Capacity Block offering segment.</p>
+   * The number of hours for the duration of the Capacity Block offering segment.
+   *
    * @public
    */
   CapacityBlockDurationHours?: number | undefined;
 
   /**
-   * <p>The number of minutes for the duration of the Capacity Block offering segment.</p>
+   * The number of minutes for the duration of the Capacity Block offering segment.
+   *
    * @public
    */
   CapacityBlockDurationMinutes?: number | undefined;
 
   /**
-   * <p>The total price to be paid up front for the Capacity Block offering segment.</p>
+   * The total price to be paid up front for the Capacity Block offering segment.
+   *
    * @public
    */
   UpfrontFee?: string | undefined;
 
   /**
-   * <p>The currency of the payment for the Capacity Block offering segment.</p>
+   * The currency of the payment for the Capacity Block offering segment.
+   *
    * @public
    */
   CurrencyCode?: string | undefined;
 
   /**
-   * <p>The type of zone where the Capacity Block offering segment is available.</p>
+   * The type of zone where the Capacity Block offering segment is available.
+   *
    * @public
    */
   ZoneType?: string | undefined;
 }
 
 /**
- * <p>The recommended Capacity Block that fits your search requirements.</p>
+ * The recommended Capacity Block that fits your search requirements.
+ *
  * @public
  */
 export interface CapacityBlockOffering {
   /**
-   * <p>The ID of the Capacity Block offering.</p>
+   * The ID of the Capacity Block offering.
+   *
    * @public
    */
   CapacityBlockOfferingId?: string | undefined;
 
   /**
-   * <p>The instance type of the Capacity Block offering.</p>
+   * The instance type of the Capacity Block offering.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The Availability Zone of the Capacity Block offering.</p>
+   * The Availability Zone of the Capacity Block offering.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The number of instances in the Capacity Block offering.</p>
+   * The number of instances in the Capacity Block offering.
+   *
    * @public
    */
   InstanceCount?: number | undefined;
 
   /**
-   * <p>The start date of the Capacity Block offering.</p>
+   * The start date of the Capacity Block offering.
+   *
    * @public
    */
   StartDate?: Date | undefined;
 
   /**
-   * <p>The end date of the Capacity Block offering.</p>
+   * The end date of the Capacity Block offering.
+   *
    * @public
    */
   EndDate?: Date | undefined;
 
   /**
-   * <p>The number of hours (in addition to <code>capacityBlockDurationMinutes</code>) for the
-   * 			duration of the Capacity Block reservation. For example, if a Capacity Block starts at
-   * 				<b>04:55</b> and ends at <b>11:30</b>, the hours field would be <b>6</b>.</p>
+   * The number of hours (in addition to `capacityBlockDurationMinutes`) for the duration of the Capacity Block reservation. For example, if
+   * a Capacity Block starts at **04:55** and ends at **11:30**, the hours field would be **6**.
+   *
    * @public
    */
   CapacityBlockDurationHours?: number | undefined;
 
   /**
-   * <p>The total price to be paid up front.</p>
+   * The total price to be paid up front.
+   *
    * @public
    */
   UpfrontFee?: string | undefined;
 
   /**
-   * <p>The currency of the payment for the Capacity Block.</p>
+   * The currency of the payment for the Capacity Block.
+   *
    * @public
    */
   CurrencyCode?: string | undefined;
 
   /**
-   * <p>The tenancy of the Capacity Block.</p>
+   * The tenancy of the Capacity Block.
+   *
    * @public
    */
   Tenancy?: CapacityReservationTenancy | undefined;
 
   /**
-   * <p>The EC2 UltraServer type of the Capacity Block offering.</p>
+   * The EC2 UltraServer type of the Capacity Block offering.
+   *
    * @public
    */
   UltraserverType?: string | undefined;
 
   /**
-   * <p>The number of EC2 UltraServers in the offering.</p>
+   * The number of EC2 UltraServers in the offering.
+   *
    * @public
    */
   UltraserverCount?: number | undefined;
 
   /**
-   * <p>The number of minutes (in addition to <code>capacityBlockDurationHours</code>) for the
-   * 			duration of the Capacity Block reservation. For example, if a Capacity Block starts at
-   * 				<b>08:55</b> and ends at <b>11:30</b>, the minutes field would be <b>35</b>.</p>
+   * The number of minutes (in addition to `capacityBlockDurationHours`) for the duration of the Capacity Block reservation. For example, if
+   * a Capacity Block starts at **08:55** and ends at **11:30**, the minutes field would be **35**.
+   *
    * @public
    */
   CapacityBlockDurationMinutes?: number | undefined;
 
   /**
-   * <p>The type of zone where the Capacity Block offering is available.</p>
+   * The type of zone where the Capacity Block offering is available.
+   *
    * @public
    */
   ZoneType?: string | undefined;
 
   /**
-   * <p>The individual segments that compose the Capacity Block offering. Each segment
-   * 			describes a distinct block of capacity with its own Availability Zone, instance type,
-   * 			schedule, and pricing.</p>
+   * The individual segments that compose the Capacity Block offering. Each segment describes a distinct block of capacity with its own
+   * Availability Zone, instance type, schedule, and pricing.
+   *
    * @public
    */
   CapacityBlockOfferingSegments?: CapacityBlockOfferingSegment[] | undefined;
@@ -820,13 +851,15 @@ export interface CapacityBlockOffering {
  */
 export interface DescribeCapacityBlockOfferingsResult {
   /**
-   * <p>The recommended Capacity Block offering for the dates specified.</p>
+   * The recommended Capacity Block offering for the dates specified.
+   *
    * @public
    */
   CapacityBlockOfferings?: CapacityBlockOffering[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -837,143 +870,134 @@ export interface DescribeCapacityBlockOfferingsResult {
  */
 export interface DescribeCapacityBlocksRequest {
   /**
-   * <p>The IDs of the Capacity Blocks.</p>
+   * The IDs of the Capacity Blocks.
+   *
    * @public
    */
   CapacityBlockIds?: string[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> One or more filters. </p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-block-id</code> - The ID of the Capacity Block.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ultraserver-type</code> - The Capacity Block type. The type can be
-   * 					<code>instances</code> or <code>ultraservers</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone of the Capacity
-   * 					Block.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>start-date</code> - The date and time at which the Capacity Block was
-   * 					started.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>end-date</code> - The date and time at which the Capacity Block expires.
-   * 					When a Capacity Block expires, all instances in the Capacity Block are
-   * 					terminated.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>create-date</code> - The date and time at which the Capacity Block was
-   * 					created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the Capacity Block (<code>active</code> |
-   * 					<code>expired</code> | <code>unavailable</code> | <code>cancelled</code> |
-   * 					<code>failed</code> | <code>scheduled</code> | <code>payment-pending</code> |
-   * 					<code>payment-failed</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tags</code> - The tags assigned to the Capacity Block.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `capacity-block-id` - The ID of the Capacity Block.
+   * - `ultraserver-type` - The Capacity Block type. The type can be `instances` or `ultraservers`.
+   * - `availability-zone` - The Availability Zone of the Capacity Block.
+   * - `start-date` - The date and time at which the Capacity Block was started.
+   * - `end-date` - The date and time at which the Capacity Block expires. When a Capacity Block expires, all instances in the Capacity
+   *   Block are terminated.
+   * - `create-date` - The date and time at which the Capacity Block was created.
+   * - `state` - The state of the Capacity Block (`active` | `expired` | `unavailable` | `cancelled` | `failed` | `scheduled` |
+   *   `payment-pending` | `payment-failed`).
+   * - `tags` - The tags assigned to the Capacity Block.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Reserve powerful GPU instances on a future date to support your short duration machine learning (ML) workloads. Instances that run inside a Capacity Block are automatically placed close together inside <a href="http://aws.amazon.com/ec2/ultraclusters/">Amazon EC2 UltraClusters</a>, for low-latency, petabit-scale, non-blocking networking.</p>
- *          <p>You can also reserve Amazon EC2 UltraServers. UltraServers connect multiple EC2 instances using a low-latency, high-bandwidth accelerator interconnect (NeuronLink). They are built to tackle very large-scale AI/ML workloads that require significant processing power. For more information, see Amazon EC2 UltraServers.</p>
+ * Reserve powerful GPU instances on a future date to support your short duration machine learning (ML) workloads. Instances that run
+ * inside a Capacity Block are automatically placed close together inside [Amazon EC2
+ * UltraClusters](http://aws.amazon.com/ec2/ultraclusters/), for low-latency, petabit-scale, non-blocking networking.
+ *
+ * You can also reserve Amazon EC2 UltraServers. UltraServers connect multiple EC2 instances using a low-latency, high-bandwidth
+ * accelerator interconnect (NeuronLink). They are built to tackle very large-scale AI/ML workloads that require significant processing
+ * power. For more information, see Amazon EC2 UltraServers.
+ *
  * @public
  */
 export interface CapacityBlock {
   /**
-   * <p>The ID of the Capacity Block.</p>
+   * The ID of the Capacity Block.
+   *
    * @public
    */
   CapacityBlockId?: string | undefined;
 
   /**
-   * <p>The EC2 UltraServer type of the Capacity Block.</p>
+   * The EC2 UltraServer type of the Capacity Block.
+   *
    * @public
    */
   UltraserverType?: string | undefined;
 
   /**
-   * <p>The Availability Zone of the Capacity Block.</p>
+   * The Availability Zone of the Capacity Block.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The Availability Zone ID of the Capacity Block.</p>
+   * The Availability Zone ID of the Capacity Block.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The ID of the Capacity Reservation.</p>
+   * The ID of the Capacity Reservation.
+   *
    * @public
    */
   CapacityReservationIds?: string[] | undefined;
 
   /**
-   * <p>The date and time at which the Capacity Block was started.</p>
+   * The date and time at which the Capacity Block was started.
+   *
    * @public
    */
   StartDate?: Date | undefined;
 
   /**
-   * <p>The date and time at which the Capacity Block expires. When a Capacity Block expires,
-   * 			all instances in the Capacity Block are terminated.</p>
+   * The date and time at which the Capacity Block expires. When a Capacity Block expires, all instances in the Capacity Block are
+   * terminated.
+   *
    * @public
    */
   EndDate?: Date | undefined;
 
   /**
-   * <p>The date and time at which the Capacity Block was created.</p>
+   * The date and time at which the Capacity Block was created.
+   *
    * @public
    */
   CreateDate?: Date | undefined;
 
   /**
-   * <p>The state of the Capacity Block.</p>
+   * The state of the Capacity Block.
+   *
    * @public
    */
   State?: CapacityBlockResourceState | undefined;
 
   /**
-   * <p>The tags assigned to the Capacity Block.</p>
+   * The tags assigned to the Capacity Block.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -984,13 +1008,15 @@ export interface CapacityBlock {
  */
 export interface DescribeCapacityBlocksResult {
   /**
-   * <p>The Capacity Blocks.</p>
+   * The Capacity Blocks.
+   *
    * @public
    */
   CapacityBlocks?: CapacityBlock[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1001,125 +1027,129 @@ export interface DescribeCapacityBlocksResult {
  */
 export interface DescribeCapacityBlockStatusRequest {
   /**
-   * <p>The ID of the Capacity Block.</p>
+   * The ID of the Capacity Block.
+   *
    * @public
    */
   CapacityBlockIds?: string[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>One or more filters. </p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>interconnect-status</code> - The status of the interconnect for the Capacity Block (<code>ok</code> | <code>impaired</code> | <code>insufficient-data</code>).</p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `interconnect-status` - The status of the interconnect for the Capacity Block (`ok` | `impaired` | `insufficient-data`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes the availability of capacity for a Capacity Reservation.</p>
+ * Describes the availability of capacity for a Capacity Reservation.
+ *
  * @public
  */
 export interface CapacityReservationStatus {
   /**
-   * <p>The ID of the Capacity Reservation.</p>
+   * The ID of the Capacity Reservation.
+   *
    * @public
    */
   CapacityReservationId?: string | undefined;
 
   /**
-   * <p>The combined amount of <code>Available</code> and <code>Unavailable</code> capacity in the Capacity Reservation.</p>
+   * The combined amount of `Available` and `Unavailable` capacity in the Capacity Reservation.
+   *
    * @public
    */
   TotalCapacity?: number | undefined;
 
   /**
-   * <p>The remaining capacity. Indicates the amount of resources that can be launched into the Capacity Reservation.</p>
+   * The remaining capacity. Indicates the amount of resources that can be launched into the Capacity Reservation.
+   *
    * @public
    */
   TotalAvailableCapacity?: number | undefined;
 
   /**
-   * <p>The used capacity. Indicates that the capacity is in use by resources that are running in the Capacity Reservation.</p>
+   * The used capacity. Indicates that the capacity is in use by resources that are running in the Capacity Reservation.
+   *
    * @public
    */
   TotalUnavailableCapacity?: number | undefined;
 }
 
 /**
- * <p>Describes the availability of capacity for a Capacity Block.</p>
+ * Describes the availability of capacity for a Capacity Block.
+ *
  * @public
  */
 export interface CapacityBlockStatus {
   /**
-   * <p>The ID of the Capacity Block.</p>
+   * The ID of the Capacity Block.
+   *
    * @public
    */
   CapacityBlockId?: string | undefined;
 
   /**
-   * <p>The status of the high-bandwidth accelerator interconnect. Possible states include:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ok</code> the accelerator interconnect is healthy.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>impaired</code> - accelerator interconnect communication is impaired.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>insufficient-data</code> - insufficient data to determine accelerator interconnect status.</p>
-   *             </li>
-   *          </ul>
+   * The status of the high-bandwidth accelerator interconnect. Possible states include:
+   *
+   * - `ok` the accelerator interconnect is healthy.
+   * - `impaired` - accelerator interconnect communication is impaired.
+   * - `insufficient-data` - insufficient data to determine accelerator interconnect status.
+   *
    * @public
    */
   InterconnectStatus?: CapacityBlockInterconnectStatus | undefined;
 
   /**
-   * <p>The combined amount of <code>Available</code> and <code>Unavailable</code> capacity in the Capacity Block.</p>
+   * The combined amount of `Available` and `Unavailable` capacity in the Capacity Block.
+   *
    * @public
    */
   TotalCapacity?: number | undefined;
 
   /**
-   * <p>The remaining capacity. Indicates the number of resources that can be launched into the Capacity Block.</p>
+   * The remaining capacity. Indicates the number of resources that can be launched into the Capacity Block.
+   *
    * @public
    */
   TotalAvailableCapacity?: number | undefined;
 
   /**
-   * <p>The unavailable capacity. Indicates the instance capacity that is unavailable for use
-   * 			due to a system status check failure.</p>
+   * The unavailable capacity. Indicates the instance capacity that is unavailable for use due to a system status check failure.
+   *
    * @public
    */
   TotalUnavailableCapacity?: number | undefined;
 
   /**
-   * <p>The availability of capacity for the Capacity Block reservations.</p>
+   * The availability of capacity for the Capacity Block reservations.
+   *
    * @public
    */
   CapacityReservationStatuses?: CapacityReservationStatus[] | undefined;
@@ -1130,13 +1160,15 @@ export interface CapacityBlockStatus {
  */
 export interface DescribeCapacityBlockStatusResult {
   /**
-   * <p>The availability of capacity for a Capacity Block.</p>
+   * The availability of capacity for a Capacity Block.
+   *
    * @public
    */
   CapacityBlockStatuses?: CapacityBlockStatus[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1147,138 +1179,122 @@ export interface DescribeCapacityBlockStatusResult {
  */
 export interface DescribeCapacityManagerDataExportsRequest {
   /**
-   * <p>
    * The IDs of the data export configurations to describe. If not specified, all export configurations are returned.
-   * </p>
+   *
    * @public
    */
   CapacityManagerDataExportIds?: string[] | undefined;
 
   /**
-   * <p>
    * The maximum number of results to return in a single call. If not specified, up to 1000 results are returned.
-   * </p>
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>
    * The token for the next page of results. Use this value in a subsequent call to retrieve additional results.
-   * </p>
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>
    * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
-   * If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.
-   * </p>
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>
    * One or more filters to narrow the results. Supported filters include export status, creation date, and S3 bucket name.
-   * </p>
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 }
 
 /**
- * <p>
- * Contains information about a Capacity Manager data export configuration, including export settings, delivery status, and recent export activity.
- * </p>
+ * Contains information about a Capacity Manager data export configuration, including export settings, delivery status, and recent export
+ * activity.
+ *
  * @public
  */
 export interface CapacityManagerDataExportResponse {
   /**
-   * <p>
    * The unique identifier for the data export configuration.
-   * </p>
+   *
    * @public
    */
   CapacityManagerDataExportId?: string | undefined;
 
   /**
-   * <p>
    * The name of the S3 bucket where export files are delivered.
-   * </p>
+   *
    * @public
    */
   S3BucketName?: string | undefined;
 
   /**
-   * <p>
    * The S3 key prefix used for organizing export files within the bucket.
-   * </p>
+   *
    * @public
    */
   S3BucketPrefix?: string | undefined;
 
   /**
-   * <p>
    * The frequency at which data exports are generated.
-   * </p>
+   *
    * @public
    */
   Schedule?: Schedule | undefined;
 
   /**
-   * <p>
    * The file format of the exported data.
-   * </p>
+   *
    * @public
    */
   OutputFormat?: OutputFormat | undefined;
 
   /**
-   * <p>
    * The timestamp when the data export configuration was created.
-   * </p>
+   *
    * @public
    */
   CreateTime?: Date | undefined;
 
   /**
-   * <p>
    * The status of the most recent export delivery.
-   * </p>
+   *
    * @public
    */
   LatestDeliveryStatus?: CapacityManagerDataExportStatus | undefined;
 
   /**
-   * <p>
    * A message describing the status of the most recent export delivery, including any error details if the delivery failed.
-   * </p>
+   *
    * @public
    */
   LatestDeliveryStatusMessage?: string | undefined;
 
   /**
-   * <p>
    * The S3 URI of the most recently delivered export file.
-   * </p>
+   *
    * @public
    */
   LatestDeliveryS3LocationUri?: string | undefined;
 
   /**
-   * <p>
    * The timestamp when the most recent export was delivered to S3.
-   * </p>
+   *
    * @public
    */
   LatestDeliveryTime?: Date | undefined;
 
   /**
-   * <p>
    * The tags associated with the data export configuration.
-   * </p>
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -1289,17 +1305,15 @@ export interface CapacityManagerDataExportResponse {
  */
 export interface DescribeCapacityManagerDataExportsResult {
   /**
-   * <p>
    * Information about the data export configurations, including export settings, delivery status, and recent activity.
-   * </p>
+   *
    * @public
    */
   CapacityManagerDataExports?: CapacityManagerDataExportResponse[] | undefined;
 
   /**
-   * <p>
    * The token to use to retrieve the next page of results. This value is null when there are no more results to return.
-   * </p>
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1310,152 +1324,149 @@ export interface DescribeCapacityManagerDataExportsResult {
  */
 export interface DescribeCapacityReservationBillingRequestsRequest {
   /**
-   * <p>The ID of the Capacity Reservation.</p>
+   * The ID of the Capacity Reservation.
+   *
    * @public
    */
   CapacityReservationIds?: string[] | undefined;
 
   /**
-   * <p>Specify one of the following:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>odcr-owner</code> - If you are the Capacity Reservation owner, specify
-   * 					this value to view requests that you have initiated. Not supported with the
-   * 						<code>requested-by</code> filter.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>unused-reservation-billing-owner</code> - If you are the consumer
-   * 					account, specify this value to view requests that have been sent to you. Not
-   * 					supported with the <code>unused-reservation-billing-owner</code> filter.</p>
-   *             </li>
-   *          </ul>
+   * Specify one of the following:
+   *
+   * - `odcr-owner` - If you are the Capacity Reservation owner, specify this value to view requests that you have initiated. Not supported
+   *   with the `requested-by` filter.
+   * - `unused-reservation-billing-owner` - If you are the consumer account, specify this value to view requests that have been sent to you.
+   *   Not supported with the `unused-reservation-billing-owner` filter.
+   *
    * @public
    */
   Role: CallerRole | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>status</code> - The state of the request (<code>pending</code> |
-   * 						<code>accepted</code> | <code>rejected</code> | <code>cancelled</code> |
-   * 						<code>revoked</code> | <code>expired</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>requested-by</code> - The account ID of the Capacity Reservation owner
-   * 					that initiated the request. Not supported if you specify
-   * 						<code>requested-by</code> for <b>Role</b>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>unused-reservation-billing-owner</code> - The ID of the consumer account
-   * 					to which the request was sent. Not supported if you specify
-   * 						<code>unused-reservation-billing-owner</code> for <b>Role</b>.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `status` - The state of the request (`pending` | `accepted` | `rejected` | `cancelled` | `revoked` | `expired`).
+   * - `requested-by` - The account ID of the Capacity Reservation owner that initiated the request. Not supported if you specify
+   *   `requested-by` for **Role**.
+   * - `unused-reservation-billing-owner` - The ID of the consumer account to which the request was sent. Not supported if you specify
+   *   `unused-reservation-billing-owner` for **Role**.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Information about a Capacity Reservation.</p>
+ * Information about a Capacity Reservation.
+ *
  * @public
  */
 export interface CapacityReservationInfo {
   /**
-   * <p>The instance type for the Capacity Reservation.</p>
+   * The instance type for the Capacity Reservation.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The Availability Zone for the Capacity Reservation.</p>
+   * The Availability Zone for the Capacity Reservation.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The tenancy of the Capacity Reservation.</p>
+   * The tenancy of the Capacity Reservation.
+   *
    * @public
    */
   Tenancy?: CapacityReservationTenancy | undefined;
 
   /**
-   * <p>The ID of the Availability Zone.</p>
+   * The ID of the Availability Zone.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 }
 
 /**
- * <p>Information about a request to assign billing of the unused capacity of a Capacity
- * 			Reservation.</p>
+ * Information about a request to assign billing of the unused capacity of a Capacity Reservation.
+ *
  * @public
  */
 export interface CapacityReservationBillingRequest {
   /**
-   * <p>The ID of the Capacity Reservation.</p>
+   * The ID of the Capacity Reservation.
+   *
    * @public
    */
   CapacityReservationId?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that initiated the request.</p>
+   * The ID of the Amazon Web Services account that initiated the request.
+   *
    * @public
    */
   RequestedBy?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account to which the request was sent.</p>
+   * The ID of the Amazon Web Services account to which the request was sent.
+   *
    * @public
    */
   UnusedReservationBillingOwnerId?: string | undefined;
 
   /**
-   * <p>The date and time, in UTC time format, at which the request was initiated.</p>
+   * The date and time, in UTC time format, at which the request was initiated.
+   *
    * @public
    */
   LastUpdateTime?: Date | undefined;
 
   /**
-   * <p>The status of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/view-billing-transfers.html"> View billing assignment
-   * 				requests for a shared Amazon EC2 Capacity Reservation</a>.</p>
+   * The status of the request. For more information, see [View billing assignment requests for a shared Amazon EC2 Capacity
+   * Reservation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/view-billing-transfers.html).
+   *
    * @public
    */
   Status?: CapacityReservationBillingRequestStatus | undefined;
 
   /**
-   * <p>Information about the status.</p>
+   * Information about the status.
+   *
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>Information about the Capacity Reservation.</p>
+   * Information about the Capacity Reservation.
+   *
    * @public
    */
   CapacityReservationInfo?: CapacityReservationInfo | undefined;
@@ -1466,13 +1477,15 @@ export interface CapacityReservationBillingRequest {
  */
 export interface DescribeCapacityReservationBillingRequestsResult {
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Information about the request.</p>
+   * Information about the request.
+   *
    * @public
    */
   CapacityReservationBillingRequests?: CapacityReservationBillingRequest[] | undefined;
@@ -1483,32 +1496,39 @@ export interface DescribeCapacityReservationBillingRequestsResult {
  */
 export interface DescribeCapacityReservationCancellationQuotesRequest {
   /**
-   * <p>The IDs of the cancellation quotes to describe.</p>
+   * The IDs of the cancellation quotes to describe.
+   *
    * @public
    */
   CapacityReservationCancellationQuoteIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>One or more filters. Filter names and values are case-sensitive.</p>
+   * One or more filters. Filter names and values are case-sensitive.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
@@ -1519,13 +1539,15 @@ export interface DescribeCapacityReservationCancellationQuotesRequest {
  */
 export interface DescribeCapacityReservationCancellationQuotesResult {
   /**
-   * <p>Information about the Capacity Reservation cancellation quotes.</p>
+   * Information about the Capacity Reservation cancellation quotes.
+   *
    * @public
    */
   CapacityReservationCancellationQuotes?: CapacityReservationCancellationQuote[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1536,32 +1558,39 @@ export interface DescribeCapacityReservationCancellationQuotesResult {
  */
 export interface DescribeCapacityReservationDateChangeQuotesRequest {
   /**
-   * <p>The IDs of the date change quotes to describe.</p>
+   * The IDs of the date change quotes to describe.
+   *
    * @public
    */
   CapacityReservationModificationQuoteIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>One or more filters. Filter names and values are case-sensitive.</p>
+   * One or more filters. Filter names and values are case-sensitive.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
@@ -1572,13 +1601,15 @@ export interface DescribeCapacityReservationDateChangeQuotesRequest {
  */
 export interface DescribeCapacityReservationDateChangeQuotesResult {
   /**
-   * <p>Information about the Capacity Reservation date change quotes.</p>
+   * Information about the Capacity Reservation date change quotes.
+   *
    * @public
    */
   CapacityReservationModificationQuotes?: CapacityReservationModificationQuote[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1589,230 +1620,187 @@ export interface DescribeCapacityReservationDateChangeQuotesResult {
  */
 export interface DescribeCapacityReservationFleetsRequest {
   /**
-   * <p>The IDs of the Capacity Reservation Fleets to describe.</p>
+   * The IDs of the Capacity Reservation Fleets to describe.
+   *
    * @public
    */
   CapacityReservationFleetIds?: string[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the Fleet (<code>submitted</code> |
-   * 						<code>modifying</code> | <code>active</code> |
-   * 						<code>partially_fulfilled</code> | <code>expiring</code> |
-   * 						<code>expired</code> | <code>cancelling</code> | <code>cancelled</code> |
-   * 						<code>failed</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-match-criteria</code> - The instance matching criteria for the
-   * 					Fleet. Only <code>open</code> is supported.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tenancy</code> - The tenancy of the Fleet (<code>default</code> |
-   * 						<code>dedicated</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>allocation-strategy</code> - The allocation strategy used by the Fleet.
-   * 					Only <code>prioritized</code> is supported.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `state` - The state of the Fleet (`submitted` | `modifying` | `active` | `partially_fulfilled` | `expiring` | `expired` |
+   *   `cancelling` | `cancelled` | `failed`).
+   * - `instance-match-criteria` - The instance matching criteria for the Fleet. Only `open` is supported.
+   * - `tenancy` - The tenancy of the Fleet (`default` | `dedicated`).
+   * - `allocation-strategy` - The allocation strategy used by the Fleet. Only `prioritized` is supported.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Information about a Capacity Reservation Fleet.</p>
+ * Information about a Capacity Reservation Fleet.
+ *
  * @public
  */
 export interface CapacityReservationFleet {
   /**
-   * <p>The ID of the Capacity Reservation Fleet.</p>
+   * The ID of the Capacity Reservation Fleet.
+   *
    * @public
    */
   CapacityReservationFleetId?: string | undefined;
 
   /**
-   * <p>The ARN of the Capacity Reservation Fleet.</p>
+   * The ARN of the Capacity Reservation Fleet.
+   *
    * @public
    */
   CapacityReservationFleetArn?: string | undefined;
 
   /**
-   * <p>The state of the Capacity Reservation Fleet. Possible states include:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>submitted</code> - The Capacity Reservation Fleet request has been
-   * 					submitted and Amazon Elastic Compute Cloud is preparing to create the Capacity
-   * 					Reservations.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>modifying</code> - The Capacity Reservation Fleet is being modified. The
-   * 					Fleet remains in this state until the modification is complete.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>active</code> - The Capacity Reservation Fleet has fulfilled its total
-   * 					target capacity and it is attempting to maintain this capacity. The Fleet
-   * 					remains in this state until it is modified or deleted.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>partially_fulfilled</code> - The Capacity Reservation Fleet has
-   * 					partially fulfilled its total target capacity. There is insufficient Amazon EC2 to fulfill the total target capacity. The Fleet is attempting to
-   * 					asynchronously fulfill its total target capacity.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>expiring</code> - The Capacity Reservation Fleet has reach its end date
-   * 					and it is in the process of expiring. One or more of its Capacity reservations
-   * 					might still be active.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>expired</code> - The Capacity Reservation Fleet has reach its end date.
-   * 					The Fleet and its Capacity Reservations are expired. The Fleet can't create new
-   * 					Capacity Reservations.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>cancelling</code> - The Capacity Reservation Fleet is in the process of
-   * 					being cancelled. One or more of its Capacity reservations might still be
-   * 					active.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>cancelled</code> - The Capacity Reservation Fleet has been manually
-   * 					cancelled. The Fleet and its Capacity Reservations are cancelled and the Fleet
-   * 					can't create new Capacity Reservations.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>failed</code> - The Capacity Reservation Fleet failed to reserve
-   * 					capacity for the specified instance types.</p>
-   *             </li>
-   *          </ul>
+   * The state of the Capacity Reservation Fleet. Possible states include:
+   *
+   * - `submitted` - The Capacity Reservation Fleet request has been submitted and Amazon Elastic Compute Cloud is preparing to create the
+   *   Capacity Reservations.
+   * - `modifying` - The Capacity Reservation Fleet is being modified. The Fleet remains in this state until the modification is complete.
+   * - `active` - The Capacity Reservation Fleet has fulfilled its total target capacity and it is attempting to maintain this capacity. The
+   *   Fleet remains in this state until it is modified or deleted.
+   * - `partially_fulfilled` - The Capacity Reservation Fleet has partially fulfilled its total target capacity. There is insufficient
+   *   Amazon EC2 to fulfill the total target capacity. The Fleet is attempting to asynchronously fulfill its total target capacity.
+   * - `expiring` - The Capacity Reservation Fleet has reach its end date and it is in the process of expiring. One or more of its Capacity
+   *   reservations might still be active.
+   * - `expired` - The Capacity Reservation Fleet has reach its end date. The Fleet and its Capacity Reservations are expired. The Fleet
+   *   can't create new Capacity Reservations.
+   * - `cancelling` - The Capacity Reservation Fleet is in the process of being cancelled. One or more of its Capacity reservations might
+   *   still be active.
+   * - `cancelled` - The Capacity Reservation Fleet has been manually cancelled. The Fleet and its Capacity Reservations are cancelled and
+   *   the Fleet can't create new Capacity Reservations.
+   * - `failed` - The Capacity Reservation Fleet failed to reserve capacity for the specified instance types.
+   *
    * @public
    */
   State?: CapacityReservationFleetState | undefined;
 
   /**
-   * <p>The total number of capacity units for which the Capacity Reservation Fleet reserves
-   * 			capacity. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity">Total target
-   * 				capacity</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * The total number of capacity units for which the Capacity Reservation Fleet reserves capacity. For more information, see [Total target
+   * capacity](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity) in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   TotalTargetCapacity?: number | undefined;
 
   /**
-   * <p>The capacity units that have been fulfilled.</p>
+   * The capacity units that have been fulfilled.
+   *
    * @public
    */
   TotalFulfilledCapacity?: number | undefined;
 
   /**
-   * <p>The tenancy of the Capacity Reservation Fleet. Tenancies include:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>default</code> - The Capacity Reservation Fleet is created on hardware
-   * 					that is shared with other Amazon Web Services accounts.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dedicated</code> - The Capacity Reservation Fleet is created on
-   * 					single-tenant hardware that is dedicated to a single Amazon Web Services account.</p>
-   *             </li>
-   *          </ul>
+   * The tenancy of the Capacity Reservation Fleet. Tenancies include:
+   *
+   * - `default` - The Capacity Reservation Fleet is created on hardware that is shared with other Amazon Web Services accounts.
+   * - `dedicated` - The Capacity Reservation Fleet is created on single-tenant hardware that is dedicated to a single Amazon Web Services
+   *   account.
+   *
    * @public
    */
   Tenancy?: FleetCapacityReservationTenancy | undefined;
 
   /**
-   * <p>The date and time at which the Capacity Reservation Fleet expires.</p>
+   * The date and time at which the Capacity Reservation Fleet expires.
+   *
    * @public
    */
   EndDate?: Date | undefined;
 
   /**
-   * <p>The date and time at which the Capacity Reservation Fleet was created.</p>
+   * The date and time at which the Capacity Reservation Fleet was created.
+   *
    * @public
    */
   CreateTime?: Date | undefined;
 
   /**
-   * <p>Indicates the type of instance launches that the Capacity Reservation Fleet accepts.
-   * 			All Capacity Reservations in the Fleet inherit this instance matching criteria.</p>
-   *          <p>Currently, Capacity Reservation Fleets support <code>open</code> instance matching
-   * 			criteria only. This means that instances that have matching attributes (instance type,
-   * 			platform, and Availability Zone) run in the Capacity Reservations automatically.
-   * 			Instances do not need to explicitly target a Capacity Reservation Fleet to use its
-   * 			reserved capacity.</p>
+   * Indicates the type of instance launches that the Capacity Reservation Fleet accepts. All Capacity Reservations in the Fleet inherit
+   * this instance matching criteria.
+   *
+   * Currently, Capacity Reservation Fleets support `open` instance matching criteria only. This means that instances that have matching
+   * attributes (instance type, platform, and Availability Zone) run in the Capacity Reservations automatically. Instances do not need to
+   * explicitly target a Capacity Reservation Fleet to use its reserved capacity.
+   *
    * @public
    */
   InstanceMatchCriteria?: FleetInstanceMatchCriteria | undefined;
 
   /**
-   * <p>The strategy used by the Capacity Reservation Fleet to determine which of the
-   * 			specified instance types to use. For more information, see For more information, see
-   * 				<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#allocation-strategy">Allocation
-   * 				strategy</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * The strategy used by the Capacity Reservation Fleet to determine which of the specified instance types to use. For more information,
+   * see For more information, see [Allocation
+   * strategy](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#allocation-strategy) in the *Amazon EC2 User
+   * Guide*.
+   *
    * @public
    */
   AllocationStrategy?: string | undefined;
 
   /**
-   * <p>Information about the instance types for which to reserve the capacity.</p>
+   * Information about the instance types for which to reserve the capacity.
+   *
    * @public
    */
   InstanceTypeSpecifications?: FleetCapacityReservation[] | undefined;
 
   /**
-   * <p>Reserved for internal use.</p>
+   * Reserved for internal use.
+   *
    * @public
    */
   InstanceRequirements?: InstanceRequirementsRequest | undefined;
 
   /**
-   * <p>Reserved for internal use.</p>
+   * Reserved for internal use.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>Reserved for internal use.</p>
+   * Reserved for internal use.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The tags assigned to the Capacity Reservation Fleet.</p>
+   * The tags assigned to the Capacity Reservation Fleet.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -1823,13 +1811,15 @@ export interface CapacityReservationFleet {
  */
 export interface DescribeCapacityReservationFleetsResult {
   /**
-   * <p>Information about the Capacity Reservation Fleets.</p>
+   * Information about the Capacity Reservation Fleets.
+   *
    * @public
    */
   CapacityReservationFleets?: CapacityReservationFleet[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1840,169 +1830,77 @@ export interface DescribeCapacityReservationFleetsResult {
  */
 export interface DescribeCapacityReservationsRequest {
   /**
-   * <p>The ID of the Capacity Reservation.</p>
+   * The ID of the Capacity Reservation.
+   *
    * @public
    */
   CapacityReservationIds?: string[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The type of instance for which the Capacity
-   * 					Reservation reserves capacity.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the
-   * 					Capacity Reservation.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-platform</code> - The type of operating system for which the
-   * 					Capacity Reservation reserves capacity.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone of the Capacity
-   * 					Reservation.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tenancy</code> - Indicates the tenancy of the Capacity Reservation. A
-   * 					Capacity Reservation can have one of the following tenancy settings:</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <code>default</code> - The Capacity Reservation is created on hardware
-   * 							that is shared with other Amazon Web Services accounts.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>dedicated</code> - The Capacity Reservation is created on
-   * 							single-tenant hardware that is dedicated to a single Amazon Web Services account.</p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>outpost-arn</code> - The Amazon Resource Name (ARN) of the Outpost on
-   * 					which the Capacity Reservation was created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The current state of the Capacity Reservation. A Capacity
-   * 					Reservation can be in one of the following states:</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <code>active</code>- The Capacity Reservation is active and the
-   * 							capacity is available for your use.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>expired</code> - The Capacity Reservation expired automatically
-   * 							at the date and time specified in your request. The reserved capacity is
-   * 							no longer available for your use.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>cancelled</code> - The Capacity Reservation was cancelled. The
-   * 							reserved capacity is no longer available for your use.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>pending</code> - The Capacity Reservation request was successful
-   * 							but the capacity provisioning is still pending.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>failed</code> - The Capacity Reservation request has failed. A
-   * 							request might fail due to invalid request parameters, capacity
-   * 							constraints, or instance limit constraints. Failed requests are retained
-   * 							for 60 minutes.</p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>start-date</code> - The date and time at which the Capacity Reservation
-   * 					was started.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>end-date</code> - The date and time at which the Capacity Reservation
-   * 					expires. When a Capacity Reservation expires, the reserved capacity is released
-   * 					and you can no longer launch instances into it. The Capacity Reservation's state
-   * 					changes to expired when it reaches its end date and time.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>end-date-type</code> - Indicates the way in which the Capacity
-   * 					Reservation ends. A Capacity Reservation can have one of the following end
-   * 					types:</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <code>unlimited</code> - The Capacity Reservation remains active until
-   * 							you explicitly cancel it.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>limited</code> - The Capacity Reservation expires automatically
-   * 							at a specified date and time.</p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-match-criteria</code> - Indicates the type of instance launches
-   * 					that the Capacity Reservation accepts. The options include:</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <code>open</code> - The Capacity Reservation accepts all instances
-   * 							that have matching attributes (instance type, platform, and Availability
-   * 							Zone). Instances that have matching attributes launch into the Capacity
-   * 							Reservation automatically without specifying any additional
-   * 							parameters.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>targeted</code> - The Capacity Reservation only accepts
-   * 							instances that have matching attributes (instance type, platform, and
-   * 							Availability Zone), and explicitly target the Capacity Reservation. This
-   * 							ensures that only permitted instances can use the reserved
-   * 							capacity.</p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>placement-group-arn</code> - The ARN of the cluster placement group in
-   * 					which the Capacity Reservation was created.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `instance-type` - The type of instance for which the Capacity Reservation reserves capacity.
+   * - `owner-id` - The ID of the Amazon Web Services account that owns the Capacity Reservation.
+   * - `instance-platform` - The type of operating system for which the Capacity Reservation reserves capacity.
+   * - `availability-zone` - The Availability Zone of the Capacity Reservation.
+   * - `tenancy` - Indicates the tenancy of the Capacity Reservation. A Capacity Reservation can have one of the following tenancy settings:
+   *
+   *   - `default` - The Capacity Reservation is created on hardware that is shared with other Amazon Web Services accounts.
+   *   - `dedicated` - The Capacity Reservation is created on single-tenant hardware that is dedicated to a single Amazon Web Services
+   *     account.
+   * - `outpost-arn` - The Amazon Resource Name (ARN) of the Outpost on which the Capacity Reservation was created.
+   * - `state` - The current state of the Capacity Reservation. A Capacity Reservation can be in one of the following states:
+   *
+   *   - `active`- The Capacity Reservation is active and the capacity is available for your use.
+   *   - `expired` - The Capacity Reservation expired automatically at the date and time specified in your request. The reserved capacity is
+   *     no longer available for your use.
+   *   - `cancelled` - The Capacity Reservation was cancelled. The reserved capacity is no longer available for your use.
+   *   - `pending` - The Capacity Reservation request was successful but the capacity provisioning is still pending.
+   *   - `failed` - The Capacity Reservation request has failed. A request might fail due to invalid request parameters, capacity
+   *     constraints, or instance limit constraints. Failed requests are retained for 60 minutes.
+   * - `start-date` - The date and time at which the Capacity Reservation was started.
+   * - `end-date` - The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity
+   *   is released and you can no longer launch instances into it. The Capacity Reservation's state changes to expired when it reaches its
+   *   end date and time.
+   * - `end-date-type` - Indicates the way in which the Capacity Reservation ends. A Capacity Reservation can have one of the following end
+   *   types:
+   *
+   *   - `unlimited` - The Capacity Reservation remains active until you explicitly cancel it.
+   *   - `limited` - The Capacity Reservation expires automatically at a specified date and time.
+   * - `instance-match-criteria` - Indicates the type of instance launches that the Capacity Reservation accepts. The options include:
+   *
+   *   - `open` - The Capacity Reservation accepts all instances that have matching attributes (instance type, platform, and Availability
+   *     Zone). Instances that have matching attributes launch into the Capacity Reservation automatically without specifying any additional
+   *     parameters.
+   *   - `targeted` - The Capacity Reservation only accepts instances that have matching attributes (instance type, platform, and
+   *     Availability Zone), and explicitly target the Capacity Reservation. This ensures that only permitted instances can use the reserved
+   *     capacity.
+   * - `placement-group-arn` - The ARN of the cluster placement group in which the Capacity Reservation was created.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2013,13 +1911,15 @@ export interface DescribeCapacityReservationsRequest {
  */
 export interface DescribeCapacityReservationsResult {
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Information about the Capacity Reservations.</p>
+   * Information about the Capacity Reservations.
+   *
    * @public
    */
   CapacityReservations?: CapacityReservation[] | undefined;
@@ -2030,127 +1930,123 @@ export interface DescribeCapacityReservationsResult {
  */
 export interface DescribeCapacityReservationTopologyRequest {
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   *          <p>You can't specify this parameter and the Capacity Reservation IDs parameter in the
-   *             same request.</p>
-   *          <p>Default: <code>10</code>
-   *          </p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
+   * You can't specify this parameter and the Capacity Reservation IDs parameter in the same request.
+   *
+   * Default: `10`
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The Capacity Reservation IDs.</p>
-   *          <p>Default: Describes all your Capacity Reservations.</p>
-   *          <p>Constraints: Maximum 10 explicitly specified Capacity Reservation IDs.</p>
+   * The Capacity Reservation IDs.
+   *
+   * Default: Describes all your Capacity Reservations.
+   *
+   * Constraints: Maximum 10 explicitly specified Capacity Reservation IDs.
+   *
    * @public
    */
   CapacityReservationIds?: string[] | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The name of the Availability Zone (for
-   *                     example, <code>us-west-2a</code>) or Local Zone (for example,
-   *                         <code>us-west-2-lax-1b</code>) that the Capacity Reservation is in.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type (for example,
-   *                         <code>p4d.24xlarge</code>) or instance family (for example,
-   *                         <code>p4d*</code>). You can use the <code>*</code> wildcard to match zero or
-   *                     more characters, or the <code>?</code> wildcard to match zero or one
-   *                     character.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `availability-zone` - The name of the Availability Zone (for example, `us-west-2a`) or Local Zone (for example, `us-west-2-lax-1b`)
+   *   that the Capacity Reservation is in.
+   * - `instance-type` - The instance type (for example, `p4d.24xlarge`) or instance family (for example, `p4d*`). You can use the `*`
+   *   wildcard to match zero or more characters, or the `?` wildcard to match zero or one character.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 }
 
 /**
- * <p>Information about the Capacity Reservation topology.</p>
+ * Information about the Capacity Reservation topology.
+ *
  * @public
  */
 export interface CapacityReservationTopology {
   /**
-   * <p>The ID of the Capacity Reservation.</p>
+   * The ID of the Capacity Reservation.
+   *
    * @public
    */
   CapacityReservationId?: string | undefined;
 
   /**
-   * <p>The ID of the Capacity Block. This parameter is only supported for UltraServer
-   *             instances and identifies instances within the UltraServer domain.</p>
+   * The ID of the Capacity Block. This parameter is only supported for UltraServer instances and identifies instances within the
+   * UltraServer domain.
+   *
    * @public
    */
   CapacityBlockId?: string | undefined;
 
   /**
-   * <p>The current state of the Capacity Reservation. For the list of possible states, see
-   *                 <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeCapacityReservations.html">DescribeCapacityReservations</a>.</p>
+   * The current state of the Capacity Reservation. For the list of possible states, see
+   * [DescribeCapacityReservations](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeCapacityReservations.html).
+   *
    * @public
    */
   State?: string | undefined;
 
   /**
-   * <p>The instance type.</p>
+   * The instance type.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The name of the placement group that the Capacity Reservation is in.</p>
+   * The name of the placement group that the Capacity Reservation is in.
+   *
    * @public
    */
   GroupName?: string | undefined;
 
   /**
-   * <p>The network nodes. The nodes are hashed based on your account. Capacity Reservations
-   *             from different accounts running under the same server will return a different hashed
-   *             list of strings.</p>
-   *          <p>The value is <code>null</code> or empty if:</p>
-   *          <ul>
-   *             <li>
-   *                <p>The instance type is not supported.</p>
-   *             </li>
-   *             <li>
-   *                <p>The Capacity Reservation is in a state other than <code>active</code> or
-   *                         <code>pending</code>.</p>
-   *             </li>
-   *          </ul>
+   * The network nodes. The nodes are hashed based on your account. Capacity Reservations from different accounts running under the same
+   * server will return a different hashed list of strings.
+   *
+   * The value is `null` or empty if:
+   *
+   * - The instance type is not supported.
+   * - The Capacity Reservation is in a state other than `active` or `pending`.
+   *
    * @public
    */
   NetworkNodes?: string[] | undefined;
 
   /**
-   * <p>The ID of the Availability Zone or Local Zone that the Capacity Reservation is
-   *             in.</p>
+   * The ID of the Availability Zone or Local Zone that the Capacity Reservation is in.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The name of the Availability Zone or Local Zone that the Capacity Reservation is
-   *             in.</p>
+   * The name of the Availability Zone or Local Zone that the Capacity Reservation is in.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
@@ -2161,14 +2057,15 @@ export interface CapacityReservationTopology {
  */
 export interface DescribeCapacityReservationTopologyResult {
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Information about the topology of each Capacity Reservation.</p>
+   * Information about the topology of each Capacity Reservation.
+   *
    * @public
    */
   CapacityReservations?: CapacityReservationTopology[] | undefined;
@@ -2179,62 +2076,48 @@ export interface DescribeCapacityReservationTopologyResult {
  */
 export interface DescribeCarrierGatewaysRequest {
   /**
-   * <p>One or more carrier gateway IDs.</p>
+   * One or more carrier gateway IDs.
+   *
    * @public
    */
   CarrierGatewayIds?: string[] | undefined;
 
   /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>carrier-gateway-id</code> - The ID of the carrier gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the carrier gateway (<code>pending</code> |
-   *                     <code>failed</code> | <code>available</code> | <code>deleting</code> | <code>deleted</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The Amazon Web Services account ID of the owner of the carrier gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpc-id</code> - The ID of the VPC associated with the carrier gateway.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `carrier-gateway-id` - The ID of the carrier gateway.
+   * - `state` - The state of the carrier gateway (`pending` | `failed` | `available` | `deleting` | `deleted`).
+   * - `owner-id` - The Amazon Web Services account ID of the owner of the carrier gateway.
+   * - `tag`:&lt;key&gt; - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value
+   *   as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify
+   *   `tag:Owner` for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   * - `vpc-id` - The ID of the VPC associated with the carrier gateway.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+   * The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned
+   * `nextToken` value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2245,13 +2128,15 @@ export interface DescribeCarrierGatewaysRequest {
  */
 export interface DescribeCarrierGatewaysResult {
   /**
-   * <p>Information about the carrier gateway.</p>
+   * Information about the carrier gateway.
+   *
    * @public
    */
   CarrierGateways?: CarrierGateway[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2262,92 +2147,87 @@ export interface DescribeCarrierGatewaysResult {
  */
 export interface DescribeClassicLinkInstancesRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The instance IDs. Must be instances linked to a VPC through ClassicLink.</p>
+   * The instance IDs. Must be instances linked to a VPC through ClassicLink.
+   *
    * @public
    */
   InstanceIds?: string[] | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>group-id</code> - The ID of a VPC security group that's associated with the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The ID of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpc-id</code> - The ID of the VPC to which the instance is linked.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `group-id` - The ID of a VPC security group that's associated with the instance.
+   * - `instance-id` - The ID of the instance.
+   * - `tag` - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the
+   *   filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+   *   the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   * - `vpc-id` - The ID of the VPC to which the instance is linked.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   *          <p>Constraint: If the value is greater than 1000, we return only 1000 items.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
+   * Constraint: If the value is greater than 1000, we return only 1000 items.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <note>
- *             <p>Deprecated.</p>
- *          </note>
- *          <p>Describes a linked EC2-Classic instance.</p>
+ * > **Note:** Deprecated.
+ *
+ * Describes a linked EC2-Classic instance.
+ *
  * @public
  */
 export interface ClassicLinkInstance {
   /**
-   * <p>The security groups.</p>
+   * The security groups.
+   *
    * @public
    */
   Groups?: GroupIdentifier[] | undefined;
 
   /**
-   * <p>The ID of the instance.</p>
+   * The ID of the instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>Any tags assigned to the instance.</p>
+   * Any tags assigned to the instance.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The ID of the VPC.</p>
+   * The ID of the VPC.
+   *
    * @public
    */
   VpcId?: string | undefined;
@@ -2358,13 +2238,15 @@ export interface ClassicLinkInstance {
  */
 export interface DescribeClassicLinkInstancesResult {
   /**
-   * <p>Information about one or more linked EC2-Classic instances.</p>
+   * Information about one or more linked EC2-Classic instances.
+   *
    * @public
    */
   Instances?: ClassicLinkInstance[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2375,88 +2257,91 @@ export interface DescribeClassicLinkInstancesResult {
  */
 export interface DescribeClientVpnAuthorizationRulesRequest {
   /**
-   * <p>The ID of the Client VPN endpoint.</p>
+   * The ID of the Client VPN endpoint.
+   *
    * @public
    */
   ClientVpnEndpointId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The token to retrieve the next page of results.</p>
+   * The token to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>One or more filters. Filter names and values are case-sensitive.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>description</code> - The description of the authorization rule.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>destination-cidr</code> - The CIDR of the network to which the authorization rule
-   *                     applies.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>group-id</code> - The ID of the Active Directory group to which the authorization rule grants access.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters. Filter names and values are case-sensitive.
+   *
+   * - `description` - The description of the authorization rule.
+   * - `destination-cidr` - The CIDR of the network to which the authorization rule applies.
+   * - `group-id` - The ID of the Active Directory group to which the authorization rule grants access.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the nextToken value.</p>
+   * The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request
+   * with the nextToken value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Information about an authorization rule.</p>
+ * Information about an authorization rule.
+ *
  * @public
  */
 export interface AuthorizationRule {
   /**
-   * <p>The ID of the Client VPN endpoint with which the authorization rule is associated.</p>
+   * The ID of the Client VPN endpoint with which the authorization rule is associated.
+   *
    * @public
    */
   ClientVpnEndpointId?: string | undefined;
 
   /**
-   * <p>A brief description of the authorization rule.</p>
+   * A brief description of the authorization rule.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The ID of the Active Directory group to which the authorization rule grants access.</p>
+   * The ID of the Active Directory group to which the authorization rule grants access.
+   *
    * @public
    */
   GroupId?: string | undefined;
 
   /**
-   * <p>Indicates whether the authorization rule grants access to all clients.</p>
+   * Indicates whether the authorization rule grants access to all clients.
+   *
    * @public
    */
   AccessAll?: boolean | undefined;
 
   /**
-   * <p>The IPv4 address range, in CIDR notation, of the network to which the authorization rule applies.</p>
+   * The IPv4 address range, in CIDR notation, of the network to which the authorization rule applies.
+   *
    * @public
    */
   DestinationCidr?: string | undefined;
 
   /**
-   * <p>The current state of the authorization rule.</p>
+   * The current state of the authorization rule.
+   *
    * @public
    */
   Status?: ClientVpnAuthorizationRuleStatus | undefined;
@@ -2467,13 +2352,15 @@ export interface AuthorizationRule {
  */
 export interface DescribeClientVpnAuthorizationRulesResult {
   /**
-   * <p>Information about the authorization rules.</p>
+   * Information about the authorization rules.
+   *
    * @public
    */
   AuthorizationRules?: AuthorizationRule[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2484,164 +2371,183 @@ export interface DescribeClientVpnAuthorizationRulesResult {
  */
 export interface DescribeClientVpnConnectionsRequest {
   /**
-   * <p>The ID of the Client VPN endpoint.</p>
+   * The ID of the Client VPN endpoint.
+   *
    * @public
    */
   ClientVpnEndpointId: string | undefined;
 
   /**
-   * <p>One or more filters. Filter names and values are case-sensitive.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>connection-id</code> - The ID of the connection.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>username</code> - For Active Directory client authentication, the user name of the
-   *                     client who established the client connection.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters. Filter names and values are case-sensitive.
+   *
+   * - `connection-id` - The ID of the connection.
+   * - `username` - For Active Directory client authentication, the user name of the client who established the client connection.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The token to retrieve the next page of results.</p>
+   * The token to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the nextToken value.</p>
+   * The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request
+   * with the nextToken value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes the status of a client connection.</p>
+ * Describes the status of a client connection.
+ *
  * @public
  */
 export interface ClientVpnConnectionStatus {
   /**
-   * <p>The state of the client connection.</p>
+   * The state of the client connection.
+   *
    * @public
    */
   Code?: ClientVpnConnectionStatusCode | undefined;
 
   /**
-   * <p>A message about the status of the client connection, if applicable.</p>
+   * A message about the status of the client connection, if applicable.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>Describes a client connection.</p>
+ * Describes a client connection.
+ *
  * @public
  */
 export interface ClientVpnConnection {
   /**
-   * <p>The ID of the Client VPN endpoint to which the client is connected.</p>
+   * The ID of the Client VPN endpoint to which the client is connected.
+   *
    * @public
    */
   ClientVpnEndpointId?: string | undefined;
 
   /**
-   * <p>The current date and time.</p>
+   * The current date and time.
+   *
    * @public
    */
   Timestamp?: string | undefined;
 
   /**
-   * <p>The ID of the client connection.</p>
+   * The ID of the client connection.
+   *
    * @public
    */
   ConnectionId?: string | undefined;
 
   /**
-   * <p>The username of the client who established the client connection. This information is only provided
-   * 			if Active Directory client authentication is used.</p>
+   * The username of the client who established the client connection. This information is only provided if Active Directory client
+   * authentication is used.
+   *
    * @public
    */
   Username?: string | undefined;
 
   /**
-   * <p>The date and time the client connection was established.</p>
+   * The date and time the client connection was established.
+   *
    * @public
    */
   ConnectionEstablishedTime?: string | undefined;
 
   /**
-   * <p>The number of bytes sent by the client.</p>
+   * The number of bytes sent by the client.
+   *
    * @public
    */
   IngressBytes?: string | undefined;
 
   /**
-   * <p>The number of bytes received by the client.</p>
+   * The number of bytes received by the client.
+   *
    * @public
    */
   EgressBytes?: string | undefined;
 
   /**
-   * <p>The number of packets sent by the client.</p>
+   * The number of packets sent by the client.
+   *
    * @public
    */
   IngressPackets?: string | undefined;
 
   /**
-   * <p>The number of packets received by the client.</p>
+   * The number of packets received by the client.
+   *
    * @public
    */
   EgressPackets?: string | undefined;
 
   /**
-   * <p>The IP address of the client.</p>
+   * The IP address of the client.
+   *
    * @public
    */
   ClientIp?: string | undefined;
 
   /**
-   * <p>The IPv6 address assigned to the client connection when using a dual-stack Client VPN endpoint. This field is only populated when the endpoint is configured for dual-stack addressing, and the client is using IPv6 for connectivity.</p>
+   * The IPv6 address assigned to the client connection when using a dual-stack Client VPN endpoint. This field is only populated when the
+   * endpoint is configured for dual-stack addressing, and the client is using IPv6 for connectivity.
+   *
    * @public
    */
   ClientIpv6Address?: string | undefined;
 
   /**
-   * <p>The common name associated with the client. This is either the name of the client certificate,
-   * 			or the Active Directory user name.</p>
+   * The common name associated with the client. This is either the name of the client certificate, or the Active Directory user name.
+   *
    * @public
    */
   CommonName?: string | undefined;
 
   /**
-   * <p>The current state of the client connection.</p>
+   * The current state of the client connection.
+   *
    * @public
    */
   Status?: ClientVpnConnectionStatus | undefined;
 
   /**
-   * <p>The date and time the client connection was terminated.</p>
+   * The date and time the client connection was terminated.
+   *
    * @public
    */
   ConnectionEndTime?: string | undefined;
 
   /**
-   * <p>The statuses returned by the client connect handler for posture compliance, if applicable.</p>
+   * The statuses returned by the client connect handler for posture compliance, if applicable.
+   *
    * @public
    */
   PostureComplianceStatuses?: string[] | undefined;
 
   /**
-   * <p>The date and time the authorization policy was last evaluated for the client connection, if applicable.</p>
+   * The date and time the authorization policy was last evaluated for the client connection, if applicable.
+   *
    * @public
    */
   AuthorizationPolicyLastEvaluatedTime?: string | undefined;
@@ -2652,13 +2558,15 @@ export interface ClientVpnConnection {
  */
 export interface DescribeClientVpnConnectionsResult {
   /**
-   * <p>Information about the active and terminated client connections.</p>
+   * Information about the active and terminated client connections.
+   *
    * @public
    */
   Connections?: ClientVpnConnection[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2669,411 +2577,456 @@ export interface DescribeClientVpnConnectionsResult {
  */
 export interface DescribeClientVpnEndpointsRequest {
   /**
-   * <p>The ID of the Client VPN endpoint.</p>
+   * The ID of the Client VPN endpoint.
+   *
    * @public
    */
   ClientVpnEndpointIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the nextToken value.</p>
+   * The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request
+   * with the nextToken value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token to retrieve the next page of results.</p>
+   * The token to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>One or more filters. Filter names and values are case-sensitive.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>endpoint-id</code> - The ID of the Client VPN endpoint.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transport-protocol</code> - The transport protocol (<code>tcp</code> |
-   *                     <code>udp</code>).</p>
-   *             </li>
-   *          </ul>
+   * One or more filters. Filter names and values are case-sensitive.
+   *
+   * - `endpoint-id` - The ID of the Client VPN endpoint.
+   * - `transport-protocol` - The transport protocol (`tcp` | `udp`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes a target network that is associated with a Client VPN endpoint. A target network is a subnet in a VPC.</p>
+ * Describes a target network that is associated with a Client VPN endpoint. A target network is a subnet in a VPC.
+ *
  * @public
  */
 export interface AssociatedTargetNetwork {
   /**
-   * <p>The ID of the subnet.</p>
+   * The ID of the subnet.
+   *
    * @public
    */
   NetworkId?: string | undefined;
 
   /**
-   * <p>The target network type.</p>
+   * The target network type.
+   *
    * @public
    */
   NetworkType?: AssociatedNetworkType | undefined;
 }
 
 /**
- * <p>Describes an Active Directory.</p>
+ * Describes an Active Directory.
+ *
  * @public
  */
 export interface DirectoryServiceAuthentication {
   /**
-   * <p>The ID of the Active Directory used for authentication.</p>
+   * The ID of the Active Directory used for authentication.
+   *
    * @public
    */
   DirectoryId?: string | undefined;
 }
 
 /**
- * <p>Describes the IAM SAML identity providers used for federated authentication.</p>
+ * Describes the IAM SAML identity providers used for federated authentication.
+ *
  * @public
  */
 export interface FederatedAuthentication {
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM SAML identity provider.</p>
+   * The Amazon Resource Name (ARN) of the IAM SAML identity provider.
+   *
    * @public
    */
   SamlProviderArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM SAML identity provider for the self-service portal.</p>
+   * The Amazon Resource Name (ARN) of the IAM SAML identity provider for the self-service portal.
+   *
    * @public
    */
   SelfServiceSamlProviderArn?: string | undefined;
 }
 
 /**
- * <p>Information about the client certificate used for authentication.</p>
+ * Information about the client certificate used for authentication.
+ *
  * @public
  */
 export interface CertificateAuthentication {
   /**
-   * <p>The ARN of the client certificate. </p>
+   * The ARN of the client certificate.
+   *
    * @public
    */
   ClientRootCertificateChain?: string | undefined;
 }
 
 /**
- * <p>Describes the authentication methods used by a Client VPN endpoint. For more information, see <a href="https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/client-authentication.html">Authentication</a>
- * 			in the <i>Client VPN Administrator Guide</i>.</p>
+ * Describes the authentication methods used by a Client VPN endpoint. For more information, see
+ * [Authentication](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/client-authentication.html) in the *Client VPN Administrator
+ * Guide*.
+ *
  * @public
  */
 export interface ClientVpnAuthentication {
   /**
-   * <p>The authentication type used.</p>
+   * The authentication type used.
+   *
    * @public
    */
   Type?: ClientVpnAuthenticationType | undefined;
 
   /**
-   * <p>Information about the Active Directory, if applicable.</p>
+   * Information about the Active Directory, if applicable.
+   *
    * @public
    */
   ActiveDirectory?: DirectoryServiceAuthentication | undefined;
 
   /**
-   * <p>Information about the authentication certificates, if applicable.</p>
+   * Information about the authentication certificates, if applicable.
+   *
    * @public
    */
   MutualAuthentication?: CertificateAuthentication | undefined;
 
   /**
-   * <p>Information about the IAM SAML identity provider, if applicable.</p>
+   * Information about the IAM SAML identity provider, if applicable.
+   *
    * @public
    */
   FederatedAuthentication?: FederatedAuthentication | undefined;
 }
 
 /**
- * <p>Describes the status of the Client VPN endpoint attribute.</p>
+ * Describes the status of the Client VPN endpoint attribute.
+ *
  * @public
  */
 export interface ClientVpnEndpointAttributeStatus {
   /**
-   * <p>The status code.</p>
+   * The status code.
+   *
    * @public
    */
   Code?: ClientVpnEndpointAttributeStatusCode | undefined;
 
   /**
-   * <p>The status message.</p>
+   * The status message.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>The options for managing connection authorization for new client connections.</p>
+ * The options for managing connection authorization for new client connections.
+ *
  * @public
  */
 export interface ClientConnectResponseOptions {
   /**
-   * <p>Indicates whether client connect options are enabled.</p>
+   * Indicates whether client connect options are enabled.
+   *
    * @public
    */
   Enabled?: boolean | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Lambda function used for connection authorization.</p>
+   * The Amazon Resource Name (ARN) of the Lambda function used for connection authorization.
+   *
    * @public
    */
   LambdaFunctionArn?: string | undefined;
 
   /**
-   * <p>The status of any updates to the client connect options.</p>
+   * The status of any updates to the client connect options.
+   *
    * @public
    */
   Status?: ClientVpnEndpointAttributeStatus | undefined;
 }
 
 /**
- * <p>Current state of options for customizable text banner that will be displayed on
- * 			Amazon Web Services provided clients when a VPN session is established.</p>
+ * Current state of options for customizable text banner that will be displayed on Amazon Web Services provided clients when a VPN session
+ * is established.
+ *
  * @public
  */
 export interface ClientLoginBannerResponseOptions {
   /**
-   * <p>Current state of text banner feature.</p>
-   *          <p>Valid values: <code>true | false</code>
-   *          </p>
+   * Current state of text banner feature.
+   *
+   * Valid values: `true | false`
+   *
    * @public
    */
   Enabled?: boolean | undefined;
 
   /**
-   * <p>Customizable text that will be displayed in a banner on Amazon Web Services provided
-   * 			clients when a VPN session is established. UTF-8 encoded
-   * 			characters only. Maximum of 1400 characters.</p>
+   * Customizable text that will be displayed in a banner on Amazon Web Services provided clients when a VPN session is established. UTF-8
+   * encoded characters only. Maximum of 1400 characters.
+   *
    * @public
    */
   BannerText?: string | undefined;
 }
 
 /**
- * <p>The current status of Client Route Enforcement. </p>
+ * The current status of Client Route Enforcement.
+ *
  * @public
  */
 export interface ClientRouteEnforcementResponseOptions {
   /**
-   * <p>Status of the client route enforcement feature, indicating whether Client Route Enforcement
-   * 			is <code>true</code> (enabled) or <code>false</code> (disabled).</p>
-   *          <p>Valid values: <code>true | false</code>
-   *          </p>
-   *          <p>Default value: <code>false</code>
-   *          </p>
+   * Status of the client route enforcement feature, indicating whether Client Route Enforcement is `true` (enabled) or `false` (disabled).
+   *
+   * Valid values: `true | false`
+   *
+   * Default value: `false`
+   *
    * @public
    */
   Enforced?: boolean | undefined;
 }
 
 /**
- * <p>Information about the client connection logging options for a Client VPN endpoint.</p>
+ * Information about the client connection logging options for a Client VPN endpoint.
+ *
  * @public
  */
 export interface ConnectionLogResponseOptions {
   /**
-   * <p>Indicates whether client connection logging is enabled for the Client VPN endpoint.</p>
+   * Indicates whether client connection logging is enabled for the Client VPN endpoint.
+   *
    * @public
    */
   Enabled?: boolean | undefined;
 
   /**
-   * <p>The name of the Amazon CloudWatch Logs log group to which connection logging data is published.</p>
+   * The name of the Amazon CloudWatch Logs log group to which connection logging data is published.
+   *
    * @public
    */
   CloudwatchLogGroup?: string | undefined;
 
   /**
-   * <p>The name of the Amazon CloudWatch Logs log stream to which connection logging data is published.</p>
+   * The name of the Amazon CloudWatch Logs log stream to which connection logging data is published.
+   *
    * @public
    */
   CloudwatchLogStream?: string | undefined;
 
   /**
-   * <p>Specifies whether the authorization policy evaluation context is included in the connection logs for the Client VPN endpoint.</p>
+   * Specifies whether the authorization policy evaluation context is included in the connection logs for the Client VPN endpoint.
+   *
    * @public
    */
   IncludeAuthorizationPolicyContext?: boolean | undefined;
 }
 
 /**
- * <p>Information about a device trust provider configured for a Client VPN endpoint.</p>
+ * Information about a device trust provider configured for a Client VPN endpoint.
+ *
  * @public
  */
 export interface ClientVpnTrustProvider {
   /**
-   * <p>The type of the device trust provider. Possible values include:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>crowdstrike</code> - CrowdStrike device trust provider.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>jamf</code> - Jamf device trust provider.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>jumpcloud</code> - JumpCloud device trust provider.</p>
-   *             </li>
-   *          </ul>
+   * The type of the device trust provider. Possible values include:
+   *
+   * - `crowdstrike` - CrowdStrike device trust provider.
+   * - `jamf` - Jamf device trust provider.
+   * - `jumpcloud` - JumpCloud device trust provider.
+   *
    * @public
    */
   TrustProviderType?: ClientVpnDeviceTrustProviderType | undefined;
 
   /**
-   * <p>The tenant ID associated with your device trust provider account.</p>
+   * The tenant ID associated with your device trust provider account.
+   *
    * @public
    */
   TenantId?: string | undefined;
 
   /**
-   * <p>The URL of the public signing key that is used to verify the identity token issued by the device trust provider.</p>
+   * The URL of the public signing key that is used to verify the identity token issued by the device trust provider.
+   *
    * @public
    */
   PublicSigningKeyUrl?: string | undefined;
 }
 
 /**
- * <p>Information about the device posture options for a Client VPN endpoint.</p>
+ * Information about the device posture options for a Client VPN endpoint.
+ *
  * @public
  */
 export interface DevicePostureResponseOptions {
   /**
-   * <p>The device trust providers configured for the Client VPN endpoint.</p>
+   * The device trust providers configured for the Client VPN endpoint.
+   *
    * @public
    */
   TrustProviders?: ClientVpnTrustProvider[] | undefined;
 }
 
 /**
- * <p>Describes the Transit Gateway configuration for a Client VPN endpoint.</p>
+ * Describes the Transit Gateway configuration for a Client VPN endpoint.
+ *
  * @public
  */
 export interface TransitGatewayConfigurationDescribeEndpointStructure {
   /**
-   * <p>The ID of the Transit Gateway.</p>
+   * The ID of the Transit Gateway.
+   *
    * @public
    */
   TransitGatewayId?: string | undefined;
 
   /**
-   * <p>The ID of the Transit Gateway attachment.</p>
+   * The ID of the Transit Gateway attachment.
+   *
    * @public
    */
   TransitGatewayAttachmentId?: string | undefined;
 
   /**
-   * <p>The Availability Zone names for the Transit Gateway association.</p>
+   * The Availability Zone names for the Transit Gateway association.
+   *
    * @public
    */
   AvailabilityZones?: string[] | undefined;
 
   /**
-   * <p>The Availability Zone IDs for the Transit Gateway association.</p>
+   * The Availability Zone IDs for the Transit Gateway association.
+   *
    * @public
    */
   AvailabilityZoneIds?: string[] | undefined;
 }
 
 /**
- * <p>Describes a Client VPN endpoint.</p>
+ * Describes a Client VPN endpoint.
+ *
  * @public
  */
 export interface ClientVpnEndpoint {
   /**
-   * <p>The ID of the Client VPN endpoint.</p>
+   * The ID of the Client VPN endpoint.
+   *
    * @public
    */
   ClientVpnEndpointId?: string | undefined;
 
   /**
-   * <p>A brief description of the endpoint.</p>
+   * A brief description of the endpoint.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The current state of the Client VPN endpoint.</p>
+   * The current state of the Client VPN endpoint.
+   *
    * @public
    */
   Status?: ClientVpnEndpointStatus | undefined;
 
   /**
-   * <p>The date and time the Client VPN endpoint was created.</p>
+   * The date and time the Client VPN endpoint was created.
+   *
    * @public
    */
   CreationTime?: string | undefined;
 
   /**
-   * <p>The date and time the Client VPN endpoint was deleted, if applicable.</p>
+   * The date and time the Client VPN endpoint was deleted, if applicable.
+   *
    * @public
    */
   DeletionTime?: string | undefined;
 
   /**
-   * <p>The DNS name to be used by clients when connecting to the Client VPN endpoint.</p>
+   * The DNS name to be used by clients when connecting to the Client VPN endpoint.
+   *
    * @public
    */
   DnsName?: string | undefined;
 
   /**
-   * <p>The IPv4 address range, in CIDR notation, from which client IP addresses are assigned.</p>
+   * The IPv4 address range, in CIDR notation, from which client IP addresses are assigned.
+   *
    * @public
    */
   ClientCidrBlock?: string | undefined;
 
   /**
-   * <p>Information about the DNS servers to be used for DNS resolution. </p>
+   * Information about the DNS servers to be used for DNS resolution.
+   *
    * @public
    */
   DnsServers?: string[] | undefined;
 
   /**
-   * <p>Indicates whether split-tunnel is enabled in the Client VPN endpoint.</p>
-   *          <p>For information about split-tunnel VPN endpoints, see <a href="https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/split-tunnel-vpn.html">Split-Tunnel Client VPN endpoint</a>
-   * 			in the <i>Client VPN Administrator Guide</i>.</p>
+   * Indicates whether split-tunnel is enabled in the Client VPN endpoint.
+   *
+   * For information about split-tunnel VPN endpoints, see [Split-Tunnel Client VPN
+   * endpoint](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/split-tunnel-vpn.html) in the *Client VPN Administrator Guide*.
+   *
    * @public
    */
   SplitTunnel?: boolean | undefined;
 
   /**
-   * <p>The protocol used by the VPN session.</p>
+   * The protocol used by the VPN session.
+   *
    * @public
    */
   VpnProtocol?: VpnProtocol | undefined;
 
   /**
-   * <p>The transport protocol used by the Client VPN endpoint.</p>
+   * The transport protocol used by the Client VPN endpoint.
+   *
    * @public
    */
   TransportProtocol?: TransportProtocol | undefined;
 
   /**
-   * <p>The port number for the  Client VPN endpoint.</p>
+   * The port number for the Client VPN endpoint.
+   *
    * @public
    */
   VpnPort?: number | undefined;
 
   /**
-   * <p>Information about the associated target networks. A target network is a subnet in a VPC.</p>
+   * Information about the associated target networks. A target network is a subnet in a VPC.
    *
    * @deprecated This property is deprecated. To view the target networks associated with a Client VPN endpoint, call DescribeClientVpnTargetNetworks and inspect the clientVpnTargetNetworks response element.
    * @public
@@ -3081,105 +3034,127 @@ export interface ClientVpnEndpoint {
   AssociatedTargetNetworks?: AssociatedTargetNetwork[] | undefined;
 
   /**
-   * <p>The ARN of the server certificate.</p>
+   * The ARN of the server certificate.
+   *
    * @public
    */
   ServerCertificateArn?: string | undefined;
 
   /**
-   * <p>Information about the authentication method used by the Client VPN endpoint.</p>
+   * Information about the authentication method used by the Client VPN endpoint.
+   *
    * @public
    */
   AuthenticationOptions?: ClientVpnAuthentication[] | undefined;
 
   /**
-   * <p>Information about the client connection logging options for the Client VPN endpoint.</p>
+   * Information about the client connection logging options for the Client VPN endpoint.
+   *
    * @public
    */
   ConnectionLogOptions?: ConnectionLogResponseOptions | undefined;
 
   /**
-   * <p>Any tags assigned to the Client VPN endpoint.</p>
+   * Any tags assigned to the Client VPN endpoint.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The IDs of the security groups for the target network.</p>
+   * The IDs of the security groups for the target network.
+   *
    * @public
    */
   SecurityGroupIds?: string[] | undefined;
 
   /**
-   * <p>The ID of the VPC.</p>
+   * The ID of the VPC.
+   *
    * @public
    */
   VpcId?: string | undefined;
 
   /**
-   * <p>The URL of the self-service portal.</p>
+   * The URL of the self-service portal.
+   *
    * @public
    */
   SelfServicePortalUrl?: string | undefined;
 
   /**
-   * <p>The options for managing connection authorization for new client connections.</p>
+   * The options for managing connection authorization for new client connections.
+   *
    * @public
    */
   ClientConnectOptions?: ClientConnectResponseOptions | undefined;
 
   /**
-   * <p>The maximum VPN session duration time in hours.</p>
-   *          <p>Valid values: <code>8 | 10 | 12 | 24</code>
-   *          </p>
-   *          <p>Default value: <code>24</code>
-   *          </p>
+   * The maximum VPN session duration time in hours.
+   *
+   * Valid values: `8 | 10 | 12 | 24`
+   *
+   * Default value: `24`
+   *
    * @public
    */
   SessionTimeoutHours?: number | undefined;
 
   /**
-   * <p>Options for enabling a customizable text banner that will be displayed on Amazon Web Services provided clients when a VPN session is
-   * 			established.</p>
+   * Options for enabling a customizable text banner that will be displayed on Amazon Web Services provided clients when a VPN session is
+   * established.
+   *
    * @public
    */
   ClientLoginBannerOptions?: ClientLoginBannerResponseOptions | undefined;
 
   /**
-   * <p>Client route enforcement is a feature of the Client VPN service that helps enforce administrator defined routes on devices connected through the VPN. T
-   * 		his feature helps improve your security posture by ensuring that network traffic originating from a connected client is not inadvertently sent outside the VPN tunnel.</p>
-   *          <p>Client route enforcement works by monitoring the route table of a connected device for routing policy changes to the VPN connection. If the feature detects any VPN routing policy modifications, it will automatically force an update to the route table,
-   * 			reverting it back to the expected route configurations.</p>
+   * Client route enforcement is a feature of the Client VPN service that helps enforce administrator defined routes on devices connected
+   * through the VPN. T his feature helps improve your security posture by ensuring that network traffic originating from a connected client
+   * is not inadvertently sent outside the VPN tunnel.
+   *
+   * Client route enforcement works by monitoring the route table of a connected device for routing policy changes to the VPN connection. If
+   * the feature detects any VPN routing policy modifications, it will automatically force an update to the route table, reverting it back
+   * to the expected route configurations.
+   *
    * @public
    */
   ClientRouteEnforcementOptions?: ClientRouteEnforcementResponseOptions | undefined;
 
   /**
-   * <p>Indicates whether the client VPN session is disconnected after the maximum <code>sessionTimeoutHours</code> is reached. If <code>true</code>, users are prompted to reconnect client VPN. If <code>false</code>, client VPN attempts to reconnect automatically. The default value is <code>true</code>.</p>
+   * Indicates whether the client VPN session is disconnected after the maximum `sessionTimeoutHours` is reached. If `true`, users are
+   * prompted to reconnect client VPN. If `false`, client VPN attempts to reconnect automatically. The default value is `true`.
+   *
    * @public
    */
   DisconnectOnSessionTimeout?: boolean | undefined;
 
   /**
-   * <p>The IP address type of the Client VPN endpoint. Possible values are <code>ipv4</code> for IPv4 addressing only, <code>ipv6</code> for IPv6 addressing only, or <code>dual-stack </code>for both IPv4 and IPv6 addressing.</p>
+   * The IP address type of the Client VPN endpoint. Possible values are `ipv4` for IPv4 addressing only, `ipv6` for IPv6 addressing only,
+   * or `dual-stack`for both IPv4 and IPv6 addressing.
+   *
    * @public
    */
   EndpointIpAddressType?: EndpointIpAddressType | undefined;
 
   /**
-   * <p>The IP address type of the Client VPN endpoint. Possible values are either <code>ipv4</code> for IPv4 addressing only, <code>ipv6</code> for IPv6 addressing only, or <code>dual-stack</code> for both IPv4 and IPv6 addressing.</p>
+   * The IP address type of the Client VPN endpoint. Possible values are either `ipv4` for IPv4 addressing only, `ipv6` for IPv6 addressing
+   * only, or `dual-stack` for both IPv4 and IPv6 addressing.
+   *
    * @public
    */
   TrafficIpAddressType?: TrafficIpAddressType | undefined;
 
   /**
-   * <p>The Transit Gateway configuration for the Client VPN endpoint.</p>
+   * The Transit Gateway configuration for the Client VPN endpoint.
+   *
    * @public
    */
   TransitGatewayConfiguration?: TransitGatewayConfigurationDescribeEndpointStructure | undefined;
 
   /**
-   * <p>The device trust providers configured for the Client VPN endpoint, if applicable.</p>
+   * The device trust providers configured for the Client VPN endpoint, if applicable.
+   *
    * @public
    */
   DevicePostureOptions?: DevicePostureResponseOptions | undefined;
@@ -3190,13 +3165,15 @@ export interface ClientVpnEndpoint {
  */
 export interface DescribeClientVpnEndpointsResult {
   /**
-   * <p>Information about the Client VPN endpoints.</p>
+   * Information about the Client VPN endpoints.
+   *
    * @public
    */
   ClientVpnEndpoints?: ClientVpnEndpoint[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3207,102 +3184,107 @@ export interface DescribeClientVpnEndpointsResult {
  */
 export interface DescribeClientVpnRoutesRequest {
   /**
-   * <p>The ID of the Client VPN endpoint.</p>
+   * The ID of the Client VPN endpoint.
+   *
    * @public
    */
   ClientVpnEndpointId: string | undefined;
 
   /**
-   * <p>One or more filters. Filter names and values are case-sensitive.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>destination-cidr</code> - The CIDR of the route destination.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>origin</code> - How the route was associated with the Client VPN endpoint (<code>associate</code> | <code>add-route</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>target-subnet</code> - The ID of the subnet through which traffic is routed.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters. Filter names and values are case-sensitive.
+   *
+   * - `destination-cidr` - The CIDR of the route destination.
+   * - `origin` - How the route was associated with the Client VPN endpoint (`associate` | `add-route`).
+   * - `target-subnet` - The ID of the subnet through which traffic is routed.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the nextToken value.</p>
+   * The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request
+   * with the nextToken value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token to retrieve the next page of results.</p>
+   * The token to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Information about a Client VPN endpoint route.</p>
+ * Information about a Client VPN endpoint route.
+ *
  * @public
  */
 export interface ClientVpnRoute {
   /**
-   * <p>The ID of the Client VPN endpoint with which the route is associated.</p>
+   * The ID of the Client VPN endpoint with which the route is associated.
+   *
    * @public
    */
   ClientVpnEndpointId?: string | undefined;
 
   /**
-   * <p>The IPv4 address range, in CIDR notation, of the route destination.</p>
+   * The IPv4 address range, in CIDR notation, of the route destination.
+   *
    * @public
    */
   DestinationCidr?: string | undefined;
 
   /**
-   * <p>The ID of the subnet through which traffic is routed.</p>
+   * The ID of the subnet through which traffic is routed.
+   *
    * @public
    */
   TargetSubnet?: string | undefined;
 
   /**
-   * <p>The route type.</p>
+   * The route type.
+   *
    * @public
    */
   Type?: string | undefined;
 
   /**
-   * <p>Indicates how the route was associated with the Client VPN endpoint.
-   * 			<code>associate</code> indicates that the route was automatically added when the target network
-   * 			was associated with the Client VPN endpoint. <code>add-route</code> indicates that the route
-   * 			was manually added using the <b>CreateClientVpnRoute</b> action.</p>
+   * Indicates how the route was associated with the Client VPN endpoint. `associate` indicates that the route was automatically added when
+   * the target network was associated with the Client VPN endpoint. `add-route` indicates that the route was manually added using
+   * the **CreateClientVpnRoute** action.
+   *
    * @public
    */
   Origin?: string | undefined;
 
   /**
-   * <p>The current state of the route.</p>
+   * The current state of the route.
+   *
    * @public
    */
   Status?: ClientVpnRouteStatus | undefined;
 
   /**
-   * <p>A brief description of the route.</p>
+   * A brief description of the route.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The ID of the Transit Gateway attachment, if the route targets a Transit Gateway.</p>
+   * The ID of the Transit Gateway attachment, if the route targets a Transit Gateway.
+   *
    * @public
    */
   TransitGatewayAttachmentId?: string | undefined;
@@ -3313,13 +3295,15 @@ export interface ClientVpnRoute {
  */
 export interface DescribeClientVpnRoutesResult {
   /**
-   * <p>Information about the Client VPN endpoint routes.</p>
+   * Information about the Client VPN endpoint routes.
+   *
    * @public
    */
   Routes?: ClientVpnRoute[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3330,105 +3314,112 @@ export interface DescribeClientVpnRoutesResult {
  */
 export interface DescribeClientVpnTargetNetworksRequest {
   /**
-   * <p>The ID of the Client VPN endpoint.</p>
+   * The ID of the Client VPN endpoint.
+   *
    * @public
    */
   ClientVpnEndpointId: string | undefined;
 
   /**
-   * <p>The IDs of the target network associations.</p>
+   * The IDs of the target network associations.
+   *
    * @public
    */
   AssociationIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the nextToken value.</p>
+   * The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request
+   * with the nextToken value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token to retrieve the next page of results.</p>
+   * The token to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>One or more filters. Filter names and values are case-sensitive.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>association-id</code> - The ID of the association.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>target-network-id</code> - The ID of the subnet specified as the target network.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpc-id</code> - The ID of the VPC in which the target network is located.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters. Filter names and values are case-sensitive.
+   *
+   * - `association-id` - The ID of the association.
+   * - `target-network-id` - The ID of the subnet specified as the target network.
+   * - `vpc-id` - The ID of the VPC in which the target network is located.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes a target network associated with a Client VPN endpoint.</p>
+ * Describes a target network associated with a Client VPN endpoint.
+ *
  * @public
  */
 export interface TargetNetwork {
   /**
-   * <p>The ID of the association.</p>
+   * The ID of the association.
+   *
    * @public
    */
   AssociationId?: string | undefined;
 
   /**
-   * <p>The ID of the VPC in which the target network (subnet) is located.</p>
+   * The ID of the VPC in which the target network (subnet) is located.
+   *
    * @public
    */
   VpcId?: string | undefined;
 
   /**
-   * <p>The ID of the subnet specified as the target network.</p>
+   * The ID of the subnet specified as the target network.
+   *
    * @public
    */
   TargetNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the Client VPN endpoint with which the target network is associated.</p>
+   * The ID of the Client VPN endpoint with which the target network is associated.
+   *
    * @public
    */
   ClientVpnEndpointId?: string | undefined;
 
   /**
-   * <p>The current state of the target network association.</p>
+   * The current state of the target network association.
+   *
    * @public
    */
   Status?: AssociationStatus | undefined;
 
   /**
-   * <p>The IDs of the security groups applied to the target network association.</p>
+   * The IDs of the security groups applied to the target network association.
+   *
    * @public
    */
   SecurityGroups?: string[] | undefined;
 
   /**
-   * <p>The Availability Zone names for the target network association, if the Client VPN endpoint uses a Transit Gateway.</p>
+   * The Availability Zone names for the target network association, if the Client VPN endpoint uses a Transit Gateway.
+   *
    * @public
    */
   AvailabilityZones?: string[] | undefined;
 
   /**
-   * <p>The Availability Zone IDs for the target network association, if the Client VPN endpoint uses a Transit Gateway.</p>
+   * The Availability Zone IDs for the target network association, if the Client VPN endpoint uses a Transit Gateway.
+   *
    * @public
    */
   AvailabilityZoneIds?: string[] | undefined;
@@ -3439,13 +3430,15 @@ export interface TargetNetwork {
  */
 export interface DescribeClientVpnTargetNetworksResult {
   /**
-   * <p>Information about the associated target networks.</p>
+   * Information about the associated target networks.
+   *
    * @public
    */
   ClientVpnTargetNetworks?: TargetNetwork[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3456,44 +3449,41 @@ export interface DescribeClientVpnTargetNetworksResult {
  */
 export interface DescribeCoipPoolsRequest {
   /**
-   * <p>The IDs of the address pools.</p>
+   * The IDs of the address pools.
+   *
    * @public
    */
   PoolIds?: string[] | undefined;
 
   /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>coip-pool.local-gateway-route-table-id</code> - The ID of the local gateway route table.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>coip-pool.pool-id</code> - The ID of the address pool.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `coip-pool.local-gateway-route-table-id` - The ID of the local gateway route table.
+   * - `coip-pool.pool-id` - The ID of the address pool.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+   * The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned
+   * `nextToken` value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3504,13 +3494,15 @@ export interface DescribeCoipPoolsRequest {
  */
 export interface DescribeCoipPoolsResult {
   /**
-   * <p>Information about the address pools.</p>
+   * Information about the address pools.
+   *
    * @public
    */
   CoipPools?: CoipPool[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3521,241 +3513,281 @@ export interface DescribeCoipPoolsResult {
  */
 export interface DescribeConversionTasksRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The conversion task IDs.</p>
+   * The conversion task IDs.
+   *
    * @public
    */
   ConversionTaskIds?: string[] | undefined;
 }
 
 /**
- * <p>Describes a disk image.</p>
+ * Describes a disk image.
+ *
  * @public
  */
 export interface DiskImageDescription {
   /**
-   * <p>The checksum computed for the disk image.</p>
+   * The checksum computed for the disk image.
+   *
    * @public
    */
   Checksum?: string | undefined;
 
   /**
-   * <p>The disk image format.</p>
+   * The disk image format.
+   *
    * @public
    */
   Format?: DiskImageFormat | undefined;
 
   /**
-   * <p>A presigned URL for the import manifest stored in Amazon S3. For information about creating a presigned URL for
-   *    an Amazon S3 object, read the "Query String Request Authentication Alternative" section of the <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html">Authenticating REST Requests</a> topic in
-   *    the <i>Amazon Simple Storage Service Developer Guide</i>.</p>
-   *          <p>For information about the import manifest referenced by this API action, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/manifest.html">VM Import Manifest</a>.</p>
+   * A presigned URL for the import manifest stored in Amazon S3. For information about creating a presigned URL for an Amazon S3 object,
+   * read the "Query String Request Authentication Alternative" section of the [Authenticating REST
+   * Requests](https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html) topic in the *Amazon Simple Storage Service
+   * Developer Guide*.
+   *
+   * For information about the import manifest referenced by this API action, see [VM Import
+   * Manifest](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/manifest.html).
+   *
    * @public
    */
   ImportManifestUrl?: string | undefined;
 
   /**
-   * <p>The size of the disk image, in GiB.</p>
+   * The size of the disk image, in GiB.
+   *
    * @public
    */
   Size?: number | undefined;
 }
 
 /**
- * <p>Describes a disk image volume.</p>
+ * Describes a disk image volume.
+ *
  * @public
  */
 export interface DiskImageVolumeDescription {
   /**
-   * <p>The volume identifier.</p>
+   * The volume identifier.
+   *
    * @public
    */
   Id?: string | undefined;
 
   /**
-   * <p>The size of the volume, in GiB.</p>
+   * The size of the volume, in GiB.
+   *
    * @public
    */
   Size?: number | undefined;
 }
 
 /**
- * <p>Describes an import volume task.</p>
+ * Describes an import volume task.
+ *
  * @public
  */
 export interface ImportInstanceVolumeDetailItem {
   /**
-   * <p>The Availability Zone where the resulting instance will reside.</p>
+   * The Availability Zone where the resulting instance will reside.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone where the resulting instance will reside.</p>
+   * The ID of the Availability Zone where the resulting instance will reside.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The number of bytes converted so far.</p>
+   * The number of bytes converted so far.
+   *
    * @public
    */
   BytesConverted?: number | undefined;
 
   /**
-   * <p>A description of the task.</p>
+   * A description of the task.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The image.</p>
+   * The image.
+   *
    * @public
    */
   Image?: DiskImageDescription | undefined;
 
   /**
-   * <p>The status of the import of this particular disk image.</p>
+   * The status of the import of this particular disk image.
+   *
    * @public
    */
   Status?: string | undefined;
 
   /**
-   * <p>The status information or errors related to the disk image.</p>
+   * The status information or errors related to the disk image.
+   *
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>The volume.</p>
+   * The volume.
+   *
    * @public
    */
   Volume?: DiskImageVolumeDescription | undefined;
 }
 
 /**
- * <p>Describes an import instance task.</p>
+ * Describes an import instance task.
+ *
  * @public
  */
 export interface ImportInstanceTaskDetails {
   /**
-   * <p>A description of the task.</p>
+   * A description of the task.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The ID of the instance.</p>
+   * The ID of the instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The instance operating system.</p>
+   * The instance operating system.
+   *
    * @public
    */
   Platform?: PlatformValues | undefined;
 
   /**
-   * <p>The volumes.</p>
+   * The volumes.
+   *
    * @public
    */
   Volumes?: ImportInstanceVolumeDetailItem[] | undefined;
 }
 
 /**
- * <p>Describes an import volume task.</p>
+ * Describes an import volume task.
+ *
  * @public
  */
 export interface ImportVolumeTaskDetails {
   /**
-   * <p>The Availability Zone where the resulting volume will reside.</p>
+   * The Availability Zone where the resulting volume will reside.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone where the resulting volume will reside.</p>
+   * The ID of the Availability Zone where the resulting volume will reside.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The number of bytes converted so far.</p>
+   * The number of bytes converted so far.
+   *
    * @public
    */
   BytesConverted?: number | undefined;
 
   /**
-   * <p>The description you provided when starting the import volume task.</p>
+   * The description you provided when starting the import volume task.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The image.</p>
+   * The image.
+   *
    * @public
    */
   Image?: DiskImageDescription | undefined;
 
   /**
-   * <p>The volume.</p>
+   * The volume.
+   *
    * @public
    */
   Volume?: DiskImageVolumeDescription | undefined;
 }
 
 /**
- * <p>Describes a conversion task.</p>
+ * Describes a conversion task.
+ *
  * @public
  */
 export interface ConversionTask {
   /**
-   * <p>The ID of the conversion task.</p>
+   * The ID of the conversion task.
+   *
    * @public
    */
   ConversionTaskId?: string | undefined;
 
   /**
-   * <p>The time when the task expires. If the upload isn't complete before the expiration time, we automatically cancel
-   *    the task.</p>
+   * The time when the task expires. If the upload isn't complete before the expiration time, we automatically cancel the task.
+   *
    * @public
    */
   ExpirationTime?: string | undefined;
 
   /**
-   * <p>If the task is for importing an instance, this contains information about the import instance task.</p>
+   * If the task is for importing an instance, this contains information about the import instance task.
+   *
    * @public
    */
   ImportInstance?: ImportInstanceTaskDetails | undefined;
 
   /**
-   * <p>If the task is for importing a volume, this contains information about the import volume task.</p>
+   * If the task is for importing a volume, this contains information about the import volume task.
+   *
    * @public
    */
   ImportVolume?: ImportVolumeTaskDetails | undefined;
 
   /**
-   * <p>The state of the conversion task.</p>
+   * The state of the conversion task.
+   *
    * @public
    */
   State?: ConversionTaskState | undefined;
 
   /**
-   * <p>The status message related to the conversion task.</p>
+   * The status message related to the conversion task.
+   *
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>Any tags assigned to the task.</p>
+   * Any tags assigned to the task.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -3766,83 +3798,64 @@ export interface ConversionTask {
  */
 export interface DescribeConversionTasksResult {
   /**
-   * <p>Information about the conversion tasks.</p>
+   * Information about the conversion tasks.
+   *
    * @public
    */
   ConversionTasks?: ConversionTask[] | undefined;
 }
 
 /**
- * <p>Contains the parameters for DescribeCustomerGateways.</p>
+ * Contains the parameters for DescribeCustomerGateways.
+ *
  * @public
  */
 export interface DescribeCustomerGatewaysRequest {
   /**
-   * <p>One or more customer gateway IDs.</p>
-   *          <p>Default: Describes all your customer gateways.</p>
+   * One or more customer gateway IDs.
+   *
+   * Default: Describes all your customer gateways.
+   *
    * @public
    */
   CustomerGatewayIds?: string[] | undefined;
 
   /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>bgp-asn</code> - The customer gateway's Border Gateway Protocol (BGP)
-   *                     Autonomous System Number (ASN).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>customer-gateway-id</code> - The ID of the customer gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ip-address</code> - The IP address of the customer gateway
-   *                     device's external interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the customer gateway (<code>pending</code> |
-   *                         <code>available</code> | <code>deleting</code> |
-   *                     <code>deleted</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>type</code> - The type of customer gateway. Currently, the only
-   *                     supported type is <code>ipsec.1</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `bgp-asn` - The customer gateway's Border Gateway Protocol (BGP) Autonomous System Number (ASN).
+   * - `customer-gateway-id` - The ID of the customer gateway.
+   * - `ip-address` - The IP address of the customer gateway device's external interface.
+   * - `state` - The state of the customer gateway (`pending` | `available` | `deleting` | `deleted`).
+   * - `type` - The type of customer gateway. Currently, the only supported type is `ipsec.1`.
+   * - `tag`:&lt;key&gt; - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value
+   *   as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify
+   *   `tag:Owner` for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Contains the output of DescribeCustomerGateways.</p>
+ * Contains the output of DescribeCustomerGateways.
+ *
  * @public
  */
 export interface DescribeCustomerGatewaysResult {
   /**
-   * <p>Information about one or more customer gateways.</p>
+   * Information about one or more customer gateways.
+   *
    * @public
    */
   CustomerGateways?: CustomerGateway[] | undefined;
@@ -3853,98 +3866,101 @@ export interface DescribeCustomerGatewaysResult {
  */
 export interface DescribeDeclarativePoliciesReportsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>One or more report IDs.</p>
+   * One or more report IDs.
+   *
    * @public
    */
   ReportIds?: string[] | undefined;
 }
 
 /**
- * <p>Describes the metadata of the account status report.</p>
+ * Describes the metadata of the account status report.
+ *
  * @public
  */
 export interface DeclarativePoliciesReport {
   /**
-   * <p>The ID of the report.</p>
+   * The ID of the report.
+   *
    * @public
    */
   ReportId?: string | undefined;
 
   /**
-   * <p>The name of the Amazon S3 bucket where the report is located.</p>
+   * The name of the Amazon S3 bucket where the report is located.
+   *
    * @public
    */
   S3Bucket?: string | undefined;
 
   /**
-   * <p>The prefix for your S3 object.</p>
+   * The prefix for your S3 object.
+   *
    * @public
    */
   S3Prefix?: string | undefined;
 
   /**
-   * <p>The root ID, organizational unit ID, or account ID.</p>
-   *          <p>Format:</p>
-   *          <ul>
-   *             <li>
-   *                <p>For root: <code>r-ab12</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>For OU: <code>ou-ab12-cdef1234</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>For account: <code>123456789012</code>
-   *                </p>
-   *             </li>
-   *          </ul>
+   * The root ID, organizational unit ID, or account ID.
+   *
+   * Format:
+   *
+   * - For root: `r-ab12`
+   * - For OU: `ou-ab12-cdef1234`
+   * - For account: `123456789012`
+   *
    * @public
    */
   TargetId?: string | undefined;
 
   /**
-   * <p>The time when the report generation started.</p>
+   * The time when the report generation started.
+   *
    * @public
    */
   StartTime?: Date | undefined;
 
   /**
-   * <p>The time when the report generation ended.</p>
+   * The time when the report generation ended.
+   *
    * @public
    */
   EndTime?: Date | undefined;
 
   /**
-   * <p>The current status of the report.</p>
+   * The current status of the report.
+   *
    * @public
    */
   Status?: ReportState | undefined;
 
   /**
-   * <p>Any tags assigned to the report.</p>
+   * Any tags assigned to the report.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -3955,13 +3971,15 @@ export interface DeclarativePoliciesReport {
  */
 export interface DescribeDeclarativePoliciesReportsResult {
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The report metadata.</p>
+   * The report metadata.
+   *
    * @public
    */
   Reports?: DeclarativePoliciesReport[] | undefined;
@@ -3972,62 +3990,49 @@ export interface DescribeDeclarativePoliciesReportsResult {
  */
 export interface DescribeDhcpOptionsRequest {
   /**
-   * <p>The IDs of DHCP option sets.</p>
+   * The IDs of DHCP option sets.
+   *
    * @public
    */
   DhcpOptionsIds?: string[] | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>dhcp-options-id</code> - The ID of a DHCP options set.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>key</code> - The key for one of the options (for example, <code>domain-name</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>value</code> - The value for one of the options.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the DHCP options set.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `dhcp-options-id` - The ID of a DHCP options set.
+   * - `key` - The key for one of the options (for example, `domain-name`).
+   * - `value` - The value for one of the options.
+   * - `owner-id` - The ID of the Amazon Web Services account that owns the DHCP options set.
+   * - `tag` - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the
+   *   filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+   *   the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
@@ -4038,13 +4043,15 @@ export interface DescribeDhcpOptionsRequest {
  */
 export interface DescribeDhcpOptionsResult {
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Information about the DHCP options sets.</p>
+   * Information about the DHCP options sets.
+   *
    * @public
    */
   DhcpOptions?: DhcpOptions[] | undefined;
@@ -4055,46 +4062,45 @@ export interface DescribeDhcpOptionsResult {
  */
 export interface DescribeEgressOnlyInternetGatewaysRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IDs of the egress-only internet gateways.</p>
+   * The IDs of the egress-only internet gateways.
+   *
    * @public
    */
   EgressOnlyInternetGatewayIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `tag` - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the
+   *   filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner` for
+   *   the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
@@ -4105,13 +4111,15 @@ export interface DescribeEgressOnlyInternetGatewaysRequest {
  */
 export interface DescribeEgressOnlyInternetGatewaysResult {
   /**
-   * <p>Information about the egress-only internet gateways.</p>
+   * Information about the egress-only internet gateways.
+   *
    * @public
    */
   EgressOnlyInternetGateways?: EgressOnlyInternetGateway[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4122,128 +4130,118 @@ export interface DescribeEgressOnlyInternetGatewaysResult {
  */
 export interface DescribeElasticGpusRequest {
   /**
-   * <p>The Elastic Graphics accelerator IDs.</p>
+   * The Elastic Graphics accelerator IDs.
+   *
    * @public
    */
   ElasticGpuIds?: string[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *             and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *             Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone in which the
-   *                     Elastic Graphics accelerator resides.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>elastic-gpu-health</code> - The status of the Elastic Graphics accelerator
-   *                         (<code>OK</code> | <code>IMPAIRED</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>elastic-gpu-state</code> - The state of the Elastic Graphics accelerator
-   *                         (<code>ATTACHED</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>elastic-gpu-type</code> - The type of Elastic Graphics accelerator; for example,
-   *                         <code>eg1.medium</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The ID of the instance to which the
-   *                     Elastic Graphics accelerator is associated.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `availability-zone` - The Availability Zone in which the Elastic Graphics accelerator resides.
+   * - `elastic-gpu-health` - The status of the Elastic Graphics accelerator (`OK` | `IMPAIRED`).
+   * - `elastic-gpu-state` - The state of the Elastic Graphics accelerator (`ATTACHED`).
+   * - `elastic-gpu-type` - The type of Elastic Graphics accelerator; for example, `eg1.medium`.
+   * - `instance-id` - The ID of the instance to which the Elastic Graphics accelerator is associated.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single call. To retrieve the remaining
-   *             results, make another call with the returned <code>NextToken</code> value. This value
-   *             can be between 5 and 1000.</p>
+   * The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned
+   * `NextToken` value. This value can be between 5 and 1000.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token to request the next page of results.</p>
+   * The token to request the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <note>
- *             <p>Amazon Elastic Graphics reached end of life on January 8, 2024.</p>
- *          </note>
- *          <p>Describes the status of an Elastic Graphics accelerator.</p>
+ * > **Note:** Amazon Elastic Graphics reached end of life on January 8, 2024.
+ *
+ * Describes the status of an Elastic Graphics accelerator.
+ *
  * @public
  */
 export interface ElasticGpuHealth {
   /**
-   * <p>The health status.</p>
+   * The health status.
+   *
    * @public
    */
   Status?: ElasticGpuStatus | undefined;
 }
 
 /**
- * <note>
- *             <p>Amazon Elastic Graphics reached end of life on January 8, 2024.</p>
- *          </note>
- *          <p>Describes an Elastic Graphics accelerator.</p>
+ * > **Note:** Amazon Elastic Graphics reached end of life on January 8, 2024.
+ *
+ * Describes an Elastic Graphics accelerator.
+ *
  * @public
  */
 export interface ElasticGpus {
   /**
-   * <p>The ID of the Elastic Graphics accelerator.</p>
+   * The ID of the Elastic Graphics accelerator.
+   *
    * @public
    */
   ElasticGpuId?: string | undefined;
 
   /**
-   * <p>The Availability Zone in the which the Elastic Graphics accelerator resides.</p>
+   * The Availability Zone in the which the Elastic Graphics accelerator resides.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The type of Elastic Graphics accelerator.</p>
+   * The type of Elastic Graphics accelerator.
+   *
    * @public
    */
   ElasticGpuType?: string | undefined;
 
   /**
-   * <p>The status of the Elastic Graphics accelerator.</p>
+   * The status of the Elastic Graphics accelerator.
+   *
    * @public
    */
   ElasticGpuHealth?: ElasticGpuHealth | undefined;
 
   /**
-   * <p>The state of the Elastic Graphics accelerator.</p>
+   * The state of the Elastic Graphics accelerator.
+   *
    * @public
    */
   ElasticGpuState?: ElasticGpuState | undefined;
 
   /**
-   * <p>The ID of the instance to which the Elastic Graphics accelerator is attached.</p>
+   * The ID of the instance to which the Elastic Graphics accelerator is attached.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The tags assigned to the Elastic Graphics accelerator.</p>
+   * The tags assigned to the Elastic Graphics accelerator.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -4254,22 +4252,23 @@ export interface ElasticGpus {
  */
 export interface DescribeElasticGpusResult {
   /**
-   * <p>Information about the Elastic Graphics accelerators.</p>
+   * Information about the Elastic Graphics accelerators.
+   *
    * @public
    */
   ElasticGpuSet?: ElasticGpus[] | undefined;
 
   /**
-   * <p>The total number of items to return. If the total number of items available is more
-   *             than the value specified in max-items then a Next-Token will be provided in the output
-   *             that you can use to resume pagination.</p>
+   * The total number of items to return. If the total number of items available is more than the value specified in max-items then a
+   * Next-Token will be provided in the output that you can use to resume pagination.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is
-   *                 <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4280,107 +4279,121 @@ export interface DescribeElasticGpusResult {
  */
 export interface DescribeExportImageTasksRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>Filter tasks using the <code>task-state</code> filter and one of the following values: <code>active</code>,
-   *     <code>completed</code>, <code>deleting</code>, or <code>deleted</code>.</p>
+   * Filter tasks using the `task-state` filter and one of the following values: `active`, `completed`, `deleting`, or `deleted`.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The IDs of the export image tasks.</p>
+   * The IDs of the export image tasks.
+   *
    * @public
    */
   ExportImageTaskIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single call.</p>
+   * The maximum number of results to return in a single call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token that indicates the next page of results.</p>
+   * A token that indicates the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Describes the destination for an export image task.</p>
+ * Describes the destination for an export image task.
+ *
  * @public
  */
 export interface ExportTaskS3Location {
   /**
-   * <p>The destination Amazon S3 bucket.</p>
+   * The destination Amazon S3 bucket.
+   *
    * @public
    */
   S3Bucket?: string | undefined;
 
   /**
-   * <p>The prefix (logical hierarchy) in the bucket.</p>
+   * The prefix (logical hierarchy) in the bucket.
+   *
    * @public
    */
   S3Prefix?: string | undefined;
 }
 
 /**
- * <p>Describes an export image task.</p>
+ * Describes an export image task.
+ *
  * @public
  */
 export interface ExportImageTask {
   /**
-   * <p>A description of the image being exported.</p>
+   * A description of the image being exported.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The ID of the export image task.</p>
+   * The ID of the export image task.
+   *
    * @public
    */
   ExportImageTaskId?: string | undefined;
 
   /**
-   * <p>The ID of the image.</p>
+   * The ID of the image.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The percent complete of the export image task.</p>
+   * The percent complete of the export image task.
+   *
    * @public
    */
   Progress?: string | undefined;
 
   /**
-   * <p>Information about the destination Amazon S3 bucket.</p>
+   * Information about the destination Amazon S3 bucket.
+   *
    * @public
    */
   S3ExportLocation?: ExportTaskS3Location | undefined;
 
   /**
-   * <p>The status of the export image task. The possible values are <code>active</code>, <code>completed</code>,
-   *     <code>deleting</code>, and <code>deleted</code>.</p>
+   * The status of the export image task. The possible values are `active`, `completed`, `deleting`, and `deleted`.
+   *
    * @public
    */
   Status?: string | undefined;
 
   /**
-   * <p>The status message for the export image task.</p>
+   * The status message for the export image task.
+   *
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>Any tags assigned to the export image task.</p>
+   * Any tags assigned to the export image task.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -4391,14 +4404,15 @@ export interface ExportImageTask {
  */
 export interface DescribeExportImageTasksResult {
   /**
-   * <p>Information about the export image tasks.</p>
+   * Information about the export image tasks.
+   *
    * @public
    */
   ExportImageTasks?: ExportImageTask[] | undefined;
 
   /**
-   * <p>The token to use to get the next page of results. This value is <code>null</code> when there are no more results
-   *    to return.</p>
+   * The token to use to get the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4409,13 +4423,15 @@ export interface DescribeExportImageTasksResult {
  */
 export interface DescribeExportTasksRequest {
   /**
-   * <p>the filters for the export tasks.</p>
+   * the filters for the export tasks.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The export task IDs.</p>
+   * The export task IDs.
+   *
    * @public
    */
   ExportTaskIds?: string[] | undefined;
@@ -4426,7 +4442,8 @@ export interface DescribeExportTasksRequest {
  */
 export interface DescribeExportTasksResult {
   /**
-   * <p>Information about the export tasks.</p>
+   * Information about the export tasks.
+   *
    * @public
    */
   ExportTasks?: ExportTask[] | undefined;
@@ -4437,153 +4454,157 @@ export interface DescribeExportTasksResult {
  */
 export interface DescribeFastLaunchImagesRequest {
   /**
-   * <p>Specify one or more Windows AMI image IDs for the request.</p>
+   * Specify one or more Windows AMI image IDs for the request.
+   *
    * @public
    */
   ImageIds?: string[] | undefined;
 
   /**
-   * <p>Use the following filters to streamline results.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>resource-type</code> - The resource type for pre-provisioning.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The owner ID for the pre-provisioning resource.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The current state of fast launching for the Windows AMI.</p>
-   *             </li>
-   *          </ul>
+   * Use the following filters to streamline results.
+   *
+   * - `resource-type` - The resource type for pre-provisioning.
+   * - `owner-id` - The owner ID for the pre-provisioning resource.
+   * - `state` - The current state of fast launching for the Windows AMI.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Identifies the launch template that the AMI uses for Windows fast launch.</p>
+ * Identifies the launch template that the AMI uses for Windows fast launch.
+ *
  * @public
  */
 export interface FastLaunchLaunchTemplateSpecificationResponse {
   /**
-   * <p>The ID of the launch template that the AMI uses for Windows fast launch.</p>
+   * The ID of the launch template that the AMI uses for Windows fast launch.
+   *
    * @public
    */
   LaunchTemplateId?: string | undefined;
 
   /**
-   * <p>The name of the launch template that the AMI uses for Windows fast launch.</p>
+   * The name of the launch template that the AMI uses for Windows fast launch.
+   *
    * @public
    */
   LaunchTemplateName?: string | undefined;
 
   /**
-   * <p>The version of the launch template that the AMI uses for Windows fast launch.</p>
+   * The version of the launch template that the AMI uses for Windows fast launch.
+   *
    * @public
    */
   Version?: string | undefined;
 }
 
 /**
- * <p>Configuration settings for creating and managing pre-provisioned snapshots for a Windows
- *       fast launch enabled Windows AMI.</p>
+ * Configuration settings for creating and managing pre-provisioned snapshots for a Windows fast launch enabled Windows AMI.
+ *
  * @public
  */
 export interface FastLaunchSnapshotConfigurationResponse {
   /**
-   * <p>The number of pre-provisioned snapshots requested to keep on hand for a Windows fast
-   *       launch enabled AMI.</p>
+   * The number of pre-provisioned snapshots requested to keep on hand for a Windows fast launch enabled AMI.
+   *
    * @public
    */
   TargetResourceCount?: number | undefined;
 }
 
 /**
- * <p>Describe details about a Windows image with Windows fast launch enabled that meets the
- *       requested criteria. Criteria are defined by the <code>DescribeFastLaunchImages</code> action
- *       filters.</p>
+ * Describe details about a Windows image with Windows fast launch enabled that meets the requested criteria. Criteria are defined by the
+ * `DescribeFastLaunchImages` action filters.
+ *
  * @public
  */
 export interface DescribeFastLaunchImagesSuccessItem {
   /**
-   * <p>The image ID that identifies the Windows fast launch enabled image.</p>
+   * The image ID that identifies the Windows fast launch enabled image.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The resource type that Amazon EC2 uses for pre-provisioning the Windows AMI. Supported values
-   *       include: <code>snapshot</code>.</p>
+   * The resource type that Amazon EC2 uses for pre-provisioning the Windows AMI. Supported values include: `snapshot`.
+   *
    * @public
    */
   ResourceType?: FastLaunchResourceType | undefined;
 
   /**
-   * <p>A group of parameters that are used for pre-provisioning the associated Windows AMI using
-   *       snapshots.</p>
+   * A group of parameters that are used for pre-provisioning the associated Windows AMI using snapshots.
+   *
    * @public
    */
   SnapshotConfiguration?: FastLaunchSnapshotConfigurationResponse | undefined;
 
   /**
-   * <p>The launch template that the Windows fast launch enabled AMI uses when it launches Windows
-   *       instances from pre-provisioned snapshots.</p>
+   * The launch template that the Windows fast launch enabled AMI uses when it launches Windows instances from pre-provisioned snapshots.
+   *
    * @public
    */
   LaunchTemplate?: FastLaunchLaunchTemplateSpecificationResponse | undefined;
 
   /**
-   * <p>The maximum number of instances that Amazon EC2 can launch at the same time to create
-   *       pre-provisioned snapshots for Windows fast launch.</p>
+   * The maximum number of instances that Amazon EC2 can launch at the same time to create pre-provisioned snapshots for Windows fast
+   * launch.
+   *
    * @public
    */
   MaxParallelLaunches?: number | undefined;
 
   /**
-   * <p>The owner ID for the Windows fast launch enabled AMI.</p>
+   * The owner ID for the Windows fast launch enabled AMI.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 
   /**
-   * <p>The current state of Windows fast launch for the specified Windows AMI.</p>
+   * The current state of Windows fast launch for the specified Windows AMI.
+   *
    * @public
    */
   State?: FastLaunchStateCode | undefined;
 
   /**
-   * <p>The reason that Windows fast launch for the AMI changed to the current state.</p>
+   * The reason that Windows fast launch for the AMI changed to the current state.
+   *
    * @public
    */
   StateTransitionReason?: string | undefined;
 
   /**
-   * <p>The time that Windows fast launch for the AMI changed to the current state.</p>
+   * The time that Windows fast launch for the AMI changed to the current state.
+   *
    * @public
    */
   StateTransitionTime?: Date | undefined;
@@ -4594,15 +4615,15 @@ export interface DescribeFastLaunchImagesSuccessItem {
  */
 export interface DescribeFastLaunchImagesResult {
   /**
-   * <p>A collection of details about the fast-launch enabled Windows images that meet the
-   *       requested criteria.</p>
+   * A collection of details about the fast-launch enabled Windows images that meet the requested criteria.
+   *
    * @public
    */
   FastLaunchImages?: DescribeFastLaunchImagesSuccessItem[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4613,147 +4634,132 @@ export interface DescribeFastLaunchImagesResult {
  */
 export interface DescribeFastSnapshotRestoresRequest {
   /**
-   * <p>The filters. The possible values are:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code>: The Availability Zone of the snapshot. For example, <code>us-east-2a</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone-id</code>: The ID of the Availability Zone of the snapshot. For example, <code>use2-az1</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code>: The ID of the Amazon Web Services account that enabled fast snapshot restore on the snapshot.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>snapshot-id</code>: The ID of the snapshot.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code>: The state of fast snapshot restores for the snapshot
-   *          (<code>enabling</code> |
-   *           <code>optimizing</code> |
-   *           <code>enabled</code> |
-   *           <code>disabling</code> |
-   *           <code>disabled</code>).</p>
-   *             </li>
-   *          </ul>
+   * The filters. The possible values are:
+   *
+   * - `availability-zone`: The Availability Zone of the snapshot. For example, `us-east-2a`.
+   * - `availability-zone-id`: The ID of the Availability Zone of the snapshot. For example, `use2-az1`.
+   * - `owner-id`: The ID of the Amazon Web Services account that enabled fast snapshot restore on the snapshot.
+   * - `snapshot-id`: The ID of the snapshot.
+   * - `state`: The state of fast snapshot restores for the snapshot (`enabling` | `optimizing` | `enabled` | `disabling` | `disabled`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request.
-   *   Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes fast snapshot restores for a snapshot.</p>
+ * Describes fast snapshot restores for a snapshot.
+ *
  * @public
  */
 export interface DescribeFastSnapshotRestoreSuccessItem {
   /**
-   * <p>The ID of the snapshot.</p>
+   * The ID of the snapshot.
+   *
    * @public
    */
   SnapshotId?: string | undefined;
 
   /**
-   * <p>The Availability Zone.</p>
+   * The Availability Zone.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone.</p>
+   * The ID of the Availability Zone.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The state of fast snapshot restores.</p>
+   * The state of fast snapshot restores.
+   *
    * @public
    */
   State?: FastSnapshotRestoreStateCode | undefined;
 
   /**
-   * <p>The reason for the state transition. The possible values are as follows:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>Client.UserInitiated</code> - The state successfully transitioned to <code>enabling</code> or
-   *           <code>disabling</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>Client.UserInitiated - Lifecycle state transition</code> - The state successfully transitioned
-   *           to <code>optimizing</code>, <code>enabled</code>, or <code>disabled</code>.</p>
-   *             </li>
-   *          </ul>
+   * The reason for the state transition. The possible values are as follows:
+   *
+   * - `Client.UserInitiated` - The state successfully transitioned to `enabling` or `disabling`.
+   * - `Client.UserInitiated - Lifecycle state transition` - The state successfully transitioned to `optimizing`, `enabled`, or `disabled`.
+   *
    * @public
    */
   StateTransitionReason?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that enabled fast snapshot restores on the snapshot.</p>
+   * The ID of the Amazon Web Services account that enabled fast snapshot restores on the snapshot.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services owner alias that enabled fast snapshot restores on the snapshot. This is intended for future use.</p>
+   * The Amazon Web Services owner alias that enabled fast snapshot restores on the snapshot. This is intended for future use.
+   *
    * @public
    */
   OwnerAlias?: string | undefined;
 
   /**
-   * <p>The time at which fast snapshot restores entered the <code>enabling</code> state.</p>
+   * The time at which fast snapshot restores entered the `enabling` state.
+   *
    * @public
    */
   EnablingTime?: Date | undefined;
 
   /**
-   * <p>The time at which fast snapshot restores entered the <code>optimizing</code> state.</p>
+   * The time at which fast snapshot restores entered the `optimizing` state.
+   *
    * @public
    */
   OptimizingTime?: Date | undefined;
 
   /**
-   * <p>The time at which fast snapshot restores entered the <code>enabled</code> state.</p>
+   * The time at which fast snapshot restores entered the `enabled` state.
+   *
    * @public
    */
   EnabledTime?: Date | undefined;
 
   /**
-   * <p>The time at which fast snapshot restores entered the <code>disabling</code> state.</p>
+   * The time at which fast snapshot restores entered the `disabling` state.
+   *
    * @public
    */
   DisablingTime?: Date | undefined;
 
   /**
-   * <p>The time at which fast snapshot restores entered the <code>disabled</code> state.</p>
+   * The time at which fast snapshot restores entered the `disabled` state.
+   *
    * @public
    */
   DisabledTime?: Date | undefined;
@@ -4764,14 +4770,15 @@ export interface DescribeFastSnapshotRestoreSuccessItem {
  */
 export interface DescribeFastSnapshotRestoresResult {
   /**
-   * <p>Information about the state of fast snapshot restores.</p>
+   * Information about the state of fast snapshot restores.
+   *
    * @public
    */
   FastSnapshotRestores?: DescribeFastSnapshotRestoreSuccessItem[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items.
-   *   This value is <code>null</code> when there are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4782,221 +4789,152 @@ export interface DescribeFastSnapshotRestoresResult {
  */
 export interface DescribeFleetHistoryRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The type of events to describe. By default, all events are described.</p>
+   * The type of events to describe. By default, all events are described.
+   *
    * @public
    */
   EventType?: FleetEventType | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The ID of the EC2 Fleet.</p>
+   * The ID of the EC2 Fleet.
+   *
    * @public
    */
   FleetId: string | undefined;
 
   /**
-   * <p>The start date and time for the events, in UTC format (for example,
-   *             <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>Z).</p>
+   * The start date and time for the events, in UTC format (for example, *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z).
+   *
    * @public
    */
   StartTime: Date | undefined;
 }
 
 /**
- * <p>Describes an EC2 Fleet or Spot Fleet event.</p>
+ * Describes an EC2 Fleet or Spot Fleet event.
+ *
  * @public
  */
 export interface EventInformation {
   /**
-   * <p>The description of the event.</p>
+   * The description of the event.
+   *
    * @public
    */
   EventDescription?: string | undefined;
 
   /**
-   * <p>The event.</p>
-   *          <p>
-   *             <code>error</code> events:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>iamFleetRoleInvalid</code> - The EC2 Fleet or Spot Fleet does not have the required
-   *                permissions either to launch or terminate an instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>allLaunchSpecsTemporarilyBlacklisted</code> - None of the configurations
-   *                are valid, and several attempts to launch instances have failed. For more
-   *                information, see the description of the event.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>spotInstanceCountLimitExceeded</code> - You've reached the limit on the
-   *                number of Spot Instances that you can launch.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>spotFleetRequestConfigurationInvalid</code> - The configuration is not
-   *                valid. For more information, see the description of the event.</p>
-   *             </li>
-   *          </ul>
-   *          <p>
-   *             <code>fleetRequestChange</code> events:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>active</code> - The EC2 Fleet or Spot Fleet request has been validated and Amazon EC2 is
-   *                attempting to maintain the target number of running instances.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>deleted</code> (EC2 Fleet) / <code>cancelled</code> (Spot Fleet) - The EC2 Fleet is deleted or the Spot Fleet request is canceled and has no running
-   *                instances. The EC2 Fleet or Spot Fleet will be deleted two days after its instances are
-   *                terminated.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>deleted_running</code> (EC2 Fleet) / <code>cancelled_running</code> (Spot Fleet) - The EC2 Fleet is deleted or the Spot Fleet request is canceled and does
-   *                not launch additional instances. Its existing instances continue to run until
-   *                they are interrupted or terminated. The request remains in this state until all
-   *                instances are interrupted or terminated.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>deleted_terminating</code> (EC2 Fleet) / <code>cancelled_terminating</code> (Spot Fleet) - The EC2 Fleet is deleted or the Spot Fleet request is canceled and
-   *                its instances are terminating. The request remains in this state until all
-   *                instances are terminated.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>expired</code> - The EC2 Fleet or Spot Fleet request has expired. If the request was
-   *                created with <code>TerminateInstancesWithExpiration</code> set, a subsequent
-   *                <code>terminated</code> event indicates that the instances are
-   *                terminated.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>modify_in_progress</code> - The EC2 Fleet or Spot Fleet request is being modified.
-   *                The request remains in this state until the modification is fully
-   *                processed.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>modify_succeeded</code> - The EC2 Fleet or Spot Fleet request was modified.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>submitted</code> - The EC2 Fleet or Spot Fleet request is being evaluated and Amazon EC2
-   *                is preparing to launch the target number of instances.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>progress</code> - The EC2 Fleet or Spot Fleet request is in the process of being fulfilled.</p>
-   *             </li>
-   *          </ul>
-   *          <p>
-   *             <code>instanceChange</code> events:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>launched</code> - A new instance was launched.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>terminated</code> - An instance was terminated by the user.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>termination_notified</code> - An instance termination notification was
-   *                sent when a Spot Instance was terminated by Amazon EC2 during scale-down, when the target
-   *                capacity of the fleet was modified down, for example, from a target capacity of
-   *                4 to a target capacity of 3.</p>
-   *             </li>
-   *          </ul>
-   *          <p>
-   *             <code>Information</code> events:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>fleetProgressHalted</code> - The price in every launch specification is
-   *                not valid because it is below the Spot price (all the launch specifications have
-   *                produced <code>launchSpecUnusable</code> events). A launch specification might
-   *                become valid if the Spot price changes.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>launchSpecTemporarilyBlacklisted</code> - The configuration is not valid
-   *                and several attempts to launch instances have failed. For more information, see
-   *                the description of the event.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>launchSpecUnusable</code> - The price specified in a launch specification
-   *                is not valid because it is below the Spot price for the requested Spot pools.</p>
-   *                <p>Note: Even if a fleet with the <code>maintain</code> request type is in the process
-   *                of being canceled, it may still publish a <code>launchSpecUnusable</code> event. This
-   *                does not mean that the canceled fleet is attempting to launch a new instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>registerWithLoadBalancersFailed</code> - An attempt to register
-   *                instances with load balancers failed. For more information, see the description
-   *                of the event.</p>
-   *             </li>
-   *          </ul>
+   * The event.
+   *
+   * `error` events:
+   *
+   * - `iamFleetRoleInvalid` - The EC2 Fleet or Spot Fleet does not have the required permissions either to launch or terminate an instance.
+   * - `allLaunchSpecsTemporarilyBlacklisted` - None of the configurations are valid, and several attempts to launch instances have failed.
+   *   For more information, see the description of the event.
+   * - `spotInstanceCountLimitExceeded` - You've reached the limit on the number of Spot Instances that you can launch.
+   * - `spotFleetRequestConfigurationInvalid` - The configuration is not valid. For more information, see the description of the event.
+   *
+   * `fleetRequestChange` events:
+   *
+   * - `active` - The EC2 Fleet or Spot Fleet request has been validated and Amazon EC2 is attempting to maintain the target number of
+   *   running instances.
+   * - `deleted` (EC2 Fleet) / `cancelled` (Spot Fleet) - The EC2 Fleet is deleted or the Spot Fleet request is canceled and has no running
+   *   instances. The EC2 Fleet or Spot Fleet will be deleted two days after its instances are terminated.
+   * - `deleted_running` (EC2 Fleet) / `cancelled_running` (Spot Fleet) - The EC2 Fleet is deleted or the Spot Fleet request is canceled and
+   *   does not launch additional instances. Its existing instances continue to run until they are interrupted or terminated. The request
+   *   remains in this state until all instances are interrupted or terminated.
+   * - `deleted_terminating` (EC2 Fleet) / `cancelled_terminating` (Spot Fleet) - The EC2 Fleet is deleted or the Spot Fleet request is
+   *   canceled and its instances are terminating. The request remains in this state until all instances are terminated.
+   * - `expired` - The EC2 Fleet or Spot Fleet request has expired. If the request was created with `TerminateInstancesWithExpiration` set,
+   *   a subsequent `terminated` event indicates that the instances are terminated.
+   * - `modify_in_progress` - The EC2 Fleet or Spot Fleet request is being modified. The request remains in this state until the
+   *   modification is fully processed.
+   * - `modify_succeeded` - The EC2 Fleet or Spot Fleet request was modified.
+   * - `submitted` - The EC2 Fleet or Spot Fleet request is being evaluated and Amazon EC2 is preparing to launch the target number of
+   *   instances.
+   * - `progress` - The EC2 Fleet or Spot Fleet request is in the process of being fulfilled.
+   *
+   * `instanceChange` events:
+   *
+   * - `launched` - A new instance was launched.
+   * - `terminated` - An instance was terminated by the user.
+   * - `termination_notified` - An instance termination notification was sent when a Spot Instance was terminated by Amazon EC2 during
+   *   scale-down, when the target capacity of the fleet was modified down, for example, from a target capacity of 4 to a target capacity
+   *   of 3.
+   *
+   * `Information` events:
+   *
+   * - `fleetProgressHalted` - The price in every launch specification is not valid because it is below the Spot price (all the launch
+   *   specifications have produced `launchSpecUnusable` events). A launch specification might become valid if the Spot price changes.
+   * - `launchSpecTemporarilyBlacklisted` - The configuration is not valid and several attempts to launch instances have failed. For more
+   *   information, see the description of the event.
+   * - `launchSpecUnusable` - The price specified in a launch specification is not valid because it is below the Spot price for the
+   *   requested Spot pools.
+   *
+   *   Note: Even if a fleet with the `maintain` request type is in the process of being canceled, it may still publish a
+   *   `launchSpecUnusable` event. This does not mean that the canceled fleet is attempting to launch a new instance.
+   * - `registerWithLoadBalancersFailed` - An attempt to register instances with load balancers failed. For more information, see the
+   *   description of the event.
+   *
    * @public
    */
   EventSubType?: string | undefined;
 
   /**
-   * <p>The ID of the instance. This information is available only for
-   *          <code>instanceChange</code> events.</p>
+   * The ID of the instance. This information is available only for `instanceChange` events.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 }
 
 /**
- * <p>Describes an event in the history of an EC2 Fleet.</p>
+ * Describes an event in the history of an EC2 Fleet.
+ *
  * @public
  */
 export interface HistoryRecordEntry {
   /**
-   * <p>Information about the event.</p>
+   * Information about the event.
+   *
    * @public
    */
   EventInformation?: EventInformation | undefined;
 
   /**
-   * <p>The event type.</p>
+   * The event type.
+   *
    * @public
    */
   EventType?: FleetEventType | undefined;
 
   /**
-   * <p>The date and time of the event, in UTC format (for example,
-   *             <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>Z).</p>
+   * The date and time of the event, in UTC format (for example, *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z).
+   *
    * @public
    */
   Timestamp?: Date | undefined;
@@ -5007,37 +4945,39 @@ export interface HistoryRecordEntry {
  */
 export interface DescribeFleetHistoryResult {
   /**
-   * <p>Information about the events in the history of the EC2 Fleet.</p>
+   * Information about the events in the history of the EC2 Fleet.
+   *
    * @public
    */
   HistoryRecords?: HistoryRecordEntry[] | undefined;
 
   /**
-   * <p>The last date and time for the events, in UTC format (for example,
-   *             <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>Z).
-   *          All records up to this time were retrieved.</p>
-   *          <p>If <code>nextToken</code> indicates that there are more items, this value is not
-   *          present.</p>
+   * The last date and time for the events, in UTC format (for example, *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z). All records up to this time were
+   * retrieved.
+   *
+   * If `nextToken` indicates that there are more items, this value is not present.
+   *
    * @public
    */
   LastEvaluatedTime?: Date | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The ID of the EC Fleet.</p>
+   * The ID of the EC Fleet.
+   *
    * @public
    */
   FleetId?: string | undefined;
 
   /**
-   * <p>The start date and time for the events, in UTC format (for example,
-   *             <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>Z).</p>
+   * The start date and time for the events, in UTC format (for example, *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z).
+   *
    * @public
    */
   StartTime?: Date | undefined;
@@ -5048,41 +4988,41 @@ export interface DescribeFleetHistoryResult {
  */
 export interface DescribeFleetInstancesRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The ID of the EC2 Fleet.</p>
+   * The ID of the EC2 Fleet.
+   *
    * @public
    */
   FleetId: string | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `instance-type` - The instance type.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
@@ -5093,21 +5033,22 @@ export interface DescribeFleetInstancesRequest {
  */
 export interface DescribeFleetInstancesResult {
   /**
-   * <p>The running instances. This list is refreshed periodically and might be out of
-   *          date.</p>
+   * The running instances. This list is refreshed periodically and might be out of date.
+   *
    * @public
    */
   ActiveInstances?: ActiveInstance[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The ID of the EC2 Fleet.</p>
+   * The ID of the EC2 Fleet.
+   *
    * @public
    */
   FleetId?: string | undefined;
@@ -5118,717 +5059,718 @@ export interface DescribeFleetInstancesResult {
  */
 export interface DescribeFleetsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The IDs of the EC2 Fleets.</p>
-   *          <note>
-   *             <p>If a fleet is of type <code>instant</code>, you must specify the fleet ID, otherwise
-   *             it does not appear in the response.</p>
-   *          </note>
+   * The IDs of the EC2 Fleets.
+   *
+   * > **Note:** If a fleet is of type `instant`, you must specify the fleet ID, otherwise it does not appear in the response.
+   *
    * @public
    */
   FleetIds?: string[] | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>activity-status</code> - The progress of the EC2 Fleet ( <code>error</code> |
-   *                   <code>pending-fulfillment</code> | <code>pending-termination</code> |
-   *                   <code>fulfilled</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>excess-capacity-termination-policy</code> - Indicates whether to terminate
-   *                running instances if the target capacity is decreased below the current EC2 Fleet size
-   *                   (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>fleet-state</code> - The state of the EC2 Fleet (<code>submitted</code> |
-   *                   <code>active</code> | <code>deleted</code> | <code>failed</code> |
-   *                   <code>deleted-running</code> | <code>deleted-terminating</code> |
-   *                   <code>modifying</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>replace-unhealthy-instances</code> - Indicates whether EC2 Fleet should replace
-   *                unhealthy instances (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>type</code> - The type of request (<code>instant</code> |
-   *                   <code>request</code> | <code>maintain</code>).</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `activity-status` - The progress of the EC2 Fleet ( `error` | `pending-fulfillment` | `pending-termination` | `fulfilled`).
+   * - `excess-capacity-termination-policy` - Indicates whether to terminate running instances if the target capacity is decreased below the
+   *   current EC2 Fleet size (`true` | `false`).
+   * - `fleet-state` - The state of the EC2 Fleet (`submitted` | `active` | `deleted` | `failed` | `deleted-running` |
+   *   `deleted-terminating` | `modifying`).
+   * - `replace-unhealthy-instances` - Indicates whether EC2 Fleet should replace unhealthy instances (`true` | `false`).
+   * - `type` - The type of request (`instant` | `request` | `maintain`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 }
 
 /**
- * <p>Describes the instances that could not be launched by the fleet.</p>
+ * Describes the instances that could not be launched by the fleet.
+ *
  * @public
  */
 export interface DescribeFleetError {
   /**
-   * <p>The launch templates and overrides that were used for launching the instances. The
-   *          values that you specify in the Overrides replace the values in the launch template.</p>
+   * The launch templates and overrides that were used for launching the instances. The values that you specify in the Overrides replace the
+   * values in the launch template.
+   *
    * @public
    */
   LaunchTemplateAndOverrides?: LaunchTemplateAndOverridesResponse | undefined;
 
   /**
-   * <p>Indicates if the instance that could not be launched was a Spot, On-Demand, Capacity Block for ML,
-   *          or interruptible Capacity Reservation instance. If you are using <code>ReservedCapacityOptions</code> with
-   *          <code>on-demand-capacity-reservation</code> in the <code>ReservationTypes</code> list, the
-   *          value can also be <code>on-demand-capacity-reservation</code>.</p>
+   * Indicates if the instance that could not be launched was a Spot, On-Demand, Capacity Block for ML, or interruptible Capacity
+   * Reservation instance. If you are using `ReservedCapacityOptions` with `on-demand-capacity-reservation` in the `ReservationTypes` list,
+   * the value can also be `on-demand-capacity-reservation`.
+   *
    * @public
    */
   Lifecycle?: InstanceLifecycle | undefined;
 
   /**
-   * <p>The error code that indicates why the instance could not be launched. For more
-   *          information about error codes, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html">Error codes</a>.</p>
+   * The error code that indicates why the instance could not be launched. For more information about error codes, see [Error
+   * codes](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html).
+   *
    * @public
    */
   ErrorCode?: string | undefined;
 
   /**
-   * <p>The error message that describes why the instance could not be launched. For more
-   *          information about error messages, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html">Error codes</a>.</p>
+   * The error message that describes why the instance could not be launched. For more information about error messages, see [Error
+   * codes](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/errors-overview.html).
+   *
    * @public
    */
   ErrorMessage?: string | undefined;
 }
 
 /**
- * <p>Describes the instances that were launched by the fleet.</p>
+ * Describes the instances that were launched by the fleet.
+ *
  * @public
  */
 export interface DescribeFleetsInstances {
   /**
-   * <p>The launch templates and overrides that were used for launching the instances. The
-   *          values that you specify in the Overrides replace the values in the launch template.</p>
+   * The launch templates and overrides that were used for launching the instances. The values that you specify in the Overrides replace the
+   * values in the launch template.
+   *
    * @public
    */
   LaunchTemplateAndOverrides?: LaunchTemplateAndOverridesResponse | undefined;
 
   /**
-   * <p>Indicates if the instance that was launched is a Spot, On-Demand, Capacity Block for ML,
-   *          or interruptible Capacity Reservation instance.</p>
+   * Indicates if the instance that was launched is a Spot, On-Demand, Capacity Block for ML, or interruptible Capacity Reservation
+   * instance.
+   *
    * @public
    */
   Lifecycle?: InstanceLifecycle | undefined;
 
   /**
-   * <p>The IDs of the instances.</p>
+   * The IDs of the instances.
+   *
    * @public
    */
   InstanceIds?: string[] | undefined;
 
   /**
-   * <p>The instance type.</p>
+   * The instance type.
+   *
    * @public
    */
   InstanceType?: _InstanceType | undefined;
 
   /**
-   * <p>The value is <code>windows</code> for Windows instances in an EC2 Fleet. Otherwise, the value is
-   *          blank.</p>
+   * The value is `windows` for Windows instances in an EC2 Fleet. Otherwise, the value is blank.
+   *
    * @public
    */
   Platform?: PlatformValues | undefined;
 }
 
 /**
- * <p>Describes a launch template and overrides.</p>
+ * Describes a launch template and overrides.
+ *
  * @public
  */
 export interface FleetLaunchTemplateConfig {
   /**
-   * <p>The launch template.</p>
+   * The launch template.
+   *
    * @public
    */
   LaunchTemplateSpecification?: FleetLaunchTemplateSpecification | undefined;
 
   /**
-   * <p>Any parameters that you specify override the same parameters in the launch
-   *          template.</p>
+   * Any parameters that you specify override the same parameters in the launch template.
+   *
    * @public
    */
   Overrides?: FleetLaunchTemplateOverrides[] | undefined;
 }
 
 /**
- * <p>Describes the strategy for using unused Capacity Reservations for fulfilling On-Demand
- *          capacity.</p>
- *          <note>
- *             <p>This strategy can only be used if the EC2 Fleet is of type
- *             <code>instant</code>.</p>
- *          </note>
- *          <p>For more information about Capacity Reservations, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html">On-Demand Capacity
- *             Reservations</a> in the <i>Amazon EC2 User Guide</i>. For examples of using
- *          Capacity Reservations in an EC2 Fleet, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-examples.html">EC2 Fleet example
- *             configurations</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * Describes the strategy for using unused Capacity Reservations for fulfilling On-Demand capacity.
+ *
+ * > **Note:** This strategy can only be used if the EC2 Fleet is of type `instant`.
+ *
+ * For more information about Capacity Reservations, see [On-Demand Capacity
+ * Reservations](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html) in the *Amazon EC2 User Guide*. For
+ * examples of using Capacity Reservations in an EC2 Fleet, see [EC2 Fleet example
+ * configurations](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-examples.html) in the *Amazon EC2 User Guide*.
+ *
  * @public
  */
 export interface CapacityReservationOptions {
   /**
-   * <p>Indicates whether to use unused Capacity Reservations for fulfilling On-Demand capacity.</p>
-   *          <p>If you specify <code>use-capacity-reservations-first</code>, the fleet uses unused
-   *          Capacity Reservations to fulfill On-Demand capacity up to the target On-Demand capacity. If
-   *          multiple instance pools have unused Capacity Reservations, the On-Demand allocation
-   *          strategy (<code>lowest-price</code> or <code>prioritized</code>) is applied. If the number
-   *          of unused Capacity Reservations is less than the On-Demand target capacity, the remaining
-   *          On-Demand target capacity is launched according to the On-Demand allocation strategy
-   *             (<code>lowest-price</code> or <code>prioritized</code>).</p>
-   *          <p>If you do not specify a value, the fleet fulfils the On-Demand capacity according to the
-   *          chosen On-Demand allocation strategy.</p>
+   * Indicates whether to use unused Capacity Reservations for fulfilling On-Demand capacity.
+   *
+   * If you specify `use-capacity-reservations-first`, the fleet uses unused Capacity Reservations to fulfill On-Demand capacity up to the
+   * target On-Demand capacity. If multiple instance pools have unused Capacity Reservations, the On-Demand allocation strategy
+   * (`lowest-price` or `prioritized`) is applied. If the number of unused Capacity Reservations is less than the On-Demand target capacity,
+   * the remaining On-Demand target capacity is launched according to the On-Demand allocation strategy (`lowest-price` or `prioritized`).
+   *
+   * If you do not specify a value, the fleet fulfils the On-Demand capacity according to the chosen On-Demand allocation strategy.
+   *
    * @public
    */
   UsageStrategy?: FleetCapacityReservationUsageStrategy | undefined;
 }
 
 /**
- * <p>Describes the configuration of On-Demand Instances in an EC2 Fleet.</p>
+ * Describes the configuration of On-Demand Instances in an EC2 Fleet.
+ *
  * @public
  */
 export interface OnDemandOptions {
   /**
-   * <p>The strategy that determines the order of the launch template overrides to use in
-   *          fulfilling On-Demand capacity.</p>
-   *          <p>
-   *             <code>lowest-price</code> - EC2 Fleet uses price to determine the order, launching the lowest
-   *          price first.</p>
-   *          <p>
-   *             <code>prioritized</code> - EC2 Fleet uses the priority that you assigned to each launch
-   *          template override, launching the highest priority first.</p>
-   *          <p>Default: <code>lowest-price</code>
-   *          </p>
+   * The strategy that determines the order of the launch template overrides to use in fulfilling On-Demand capacity.
+   *
+   * `lowest-price` - EC2 Fleet uses price to determine the order, launching the lowest price first.
+   *
+   * `prioritized` - EC2 Fleet uses the priority that you assigned to each launch template override, launching the highest priority first.
+   *
+   * Default: `lowest-price`
+   *
    * @public
    */
   AllocationStrategy?: FleetOnDemandAllocationStrategy | undefined;
 
   /**
-   * <p>The strategy for using unused Capacity Reservations for fulfilling On-Demand
-   *          capacity.</p>
-   *          <p>Supported only for fleets of type <code>instant</code>.</p>
+   * The strategy for using unused Capacity Reservations for fulfilling On-Demand capacity.
+   *
+   * Supported only for fleets of type `instant`.
+   *
    * @public
    */
   CapacityReservationOptions?: CapacityReservationOptions | undefined;
 
   /**
-   * <p>Indicates that the fleet uses a single instance type to launch all On-Demand Instances in the
-   *          fleet.</p>
-   *          <p>Supported only for fleets of type <code>instant</code>.</p>
+   * Indicates that the fleet uses a single instance type to launch all On-Demand Instances in the fleet.
+   *
+   * Supported only for fleets of type `instant`.
+   *
    * @public
    */
   SingleInstanceType?: boolean | undefined;
 
   /**
-   * <p>Indicates that the fleet launches all On-Demand Instances into a single Availability Zone.</p>
-   *          <p>Supported only for fleets of type <code>instant</code>.</p>
+   * Indicates that the fleet launches all On-Demand Instances into a single Availability Zone.
+   *
+   * Supported only for fleets of type `instant`.
+   *
    * @public
    */
   SingleAvailabilityZone?: boolean | undefined;
 
   /**
-   * <p>The minimum target capacity for On-Demand Instances in the fleet. If this minimum capacity isn't
-   *          reached, no instances are launched.</p>
-   *          <p>Constraints: Maximum value of <code>1000</code>. Supported only for fleets of type
-   *             <code>instant</code>.</p>
-   *          <p>At least one of the following must be specified: <code>SingleAvailabilityZone</code> |
-   *          <code>SingleInstanceType</code>
-   *          </p>
+   * The minimum target capacity for On-Demand Instances in the fleet. If this minimum capacity isn't reached, no instances are launched.
+   *
+   * Constraints: Maximum value of `1000`. Supported only for fleets of type `instant`.
+   *
+   * At least one of the following must be specified: `SingleAvailabilityZone` | `SingleInstanceType`
+   *
    * @public
    */
   MinTargetCapacity?: number | undefined;
 
   /**
-   * <p>The maximum amount per hour for On-Demand Instances that you're willing to pay.</p>
-   *          <note>
-   *             <p>If your fleet includes T instances that are configured as <code>unlimited</code>, and
-   *             if their average CPU usage exceeds the baseline utilization, you will incur a charge for
-   *             surplus credits. The <code>maxTotalPrice</code> does not account for surplus credits,
-   *             and, if you use surplus credits, your final cost might be higher than what you specified
-   *             for <code>maxTotalPrice</code>. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits">Surplus credits can incur charges</a> in the
-   *                <i>Amazon EC2 User Guide</i>.</p>
-   *          </note>
+   * The maximum amount per hour for On-Demand Instances that you're willing to pay.
+   *
+   * > **Note:** If your fleet includes T instances that are configured as `unlimited`, and if their average CPU usage exceeds the baseline
+   * > utilization, you will incur a charge for surplus credits. The `maxTotalPrice` does not account for surplus credits, and, if you use
+   * > surplus credits, your final cost might be higher than what you specified for `maxTotalPrice`. For more information, see [Surplus
+   * > credits can incur
+   * > charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+   * > in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   MaxTotalPrice?: string | undefined;
 }
 
 /**
- * <p>Describes the fallback behavior for an EC2 Fleet that uses reserved capacity when the
- *             reserved capacity is not enough to meet the target capacity. If you don't specify
- *             fallback options, EC2 Fleet does not fall back to any other market type after the specified
- *             reservation types are exhausted.</p>
+ * Describes the fallback behavior for an EC2 Fleet that uses reserved capacity when the reserved capacity is not enough to meet the
+ * target capacity. If you don't specify fallback options, EC2 Fleet does not fall back to any other market type after the specified
+ * reservation types are exhausted.
+ *
  * @public
  */
 export interface ReservedCapacityFallbackOptions {
   /**
-   * <p>The instance purchasing options to fall back to when the reserved capacity is not
-   *             enough to meet the target capacity. The only supported value is <code>on-demand</code>,
-   *             which launches On-Demand Instances to fulfill the remaining target capacity.</p>
+   * The instance purchasing options to fall back to when the reserved capacity is not enough to meet the target capacity. The only
+   * supported value is `on-demand`, which launches On-Demand Instances to fulfill the remaining target capacity.
+   *
    * @public
    */
   MarketTypes?: ReservedCapacityFallbackMarketType[] | undefined;
 }
 
 /**
- * <p>Defines EC2 Fleet preferences for utilizing reserved capacity when <code>DefaultTargetCapacityType</code>
- *             is set to <code>reserved-capacity</code>. EC2 Fleet can fulfill reserved capacity using On-Demand Capacity Reservations,
- *             Capacity Blocks for ML, and interruptible Capacity Reservations.</p>
+ * Defines EC2 Fleet preferences for utilizing reserved capacity when `DefaultTargetCapacityType` is set to `reserved-capacity`. EC2 Fleet
+ * can fulfill reserved capacity using On-Demand Capacity Reservations, Capacity Blocks for ML, and interruptible Capacity Reservations.
+ *
  * @public
  */
 export interface ReservedCapacityOptions {
   /**
-   * <p>The strategy that determines the order in which EC2 Fleet launches instances across the
-   *             reservation types that you specify. The only supported value is <code>prioritized</code>,
-   *             which launches instances in the priority order that you specify in your launch template
-   *             overrides. If you don't specify an allocation strategy, instances are launched in a
-   *             random order.</p>
+   * The strategy that determines the order in which EC2 Fleet launches instances across the reservation types that you specify. The only
+   * supported value is `prioritized`, which launches instances in the priority order that you specify in your launch template overrides. If
+   * you don't specify an allocation strategy, instances are launched in a random order.
+   *
    * @public
    */
   AllocationStrategy?: ReservedCapacityAllocationStrategy | undefined;
 
   /**
-   * <p>The types of Capacity Reservations used for fulfilling the EC2 Fleet request.</p>
+   * The types of Capacity Reservations used for fulfilling the EC2 Fleet request.
+   *
    * @public
    */
   ReservationTypes?: FleetReservationType[] | undefined;
 
   /**
-   * <p>The fallback behavior for the EC2 Fleet when there is not enough reserved capacity available
-   *             to meet the target capacity.</p>
+   * The fallback behavior for the EC2 Fleet when there is not enough reserved capacity available to meet the target capacity.
+   *
    * @public
    */
   ReservedCapacityFallbackOptions?: ReservedCapacityFallbackOptions | undefined;
 }
 
 /**
- * <p>The strategy to use when Amazon EC2 emits a signal that your Spot Instance is at an
- *          elevated risk of being interrupted.</p>
+ * The strategy to use when Amazon EC2 emits a signal that your Spot Instance is at an elevated risk of being interrupted.
+ *
  * @public
  */
 export interface FleetSpotCapacityRebalance {
   /**
-   * <p>The replacement strategy to use. Only available for fleets of type
-   *          <code>maintain</code>.</p>
-   *          <p>
-   *             <code>launch</code> - EC2 Fleet launches a new replacement Spot Instance when a
-   *          rebalance notification is emitted for an existing Spot Instance in the fleet. EC2 Fleet
-   *          does not terminate the instances that receive a rebalance notification. You can terminate
-   *          the old instances, or you can leave them running. You are charged for all instances while
-   *          they are running. </p>
-   *          <p>
-   *             <code>launch-before-terminate</code> - EC2 Fleet launches a new replacement Spot
-   *          Instance when a rebalance notification is emitted for an existing Spot Instance in the
-   *          fleet, and then, after a delay that you specify (in <code>TerminationDelay</code>),
-   *          terminates the instances that received a rebalance notification.</p>
+   * The replacement strategy to use. Only available for fleets of type `maintain`.
+   *
+   * `launch` - EC2 Fleet launches a new replacement Spot Instance when a rebalance notification is emitted for an existing Spot Instance in
+   * the fleet. EC2 Fleet does not terminate the instances that receive a rebalance notification. You can terminate the old instances, or
+   * you can leave them running. You are charged for all instances while they are running.
+   *
+   * `launch-before-terminate` - EC2 Fleet launches a new replacement Spot Instance when a rebalance notification is emitted for an existing
+   * Spot Instance in the fleet, and then, after a delay that you specify (in `TerminationDelay`), terminates the instances that received a
+   * rebalance notification.
+   *
    * @public
    */
   ReplacementStrategy?: FleetReplacementStrategy | undefined;
 
   /**
-   * <p>The amount of time (in seconds) that Amazon EC2 waits before terminating the old Spot
-   *          Instance after launching a new replacement Spot Instance.</p>
-   *          <p>Required when <code>ReplacementStrategy</code> is set to <code>launch-before-terminate</code>.</p>
-   *          <p>Not valid when <code>ReplacementStrategy</code> is set to <code>launch</code>.</p>
-   *          <p>Valid values: Minimum value of <code>120</code> seconds. Maximum value of <code>7200</code> seconds.</p>
+   * The amount of time (in seconds) that Amazon EC2 waits before terminating the old Spot Instance after launching a new replacement Spot
+   * Instance.
+   *
+   * Required when `ReplacementStrategy` is set to `launch-before-terminate`.
+   *
+   * Not valid when `ReplacementStrategy` is set to `launch`.
+   *
+   * Valid values: Minimum value of `120` seconds. Maximum value of `7200` seconds.
+   *
    * @public
    */
   TerminationDelay?: number | undefined;
 }
 
 /**
- * <p>The strategies for managing your Spot Instances that are at an elevated risk of being
- *          interrupted.</p>
+ * The strategies for managing your Spot Instances that are at an elevated risk of being interrupted.
+ *
  * @public
  */
 export interface FleetSpotMaintenanceStrategies {
   /**
-   * <p>The strategy to use when Amazon EC2 emits a signal that your Spot Instance is at an
-   *          elevated risk of being interrupted.</p>
+   * The strategy to use when Amazon EC2 emits a signal that your Spot Instance is at an elevated risk of being interrupted.
+   *
    * @public
    */
   CapacityRebalance?: FleetSpotCapacityRebalance | undefined;
 }
 
 /**
- * <p>Describes the configuration of Spot Instances in an EC2 Fleet.</p>
+ * Describes the configuration of Spot Instances in an EC2 Fleet.
+ *
  * @public
  */
 export interface SpotOptions {
   /**
-   * <p>The strategy that determines how to allocate the target Spot Instance capacity across the Spot Instance
-   *          pools specified by the EC2 Fleet launch configuration. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-allocation-strategy.html">Allocation strategies for Spot Instances</a> in the
-   *          <i>Amazon EC2 User Guide</i>.</p>
-   *          <dl>
-   *             <dt>price-capacity-optimized (recommended)</dt>
-   *             <dd>
-   *                <p>EC2 Fleet identifies the pools with
-   *                   the highest capacity availability for the number of instances that are launching. This means
-   *                   that we will request Spot Instances from the pools that we believe have the lowest chance of interruption
-   *                   in the near term. EC2 Fleet then requests Spot Instances from the lowest priced of these pools.</p>
-   *             </dd>
-   *             <dt>capacity-optimized</dt>
-   *             <dd>
-   *                <p>EC2 Fleet identifies the pools with
-   *                   the highest capacity availability for the number of instances that are launching. This means
-   *                   that we will request Spot Instances from the pools that we believe have the lowest chance of interruption
-   *                   in the near term. To give certain
-   *                   instance types a higher chance of launching first, use
-   *                   <code>capacity-optimized-prioritized</code>. Set a priority for each instance type by
-   *                   using the <code>Priority</code> parameter for <code>LaunchTemplateOverrides</code>. You can
-   *                   assign the same priority to different <code>LaunchTemplateOverrides</code>. EC2 implements
-   *                   the priorities on a best-effort basis, but optimizes for capacity first.
-   *                   <code>capacity-optimized-prioritized</code> is supported only if your EC2 Fleet uses a
-   *                   launch template. Note that if the On-Demand <code>AllocationStrategy</code> is set to
-   *                   <code>prioritized</code>, the same priority is applied when fulfilling On-Demand
-   *                   capacity.</p>
-   *             </dd>
-   *             <dt>diversified</dt>
-   *             <dd>
-   *                <p>EC2 Fleet requests instances from all of the Spot Instance pools that you
-   *                   specify.</p>
-   *             </dd>
-   *             <dt>lowest-price (not recommended)</dt>
-   *             <dd>
-   *                <important>
-   *                   <p>We don't recommend the <code>lowest-price</code> allocation strategy because
-   *                      it has the highest risk of interruption for your Spot Instances.</p>
-   *                </important>
-   *                <p>EC2 Fleet requests instances from the lowest priced Spot Instance pool that has available
-   *                   capacity. If the lowest priced pool doesn't have available capacity, the Spot Instances
-   *                   come from the next lowest priced pool that has available capacity. If a pool runs
-   *                   out of capacity before fulfilling your desired capacity, EC2 Fleet will continue to
-   *                   fulfill your request by drawing from the next lowest priced pool. To ensure that
-   *                   your desired capacity is met, you might receive Spot Instances from several pools. Because
-   *                   this strategy only considers instance price and not capacity availability, it
-   *                   might lead to high interruption rates.</p>
-   *             </dd>
-   *          </dl>
-   *          <p>Default: <code>lowest-price</code>
-   *          </p>
+   * The strategy that determines how to allocate the target Spot Instance capacity across the Spot Instance pools specified by the EC2
+   * Fleet launch configuration. For more information, see [Allocation strategies for Spot
+   * Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-allocation-strategy.html) in the *Amazon EC2 User Guide*.
+   *
+   * - **price-capacity-optimized (recommended)**
+   *
+   *   EC2 Fleet identifies the pools with the highest capacity availability for the number of instances that are launching. This means that
+   *   we will request Spot Instances from the pools that we believe have the lowest chance of interruption in the near term. EC2 Fleet then
+   *   requests Spot Instances from the lowest priced of these pools.
+   *
+   * - **capacity-optimized**
+   *
+   *   EC2 Fleet identifies the pools with the highest capacity availability for the number of instances that are launching. This means that
+   *   we will request Spot Instances from the pools that we believe have the lowest chance of interruption in the near term. To give
+   *   certain instance types a higher chance of launching first, use `capacity-optimized-prioritized`. Set a priority for each instance
+   *   type by using the `Priority` parameter for `LaunchTemplateOverrides`. You can assign the same priority to different
+   *   `LaunchTemplateOverrides`. EC2 implements the priorities on a best-effort basis, but optimizes for capacity first.
+   *   `capacity-optimized-prioritized` is supported only if your EC2 Fleet uses a launch template. Note that if the On-Demand
+   *   `AllocationStrategy` is set to `prioritized`, the same priority is applied when fulfilling On-Demand capacity.
+   *
+   * - **diversified**
+   *
+   *   EC2 Fleet requests instances from all of the Spot Instance pools that you specify.
+   *
+   * - **lowest-price (not recommended)**
+   *
+   *   > **Important:** We don't recommend the `lowest-price` allocation strategy because it has the highest risk of interruption for your
+   *   Spot Instances.
+   *
+   *   EC2 Fleet requests instances from the lowest priced Spot Instance pool that has available capacity. If the lowest priced pool doesn't
+   *   have available capacity, the Spot Instances come from the next lowest priced pool that has available capacity. If a pool runs out of
+   *   capacity before fulfilling your desired capacity, EC2 Fleet will continue to fulfill your request by drawing from the next lowest
+   *   priced pool. To ensure that your desired capacity is met, you might receive Spot Instances from several pools. Because this strategy
+   *   only considers instance price and not capacity availability, it might lead to high interruption rates.
+   *
+   * Default: `lowest-price`
+   *
    * @public
    */
   AllocationStrategy?: SpotAllocationStrategy | undefined;
 
   /**
-   * <p>The strategies for managing your workloads on your Spot Instances that will be
-   *          interrupted. Currently only the capacity rebalance strategy is available.</p>
+   * The strategies for managing your workloads on your Spot Instances that will be interrupted. Currently only the capacity rebalance
+   * strategy is available.
+   *
    * @public
    */
   MaintenanceStrategies?: FleetSpotMaintenanceStrategies | undefined;
 
   /**
-   * <p>The behavior when a Spot Instance is interrupted.</p>
-   *          <p>Default: <code>terminate</code>
-   *          </p>
+   * The behavior when a Spot Instance is interrupted.
+   *
+   * Default: `terminate`
+   *
    * @public
    */
   InstanceInterruptionBehavior?: SpotInstanceInterruptionBehavior | undefined;
 
   /**
-   * <p>The number of Spot pools across which to allocate your target Spot capacity. Supported
-   *          only when <code>AllocationStrategy</code> is set to <code>lowest-price</code>. EC2 Fleet selects
-   *          the cheapest Spot pools and evenly allocates your target Spot capacity across the number of
-   *          Spot pools that you specify.</p>
-   *          <p>Note that EC2 Fleet attempts to draw Spot Instances from the number of pools that you specify on a
-   *          best effort basis. If a pool runs out of Spot capacity before fulfilling your target
-   *          capacity, EC2 Fleet will continue to fulfill your request by drawing from the next cheapest
-   *          pool. To ensure that your target capacity is met, you might receive Spot Instances from more than
-   *          the number of pools that you specified. Similarly, if most of the pools have no Spot
-   *          capacity, you might receive your full target capacity from fewer than the number of pools
-   *          that you specified.</p>
+   * The number of Spot pools across which to allocate your target Spot capacity. Supported only when `AllocationStrategy` is set to
+   * `lowest-price`. EC2 Fleet selects the cheapest Spot pools and evenly allocates your target Spot capacity across the number of Spot
+   * pools that you specify.
+   *
+   * Note that EC2 Fleet attempts to draw Spot Instances from the number of pools that you specify on a best effort basis. If a pool runs
+   * out of Spot capacity before fulfilling your target capacity, EC2 Fleet will continue to fulfill your request by drawing from the next
+   * cheapest pool. To ensure that your target capacity is met, you might receive Spot Instances from more than the number of pools that you
+   * specified. Similarly, if most of the pools have no Spot capacity, you might receive your full target capacity from fewer than the
+   * number of pools that you specified.
+   *
    * @public
    */
   InstancePoolsToUseCount?: number | undefined;
 
   /**
-   * <p>Indicates that the fleet uses a single instance type to launch all Spot Instances in the
-   *          fleet.</p>
-   *          <p>Supported only for fleets of type <code>instant</code>.</p>
+   * Indicates that the fleet uses a single instance type to launch all Spot Instances in the fleet.
+   *
+   * Supported only for fleets of type `instant`.
+   *
    * @public
    */
   SingleInstanceType?: boolean | undefined;
 
   /**
-   * <p>Indicates that the fleet launches all Spot Instances into a single Availability Zone.</p>
-   *          <p>Supported only for fleets of type <code>instant</code>.</p>
+   * Indicates that the fleet launches all Spot Instances into a single Availability Zone.
+   *
+   * Supported only for fleets of type `instant`.
+   *
    * @public
    */
   SingleAvailabilityZone?: boolean | undefined;
 
   /**
-   * <p>The minimum target capacity for Spot Instances in the fleet. If this minimum capacity isn't
-   *          reached, no instances are launched.</p>
-   *          <p>Constraints: Maximum value of <code>1000</code>. Supported only for fleets of type
-   *             <code>instant</code>.</p>
-   *          <p>At least one of the following must be specified: <code>SingleAvailabilityZone</code> |
-   *             <code>SingleInstanceType</code>
-   *          </p>
+   * The minimum target capacity for Spot Instances in the fleet. If this minimum capacity isn't reached, no instances are launched.
+   *
+   * Constraints: Maximum value of `1000`. Supported only for fleets of type `instant`.
+   *
+   * At least one of the following must be specified: `SingleAvailabilityZone` | `SingleInstanceType`
+   *
    * @public
    */
   MinTargetCapacity?: number | undefined;
 
   /**
-   * <p>The maximum amount per hour for Spot Instances that you're willing to pay. We do not recommend
-   *          using this parameter because it can lead to increased interruptions. If you do not specify
-   *          this parameter, you will pay the current Spot price.</p>
-   *          <important>
-   *             <p>If you specify a maximum price, your Spot Instances will be interrupted more frequently than if you do not specify this parameter.</p>
-   *          </important>
-   *          <note>
-   *             <p>If your fleet includes T instances that are configured as <code>unlimited</code>, and
-   *             if their average CPU usage exceeds the baseline utilization, you will incur a charge for
-   *             surplus credits. The <code>maxTotalPrice</code> does not account for surplus credits,
-   *             and, if you use surplus credits, your final cost might be higher than what you specified
-   *             for <code>maxTotalPrice</code>. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits">Surplus credits can incur charges</a> in the
-   *                <i>Amazon EC2 User Guide</i>.</p>
-   *          </note>
+   * The maximum amount per hour for Spot Instances that you're willing to pay. We do not recommend using this parameter because it can lead
+   * to increased interruptions. If you do not specify this parameter, you will pay the current Spot price.
+   *
+   * > **Important:** If you specify a maximum price, your Spot Instances will be interrupted more frequently than if you do not specify
+   * > this parameter.
+   *
+   * > **Note:** If your fleet includes T instances that are configured as `unlimited`, and if their average CPU usage exceeds the baseline
+   * > utilization, you will incur a charge for surplus credits. The `maxTotalPrice` does not account for surplus credits, and, if you use
+   * > surplus credits, your final cost might be higher than what you specified for `maxTotalPrice`. For more information, see [Surplus
+   * > credits can incur
+   * > charges](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances-unlimited-mode-concepts.html#unlimited-mode-surplus-credits)
+   * > in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   MaxTotalPrice?: string | undefined;
 }
 
 /**
- * <p>The number of units to request. You can choose to set the target capacity in terms of
- *          instances or a performance characteristic that is important to your application workload,
- *          such as vCPUs, memory, or I/O. If the request type is <code>maintain</code>, you can
- *          specify a target capacity of 0 and add capacity later.</p>
- *          <p>You can use the On-Demand Instance <code>MaxTotalPrice</code> parameter, the Spot Instance
- *             <code>MaxTotalPrice</code>, or both to ensure that your fleet cost does not exceed your
- *          budget. If you set a maximum price per hour for the On-Demand Instances and Spot Instances in your request, EC2 Fleet
- *          will launch instances until it reaches the maximum amount that you're willing to pay. When
- *          the maximum amount you're willing to pay is reached, the fleet stops launching instances
- *          even if it hasn’t met the target capacity. The <code>MaxTotalPrice</code> parameters are
- *          located in <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_OnDemandOptions.html">OnDemandOptions</a>
- *          and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotOptions">SpotOptions</a>.</p>
+ * The number of units to request. You can choose to set the target capacity in terms of instances or a performance characteristic that is
+ * important to your application workload, such as vCPUs, memory, or I/O. If the request type is `maintain`, you can specify a target
+ * capacity of 0 and add capacity later.
+ *
+ * You can use the On-Demand Instance `MaxTotalPrice` parameter, the Spot Instance `MaxTotalPrice`, or both to ensure that your fleet cost
+ * does not exceed your budget. If you set a maximum price per hour for the On-Demand Instances and Spot Instances in your request, EC2
+ * Fleet will launch instances until it reaches the maximum amount that you're willing to pay. When the maximum amount you're willing to
+ * pay is reached, the fleet stops launching instances even if it hasn’t met the target capacity. The `MaxTotalPrice` parameters are
+ * located in [OnDemandOptions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_OnDemandOptions.html) and
+ * [SpotOptions](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SpotOptions).
+ *
  * @public
  */
 export interface TargetCapacitySpecification {
   /**
-   * <p>The number of units to request, filled the default target capacity type.</p>
+   * The number of units to request, filled the default target capacity type.
+   *
    * @public
    */
   TotalTargetCapacity?: number | undefined;
 
   /**
-   * <p>The number of On-Demand units to request. If you specify a target capacity for Spot units, you cannot specify a target capacity for On-Demand units.</p>
+   * The number of On-Demand units to request. If you specify a target capacity for Spot units, you cannot specify a target capacity for
+   * On-Demand units.
+   *
    * @public
    */
   OnDemandTargetCapacity?: number | undefined;
 
   /**
-   * <p>The maximum number of Spot units to launch. If you specify a target capacity for On-Demand units, you cannot specify a target capacity for Spot units.</p>
+   * The maximum number of Spot units to launch. If you specify a target capacity for On-Demand units, you cannot specify a target capacity
+   * for Spot units.
+   *
    * @public
    */
   SpotTargetCapacity?: number | undefined;
 
   /**
-   * <p>The default target capacity type.</p>
+   * The default target capacity type.
+   *
    * @public
    */
   DefaultTargetCapacityType?: DefaultTargetCapacityType | undefined;
 
   /**
-   * <p>The unit for the target capacity.</p>
+   * The unit for the target capacity.
+   *
    * @public
    */
   TargetCapacityUnitType?: TargetCapacityUnitType | undefined;
 }
 
 /**
- * <p>Describes an EC2 Fleet.</p>
+ * Describes an EC2 Fleet.
+ *
  * @public
  */
 export interface FleetData {
   /**
-   * <p>The progress of the EC2 Fleet.</p>
-   *          <p>For fleets of type <code>instant</code>, the status is <code>fulfilled</code> after all
-   *          requests are placed, regardless of whether target capacity is met (this is the only
-   *          possible status for <code>instant</code> fleets).</p>
-   *          <p>For fleets of type <code>request</code> or <code>maintain</code>, the status is
-   *             <code>pending_fulfillment</code> after all requests are placed, <code>fulfilled</code>
-   *          when the fleet size meets or exceeds target capacity, <code>pending_termination</code>
-   *          while instances are terminating when fleet size is decreased, and <code>error</code> if
-   *          there's an error.</p>
+   * The progress of the EC2 Fleet.
+   *
+   * For fleets of type `instant`, the status is `fulfilled` after all requests are placed, regardless of whether target capacity is met
+   * (this is the only possible status for `instant` fleets).
+   *
+   * For fleets of type `request` or `maintain`, the status is `pending_fulfillment` after all requests are placed, `fulfilled` when the
+   * fleet size meets or exceeds target capacity, `pending_termination` while instances are terminating when fleet size is decreased, and
+   * `error` if there's an error.
+   *
    * @public
    */
   ActivityStatus?: FleetActivityStatus | undefined;
 
   /**
-   * <p>The creation date and time of the EC2 Fleet.</p>
+   * The creation date and time of the EC2 Fleet.
+   *
    * @public
    */
   CreateTime?: Date | undefined;
 
   /**
-   * <p>The ID of the EC2 Fleet.</p>
+   * The ID of the EC2 Fleet.
+   *
    * @public
    */
   FleetId?: string | undefined;
 
   /**
-   * <p>The state of the EC2 Fleet.</p>
+   * The state of the EC2 Fleet.
+   *
    * @public
    */
   FleetState?: FleetStateCode | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *          request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring
-   *             idempotency</a>.</p>
-   *          <p>Constraints: Maximum 64 ASCII characters</p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensuring
+   * idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+   *
+   * Constraints: Maximum 64 ASCII characters
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>Indicates whether running instances should be terminated if the target capacity of the
-   *          EC2 Fleet is decreased below the current size of the EC2 Fleet.</p>
-   *          <p>Supported only for fleets of type <code>maintain</code>.</p>
+   * Indicates whether running instances should be terminated if the target capacity of the EC2 Fleet is decreased below the current size of
+   * the EC2 Fleet.
+   *
+   * Supported only for fleets of type `maintain`.
+   *
    * @public
    */
   ExcessCapacityTerminationPolicy?: FleetExcessCapacityTerminationPolicy | undefined;
 
   /**
-   * <p>The number of units fulfilled by this request compared to the set target
-   *          capacity.</p>
+   * The number of units fulfilled by this request compared to the set target capacity.
+   *
    * @public
    */
   FulfilledCapacity?: number | undefined;
 
   /**
-   * <p>The number of units fulfilled by this request compared to the set target On-Demand
-   *          capacity.</p>
+   * The number of units fulfilled by this request compared to the set target On-Demand capacity.
+   *
    * @public
    */
   FulfilledOnDemandCapacity?: number | undefined;
 
   /**
-   * <p>The launch template and overrides.</p>
+   * The launch template and overrides.
+   *
    * @public
    */
   LaunchTemplateConfigs?: FleetLaunchTemplateConfig[] | undefined;
 
   /**
-   * <p>The number of units to request. You can choose to set the target capacity in terms of
-   *          instances or a performance characteristic that is important to your application workload,
-   *          such as vCPUs, memory, or I/O. If the request type is <code>maintain</code>, you can
-   *          specify a target capacity of 0 and add capacity later.</p>
+   * The number of units to request. You can choose to set the target capacity in terms of instances or a performance characteristic that is
+   * important to your application workload, such as vCPUs, memory, or I/O. If the request type is `maintain`, you can specify a target
+   * capacity of 0 and add capacity later.
+   *
    * @public
    */
   TargetCapacitySpecification?: TargetCapacitySpecification | undefined;
 
   /**
-   * <p>Indicates whether running instances should be terminated when the EC2 Fleet expires. </p>
+   * Indicates whether running instances should be terminated when the EC2 Fleet expires.
+   *
    * @public
    */
   TerminateInstancesWithExpiration?: boolean | undefined;
 
   /**
-   * <p>The type of request. Indicates whether the EC2 Fleet only <code>requests</code> the target
-   *          capacity, or also attempts to <code>maintain</code> it. If you request a certain target
-   *          capacity, EC2 Fleet only places the required requests; it does not attempt to replenish
-   *          instances if capacity is diminished, and it does not submit requests in alternative
-   *          capacity pools if capacity is unavailable. To maintain a certain target capacity, EC2 Fleet
-   *          places the required requests to meet this target capacity. It also automatically
-   *          replenishes any interrupted Spot Instances. Default: <code>maintain</code>.</p>
+   * The type of request. Indicates whether the EC2 Fleet only `requests` the target capacity, or also attempts to `maintain` it. If you
+   * request a certain target capacity, EC2 Fleet only places the required requests; it does not attempt to replenish instances if capacity
+   * is diminished, and it does not submit requests in alternative capacity pools if capacity is unavailable. To maintain a certain target
+   * capacity, EC2 Fleet places the required requests to meet this target capacity. It also automatically replenishes any interrupted Spot
+   * Instances. Default: `maintain`.
+   *
    * @public
    */
   Type?: FleetType | undefined;
 
   /**
-   * <p>The start date and time of the request, in UTC format (for example,
-   *             <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>Z).
-   *          The default is to start fulfilling the request immediately. </p>
+   * The start date and time of the request, in UTC format (for example, *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z). The default is to start
+   * fulfilling the request immediately.
+   *
    * @public
    */
   ValidFrom?: Date | undefined;
 
   /**
-   * <p>The end date and time of the request, in UTC format (for example,
-   *             <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>Z).
-   *          At this point, no new instance requests are placed or able to fulfill the request. The
-   *          default end date is 7 days from the current date. </p>
+   * The end date and time of the request, in UTC format (for example, *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z). At this point, no new instance
+   * requests are placed or able to fulfill the request. The default end date is 7 days from the current date.
+   *
    * @public
    */
   ValidUntil?: Date | undefined;
 
   /**
-   * <p>Indicates whether EC2 Fleet should replace unhealthy Spot Instances. Supported only for
-   *          fleets of type <code>maintain</code>. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-ec2-fleet.html#ec2-fleet-health-checks">EC2 Fleet
-   *             health checks</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * Indicates whether EC2 Fleet should replace unhealthy Spot Instances. Supported only for fleets of type `maintain`. For more
+   * information, see [EC2 Fleet health
+   * checks](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-ec2-fleet.html#ec2-fleet-health-checks) in the *Amazon EC2 User
+   * Guide*.
+   *
    * @public
    */
   ReplaceUnhealthyInstances?: boolean | undefined;
 
   /**
-   * <p>The configuration of Spot Instances in an EC2 Fleet.</p>
+   * The configuration of Spot Instances in an EC2 Fleet.
+   *
    * @public
    */
   SpotOptions?: SpotOptions | undefined;
 
   /**
-   * <p>The allocation strategy of On-Demand Instances in an EC2 Fleet.</p>
+   * The allocation strategy of On-Demand Instances in an EC2 Fleet.
+   *
    * @public
    */
   OnDemandOptions?: OnDemandOptions | undefined;
 
   /**
-   * <p>Defines EC2 Fleet preferences for utilizing reserved capacity when DefaultTargetCapacityType is set to <code>reserved-capacity</code>.</p>
+   * Defines EC2 Fleet preferences for utilizing reserved capacity when DefaultTargetCapacityType is set to `reserved-capacity`.
+   *
    * @public
    */
   ReservedCapacityOptions?: ReservedCapacityOptions | undefined;
 
   /**
-   * <p>The tags for an EC2 Fleet resource.</p>
+   * The tags for an EC2 Fleet resource.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>Information about the instances that could not be launched by the fleet. Valid only when
-   *          <b>Type</b> is set to <code>instant</code>.</p>
+   * Information about the instances that could not be launched by the fleet. Valid only when **Type** is set to `instant`.
+   *
    * @public
    */
   Errors?: DescribeFleetError[] | undefined;
 
   /**
-   * <p>Information about the instances that were launched by the fleet. Valid only when
-   *          <b>Type</b> is set to <code>instant</code>.</p>
+   * Information about the instances that were launched by the fleet. Valid only when **Type** is set to `instant`.
+   *
    * @public
    */
   Instances?: DescribeFleetsInstances[] | undefined;
 
   /**
-   * <p>Reserved.</p>
+   * Reserved.
+   *
    * @public
    */
   Context?: string | undefined;
@@ -5839,14 +5781,15 @@ export interface FleetData {
  */
 export interface DescribeFleetsResult {
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Information about the EC2 Fleets.</p>
+   * Information about the EC2 Fleets.
+   *
    * @public
    */
   Fleets?: FleetData[] | undefined;
@@ -5857,235 +5800,237 @@ export interface DescribeFleetsResult {
  */
 export interface DescribeFlowLogsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>deliver-log-status</code> - The status of the logs delivery (<code>SUCCESS</code> |
-   *                     <code>FAILED</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>log-destination-type</code> - The type of destination for the flow log
-   *                     data (<code>cloud-watch-logs</code> | <code>s3</code> |
-   *                         <code>kinesis-data-firehose</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>flow-log-id</code> - The ID of the flow log.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>log-group-name</code> - The name of the log group.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>resource-id</code> - The ID of the VPC, subnet, or network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>traffic-type</code> - The type of traffic (<code>ACCEPT</code> |
-   *                     <code>REJECT</code> | <code>ALL</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `deliver-log-status` - The status of the logs delivery (`SUCCESS` | `FAILED`).
+   * - `log-destination-type` - The type of destination for the flow log data (`cloud-watch-logs` | `s3` | `kinesis-data-firehose`).
+   * - `flow-log-id` - The ID of the flow log.
+   * - `log-group-name` - The name of the log group.
+   * - `resource-id` - The ID of the VPC, subnet, or network interface.
+   * - `traffic-type` - The type of traffic (`ACCEPT` | `REJECT` | `ALL`).
+   * - `tag`:&lt;key&gt; - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value
+   *   as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify
+   *   `tag:Owner` for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   *
    * @public
    */
   Filter?: Filter[] | undefined;
 
   /**
-   * <p>One or more flow log IDs.</p>
-   *          <p>Constraint: Maximum of 1000 flow log IDs.</p>
+   * One or more flow log IDs.
+   *
+   * Constraint: Maximum of 1000 flow log IDs.
+   *
    * @public
    */
   FlowLogIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token to request the next page of items. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token to request the next page of items. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Describes the destination options for a flow log.</p>
+ * Describes the destination options for a flow log.
+ *
  * @public
  */
 export interface DestinationOptionsResponse {
   /**
-   * <p>The format for the flow log.</p>
+   * The format for the flow log.
+   *
    * @public
    */
   FileFormat?: DestinationFileFormat | undefined;
 
   /**
-   * <p>Indicates whether to use Hive-compatible prefixes for flow logs stored in Amazon S3.</p>
+   * Indicates whether to use Hive-compatible prefixes for flow logs stored in Amazon S3.
+   *
    * @public
    */
   HiveCompatiblePartitions?: boolean | undefined;
 
   /**
-   * <p>Indicates whether to partition the flow log per hour.</p>
+   * Indicates whether to partition the flow log per hour.
+   *
    * @public
    */
   PerHourPartition?: boolean | undefined;
 }
 
 /**
- * <p>A single resource's tag configuration associated with the Flow Logs Amazon EC2 Tags feature fields in your custom log format.</p>
+ * A single resource's tag configuration associated with the Flow Logs Amazon EC2 Tags feature fields in your custom log format.
+ *
  * @public
  */
 export interface TagFieldSpecificationResponse {
   /**
-   * <p>The resource type for the tag keys associated with the Flow Logs Amazon EC2 Tags feature fields in your custom log format.</p>
+   * The resource type for the tag keys associated with the Flow Logs Amazon EC2 Tags feature fields in your custom log format.
+   *
    * @public
    */
   ResourceType?: TaggableResourceType | undefined;
 
   /**
-   * <p>The tag keys on your tagged resources to be displayed by the Flow Logs Amazon EC2 Tags feature fields in your custom log format.</p>
+   * The tag keys on your tagged resources to be displayed by the Flow Logs Amazon EC2 Tags feature fields in your custom log format.
+   *
    * @public
    */
   TagKeys?: string[] | undefined;
 }
 
 /**
- * <p>Describes a flow log.</p>
+ * Describes a flow log.
+ *
  * @public
  */
 export interface FlowLog {
   /**
-   * <p>The date and time the flow log was created.</p>
+   * The date and time the flow log was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>Information about the error that occurred. <code>Rate limited</code> indicates that
-   *             CloudWatch Logs throttling has been applied for one or more network interfaces, or that you've
-   *             reached the limit on the number of log groups that you can create. <code>Access
-   *                 error</code> indicates that the IAM role associated with the flow log does not have
-   *             sufficient permissions to publish to CloudWatch Logs. <code>Unknown error</code> indicates an
-   *             internal error.</p>
+   * Information about the error that occurred. `Rate limited` indicates that CloudWatch Logs throttling has been applied for one or more
+   * network interfaces, or that you've reached the limit on the number of log groups that you can create. `Access error` indicates that the
+   * IAM role associated with the flow log does not have sufficient permissions to publish to CloudWatch Logs. `Unknown error` indicates an
+   * internal error.
+   *
    * @public
    */
   DeliverLogsErrorMessage?: string | undefined;
 
   /**
-   * <p>The ARN of the IAM role allows the service to publish logs to CloudWatch Logs.</p>
+   * The ARN of the IAM role allows the service to publish logs to CloudWatch Logs.
+   *
    * @public
    */
   DeliverLogsPermissionArn?: string | undefined;
 
   /**
-   * <p>The ARN of the IAM role that allows the service to publish flow logs across accounts.</p>
+   * The ARN of the IAM role that allows the service to publish flow logs across accounts.
+   *
    * @public
    */
   DeliverCrossAccountRole?: string | undefined;
 
   /**
-   * <p>The status of the logs delivery (<code>SUCCESS</code> | <code>FAILED</code>).</p>
+   * The status of the logs delivery (`SUCCESS` | `FAILED`).
+   *
    * @public
    */
   DeliverLogsStatus?: string | undefined;
 
   /**
-   * <p>The ID of the flow log.</p>
+   * The ID of the flow log.
+   *
    * @public
    */
   FlowLogId?: string | undefined;
 
   /**
-   * <p>The status of the flow log (<code>ACTIVE</code>).</p>
+   * The status of the flow log (`ACTIVE`).
+   *
    * @public
    */
   FlowLogStatus?: string | undefined;
 
   /**
-   * <p>The name of the flow log group.</p>
+   * The name of the flow log group.
+   *
    * @public
    */
   LogGroupName?: string | undefined;
 
   /**
-   * <p>The ID of the resource being monitored.</p>
+   * The ID of the resource being monitored.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The type of traffic captured for the flow log.</p>
+   * The type of traffic captured for the flow log.
+   *
    * @public
    */
   TrafficType?: TrafficType | undefined;
 
   /**
-   * <p>The type of destination for the flow log data.</p>
+   * The type of destination for the flow log data.
+   *
    * @public
    */
   LogDestinationType?: LogDestinationType | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the destination for the flow log data.</p>
+   * The Amazon Resource Name (ARN) of the destination for the flow log data.
+   *
    * @public
    */
   LogDestination?: string | undefined;
 
   /**
-   * <p>The format of the flow log record.</p>
+   * The format of the flow log record.
+   *
    * @public
    */
   LogFormat?: string | undefined;
 
   /**
-   * <p>The tags for the flow log.</p>
+   * The tags for the flow log.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The maximum interval of time, in seconds, during which a flow of packets is captured and aggregated into a flow log record.</p>
-   *          <p>When a network interface is attached to a <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Nitro-based
-   *                 instance</a>, the aggregation interval is always 60 seconds (1 minute) or less,
-   *             regardless of the specified value.</p>
-   *          <p>Valid Values: <code>60</code> | <code>600</code>
-   *          </p>
+   * The maximum interval of time, in seconds, during which a flow of packets is captured and aggregated into a flow log record.
+   *
+   * When a network interface is attached to a [Nitro-based
+   * instance](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html), the aggregation interval is always 60 seconds
+   * (1 minute) or less, regardless of the specified value.
+   *
+   * Valid Values: `60` | `600`
+   *
    * @public
    */
   MaxAggregationInterval?: number | undefined;
 
   /**
-   * <p>The destination options.</p>
+   * The destination options.
+   *
    * @public
    */
   DestinationOptions?: DestinationOptionsResponse | undefined;
 
   /**
-   * <p>The tag configuration associated with the Flow Logs Amazon EC2 Tags feature fields in your custom log format.</p>
+   * The tag configuration associated with the Flow Logs Amazon EC2 Tags feature fields in your custom log format.
+   *
    * @public
    */
   TagFieldSpecifications?: TagFieldSpecificationResponse[] | undefined;
@@ -6096,13 +6041,15 @@ export interface FlowLog {
  */
 export interface DescribeFlowLogsResult {
   /**
-   * <p>Information about the flow logs.</p>
+   * Information about the flow logs.
+   *
    * @public
    */
   FlowLogs?: FlowLog[] | undefined;
 
   /**
-   * <p>The token to request the next page of items. This value is <code>null</code> when there are no more items to return.</p>
+   * The token to request the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6113,93 +6060,107 @@ export interface DescribeFlowLogsResult {
  */
 export interface DescribeFpgaImageAttributeRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the AFI.</p>
+   * The ID of the AFI.
+   *
    * @public
    */
   FpgaImageId: string | undefined;
 
   /**
-   * <p>The AFI attribute.</p>
+   * The AFI attribute.
+   *
    * @public
    */
   Attribute: FpgaImageAttributeName | undefined;
 }
 
 /**
- * <p>Describes a load permission.</p>
+ * Describes a load permission.
+ *
  * @public
  */
 export interface LoadPermission {
   /**
-   * <p>The Amazon Web Services account ID.</p>
+   * The Amazon Web Services account ID.
+   *
    * @public
    */
   UserId?: string | undefined;
 
   /**
-   * <p>The name of the group.</p>
+   * The name of the group.
+   *
    * @public
    */
   Group?: PermissionGroup | undefined;
 }
 
 /**
- * <p>Describes a product code.</p>
+ * Describes a product code.
+ *
  * @public
  */
 export interface ProductCode {
   /**
-   * <p>The product code.</p>
+   * The product code.
+   *
    * @public
    */
   ProductCodeId?: string | undefined;
 
   /**
-   * <p>The type of product code.</p>
+   * The type of product code.
+   *
    * @public
    */
   ProductCodeType?: ProductCodeValues | undefined;
 }
 
 /**
- * <p>Describes an Amazon FPGA image (AFI) attribute.</p>
+ * Describes an Amazon FPGA image (AFI) attribute.
+ *
  * @public
  */
 export interface FpgaImageAttribute {
   /**
-   * <p>The ID of the AFI.</p>
+   * The ID of the AFI.
+   *
    * @public
    */
   FpgaImageId?: string | undefined;
 
   /**
-   * <p>The name of the AFI.</p>
+   * The name of the AFI.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The description of the AFI.</p>
+   * The description of the AFI.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The load permissions.</p>
+   * The load permissions.
+   *
    * @public
    */
   LoadPermissions?: LoadPermission[] | undefined;
 
   /**
-   * <p>The product codes.</p>
+   * The product codes.
+   *
    * @public
    */
   ProductCodes?: ProductCode[] | undefined;
@@ -6210,7 +6171,8 @@ export interface FpgaImageAttribute {
  */
 export interface DescribeFpgaImageAttributeResult {
   /**
-   * <p>Information about the attribute.</p>
+   * Information about the attribute.
+   *
    * @public
    */
   FpgaImageAttribute?: FpgaImageAttribute | undefined;
@@ -6221,256 +6183,240 @@ export interface DescribeFpgaImageAttributeResult {
  */
 export interface DescribeFpgaImagesRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The AFI IDs.</p>
+   * The AFI IDs.
+   *
    * @public
    */
   FpgaImageIds?: string[] | undefined;
 
   /**
-   * <p>Filters the AFI by owner. Specify an Amazon Web Services account ID, <code>self</code>
-   * 			(owner is the sender of the request), or an Amazon Web Services owner alias (valid values are
-   * 			<code>amazon</code> | <code>aws-marketplace</code>).</p>
+   * Filters the AFI by owner. Specify an Amazon Web Services account ID, `self` (owner is the sender of the request), or an Amazon Web
+   * Services owner alias (valid values are `amazon` | `aws-marketplace`).
+   *
    * @public
    */
   Owners?: string[] | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>create-time</code> - The creation time of the AFI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>fpga-image-id</code> - The FPGA image identifier (AFI ID).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>fpga-image-global-id</code> - The global FPGA image identifier (AGFI ID).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>name</code> - The name of the AFI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The Amazon Web Services account ID of the AFI owner.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>product-code</code> - The product code.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>shell-version</code> - The version of the Amazon Web Services Shell that was used to create the bitstream.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the AFI (<code>pending</code> | <code>failed</code> | <code>available</code> | <code>unavailable</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>update-time</code> - The time of the most recent update.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `create-time` - The creation time of the AFI.
+   * - `fpga-image-id` - The FPGA image identifier (AFI ID).
+   * - `fpga-image-global-id` - The global FPGA image identifier (AGFI ID).
+   * - `name` - The name of the AFI.
+   * - `owner-id` - The Amazon Web Services account ID of the AFI owner.
+   * - `product-code` - The product code.
+   * - `shell-version` - The version of the Amazon Web Services Shell that was used to create the bitstream.
+   * - `state` - The state of the AFI (`pending` | `failed` | `available` | `unavailable`).
+   * - `tag`:&lt;key&gt; - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value
+   *   as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify
+   *   `tag:Owner` for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   * - `update-time` - The time of the most recent update.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The token to retrieve the next page of results.</p>
+   * The token to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single call.</p>
+   * The maximum number of results to return in a single call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Describes the data that identifies an Amazon FPGA image (AFI) on the PCI bus.</p>
+ * Describes the data that identifies an Amazon FPGA image (AFI) on the PCI bus.
+ *
  * @public
  */
 export interface PciId {
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId?: string | undefined;
 
   /**
-   * <p>The ID of the vendor.</p>
+   * The ID of the vendor.
+   *
    * @public
    */
   VendorId?: string | undefined;
 
   /**
-   * <p>The ID of the subsystem.</p>
+   * The ID of the subsystem.
+   *
    * @public
    */
   SubsystemId?: string | undefined;
 
   /**
-   * <p>The ID of the vendor for the subsystem.</p>
+   * The ID of the vendor for the subsystem.
+   *
    * @public
    */
   SubsystemVendorId?: string | undefined;
 }
 
 /**
- * <p>Describes the state of the bitstream generation process for an Amazon FPGA image (AFI).</p>
+ * Describes the state of the bitstream generation process for an Amazon FPGA image (AFI).
+ *
  * @public
  */
 export interface FpgaImageState {
   /**
-   * <p>The state. The following are the possible values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>pending</code> - AFI bitstream generation is in progress.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>available</code> - The AFI is available for use.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>failed</code> - AFI bitstream generation failed.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>unavailable</code> - The AFI is no longer available for use.</p>
-   *             </li>
-   *          </ul>
+   * The state. The following are the possible values:
+   *
+   * - `pending` - AFI bitstream generation is in progress.
+   * - `available` - The AFI is available for use.
+   * - `failed` - AFI bitstream generation failed.
+   * - `unavailable` - The AFI is no longer available for use.
+   *
    * @public
    */
   Code?: FpgaImageStateCode | undefined;
 
   /**
-   * <p>If the state is <code>failed</code>, this is the error message.</p>
+   * If the state is `failed`, this is the error message.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>Describes an Amazon FPGA image (AFI).</p>
+ * Describes an Amazon FPGA image (AFI).
+ *
  * @public
  */
 export interface FpgaImage {
   /**
-   * <p>The FPGA image identifier (AFI ID).</p>
+   * The FPGA image identifier (AFI ID).
+   *
    * @public
    */
   FpgaImageId?: string | undefined;
 
   /**
-   * <p>The global FPGA image identifier (AGFI ID).</p>
+   * The global FPGA image identifier (AGFI ID).
+   *
    * @public
    */
   FpgaImageGlobalId?: string | undefined;
 
   /**
-   * <p>The name of the AFI.</p>
+   * The name of the AFI.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The description of the AFI.</p>
+   * The description of the AFI.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The version of the Amazon Web Services Shell that was used to create the bitstream.</p>
+   * The version of the Amazon Web Services Shell that was used to create the bitstream.
+   *
    * @public
    */
   ShellVersion?: string | undefined;
 
   /**
-   * <p>Information about the PCI bus.</p>
+   * Information about the PCI bus.
+   *
    * @public
    */
   PciId?: PciId | undefined;
 
   /**
-   * <p>Information about the state of the AFI.</p>
+   * Information about the state of the AFI.
+   *
    * @public
    */
   State?: FpgaImageState | undefined;
 
   /**
-   * <p>The date and time the AFI was created.</p>
+   * The date and time the AFI was created.
+   *
    * @public
    */
   CreateTime?: Date | undefined;
 
   /**
-   * <p>The time of the most recent update to the AFI.</p>
+   * The time of the most recent update to the AFI.
+   *
    * @public
    */
   UpdateTime?: Date | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that owns the AFI.</p>
+   * The ID of the Amazon Web Services account that owns the AFI.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 
   /**
-   * <p>The alias of the AFI owner. Possible values include <code>self</code>, <code>amazon</code>, and <code>aws-marketplace</code>.</p>
+   * The alias of the AFI owner. Possible values include `self`, `amazon`, and `aws-marketplace`.
+   *
    * @public
    */
   OwnerAlias?: string | undefined;
 
   /**
-   * <p>The product codes for the AFI.</p>
+   * The product codes for the AFI.
+   *
    * @public
    */
   ProductCodes?: ProductCode[] | undefined;
 
   /**
-   * <p>Any tags assigned to the AFI.</p>
+   * Any tags assigned to the AFI.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>Indicates whether the AFI is public.</p>
+   * Indicates whether the AFI is public.
+   *
    * @public
    */
   Public?: boolean | undefined;
 
   /**
-   * <p>Indicates whether data retention support is enabled for the AFI.</p>
+   * Indicates whether data retention support is enabled for the AFI.
+   *
    * @public
    */
   DataRetentionSupport?: boolean | undefined;
 
   /**
-   * <p>The instance types supported by the AFI.</p>
+   * The instance types supported by the AFI.
+   *
    * @public
    */
   InstanceTypes?: string[] | undefined;
@@ -6481,13 +6427,15 @@ export interface FpgaImage {
  */
 export interface DescribeFpgaImagesResult {
   /**
-   * <p>Information about the FPGA images.</p>
+   * Information about the FPGA images.
+   *
    * @public
    */
   FpgaImages?: FpgaImage[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6498,103 +6446,108 @@ export interface DescribeFpgaImagesResult {
  */
 export interface DescribeHostReservationOfferingsRequest {
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>instance-family</code> - The instance family of the offering (for example,
-   *                         <code>m4</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>payment-option</code> - The payment option (<code>NoUpfront</code> |
-   *                         <code>PartialUpfront</code> | <code>AllUpfront</code>).</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `instance-family` - The instance family of the offering (for example, `m4`).
+   * - `payment-option` - The payment option (`NoUpfront` | `PartialUpfront` | `AllUpfront`).
+   *
    * @public
    */
   Filter?: Filter[] | undefined;
 
   /**
-   * <p>This is the maximum duration of the reservation to purchase, specified in seconds.
-   *             Reservations are available in one-year and three-year terms. The number of seconds
-   *             specified must be the number of seconds in a year (365x24x60x60) times one of the
-   *             supported durations (1 or 3). For example, specify 94608000 for three years.</p>
+   * This is the maximum duration of the reservation to purchase, specified in seconds. Reservations are available in one-year and
+   * three-year terms. The number of seconds specified must be the number of seconds in a year (365x24x60x60) times one of the supported
+   * durations (1 or 3). For example, specify 94608000 for three years.
+   *
    * @public
    */
   MaxDuration?: number | undefined;
 
   /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the returned <code>nextToken</code> value. This value can be between 5 and 500. If <code>maxResults</code> is given a larger value than 500, you receive an error.</p>
+   * The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request
+   * with the returned `nextToken` value. This value can be between 5 and 500. If `maxResults` is given a larger value than 500, you receive
+   * an error.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>This is the minimum duration of the reservation you'd like to purchase, specified in
-   *             seconds. Reservations are available in one-year and three-year terms. The number of
-   *             seconds specified must be the number of seconds in a year (365x24x60x60) times one of
-   *             the supported durations (1 or 3). For example, specify 31536000 for one year.</p>
+   * This is the minimum duration of the reservation you'd like to purchase, specified in seconds. Reservations are available in one-year
+   * and three-year terms. The number of seconds specified must be the number of seconds in a year (365x24x60x60) times one of the supported
+   * durations (1 or 3). For example, specify 31536000 for one year.
+   *
    * @public
    */
   MinDuration?: number | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The ID of the reservation offering.</p>
+   * The ID of the reservation offering.
+   *
    * @public
    */
   OfferingId?: string | undefined;
 }
 
 /**
- * <p>Details about the Dedicated Host Reservation offering.</p>
+ * Details about the Dedicated Host Reservation offering.
+ *
  * @public
  */
 export interface HostOffering {
   /**
-   * <p>The currency of the offering.</p>
+   * The currency of the offering.
+   *
    * @public
    */
   CurrencyCode?: CurrencyCodeValues | undefined;
 
   /**
-   * <p>The duration of the offering (in seconds).</p>
+   * The duration of the offering (in seconds).
+   *
    * @public
    */
   Duration?: number | undefined;
 
   /**
-   * <p>The hourly price of the offering.</p>
+   * The hourly price of the offering.
+   *
    * @public
    */
   HourlyPrice?: string | undefined;
 
   /**
-   * <p>The instance family of the offering.</p>
+   * The instance family of the offering.
+   *
    * @public
    */
   InstanceFamily?: string | undefined;
 
   /**
-   * <p>The ID of the offering.</p>
+   * The ID of the offering.
+   *
    * @public
    */
   OfferingId?: string | undefined;
 
   /**
-   * <p>The available payment option.</p>
+   * The available payment option.
+   *
    * @public
    */
   PaymentOption?: PaymentOption | undefined;
 
   /**
-   * <p>The upfront price of the offering. Does not apply to No Upfront offerings.</p>
+   * The upfront price of the offering. Does not apply to No Upfront offerings.
+   *
    * @public
    */
   UpfrontPrice?: string | undefined;
@@ -6605,13 +6558,15 @@ export interface HostOffering {
  */
 export interface DescribeHostReservationOfferingsResult {
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Information about the offerings.</p>
+   * Information about the offerings.
+   *
    * @public
    */
   OfferingSet?: HostOffering[] | undefined;
@@ -6622,147 +6577,146 @@ export interface DescribeHostReservationOfferingsResult {
  */
 export interface DescribeHostReservationsRequest {
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>instance-family</code> - The instance family (for example,
-   *                     <code>m4</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>payment-option</code> - The payment option (<code>NoUpfront</code> |
-   *                         <code>PartialUpfront</code> | <code>AllUpfront</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the reservation (<code>payment-pending</code>
-   *                     | <code>payment-failed</code> | <code>active</code> |
-   *                     <code>retired</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `instance-family` - The instance family (for example, `m4`).
+   * - `payment-option` - The payment option (`NoUpfront` | `PartialUpfront` | `AllUpfront`).
+   * - `state` - The state of the reservation (`payment-pending` | `payment-failed` | `active` | `retired`).
+   * - `tag:<key>` - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as
+   *   the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner`
+   *   for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   *
    * @public
    */
   Filter?: Filter[] | undefined;
 
   /**
-   * <p>The host reservation IDs.</p>
+   * The host reservation IDs.
+   *
    * @public
    */
   HostReservationIdSet?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the returned <code>nextToken</code> value. This value can be between 5 and 500. If <code>maxResults</code> is given a larger value than 500, you receive an error.</p>
+   * The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request
+   * with the returned `nextToken` value. This value can be between 5 and 500. If `maxResults` is given a larger value than 500, you receive
+   * an error.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Details about the Dedicated Host Reservation and associated Dedicated Hosts.</p>
+ * Details about the Dedicated Host Reservation and associated Dedicated Hosts.
+ *
  * @public
  */
 export interface HostReservation {
   /**
-   * <p>The number of Dedicated Hosts the reservation is associated with.</p>
+   * The number of Dedicated Hosts the reservation is associated with.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>The currency in which the <code>upfrontPrice</code> and <code>hourlyPrice</code>
-   *             amounts are specified. At this time, the only supported currency is
-   *             <code>USD</code>.</p>
+   * The currency in which the `upfrontPrice` and `hourlyPrice` amounts are specified. At this time, the only supported currency is `USD`.
+   *
    * @public
    */
   CurrencyCode?: CurrencyCodeValues | undefined;
 
   /**
-   * <p>The length of the reservation's term, specified in seconds. Can be <code>31536000 (1
-   *                 year)</code> | <code>94608000 (3 years)</code>.</p>
+   * The length of the reservation's term, specified in seconds. Can be `31536000 (1 year)` | `94608000 (3 years)`.
+   *
    * @public
    */
   Duration?: number | undefined;
 
   /**
-   * <p>The date and time that the reservation ends.</p>
+   * The date and time that the reservation ends.
+   *
    * @public
    */
   End?: Date | undefined;
 
   /**
-   * <p>The IDs of the Dedicated Hosts associated with the reservation.</p>
+   * The IDs of the Dedicated Hosts associated with the reservation.
+   *
    * @public
    */
   HostIdSet?: string[] | undefined;
 
   /**
-   * <p>The ID of the reservation that specifies the associated Dedicated Hosts.</p>
+   * The ID of the reservation that specifies the associated Dedicated Hosts.
+   *
    * @public
    */
   HostReservationId?: string | undefined;
 
   /**
-   * <p>The hourly price of the reservation.</p>
+   * The hourly price of the reservation.
+   *
    * @public
    */
   HourlyPrice?: string | undefined;
 
   /**
-   * <p>The instance family of the Dedicated Host Reservation. The instance family on the
-   *             Dedicated Host must be the same in order for it to benefit from the reservation.</p>
+   * The instance family of the Dedicated Host Reservation. The instance family on the Dedicated Host must be the same in order for it to
+   * benefit from the reservation.
+   *
    * @public
    */
   InstanceFamily?: string | undefined;
 
   /**
-   * <p>The ID of the reservation. This remains the same regardless of which Dedicated Hosts
-   *             are associated with it.</p>
+   * The ID of the reservation. This remains the same regardless of which Dedicated Hosts are associated with it.
+   *
    * @public
    */
   OfferingId?: string | undefined;
 
   /**
-   * <p>The payment option selected for this reservation.</p>
+   * The payment option selected for this reservation.
+   *
    * @public
    */
   PaymentOption?: PaymentOption | undefined;
 
   /**
-   * <p>The date and time that the reservation started.</p>
+   * The date and time that the reservation started.
+   *
    * @public
    */
   Start?: Date | undefined;
 
   /**
-   * <p>The state of the reservation.</p>
+   * The state of the reservation.
+   *
    * @public
    */
   State?: ReservationState | undefined;
 
   /**
-   * <p>The upfront price of the reservation.</p>
+   * The upfront price of the reservation.
+   *
    * @public
    */
   UpfrontPrice?: string | undefined;
 
   /**
-   * <p>Any tags assigned to the Dedicated Host Reservation.</p>
+   * Any tags assigned to the Dedicated Host Reservation.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -6773,13 +6727,15 @@ export interface HostReservation {
  */
 export interface DescribeHostReservationsResult {
   /**
-   * <p>Details about the reservation's configuration.</p>
+   * Details about the reservation's configuration.
+   *
    * @public
    */
   HostReservationSet?: HostReservation[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6790,328 +6746,339 @@ export interface DescribeHostReservationsResult {
  */
 export interface DescribeHostsRequest {
   /**
-   * <p>The IDs of the Dedicated Hosts. The IDs are used for targeted instance
-   *             launches.</p>
+   * The IDs of the Dedicated Hosts. The IDs are used for targeted instance launches.
+   *
    * @public
    */
   HostIds?: string[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the returned <code>nextToken</code> value. This value can be between 5 and 500. If <code>maxResults</code> is given a larger value than 500, you receive an error.</p>
-   *          <p>You cannot specify this parameter and the host IDs parameter in the same
-   *             request.</p>
+   * The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request
+   * with the returned `nextToken` value. This value can be between 5 and 500. If `maxResults` is given a larger value than 500, you receive
+   * an error.
+   *
+   * You cannot specify this parameter and the host IDs parameter in the same request.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>auto-placement</code> - Whether auto-placement is enabled or disabled
-   *                         (<code>on</code> | <code>off</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone of the host.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>client-token</code> - The idempotency token that you provided when you
-   *                     allocated the host.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>host-reservation-id</code> - The ID of the reservation assigned to this
-   *                     host.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type size that the Dedicated Host is
-   *                     configured to support.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The allocation state of the Dedicated Host
-   *                         (<code>available</code> | <code>under-assessment</code> |
-   *                         <code>permanent-failure</code> | <code>released</code> |
-   *                         <code>released-permanent-failure</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `auto-placement` - Whether auto-placement is enabled or disabled (`on` | `off`).
+   * - `availability-zone` - The Availability Zone of the host.
+   * - `client-token` - The idempotency token that you provided when you allocated the host.
+   * - `host-reservation-id` - The ID of the reservation assigned to this host.
+   * - `instance-type` - The instance type size that the Dedicated Host is configured to support.
+   * - `state` - The allocation state of the Dedicated Host (`available` | `under-assessment` | `permanent-failure` | `released` |
+   *   `released-permanent-failure`).
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   *
    * @public
    */
   Filter?: Filter[] | undefined;
 }
 
 /**
- * <p>Information about the number of instances that can be launched onto the Dedicated
- *             Host.</p>
+ * Information about the number of instances that can be launched onto the Dedicated Host.
+ *
  * @public
  */
 export interface InstanceCapacity {
   /**
-   * <p>The number of instances that can be launched onto the Dedicated Host based on the
-   *             host's available capacity.</p>
+   * The number of instances that can be launched onto the Dedicated Host based on the host's available capacity.
+   *
    * @public
    */
   AvailableCapacity?: number | undefined;
 
   /**
-   * <p>The instance type supported by the Dedicated Host.</p>
+   * The instance type supported by the Dedicated Host.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The total number of instances that can be launched onto the Dedicated Host if there
-   *             are no instances running on it.</p>
+   * The total number of instances that can be launched onto the Dedicated Host if there are no instances running on it.
+   *
    * @public
    */
   TotalCapacity?: number | undefined;
 }
 
 /**
- * <p>The capacity information for instances that can be launched onto the Dedicated Host.
- *         </p>
+ * The capacity information for instances that can be launched onto the Dedicated Host.
+ *
  * @public
  */
 export interface AvailableCapacity {
   /**
-   * <p>The number of instances that can be launched onto the Dedicated Host depending on the
-   *             host's available capacity. For Dedicated Hosts that support multiple instance types,
-   *             this parameter represents the number of instances for each instance size that is
-   *             supported on the host.</p>
+   * The number of instances that can be launched onto the Dedicated Host depending on the host's available capacity. For Dedicated Hosts
+   * that support multiple instance types, this parameter represents the number of instances for each instance size that is supported on the
+   * host.
+   *
    * @public
    */
   AvailableInstanceCapacity?: InstanceCapacity[] | undefined;
 
   /**
-   * <p>The number of vCPUs available for launching instances onto the Dedicated Host.</p>
+   * The number of vCPUs available for launching instances onto the Dedicated Host.
+   *
    * @public
    */
   AvailableVCpus?: number | undefined;
 }
 
 /**
- * <p>Contains the CPU options for a Dedicated Host, including AMD Secure Encrypted Virtualization-Secure Nested Paging (AMD SEV-SNP) settings.</p>
+ * Contains the CPU options for a Dedicated Host, including AMD Secure Encrypted Virtualization-Secure Nested Paging (AMD SEV-SNP)
+ * settings.
+ *
  * @public
  */
 export interface HostCpuOptions {
   /**
-   * <p>Specifies whether AMD Secure Encrypted Virtualization-Secure Nested Paging (AMD SEV-SNP) is enabled or disabled for the Dedicated Host. If you don't specify a value, AMD SEV-SNP is <code>disabled</code>.</p>
+   * Specifies whether AMD Secure Encrypted Virtualization-Secure Nested Paging (AMD SEV-SNP) is enabled or disabled for the Dedicated Host.
+   * If you don't specify a value, AMD SEV-SNP is `disabled`.
+   *
    * @public
    */
   AmdSevSnp?: AmdSevSnp | undefined;
 }
 
 /**
- * <p>Describes the properties of a Dedicated Host.</p>
+ * Describes the properties of a Dedicated Host.
+ *
  * @public
  */
 export interface HostProperties {
   /**
-   * <p>The number of cores on the Dedicated Host.</p>
+   * The number of cores on the Dedicated Host.
+   *
    * @public
    */
   Cores?: number | undefined;
 
   /**
-   * <p>The instance type supported by the Dedicated Host. For example, <code>m5.large</code>.
-   *             If the host supports multiple instance types, no <b>instanceType</b> is returned.</p>
+   * The instance type supported by the Dedicated Host. For example, `m5.large`. If the host supports multiple instance types,
+   * no **instanceType** is returned.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The instance family supported by the Dedicated Host. For example,
-   *             <code>m5</code>.</p>
+   * The instance family supported by the Dedicated Host. For example, `m5`.
+   *
    * @public
    */
   InstanceFamily?: string | undefined;
 
   /**
-   * <p>The number of sockets on the Dedicated Host.</p>
+   * The number of sockets on the Dedicated Host.
+   *
    * @public
    */
   Sockets?: number | undefined;
 
   /**
-   * <p>The total number of vCPUs on the Dedicated Host.</p>
+   * The total number of vCPUs on the Dedicated Host.
+   *
    * @public
    */
   TotalVCpus?: number | undefined;
 }
 
 /**
- * <p>Describes an instance running on a Dedicated Host.</p>
+ * Describes an instance running on a Dedicated Host.
+ *
  * @public
  */
 export interface HostInstance {
   /**
-   * <p>The ID of instance that is running on the Dedicated Host.</p>
+   * The ID of instance that is running on the Dedicated Host.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The instance type (for example, <code>m3.medium</code>) of the running
-   *             instance.</p>
+   * The instance type (for example, `m3.medium`) of the running instance.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that owns the instance.</p>
+   * The ID of the Amazon Web Services account that owns the instance.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 }
 
 /**
- * <p>Describes the properties of the Dedicated Host.</p>
+ * Describes the properties of the Dedicated Host.
+ *
  * @public
  */
 export interface Host {
   /**
-   * <p>Whether auto-placement is on or off.</p>
+   * Whether auto-placement is on or off.
+   *
    * @public
    */
   AutoPlacement?: AutoPlacement | undefined;
 
   /**
-   * <p>The Availability Zone of the Dedicated Host.</p>
+   * The Availability Zone of the Dedicated Host.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>Information about the instances running on the Dedicated Host.</p>
+   * Information about the instances running on the Dedicated Host.
+   *
    * @public
    */
   AvailableCapacity?: AvailableCapacity | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring Idempotency</a>.</p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensuring
+   * Idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ID of the Dedicated Host.</p>
+   * The ID of the Dedicated Host.
+   *
    * @public
    */
   HostId?: string | undefined;
 
   /**
-   * <p>The hardware specifications of the Dedicated Host.</p>
+   * The hardware specifications of the Dedicated Host.
+   *
    * @public
    */
   HostProperties?: HostProperties | undefined;
 
   /**
-   * <p>The reservation ID of the Dedicated Host. This returns a <code>null</code> response if
-   *             the Dedicated Host doesn't have an associated reservation.</p>
+   * The reservation ID of the Dedicated Host. This returns a `null` response if the Dedicated Host doesn't have an associated reservation.
+   *
    * @public
    */
   HostReservationId?: string | undefined;
 
   /**
-   * <p>The IDs and instance type that are currently running on the Dedicated Host.</p>
+   * The IDs and instance type that are currently running on the Dedicated Host.
+   *
    * @public
    */
   Instances?: HostInstance[] | undefined;
 
   /**
-   * <p>The Dedicated Host's state.</p>
+   * The Dedicated Host's state.
+   *
    * @public
    */
   State?: AllocationState | undefined;
 
   /**
-   * <p>The time that the Dedicated Host was allocated.</p>
+   * The time that the Dedicated Host was allocated.
+   *
    * @public
    */
   AllocationTime?: Date | undefined;
 
   /**
-   * <p>The time that the Dedicated Host was released.</p>
+   * The time that the Dedicated Host was released.
+   *
    * @public
    */
   ReleaseTime?: Date | undefined;
 
   /**
-   * <p>Any tags assigned to the Dedicated Host.</p>
+   * Any tags assigned to the Dedicated Host.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>Indicates whether host recovery is enabled or disabled for the Dedicated Host.</p>
+   * Indicates whether host recovery is enabled or disabled for the Dedicated Host.
+   *
    * @public
    */
   HostRecovery?: HostRecovery | undefined;
 
   /**
-   * <p>Indicates whether the Dedicated Host supports multiple instance types of the same
-   *             instance family. If the value is <code>on</code>, the Dedicated Host supports multiple
-   *             instance types in the instance family. If the value is <code>off</code>, the Dedicated
-   *             Host supports a single instance type only.</p>
+   * Indicates whether the Dedicated Host supports multiple instance types of the same instance family. If the value is `on`, the Dedicated
+   * Host supports multiple instance types in the instance family. If the value is `off`, the Dedicated Host supports a single instance type
+   * only.
+   *
    * @public
    */
   AllowsMultipleInstanceTypes?: AllowsMultipleInstanceTypes | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that owns the Dedicated Host.</p>
+   * The ID of the Amazon Web Services account that owns the Dedicated Host.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone in which the Dedicated Host is allocated.</p>
+   * The ID of the Availability Zone in which the Dedicated Host is allocated.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>Indicates whether the Dedicated Host is in a host resource group. If <b>memberOfServiceLinkedResourceGroup</b> is <code>true</code>, the
-   *             host is in a host resource group; otherwise, it is not.</p>
+   * Indicates whether the Dedicated Host is in a host resource group. If **memberOfServiceLinkedResourceGroup** is `true`, the host is in a
+   * host resource group; otherwise, it is not.
+   *
    * @public
    */
   MemberOfServiceLinkedResourceGroup?: boolean | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Outpost on which the
-   *             Dedicated Host is allocated.</p>
+   * The Amazon Resource Name (ARN) of the Amazon Web Services Outpost on which the Dedicated Host is allocated.
+   *
    * @public
    */
   OutpostArn?: string | undefined;
 
   /**
-   * <p>Indicates whether host maintenance is enabled or disabled for the Dedicated
-   *             Host.</p>
+   * Indicates whether host maintenance is enabled or disabled for the Dedicated Host.
+   *
    * @public
    */
   HostMaintenance?: HostMaintenance | undefined;
 
   /**
-   * <p>The ID of the Outpost hardware asset on which the Dedicated Host is allocated.</p>
+   * The ID of the Outpost hardware asset on which the Dedicated Host is allocated.
+   *
    * @public
    */
   AssetId?: string | undefined;
 
   /**
-   * <p>The CPU options for the Dedicated Host, including AMD Secure Encrypted Virtualization-Secure Nested Paging (AMD SEV-SNP) settings.</p>
+   * The CPU options for the Dedicated Host, including AMD Secure Encrypted Virtualization-Secure Nested Paging (AMD SEV-SNP) settings.
+   *
    * @public
    */
   CpuOptions?: HostCpuOptions | undefined;
@@ -7122,13 +7089,15 @@ export interface Host {
  */
 export interface DescribeHostsResult {
   /**
-   * <p>Information about the Dedicated Hosts.</p>
+   * Information about the Dedicated Hosts.
+   *
    * @public
    */
   Hosts?: Host[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7139,39 +7108,34 @@ export interface DescribeHostsResult {
  */
 export interface DescribeIamInstanceProfileAssociationsRequest {
   /**
-   * <p>The IAM instance profile associations.</p>
+   * The IAM instance profile associations.
+   *
    * @public
    */
   AssociationIds?: string[] | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The ID of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the association (<code>associating</code> |
-   *                 <code>associated</code> | <code>disassociating</code>).</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `instance-id` - The ID of the instance.
+   * - `state` - The state of the association (`associating` | `associated` | `disassociating`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request. To get the next page of
-   *             items, make another request with the token returned in the output. For more information,
-   *             see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request.
-   *             Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7182,14 +7146,15 @@ export interface DescribeIamInstanceProfileAssociationsRequest {
  */
 export interface DescribeIamInstanceProfileAssociationsResult {
   /**
-   * <p>Information about the IAM instance profile associations.</p>
+   * Information about the IAM instance profile associations.
+   *
    * @public
    */
   IamInstanceProfileAssociations?: IamInstanceProfileAssociation[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items.
-   *             This value is <code>null</code> when there are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7200,26 +7165,19 @@ export interface DescribeIamInstanceProfileAssociationsResult {
  */
 export interface DescribeIdentityIdFormatRequest {
   /**
-   * <p>The type of resource: <code>bundle</code> |
-   *           <code>conversion-task</code> | <code>customer-gateway</code> | <code>dhcp-options</code> |
-   *           <code>elastic-ip-allocation</code> | <code>elastic-ip-association</code> |
-   *           <code>export-task</code> | <code>flow-log</code> | <code>image</code> |
-   *           <code>import-task</code> | <code>instance</code> | <code>internet-gateway</code> |
-   *           <code>network-acl</code> | <code>network-acl-association</code> |
-   *           <code>network-interface</code> | <code>network-interface-attachment</code> |
-   *           <code>prefix-list</code> | <code>reservation</code> | <code>route-table</code> |
-   *           <code>route-table-association</code> | <code>security-group</code> |
-   *           <code>snapshot</code> | <code>subnet</code> |
-   *           <code>subnet-cidr-block-association</code> | <code>volume</code> | <code>vpc</code>
-   *           | <code>vpc-cidr-block-association</code> | <code>vpc-endpoint</code> |
-   *           <code>vpc-peering-connection</code> | <code>vpn-connection</code> | <code>vpn-gateway</code>
-   *          </p>
+   * The type of resource: `bundle` | `conversion-task` | `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
+   * `elastic-ip-association` | `export-task` | `flow-log` | `image` | `import-task` | `instance` | `internet-gateway` | `network-acl` |
+   * `network-acl-association` | `network-interface` | `network-interface-attachment` | `prefix-list` | `reservation` | `route-table` |
+   * `route-table-association` | `security-group` | `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` | `vpc` |
+   * `vpc-cidr-block-association` | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+   *
    * @public
    */
   Resource?: string | undefined;
 
   /**
-   * <p>The ARN of the principal, which can be an IAM role, IAM user, or the root user.</p>
+   * The ARN of the principal, which can be an IAM role, IAM user, or the root user.
+   *
    * @public
    */
   PrincipalArn: string | undefined;
@@ -7230,7 +7188,8 @@ export interface DescribeIdentityIdFormatRequest {
  */
 export interface DescribeIdentityIdFormatResult {
   /**
-   * <p>Information about the ID format for the resources.</p>
+   * Information about the ID format for the resources.
+   *
    * @public
    */
   Statuses?: IdFormat[] | undefined;
@@ -7241,20 +7200,12 @@ export interface DescribeIdentityIdFormatResult {
  */
 export interface DescribeIdFormatRequest {
   /**
-   * <p>The type of resource: <code>bundle</code> |
-   *            <code>conversion-task</code> | <code>customer-gateway</code> | <code>dhcp-options</code> |
-   *            <code>elastic-ip-allocation</code> | <code>elastic-ip-association</code> |
-   *            <code>export-task</code> | <code>flow-log</code> | <code>image</code> |
-   *            <code>import-task</code> | <code>instance</code> | <code>internet-gateway</code> |
-   *            <code>network-acl</code> | <code>network-acl-association</code> |
-   *            <code>network-interface</code> | <code>network-interface-attachment</code> |
-   *            <code>prefix-list</code> | <code>reservation</code> | <code>route-table</code> |
-   *            <code>route-table-association</code> | <code>security-group</code> |
-   *            <code>snapshot</code> | <code>subnet</code> |
-   *            <code>subnet-cidr-block-association</code> | <code>volume</code> | <code>vpc</code>
-   *            | <code>vpc-cidr-block-association</code> | <code>vpc-endpoint</code> |
-   *            <code>vpc-peering-connection</code> | <code>vpn-connection</code> | <code>vpn-gateway</code>
-   *          </p>
+   * The type of resource: `bundle` | `conversion-task` | `customer-gateway` | `dhcp-options` | `elastic-ip-allocation` |
+   * `elastic-ip-association` | `export-task` | `flow-log` | `image` | `import-task` | `instance` | `internet-gateway` | `network-acl` |
+   * `network-acl-association` | `network-interface` | `network-interface-attachment` | `prefix-list` | `reservation` | `route-table` |
+   * `route-table-association` | `security-group` | `snapshot` | `subnet` | `subnet-cidr-block-association` | `volume` | `vpc` |
+   * `vpc-cidr-block-association` | `vpc-endpoint` | `vpc-peering-connection` | `vpn-connection` | `vpn-gateway`
+   *
    * @public
    */
   Resource?: string | undefined;
@@ -7265,251 +7216,252 @@ export interface DescribeIdFormatRequest {
  */
 export interface DescribeIdFormatResult {
   /**
-   * <p>Information about the ID format for the resource.</p>
+   * Information about the ID format for the resource.
+   *
    * @public
    */
   Statuses?: IdFormat[] | undefined;
 }
 
 /**
- * <p>Contains the parameters for DescribeImageAttribute.</p>
+ * Contains the parameters for DescribeImageAttribute.
+ *
  * @public
  */
 export interface DescribeImageAttributeRequest {
   /**
-   * <p>The AMI attribute.</p>
-   *          <p>
-   *             <b>Note</b>: The <code>blockDeviceMapping</code> attribute is
-   *       deprecated. Using this attribute returns the <code>Client.AuthFailure</code> error. To get
-   *       information about the block device mappings for an AMI, describe the image instead.</p>
+   * The AMI attribute.
+   *
+   * **Note**: The `blockDeviceMapping` attribute is deprecated. Using this attribute returns the `Client.AuthFailure` error. To get
+   * information about the block device mappings for an AMI, describe the image instead.
+   *
    * @public
    */
   Attribute: ImageAttributeName | undefined;
 
   /**
-   * <p>The ID of the AMI.</p>
+   * The ID of the AMI.
+   *
    * @public
    */
   ImageId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes a launch permission.</p>
+ * Describes a launch permission.
+ *
  * @public
  */
 export interface LaunchPermission {
   /**
-   * <p>The Amazon Resource Name (ARN) of an organization.</p>
+   * The Amazon Resource Name (ARN) of an organization.
+   *
    * @public
    */
   OrganizationArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of an organizational unit (OU).</p>
+   * The Amazon Resource Name (ARN) of an organizational unit (OU).
+   *
    * @public
    */
   OrganizationalUnitArn?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID.</p>
-   *          <p>Constraints: Up to 10 000 account IDs can be specified in a single request.</p>
+   * The Amazon Web Services account ID.
+   *
+   * Constraints: Up to 10 000 account IDs can be specified in a single request.
+   *
    * @public
    */
   UserId?: string | undefined;
 
   /**
-   * <p>The name of the group.</p>
+   * The name of the group.
+   *
    * @public
    */
   Group?: PermissionGroup | undefined;
 }
 
 /**
- * <p>Describes an image attribute.</p>
+ * Describes an image attribute.
+ *
  * @public
  */
 export interface ImageAttribute {
   /**
-   * <p>A description for the AMI.</p>
+   * A description for the AMI.
+   *
    * @public
    */
   Description?: AttributeValue | undefined;
 
   /**
-   * <p>The kernel ID.</p>
+   * The kernel ID.
+   *
    * @public
    */
   KernelId?: AttributeValue | undefined;
 
   /**
-   * <p>The RAM disk ID.</p>
+   * The RAM disk ID.
+   *
    * @public
    */
   RamdiskId?: AttributeValue | undefined;
 
   /**
-   * <p>Indicates whether enhanced networking with the Intel 82599 Virtual Function interface is
-   *       enabled.</p>
+   * Indicates whether enhanced networking with the Intel 82599 Virtual Function interface is enabled.
+   *
    * @public
    */
   SriovNetSupport?: AttributeValue | undefined;
 
   /**
-   * <p>The boot mode.</p>
+   * The boot mode.
+   *
    * @public
    */
   BootMode?: AttributeValue | undefined;
 
   /**
-   * <p>If the image is configured for NitroTPM support, the value is <code>v2.0</code>.</p>
+   * If the image is configured for NitroTPM support, the value is `v2.0`.
+   *
    * @public
    */
   TpmSupport?: AttributeValue | undefined;
 
   /**
-   * <p>Base64 representation of the non-volatile UEFI variable store. To retrieve the UEFI data,
-   *       use the <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceUefiData">GetInstanceUefiData</a> command. You can inspect and modify the UEFI data by using the
-   *         <a href="https://github.com/awslabs/python-uefivars">python-uefivars tool</a> on
-   *       GitHub. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/uefi-secure-boot.html">UEFI Secure Boot for Amazon EC2
-   *         instances</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * Base64 representation of the non-volatile UEFI variable store. To retrieve the UEFI data, use the
+   * [GetInstanceUefiData](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceUefiData) command. You can inspect and
+   * modify the UEFI data by using the [python-uefivars tool](https://github.com/awslabs/python-uefivars) on GitHub. For more information,
+   * see [UEFI Secure Boot for Amazon EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/uefi-secure-boot.html) in
+   * the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   UefiData?: AttributeValue | undefined;
 
   /**
-   * <p>The date and time, in <a href="http://www.iso.org/iso/iso8601">ISO 8601 date-time
-   *         format</a>, when the AMI was last used to launch an EC2 instance. When the AMI is used
-   *       to launch an instance, there is a 24-hour delay before that usage is reported.</p>
-   *          <note>
-   *             <p>
-   *                <code>lastLaunchedTime</code> data is available starting April 2017.</p>
-   *          </note>
+   * The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the AMI was last used to launch an EC2
+   * instance. When the AMI is used to launch an instance, there is a 24-hour delay before that usage is reported.
+   *
+   * > **Note:** `lastLaunchedTime` data is available starting April 2017.
+   *
    * @public
    */
   LastLaunchedTime?: AttributeValue | undefined;
 
   /**
-   * <p>If <code>v2.0</code>, it indicates that IMDSv2 is specified in the AMI. Instances launched
-   *       from this AMI will have <code>HttpTokens</code> automatically set to <code>required</code> so
-   *       that, by default, the instance requires that IMDSv2 is used when requesting instance metadata.
-   *       In addition, <code>HttpPutResponseHopLimit</code> is set to <code>2</code>. For more
-   *       information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html#configure-IMDS-new-instances-ami-configuration">Configure the AMI</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * If `v2.0`, it indicates that IMDSv2 is specified in the AMI. Instances launched from this AMI will have `HttpTokens` automatically set
+   * to `required` so that, by default, the instance requires that IMDSv2 is used when requesting instance metadata. In addition,
+   * `HttpPutResponseHopLimit` is set to `2`. For more information, see [Configure the
+   * AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html#configure-IMDS-new-instances-ami-configuration)
+   * in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   ImdsSupport?: AttributeValue | undefined;
 
   /**
-   * <p>Indicates whether deregistration protection is enabled for the AMI.</p>
+   * Indicates whether deregistration protection is enabled for the AMI.
+   *
    * @public
    */
   DeregistrationProtection?: AttributeValue | undefined;
 
   /**
-   * <p>The ID of the AMI.</p>
+   * The ID of the AMI.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The launch permissions.</p>
+   * The launch permissions.
+   *
    * @public
    */
   LaunchPermissions?: LaunchPermission[] | undefined;
 
   /**
-   * <p>The product codes.</p>
+   * The product codes.
+   *
    * @public
    */
   ProductCodes?: ProductCode[] | undefined;
 
   /**
-   * <p>The block device mapping entries.</p>
+   * The block device mapping entries.
+   *
    * @public
    */
   BlockDeviceMappings?: BlockDeviceMapping[] | undefined;
 }
 
 /**
- * <p>The options that affect the scope of the response.</p>
+ * The options that affect the scope of the response.
+ *
  * @public
  */
 export interface ResourceTypeOption {
   /**
-   * <p>The name of the option.</p>
-   *          <ul>
-   *             <li>
-   *                <p>For <code>ec2:Instance</code>:</p>
-   *                <p>Specify <code>state-name</code> - The current state of the EC2 instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>For <code>ec2:LaunchTemplate</code>:</p>
-   *                <p>Specify <code>version-depth</code> - The number of launch template versions to check,
-   *           starting from the most recent version.</p>
-   *             </li>
-   *          </ul>
+   * The name of the option.
+   *
+   * - For `ec2:Instance`:
+   *
+   *   Specify `state-name` - The current state of the EC2 instance.
+   * - For `ec2:LaunchTemplate`:
+   *
+   *   Specify `version-depth` - The number of launch template versions to check, starting from the most recent version.
+   *
    * @public
    */
   OptionName?: ImageReferenceOptionName | undefined;
 
   /**
-   * <p>A value for the specified option.</p>
-   *          <ul>
-   *             <li>
-   *                <p>For <code>state-name</code>:</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>Valid values: <code>pending</code> | <code>running</code> | <code>shutting-down</code> |
-   *               <code>terminated</code> | <code>stopping</code> | <code>stopped</code>
-   *                      </p>
-   *                   </li>
-   *                   <li>
-   *                      <p>Default: All states</p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *             <li>
-   *                <p>For <code>version-depth</code>:</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>Valid values: Integers between <code>1</code> and <code>10000</code>
-   *                      </p>
-   *                   </li>
-   *                   <li>
-   *                      <p>Default: <code>10</code>
-   *                      </p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *          </ul>
+   * A value for the specified option.
+   *
+   * - For `state-name`:
+   *
+   *   - Valid values: `pending` | `running` | `shutting-down` | `terminated` | `stopping` | `stopped`
+   *   - Default: All states
+   * - For `version-depth`:
+   *
+   *   - Valid values: Integers between `1` and `10000`
+   *   - Default: `10`
+   *
    * @public
    */
   OptionValues?: string[] | undefined;
 }
 
 /**
- * <p>A resource type to check for image references. Associated options can also be specified if the
- *       resource type is an EC2 instance or launch template.</p>
+ * A resource type to check for image references. Associated options can also be specified if the resource type is an EC2 instance or
+ * launch template.
+ *
  * @public
  */
 export interface ResourceTypeRequest {
   /**
-   * <p>The resource type.</p>
+   * The resource type.
+   *
    * @public
    */
   ResourceType?: ImageReferenceResourceType | undefined;
 
   /**
-   * <p>The options that affect the scope of the response. Valid only when
-   *       <code>ResourceType</code> is <code>ec2:Instance</code> or
-   *       <code>ec2:LaunchTemplate</code>.</p>
+   * The options that affect the scope of the response. Valid only when `ResourceType` is `ec2:Instance` or `ec2:LaunchTemplate`.
+   *
    * @public
    */
   ResourceTypeOptions?: ResourceTypeOption[] | undefined;
@@ -7520,80 +7472,84 @@ export interface ResourceTypeRequest {
  */
 export interface DescribeImageReferencesRequest {
   /**
-   * <p>The IDs of the images to check for resource references.</p>
+   * The IDs of the images to check for resource references.
+   *
    * @public
    */
   ImageIds: string[] | undefined;
 
   /**
-   * <p>Specifies whether to check all supported Amazon Web Services resource types for image references. When
-   *       specified, default values are applied for <code>ResourceTypeOptions</code>. For the default
-   *       values, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-ami-references.html#how-ami-references-works">How AMI
-   *         reference checks work</a> in the <i>Amazon EC2 User Guide</i>. If you also
-   *       specify <code>ResourceTypes</code> with <code>ResourceTypeOptions</code>, your specified
-   *       values override the default values.</p>
-   *          <p>Supported resource types: <code>ec2:Instance</code> | <code>ec2:LaunchTemplate</code> |
-   *       <code>ssm:Parameter</code> | <code>imagebuilder:ImageRecipe</code> |
-   *       <code>imagebuilder:ContainerRecipe</code>
-   *          </p>
-   *          <p>Either <code>IncludeAllResourceTypes</code> or <code>ResourceTypes</code> must be
-   *       specified.</p>
+   * Specifies whether to check all supported Amazon Web Services resource types for image references. When specified, default values are
+   * applied for `ResourceTypeOptions`. For the default values, see [How AMI reference checks
+   * work](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-ami-references.html#how-ami-references-works) in the *Amazon EC2 User
+   * Guide*. If you also specify `ResourceTypes` with `ResourceTypeOptions`, your specified values override the default values.
+   *
+   * Supported resource types: `ec2:Instance` | `ec2:LaunchTemplate` | `ssm:Parameter` | `imagebuilder:ImageRecipe` |
+   * `imagebuilder:ContainerRecipe`
+   *
+   * Either `IncludeAllResourceTypes` or `ResourceTypes` must be specified.
+   *
    * @public
    */
   IncludeAllResourceTypes?: boolean | undefined;
 
   /**
-   * <p>The Amazon Web Services resource types to check for image references.</p>
-   *          <p>Either <code>IncludeAllResourceTypes</code> or <code>ResourceTypes</code> must be
-   *       specified.</p>
+   * The Amazon Web Services resource types to check for image references.
+   *
+   * Either `IncludeAllResourceTypes` or `ResourceTypes` must be specified.
+   *
    * @public
    */
   ResourceTypes?: ResourceTypeRequest[] | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>
-   *       The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.
-   *     </p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>A resource that is referencing an image.</p>
+ * A resource that is referencing an image.
+ *
  * @public
  */
 export interface ImageReference {
   /**
-   * <p>The ID of the referenced image.</p>
+   * The ID of the referenced image.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The type of resource referencing the image.</p>
+   * The type of resource referencing the image.
+   *
    * @public
    */
   ResourceType?: ImageReferenceResourceType | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource referencing the image.</p>
+   * The Amazon Resource Name (ARN) of the resource referencing the image.
+   *
    * @public
    */
   Arn?: string | undefined;
@@ -7604,14 +7560,15 @@ export interface ImageReference {
  */
 export interface DescribeImageReferencesResult {
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The resources that are referencing the specified images.</p>
+   * The resources that are referencing the specified images.
+   *
    * @public
    */
   ImageReferences?: ImageReference[] | undefined;
@@ -7622,917 +7579,696 @@ export interface DescribeImageReferencesResult {
  */
 export interface DescribeImagesRequest {
   /**
-   * <p>Scopes the images by users with explicit launch permissions. Specify an Amazon Web Services account ID, <code>self</code> (the sender of the request), or <code>all</code>
-   *       (public AMIs).</p>
-   *          <ul>
-   *             <li>
-   *                <p>If you specify an Amazon Web Services account ID that is not your own, only AMIs shared
-   *           with that specific Amazon Web Services account ID are returned. However, AMIs that are
-   *           shared with the account’s organization or organizational unit (OU) are not
-   *           returned.</p>
-   *             </li>
-   *             <li>
-   *                <p>If you specify <code>self</code> or your own Amazon Web Services account ID, AMIs
-   *           shared with your account are returned. In addition, AMIs that are shared with the
-   *           organization or OU of which you are member are also returned. </p>
-   *             </li>
-   *             <li>
-   *                <p>If you specify <code>all</code>, all public AMIs are returned.</p>
-   *             </li>
-   *          </ul>
+   * Scopes the images by users with explicit launch permissions. Specify an Amazon Web Services account ID, `self` (the sender of the
+   * request), or `all` (public AMIs).
+   *
+   * - If you specify an Amazon Web Services account ID that is not your own, only AMIs shared with that specific Amazon Web Services
+   *   account ID are returned. However, AMIs that are shared with the account’s organization or organizational unit (OU) are not returned.
+   * - If you specify `self` or your own Amazon Web Services account ID, AMIs shared with your account are returned. In addition, AMIs that
+   *   are shared with the organization or OU of which you are member are also returned.
+   * - If you specify `all`, all public AMIs are returned.
+   *
    * @public
    */
   ExecutableUsers?: string[] | undefined;
 
   /**
-   * <p>The image IDs.</p>
-   *          <p>Default: Describes all images available to you.</p>
+   * The image IDs.
+   *
+   * Default: Describes all images available to you.
+   *
    * @public
    */
   ImageIds?: string[] | undefined;
 
   /**
-   * <p>Scopes the results to images with the specified owners. You can specify a combination of
-   *         Amazon Web Services account IDs, <code>self</code>, <code>amazon</code>,
-   *         <code>aws-backup-vault</code>, and <code>aws-marketplace</code>. If you omit this parameter,
-   *       the results include all images for which you have launch permissions, regardless of
-   *       ownership.</p>
+   * Scopes the results to images with the specified owners. You can specify a combination of Amazon Web Services account IDs, `self`,
+   * `amazon`, `aws-backup-vault`, and `aws-marketplace`. If you omit this parameter, the results include all images for which you have
+   * launch permissions, regardless of ownership.
+   *
    * @public
    */
   Owners?: string[] | undefined;
 
   /**
-   * <p>Specifies whether to include deprecated AMIs.</p>
-   *          <p>Default: No deprecated AMIs are included in the response.</p>
-   *          <note>
-   *             <p>If you are the AMI owner, all deprecated AMIs appear in the response regardless of what
-   *         you specify for this parameter.</p>
-   *          </note>
+   * Specifies whether to include deprecated AMIs.
+   *
+   * Default: No deprecated AMIs are included in the response.
+   *
+   * > **Note:** If you are the AMI owner, all deprecated AMIs appear in the response regardless of what you specify for this parameter.
+   *
    * @public
    */
   IncludeDeprecated?: boolean | undefined;
 
   /**
-   * <p>Specifies whether to include disabled AMIs.</p>
-   *          <p>Default: No disabled AMIs are included in the response.</p>
+   * Specifies whether to include disabled AMIs.
+   *
+   * Default: No disabled AMIs are included in the response.
+   *
    * @public
    */
   IncludeDisabled?: boolean | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>architecture</code> - The image architecture (<code>i386</code> |
-   *             <code>x86_64</code> | <code>arm64</code> | <code>x86_64_mac</code> |
-   *             <code>arm64_mac</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.delete-on-termination</code> - A Boolean value that indicates
-   *           whether the Amazon EBS volume is deleted on instance termination.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.device-name</code> - The device name specified in the block
-   *           device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.snapshot-id</code> - The ID of the snapshot used for the Amazon EBS
-   *           volume.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.volume-size</code> - The volume size of the Amazon EBS volume, in
-   *           GiB.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.volume-type</code> - The volume type of the Amazon EBS volume
-   *             (<code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>gp2</code> | <code>gp3</code> |
-   *             <code>gp3a</code> | <code>sc1
-   *           </code>| <code>st1</code> | <code>standard</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.encrypted</code> - A Boolean that indicates whether the Amazon EBS
-   *           volume is encrypted.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>boot-mode</code> – The boot mode of the image (<code>legacy-bios</code> |
-   *             <code>uefi</code> | <code>uefi-preferred</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>creation-date</code> - The time when the image was created, in the ISO 8601
-   *           format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,
-   *             <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for
-   *           example, <code>2021-09-29T*</code>, which matches an entire day.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>description</code> - The description of the image (provided during image
-   *           creation).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ena-support</code> - A Boolean that indicates whether enhanced networking with
-   *           ENA is enabled.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>free-tier-eligible</code> - A Boolean that indicates whether this image can be
-   *           used under the Amazon Web Services Free Tier  (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>hypervisor</code> - The hypervisor type (<code>ovm</code> |
-   *           <code>xen</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-allowed</code> - A Boolean that indicates whether the image meets the
-   *           criteria specified for Allowed AMIs.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-id</code> - The ID of the image.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-watermark.source-image-creation-time</code> - The creation date of the
-   *           source AMI, in the ISO 8601 format in the UTC time zone
-   *             (<code>
-   *                      <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>
-   *                   </code>).
-   *           You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which
-   *           matches an entire day.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-watermark.source-image-id</code> - The ID of the AMI to which the
-   *           watermark was originally attached.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-watermark.source-image-region</code> - The Region where the watermark
-   *           was originally attached.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-watermark.watermark-creation-time</code> - The date and time the
-   *           watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone
-   *             (<code>
-   *                      <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>
-   *                   </code>).
-   *           You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which
-   *           matches an entire day.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-watermark.watermark-key</code> - The watermark identifier, in
-   *             <code>accountId:watermarkName</code> format (for example,
-   *             <code>123456789012:approvedAmi</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-type</code> - The image type (<code>machine</code> | <code>kernel</code> |
-   *             <code>ramdisk</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type-specification.supported-instance-type</code> – The instance
-   *           types that are compatible with the AMI, as specified by the AMI owner. Values can be
-   *           individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that
-   *           match multiple instance types (for example, <code>t3.*</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type-specification.unsupported-instance-type</code> – The instance
-   *           types that are not compatible with the AMI, as specified by the AMI owner. Values can be
-   *           individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that
-   *           match multiple instance types (for example, <code>t3.*</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>is-public</code> - A Boolean that indicates whether the image is public.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>kernel-id</code> - The kernel ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>manifest-location</code> - The location of the image manifest.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>name</code> - The name of the AMI (provided during image creation).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-alias</code> - The owner alias (<code>amazon</code> |
-   *             <code>aws-backup-vault</code> | <code>aws-marketplace</code>). The valid aliases are
-   *           defined in an Amazon-maintained list. This is not the Amazon Web Services account alias
-   *           that can be set using the IAM console. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend
-   *           that you use the <b>Owner</b> request parameter instead of this
-   *           filter.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-organization-path</code> - The organization path of the owning account,
-   *           in the format of the <code>aws:PrincipalOrgPaths</code> condition key (for example,
-   *             <code>o-123/r-xxx/ou-def/ou-abc/</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>platform</code> - The platform. The only supported value is
-   *           <code>windows</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>product-code</code> - The product code.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>product-code.type</code> - The type of the product code
-   *           (<code>marketplace</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>public-ssm-parameter-name</code> - The name of a public Systems Manager
-   *           parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace
-   *           under <code>aws/service/</code>. Returns all AMIs that have ever been associated with
-   *           the parameter, including previous versions.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ramdisk-id</code> - The RAM disk ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>root-device-name</code> - The device name of the root device volume (for example,
-   *             <code>/dev/sda1</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> |
-   *             <code>instance-store</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>scan-result.critical-fix-available-since</code> - The earliest date and time, in
-   *           the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon
-   *           Inspector reported a fix as available for a <code>critical</code> severity finding on the
-   *           AMI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>scan-result.finding-scan-date</code> - The date and time, in the ISO 8601
-   *           format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon
-   *           Inspector scan of the AMI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>scan-result.high-fix-available-since</code> - The earliest date and time, in the
-   *           ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector
-   *           reported a fix as available for a <code>high</code> severity finding on the AMI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>scan-result.highest-finding-severity-label</code> - The highest severity among
-   *           the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values
-   *           are the following Amazon Inspector severity levels:</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <code>informational</code> - CVSS score of 0.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>low</code> - CVSS score of 0.1 to 3.9.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>medium</code> - CVSS score of 4.0 to 6.9.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>high</code> - CVSS score of 7.0 to 8.9.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>critical</code> - CVSS score of 9.0 to 10.0.</p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>scan-result.informational-fix-available-since</code> - The earliest date and
-   *           time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which
-   *           Amazon Inspector reported a fix as available for an <code>informational</code> severity
-   *           finding on the AMI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>scan-result.low-fix-available-since</code> - The earliest date and time, in the
-   *           ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector
-   *           reported a fix as available for a <code>low</code> severity finding on the AMI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>scan-result.medium-fix-available-since</code> - The earliest date and time, in
-   *           the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon
-   *           Inspector reported a fix as available for a <code>medium</code> severity finding on the
-   *           AMI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>source-image-id</code> - The ID of the source AMI from which the AMI was
-   *           created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>source-image-region</code> - The Region of the source AMI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>source-instance-id</code> - The ID of the instance that the AMI was created from
-   *           if the AMI was created using CreateImage. This filter is applicable only if the AMI was
-   *           created using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the image (<code>available</code> | <code>pending</code>
-   *           | <code>failed</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state-reason-code</code> - The reason code for the state change.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state-reason-message</code> - The message for the state change.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>sriov-net-support</code> - A value of <code>simple</code> indicates that
-   *           enhanced networking with the Intel 82599 VF interface is enabled.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>virtualization-type</code> - The virtualization type (<code>paravirtual</code> |
-   *             <code>hvm</code>).</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `architecture` - The image architecture (`i386` | `x86_64` | `arm64` | `x86_64_mac` | `arm64_mac`).
+   * - `block-device-mapping.delete-on-termination` - A Boolean value that indicates whether the Amazon EBS volume is deleted on instance
+   *   termination.
+   * - `block-device-mapping.device-name` - The device name specified in the block device mapping (for example, `/dev/sdh` or `xvdh`).
+   * - `block-device-mapping.snapshot-id` - The ID of the snapshot used for the Amazon EBS volume.
+   * - `block-device-mapping.volume-size` - The volume size of the Amazon EBS volume, in GiB.
+   * - `block-device-mapping.volume-type` - The volume type of the Amazon EBS volume (`io1` | `io2` | `io2a` | `gp2` | `gp3` | `gp3a` |
+   *   `sc1`| `st1` | `standard`).
+   * - `block-device-mapping.encrypted` - A Boolean that indicates whether the Amazon EBS volume is encrypted.
+   * - `boot-mode` – The boot mode of the image (`legacy-bios` | `uefi` | `uefi-preferred`).
+   * - `creation-date` - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
+   *   example, `2021-09-29T11:04:43.305Z`. You can use a wildcard (`*`), for example, `2021-09-29T*`, which matches an entire day.
+   * - `description` - The description of the image (provided during image creation).
+   * - `ena-support` - A Boolean that indicates whether enhanced networking with ENA is enabled.
+   * - `free-tier-eligible` - A Boolean that indicates whether this image can be used under the Amazon Web Services Free Tier (`true` |
+   *   `false`).
+   * - `hypervisor` - The hypervisor type (`ovm` | `xen`).
+   * - `image-allowed` - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.
+   * - `image-id` - The ID of the image.
+   * - `image-watermark.source-image-creation-time` - The creation date of the source AMI, in the ISO 8601 format in the UTC time zone
+   *   (`YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM`). You can use a wildcard (`*`), for example, `2021-09-29T*`, which matches an entire day.
+   * - `image-watermark.source-image-id` - The ID of the AMI to which the watermark was originally attached.
+   * - `image-watermark.source-image-region` - The Region where the watermark was originally attached.
+   * - `image-watermark.watermark-creation-time` - The date and time the watermark was attached to the AMI, in the ISO 8601 format in the
+   *   UTC time zone (`YYYY-MM-DDTHH:MM:SS.ssssss+HH:MM`). You can use a wildcard (`*`), for example, `2021-09-29T*`, which matches an
+   *   entire day.
+   * - `image-watermark.watermark-key` - The watermark identifier, in `accountId:watermarkName` format (for example,
+   *   `123456789012:approvedAmi`).
+   * - `image-type` - The image type (`machine` | `kernel` | `ramdisk`).
+   * - `instance-type-specification.supported-instance-type` – The instance types that are compatible with the AMI, as specified by the AMI
+   *   owner. Values can be individual instance types (for example, `t3.micro`) or wildcard patterns that match multiple instance types (for
+   *   example, `t3.*`).
+   * - `instance-type-specification.unsupported-instance-type` – The instance types that are not compatible with the AMI, as specified by
+   *   the AMI owner. Values can be individual instance types (for example, `t3.micro`) or wildcard patterns that match multiple instance
+   *   types (for example, `t3.*`).
+   * - `is-public` - A Boolean that indicates whether the image is public.
+   * - `kernel-id` - The kernel ID.
+   * - `manifest-location` - The location of the image manifest.
+   * - `name` - The name of the AMI (provided during image creation).
+   * - `owner-alias` - The owner alias (`amazon` | `aws-backup-vault` | `aws-marketplace`). The valid aliases are defined in an
+   *   Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that
+   *   you use the **Owner** request parameter instead of this filter.
+   * - `owner-id` - The Amazon Web Services account ID of the owner. We recommend that you use the **Owner** request parameter instead of
+   *   this filter.
+   * - `owner-organization-path` - The organization path of the owning account, in the format of the `aws:PrincipalOrgPaths` condition key
+   *   (for example, `o-123/r-xxx/ou-def/ou-abc/`).
+   * - `platform` - The platform. The only supported value is `windows`.
+   * - `product-code` - The product code.
+   * - `product-code.type` - The type of the product code (`marketplace`).
+   * - `public-ssm-parameter-name` - The name of a public Systems Manager parameter associated with the AMI. The parameter must be in a
+   *   trusted Amazon Web Services namespace under `aws/service/`. Returns all AMIs that have ever been associated with the parameter,
+   *   including previous versions.
+   * - `ramdisk-id` - The RAM disk ID.
+   * - `root-device-name` - The device name of the root device volume (for example, `/dev/sda1`).
+   * - `root-device-type` - The type of the root device volume (`ebs` | `instance-store`).
+   * - `scan-result.critical-fix-available-since` - The earliest date and time, in the ISO 8601 format in the UTC time zone
+   *   (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a `critical` severity finding on the AMI.
+   * - `scan-result.finding-scan-date` - The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the
+   *   most recent Amazon Inspector scan of the AMI.
+   * - `scan-result.high-fix-available-since` - The earliest date and time, in the ISO 8601 format in the UTC time zone
+   *   (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a `high` severity finding on the AMI.
+   * - `scan-result.highest-finding-severity-label` - The highest severity among the AMI's Amazon Inspector findings, whether or not a fix
+   *   is available. The valid values are the following Amazon Inspector severity levels:
+   *
+   *   - `informational` - CVSS score of 0.
+   *   - `low` - CVSS score of 0.1 to 3.9.
+   *   - `medium` - CVSS score of 4.0 to 6.9.
+   *   - `high` - CVSS score of 7.0 to 8.9.
+   *   - `critical` - CVSS score of 9.0 to 10.0.
+   * - `scan-result.informational-fix-available-since` - The earliest date and time, in the ISO 8601 format in the UTC time zone
+   *   (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an `informational` severity finding on the AMI.
+   * - `scan-result.low-fix-available-since` - The earliest date and time, in the ISO 8601 format in the UTC time zone
+   *   (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a `low` severity finding on the AMI.
+   * - `scan-result.medium-fix-available-since` - The earliest date and time, in the ISO 8601 format in the UTC time zone
+   *   (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a `medium` severity finding on the AMI.
+   * - `source-image-id` - The ID of the source AMI from which the AMI was created.
+   * - `source-image-region` - The Region of the source AMI.
+   * - `source-instance-id` - The ID of the instance that the AMI was created from if the AMI was created using CreateImage. This filter is
+   *   applicable only if the AMI was created using
+   *   [CreateImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html).
+   * - `state` - The state of the image (`available` | `pending` | `failed`).
+   * - `state-reason-code` - The reason code for the state change.
+   * - `state-reason-message` - The message for the state change.
+   * - `sriov-net-support` - A value of `simple` indicates that enhanced networking with the Intel 82599 VF interface is enabled.
+   * - `tag:<key>` - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as
+   *   the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner`
+   *   for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   * - `virtualization-type` - The virtualization type (`paravirtual` | `hvm`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 }
 
 /**
- * <p>Describes a watermark attached to an AMI.</p>
+ * Describes a watermark attached to an AMI.
+ *
  * @public
  */
 export interface ImageWatermark {
   /**
-   * <p>The watermark identifier, in <code>accountId:watermarkName</code> format (for example,
-   *         <code>123456789012:approvedAmi</code>). The <code>accountId</code> portion is the Amazon Web Services account
-   *       ID of the watermark creator. The <code>watermarkName</code> portion is customer-provided.</p>
+   * The watermark identifier, in `accountId:watermarkName` format (for example, `123456789012:approvedAmi`). The `accountId` portion is the
+   * Amazon Web Services account ID of the watermark creator. The `watermarkName` portion is customer-provided.
+   *
    * @public
    */
   WatermarkKey?: string | undefined;
 
   /**
-   * <p>The Region where the watermark was originally attached.</p>
+   * The Region where the watermark was originally attached.
+   *
    * @public
    */
   SourceImageRegion?: string | undefined;
 
   /**
-   * <p>The ID of the AMI to which the watermark was originally attached.</p>
+   * The ID of the AMI to which the watermark was originally attached.
+   *
    * @public
    */
   SourceImageId?: string | undefined;
 
   /**
-   * <p>The creation date of the source AMI, in the
-   *       following format:
-   *         <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>.</p>
+   * The creation date of the source AMI, in the following format: *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*.*ssssss*+*HH*:*MM*.
+   *
    * @public
    */
   SourceImageCreationTime?: Date | undefined;
 
   /**
-   * <p>The date and time the watermark was attached to the AMI, in the following format:
-   *         <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>.</p>
+   * The date and time the watermark was attached to the AMI, in the following format: *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*.*ssssss*+*HH*:*MM*.
+   *
    * @public
    */
   WatermarkCreationTime?: Date | undefined;
 }
 
 /**
- * <p>An instance type name or wildcard pattern in an instance type specification.</p>
+ * An instance type name or wildcard pattern in an instance type specification.
+ *
  * @public
  */
 export interface InstanceTypeItem {
   /**
-   * <p>The instance type or wildcard pattern (for example, <code>t3.*</code> or
-   *         <code>m5.large</code>).</p>
+   * The instance type or wildcard pattern (for example, `t3.*` or `m5.large`).
+   *
    * @public
    */
   InstanceType?: string | undefined;
 }
 
 /**
- * <p>Describes the instance type compatibility rules for an AMI, including lists of supported
- *       and unsupported instance type patterns.</p>
+ * Describes the instance type compatibility rules for an AMI, including lists of supported and unsupported instance type patterns.
+ *
  * @public
  */
 export interface InstanceTypeSpecification {
   /**
-   * <p>The instance types that the AMI supports.</p>
+   * The instance types that the AMI supports.
+   *
    * @public
    */
   SupportedInstanceTypes?: InstanceTypeItem[] | undefined;
 
   /**
-   * <p>The instance types that the AMI does not support.</p>
+   * The instance types that the AMI does not support.
+   *
    * @public
    */
   UnsupportedInstanceTypes?: InstanceTypeItem[] | undefined;
 }
 
 /**
- * <p>The organization path of the account that owns an AMI, as it was when the AMI was
- *       created.</p>
+ * The organization path of the account that owns an AMI, as it was when the AMI was created.
+ *
  * @public
  */
 export interface OwnerOrganizationPath {
   /**
-   * <p>The organization path, in the format of the <code>aws:PrincipalOrgPaths</code> condition
-   *       key. The path starts with the organization ID and the root ID, followed by the organizational
-   *       units (OUs) from the root down to the account's parent, for example
-   *         <code>o-123/r-xxx/ou-def/ou-abc/</code>.</p>
+   * The organization path, in the format of the `aws:PrincipalOrgPaths` condition key. The path starts with the organization ID and the
+   * root ID, followed by the organizational units (OUs) from the root down to the account's parent, for example
+   * `o-123/r-xxx/ou-def/ou-abc/`.
+   *
    * @public
    */
   Path?: string | undefined;
 }
 
 /**
- * <p>The Amazon Inspector scan results for an AMI. This information is present only for AMIs
- *       that Amazon Inspector has scanned.</p>
- *          <p>When you share an AMI with other accounts, organizations, or organizational units
- *       (OUs), or make it public, its scan results are available to the accounts that can use the
- *       AMI.</p>
- *          <p>The fix-available dates are specific to the AMI. Each date reflects when a fix became
- *       available for a finding on that AMI, not when the vendor released the fix. As a result, a date
- *       can be later than the vendor's release date, and AMIs with the same vulnerability can have
- *       different dates.</p>
+ * The Amazon Inspector scan results for an AMI. This information is present only for AMIs that Amazon Inspector has scanned.
+ *
+ * When you share an AMI with other accounts, organizations, or organizational units (OUs), or make it public, its scan results are
+ * available to the accounts that can use the AMI.
+ *
+ * The fix-available dates are specific to the AMI. Each date reflects when a fix became available for a finding on that AMI, not when the
+ * vendor released the fix. As a result, a date can be later than the vendor's release date, and AMIs with the same vulnerability can have
+ * different dates.
+ *
  * @public
  */
 export interface ScanResults {
   /**
-   * <p>The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is
-   *       available.</p>
-   *          <p>The valid values are the following Amazon Inspector severity levels, which correspond to
-   *       CVSS score ranges:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>informational</code> - CVSS score of 0.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>low</code> - CVSS score of 0.1 to 3.9.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>medium</code> - CVSS score of 4.0 to 6.9.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>high</code> - CVSS score of 7.0 to 8.9.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>critical</code> - CVSS score of 9.0 to 10.0.</p>
-   *             </li>
-   *          </ul>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-severity.html#findings-understanding-package-score">Software
-   *         package vulnerability severity</a> in the <i>Amazon Inspector User Guide</i>.</p>
-   *          <p>This value is present only if the AMI has at least one finding.</p>
+   * The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is available.
+   *
+   * The valid values are the following Amazon Inspector severity levels, which correspond to CVSS score ranges:
+   *
+   * - `informational` - CVSS score of 0.
+   * - `low` - CVSS score of 0.1 to 3.9.
+   * - `medium` - CVSS score of 4.0 to 6.9.
+   * - `high` - CVSS score of 7.0 to 8.9.
+   * - `critical` - CVSS score of 9.0 to 10.0.
+   *
+   * For more information, see [Software package vulnerability
+   * severity](https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-severity.html#findings-understanding-package-score)
+   * in the *Amazon Inspector User Guide*.
+   *
+   * This value is present only if the AMI has at least one finding.
+   *
    * @public
    */
   HighestFindingSeverityLabel?: SeverityLabel | undefined;
 
   /**
-   * <p>The date and time, in the ISO 8601 format in the UTC time zone
-   *       (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.</p>
+   * The date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of
+   * the AMI.
+   *
    * @public
    */
   FindingScanDate?: Date | undefined;
 
   /**
-   * <p>The earliest date and time, in the ISO 8601 format in the UTC time zone
-   *       (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an
-   *       <code>informational</code> severity finding on the AMI. This value is present only if the AMI
-   *       has at least one <code>informational</code> severity finding with a fix available. Amazon
-   *       Inspector recomputes this value on each scan.</p>
+   * The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported
+   * a fix as available for an `informational` severity finding on the AMI. This value is present only if the AMI has at least one
+   * `informational` severity finding with a fix available. Amazon Inspector recomputes this value on each scan.
+   *
    * @public
    */
   InformationalFixAvailableSince?: Date | undefined;
 
   /**
-   * <p>The earliest date and time, in the ISO 8601 format in the UTC time zone
-   *       (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a
-   *       <code>low</code> severity finding on the AMI. This value is present only if the AMI has at
-   *       least one <code>low</code> severity finding with a fix available. Amazon Inspector recomputes
-   *       this value on each scan.</p>
+   * The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported
+   * a fix as available for a `low` severity finding on the AMI. This value is present only if the AMI has at least one `low` severity
+   * finding with a fix available. Amazon Inspector recomputes this value on each scan.
+   *
    * @public
    */
   LowFixAvailableSince?: Date | undefined;
 
   /**
-   * <p>The earliest date and time, in the ISO 8601 format in the UTC time zone
-   *       (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a
-   *       <code>medium</code> severity finding on the AMI. This value is present only if the AMI has at
-   *       least one <code>medium</code> severity finding with a fix available. Amazon Inspector
-   *       recomputes this value on each scan.</p>
+   * The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported
+   * a fix as available for a `medium` severity finding on the AMI. This value is present only if the AMI has at least one `medium` severity
+   * finding with a fix available. Amazon Inspector recomputes this value on each scan.
+   *
    * @public
    */
   MediumFixAvailableSince?: Date | undefined;
 
   /**
-   * <p>The earliest date and time, in the ISO 8601 format in the UTC time zone
-   *       (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a
-   *       <code>high</code> severity finding on the AMI. This value is present only if the AMI has at
-   *       least one <code>high</code> severity finding with a fix available. Amazon Inspector recomputes
-   *       this value on each scan.</p>
+   * The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported
+   * a fix as available for a `high` severity finding on the AMI. This value is present only if the AMI has at least one `high` severity
+   * finding with a fix available. Amazon Inspector recomputes this value on each scan.
+   *
    * @public
    */
   HighFixAvailableSince?: Date | undefined;
 
   /**
-   * <p>The earliest date and time, in the ISO 8601 format in the UTC time zone
-   *       (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a
-   *       <code>critical</code> severity finding on the AMI. This value is present only if the AMI has
-   *       at least one <code>critical</code> severity finding with a fix available. Amazon Inspector
-   *       recomputes this value on each scan.</p>
+   * The earliest date and time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported
+   * a fix as available for a `critical` severity finding on the AMI. This value is present only if the AMI has at least one `critical`
+   * severity finding with a fix available. Amazon Inspector recomputes this value on each scan.
+   *
    * @public
    */
   CriticalFixAvailableSince?: Date | undefined;
 }
 
 /**
- * <p>Describes an image.</p>
+ * Describes an image.
+ *
  * @public
  */
 export interface Image {
   /**
-   * <p>The platform details associated with the billing code of the AMI. For more information,
-   *       see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-billing-info.html">Understand
-   *         AMI billing information</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * The platform details associated with the billing code of the AMI. For more information, see [Understand AMI billing
+   * information](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-billing-info.html) in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   PlatformDetails?: string | undefined;
 
   /**
-   * <p>The operation of the Amazon EC2 instance and the billing code that is associated with the AMI.
-   *         <code>usageOperation</code> corresponds to the <a href="https://docs.aws.amazon.com/cur/latest/userguide/Lineitem-columns.html#Lineitem-details-O-Operation">lineitem/Operation</a> column on your Amazon Web Services Cost and Usage Report and in the <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html">Amazon Web Services Price
-   *         List API</a>. You can view these fields on the <b>Instances</b> or <b>AMIs</b> pages in the Amazon EC2 console,
-   *       or in the responses that are returned by the <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html">DescribeImages</a> command in
-   *       the Amazon EC2 API, or the <a href="https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-images.html">describe-images</a> command in the
-   *       CLI.</p>
+   * The operation of the Amazon EC2 instance and the billing code that is associated with the AMI. `usageOperation` corresponds to the
+   * [lineitem/Operation](https://docs.aws.amazon.com/cur/latest/userguide/Lineitem-columns.html#Lineitem-details-O-Operation) column on
+   * your Amazon Web Services Cost and Usage Report and in the [Amazon Web Services Price List
+   * API](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html). You can view these fields on the **Instances**
+   * or **AMIs** pages in the Amazon EC2 console, or in the responses that are returned by the
+   * [DescribeImages](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html) command in the Amazon EC2 API, or the
+   * [describe-images](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-images.html) command in the CLI.
+   *
    * @public
    */
   UsageOperation?: string | undefined;
 
   /**
-   * <p>Any block device mapping entries.</p>
+   * Any block device mapping entries.
+   *
    * @public
    */
   BlockDeviceMappings?: BlockDeviceMapping[] | undefined;
 
   /**
-   * <p>The description of the AMI that was provided during image creation.</p>
+   * The description of the AMI that was provided during image creation.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Specifies whether enhanced networking with ENA is enabled.</p>
+   * Specifies whether enhanced networking with ENA is enabled.
+   *
    * @public
    */
   EnaSupport?: boolean | undefined;
 
   /**
-   * <p>The hypervisor type of the image. Only <code>xen</code> is supported. <code>ovm</code> is
-   *       not supported.</p>
+   * The hypervisor type of the image. Only `xen` is supported. `ovm` is not supported.
+   *
    * @public
    */
   Hypervisor?: HypervisorType | undefined;
 
   /**
-   * <p>The owner alias (<code>amazon</code> | <code>aws-backup-vault</code> |
-   *         <code>aws-marketplace</code>).</p>
+   * The owner alias (`amazon` | `aws-backup-vault` | `aws-marketplace`).
+   *
    * @public
    */
   ImageOwnerAlias?: string | undefined;
 
   /**
-   * <p>The name of the AMI that was provided during image creation.</p>
+   * The name of the AMI that was provided during image creation.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The device name of the root device volume (for example, <code>/dev/sda1</code>).</p>
+   * The device name of the root device volume (for example, `/dev/sda1`).
+   *
    * @public
    */
   RootDeviceName?: string | undefined;
 
   /**
-   * <p>The type of root device used by the AMI. The AMI can use an Amazon EBS volume or an instance
-   *       store volume.</p>
+   * The type of root device used by the AMI. The AMI can use an Amazon EBS volume or an instance store volume.
+   *
    * @public
    */
   RootDeviceType?: DeviceType | undefined;
 
   /**
-   * <p>Specifies whether enhanced networking with the Intel 82599 Virtual Function interface is
-   *       enabled.</p>
+   * Specifies whether enhanced networking with the Intel 82599 Virtual Function interface is enabled.
+   *
    * @public
    */
   SriovNetSupport?: string | undefined;
 
   /**
-   * <p>The reason for the state change.</p>
+   * The reason for the state change.
+   *
    * @public
    */
   StateReason?: StateReason | undefined;
 
   /**
-   * <p>Any tags assigned to the image.</p>
+   * Any tags assigned to the image.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The type of virtualization of the AMI.</p>
+   * The type of virtualization of the AMI.
+   *
    * @public
    */
   VirtualizationType?: VirtualizationType | undefined;
 
   /**
-   * <p>The boot mode of the image. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html">Instance launch behavior with Amazon EC2
-   *         boot modes</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * The boot mode of the image. For more information, see [Instance launch behavior with Amazon EC2 boot
+   * modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html) in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   BootMode?: BootModeValues | undefined;
 
   /**
-   * <p>If the image is configured for NitroTPM support, the value is <code>v2.0</code>. For more
-   *       information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitrotpm.html">NitroTPM</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * If the image is configured for NitroTPM support, the value is `v2.0`. For more information, see
+   * [NitroTPM](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitrotpm.html) in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   TpmSupport?: TpmSupportValues | undefined;
 
   /**
-   * <p>The date and time to deprecate the AMI, in UTC, in the following format:
-   *         <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>Z.
-   *       If you specified a value for seconds, Amazon EC2 rounds the seconds to the nearest minute.</p>
+   * The date and time to deprecate the AMI, in UTC, in the following format: *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z. If you specified a value for
+   * seconds, Amazon EC2 rounds the seconds to the nearest minute.
+   *
    * @public
    */
   DeprecationTime?: string | undefined;
 
   /**
-   * <p>If <code>v2.0</code>, it indicates that IMDSv2 is specified in the AMI. Instances launched
-   *       from this AMI will have <code>HttpTokens</code> automatically set to <code>required</code> so
-   *       that, by default, the instance requires that IMDSv2 is used when requesting instance metadata.
-   *       In addition, <code>HttpPutResponseHopLimit</code> is set to <code>2</code>. For more
-   *       information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html#configure-IMDS-new-instances-ami-configuration">Configure the AMI</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * If `v2.0`, it indicates that IMDSv2 is specified in the AMI. Instances launched from this AMI will have `HttpTokens` automatically set
+   * to `required` so that, by default, the instance requires that IMDSv2 is used when requesting instance metadata. In addition,
+   * `HttpPutResponseHopLimit` is set to `2`. For more information, see [Configure the
+   * AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-IMDS-new-instances.html#configure-IMDS-new-instances-ami-configuration)
+   * in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   ImdsSupport?: ImdsSupportValues | undefined;
 
   /**
-   * <p>The ID of the instance that the AMI was created from if the AMI was created using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>. This field only appears if the AMI was created using
-   *       CreateImage.</p>
+   * The ID of the instance that the AMI was created from if the AMI was created using
+   * [CreateImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html). This field only appears if the AMI was
+   * created using CreateImage.
+   *
    * @public
    */
   SourceInstanceId?: string | undefined;
 
   /**
-   * <p>Indicates whether deregistration protection is enabled for the AMI.</p>
+   * Indicates whether deregistration protection is enabled for the AMI.
+   *
    * @public
    */
   DeregistrationProtection?: string | undefined;
 
   /**
-   * <p>The date and time, in <a href="http://www.iso.org/iso/iso8601">ISO 8601 date-time
-   *         format</a>, when the AMI was last used to launch an EC2 instance. When the AMI is used
-   *       to launch an instance, there is a 24-hour delay before that usage is reported.</p>
-   *          <note>
-   *             <p>
-   *                <code>lastLaunchedTime</code> data is available starting April 2017.</p>
-   *          </note>
+   * The date and time, in [ISO 8601 date-time format](http://www.iso.org/iso/iso8601), when the AMI was last used to launch an EC2
+   * instance. When the AMI is used to launch an instance, there is a 24-hour delay before that usage is reported.
+   *
+   * > **Note:** `lastLaunchedTime` data is available starting April 2017.
+   *
    * @public
    */
   LastLaunchedTime?: string | undefined;
 
   /**
-   * <p>If <code>true</code>, the AMI satisfies the criteria for Allowed AMIs and can be
-   *       discovered and used in the account. If <code>false</code> and Allowed AMIs is set to
-   *       <code>enabled</code>, the AMI can't be discovered or used in the account. If
-   *       <code>false</code> and Allowed AMIs is set to <code>audit-mode</code>, the AMI can be
-   *       discovered and used in the account.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html">Control the discovery and use of AMIs in
-   *       Amazon EC2 with Allowed AMIs</a> in
-   *       <i>Amazon EC2 User Guide</i>.</p>
+   * If `true`, the AMI satisfies the criteria for Allowed AMIs and can be discovered and used in the account. If `false` and Allowed AMIs
+   * is set to `enabled`, the AMI can't be discovered or used in the account. If `false` and Allowed AMIs is set to `audit-mode`, the AMI
+   * can be discovered and used in the account.
+   *
+   * For more information, see [Control the discovery and use of AMIs in Amazon EC2 with Allowed
+   * AMIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html) in *Amazon EC2 User Guide*.
+   *
    * @public
    */
   ImageAllowed?: boolean | undefined;
 
   /**
-   * <p>The ID of the source AMI from which the AMI was created.</p>
+   * The ID of the source AMI from which the AMI was created.
+   *
    * @public
    */
   SourceImageId?: string | undefined;
 
   /**
-   * <p>The Region of the source AMI.</p>
+   * The Region of the source AMI.
+   *
    * @public
    */
   SourceImageRegion?: string | undefined;
 
   /**
-   * <p>Indicates whether the image is eligible for Amazon Web Services Free Tier.</p>
-   *          <ul>
-   *             <li>
-   *                <p>If <code>true</code>, the AMI is eligible for Free Tier and can be used to launch
-   *           instances under the Free Tier limits.</p>
-   *             </li>
-   *             <li>
-   *                <p>If <code>false</code>, the AMI is not eligible for Free Tier.</p>
-   *             </li>
-   *          </ul>
+   * Indicates whether the image is eligible for Amazon Web Services Free Tier.
+   *
+   * - If `true`, the AMI is eligible for Free Tier and can be used to launch instances under the Free Tier limits.
+   * - If `false`, the AMI is not eligible for Free Tier.
+   *
    * @public
    */
   FreeTierEligible?: boolean | undefined;
 
   /**
-   * <p>The name of the public Systems Manager parameter that resolves to this AMI, under the
-   *       <code>aws/service/</code> namespace.</p>
+   * The name of the public Systems Manager parameter that resolves to this AMI, under the `aws/service/` namespace.
+   *
    * @public
    */
   PublicSsmParameterName?: string | undefined;
 
   /**
-   * <p>The watermarks attached to the AMI.</p>
+   * The watermarks attached to the AMI.
+   *
    * @public
    */
   ImageWatermarks?: ImageWatermark[] | undefined;
 
   /**
-   * <p>The Amazon Inspector scan results for the AMI. This information is present only for AMIs
-   *       that Amazon Inspector has scanned.</p>
-   *          <p>When you share an AMI with other accounts, organizations, or organizational units
-   *       (OUs), or make it public, its scan results are available to the accounts that can use the
-   *       AMI.</p>
+   * The Amazon Inspector scan results for the AMI. This information is present only for AMIs that Amazon Inspector has scanned.
+   *
+   * When you share an AMI with other accounts, organizations, or organizational units (OUs), or make it public, its scan results are
+   * available to the accounts that can use the AMI.
+   *
    * @public
    */
   ScanResults?: ScanResults | undefined;
 
   /**
-   * <p>The instance type specification for the AMI, which defines which instance types are
-   *       compatible with this image.</p>
+   * The instance type specification for the AMI, which defines which instance types are compatible with this image.
+   *
    * @public
    */
   InstanceTypeSpecification?: InstanceTypeSpecification | undefined;
 
   /**
-   * <p>The organization path of the account that owns the AMI, as it was when the AMI was
-   *       created, in the format of the <code>aws:PrincipalOrgPaths</code> condition key. When present,
-   *       the list contains one path. Amazon EC2 records the path when the owning account creates the AMI,
-   *       if the account's organization has image organization path stamping enabled in that Amazon Web Services
-   *       Region. The path doesn't change if the account later moves to another organizational unit or
-   *       organization, and Amazon EC2 doesn't add it to AMIs that already exist.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html">Organization path on
-   *         AMIs</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * The organization path of the account that owns the AMI, as it was when the AMI was created, in the format of the
+   * `aws:PrincipalOrgPaths` condition key. When present, the list contains one path. Amazon EC2 records the path when the owning account
+   * creates the AMI, if the account's organization has image organization path stamping enabled in that Amazon Web Services Region. The
+   * path doesn't change if the account later moves to another organizational unit or organization, and Amazon EC2 doesn't add it to AMIs
+   * that already exist.
+   *
+   * For more information, see [Organization path on AMIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html)
+   * in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   OwnerOrganizationPaths?: OwnerOrganizationPath[] | undefined;
 
   /**
-   * <p>The ID of the AMI.</p>
+   * The ID of the AMI.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The location of the AMI.</p>
+   * The location of the AMI.
+   *
    * @public
    */
   ImageLocation?: string | undefined;
 
   /**
-   * <p>The current state of the AMI. If the state is <code>available</code>, the image is
-   *       successfully registered and can be used to launch an instance.</p>
+   * The current state of the AMI. If the state is `available`, the image is successfully registered and can be used to launch an instance.
+   *
    * @public
    */
   State?: ImageState | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that owns the image.</p>
+   * The ID of the Amazon Web Services account that owns the image.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 
   /**
-   * <p>The date and time the image was created.</p>
+   * The date and time the image was created.
+   *
    * @public
    */
   CreationDate?: string | undefined;
 
   /**
-   * <p>Indicates whether the image has public launch permissions. The value is <code>true</code>
-   *       if this image has public launch permissions or <code>false</code> if it has only implicit and
-   *       explicit launch permissions.</p>
+   * Indicates whether the image has public launch permissions. The value is `true` if this image has public launch permissions or `false`
+   * if it has only implicit and explicit launch permissions.
+   *
    * @public
    */
   Public?: boolean | undefined;
 
   /**
-   * <p>Any product codes associated with the AMI.</p>
+   * Any product codes associated with the AMI.
+   *
    * @public
    */
   ProductCodes?: ProductCode[] | undefined;
 
   /**
-   * <p>The architecture of the image.</p>
+   * The architecture of the image.
+   *
    * @public
    */
   Architecture?: ArchitectureValues | undefined;
 
   /**
-   * <p>The type of image.</p>
+   * The type of image.
+   *
    * @public
    */
   ImageType?: ImageTypeValues | undefined;
 
   /**
-   * <p>The kernel associated with the image, if any. Only applicable for machine images.</p>
+   * The kernel associated with the image, if any. Only applicable for machine images.
+   *
    * @public
    */
   KernelId?: string | undefined;
 
   /**
-   * <p>The RAM disk associated with the image, if any. Only applicable for machine images.</p>
+   * The RAM disk associated with the image, if any. Only applicable for machine images.
+   *
    * @public
    */
   RamdiskId?: string | undefined;
 
   /**
-   * <p>This value is set to <code>windows</code> for Windows AMIs; otherwise, it is blank.</p>
+   * This value is set to `windows` for Windows AMIs; otherwise, it is blank.
+   *
    * @public
    */
   Platform?: PlatformValues | undefined;
@@ -8543,14 +8279,15 @@ export interface Image {
  */
 export interface DescribeImagesResult {
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Information about the images.</p>
+   * Information about the images.
+   *
    * @public
    */
   Images?: Image[] | undefined;
@@ -8561,105 +8298,102 @@ export interface DescribeImagesResult {
  */
 export interface DescribeImageUsageReportEntriesRequest {
   /**
-   * <p>The IDs of the images for filtering the report entries. If specified, only report entries
-   *       containing these images are returned.</p>
+   * The IDs of the images for filtering the report entries. If specified, only report entries containing these images are returned.
+   *
    * @public
    */
   ImageIds?: string[] | undefined;
 
   /**
-   * <p>The IDs of the usage reports.</p>
+   * The IDs of the usage reports.
+   *
    * @public
    */
   ReportIds?: string[] | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>account-id</code> - A 12-digit Amazon Web Services account ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>creation-time</code> - The time when the report was created, in the ISO 8601
-   *           format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,
-   *           <code>2025-11-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for
-   *           example, <code>2025-11-29T*</code>, which matches an entire day.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>resource-type</code> - The resource type (<code>ec2:Instance</code> |
-   *           <code>ec2:LaunchTemplate</code> | <code>imagebuilder:ImageRecipe</code> |
-   *           <code>imagebuilder:ContainerRecipe</code>).</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `account-id` - A 12-digit Amazon Web Services account ID.
+   * - `creation-time` - The time when the report was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
+   *   example, `2025-11-29T11:04:43.305Z`. You can use a wildcard (`*`), for example, `2025-11-29T*`, which matches an entire day.
+   * - `resource-type` - The resource type (`ec2:Instance` | `ec2:LaunchTemplate` | `imagebuilder:ImageRecipe` |
+   *   `imagebuilder:ContainerRecipe`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>A single entry in an image usage report, detailing how an image is being used by a
- *       specific Amazon Web Services account and resource type.</p>
+ * A single entry in an image usage report, detailing how an image is being used by a specific Amazon Web Services account and resource
+ * type.
+ *
  * @public
  */
 export interface ImageUsageReportEntry {
   /**
-   * <p>The type of resource (<code>ec2:Instance</code> | <code>ec2:LaunchTemplate</code> |
-   *       <code>imagebuilder:ImageRecipe</code> | <code>imagebuilder:ContainerRecipe</code>).</p>
+   * The type of resource (`ec2:Instance` | `ec2:LaunchTemplate` | `imagebuilder:ImageRecipe` | `imagebuilder:ContainerRecipe`).
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The ID of the report.</p>
+   * The ID of the report.
+   *
    * @public
    */
   ReportId?: string | undefined;
 
   /**
-   * <p>The number of times resources of this type reference this image in the account.</p>
+   * The number of times resources of this type reference this image in the account.
+   *
    * @public
    */
   UsageCount?: number | undefined;
 
   /**
-   * <p>The ID of the account that uses the image.</p>
+   * The ID of the account that uses the image.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The ID of the image.</p>
+   * The ID of the image.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The date and time the report creation was initiated.</p>
+   * The date and time the report creation was initiated.
+   *
    * @public
    */
   ReportCreationTime?: Date | undefined;
@@ -8670,14 +8404,15 @@ export interface ImageUsageReportEntry {
  */
 export interface DescribeImageUsageReportEntriesResult {
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The content of the usage reports.</p>
+   * The content of the usage reports.
+   *
    * @public
    */
   ImageUsageReportEntries?: ImageUsageReportEntry[] | undefined;
@@ -8688,181 +8423,173 @@ export interface DescribeImageUsageReportEntriesResult {
  */
 export interface DescribeImageUsageReportsRequest {
   /**
-   * <p>The IDs of the images for filtering the reports. If specified, only reports containing
-   *       these images are returned.</p>
+   * The IDs of the images for filtering the reports. If specified, only reports containing these images are returned.
+   *
    * @public
    */
   ImageIds?: string[] | undefined;
 
   /**
-   * <p>The IDs of the image usage reports.</p>
+   * The IDs of the image usage reports.
+   *
    * @public
    */
   ReportIds?: string[] | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>creation-time</code> - The time when the report was created, in the ISO 8601
-   *           format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,
-   *           <code>2025-11-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for
-   *           example, <code>2025-11-29T*</code>, which matches an entire day.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the report (<code>available</code> |
-   *           <code>pending</code> | <code>error</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `creation-time` - The time when the report was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
+   *   example, `2025-11-29T11:04:43.305Z`. You can use a wildcard (`*`), for example, `2025-11-29T*`, which matches an entire day.
+   * - `state` - The state of the report (`available` | `pending` | `error`).
+   * - `tag:<key>` - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as
+   *   the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner`
+   *   for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>The options that affect the scope of the report.</p>
+ * The options that affect the scope of the report.
+ *
  * @public
  */
 export interface ImageUsageResourceTypeOption {
   /**
-   * <p>The name of the option.</p>
+   * The name of the option.
+   *
    * @public
    */
   OptionName?: string | undefined;
 
   /**
-   * <p>The number of launch template versions to check.</p>
+   * The number of launch template versions to check.
+   *
    * @public
    */
   OptionValues?: string[] | undefined;
 }
 
 /**
- * <p>A resource type to include in the report. Associated options can also be specified if the
- *       resource type is a launch template.</p>
+ * A resource type to include in the report. Associated options can also be specified if the resource type is a launch template.
+ *
  * @public
  */
 export interface ImageUsageResourceType {
   /**
-   * <p>The resource type.</p>
-   *          <p>Valid values: <code>ec2:Instance</code> | <code>ec2:LaunchTemplate</code> |
-   *       <code>imagebuilder:ImageRecipe</code> | <code>imagebuilder:ContainerRecipe</code>
-   *          </p>
+   * The resource type.
+   *
+   * Valid values: `ec2:Instance` | `ec2:LaunchTemplate` | `imagebuilder:ImageRecipe` | `imagebuilder:ContainerRecipe`
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The options that affect the scope of the report. Valid only when <code>ResourceType</code>
-   *       is <code>ec2:LaunchTemplate</code>.</p>
+   * The options that affect the scope of the report. Valid only when `ResourceType` is `ec2:LaunchTemplate`.
+   *
    * @public
    */
   ResourceTypeOptions?: ImageUsageResourceTypeOption[] | undefined;
 }
 
 /**
- * <p>The configuration and status of an image usage report.</p>
+ * The configuration and status of an image usage report.
+ *
  * @public
  */
 export interface ImageUsageReport {
   /**
-   * <p>The ID of the image that was specified when the report was created.</p>
+   * The ID of the image that was specified when the report was created.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The ID of the report.</p>
+   * The ID of the report.
+   *
    * @public
    */
   ReportId?: string | undefined;
 
   /**
-   * <p>The resource types that were specified when the report was created.</p>
+   * The resource types that were specified when the report was created.
+   *
    * @public
    */
   ResourceTypes?: ImageUsageResourceType[] | undefined;
 
   /**
-   * <p>The IDs of the Amazon Web Services accounts that were specified when the report was created.</p>
+   * The IDs of the Amazon Web Services accounts that were specified when the report was created.
+   *
    * @public
    */
   AccountIds?: string[] | undefined;
 
   /**
-   * <p>The current state of the report. Possible values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>available</code> - The report is available to view.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>pending</code> - The report is being created and not available to view.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>error</code> - The report could not be created.</p>
-   *             </li>
-   *          </ul>
+   * The current state of the report. Possible values:
+   *
+   * - `available` - The report is available to view.
+   * - `pending` - The report is being created and not available to view.
+   * - `error` - The report could not be created.
+   *
    * @public
    */
   State?: string | undefined;
 
   /**
-   * <p>Provides additional details when the report is in an <code>error</code> state.</p>
+   * Provides additional details when the report is in an `error` state.
+   *
    * @public
    */
   StateReason?: string | undefined;
 
   /**
-   * <p>The date and time when the report was created.</p>
+   * The date and time when the report was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The date and time when Amazon EC2 will delete the report (30 days after the report was
-   *       created).</p>
+   * The date and time when Amazon EC2 will delete the report (30 days after the report was created).
+   *
    * @public
    */
   ExpirationTime?: Date | undefined;
 
   /**
-   * <p>Any tags assigned to the report.</p>
+   * Any tags assigned to the report.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -8873,14 +8600,15 @@ export interface ImageUsageReport {
  */
 export interface DescribeImageUsageReportsResult {
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The image usage reports.</p>
+   * The image usage reports.
+   *
    * @public
    */
   ImageUsageReports?: ImageUsageReport[] | undefined;
@@ -8891,242 +8619,279 @@ export interface DescribeImageUsageReportsResult {
  */
 export interface DescribeImportImageTasksRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>Filter tasks using the <code>task-state</code> filter and one of the following values: <code>active</code>,
-   *     <code>completed</code>, <code>deleting</code>, or <code>deleted</code>.</p>
+   * Filter tasks using the `task-state` filter and one of the following values: `active`, `completed`, `deleting`, or `deleted`.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The IDs of the import image tasks.</p>
+   * The IDs of the import image tasks.
+   *
    * @public
    */
   ImportTaskIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single call.</p>
+   * The maximum number of results to return in a single call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token that indicates the next page of results.</p>
+   * A token that indicates the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p> The response information for license configurations.</p>
+ * The response information for license configurations.
+ *
  * @public
  */
 export interface ImportImageLicenseConfigurationResponse {
   /**
-   * <p>The ARN of a license configuration.</p>
+   * The ARN of a license configuration.
+   *
    * @public
    */
   LicenseConfigurationArn?: string | undefined;
 }
 
 /**
- * <p>Describes the Amazon S3 bucket for the disk image.</p>
+ * Describes the Amazon S3 bucket for the disk image.
+ *
  * @public
  */
 export interface UserBucketDetails {
   /**
-   * <p>The Amazon S3 bucket from which the disk image was created.</p>
+   * The Amazon S3 bucket from which the disk image was created.
+   *
    * @public
    */
   S3Bucket?: string | undefined;
 
   /**
-   * <p>The file name of the disk image.</p>
+   * The file name of the disk image.
+   *
    * @public
    */
   S3Key?: string | undefined;
 }
 
 /**
- * <p>Describes the snapshot created from the imported disk.</p>
+ * Describes the snapshot created from the imported disk.
+ *
  * @public
  */
 export interface SnapshotDetail {
   /**
-   * <p>A description for the snapshot.</p>
+   * A description for the snapshot.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The block device mapping for the snapshot.</p>
+   * The block device mapping for the snapshot.
+   *
    * @public
    */
   DeviceName?: string | undefined;
 
   /**
-   * <p>The size of the disk in the snapshot, in GiB.</p>
+   * The size of the disk in the snapshot, in GiB.
+   *
    * @public
    */
   DiskImageSize?: number | undefined;
 
   /**
-   * <p>The format of the disk image from which the snapshot is created.</p>
+   * The format of the disk image from which the snapshot is created.
+   *
    * @public
    */
   Format?: string | undefined;
 
   /**
-   * <p>The percentage of progress for the task.</p>
+   * The percentage of progress for the task.
+   *
    * @public
    */
   Progress?: string | undefined;
 
   /**
-   * <p>The snapshot ID of the disk being imported.</p>
+   * The snapshot ID of the disk being imported.
+   *
    * @public
    */
   SnapshotId?: string | undefined;
 
   /**
-   * <p>A brief status of the snapshot creation.</p>
+   * A brief status of the snapshot creation.
+   *
    * @public
    */
   Status?: string | undefined;
 
   /**
-   * <p>A detailed status message for the snapshot creation.</p>
+   * A detailed status message for the snapshot creation.
+   *
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>The URL used to access the disk image.</p>
+   * The URL used to access the disk image.
+   *
    * @public
    */
   Url?: string | undefined;
 
   /**
-   * <p>The Amazon S3 bucket for the disk image.</p>
+   * The Amazon S3 bucket for the disk image.
+   *
    * @public
    */
   UserBucket?: UserBucketDetails | undefined;
 }
 
 /**
- * <p>Describes an import image task.</p>
+ * Describes an import image task.
+ *
  * @public
  */
 export interface ImportImageTask {
   /**
-   * <p>The architecture of the virtual machine.</p>
-   *          <p>Valid values: <code>i386</code> | <code>x86_64</code> | <code>arm64</code>
-   *          </p>
+   * The architecture of the virtual machine.
+   *
+   * Valid values: `i386` | `x86_64` | `arm64`
+   *
    * @public
    */
   Architecture?: string | undefined;
 
   /**
-   * <p>A description of the import task.</p>
+   * A description of the import task.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Indicates whether the image is encrypted.</p>
+   * Indicates whether the image is encrypted.
+   *
    * @public
    */
   Encrypted?: boolean | undefined;
 
   /**
-   * <p>The target hypervisor for the import task.</p>
-   *          <p>Valid values: <code>xen</code>
-   *          </p>
+   * The target hypervisor for the import task.
+   *
+   * Valid values: `xen`
+   *
    * @public
    */
   Hypervisor?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Machine Image (AMI) of the imported virtual machine.</p>
+   * The ID of the Amazon Machine Image (AMI) of the imported virtual machine.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The ID of the import image task.</p>
+   * The ID of the import image task.
+   *
    * @public
    */
   ImportTaskId?: string | undefined;
 
   /**
-   * <p>The identifier for the KMS key that was used to create the encrypted image.</p>
+   * The identifier for the KMS key that was used to create the encrypted image.
+   *
    * @public
    */
   KmsKeyId?: string | undefined;
 
   /**
-   * <p>The license type of the virtual machine.</p>
+   * The license type of the virtual machine.
+   *
    * @public
    */
   LicenseType?: string | undefined;
 
   /**
-   * <p>The description string for the import image task.</p>
+   * The description string for the import image task.
+   *
    * @public
    */
   Platform?: string | undefined;
 
   /**
-   * <p>The percentage of progress of the import image task.</p>
+   * The percentage of progress of the import image task.
+   *
    * @public
    */
   Progress?: string | undefined;
 
   /**
-   * <p>Information about the snapshots.</p>
+   * Information about the snapshots.
+   *
    * @public
    */
   SnapshotDetails?: SnapshotDetail[] | undefined;
 
   /**
-   * <p>A brief status for the import image task.</p>
+   * A brief status for the import image task.
+   *
    * @public
    */
   Status?: string | undefined;
 
   /**
-   * <p>A descriptive status message for the import image task.</p>
+   * A descriptive status message for the import image task.
+   *
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>The tags for the import image task.</p>
+   * The tags for the import image task.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The ARNs of the license configurations that are associated with the import image task.</p>
+   * The ARNs of the license configurations that are associated with the import image task.
+   *
    * @public
    */
   LicenseSpecifications?: ImportImageLicenseConfigurationResponse[] | undefined;
 
   /**
-   * <p>The usage operation value.</p>
+   * The usage operation value.
+   *
    * @public
    */
   UsageOperation?: string | undefined;
 
   /**
-   * <p>The boot mode of the virtual machine.</p>
+   * The boot mode of the virtual machine.
+   *
    * @public
    */
   BootMode?: BootModeValues | undefined;
@@ -9137,15 +8902,15 @@ export interface ImportImageTask {
  */
 export interface DescribeImportImageTasksResult {
   /**
-   * <p>A list of zero or more import image tasks that are currently active or were completed or canceled in the
-   *    previous 7 days.</p>
+   * A list of zero or more import image tasks that are currently active or were completed or canceled in the previous 7 days.
+   *
    * @public
    */
   ImportImageTasks?: ImportImageTask[] | undefined;
 
   /**
-   * <p>The token to use to get the next page of results. This value is <code>null</code> when there are no more results
-   *    to return.</p>
+   * The token to use to get the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9156,136 +8921,157 @@ export interface DescribeImportImageTasksResult {
  */
 export interface DescribeImportSnapshotTasksRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The filters.</p>
+   * The filters.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>A list of import snapshot task IDs.</p>
+   * A list of import snapshot task IDs.
+   *
    * @public
    */
   ImportTaskIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single call. To retrieve the remaining results, make another call
-   *    with the returned <code>NextToken</code> value.</p>
+   * The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned
+   * `NextToken` value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token that indicates the next page of results.</p>
+   * A token that indicates the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Details about the import snapshot task.</p>
+ * Details about the import snapshot task.
+ *
  * @public
  */
 export interface SnapshotTaskDetail {
   /**
-   * <p>The description of the disk image being imported.</p>
+   * The description of the disk image being imported.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The size of the disk in the snapshot, in GiB.</p>
+   * The size of the disk in the snapshot, in GiB.
+   *
    * @public
    */
   DiskImageSize?: number | undefined;
 
   /**
-   * <p>Indicates whether the snapshot is encrypted.</p>
+   * Indicates whether the snapshot is encrypted.
+   *
    * @public
    */
   Encrypted?: boolean | undefined;
 
   /**
-   * <p>The format of the disk image from which the snapshot is created.</p>
+   * The format of the disk image from which the snapshot is created.
+   *
    * @public
    */
   Format?: string | undefined;
 
   /**
-   * <p>The identifier for the KMS key that was used to create the encrypted snapshot.</p>
+   * The identifier for the KMS key that was used to create the encrypted snapshot.
+   *
    * @public
    */
   KmsKeyId?: string | undefined;
 
   /**
-   * <p>The percentage of completion for the import snapshot task.</p>
+   * The percentage of completion for the import snapshot task.
+   *
    * @public
    */
   Progress?: string | undefined;
 
   /**
-   * <p>The snapshot ID of the disk being imported.</p>
+   * The snapshot ID of the disk being imported.
+   *
    * @public
    */
   SnapshotId?: string | undefined;
 
   /**
-   * <p>A brief status for the import snapshot task.</p>
+   * A brief status for the import snapshot task.
+   *
    * @public
    */
   Status?: string | undefined;
 
   /**
-   * <p>A detailed status message for the import snapshot task.</p>
+   * A detailed status message for the import snapshot task.
+   *
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>The URL of the disk image from which the snapshot is created.</p>
+   * The URL of the disk image from which the snapshot is created.
+   *
    * @public
    */
   Url?: string | undefined;
 
   /**
-   * <p>The Amazon S3 bucket for the disk image.</p>
+   * The Amazon S3 bucket for the disk image.
+   *
    * @public
    */
   UserBucket?: UserBucketDetails | undefined;
 }
 
 /**
- * <p>Describes an import snapshot task.</p>
+ * Describes an import snapshot task.
+ *
  * @public
  */
 export interface ImportSnapshotTask {
   /**
-   * <p>A description of the import snapshot task.</p>
+   * A description of the import snapshot task.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The ID of the import snapshot task.</p>
+   * The ID of the import snapshot task.
+   *
    * @public
    */
   ImportTaskId?: string | undefined;
 
   /**
-   * <p>Describes an import snapshot task.</p>
+   * Describes an import snapshot task.
+   *
    * @public
    */
   SnapshotTaskDetail?: SnapshotTaskDetail | undefined;
 
   /**
-   * <p>The tags for the import snapshot task.</p>
+   * The tags for the import snapshot task.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -9296,15 +9082,15 @@ export interface ImportSnapshotTask {
  */
 export interface DescribeImportSnapshotTasksResult {
   /**
-   * <p>A list of zero or more import snapshot tasks that are currently active or were completed or canceled in the
-   *    previous 7 days.</p>
+   * A list of zero or more import snapshot tasks that are currently active or were completed or canceled in the previous 7 days.
+   *
    * @public
    */
   ImportSnapshotTasks?: ImportSnapshotTask[] | undefined;
 
   /**
-   * <p>The token to use to get the next page of results. This value is <code>null</code> when there are no more results
-   *    to return.</p>
+   * The token to use to get the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9315,259 +9101,290 @@ export interface DescribeImportSnapshotTasksResult {
  */
 export interface DescribeInstanceAttributeRequest {
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the instance.</p>
+   * The ID of the instance.
+   *
    * @public
    */
   InstanceId: string | undefined;
 
   /**
-   * <p>The instance attribute.</p>
-   *          <p>Note that the <code>enaSupport</code> attribute is not supported.</p>
+   * The instance attribute.
+   *
+   * Note that the `enaSupport` attribute is not supported.
+   *
    * @public
    */
   Attribute: InstanceAttributeName | undefined;
 }
 
 /**
- * <p>Describes a parameter used to set up an EBS volume in a block device mapping.</p>
+ * Describes a parameter used to set up an EBS volume in a block device mapping.
+ *
  * @public
  */
 export interface EbsInstanceBlockDevice {
   /**
-   * <p>The time stamp when the attachment initiated.</p>
+   * The time stamp when the attachment initiated.
+   *
    * @public
    */
   AttachTime?: Date | undefined;
 
   /**
-   * <p>Indicates whether the volume is deleted on instance termination.</p>
+   * Indicates whether the volume is deleted on instance termination.
+   *
    * @public
    */
   DeleteOnTermination?: boolean | undefined;
 
   /**
-   * <p>The attachment state.</p>
+   * The attachment state.
+   *
    * @public
    */
   Status?: AttachmentStatus | undefined;
 
   /**
-   * <p>The ID of the EBS volume.</p>
+   * The ID of the EBS volume.
+   *
    * @public
    */
   VolumeId?: string | undefined;
 
   /**
-   * <p>The ARN of the Amazon Web Services-managed resource
-   *             to which the volume is attached.</p>
+   * The ARN of the Amazon Web Services-managed resource to which the volume is attached.
+   *
    * @public
    */
   AssociatedResource?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that owns the volume.</p>
-   *          <p>This parameter is returned only for volumes that are attached to
-   *             Amazon Web Services-managed resources.</p>
+   * The ID of the Amazon Web Services account that owns the volume.
+   *
+   * This parameter is returned only for volumes that are attached to Amazon Web Services-managed resources.
+   *
    * @public
    */
   VolumeOwnerId?: string | undefined;
 
   /**
-   * <p>The service provider that manages the EBS volume.</p>
+   * The service provider that manages the EBS volume.
+   *
    * @public
    */
   Operator?: OperatorResponse | undefined;
 
   /**
-   * <p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>
+   * The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.
+   *
    * @public
    */
   EbsCardIndex?: number | undefined;
 
   /**
-   * <p>Reserved for future use.</p>
+   * Reserved for future use.
+   *
    * @public
    */
   MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
 
   /**
-   * <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
-   *          <p>Valid values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>enabled</code>: The volume reports TRIM support to the operating system.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>disabled</code>: The volume does not report TRIM support to the operating system.</p>
-   *             </li>
-   *          </ul>
+   * A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS
+   * sets this value from the volume's `TrimOnAttach` setting when the volume attaches, and the value doesn't change for the life of the
+   * attachment. You can't set `TrimState` directly. To change it, modify `TrimOnAttach`, then detach and reattach the volume. For volumes
+   * with Multi-Attach enabled, each attachment has its own `TrimState`. This value isn't returned for unattached volumes.
+   *
+   * Valid values:
+   *
+   * - `enabled`: The volume reports TRIM support to the operating system.
+   * - `disabled`: The volume does not report TRIM support to the operating system.
+   *
    * @public
    */
   TrimState?: TrimState | undefined;
 }
 
 /**
- * <p>Describes a block device mapping.</p>
+ * Describes a block device mapping.
+ *
  * @public
  */
 export interface InstanceBlockDeviceMapping {
   /**
-   * <p>The device name.</p>
+   * The device name.
+   *
    * @public
    */
   DeviceName?: string | undefined;
 
   /**
-   * <p>Parameters used to automatically set up EBS volumes when the instance is
-   *             launched.</p>
+   * Parameters used to automatically set up EBS volumes when the instance is launched.
+   *
    * @public
    */
   Ebs?: EbsInstanceBlockDevice | undefined;
 }
 
 /**
- * <p>Describes a value for a resource attribute that is a Boolean value.</p>
+ * Describes a value for a resource attribute that is a Boolean value.
+ *
  * @public
  */
 export interface AttributeBooleanValue {
   /**
-   * <p>The attribute value. The valid values are <code>true</code> or <code>false</code>.</p>
+   * The attribute value. The valid values are `true` or `false`.
+   *
    * @public
    */
   Value?: boolean | undefined;
 }
 
 /**
- * <p>Indicates whether the instance is enabled for Amazon Web Services Nitro
- *             Enclaves.</p>
+ * Indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.
+ *
  * @public
  */
 export interface EnclaveOptions {
   /**
-   * <p>If this parameter is set to <code>true</code>, the instance is enabled for Amazon Web Services Nitro Enclaves; otherwise, it is not enabled for Amazon Web Services Nitro
-   *             Enclaves.</p>
+   * If this parameter is set to `true`, the instance is enabled for Amazon Web Services Nitro Enclaves; otherwise, it is not enabled for
+   * Amazon Web Services Nitro Enclaves.
+   *
    * @public
    */
   Enabled?: boolean | undefined;
 }
 
 /**
- * <p>Describes an instance attribute.</p>
+ * Describes an instance attribute.
+ *
  * @public
  */
 export interface InstanceAttribute {
   /**
-   * <p>The block device mapping of the instance.</p>
+   * The block device mapping of the instance.
+   *
    * @public
    */
   BlockDeviceMappings?: InstanceBlockDeviceMapping[] | undefined;
 
   /**
-   * <p>Indicates whether termination protection is enabled. If the value is <code>true</code>,
-   *             you can't terminate the instance using the Amazon EC2 console, command line tools, or API.</p>
+   * Indicates whether termination protection is enabled. If the value is `true`, you can't terminate the instance using the Amazon EC2
+   * console, command line tools, or API.
+   *
    * @public
    */
   DisableApiTermination?: AttributeBooleanValue | undefined;
 
   /**
-   * <p>Indicates whether enhanced networking with ENA is enabled.</p>
+   * Indicates whether enhanced networking with ENA is enabled.
+   *
    * @public
    */
   EnaSupport?: AttributeBooleanValue | undefined;
 
   /**
-   * <p>Indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.</p>
+   * Indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.
+   *
    * @public
    */
   EnclaveOptions?: EnclaveOptions | undefined;
 
   /**
-   * <p>Indicates whether the instance is optimized for Amazon EBS I/O.</p>
+   * Indicates whether the instance is optimized for Amazon EBS I/O.
+   *
    * @public
    */
   EbsOptimized?: AttributeBooleanValue | undefined;
 
   /**
-   * <p>The ID of the instance.</p>
+   * The ID of the instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>Indicates whether an instance stops or terminates when you initiate shutdown from the
-   *             instance (using the operating system command for system shutdown).</p>
+   * Indicates whether an instance stops or terminates when you initiate shutdown from the instance (using the operating system command for
+   * system shutdown).
+   *
    * @public
    */
   InstanceInitiatedShutdownBehavior?: AttributeValue | undefined;
 
   /**
-   * <p>The instance type.</p>
+   * The instance type.
+   *
    * @public
    */
   InstanceType?: AttributeValue | undefined;
 
   /**
-   * <p>The kernel ID.</p>
+   * The kernel ID.
+   *
    * @public
    */
   KernelId?: AttributeValue | undefined;
 
   /**
-   * <p>The product codes.</p>
+   * The product codes.
+   *
    * @public
    */
   ProductCodes?: ProductCode[] | undefined;
 
   /**
-   * <p>The RAM disk ID.</p>
+   * The RAM disk ID.
+   *
    * @public
    */
   RamdiskId?: AttributeValue | undefined;
 
   /**
-   * <p>The device name of the root device volume (for example,
-   *             <code>/dev/sda1</code>).</p>
+   * The device name of the root device volume (for example, `/dev/sda1`).
+   *
    * @public
    */
   RootDeviceName?: AttributeValue | undefined;
 
   /**
-   * <p>Indicates whether source/destination checks are enabled.</p>
+   * Indicates whether source/destination checks are enabled.
+   *
    * @public
    */
   SourceDestCheck?: AttributeBooleanValue | undefined;
 
   /**
-   * <p>Indicates whether enhanced networking with the Intel 82599 Virtual Function interface
-   *             is enabled.</p>
+   * Indicates whether enhanced networking with the Intel 82599 Virtual Function interface is enabled.
+   *
    * @public
    */
   SriovNetSupport?: AttributeValue | undefined;
 
   /**
-   * <p>The user data.</p>
+   * The user data.
+   *
    * @public
    */
   UserData?: AttributeValue | undefined;
 
   /**
-   * <p>Indicates whether stop protection is enabled for the instance.</p>
+   * Indicates whether stop protection is enabled for the instance.
+   *
    * @public
    */
   DisableApiStop?: AttributeBooleanValue | undefined;
 
   /**
-   * <p>The security groups associated with the instance.</p>
+   * The security groups associated with the instance.
+   *
    * @public
    */
   Groups?: GroupIdentifier[] | undefined;
@@ -9578,70 +9395,52 @@ export interface InstanceAttribute {
  */
 export interface DescribeInstanceConnectEndpointsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *             and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *             Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>instance-connect-endpoint-id</code> - The ID of the EC2 Instance Connect Endpoint.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the EC2 Instance Connect Endpoint (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> |
-   *                     <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>subnet-id</code> - The ID of the subnet in which the EC2 Instance
-   *                     Connect Endpoint was created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-value</code> - The value of a tag assigned to the resource. Use this filter to find all resources
-   *                     that have a tag with a specific value, regardless of tag key.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpc-id</code> - The ID of the VPC in which the EC2 Instance Connect
-   *                     Endpoint was created.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `instance-connect-endpoint-id` - The ID of the EC2 Instance Connect Endpoint.
+   * - `state` - The state of the EC2 Instance Connect Endpoint (`create-in-progress` | `create-complete` | `create-failed` |
+   *   `delete-in-progress` | `delete-complete` | `delete-failed`).
+   * - `subnet-id` - The ID of the subnet in which the EC2 Instance Connect Endpoint was created.
+   * - `tag`:&lt;key&gt; - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value
+   *   as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify
+   *   `tag:Owner` for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   * - `tag-value` - The value of a tag assigned to the resource. Use this filter to find all resources that have a tag with a specific
+   *   value, regardless of tag key.
+   * - `vpc-id` - The ID of the VPC in which the EC2 Instance Connect Endpoint was created.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>One or more EC2 Instance Connect Endpoint IDs.</p>
+   * One or more EC2 Instance Connect Endpoint IDs.
+   *
    * @public
    */
   InstanceConnectEndpointIds?: string[] | undefined;
@@ -9652,14 +9451,15 @@ export interface DescribeInstanceConnectEndpointsRequest {
  */
 export interface DescribeInstanceConnectEndpointsResult {
   /**
-   * <p>Information about the EC2 Instance Connect Endpoints.</p>
+   * Information about the EC2 Instance Connect Endpoints.
+   *
    * @public
    */
   InstanceConnectEndpoints?: Ec2InstanceConnectEndpoint[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9670,65 +9470,70 @@ export interface DescribeInstanceConnectEndpointsResult {
  */
 export interface DescribeInstanceCreditSpecificationsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The ID of the instance.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `instance-id` - The ID of the instance.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The instance IDs.</p>
-   *          <p>Default: Describes all your instances.</p>
-   *          <p>Constraints: Maximum 1000 explicitly specified instance IDs.</p>
+   * The instance IDs.
+   *
+   * Default: Describes all your instances.
+   *
+   * Constraints: Maximum 1000 explicitly specified instance IDs.
+   *
    * @public
    */
   InstanceIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   *          <p>You cannot specify this parameter and the instance IDs
-   *             parameter in the same call.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
+   * You cannot specify this parameter and the instance IDs parameter in the same call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Describes the credit option for CPU usage of a burstable performance instance. </p>
+ * Describes the credit option for CPU usage of a burstable performance instance.
+ *
  * @public
  */
 export interface InstanceCreditSpecification {
   /**
-   * <p>The ID of the instance.</p>
+   * The ID of the instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The credit option for CPU usage of the instance.</p>
-   *          <p>Valid values: <code>standard</code> | <code>unlimited</code>
-   *          </p>
+   * The credit option for CPU usage of the instance.
+   *
+   * Valid values: `standard` | `unlimited`
+   *
    * @public
    */
   CpuCredits?: string | undefined;
@@ -9739,14 +9544,15 @@ export interface InstanceCreditSpecification {
  */
 export interface DescribeInstanceCreditSpecificationsResult {
   /**
-   * <p>Information about the credit option for CPU usage of an instance.</p>
+   * Information about the credit option for CPU usage of an instance.
+   *
    * @public
    */
   InstanceCreditSpecifications?: InstanceCreditSpecification[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9757,9 +9563,9 @@ export interface DescribeInstanceCreditSpecificationsResult {
  */
 export interface DescribeInstanceEventNotificationAttributesRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -9770,100 +9576,67 @@ export interface DescribeInstanceEventNotificationAttributesRequest {
  */
 export interface DescribeInstanceEventNotificationAttributesResult {
   /**
-   * <p>Information about the registered tag keys.</p>
+   * Information about the registered tag keys.
+   *
    * @public
    */
   InstanceTagAttribute?: InstanceTagNotificationAttribute | undefined;
 }
 
 /**
- * <p>Describe instance event windows by InstanceEventWindow.</p>
+ * Describe instance event windows by InstanceEventWindow.
+ *
  * @public
  */
 export interface DescribeInstanceEventWindowsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IDs of the event windows.</p>
+   * The IDs of the event windows.
+   *
    * @public
    */
   InstanceEventWindowIds?: string[] | undefined;
 
   /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>dedicated-host-id</code> - The event windows associated with the specified
-   *                Dedicated Host ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event-window-name</code> - The event windows associated with the specified
-   *                names. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The event windows associated with the specified
-   *                instance ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-tag</code> - The event windows associated with the specified tag
-   *                and value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-tag-key</code> - The event windows associated with the specified
-   *                tag key, regardless of the value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-tag-value</code> - The event windows associated with the specified
-   *                tag value, regardless of the key.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag:<key></code> - The key/value combination of a tag assigned to the
-   *                event window. Use the tag key in the filter name and the tag value as the filter
-   *                value. For example, to find all resources that have a tag with the key
-   *                   <code>Owner</code> and the value <code>CMX</code>, specify <code>tag:Owner</code>
-   *                for the filter name and <code>CMX</code> for the filter value. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the event window. Use this
-   *                filter to find all event windows that have a tag with a specific key, regardless of
-   *                the tag value. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-value</code> - The value of a tag assigned to the event window. Use this
-   *                filter to find all event windows that have a tag with a specific value, regardless of
-   *                the tag key. </p>
-   *             </li>
-   *          </ul>
+   * One or more filters.
+   *
+   * - `dedicated-host-id` - The event windows associated with the specified Dedicated Host ID.
+   * - `event-window-name` - The event windows associated with the specified names.
+   * - `instance-id` - The event windows associated with the specified instance ID.
+   * - `instance-tag` - The event windows associated with the specified tag and value.
+   * - `instance-tag-key` - The event windows associated with the specified tag key, regardless of the value.
+   * - `instance-tag-value` - The event windows associated with the specified tag value, regardless of the key.
+   * - `tag:<key>` - The key/value combination of a tag assigned to the event window. Use the tag key in the filter name and the tag value
+   *   as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `CMX`, specify `tag:Owner`
+   *   for the filter name and `CMX` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the event window. Use this filter to find all event windows that have a tag with a specific
+   *   key, regardless of the tag value.
+   * - `tag-value` - The value of a tag assigned to the event window. Use this filter to find all event windows that have a tag with a
+   *   specific value, regardless of the tag key.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single call. To retrieve the remaining
-   *          results, make another call with the returned <code>NextToken</code> value. This value can
-   *          be between 20 and 500. You cannot specify this parameter and the event window IDs parameter
-   *          in the same call.</p>
+   * The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned
+   * `NextToken` value. This value can be between 20 and 500. You cannot specify this parameter and the event window IDs parameter in the
+   * same call.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token to request the next page of results.</p>
+   * The token to request the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9874,14 +9647,15 @@ export interface DescribeInstanceEventWindowsRequest {
  */
 export interface DescribeInstanceEventWindowsResult {
   /**
-   * <p>Information about the event windows.</p>
+   * Information about the event windows.
+   *
    * @public
    */
   InstanceEventWindows?: InstanceEventWindow[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code>
-   *          when there are no more results to return. </p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9892,304 +9666,261 @@ export interface DescribeInstanceEventWindowsResult {
  */
 export interface DescribeInstanceImageMetadataRequest {
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The name of the Availability Zone (for example,
-   *           <code>us-west-2a</code>) or Local Zone (for example, <code>us-west-2-lax-1b</code>) of
-   *           the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The ID of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-allowed</code> - A Boolean that indicates whether the image meets the
-   *           criteria specified for Allowed AMIs.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-state-name</code> - The state of the instance (<code>pending</code> |
-   *           <code>running</code> | <code>shutting-down</code> | <code>terminated</code> |
-   *           <code>stopping</code> | <code>stopped</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The type of instance (for example,
-   *           <code>t3.micro</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>launch-time</code> - The time when the instance was launched, in the ISO 8601
-   *           format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,
-   *           <code>2023-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for
-   *           example, <code>2023-09-29T*</code>, which matches an entire day.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-alias</code> - The owner alias (<code>amazon</code> |
-   *           <code>aws-marketplace</code> | <code>aws-backup-vault</code>). The valid aliases are
-   *           defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set
-   *           using the IAM console. We recommend that you use the <code>Owner</code> request parameter
-   *           instead of this filter.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend that you use
-   *           the <code>Owner</code> request parameter instead of this filter.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>zone-id</code> - The ID of the Availability Zone (for example,
-   *           <code>usw2-az2</code>) or Local Zone (for example, <code>usw2-lax1-az1</code>) of the
-   *           instance.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `availability-zone` - The name of the Availability Zone (for example, `us-west-2a`) or Local Zone (for example, `us-west-2-lax-1b`)
+   *   of the instance.
+   * - `instance-id` - The ID of the instance.
+   * - `image-allowed` - A Boolean that indicates whether the image meets the criteria specified for Allowed AMIs.
+   * - `instance-state-name` - The state of the instance (`pending` | `running` | `shutting-down` | `terminated` | `stopping` | `stopped`).
+   * - `instance-type` - The type of instance (for example, `t3.micro`).
+   * - `launch-time` - The time when the instance was launched, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
+   *   example, `2023-09-29T11:04:43.305Z`. You can use a wildcard (`*`), for example, `2023-09-29T*`, which matches an entire day.
+   * - `owner-alias` - The owner alias (`amazon` | `aws-marketplace` | `aws-backup-vault`). The valid aliases are defined in an
+   *   Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that
+   *   you use the `Owner` request parameter instead of this filter.
+   * - `owner-id` - The Amazon Web Services account ID of the owner. We recommend that you use the `Owner` request parameter instead of this
+   *   filter.
+   * - `tag:<key>` - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as
+   *   the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner`
+   *   for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   * - `zone-id` - The ID of the Availability Zone (for example, `usw2-az2`) or Local Zone (for example, `usw2-lax1-az1`) of the instance.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The instance IDs.</p>
-   *          <p>If you don't specify an instance ID or filters, the output includes information for all
-   *       instances.</p>
+   * The instance IDs.
+   *
+   * If you don't specify an instance ID or filters, the output includes information for all instances.
+   *
    * @public
    */
   InstanceIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   *          <p>Default: 1000</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
+   * Default: 1000
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Information about the AMI.</p>
+ * Information about the AMI.
+ *
  * @public
  */
 export interface ImageMetadata {
   /**
-   * <p>The ID of the AMI.</p>
+   * The ID of the AMI.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The name of the AMI.</p>
+   * The name of the AMI.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that owns the AMI.</p>
+   * The ID of the Amazon Web Services account that owns the AMI.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 
   /**
-   * <p>The current state of the AMI. If the state is <code>available</code>, the AMI is
-   *       successfully registered and can be used to launch an instance.</p>
+   * The current state of the AMI. If the state is `available`, the AMI is successfully registered and can be used to launch an instance.
+   *
    * @public
    */
   State?: ImageState | undefined;
 
   /**
-   * <p>The alias of the AMI owner.</p>
-   *          <p>Valid values: <code>amazon</code> | <code>aws-backup-vault</code> |
-   *       <code>aws-marketplace</code>
-   *          </p>
+   * The alias of the AMI owner.
+   *
+   * Valid values: `amazon` | `aws-backup-vault` | `aws-marketplace`
+   *
    * @public
    */
   ImageOwnerAlias?: string | undefined;
 
   /**
-   * <p>The date and time the AMI was created.</p>
+   * The date and time the AMI was created.
+   *
    * @public
    */
   CreationDate?: string | undefined;
 
   /**
-   * <p>The deprecation date and time of the AMI, in UTC, in the following format:
-   *       <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>Z.</p>
+   * The deprecation date and time of the AMI, in UTC, in the following format: *YYYY*-*MM*-*DD*T*HH*:*MM*:*SS*Z.
+   *
    * @public
    */
   DeprecationTime?: string | undefined;
 
   /**
-   * <p>If <code>true</code>, the AMI satisfies the criteria for Allowed AMIs and can be
-   *       discovered and used in the account. If <code>false</code>, the AMI can't be discovered or used
-   *       in the account.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html">Control the discovery and use of AMIs in
-   *       Amazon EC2 with Allowed AMIs</a> in
-   *       <i>Amazon EC2 User Guide</i>.</p>
+   * If `true`, the AMI satisfies the criteria for Allowed AMIs and can be discovered and used in the account. If `false`, the AMI can't be
+   * discovered or used in the account.
+   *
+   * For more information, see [Control the discovery and use of AMIs in Amazon EC2 with Allowed
+   * AMIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html) in *Amazon EC2 User Guide*.
+   *
    * @public
    */
   ImageAllowed?: boolean | undefined;
 
   /**
-   * <p>Indicates whether the AMI has public launch permissions. A value of <code>true</code>
-   *       means this AMI has public launch permissions, while <code>false</code> means it has only
-   *       implicit (AMI owner) or explicit (shared with your account) launch permissions.</p>
+   * Indicates whether the AMI has public launch permissions. A value of `true` means this AMI has public launch permissions, while `false`
+   * means it has only implicit (AMI owner) or explicit (shared with your account) launch permissions.
+   *
    * @public
    */
   IsPublic?: boolean | undefined;
 
   /**
-   * <p>The watermarks attached to the AMI.</p>
+   * The watermarks attached to the AMI.
+   *
    * @public
    */
   ImageWatermarks?: ImageWatermark[] | undefined;
 }
 
 /**
- * <p>Describes the current state of an instance.</p>
+ * Describes the current state of an instance.
+ *
  * @public
  */
 export interface InstanceState {
   /**
-   * <p>The state of the instance as a 16-bit unsigned integer. </p>
-   *          <p>The high byte is all of the bits between 2^8 and (2^16)-1, which equals decimal values
-   *             between 256 and 65,535. These numerical values are used for internal purposes and should
-   *             be ignored.</p>
-   *          <p>The low byte is all of the bits between 2^0 and (2^8)-1, which equals decimal values
-   *             between 0 and 255. </p>
-   *          <p>The valid values for instance-state-code will all be in the range of the low byte and
-   *             they are:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>0</code> : <code>pending</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>16</code> : <code>running</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>32</code> : <code>shutting-down</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>48</code> : <code>terminated</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>64</code> : <code>stopping</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>80</code> : <code>stopped</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>You can ignore the high byte value by zeroing out all of the bits above 2^8 or 256 in
-   *             decimal.</p>
+   * The state of the instance as a 16-bit unsigned integer.
+   *
+   * The high byte is all of the bits between 2^8 and (2^16)-1, which equals decimal values between 256 and 65,535. These numerical values
+   * are used for internal purposes and should be ignored.
+   *
+   * The low byte is all of the bits between 2^0 and (2^8)-1, which equals decimal values between 0 and 255.
+   *
+   * The valid values for instance-state-code will all be in the range of the low byte and they are:
+   *
+   * - `0` : `pending`
+   * - `16` : `running`
+   * - `32` : `shutting-down`
+   * - `48` : `terminated`
+   * - `64` : `stopping`
+   * - `80` : `stopped`
+   *
+   * You can ignore the high byte value by zeroing out all of the bits above 2^8 or 256 in decimal.
+   *
    * @public
    */
   Code?: number | undefined;
 
   /**
-   * <p>The current state of the instance.</p>
+   * The current state of the instance.
+   *
    * @public
    */
   Name?: InstanceStateName | undefined;
 }
 
 /**
- * <p>Information about the instance and the AMI used to launch the instance.</p>
+ * Information about the instance and the AMI used to launch the instance.
+ *
  * @public
  */
 export interface InstanceImageMetadata {
   /**
-   * <p>The ID of the instance.</p>
+   * The ID of the instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The instance type.</p>
+   * The instance type.
+   *
    * @public
    */
   InstanceType?: _InstanceType | undefined;
 
   /**
-   * <p>The time the instance was launched.</p>
+   * The time the instance was launched.
+   *
    * @public
    */
   LaunchTime?: Date | undefined;
 
   /**
-   * <p>The Availability Zone or Local Zone of the instance.</p>
+   * The Availability Zone or Local Zone of the instance.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone or Local Zone of the instance.</p>
+   * The ID of the Availability Zone or Local Zone of the instance.
+   *
    * @public
    */
   ZoneId?: string | undefined;
 
   /**
-   * <p>The current state of the instance.</p>
+   * The current state of the instance.
+   *
    * @public
    */
   State?: InstanceState | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that owns the instance.</p>
+   * The ID of the Amazon Web Services account that owns the instance.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 
   /**
-   * <p>Any tags assigned to the instance.</p>
+   * Any tags assigned to the instance.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>Information about the AMI used to launch the instance.</p>
+   * Information about the AMI used to launch the instance.
+   *
    * @public
    */
   ImageMetadata?: ImageMetadata | undefined;
 
   /**
-   * <p>The entity that manages the instance.</p>
+   * The entity that manages the instance.
+   *
    * @public
    */
   Operator?: OperatorResponse | undefined;
@@ -10200,14 +9931,15 @@ export interface InstanceImageMetadata {
  */
 export interface DescribeInstanceImageMetadataResult {
   /**
-   * <p>Information about the instance and the AMI used to launch the instance.</p>
+   * Information about the instance and the AMI used to launch the instance.
+   *
    * @public
    */
   InstanceImageMetadata?: InstanceImageMetadata[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -10218,2068 +9950,1644 @@ export interface DescribeInstanceImageMetadataResult {
  */
 export interface DescribeInstancesRequest {
   /**
-   * <p>The instance IDs.</p>
-   *          <p>Default: Describes all your instances.</p>
+   * The instance IDs.
+   *
+   * Default: Describes all your instances.
+   *
    * @public
    */
   InstanceIds?: string[] | undefined;
 
   /**
-   * <p>Indicates whether to include managed resources in the output. If this parameter is set
-   *             to <code>true</code>, the output includes resources that are managed by Amazon Web Services services,
-   *             even if managed resource visibility is set to hidden.</p>
+   * Indicates whether to include managed resources in the output. If this parameter is set to `true`, the output includes resources that
+   * are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
+   *
    * @public
    */
   IncludeManagedResources?: boolean | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>affinity</code> - The affinity setting for an instance running on a
-   *                     Dedicated Host (<code>default</code> | <code>host</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>architecture</code> - The instance architecture (<code>i386</code> |
-   *                         <code>x86_64</code> | <code>arm64</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone-id</code> - The ID of the Availability Zone of the
-   *                     instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.attach-time</code> - The attach time for an EBS
-   *                     volume mapped to the instance, for example,
-   *                         <code>2022-09-15T17:15:20.000Z</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.delete-on-termination</code> - A Boolean that
-   *                     indicates whether the EBS volume is deleted on instance termination.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.device-name</code> - The device name specified in
-   *                     the block device mapping (for example, <code>/dev/sdh</code> or
-   *                         <code>xvdh</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.status</code> - The status for the EBS volume
-   *                         (<code>attaching</code> | <code>attached</code> | <code>detaching</code> |
-   *                         <code>detached</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>block-device-mapping.volume-id</code> - The volume ID of the EBS
-   *                     volume.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>boot-mode</code> - The boot mode that was specified by the AMI
-   *                         (<code>legacy-bios</code> | <code>uefi</code> |
-   *                     <code>uefi-preferred</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-reservation-id</code> - The ID of the Capacity Reservation into which the
-   *                     instance was launched.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-reservation-specification.capacity-reservation-preference</code>
-   *                     - The instance's Capacity Reservation preference (<code>open</code> | <code>none</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-reservation-specification.capacity-reservation-target.capacity-reservation-id</code>
-   *                     - The ID of the targeted Capacity Reservation.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-reservation-specification.capacity-reservation-target.capacity-reservation-resource-group-arn</code>
-   *                     - The ARN of the targeted Capacity Reservation group.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>client-token</code> - The idempotency token you provided when you
-   *                     launched the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>current-instance-boot-mode</code> - The boot mode that is used to launch
-   *                     the instance at launch or start (<code>legacy-bios</code> |
-   *                     <code>uefi</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dns-name</code> - The public DNS name of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-optimized</code> - A Boolean that indicates whether the instance is
-   *                     optimized for Amazon EBS I/O.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ena-support</code> - A Boolean that indicates whether the instance is
-   *                     enabled for enhanced networking with ENA.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>enclave-options.enabled</code> - A Boolean that indicates whether the
-   *                     instance is enabled for Amazon Web Services Nitro Enclaves.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>hibernation-options.configured</code> - A Boolean that indicates whether
-   *                     the instance is enabled for hibernation. A value of <code>true</code> means that
-   *                     the instance is enabled for hibernation.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>host-id</code> - The ID of the Dedicated Host on which the instance is
-   *                     running, if applicable.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>hypervisor</code> - The hypervisor type of the instance
-   *                         (<code>ovm</code> | <code>xen</code>). The value <code>xen</code> is used
-   *                     for both Xen and Nitro hypervisors.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>iam-instance-profile.arn</code> - The instance profile associated with
-   *                     the instance. Specified as an ARN.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>iam-instance-profile.id</code> - The instance profile associated with
-   *                     the instance. Specified as an ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-id</code> - The ID of the image used to launch the
-   *                     instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The ID of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-lifecycle</code> - Indicates whether this is a Spot Instance, a Scheduled Instance, or
-   *                      a Capacity Block (<code>spot</code> | <code>scheduled</code> | <code>capacity-block</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-state-code</code> - The state of the instance, as a 16-bit
-   *                     unsigned integer. The high byte is used for internal purposes and should be
-   *                     ignored. The low byte is set based on the state represented. The valid values
-   *                     are: 0 (pending), 16 (running), 32 (shutting-down), 48 (terminated), 64
-   *                     (stopping), and 80 (stopped).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-state-name</code> - The state of the instance
-   *                         (<code>pending</code> | <code>running</code> | <code>shutting-down</code> |
-   *                         <code>terminated</code> | <code>stopping</code> |
-   *                     <code>stopped</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The type of instance (for example,
-   *                         <code>t2.micro</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance.group-id</code> - The ID of the security group for the
-   *                     instance. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance.group-name</code> - The name of the security group for the
-   *                     instance. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ip-address</code> - The public IPv4 address of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ipv6-address</code> - The IPv6 address of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>kernel-id</code> - The kernel ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>key-name</code> - The name of the key pair used when the instance was
-   *                     launched.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>launch-index</code> - When launching multiple instances, this is the
-   *                     index for the instance in the launch group (for example, 0, 1, 2, and so on).
-   *                 </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>launch-time</code> - The time when the instance was launched, in the ISO
-   *                     8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,
-   *                         <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard
-   *                         (<code>*</code>), for example, <code>2021-09-29T*</code>, which matches an
-   *                     entire day.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>maintenance-options.auto-recovery</code> - The current automatic
-   *                     recovery behavior of the instance (<code>disabled</code> | <code>default</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>metadata-options.http-endpoint</code> - The status of access to the HTTP
-   *                     metadata endpoint on your instance (<code>enabled</code> |
-   *                     <code>disabled</code>)</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>metadata-options.http-protocol-ipv4</code> - Indicates whether the IPv4
-   *                     endpoint is enabled (<code>disabled</code> | <code>enabled</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>metadata-options.http-protocol-ipv6</code> - Indicates whether the IPv6
-   *                     endpoint is enabled (<code>disabled</code> | <code>enabled</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>metadata-options.http-put-response-hop-limit</code> - The HTTP metadata
-   *                     request put response hop limit (integer, possible values <code>1</code> to
-   *                         <code>64</code>)</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>metadata-options.http-tokens</code> - The metadata request authorization
-   *                     state (<code>optional</code> | <code>required</code>)</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>metadata-options.instance-metadata-tags</code> - The status of access to
-   *                     instance tags from the instance metadata (<code>enabled</code> |
-   *                         <code>disabled</code>)</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>metadata-options.state</code> - The state of the metadata option changes
-   *                         (<code>pending</code> | <code>applied</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>monitoring-state</code> - Indicates whether detailed monitoring is
-   *                     enabled (<code>disabled</code> | <code>enabled</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.addresses.association.allocation-id</code> - The allocation ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.addresses.association.association-id</code> - The association ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.addresses.association.carrier-ip</code> - The carrier IP address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.addresses.association.customer-owned-ip</code> - The customer-owned IP address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.addresses.association.ip-owner-id</code> - The owner
-   *                     ID of the private IPv4 address associated with the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.addresses.association.public-dns-name</code> - The public DNS name.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.addresses.association.public-ip</code> - The ID of the
-   *                     association of an Elastic IP address (IPv4) with a network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.addresses.primary</code> - Specifies whether the IPv4
-   *                     address of the network interface is the primary private IPv4 address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.addresses.private-dns-name</code> - The private DNS name.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.addresses.private-ip-address</code> - The private IPv4
-   *                     address associated with the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.association.allocation-id</code> - The allocation ID
-   *                     returned when you allocated the Elastic IP address (IPv4) for your network
-   *                     interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.association.association-id</code> - The association ID
-   *                     returned when the network interface was associated with an IPv4 address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.association.carrier-ip</code> - The customer-owned IP address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.association.customer-owned-ip</code> - The customer-owned IP address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.association.ip-owner-id</code> - The owner of the
-   *                     Elastic IP address (IPv4) associated with the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.association.public-dns-name</code> - The public DNS name.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.association.public-ip</code> - The address of the
-   *                     Elastic IP address (IPv4) bound to the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.attachment.attach-time</code> - The time that the
-   *                     network interface was attached to an instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.attachment.attachment-id</code> - The ID of the
-   *                     interface attachment.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.attachment.delete-on-termination</code> - Specifies
-   *                     whether the attachment is deleted when an instance is terminated.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.attachment.device-index</code> - The device index to
-   *                     which the network interface is attached.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.attachment.instance-id</code> - The ID of the instance
-   *                     to which the network interface is attached.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.attachment.instance-owner-id</code> - The owner ID of
-   *                     the instance to which the network interface is attached.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.attachment.network-card-index</code> - The index of the network card.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.attachment.status</code> - The status of the
-   *                     attachment (<code>attaching</code> | <code>attached</code> |
-   *                     <code>detaching</code> | <code>detached</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.availability-zone</code> - The Availability Zone for
-   *                     the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.deny-all-igw-traffic</code> - A Boolean that indicates whether
-   *                 a network interface with an IPv6 address is unreachable from the public internet.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.description</code> - The description of the network
-   *                     interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.group-id</code> - The ID of a security group
-   *                     associated with the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.group-name</code> - The name of a security group
-   *                     associated with the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.ipv4-prefixes.ipv4-prefix</code> - The IPv4 prefixes that are assigned to the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.ipv6-address</code> - The IPv6 address associated with the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.ipv6-addresses.ipv6-address</code> - The IPv6 address
-   *                     associated with the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.ipv6-addresses.is-primary-ipv6</code> - A Boolean that indicates whether this
-   *                     is the primary IPv6 address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.ipv6-native</code> - A Boolean that indicates whether this is
-   *                     an IPv6 only network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.ipv6-prefixes.ipv6-prefix</code> - The IPv6 prefix assigned to the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.mac-address</code> - The MAC address of the network
-   *                     interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.network-interface-id</code> - The ID of the network
-   *                     interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.operator.managed</code> - A Boolean that indicates
-   *                     whether the instance has a managed network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.operator.principal</code> - The principal that manages
-   *                     the network interface. Only valid for instances with managed network interfaces,
-   *                     where <code>managed</code> is <code>true</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.outpost-arn</code> - The ARN of the Outpost.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.owner-id</code> - The ID of the owner of the network
-   *                     interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.private-dns-name</code> - The private DNS name of the
-   *                     network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.private-ip-address</code> - The private IPv4 address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.public-dns-name</code> - The public DNS name.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.requester-id</code> - The requester ID for the network
-   *                     interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.requester-managed</code> - Indicates whether the
-   *                     network interface is being managed by Amazon Web Services.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.status</code> - The status of the network interface
-   *                         (<code>available</code>) | <code>in-use</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.source-dest-check</code> - Whether the network
-   *                     interface performs source/destination checking. A value of <code>true</code>
-   *                     means that checking is enabled, and <code>false</code> means that checking is
-   *                     disabled. The value must be <code>false</code> for the network interface to
-   *                     perform network address translation (NAT) in your VPC.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.subnet-id</code> - The ID of the subnet for the
-   *                     network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.tag-key</code> - The key of a tag assigned to the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.tag-value</code> - The value of a tag assigned to the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface.vpc-id</code> - The ID of the VPC for the network
-   *                     interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-performance-options.bandwidth-weighting</code> - Where the performance boost
-   *         			is applied, if applicable. Valid values: <code>default</code>, <code>vpc-1</code>,
-   *         			<code>ebs-1</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>operator.managed</code> - A Boolean that indicates whether this is a
-   *                     managed instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>operator.principal</code> - The principal that manages the instance.
-   *                     Only valid for managed instances, where <code>managed</code> is
-   *                         <code>true</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>outpost-arn</code> - The Amazon Resource Name (ARN) of the
-   *                     Outpost.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The Amazon Web Services account ID of the instance
-   *                     owner.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>placement-group-name</code> - The name of the placement group for the
-   *                     instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>placement-partition-number</code> - The partition in which the instance is
-   *                     located.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>platform</code> - The platform. To list only Windows instances, use
-   *                         <code>windows</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>platform-details</code> - The platform (<code>Linux/UNIX</code> |
-   *                         <code>Red Hat BYOL Linux</code> | <code> Red Hat Enterprise Linux</code> |
-   *                     <code>Red Hat Enterprise Linux with HA</code> | <code>Red Hat Enterprise Linux with High Availability</code> | <code>Red Hat Enterprise
-   *                         Linux with SQL Server Standard and HA</code> | <code>Red Hat Enterprise
-   *                         Linux with SQL Server Enterprise and HA</code> | <code>Red Hat Enterprise
-   *                         Linux with SQL Server Standard</code> | <code>Red Hat Enterprise Linux with
-   *                         SQL Server Web</code> | <code>Red Hat Enterprise Linux with SQL Server
-   *                         Enterprise</code> | <code>SQL Server Enterprise</code> | <code>SQL Server
-   *                         Standard</code> | <code>SQL Server Web</code> | <code>SUSE Linux</code> |
-   *                         <code>Ubuntu Pro</code> | <code>Windows</code> | <code>Windows BYOL</code> |
-   *                         <code>Windows with SQL Server Enterprise</code> | <code>Windows with SQL
-   *                         Server Standard</code> | <code>Windows with SQL Server Web</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>private-dns-name</code> - The private IPv4 DNS name of the
-   *                     instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>private-dns-name-options.enable-resource-name-dns-a-record</code> - A
-   *                     Boolean that indicates whether to respond to DNS queries for instance hostnames
-   *                     with DNS A records.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>private-dns-name-options.enable-resource-name-dns-aaaa-record</code> - A
-   *                     Boolean that indicates whether to respond to DNS queries for instance hostnames
-   *                     with DNS AAAA records.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>private-dns-name-options.hostname-type</code> - The type of hostname
-   *                     (<code>ip-name</code> | <code>resource-name</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>private-ip-address</code> - The private IPv4 address of the instance.
-   *                     This can only be used to filter by the primary IP address of the network
-   *                     interface attached to the instance. To filter by additional IP addresses
-   *                     assigned to the network interface, use the filter
-   *                         <code>network-interface.addresses.private-ip-address</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>product-code</code> - The product code associated with the AMI used to
-   *                     launch the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>product-code.type</code> - The type of product code (<code>devpay</code>
-   *                     | <code>marketplace</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ramdisk-id</code> - The RAM disk ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>reason</code> - The reason for the current state of the instance (for
-   *                     example, shows "User Initiated [date]" when you stop or terminate the instance).
-   *                     Similar to the state-reason-code filter.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>requester-id</code> - The ID of the entity that launched the instance on
-   *                     your behalf (for example, Amazon Web Services Management Console, Auto Scaling, and so
-   *                     on).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>reservation-id</code> - The ID of the instance's reservation. A
-   *                     reservation ID is created any time you launch an instance. A reservation ID has
-   *                     a one-to-one relationship with an instance launch request, but can be associated
-   *                     with more than one instance if you launch multiple instances using the same
-   *                     launch request. For example, if you launch one instance, you get one reservation
-   *                     ID. If you launch ten instances using the same launch request, you also get one
-   *                     reservation ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>root-device-name</code> - The device name of the root device volume (for
-   *                     example, <code>/dev/sda1</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>root-device-type</code> - The type of the root device volume
-   *                         (<code>ebs</code> | <code>instance-store</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>source-dest-check</code> - Indicates whether the instance performs
-   *                     source/destination checking. A value of <code>true</code> means that checking is
-   *                     enabled, and <code>false</code> means that checking is disabled. The value must
-   *                     be <code>false</code> for the instance to perform network address translation
-   *                     (NAT) in your VPC. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>spot-instance-request-id</code> - The ID of the Spot Instance
-   *                     request.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state-reason-code</code> - The reason code for the state change.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state-reason-message</code> - A message that describes the state
-   *                     change.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>subnet-id</code> - The ID of the subnet for the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources that have a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tenancy</code> - The tenancy of an instance (<code>dedicated</code> |
-   *                         <code>default</code> | <code>host</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tpm-support</code> - Indicates if the instance is configured for
-   *                     NitroTPM support (<code>v2.0</code>). </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>usage-operation</code> - The usage operation value for the instance
-   *                         (<code>RunInstances</code> | <code>RunInstances:00g0</code> |
-   *                         <code>RunInstances:0010</code> | <code>RunInstances:1010</code> |
-   *                         <code>RunInstances:1014</code> | <code>RunInstances:1110</code> |
-   *                         <code>RunInstances:0014</code> | <code>RunInstances:0210</code> |
-   *                         <code>RunInstances:0110</code> | <code>RunInstances:0100</code> |
-   *                         <code>RunInstances:0004</code> | <code>RunInstances:0200</code> |
-   *                         <code>RunInstances:000g</code> | <code>RunInstances:0g00</code> |
-   *                         <code>RunInstances:0002</code> | <code>RunInstances:0800</code> |
-   *                         <code>RunInstances:0102</code> | <code>RunInstances:0006</code> |
-   *                         <code>RunInstances:0202</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>usage-operation-update-time</code> - The time that the usage operation
-   *                     was last updated, for example, <code>2022-09-15T17:15:20.000Z</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>virtualization-type</code> - The virtualization type of the instance
-   *                         (<code>paravirtual</code> | <code>hvm</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpc-id</code> - The ID of the VPC that the instance is running in.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `affinity` - The affinity setting for an instance running on a Dedicated Host (`default` | `host`).
+   * - `architecture` - The instance architecture (`i386` | `x86_64` | `arm64`).
+   * - `availability-zone` - The Availability Zone of the instance.
+   * - `availability-zone-id` - The ID of the Availability Zone of the instance.
+   * - `block-device-mapping.attach-time` - The attach time for an EBS volume mapped to the instance, for example,
+   *   `2022-09-15T17:15:20.000Z`.
+   * - `block-device-mapping.delete-on-termination` - A Boolean that indicates whether the EBS volume is deleted on instance termination.
+   * - `block-device-mapping.device-name` - The device name specified in the block device mapping (for example, `/dev/sdh` or `xvdh`).
+   * - `block-device-mapping.status` - The status for the EBS volume (`attaching` | `attached` | `detaching` | `detached`).
+   * - `block-device-mapping.volume-id` - The volume ID of the EBS volume.
+   * - `boot-mode` - The boot mode that was specified by the AMI (`legacy-bios` | `uefi` | `uefi-preferred`).
+   * - `capacity-reservation-id` - The ID of the Capacity Reservation into which the instance was launched.
+   * - `capacity-reservation-specification.capacity-reservation-preference` - The instance's Capacity Reservation preference (`open` |
+   *   `none`).
+   * - `capacity-reservation-specification.capacity-reservation-target.capacity-reservation-id` - The ID of the targeted Capacity
+   *   Reservation.
+   * - `capacity-reservation-specification.capacity-reservation-target.capacity-reservation-resource-group-arn` - The ARN of the targeted
+   *   Capacity Reservation group.
+   * - `client-token` - The idempotency token you provided when you launched the instance.
+   * - `current-instance-boot-mode` - The boot mode that is used to launch the instance at launch or start (`legacy-bios` | `uefi`).
+   * - `dns-name` - The public DNS name of the instance.
+   * - `ebs-optimized` - A Boolean that indicates whether the instance is optimized for Amazon EBS I/O.
+   * - `ena-support` - A Boolean that indicates whether the instance is enabled for enhanced networking with ENA.
+   * - `enclave-options.enabled` - A Boolean that indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.
+   * - `hibernation-options.configured` - A Boolean that indicates whether the instance is enabled for hibernation. A value of `true` means
+   *   that the instance is enabled for hibernation.
+   * - `host-id` - The ID of the Dedicated Host on which the instance is running, if applicable.
+   * - `hypervisor` - The hypervisor type of the instance (`ovm` | `xen`). The value `xen` is used for both Xen and Nitro hypervisors.
+   * - `iam-instance-profile.arn` - The instance profile associated with the instance. Specified as an ARN.
+   * - `iam-instance-profile.id` - The instance profile associated with the instance. Specified as an ID.
+   * - `image-id` - The ID of the image used to launch the instance.
+   * - `instance-id` - The ID of the instance.
+   * - `instance-lifecycle` - Indicates whether this is a Spot Instance, a Scheduled Instance, or a Capacity Block (`spot` | `scheduled` |
+   *   `capacity-block`).
+   * - `instance-state-code` - The state of the instance, as a 16-bit unsigned integer. The high byte is used for internal purposes and
+   *   should be ignored. The low byte is set based on the state represented. The valid values are: 0 (pending), 16 (running), 32
+   *   (shutting-down), 48 (terminated), 64 (stopping), and 80 (stopped).
+   * - `instance-state-name` - The state of the instance (`pending` | `running` | `shutting-down` | `terminated` | `stopping` | `stopped`).
+   * - `instance-type` - The type of instance (for example, `t2.micro`).
+   * - `instance.group-id` - The ID of the security group for the instance.
+   * - `instance.group-name` - The name of the security group for the instance.
+   * - `ip-address` - The public IPv4 address of the instance.
+   * - `ipv6-address` - The IPv6 address of the instance.
+   * - `kernel-id` - The kernel ID.
+   * - `key-name` - The name of the key pair used when the instance was launched.
+   * - `launch-index` - When launching multiple instances, this is the index for the instance in the launch group (for example, 0, 1, 2, and
+   *   so on).
+   * - `launch-time` - The time when the instance was launched, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for
+   *   example, `2021-09-29T11:04:43.305Z`. You can use a wildcard (`*`), for example, `2021-09-29T*`, which matches an entire day.
+   * - `maintenance-options.auto-recovery` - The current automatic recovery behavior of the instance (`disabled` | `default`).
+   * - `metadata-options.http-endpoint` - The status of access to the HTTP metadata endpoint on your instance (`enabled` | `disabled`)
+   * - `metadata-options.http-protocol-ipv4` - Indicates whether the IPv4 endpoint is enabled (`disabled` | `enabled`).
+   * - `metadata-options.http-protocol-ipv6` - Indicates whether the IPv6 endpoint is enabled (`disabled` | `enabled`).
+   * - `metadata-options.http-put-response-hop-limit` - The HTTP metadata request put response hop limit (integer, possible values `1` to
+   *   `64`)
+   * - `metadata-options.http-tokens` - The metadata request authorization state (`optional` | `required`)
+   * - `metadata-options.instance-metadata-tags` - The status of access to instance tags from the instance metadata (`enabled` | `disabled`)
+   * - `metadata-options.state` - The state of the metadata option changes (`pending` | `applied`).
+   * - `monitoring-state` - Indicates whether detailed monitoring is enabled (`disabled` | `enabled`).
+   * - `network-interface.addresses.association.allocation-id` - The allocation ID.
+   * - `network-interface.addresses.association.association-id` - The association ID.
+   * - `network-interface.addresses.association.carrier-ip` - The carrier IP address.
+   * - `network-interface.addresses.association.customer-owned-ip` - The customer-owned IP address.
+   * - `network-interface.addresses.association.ip-owner-id` - The owner ID of the private IPv4 address associated with the network
+   *   interface.
+   * - `network-interface.addresses.association.public-dns-name` - The public DNS name.
+   * - `network-interface.addresses.association.public-ip` - The ID of the association of an Elastic IP address (IPv4) with a network
+   *   interface.
+   * - `network-interface.addresses.primary` - Specifies whether the IPv4 address of the network interface is the primary private IPv4
+   *   address.
+   * - `network-interface.addresses.private-dns-name` - The private DNS name.
+   * - `network-interface.addresses.private-ip-address` - The private IPv4 address associated with the network interface.
+   * - `network-interface.association.allocation-id` - The allocation ID returned when you allocated the Elastic IP address (IPv4) for your
+   *   network interface.
+   * - `network-interface.association.association-id` - The association ID returned when the network interface was associated with an IPv4
+   *   address.
+   * - `network-interface.association.carrier-ip` - The customer-owned IP address.
+   * - `network-interface.association.customer-owned-ip` - The customer-owned IP address.
+   * - `network-interface.association.ip-owner-id` - The owner of the Elastic IP address (IPv4) associated with the network interface.
+   * - `network-interface.association.public-dns-name` - The public DNS name.
+   * - `network-interface.association.public-ip` - The address of the Elastic IP address (IPv4) bound to the network interface.
+   * - `network-interface.attachment.attach-time` - The time that the network interface was attached to an instance.
+   * - `network-interface.attachment.attachment-id` - The ID of the interface attachment.
+   * - `network-interface.attachment.delete-on-termination` - Specifies whether the attachment is deleted when an instance is terminated.
+   * - `network-interface.attachment.device-index` - The device index to which the network interface is attached.
+   * - `network-interface.attachment.instance-id` - The ID of the instance to which the network interface is attached.
+   * - `network-interface.attachment.instance-owner-id` - The owner ID of the instance to which the network interface is attached.
+   * - `network-interface.attachment.network-card-index` - The index of the network card.
+   * - `network-interface.attachment.status` - The status of the attachment (`attaching` | `attached` | `detaching` | `detached`).
+   * - `network-interface.availability-zone` - The Availability Zone for the network interface.
+   * - `network-interface.deny-all-igw-traffic` - A Boolean that indicates whether a network interface with an IPv6 address is unreachable
+   *   from the public internet.
+   * - `network-interface.description` - The description of the network interface.
+   * - `network-interface.group-id` - The ID of a security group associated with the network interface.
+   * - `network-interface.group-name` - The name of a security group associated with the network interface.
+   * - `network-interface.ipv4-prefixes.ipv4-prefix` - The IPv4 prefixes that are assigned to the network interface.
+   * - `network-interface.ipv6-address` - The IPv6 address associated with the network interface.
+   * - `network-interface.ipv6-addresses.ipv6-address` - The IPv6 address associated with the network interface.
+   * - `network-interface.ipv6-addresses.is-primary-ipv6` - A Boolean that indicates whether this is the primary IPv6 address.
+   * - `network-interface.ipv6-native` - A Boolean that indicates whether this is an IPv6 only network interface.
+   * - `network-interface.ipv6-prefixes.ipv6-prefix` - The IPv6 prefix assigned to the network interface.
+   * - `network-interface.mac-address` - The MAC address of the network interface.
+   * - `network-interface.network-interface-id` - The ID of the network interface.
+   * - `network-interface.operator.managed` - A Boolean that indicates whether the instance has a managed network interface.
+   * - `network-interface.operator.principal` - The principal that manages the network interface. Only valid for instances with managed
+   *   network interfaces, where `managed` is `true`.
+   * - `network-interface.outpost-arn` - The ARN of the Outpost.
+   * - `network-interface.owner-id` - The ID of the owner of the network interface.
+   * - `network-interface.private-dns-name` - The private DNS name of the network interface.
+   * - `network-interface.private-ip-address` - The private IPv4 address.
+   * - `network-interface.public-dns-name` - The public DNS name.
+   * - `network-interface.requester-id` - The requester ID for the network interface.
+   * - `network-interface.requester-managed` - Indicates whether the network interface is being managed by Amazon Web Services.
+   * - `network-interface.status` - The status of the network interface (`available`) | `in-use`).
+   * - `network-interface.source-dest-check` - Whether the network interface performs source/destination checking. A value of `true` means
+   *   that checking is enabled, and `false` means that checking is disabled. The value must be `false` for the network interface to perform
+   *   network address translation (NAT) in your VPC.
+   * - `network-interface.subnet-id` - The ID of the subnet for the network interface.
+   * - `network-interface.tag-key` - The key of a tag assigned to the network interface.
+   * - `network-interface.tag-value` - The value of a tag assigned to the network interface.
+   * - `network-interface.vpc-id` - The ID of the VPC for the network interface.
+   * - `network-performance-options.bandwidth-weighting` - Where the performance boost is applied, if applicable. Valid values: `default`,
+   *   `vpc-1`, `ebs-1`.
+   * - `operator.managed` - A Boolean that indicates whether this is a managed instance.
+   * - `operator.principal` - The principal that manages the instance. Only valid for managed instances, where `managed` is `true`.
+   * - `outpost-arn` - The Amazon Resource Name (ARN) of the Outpost.
+   * - `owner-id` - The Amazon Web Services account ID of the instance owner.
+   * - `placement-group-name` - The name of the placement group for the instance.
+   * - `placement-partition-number` - The partition in which the instance is located.
+   * - `platform` - The platform. To list only Windows instances, use `windows`.
+   * - `platform-details` - The platform (`Linux/UNIX` | `Red Hat BYOL Linux` | `Red Hat Enterprise Linux` |
+   *   `Red Hat Enterprise Linux with HA` | `Red Hat Enterprise Linux with High Availability` |
+   *   `Red Hat Enterprise Linux with SQL Server Standard and HA` | `Red Hat Enterprise Linux with SQL Server Enterprise and HA` |
+   *   `Red Hat Enterprise Linux with SQL Server Standard` | `Red Hat Enterprise Linux with SQL Server Web` |
+   *   `Red Hat Enterprise Linux with SQL Server Enterprise` | `SQL Server Enterprise` | `SQL Server Standard` | `SQL Server Web` |
+   *   `SUSE Linux` | `Ubuntu Pro` | `Windows` | `Windows BYOL` | `Windows with SQL Server Enterprise` |
+   *   `Windows with SQL Server Standard` | `Windows with SQL Server Web`).
+   * - `private-dns-name` - The private IPv4 DNS name of the instance.
+   * - `private-dns-name-options.enable-resource-name-dns-a-record` - A Boolean that indicates whether to respond to DNS queries for
+   *   instance hostnames with DNS A records.
+   * - `private-dns-name-options.enable-resource-name-dns-aaaa-record` - A Boolean that indicates whether to respond to DNS queries for
+   *   instance hostnames with DNS AAAA records.
+   * - `private-dns-name-options.hostname-type` - The type of hostname (`ip-name` | `resource-name`).
+   * - `private-ip-address` - The private IPv4 address of the instance. This can only be used to filter by the primary IP address of the
+   *   network interface attached to the instance. To filter by additional IP addresses assigned to the network interface, use the filter
+   *   `network-interface.addresses.private-ip-address`.
+   * - `product-code` - The product code associated with the AMI used to launch the instance.
+   * - `product-code.type` - The type of product code (`devpay` | `marketplace`).
+   * - `ramdisk-id` - The RAM disk ID.
+   * - `reason` - The reason for the current state of the instance (for example, shows "User Initiated [date]" when you stop or terminate
+   *   the instance). Similar to the state-reason-code filter.
+   * - `requester-id` - The ID of the entity that launched the instance on your behalf (for example, Amazon Web Services Management Console,
+   *   Auto Scaling, and so on).
+   * - `reservation-id` - The ID of the instance's reservation. A reservation ID is created any time you launch an instance. A reservation
+   *   ID has a one-to-one relationship with an instance launch request, but can be associated with more than one instance if you launch
+   *   multiple instances using the same launch request. For example, if you launch one instance, you get one reservation ID. If you launch
+   *   ten instances using the same launch request, you also get one reservation ID.
+   * - `root-device-name` - The device name of the root device volume (for example, `/dev/sda1`).
+   * - `root-device-type` - The type of the root device volume (`ebs` | `instance-store`).
+   * - `source-dest-check` - Indicates whether the instance performs source/destination checking. A value of `true` means that checking is
+   *   enabled, and `false` means that checking is disabled. The value must be `false` for the instance to perform network address
+   *   translation (NAT) in your VPC.
+   * - `spot-instance-request-id` - The ID of the Spot Instance request.
+   * - `state-reason-code` - The reason code for the state change.
+   * - `state-reason-message` - A message that describes the state change.
+   * - `subnet-id` - The ID of the subnet for the instance.
+   * - `tag:<key>` - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as
+   *   the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner`
+   *   for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources that have a tag with a specific key,
+   *   regardless of the tag value.
+   * - `tenancy` - The tenancy of an instance (`dedicated` | `default` | `host`).
+   * - `tpm-support` - Indicates if the instance is configured for NitroTPM support (`v2.0`).
+   * - `usage-operation` - The usage operation value for the instance (`RunInstances` | `RunInstances:00g0` | `RunInstances:0010` |
+   *   `RunInstances:1010` | `RunInstances:1014` | `RunInstances:1110` | `RunInstances:0014` | `RunInstances:0210` | `RunInstances:0110` |
+   *   `RunInstances:0100` | `RunInstances:0004` | `RunInstances:0200` | `RunInstances:000g` | `RunInstances:0g00` | `RunInstances:0002` |
+   *   `RunInstances:0800` | `RunInstances:0102` | `RunInstances:0006` | `RunInstances:0202`).
+   * - `usage-operation-update-time` - The time that the usage operation was last updated, for example, `2022-09-15T17:15:20.000Z`.
+   * - `virtualization-type` - The virtualization type of the instance (`paravirtual` | `hvm`).
+   * - `vpc-id` - The ID of the VPC that the instance is running in.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   *          <p>You cannot specify this parameter and the instance IDs parameter in the same request.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
+   * You cannot specify this parameter and the instance IDs parameter in the same request.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Describes the instance's Capacity Reservation targeting preferences. The action returns the
- *                 <code>capacityReservationPreference</code> response element if the instance is
- *             configured to run in On-Demand capacity, or if it is configured in run in any
- *                 <code>open</code> Capacity Reservation that has matching attributes (instance type, platform,
- *             Availability Zone). The action returns the <code>capacityReservationTarget</code>
- *             response element if the instance explicily targets a specific Capacity Reservation or Capacity Reservation group.</p>
+ * Describes the instance's Capacity Reservation targeting preferences. The action returns the `capacityReservationPreference` response
+ * element if the instance is configured to run in On-Demand capacity, or if it is configured in run in any `open` Capacity Reservation
+ * that has matching attributes (instance type, platform, Availability Zone). The action returns the `capacityReservationTarget` response
+ * element if the instance explicily targets a specific Capacity Reservation or Capacity Reservation group.
+ *
  * @public
  */
 export interface CapacityReservationSpecificationResponse {
   /**
-   * <p>Describes the instance's Capacity Reservation preferences. Possible preferences include:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>open</code> - The instance can run in any <code>open</code> Capacity Reservation that
-   *                     has matching attributes (instance type, platform, Availability Zone).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>none</code> - The instance avoids running in a Capacity Reservation even if one is
-   *                     available. The instance runs in On-Demand capacity.</p>
-   *             </li>
-   *          </ul>
+   * Describes the instance's Capacity Reservation preferences. Possible preferences include:
+   *
+   * - `open` - The instance can run in any `open` Capacity Reservation that has matching attributes (instance type, platform, Availability
+   *   Zone).
+   * - `none` - The instance avoids running in a Capacity Reservation even if one is available. The instance runs in On-Demand capacity.
+   *
    * @public
    */
   CapacityReservationPreference?: CapacityReservationPreference | undefined;
 
   /**
-   * <p>Information about the targeted Capacity Reservation or Capacity Reservation group.</p>
+   * Information about the targeted Capacity Reservation or Capacity Reservation group.
+   *
    * @public
    */
   CapacityReservationTarget?: CapacityReservationTargetResponse | undefined;
 }
 
 /**
- * <p>The CPU options for the instance.</p>
+ * The CPU options for the instance.
+ *
  * @public
  */
 export interface CpuOptions {
   /**
-   * <p>The number of CPU cores for the instance.</p>
+   * The number of CPU cores for the instance.
+   *
    * @public
    */
   CoreCount?: number | undefined;
 
   /**
-   * <p>The number of threads per CPU core.</p>
+   * The number of threads per CPU core.
+   *
    * @public
    */
   ThreadsPerCore?: number | undefined;
 
   /**
-   * <p>Indicates whether the instance is enabled for AMD SEV-SNP. For more information, see
-   *             <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sev-snp.html">AMD SEV-SNP</a>.</p>
+   * Indicates whether the instance is enabled for AMD SEV-SNP. For more information, see [AMD
+   * SEV-SNP](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sev-snp.html).
+   *
    * @public
    */
   AmdSevSnp?: AmdSevSnpSpecification | undefined;
 
   /**
-   * <p>Indicates whether the instance is enabled for nested virtualization.</p>
+   * Indicates whether the instance is enabled for nested virtualization.
+   *
    * @public
    */
   NestedVirtualization?: NestedVirtualizationSpecification | undefined;
 }
 
 /**
- * <note>
- *             <p>Amazon Elastic Graphics reached end of life on January 8, 2024.</p>
- *          </note>
- *          <p>Describes the association between an instance and an Elastic Graphics accelerator.</p>
+ * > **Note:** Amazon Elastic Graphics reached end of life on January 8, 2024.
+ *
+ * Describes the association between an instance and an Elastic Graphics accelerator.
+ *
  * @public
  */
 export interface ElasticGpuAssociation {
   /**
-   * <p>The ID of the Elastic Graphics accelerator.</p>
+   * The ID of the Elastic Graphics accelerator.
+   *
    * @public
    */
   ElasticGpuId?: string | undefined;
 
   /**
-   * <p>The ID of the association.</p>
+   * The ID of the association.
+   *
    * @public
    */
   ElasticGpuAssociationId?: string | undefined;
 
   /**
-   * <p>The state of the association between the instance and the
-   *             Elastic Graphics accelerator.</p>
+   * The state of the association between the instance and the Elastic Graphics accelerator.
+   *
    * @public
    */
   ElasticGpuAssociationState?: string | undefined;
 
   /**
-   * <p>The time the Elastic Graphics accelerator was associated with the instance.</p>
+   * The time the Elastic Graphics accelerator was associated with the instance.
+   *
    * @public
    */
   ElasticGpuAssociationTime?: string | undefined;
 }
 
 /**
- * <note>
- *             <p>Amazon Elastic Inference is no longer available.</p>
- *          </note>
- *          <p>
- *             Describes the association between an instance and an elastic inference accelerator.
- *         </p>
+ * > **Note:** Amazon Elastic Inference is no longer available.
+ *
+ * Describes the association between an instance and an elastic inference accelerator.
+ *
  * @public
  */
 export interface ElasticInferenceAcceleratorAssociation {
   /**
-   * <p>
-   *             The Amazon Resource Name (ARN) of the elastic inference accelerator.
-   *         </p>
+   * The Amazon Resource Name (ARN) of the elastic inference accelerator.
+   *
    * @public
    */
   ElasticInferenceAcceleratorArn?: string | undefined;
 
   /**
-   * <p>
-   *             The ID of the association.
-   *         </p>
+   * The ID of the association.
+   *
    * @public
    */
   ElasticInferenceAcceleratorAssociationId?: string | undefined;
 
   /**
-   * <p>
-   *             The state of the elastic inference accelerator.
-   *         </p>
+   * The state of the elastic inference accelerator.
+   *
    * @public
    */
   ElasticInferenceAcceleratorAssociationState?: string | undefined;
 
   /**
-   * <p>
-   *             The time at which the elastic inference accelerator is associated with an instance.
-   *         </p>
+   * The time at which the elastic inference accelerator is associated with an instance.
+   *
    * @public
    */
   ElasticInferenceAcceleratorAssociationTime?: Date | undefined;
 }
 
 /**
- * <p>Indicates whether your instance is configured for hibernation. This parameter is valid
- *             only if the instance meets the <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html">hibernation
- *                 prerequisites</a>. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html">Hibernate your Amazon EC2
- *                 instance</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * Indicates whether your instance is configured for hibernation. This parameter is valid only if the instance meets the [hibernation
+ * prerequisites](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hibernating-prerequisites.html). For more information, see
+ * [Hibernate your Amazon EC2 instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html) in the *Amazon EC2 User
+ * Guide*.
+ *
  * @public
  */
 export interface HibernationOptions {
   /**
-   * <p>If <code>true</code>, your instance is enabled for hibernation; otherwise, it is not
-   *             enabled for hibernation.</p>
+   * If `true`, your instance is enabled for hibernation; otherwise, it is not enabled for hibernation.
+   *
    * @public
    */
   Configured?: boolean | undefined;
 }
 
 /**
- * <p>Describes a license configuration.</p>
+ * Describes a license configuration.
+ *
  * @public
  */
 export interface LicenseConfiguration {
   /**
-   * <p>The Amazon Resource Name (ARN) of the license configuration.</p>
+   * The Amazon Resource Name (ARN) of the license configuration.
+   *
    * @public
    */
   LicenseConfigurationArn?: string | undefined;
 }
 
 /**
- * <p>The maintenance options for the instance.</p>
+ * The maintenance options for the instance.
+ *
  * @public
  */
 export interface InstanceMaintenanceOptions {
   /**
-   * <p>Provides information on the current automatic recovery behavior of your
-   *             instance.</p>
+   * Provides information on the current automatic recovery behavior of your instance.
+   *
    * @public
    */
   AutoRecovery?: InstanceAutoRecoveryState | undefined;
 
   /**
-   * <p>Specifies whether to attempt reboot migration during a user-initiated reboot of an
-   *             instance that has a scheduled <code>system-reboot</code> event:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>default</code> - Amazon EC2 attempts to migrate the instance to
-   *                     new hardware (reboot migration). If successful, the <code>system-reboot</code>
-   *                     event is cleared. If unsuccessful, an in-place reboot occurs and the event
-   *                     remains scheduled.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>disabled</code> - Amazon EC2 keeps the instance on the same
-   *                     hardware (in-place reboot). The <code>system-reboot</code> event remains
-   *                     scheduled.</p>
-   *             </li>
-   *          </ul>
-   *          <p>This setting only applies to supported instances that have a scheduled reboot event.
-   *             For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/schedevents_actions_reboot.html#reboot-migration">Enable or disable reboot migration</a> in the
-   *             <i>Amazon EC2 User Guide</i>.</p>
+   * Specifies whether to attempt reboot migration during a user-initiated reboot of an instance that has a scheduled `system-reboot` event:
+   *
+   * - `default` - Amazon EC2 attempts to migrate the instance to new hardware (reboot migration). If successful, the `system-reboot` event
+   *   is cleared. If unsuccessful, an in-place reboot occurs and the event remains scheduled.
+   * - `disabled` - Amazon EC2 keeps the instance on the same hardware (in-place reboot). The `system-reboot` event remains scheduled.
+   *
+   * This setting only applies to supported instances that have a scheduled reboot event. For more information, see [Enable or disable
+   * reboot migration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/schedevents_actions_reboot.html#reboot-migration) in the *Amazon
+   * EC2 User Guide*.
+   *
    * @public
    */
   RebootMigration?: InstanceRebootMigrationState | undefined;
 }
 
 /**
- * <p>The metadata options for the instance.</p>
+ * The metadata options for the instance.
+ *
  * @public
  */
 export interface InstanceMetadataOptionsResponse {
   /**
-   * <p>The state of the metadata option changes.</p>
-   *          <p>
-   *             <code>pending</code> - The metadata options are being updated and the instance is not
-   *             ready to process metadata traffic with the new selection.</p>
-   *          <p>
-   *             <code>applied</code> - The metadata options have been successfully applied on the
-   *             instance.</p>
+   * The state of the metadata option changes.
+   *
+   * `pending` - The metadata options are being updated and the instance is not ready to process metadata traffic with the new selection.
+   *
+   * `applied` - The metadata options have been successfully applied on the instance.
+   *
    * @public
    */
   State?: InstanceMetadataOptionsState | undefined;
 
   /**
-   * <p>Indicates whether IMDSv2 is required.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>optional</code> - IMDSv2 is optional, which means that you can use
-   *                     either IMDSv2 or IMDSv1.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>required</code> - IMDSv2 is required, which means that IMDSv1 is
-   *                     disabled, and you must use IMDSv2.</p>
-   *             </li>
-   *          </ul>
+   * Indicates whether IMDSv2 is required.
+   *
+   * - `optional` - IMDSv2 is optional, which means that you can use either IMDSv2 or IMDSv1.
+   * - `required` - IMDSv2 is required, which means that IMDSv1 is disabled, and you must use IMDSv2.
+   *
    * @public
    */
   HttpTokens?: HttpTokensState | undefined;
 
   /**
-   * <p>The maximum number of hops that the metadata token can travel.</p>
-   *          <p>Possible values: Integers from <code>1</code> to <code>64</code>
-   *          </p>
+   * The maximum number of hops that the metadata token can travel.
+   *
+   * Possible values: Integers from `1` to `64`
+   *
    * @public
    */
   HttpPutResponseHopLimit?: number | undefined;
 
   /**
-   * <p>Indicates whether the HTTP metadata endpoint on your instances is enabled or
-   *             disabled.</p>
-   *          <p>If the value is <code>disabled</code>, you cannot access your instance
-   *             metadata.</p>
+   * Indicates whether the HTTP metadata endpoint on your instances is enabled or disabled.
+   *
+   * If the value is `disabled`, you cannot access your instance metadata.
+   *
    * @public
    */
   HttpEndpoint?: InstanceMetadataEndpointState | undefined;
 
   /**
-   * <p>Indicates whether the IPv6 endpoint for the instance metadata service is enabled or
-   *             disabled.</p>
-   *          <p>Default: <code>disabled</code>
-   *          </p>
+   * Indicates whether the IPv6 endpoint for the instance metadata service is enabled or disabled.
+   *
+   * Default: `disabled`
+   *
    * @public
    */
   HttpProtocolIpv6?: InstanceMetadataProtocolState | undefined;
 
   /**
-   * <p>Indicates whether access to instance tags from the instance metadata is enabled or
-   *             disabled. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/work-with-tags-in-IMDS.html">View tags for your EC2
-   *                 instances using instance metadata</a>.</p>
+   * Indicates whether access to instance tags from the instance metadata is enabled or disabled. For more information, see [View tags for
+   * your EC2 instances using instance metadata](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/work-with-tags-in-IMDS.html).
+   *
    * @public
    */
   InstanceMetadataTags?: InstanceMetadataTagsState | undefined;
 }
 
 /**
- * <p>Describes the monitoring of an instance.</p>
+ * Describes the monitoring of an instance.
+ *
  * @public
  */
 export interface Monitoring {
   /**
-   * <p>The IDs of the metric categories that are associated with the instance.</p>
+   * The IDs of the metric categories that are associated with the instance.
+   *
    * @public
    */
   MetricCategoryIds?: string[] | undefined;
 
   /**
-   * <p>Indicates whether detailed monitoring is enabled. Otherwise, basic monitoring is
-   *             enabled.</p>
+   * Indicates whether detailed monitoring is enabled. Otherwise, basic monitoring is enabled.
+   *
    * @public
    */
   State?: MonitoringState | undefined;
 }
 
 /**
- * <p>Describes association information for an Elastic IP address (IPv4).</p>
+ * Describes association information for an Elastic IP address (IPv4).
+ *
  * @public
  */
 export interface InstanceNetworkInterfaceAssociation {
   /**
-   * <p>The carrier IP address associated with the network interface.</p>
+   * The carrier IP address associated with the network interface.
+   *
    * @public
    */
   CarrierIp?: string | undefined;
 
   /**
-   * <p>The customer-owned IP address associated with the network interface.</p>
+   * The customer-owned IP address associated with the network interface.
+   *
    * @public
    */
   CustomerOwnedIp?: string | undefined;
 
   /**
-   * <p>The ID of the owner of the Elastic IP address.</p>
+   * The ID of the owner of the Elastic IP address.
+   *
    * @public
    */
   IpOwnerId?: string | undefined;
 
   /**
-   * <p>The public DNS name.</p>
+   * The public DNS name.
+   *
    * @public
    */
   PublicDnsName?: string | undefined;
 
   /**
-   * <p>The public IP address or Elastic IP address bound to the network interface.</p>
+   * The public IP address or Elastic IP address bound to the network interface.
+   *
    * @public
    */
   PublicIp?: string | undefined;
 }
 
 /**
- * <p>ENA Express is compatible with both TCP and UDP transport protocols. When it's enabled, TCP traffic
- * 			automatically uses it. However, some UDP-based applications are designed to handle network packets that are
- * 			out of order, without a need for retransmission, such as live video broadcasting or other near-real-time
- * 			applications. For UDP traffic, you can specify whether to use ENA Express, based on your application
- * 			environment needs.</p>
+ * ENA Express is compatible with both TCP and UDP transport protocols. When it's enabled, TCP traffic automatically uses it. However,
+ * some UDP-based applications are designed to handle network packets that are out of order, without a need for retransmission, such as
+ * live video broadcasting or other near-real-time applications. For UDP traffic, you can specify whether to use ENA Express, based on
+ * your application environment needs.
+ *
  * @public
  */
 export interface InstanceAttachmentEnaSrdUdpSpecification {
   /**
-   * <p>Indicates whether UDP traffic to and from the instance uses ENA Express. To specify this setting,
-   * 			you must first enable ENA Express.</p>
+   * Indicates whether UDP traffic to and from the instance uses ENA Express. To specify this setting, you must first enable ENA Express.
+   *
    * @public
    */
   EnaSrdUdpEnabled?: boolean | undefined;
 }
 
 /**
- * <p>ENA Express uses Amazon Web Services Scalable Reliable Datagram (SRD) technology to increase the
- * 			maximum bandwidth used per stream and minimize tail latency of network traffic between EC2 instances.
- * 			With ENA Express, you can communicate between two EC2 instances in the same subnet within the same
- * 			account, or in different accounts. Both sending and receiving instances must have ENA Express enabled.</p>
- *          <p>To improve the reliability of network packet delivery, ENA Express reorders network packets on the
- * 			receiving end by default. However, some UDP-based applications are designed to handle network packets
- * 			that are out of order to reduce the overhead for packet delivery at the network layer. When ENA Express
- * 			is enabled, you can specify whether UDP network traffic uses it.</p>
+ * ENA Express uses Amazon Web Services Scalable Reliable Datagram (SRD) technology to increase the maximum bandwidth used per stream and
+ * minimize tail latency of network traffic between EC2 instances. With ENA Express, you can communicate between two EC2 instances in the
+ * same subnet within the same account, or in different accounts. Both sending and receiving instances must have ENA Express enabled.
+ *
+ * To improve the reliability of network packet delivery, ENA Express reorders network packets on the receiving end by default. However,
+ * some UDP-based applications are designed to handle network packets that are out of order to reduce the overhead for packet delivery at
+ * the network layer. When ENA Express is enabled, you can specify whether UDP network traffic uses it.
+ *
  * @public
  */
 export interface InstanceAttachmentEnaSrdSpecification {
   /**
-   * <p>Indicates whether ENA Express is enabled for the network interface.</p>
+   * Indicates whether ENA Express is enabled for the network interface.
+   *
    * @public
    */
   EnaSrdEnabled?: boolean | undefined;
 
   /**
-   * <p>Configures ENA Express for UDP network traffic.</p>
+   * Configures ENA Express for UDP network traffic.
+   *
    * @public
    */
   EnaSrdUdpSpecification?: InstanceAttachmentEnaSrdUdpSpecification | undefined;
 }
 
 /**
- * <p>Describes a network interface attachment.</p>
+ * Describes a network interface attachment.
+ *
  * @public
  */
 export interface InstanceNetworkInterfaceAttachment {
   /**
-   * <p>The time stamp when the attachment initiated.</p>
+   * The time stamp when the attachment initiated.
+   *
    * @public
    */
   AttachTime?: Date | undefined;
 
   /**
-   * <p>The ID of the network interface attachment.</p>
+   * The ID of the network interface attachment.
+   *
    * @public
    */
   AttachmentId?: string | undefined;
 
   /**
-   * <p>Indicates whether the network interface is deleted when the instance is
-   *             terminated.</p>
+   * Indicates whether the network interface is deleted when the instance is terminated.
+   *
    * @public
    */
   DeleteOnTermination?: boolean | undefined;
 
   /**
-   * <p>The index of the device on the instance for the network interface attachment.</p>
+   * The index of the device on the instance for the network interface attachment.
+   *
    * @public
    */
   DeviceIndex?: number | undefined;
 
   /**
-   * <p>The attachment state.</p>
+   * The attachment state.
+   *
    * @public
    */
   Status?: AttachmentStatus | undefined;
 
   /**
-   * <p>The index of the network card.</p>
+   * The index of the network card.
+   *
    * @public
    */
   NetworkCardIndex?: number | undefined;
 
   /**
-   * <p>Contains the ENA Express settings for the network interface that's attached to
-   *             the instance.</p>
+   * Contains the ENA Express settings for the network interface that's attached to the instance.
+   *
    * @public
    */
   EnaSrdSpecification?: InstanceAttachmentEnaSrdSpecification | undefined;
 
   /**
-   * <p>The number of ENA queues created with the instance.</p>
+   * The number of ENA queues created with the instance.
+   *
    * @public
    */
   EnaQueueCount?: number | undefined;
 }
 
 /**
- * <p>A security group connection tracking specification response that enables you to set
- *             the idle timeout for connection tracking on an Elastic network interface. For more
- *             information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts">Connection tracking timeouts</a> in the
- *             <i>Amazon EC2 User Guide</i>.</p>
+ * A security group connection tracking specification response that enables you to set the idle timeout for connection tracking on an
+ * Elastic network interface. For more information, see [Connection tracking
+ * timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) in
+ * the *Amazon EC2 User Guide*.
+ *
  * @public
  */
 export interface ConnectionTrackingSpecificationResponse {
   /**
-   * <p>Timeout (in seconds) for idle TCP
-   * 						connections in an established state. Min: 60 seconds. Max: 432000 seconds (5
-   * 						days). Default: 350 seconds for Nitro v6 instance types (excluding
-   * 						P6e-GB200); 432000 seconds for all other instance types (including
-   * 						P6e-GB200). Recommended: Less than 432000 seconds.</p>
+   * Timeout (in seconds) for idle TCP connections in an established state. Min: 60 seconds. Max: 432000 seconds (5 days). Default: 350
+   * seconds for Nitro v6 instance types (excluding P6e-GB200); 432000 seconds for all other instance types (including P6e-GB200).
+   * Recommended: Less than 432000 seconds.
+   *
    * @public
    */
   TcpEstablishedTimeout?: number | undefined;
 
   /**
-   * <p>Timeout (in seconds) for idle UDP
-   * 						flows classified as streams which have seen more than one request-response
-   * 						transaction. Min: 60 seconds. Max: 180 seconds (3 minutes). Default: 180
-   * 						seconds.</p>
+   * Timeout (in seconds) for idle UDP flows classified as streams which have seen more than one request-response transaction. Min: 60
+   * seconds. Max: 180 seconds (3 minutes). Default: 180 seconds.
+   *
    * @public
    */
   UdpStreamTimeout?: number | undefined;
 
   /**
-   * <p>Timeout (in seconds) for idle UDP flows that
-   * 						have seen traffic only in a single direction or a single request-response
-   * 						transaction. Min: 30 seconds. Max: 60 seconds. Default: 30 seconds.</p>
+   * Timeout (in seconds) for idle UDP flows that have seen traffic only in a single direction or a single request-response transaction.
+   * Min: 30 seconds. Max: 60 seconds. Default: 30 seconds.
+   *
    * @public
    */
   UdpTimeout?: number | undefined;
 }
 
 /**
- * <p>Information about an IPv4 prefix.</p>
+ * Information about an IPv4 prefix.
+ *
  * @public
  */
 export interface InstanceIpv4Prefix {
   /**
-   * <p>One or more IPv4 prefixes assigned to the network interface.</p>
+   * One or more IPv4 prefixes assigned to the network interface.
+   *
    * @public
    */
   Ipv4Prefix?: string | undefined;
 }
 
 /**
- * <p>Information about an IPv6 prefix.</p>
+ * Information about an IPv6 prefix.
+ *
  * @public
  */
 export interface InstanceIpv6Prefix {
   /**
-   * <p>One or more IPv6 prefixes assigned to the network interface.</p>
+   * One or more IPv6 prefixes assigned to the network interface.
+   *
    * @public
    */
   Ipv6Prefix?: string | undefined;
 }
 
 /**
- * <p>Describes a private IPv4 address.</p>
+ * Describes a private IPv4 address.
+ *
  * @public
  */
 export interface InstancePrivateIpAddress {
   /**
-   * <p>The association information for an Elastic IP address for the network
-   *             interface.</p>
+   * The association information for an Elastic IP address for the network interface.
+   *
    * @public
    */
   Association?: InstanceNetworkInterfaceAssociation | undefined;
 
   /**
-   * <p>Indicates whether this IPv4 address is the primary private IP address of the network
-   *             interface.</p>
+   * Indicates whether this IPv4 address is the primary private IP address of the network interface.
+   *
    * @public
    */
   Primary?: boolean | undefined;
 
   /**
-   * <p>The private IPv4 DNS name.</p>
+   * The private IPv4 DNS name.
+   *
    * @public
    */
   PrivateDnsName?: string | undefined;
 
   /**
-   * <p>The private IPv4 address of the network interface.</p>
+   * The private IPv4 address of the network interface.
+   *
    * @public
    */
   PrivateIpAddress?: string | undefined;
 }
 
 /**
- * <p>Describes a network interface.</p>
+ * Describes a network interface.
+ *
  * @public
  */
 export interface InstanceNetworkInterface {
   /**
-   * <p>The association information for an Elastic IPv4 associated with the network
-   *             interface.</p>
+   * The association information for an Elastic IPv4 associated with the network interface.
+   *
    * @public
    */
   Association?: InstanceNetworkInterfaceAssociation | undefined;
 
   /**
-   * <p>The network interface attachment.</p>
+   * The network interface attachment.
+   *
    * @public
    */
   Attachment?: InstanceNetworkInterfaceAttachment | undefined;
 
   /**
-   * <p>The description.</p>
+   * The description.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The security groups.</p>
+   * The security groups.
+   *
    * @public
    */
   Groups?: GroupIdentifier[] | undefined;
 
   /**
-   * <p>The IPv6 addresses associated with the network interface.</p>
+   * The IPv6 addresses associated with the network interface.
+   *
    * @public
    */
   Ipv6Addresses?: InstanceIpv6Address[] | undefined;
 
   /**
-   * <p>The MAC address.</p>
+   * The MAC address.
+   *
    * @public
    */
   MacAddress?: string | undefined;
 
   /**
-   * <p>The ID of the network interface.</p>
+   * The ID of the network interface.
+   *
    * @public
    */
   NetworkInterfaceId?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that created the network interface.</p>
+   * The ID of the Amazon Web Services account that created the network interface.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 
   /**
-   * <p>The private DNS name.</p>
+   * The private DNS name.
+   *
    * @public
    */
   PrivateDnsName?: string | undefined;
 
   /**
-   * <p>The IPv4 address of the network interface within the subnet.</p>
+   * The IPv4 address of the network interface within the subnet.
+   *
    * @public
    */
   PrivateIpAddress?: string | undefined;
 
   /**
-   * <p>The private IPv4 addresses associated with the network interface.</p>
+   * The private IPv4 addresses associated with the network interface.
+   *
    * @public
    */
   PrivateIpAddresses?: InstancePrivateIpAddress[] | undefined;
 
   /**
-   * <p>Indicates whether source/destination checking is enabled.</p>
+   * Indicates whether source/destination checking is enabled.
+   *
    * @public
    */
   SourceDestCheck?: boolean | undefined;
 
   /**
-   * <p>The status of the network interface.</p>
+   * The status of the network interface.
+   *
    * @public
    */
   Status?: NetworkInterfaceStatus | undefined;
 
   /**
-   * <p>The ID of the subnet.</p>
+   * The ID of the subnet.
+   *
    * @public
    */
   SubnetId?: string | undefined;
 
   /**
-   * <p>The ID of the VPC.</p>
+   * The ID of the VPC.
+   *
    * @public
    */
   VpcId?: string | undefined;
 
   /**
-   * <p>The type of network interface.</p>
-   *          <p>Valid values: <code>interface</code> | <code>efa</code> | <code>efa-only</code> | <code>evs</code> |
-   *                 <code>trunk</code>
-   *          </p>
+   * The type of network interface.
+   *
+   * Valid values: `interface` | `efa` | `efa-only` | `evs` | `trunk`
+   *
    * @public
    */
   InterfaceType?: string | undefined;
 
   /**
-   * <p>The IPv4 delegated prefixes that are assigned to the network interface.</p>
+   * The IPv4 delegated prefixes that are assigned to the network interface.
+   *
    * @public
    */
   Ipv4Prefixes?: InstanceIpv4Prefix[] | undefined;
 
   /**
-   * <p>The IPv6 delegated prefixes that are assigned to the network interface.</p>
+   * The IPv6 delegated prefixes that are assigned to the network interface.
+   *
    * @public
    */
   Ipv6Prefixes?: InstanceIpv6Prefix[] | undefined;
 
   /**
-   * <p>A security group connection tracking configuration that enables you to set the timeout
-   *             for connection tracking on an Elastic network interface. For more information, see
-   *                 <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts">Connection tracking timeouts</a> in the
-   *             <i>Amazon EC2 User Guide</i>.</p>
+   * A security group connection tracking configuration that enables you to set the timeout for connection tracking on an Elastic network
+   * interface. For more information, see [Connection tracking
+   * timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) in
+   * the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   ConnectionTrackingConfiguration?: ConnectionTrackingSpecificationResponse | undefined;
 
   /**
-   * <p>The service provider that manages the network interface.</p>
+   * The service provider that manages the network interface.
+   *
    * @public
    */
   Operator?: OperatorResponse | undefined;
 }
 
 /**
- * <p>With network performance options, you can adjust your bandwidth preferences to meet
- *     		the needs of the workload that runs on your instance.</p>
+ * With network performance options, you can adjust your bandwidth preferences to meet the needs of the workload that runs on your
+ * instance.
+ *
  * @public
  */
 export interface InstanceNetworkPerformanceOptions {
   /**
-   * <p>When you configure network bandwidth weighting, you can boost your baseline bandwidth for either
-   *     		networking or EBS by up to 25%. The total available baseline bandwidth for your instance remains
-   *     		the same. The default option uses the standard bandwidth configuration for your instance type.</p>
+   * When you configure network bandwidth weighting, you can boost your baseline bandwidth for either networking or EBS by up to 25%. The
+   * total available baseline bandwidth for your instance remains the same. The default option uses the standard bandwidth configuration for
+   * your instance type.
+   *
    * @public
    */
   BandwidthWeighting?: InstanceBandwidthWeighting | undefined;
 }
 
 /**
- * <p>Describes the options for instance hostnames.</p>
+ * Describes the options for instance hostnames.
+ *
  * @public
  */
 export interface PrivateDnsNameOptionsResponse {
   /**
-   * <p>The type of hostname to assign to an instance.</p>
+   * The type of hostname to assign to an instance.
+   *
    * @public
    */
   HostnameType?: HostnameType | undefined;
 
   /**
-   * <p>Indicates whether to respond to DNS queries for instance hostnames with DNS A
-   *             records.</p>
+   * Indicates whether to respond to DNS queries for instance hostnames with DNS A records.
+   *
    * @public
    */
   EnableResourceNameDnsARecord?: boolean | undefined;
 
   /**
-   * <p>Indicates whether to respond to DNS queries for instance hostnames with DNS AAAA
-   *             records.</p>
+   * Indicates whether to respond to DNS queries for instance hostnames with DNS AAAA records.
+   *
    * @public
    */
   EnableResourceNameDnsAAAARecord?: boolean | undefined;
 }
 
 /**
- * <p>Describes the attachment of a secondary interface to an instance.</p>
+ * Describes the attachment of a secondary interface to an instance.
+ *
  * @public
  */
 export interface InstanceSecondaryInterfaceAttachment {
   /**
-   * <p>The timestamp when the attachment was created.</p>
+   * The timestamp when the attachment was created.
+   *
    * @public
    */
   AttachTime?: Date | undefined;
 
   /**
-   * <p>The ID of the attachment.</p>
+   * The ID of the attachment.
+   *
    * @public
    */
   AttachmentId?: string | undefined;
 
   /**
-   * <p>Indicates whether the secondary interface is deleted when the instance is terminated.</p>
-   *          <p>The only supported value for this field is <code>true</code>.</p>
+   * Indicates whether the secondary interface is deleted when the instance is terminated.
+   *
+   * The only supported value for this field is `true`.
+   *
    * @public
    */
   DeleteOnTermination?: boolean | undefined;
 
   /**
-   * <p>The device index of the secondary interface.</p>
+   * The device index of the secondary interface.
+   *
    * @public
    */
   DeviceIndex?: number | undefined;
 
   /**
-   * <p>The attachment state.</p>
+   * The attachment state.
+   *
    * @public
    */
   Status?: AttachmentStatus | undefined;
 
   /**
-   * <p>The index of the network card.</p>
+   * The index of the network card.
+   *
    * @public
    */
   NetworkCardIndex?: number | undefined;
 
   /**
-   * <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary
+   * networks.
+   *
    * @public
    */
   EnaQueueCount?: number | undefined;
 }
 
 /**
- * <p>Describes an IPv6 address assigned to a secondary interface.</p>
+ * Describes an IPv6 address assigned to a secondary interface.
+ *
  * @public
  */
 export interface InstanceSecondaryInterfaceIpv6Address {
   /**
-   * <p>The IPv6 address.</p>
+   * The IPv6 address.
+   *
    * @public
    */
   Ipv6Address?: string | undefined;
 }
 
 /**
- * <p>Describes a private IPv4 address for a secondary interface.</p>
+ * Describes a private IPv4 address for a secondary interface.
+ *
  * @public
  */
 export interface InstanceSecondaryInterfacePrivateIpAddress {
   /**
-   * <p>The private IPv4 address.</p>
+   * The private IPv4 address.
+   *
    * @public
    */
   PrivateIpAddress?: string | undefined;
 }
 
 /**
- * <p>Describes a secondary interface attached to an instance.</p>
+ * Describes a secondary interface attached to an instance.
+ *
  * @public
  */
 export interface InstanceSecondaryInterface {
   /**
-   * <p>The attachment information for the secondary interface.</p>
+   * The attachment information for the secondary interface.
+   *
    * @public
    */
   Attachment?: InstanceSecondaryInterfaceAttachment | undefined;
 
   /**
-   * <p>The MAC address of the secondary interface.</p>
+   * The MAC address of the secondary interface.
+   *
    * @public
    */
   MacAddress?: string | undefined;
 
   /**
-   * <p>The ID of the secondary interface.</p>
+   * The ID of the secondary interface.
+   *
    * @public
    */
   SecondaryInterfaceId?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID of the owner of the secondary interface.</p>
+   * The Amazon Web Services account ID of the owner of the secondary interface.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 
   /**
-   * <p>The private IPv4 addresses associated with the secondary interface.</p>
+   * The private IPv4 addresses associated with the secondary interface.
+   *
    * @public
    */
   PrivateIpAddresses?: InstanceSecondaryInterfacePrivateIpAddress[] | undefined;
 
   /**
-   * <p>Indicates whether source/destination checking is enabled.</p>
+   * Indicates whether source/destination checking is enabled.
+   *
    * @public
    */
   SourceDestCheck?: boolean | undefined;
 
   /**
-   * <p>The status of the secondary interface.</p>
+   * The status of the secondary interface.
+   *
    * @public
    */
   Status?: SecondaryInterfaceStatus | undefined;
 
   /**
-   * <p>The ID of the secondary subnet.</p>
+   * The ID of the secondary subnet.
+   *
    * @public
    */
   SecondarySubnetId?: string | undefined;
 
   /**
-   * <p>The ID of the secondary network.</p>
+   * The ID of the secondary network.
+   *
    * @public
    */
   SecondaryNetworkId?: string | undefined;
 
   /**
-   * <p>The type of secondary interface.</p>
+   * The type of secondary interface.
+   *
    * @public
    */
   InterfaceType?: SecondaryInterfaceType | undefined;
 
   /**
-   * <p>The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.</p>
+   * The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in `virtual-edge`
+   * secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.
+   *
    * @public
    */
   Ipv6Addresses?: InstanceSecondaryInterfaceIpv6Address[] | undefined;
 
   /**
-   * <p>The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary networks.
+   *
    * @public
    */
   VlanMode?: SecondaryInterfaceVlanMode | undefined;
 }
 
 /**
- * <p>Describes an instance.</p>
+ * Describes an instance.
+ *
  * @public
  */
 export interface Instance {
   /**
-   * <p>The architecture of the image.</p>
+   * The architecture of the image.
+   *
    * @public
    */
   Architecture?: ArchitectureValues | undefined;
 
   /**
-   * <p>Any block device mapping entries for the instance.</p>
+   * Any block device mapping entries for the instance.
+   *
    * @public
    */
   BlockDeviceMappings?: InstanceBlockDeviceMapping[] | undefined;
 
   /**
-   * <p>The idempotency token you provided when you launched the instance, if
-   *             applicable.</p>
+   * The idempotency token you provided when you launched the instance, if applicable.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>Indicates whether the instance is optimized for Amazon EBS I/O. This optimization
-   *             provides dedicated throughput to Amazon EBS and an optimized configuration stack to
-   *             provide optimal I/O performance. This optimization isn't available with all instance
-   *             types. Additional usage charges apply when using an EBS Optimized instance.</p>
+   * Indicates whether the instance is optimized for Amazon EBS I/O. This optimization provides dedicated throughput to Amazon EBS and an
+   * optimized configuration stack to provide optimal I/O performance. This optimization isn't available with all instance types. Additional
+   * usage charges apply when using an EBS Optimized instance.
+   *
    * @public
    */
   EbsOptimized?: boolean | undefined;
 
   /**
-   * <p>Specifies whether enhanced networking with ENA is enabled.</p>
+   * Specifies whether enhanced networking with ENA is enabled.
+   *
    * @public
    */
   EnaSupport?: boolean | undefined;
 
   /**
-   * <p>The hypervisor type of the instance. The value <code>xen</code> is used for both Xen
-   *             and Nitro hypervisors.</p>
+   * The hypervisor type of the instance. The value `xen` is used for both Xen and Nitro hypervisors.
+   *
    * @public
    */
   Hypervisor?: HypervisorType | undefined;
 
   /**
-   * <p>The IAM instance profile associated with the instance, if
-   *             applicable.</p>
+   * The IAM instance profile associated with the instance, if applicable.
+   *
    * @public
    */
   IamInstanceProfile?: IamInstanceProfile | undefined;
 
   /**
-   * <p>Indicates whether this is a Spot Instance or a Scheduled Instance.</p>
+   * Indicates whether this is a Spot Instance or a Scheduled Instance.
+   *
    * @public
    */
   InstanceLifecycle?: InstanceLifecycleType | undefined;
 
   /**
-   * <p>Deprecated.</p>
-   *          <note>
-   *             <p>Amazon Elastic Graphics reached end of life on January 8, 2024.</p>
-   *          </note>
+   * Deprecated.
+   *
+   * > **Note:** Amazon Elastic Graphics reached end of life on January 8, 2024.
+   *
    * @public
    */
   ElasticGpuAssociations?: ElasticGpuAssociation[] | undefined;
 
   /**
-   * <p>Deprecated</p>
-   *          <note>
-   *             <p>Amazon Elastic Inference is no longer available.</p>
-   *          </note>
+   * Deprecated
+   *
+   * > **Note:** Amazon Elastic Inference is no longer available.
+   *
    * @public
    */
   ElasticInferenceAcceleratorAssociations?: ElasticInferenceAcceleratorAssociation[] | undefined;
 
   /**
-   * <p>The network interfaces for the instance.</p>
+   * The network interfaces for the instance.
+   *
    * @public
    */
   NetworkInterfaces?: InstanceNetworkInterface[] | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Outpost.</p>
+   * The Amazon Resource Name (ARN) of the Outpost.
+   *
    * @public
    */
   OutpostArn?: string | undefined;
 
   /**
-   * <p>The device name of the root device volume (for example,
-   *             <code>/dev/sda1</code>).</p>
+   * The device name of the root device volume (for example, `/dev/sda1`).
+   *
    * @public
    */
   RootDeviceName?: string | undefined;
 
   /**
-   * <p>The root device type used by the AMI. The AMI can use an EBS volume or an instance
-   *             store volume.</p>
+   * The root device type used by the AMI. The AMI can use an EBS volume or an instance store volume.
+   *
    * @public
    */
   RootDeviceType?: DeviceType | undefined;
 
   /**
-   * <p>The security groups for the instance.</p>
+   * The security groups for the instance.
+   *
    * @public
    */
   SecurityGroups?: GroupIdentifier[] | undefined;
 
   /**
-   * <p>Indicates whether source/destination checking is enabled.</p>
+   * Indicates whether source/destination checking is enabled.
+   *
    * @public
    */
   SourceDestCheck?: boolean | undefined;
 
   /**
-   * <p>If the request is a Spot Instance request, the ID of the request.</p>
+   * If the request is a Spot Instance request, the ID of the request.
+   *
    * @public
    */
   SpotInstanceRequestId?: string | undefined;
 
   /**
-   * <p>Specifies whether enhanced networking with the Intel 82599 Virtual Function interface
-   *             is enabled.</p>
+   * Specifies whether enhanced networking with the Intel 82599 Virtual Function interface is enabled.
+   *
    * @public
    */
   SriovNetSupport?: string | undefined;
 
   /**
-   * <p>The reason for the most recent state transition.</p>
+   * The reason for the most recent state transition.
+   *
    * @public
    */
   StateReason?: StateReason | undefined;
 
   /**
-   * <p>Any tags assigned to the instance.</p>
+   * Any tags assigned to the instance.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The virtualization type of the instance.</p>
+   * The virtualization type of the instance.
+   *
    * @public
    */
   VirtualizationType?: VirtualizationType | undefined;
 
   /**
-   * <p>The CPU options for the instance.</p>
+   * The CPU options for the instance.
+   *
    * @public
    */
   CpuOptions?: CpuOptions | undefined;
 
   /**
-   * <p>The ID of the Capacity Block.</p>
-   *          <note>
-   *             <p>For P5 instances, a Capacity Block ID refers to a group of instances. For Trn2u
-   *                 instances, a capacity block ID refers to an EC2 UltraServer.</p>
-   *          </note>
+   * The ID of the Capacity Block.
+   *
+   * > **Note:** For P5 instances, a Capacity Block ID refers to a group of instances. For Trn2u instances, a capacity block ID refers to an
+   * > EC2 UltraServer.
+   *
    * @public
    */
   CapacityBlockId?: string | undefined;
 
   /**
-   * <p>The ID of the Capacity Reservation.</p>
+   * The ID of the Capacity Reservation.
+   *
    * @public
    */
   CapacityReservationId?: string | undefined;
 
   /**
-   * <p>Information about the Capacity Reservation targeting option.</p>
+   * Information about the Capacity Reservation targeting option.
+   *
    * @public
    */
   CapacityReservationSpecification?: CapacityReservationSpecificationResponse | undefined;
 
   /**
-   * <p>Indicates whether the instance is enabled for hibernation.</p>
+   * Indicates whether the instance is enabled for hibernation.
+   *
    * @public
    */
   HibernationOptions?: HibernationOptions | undefined;
 
   /**
-   * <p>The license configurations for the instance.</p>
+   * The license configurations for the instance.
+   *
    * @public
    */
   Licenses?: LicenseConfiguration[] | undefined;
 
   /**
-   * <p>The metadata options for the instance.</p>
+   * The metadata options for the instance.
+   *
    * @public
    */
   MetadataOptions?: InstanceMetadataOptionsResponse | undefined;
 
   /**
-   * <p>Indicates whether the instance is enabled for Amazon Web Services Nitro
-   *             Enclaves.</p>
+   * Indicates whether the instance is enabled for Amazon Web Services Nitro Enclaves.
+   *
    * @public
    */
   EnclaveOptions?: EnclaveOptions | undefined;
 
   /**
-   * <p>The boot mode that was specified by the AMI. If the value is <code>uefi-preferred</code>,
-   *             the AMI supports both UEFI and Legacy BIOS. The <code>currentInstanceBootMode</code> parameter
-   *             is the boot mode that is used to boot the instance at launch or start.</p>
-   *          <note>
-   *             <p>The operating system contained in the AMI must be configured to support the specified boot mode.</p>
-   *          </note>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html">Boot modes</a> in the
-   *                 <i>Amazon EC2 User Guide</i>.</p>
+   * The boot mode that was specified by the AMI. If the value is `uefi-preferred`, the AMI supports both UEFI and Legacy BIOS. The
+   * `currentInstanceBootMode` parameter is the boot mode that is used to boot the instance at launch or start.
+   *
+   * > **Note:** The operating system contained in the AMI must be configured to support the specified boot mode.
+   *
+   * For more information, see [Boot modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html) in the *Amazon EC2 User
+   * Guide*.
+   *
    * @public
    */
   BootMode?: BootModeValues | undefined;
 
   /**
-   * <p>The platform details value for the instance. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/billing-info-fields.html">AMI
-   *                 billing information fields</a> in the
-   *             <i>Amazon EC2 User Guide</i>.</p>
+   * The platform details value for the instance. For more information, see [AMI billing information
+   * fields](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/billing-info-fields.html) in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   PlatformDetails?: string | undefined;
 
   /**
-   * <p>The usage operation value for the instance. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/billing-info-fields.html">AMI
-   *                 billing information fields</a> in the
-   *             <i>Amazon EC2 User Guide</i>.</p>
+   * The usage operation value for the instance. For more information, see [AMI billing information
+   * fields](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/billing-info-fields.html) in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   UsageOperation?: string | undefined;
 
   /**
-   * <p>The time that the usage operation was last updated.</p>
+   * The time that the usage operation was last updated.
+   *
    * @public
    */
   UsageOperationUpdateTime?: Date | undefined;
 
   /**
-   * <p>The options for the instance hostname.</p>
+   * The options for the instance hostname.
+   *
    * @public
    */
   PrivateDnsNameOptions?: PrivateDnsNameOptionsResponse | undefined;
 
   /**
-   * <p>The IPv6 address assigned to the instance.</p>
+   * The IPv6 address assigned to the instance.
+   *
    * @public
    */
   Ipv6Address?: string | undefined;
 
   /**
-   * <p>If the instance is configured for NitroTPM support, the value is <code>v2.0</code>.
-   *             For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitrotpm.html">NitroTPM</a> in the
-   *                 <i>Amazon EC2 User Guide</i>.</p>
+   * If the instance is configured for NitroTPM support, the value is `v2.0`. For more information, see
+   * [NitroTPM](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/nitrotpm.html) in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   TpmSupport?: string | undefined;
 
   /**
-   * <p>Provides information on the recovery and maintenance options of your instance.</p>
+   * Provides information on the recovery and maintenance options of your instance.
+   *
    * @public
    */
   MaintenanceOptions?: InstanceMaintenanceOptions | undefined;
 
   /**
-   * <p>The boot mode that is used to boot the instance at launch or start. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html">Boot modes</a> in the
-   *             <i>Amazon EC2 User Guide</i>.</p>
+   * The boot mode that is used to boot the instance at launch or start. For more information, see [Boot
+   * modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html) in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   CurrentInstanceBootMode?: InstanceBootModeValues | undefined;
 
   /**
-   * <p>Contains settings for the network performance options for your instance.</p>
+   * Contains settings for the network performance options for your instance.
+   *
    * @public
    */
   NetworkPerformanceOptions?: InstanceNetworkPerformanceOptions | undefined;
 
   /**
-   * <p>The service provider that manages the instance.</p>
+   * The service provider that manages the instance.
+   *
    * @public
    */
   Operator?: OperatorResponse | undefined;
 
   /**
-   * <p>The secondary interfaces for the instance.</p>
+   * The secondary interfaces for the instance.
+   *
    * @public
    */
   SecondaryInterfaces?: InstanceSecondaryInterface[] | undefined;
 
   /**
-   * <p>The ID of the instance.</p>
+   * The ID of the instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The ID of the AMI used to launch the instance.</p>
+   * The ID of the AMI used to launch the instance.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The current state of the instance.</p>
+   * The current state of the instance.
+   *
    * @public
    */
   State?: InstanceState | undefined;
 
   /**
-   * <p>[IPv4 only] The private DNS hostname name assigned to the instance. This DNS hostname
-   *             can only be used inside the Amazon EC2 network. This name is not available until the
-   *             instance enters the <code>running</code> state. </p>
-   *          <p>The Amazon-provided DNS server resolves Amazon-provided private DNS
-   *             hostnames if you've enabled DNS resolution and DNS hostnames in your VPC. If you are not
-   *             using the Amazon-provided DNS server in your VPC, your custom domain name servers must
-   *             resolve the hostname as appropriate.</p>
+   * [IPv4 only] The private DNS hostname name assigned to the instance. This DNS hostname can only be used inside the Amazon EC2 network.
+   * This name is not available until the instance enters the `running` state.
+   *
+   * The Amazon-provided DNS server resolves Amazon-provided private DNS hostnames if you've enabled DNS resolution and DNS hostnames in
+   * your VPC. If you are not using the Amazon-provided DNS server in your VPC, your custom domain name servers must resolve the hostname as
+   * appropriate.
+   *
    * @public
    */
   PrivateDnsName?: string | undefined;
 
   /**
-   * <p>The public DNS name assigned to the instance. This name is not available
-   *             until the instance enters the <code>running</code> state. This name is only
-   *             available if you've enabled DNS hostnames for your VPC. The format of this
-   *             name depends on the <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hostname-types.html#public-hostnames">public hostname type</a>.</p>
+   * The public DNS name assigned to the instance. This name is not available until the instance enters the `running` state. This name is
+   * only available if you've enabled DNS hostnames for your VPC. The format of this name depends on the [public hostname
+   * type](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/hostname-types.html#public-hostnames).
+   *
    * @public
    */
   PublicDnsName?: string | undefined;
 
   /**
-   * <p>The reason for the most recent state transition. This might be an empty string.</p>
+   * The reason for the most recent state transition. This might be an empty string.
+   *
    * @public
    */
   StateTransitionReason?: string | undefined;
 
   /**
-   * <p>The name of the key pair, if this instance was launched with an associated key
-   *             pair.</p>
+   * The name of the key pair, if this instance was launched with an associated key pair.
+   *
    * @public
    */
   KeyName?: string | undefined;
 
   /**
-   * <p>The AMI launch index, which can be used to find this instance in the launch
-   *             group.</p>
+   * The AMI launch index, which can be used to find this instance in the launch group.
+   *
    * @public
    */
   AmiLaunchIndex?: number | undefined;
 
   /**
-   * <p>The product codes attached to this instance, if applicable.</p>
+   * The product codes attached to this instance, if applicable.
+   *
    * @public
    */
   ProductCodes?: ProductCode[] | undefined;
 
   /**
-   * <p>The instance type.</p>
+   * The instance type.
+   *
    * @public
    */
   InstanceType?: _InstanceType | undefined;
 
   /**
-   * <p>The time that the instance was last launched. To determine the time that instance was first launched,
-   *             see the attachment time for the primary network interface.</p>
+   * The time that the instance was last launched. To determine the time that instance was first launched, see the attachment time for the
+   * primary network interface.
+   *
    * @public
    */
   LaunchTime?: Date | undefined;
 
   /**
-   * <p>The location where the instance launched, if applicable.</p>
+   * The location where the instance launched, if applicable.
+   *
    * @public
    */
   Placement?: Placement | undefined;
 
   /**
-   * <p>The kernel associated with this instance, if applicable.</p>
+   * The kernel associated with this instance, if applicable.
+   *
    * @public
    */
   KernelId?: string | undefined;
 
   /**
-   * <p>The RAM disk associated with this instance, if applicable.</p>
+   * The RAM disk associated with this instance, if applicable.
+   *
    * @public
    */
   RamdiskId?: string | undefined;
 
   /**
-   * <p>The platform. This value is <code>windows</code> for Windows instances; otherwise, it is empty.</p>
+   * The platform. This value is `windows` for Windows instances; otherwise, it is empty.
+   *
    * @public
    */
   Platform?: PlatformValues | undefined;
 
   /**
-   * <p>The monitoring for the instance.</p>
+   * The monitoring for the instance.
+   *
    * @public
    */
   Monitoring?: Monitoring | undefined;
 
   /**
-   * <p>The ID of the subnet in which the instance is running.</p>
+   * The ID of the subnet in which the instance is running.
+   *
    * @public
    */
   SubnetId?: string | undefined;
 
   /**
-   * <p>The ID of the VPC in which the instance is running.</p>
+   * The ID of the VPC in which the instance is running.
+   *
    * @public
    */
   VpcId?: string | undefined;
 
   /**
-   * <p>The private IPv4 address assigned to the instance.</p>
+   * The private IPv4 address assigned to the instance.
+   *
    * @public
    */
   PrivateIpAddress?: string | undefined;
 
   /**
-   * <p>The public IPv4 address, or the Carrier IP address assigned to the instance, if
-   *             applicable.</p>
-   *          <p>A Carrier IP address only applies to an instance launched in a subnet associated with
-   *             a Wavelength Zone.</p>
+   * The public IPv4 address, or the Carrier IP address assigned to the instance, if applicable.
+   *
+   * A Carrier IP address only applies to an instance launched in a subnet associated with a Wavelength Zone.
+   *
    * @public
    */
   PublicIpAddress?: string | undefined;
 }
 
 /**
- * <p>Describes a launch request for one or more instances, and includes owner, requester,
- *             and security group information that applies to all instances in the launch
- *             request.</p>
+ * Describes a launch request for one or more instances, and includes owner, requester, and security group information that applies to all
+ * instances in the launch request.
+ *
  * @public
  */
 export interface Reservation {
   /**
-   * <p>The ID of the reservation.</p>
+   * The ID of the reservation.
+   *
    * @public
    */
   ReservationId?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that owns the reservation.</p>
+   * The ID of the Amazon Web Services account that owns the reservation.
+   *
    * @public
    */
   OwnerId?: string | undefined;
 
   /**
-   * <p>The ID of the requester that launched the instances on your behalf (for example,
-   *                 Amazon Web Services Management Console or Auto Scaling).</p>
+   * The ID of the requester that launched the instances on your behalf (for example, Amazon Web Services Management Console or Auto
+   * Scaling).
+   *
    * @public
    */
   RequesterId?: string | undefined;
 
   /**
-   * <p>Not supported.</p>
+   * Not supported.
+   *
    * @public
    */
   Groups?: GroupIdentifier[] | undefined;
 
   /**
-   * <p>The instances.</p>
+   * The instances.
+   *
    * @public
    */
   Instances?: Instance[] | undefined;
@@ -12290,14 +11598,15 @@ export interface Reservation {
  */
 export interface DescribeInstancesResult {
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Information about the reservations.</p>
+   * Information about the reservations.
+   *
    * @public
    */
   Reservations?: Reservation[] | undefined;
@@ -12308,163 +11617,138 @@ export interface DescribeInstancesResult {
  */
 export interface DescribeInstanceSqlHaHistoryStatesRequest {
   /**
-   * <p>The IDs of the SQL Server High Availability instances to describe. If omitted, the API returns
-   *       historical states for all SQL Server High Availability instances.</p>
+   * The IDs of the SQL Server High Availability instances to describe. If omitted, the API returns historical states for all SQL Server
+   * High Availability instances.
+   *
    * @public
    */
   InstanceIds?: string[] | undefined;
 
   /**
-   * <p>The start data and time of the period for which to get the historical
-   *       SQL Server High Availability states. If omitted, the API returns all available historical states.</p>
-   *          <p>Timezone: UTC</p>
-   *          <p>Format: <code>YYYY-MM-DDThh:mm:ss.sssZ</code>
-   *          </p>
+   * The start data and time of the period for which to get the historical SQL Server High Availability states. If omitted, the API returns
+   * all available historical states.
+   *
+   * Timezone: UTC
+   *
+   * Format: `YYYY-MM-DDThh:mm:ss.sssZ`
+   *
    * @public
    */
   StartTime?: Date | undefined;
 
   /**
-   * <p>The end data and time of the period for which to get historical SQL Server High Availability
-   *       states. If omitted, the API returns historical states up to the current
-   *       date and time.</p>
-   *          <p>Timezone: UTC</p>
-   *          <p>Format: <code>YYYY-MM-DDThh:mm:ss.sssZ</code>
-   *          </p>
+   * The end data and time of the period for which to get historical SQL Server High Availability states. If omitted, the API returns
+   * historical states up to the current date and time.
+   *
+   * Timezone: UTC
+   *
+   * Format: `YYYY-MM-DDThh:mm:ss.sssZ`
+   *
    * @public
    */
   EndTime?: Date | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return for the request in a
-   *     single page. The remaining results can be seen by sending another request with the
-   *     returned <code>nextToken</code> value.</p>
+   * The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request
+   * with the returned `nextToken` value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>One or more filters to apply to the results. Supported filters
-   *     include:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>tag:<key></code> - The tag key and value pair assigned to the
-   *   instance. For example, to find all instances tagged with <code>Owner:TeamA</code>, specify
-   *   <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The tag key assigned to the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>haStatus</code> - The SQL Server High Availability status of the SQL Server High Availability instance (<code>processing</code> |
-   *       <code>active</code> | <code>standby</code> | <code>invalid</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>sqlServerLicenseUsage</code> - The license type for the SQL Server license
-   *       (<code>full</code> | <code>waived</code>).</p>
-   *             </li>
-   *          </ul>
+   * One or more filters to apply to the results. Supported filters include:
+   *
+   * - `tag:<key>` - The tag key and value pair assigned to the instance. For example, to find all instances tagged with `Owner:TeamA`,
+   *   specify `tag:Owner` for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The tag key assigned to the instance.
+   * - `haStatus` - The SQL Server High Availability status of the SQL Server High Availability instance (`processing` | `active` |
+   *   `standby` | `invalid`).
+   * - `sqlServerLicenseUsage` - The license type for the SQL Server license (`full` | `waived`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action,
-   *     without actually making the request, and provides an error response. If you have the
-   *     required permissions, the error response is <code>DryRunOperation</code>. Otherwise,
-   *     it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes an Amazon EC2 instance that is enabled for SQL Server High Availability standby
- *       detection monitoring.</p>
+ * Describes an Amazon EC2 instance that is enabled for SQL Server High Availability standby detection monitoring.
+ *
  * @public
  */
 export interface RegisteredInstance {
   /**
-   * <p>The ID of the SQL Server High Availability instance.</p>
+   * The ID of the SQL Server High Availability instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The license type for the SQL Server license. Valid values include:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>full</code> - The SQL Server High Availability instance is using a full SQL Server license.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>waived</code> - The SQL Server High Availability instance is waived from the SQL Server license.</p>
-   *             </li>
-   *          </ul>
+   * The license type for the SQL Server license. Valid values include:
+   *
+   * - `full` - The SQL Server High Availability instance is using a full SQL Server license.
+   * - `waived` - The SQL Server High Availability instance is waived from the SQL Server license.
+   *
    * @public
    */
   SqlServerLicenseUsage?: SqlServerLicenseUsage | undefined;
 
   /**
-   * <p>The SQL Server High Availability status of the instance. Valid values are:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>processing</code> - The SQL Server High Availability status for the SQL Server High Availability instance is being updated.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>active</code> - The SQL Server High Availability instance is an active node in an SQL Server High Availability cluster.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>standby</code> - The SQL Server High Availability instance is a standby failover node in an SQL Server High Availability
-   *           cluster.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>invalid</code> - An error occurred due to misconfigured permissions, or unable
-   *           to dertemine SQL Server High Availability status for the SQL Server High Availability instance.</p>
-   *             </li>
-   *          </ul>
+   * The SQL Server High Availability status of the instance. Valid values are:
+   *
+   * - `processing` - The SQL Server High Availability status for the SQL Server High Availability instance is being updated.
+   * - `active` - The SQL Server High Availability instance is an active node in an SQL Server High Availability cluster.
+   * - `standby` - The SQL Server High Availability instance is a standby failover node in an SQL Server High Availability cluster.
+   * - `invalid` - An error occurred due to misconfigured permissions, or unable to dertemine SQL Server High Availability status for the
+   *   SQL Server High Availability instance.
+   *
    * @public
    */
   HaStatus?: HaStatus | undefined;
 
   /**
-   * <p>A brief description of the SQL Server High Availability status. If the instance is in the <code>invalid</code>
-   *       High Availability status, this parameter includes the error message.</p>
+   * A brief description of the SQL Server High Availability status. If the instance is in the `invalid` High Availability status, this
+   * parameter includes the error message.
+   *
    * @public
    */
   ProcessingStatus?: string | undefined;
 
   /**
-   * <p>The date and time when the instance's SQL Server High Availability status was last updated, in the ISO 8601 format
-   *       in the UTC time zone (<code>YYYY-MM-DDThh:mm:ss.sssZ</code>).</p>
+   * The date and time when the instance's SQL Server High Availability status was last updated, in the ISO 8601 format in the UTC time zone
+   * (`YYYY-MM-DDThh:mm:ss.sssZ`).
+   *
    * @public
    */
   LastUpdatedTime?: Date | undefined;
 
   /**
-   * <p>The ARN of the Secrets Manager secret containing the SQL Server access credentials for the SQL Server High Availability instance.
-   *       If not specified, deafult local user credentials will be used by the Amazon Web Services Systems Manager agent.</p>
+   * The ARN of the Secrets Manager secret containing the SQL Server access credentials for the SQL Server High Availability instance. If
+   * not specified, deafult local user credentials will be used by the Amazon Web Services Systems Manager agent.
+   *
    * @public
    */
   SqlServerCredentials?: string | undefined;
 
   /**
-   * <p>The tags assigned to the SQL Server High Availability instance.</p>
+   * The tags assigned to the SQL Server High Availability instance.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -12475,14 +11759,15 @@ export interface RegisteredInstance {
  */
 export interface DescribeInstanceSqlHaHistoryStatesResult {
   /**
-   * <p>Information about the historical SQL Server High Availability states of the SQL Server High Availability instances.</p>
+   * Information about the historical SQL Server High Availability states of the SQL Server High Availability instances.
+   *
    * @public
    */
   Instances?: RegisteredInstance[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.
-   *     This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -12493,60 +11778,46 @@ export interface DescribeInstanceSqlHaHistoryStatesResult {
  */
 export interface DescribeInstanceSqlHaStatesRequest {
   /**
-   * <p>The IDs of the SQL Server High Availability instances to describe. If omitted, the API returns
-   *       SQL Server High Availability states for all SQL Server High Availability instances.</p>
+   * The IDs of the SQL Server High Availability instances to describe. If omitted, the API returns SQL Server High Availability states for
+   * all SQL Server High Availability instances.
+   *
    * @public
    */
   InstanceIds?: string[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return for the request in a
-   *     single page. The remaining results can be seen by sending another request with the
-   *     returned <code>nextToken</code> value.</p>
+   * The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request
+   * with the returned `nextToken` value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>One or more filters to apply to the results. Supported filters
-   *     include:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>tag:<key></code> - The tag key and value pair assigned to the
-   *   instance. For example, to find all instances tagged with <code>Owner:TeamA</code>, specify
-   *   <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The tag key assigned to the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>haStatus</code> - The SQL Server High Availability status of the SQL Server High Availability instance (<code>processing</code> |
-   *       <code>active</code> | <code>standby</code> | <code>invalid</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>sqlServerLicenseUsage</code> - The license type for the SQL Server license
-   *       (<code>full</code> | <code>waived</code>).</p>
-   *             </li>
-   *          </ul>
+   * One or more filters to apply to the results. Supported filters include:
+   *
+   * - `tag:<key>` - The tag key and value pair assigned to the instance. For example, to find all instances tagged with `Owner:TeamA`,
+   *   specify `tag:Owner` for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The tag key assigned to the instance.
+   * - `haStatus` - The SQL Server High Availability status of the SQL Server High Availability instance (`processing` | `active` |
+   *   `standby` | `invalid`).
+   * - `sqlServerLicenseUsage` - The license type for the SQL Server license (`full` | `waived`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action,
-   *     without actually making the request, and provides an error response. If you have the
-   *     required permissions, the error response is <code>DryRunOperation</code>. Otherwise,
-   *     it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -12557,14 +11828,15 @@ export interface DescribeInstanceSqlHaStatesRequest {
  */
 export interface DescribeInstanceSqlHaStatesResult {
   /**
-   * <p>Information about the SQL Server High Availability instances.</p>
+   * Information about the SQL Server High Availability instances.
+   *
    * @public
    */
   Instances?: RegisteredInstance[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.
-   *     This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -12575,434 +11847,389 @@ export interface DescribeInstanceSqlHaStatesResult {
  */
 export interface DescribeInstanceStatusRequest {
   /**
-   * <p>The instance IDs.</p>
-   *          <p>Default: Describes all your instances.</p>
-   *          <p>Constraints: Maximum 100 explicitly specified instance IDs.</p>
+   * The instance IDs.
+   *
+   * Default: Describes all your instances.
+   *
+   * Constraints: Maximum 100 explicitly specified instance IDs.
+   *
    * @public
    */
   InstanceIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   *          <p>You cannot specify this parameter and the instance IDs parameter in the same request.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
+   * You cannot specify this parameter and the instance IDs parameter in the same request.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Indicates whether to include managed resources in the output. If this parameter is set
-   *             to <code>true</code>, the output includes resources that are managed by Amazon Web Services services,
-   *             even if managed resource visibility is set to hidden.</p>
+   * Indicates whether to include managed resources in the output. If this parameter is set to `true`, the output includes resources that
+   * are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
+   *
    * @public
    */
   IncludeManagedResources?: boolean | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone-id</code> - The ID of the Availability Zone of the
-   *                     instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.code</code> - The code for the scheduled event
-   *                         (<code>instance-reboot</code> | <code>system-reboot</code> |
-   *                         <code>system-maintenance</code> | <code>instance-retirement</code> |
-   *                         <code>instance-stop</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.description</code> - A description of the event.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.instance-event-id</code> - The ID of the event whose date and time
-   *                     you are modifying.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.not-after</code> - The latest end time for the scheduled event
-   *                     (for example, <code>2014-09-15T17:15:20.000Z</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.not-before</code> - The earliest start time for the scheduled
-   *                     event (for example, <code>2014-09-15T17:15:20.000Z</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.not-before-deadline</code> - The deadline for starting the event
-   *                     (for example, <code>2014-09-15T17:15:20.000Z</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-state-code</code> - The code for the instance state, as a
-   *                     16-bit unsigned integer. The high byte is used for internal purposes and should
-   *                     be ignored. The low byte is set based on the state represented. The valid values
-   *                     are 0 (pending), 16 (running), 32 (shutting-down), 48 (terminated), 64
-   *                     (stopping), and 80 (stopped).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-state-name</code> - The state of the instance
-   *                         (<code>pending</code> | <code>running</code> | <code>shutting-down</code> |
-   *                         <code>terminated</code> | <code>stopping</code> |
-   *                     <code>stopped</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-status.reachability</code> - Filters on instance status where
-   *                     the name is <code>reachability</code> (<code>passed</code> | <code>failed</code>
-   *                     | <code>initializing</code> | <code>insufficient-data</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-status.status</code> - The status of the instance
-   *                         (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |
-   *                         <code>insufficient-data</code> | <code>not-applicable</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>operator.managed</code> - A Boolean that indicates whether this is a
-   *                     managed instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>operator.principal</code> - The principal that manages the instance.
-   *                     Only valid for managed instances, where <code>managed</code> is
-   *                         <code>true</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>system-status.reachability</code> - Filters on system status where the
-   *                     name is <code>reachability</code> (<code>passed</code> | <code>failed</code> |
-   *                         <code>initializing</code> | <code>insufficient-data</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>system-status.status</code> - The system status of the instance
-   *                         (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |
-   *                         <code>insufficient-data</code> | <code>not-applicable</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>attached-ebs-status.status</code> - The status of the attached EBS volume
-   *                     for the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |
-   *                     <code>insufficient-data</code> | <code>not-applicable</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>application-status.status</code> - The application status of the instance
-   *                     (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |
-   *                     <code>insufficient-data</code> | <code>not-applicable</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>performance-status.status</code> - The performance status of the instance
-   *                     (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |
-   *                     <code>insufficient-data</code> | <code>not-applicable</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>performance-status.impaired-since</code> - The date and time when the
-   *                     performance status became impaired (for example,
-   *                     <code>2014-09-15T17:15:20.000Z</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>performance-status.remediation</code> - The recommended action to
-   *                     remediate the impaired instance, if one is available (for example,
-   *                     <code>reboot</code>).</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `availability-zone` - The Availability Zone of the instance.
+   * - `availability-zone-id` - The ID of the Availability Zone of the instance.
+   * - `event.code` - The code for the scheduled event (`instance-reboot` | `system-reboot` | `system-maintenance` | `instance-retirement` |
+   *   `instance-stop`).
+   * - `event.description` - A description of the event.
+   * - `event.instance-event-id` - The ID of the event whose date and time you are modifying.
+   * - `event.not-after` - The latest end time for the scheduled event (for example, `2014-09-15T17:15:20.000Z`).
+   * - `event.not-before` - The earliest start time for the scheduled event (for example, `2014-09-15T17:15:20.000Z`).
+   * - `event.not-before-deadline` - The deadline for starting the event (for example, `2014-09-15T17:15:20.000Z`).
+   * - `instance-state-code` - The code for the instance state, as a 16-bit unsigned integer. The high byte is used for internal purposes
+   *   and should be ignored. The low byte is set based on the state represented. The valid values are 0 (pending), 16 (running), 32
+   *   (shutting-down), 48 (terminated), 64 (stopping), and 80 (stopped).
+   * - `instance-state-name` - The state of the instance (`pending` | `running` | `shutting-down` | `terminated` | `stopping` | `stopped`).
+   * - `instance-status.reachability` - Filters on instance status where the name is `reachability` (`passed` | `failed` | `initializing` |
+   *   `insufficient-data`).
+   * - `instance-status.status` - The status of the instance (`ok` | `impaired` | `initializing` | `insufficient-data` | `not-applicable`).
+   * - `operator.managed` - A Boolean that indicates whether this is a managed instance.
+   * - `operator.principal` - The principal that manages the instance. Only valid for managed instances, where `managed` is `true`.
+   * - `system-status.reachability` - Filters on system status where the name is `reachability` (`passed` | `failed` | `initializing` |
+   *   `insufficient-data`).
+   * - `system-status.status` - The system status of the instance (`ok` | `impaired` | `initializing` | `insufficient-data` |
+   *   `not-applicable`).
+   * - `attached-ebs-status.status` - The status of the attached EBS volume for the instance (`ok` | `impaired` | `initializing` |
+   *   `insufficient-data` | `not-applicable`).
+   * - `application-status.status` - The application status of the instance (`ok` | `impaired` | `initializing` | `insufficient-data` |
+   *   `not-applicable`).
+   * - `performance-status.status` - The performance status of the instance (`ok` | `impaired` | `initializing` | `insufficient-data` |
+   *   `not-applicable`).
+   * - `performance-status.impaired-since` - The date and time when the performance status became impaired (for example,
+   *   `2014-09-15T17:15:20.000Z`).
+   * - `performance-status.remediation` - The recommended action to remediate the impaired instance, if one is available (for example,
+   *   `reboot`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>When <code>true</code>, includes the health status for all instances. When
-   *                 <code>false</code>, includes the health status for running instances only.</p>
-   *          <p>Default: <code>false</code>
-   *          </p>
+   * When `true`, includes the health status for all instances. When `false`, includes the health status for running instances only.
+   *
+   * Default: `false`
+   *
    * @public
    */
   IncludeAllInstances?: boolean | undefined;
 }
 
 /**
- * <p>Provides a summary of the application-level health status for an instance.</p>
+ * Provides a summary of the application-level health status for an instance.
+ *
  * @public
  */
 export interface ApplicationStatusSummary {
   /**
-   * <p>The current status.</p>
+   * The current status.
+   *
    * @public
    */
   Status?: SummaryStatus | undefined;
 
   /**
-   * <p>The date and time when the application status became impaired.</p>
+   * The date and time when the application status became impaired.
+   *
    * @public
    */
   ImpairedSince?: Date | undefined;
 }
 
 /**
- * <p>Describes the attached EBS status check for an instance.</p>
+ * Describes the attached EBS status check for an instance.
+ *
  * @public
  */
 export interface EbsStatusDetails {
   /**
-   * <p>The date and time when the attached EBS status check failed.</p>
+   * The date and time when the attached EBS status check failed.
+   *
    * @public
    */
   ImpairedSince?: Date | undefined;
 
   /**
-   * <p>The name of the attached EBS status check.</p>
+   * The name of the attached EBS status check.
+   *
    * @public
    */
   Name?: StatusName | undefined;
 
   /**
-   * <p>The result of the attached EBS status check.</p>
+   * The result of the attached EBS status check.
+   *
    * @public
    */
   Status?: StatusType | undefined;
 }
 
 /**
- * <p>Provides a summary of the attached EBS volume status for an instance.</p>
+ * Provides a summary of the attached EBS volume status for an instance.
+ *
  * @public
  */
 export interface EbsStatusSummary {
   /**
-   * <p>Details about the attached EBS status check for an instance.</p>
+   * Details about the attached EBS status check for an instance.
+   *
    * @public
    */
   Details?: EbsStatusDetails[] | undefined;
 
   /**
-   * <p>The current status.</p>
+   * The current status.
+   *
    * @public
    */
   Status?: SummaryStatus | undefined;
 }
 
 /**
- * <p>Describes a scheduled event for an instance.</p>
+ * Describes a scheduled event for an instance.
+ *
  * @public
  */
 export interface InstanceStatusEvent {
   /**
-   * <p>The ID of the event.</p>
+   * The ID of the event.
+   *
    * @public
    */
   InstanceEventId?: string | undefined;
 
   /**
-   * <p>The event code.</p>
+   * The event code.
+   *
    * @public
    */
   Code?: EventCode | undefined;
 
   /**
-   * <p>A description of the event.</p>
-   *          <p>After a scheduled event is completed, it can still be described for up to a week. If
-   *             the event has been completed, this description starts with the following text:
-   *             [Completed].</p>
+   * A description of the event.
+   *
+   * After a scheduled event is completed, it can still be described for up to a week. If the event has been completed, this description
+   * starts with the following text: [Completed].
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The latest scheduled end time for the event.</p>
+   * The latest scheduled end time for the event.
+   *
    * @public
    */
   NotAfter?: Date | undefined;
 
   /**
-   * <p>The earliest scheduled start time for the event.</p>
+   * The earliest scheduled start time for the event.
+   *
    * @public
    */
   NotBefore?: Date | undefined;
 
   /**
-   * <p>The deadline for starting the event.</p>
+   * The deadline for starting the event.
+   *
    * @public
    */
   NotBeforeDeadline?: Date | undefined;
 }
 
 /**
- * <p>Describes the instance status.</p>
+ * Describes the instance status.
+ *
  * @public
  */
 export interface InstanceStatusDetails {
   /**
-   * <p>The time when a status check failed. For an instance that was launched and impaired,
-   *             this is the time when the instance was launched.</p>
+   * The time when a status check failed. For an instance that was launched and impaired, this is the time when the instance was launched.
+   *
    * @public
    */
   ImpairedSince?: Date | undefined;
 
   /**
-   * <p>The type of instance status.</p>
+   * The type of instance status.
+   *
    * @public
    */
   Name?: StatusName | undefined;
 
   /**
-   * <p>The status.</p>
+   * The status.
+   *
    * @public
    */
   Status?: StatusType | undefined;
 }
 
 /**
- * <p>Describes the status of an instance.</p>
+ * Describes the status of an instance.
+ *
  * @public
  */
 export interface InstanceStatusSummary {
   /**
-   * <p>The system instance health or application instance health.</p>
+   * The system instance health or application instance health.
+   *
    * @public
    */
   Details?: InstanceStatusDetails[] | undefined;
 
   /**
-   * <p>The status.</p>
+   * The status.
+   *
    * @public
    */
   Status?: SummaryStatus | undefined;
 }
 
 /**
- * <p>Provides a summary of the performance status check results for an instance.</p>
+ * Provides a summary of the performance status check results for an instance.
+ *
  * @public
  */
 export interface PerformanceStatusSummary {
   /**
-   * <p>The current status.</p>
+   * The current status.
+   *
    * @public
    */
   Status?: SummaryStatus | undefined;
 
   /**
-   * <p>The date and time when the performance status became impaired.</p>
+   * The date and time when the performance status became impaired.
+   *
    * @public
    */
   ImpairedSince?: Date | undefined;
 
   /**
-   * <p>The recommended action to remediate the impaired instance, if one is available. This
-   *             value is returned only when the instance is impaired.</p>
+   * The recommended action to remediate the impaired instance, if one is available. This value is returned only when the instance is
+   * impaired.
+   *
    * @public
    */
   Remediation?: string | undefined;
 }
 
 /**
- * <p>Describes the status of an instance, including system status, instance status,
- *             attached EBS status, application status, and performance status.</p>
+ * Describes the status of an instance, including system status, instance status, attached EBS status, application status, and performance
+ * status.
+ *
  * @public
  */
 export interface InstanceStatus {
   /**
-   * <p>The Availability Zone of the instance.</p>
+   * The Availability Zone of the instance.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone of the instance.</p>
+   * The ID of the Availability Zone of the instance.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Outpost.</p>
+   * The Amazon Resource Name (ARN) of the Outpost.
+   *
    * @public
    */
   OutpostArn?: string | undefined;
 
   /**
-   * <p>The service provider that manages the instance.</p>
+   * The service provider that manages the instance.
+   *
    * @public
    */
   Operator?: OperatorResponse | undefined;
 
   /**
-   * <p>Any scheduled events associated with the instance.</p>
+   * Any scheduled events associated with the instance.
+   *
    * @public
    */
   Events?: InstanceStatusEvent[] | undefined;
 
   /**
-   * <p>The ID of the instance.</p>
+   * The ID of the instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The intended state of the instance. <a>DescribeInstanceStatus</a> requires
-   *             that an instance be in the <code>running</code> state.</p>
+   * The intended state of the instance. DescribeInstanceStatus requires that an instance be in the `running` state.
+   *
    * @public
    */
   InstanceState?: InstanceState | undefined;
 
   /**
-   * <p>Reports impaired functionality that stems from issues internal to the instance, such
-   *             as impaired reachability.</p>
+   * Reports impaired functionality that stems from issues internal to the instance, such as impaired reachability.
+   *
    * @public
    */
   InstanceStatus?: InstanceStatusSummary | undefined;
 
   /**
-   * <p>Reports impaired functionality that stems from issues related to the systems that
-   *             support an instance, such as hardware failures and network connectivity problems.</p>
+   * Reports impaired functionality that stems from issues related to the systems that support an instance, such as hardware failures and
+   * network connectivity problems.
+   *
    * @public
    */
   SystemStatus?: InstanceStatusSummary | undefined;
 
   /**
-   * <p>Reports impaired functionality that stems from an attached Amazon EBS volume that is
-   *             unreachable and unable to complete I/O operations.</p>
+   * Reports impaired functionality that stems from an attached Amazon EBS volume that is unreachable and unable to complete I/O operations.
+   *
    * @public
    */
   AttachedEbsStatus?: EbsStatusSummary | undefined;
 
   /**
-   * <p>Reports the application-level health status for the instance.</p>
+   * Reports the application-level health status for the instance.
+   *
    * @public
    */
   ApplicationStatus?: ApplicationStatusSummary | undefined;
 
   /**
-   * <p>Reports the performance-related health status for the instance. This information is
-   *             returned only when performance status checks are enabled for the instance.</p>
+   * Reports the performance-related health status for the instance. This information is returned only when performance status checks are
+   * enabled for the instance.
+   *
    * @public
    */
   PerformanceStatus?: PerformanceStatusSummary | undefined;
@@ -13013,14 +12240,15 @@ export interface InstanceStatus {
  */
 export interface DescribeInstanceStatusResult {
   /**
-   * <p>Information about the status of the instances.</p>
+   * Information about the status of the instances.
+   *
    * @public
    */
   InstanceStatuses?: InstanceStatus[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -13031,130 +12259,126 @@ export interface DescribeInstanceStatusResult {
  */
 export interface DescribeInstanceTopologyRequest {
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   *          <p>You can't specify this parameter and the instance IDs parameter in the same
-   *             request.</p>
-   *          <p>Default: <code>20</code>
-   *          </p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
+   * You can't specify this parameter and the instance IDs parameter in the same request.
+   *
+   * Default: `20`
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The instance IDs.</p>
-   *          <p>Default: Describes all your instances.</p>
-   *          <p>Constraints: Maximum 100 explicitly specified instance IDs.</p>
+   * The instance IDs.
+   *
+   * Default: Describes all your instances.
+   *
+   * Constraints: Maximum 100 explicitly specified instance IDs.
+   *
    * @public
    */
   InstanceIds?: string[] | undefined;
 
   /**
-   * <p>The name of the placement group that each instance is in.</p>
-   *          <p>Constraints: Maximum 100 explicitly specified placement group names.</p>
+   * The name of the placement group that each instance is in.
+   *
+   * Constraints: Maximum 100 explicitly specified placement group names.
+   *
    * @public
    */
   GroupNames?: string[] | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The name of the Availability Zone (for
-   *                     example, <code>us-west-2a</code>) or Local Zone (for example,
-   *                         <code>us-west-2-lax-1b</code>) that the instance is in.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type (for example,
-   *                         <code>p4d.24xlarge</code>) or instance family (for example,
-   *                         <code>p4d*</code>). You can use the <code>*</code> wildcard to match zero or
-   *                     more characters, or the <code>?</code> wildcard to match zero or one
-   *                     character.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>zone-id</code> - The ID of the Availability Zone (for example,
-   *                         <code>usw2-az2</code>) or Local Zone (for example,
-   *                         <code>usw2-lax1-az1</code>) that the instance is in.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `availability-zone` - The name of the Availability Zone (for example, `us-west-2a`) or Local Zone (for example, `us-west-2-lax-1b`)
+   *   that the instance is in.
+   * - `instance-type` - The instance type (for example, `p4d.24xlarge`) or instance family (for example, `p4d*`). You can use the `*`
+   *   wildcard to match zero or more characters, or the `?` wildcard to match zero or one character.
+   * - `zone-id` - The ID of the Availability Zone (for example, `usw2-az2`) or Local Zone (for example, `usw2-lax1-az1`) that the instance
+   *   is in.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 }
 
 /**
- * <p>Information about the instance topology.</p>
+ * Information about the instance topology.
+ *
  * @public
  */
 export interface InstanceTopology {
   /**
-   * <p>The instance ID.</p>
+   * The instance ID.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The instance type.</p>
+   * The instance type.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The name of the placement group that the instance is in.</p>
+   * The name of the placement group that the instance is in.
+   *
    * @public
    */
   GroupName?: string | undefined;
 
   /**
-   * <p>The network nodes. The nodes are hashed based on your account. Instances from
-   *             different accounts running under the same server will return a different hashed list of
-   *             strings.</p>
-   *          <p>The value is <code>null</code> or empty if:</p>
-   *          <ul>
-   *             <li>
-   *                <p>The instance type is not supported.</p>
-   *             </li>
-   *             <li>
-   *                <p>The instance is in a state other than <code>running</code>.</p>
-   *             </li>
-   *          </ul>
+   * The network nodes. The nodes are hashed based on your account. Instances from different accounts running under the same server will
+   * return a different hashed list of strings.
+   *
+   * The value is `null` or empty if:
+   *
+   * - The instance type is not supported.
+   * - The instance is in a state other than `running`.
+   *
    * @public
    */
   NetworkNodes?: string[] | undefined;
 
   /**
-   * <p>The name of the Availability Zone or Local Zone that the instance is in.</p>
+   * The name of the Availability Zone or Local Zone that the instance is in.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone or Local Zone that the instance is in.</p>
+   * The ID of the Availability Zone or Local Zone that the instance is in.
+   *
    * @public
    */
   ZoneId?: string | undefined;
 
   /**
-   * <p>The ID of the Capacity Block. This parameter is only supported for UltraServer
-   *             instances and identifies instances within the UltraServer domain.</p>
+   * The ID of the Capacity Block. This parameter is only supported for UltraServer instances and identifies instances within the
+   * UltraServer domain.
+   *
    * @public
    */
   CapacityBlockId?: string | undefined;
@@ -13165,14 +12389,15 @@ export interface InstanceTopology {
  */
 export interface DescribeInstanceTopologyResult {
   /**
-   * <p>Information about the topology of each instance.</p>
+   * Information about the topology of each instance.
+   *
    * @public
    */
   Instances?: InstanceTopology[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -13183,94 +12408,80 @@ export interface DescribeInstanceTopologyResult {
  */
 export interface DescribeInstanceTypeOfferingsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *          and provides an error response. If you have the required permissions, the error response is
-   *          <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The location type.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone. When you specify a location
-   *      filter, it must be an Availability Zone for the current Region.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone-id</code> - The AZ ID. When you specify a location filter, it must
-   *      be an AZ ID for the current Region.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>outpost</code> - The Outpost ARN. When you specify a location filter, it must be an
-   *      Outpost ARN for the current Region.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>region</code> - The current Region. If you specify a location filter, it must match
-   *      the current Region.</p>
-   *             </li>
-   *          </ul>
+   * The location type.
+   *
+   * - `availability-zone` - The Availability Zone. When you specify a location filter, it must be an Availability Zone for the current
+   *   Region.
+   * - `availability-zone-id` - The AZ ID. When you specify a location filter, it must be an AZ ID for the current Region.
+   * - `outpost` - The Outpost ARN. When you specify a location filter, it must be an Outpost ARN for the current Region.
+   * - `region` - The current Region. If you specify a location filter, it must match the current Region.
+   *
    * @public
    */
   LocationType?: LocationType | undefined;
 
   /**
-   * <p>One or more filters. Filter names and values are case-sensitive.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type. For a list of possible values, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Instance.html">Instance</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>location</code> - The location. For a list of possible identifiers, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html">Regions and Zones</a>.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters. Filter names and values are case-sensitive.
+   *
+   * - `instance-type` - The instance type. For a list of possible values, see
+   *   [Instance](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Instance.html).
+   * - `location` - The location. For a list of possible identifiers, see [Regions and
+   *   Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>The instance types offered.</p>
+ * The instance types offered.
+ *
  * @public
  */
 export interface InstanceTypeOffering {
   /**
-   * <p>The instance type. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html">Instance types</a> in the <i>Amazon EC2
-   *     User Guide</i>.</p>
+   * The instance type. For more information, see [Instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+   * in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   InstanceType?: _InstanceType | undefined;
 
   /**
-   * <p>The location type.</p>
+   * The location type.
+   *
    * @public
    */
   LocationType?: LocationType | undefined;
 
   /**
-   * <p>The identifier for the location. This depends on the location type. For example, if the
-   *    location type is <code>region</code>, the location is the Region code (for example,
-   *     <code>us-east-2</code>.)</p>
+   * The identifier for the location. This depends on the location type. For example, if the location type is `region`, the location is the
+   * Region code (for example, `us-east-2`.)
+   *
    * @public
    */
   Location?: string | undefined;
@@ -13281,14 +12492,15 @@ export interface InstanceTypeOffering {
  */
 export interface DescribeInstanceTypeOfferingsResult {
   /**
-   * <p>The instance types offered in the location.</p>
+   * The instance types offered in the location.
+   *
    * @public
    */
   InstanceTypeOfferings?: InstanceTypeOffering[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -13299,1423 +12511,1375 @@ export interface DescribeInstanceTypeOfferingsResult {
  */
 export interface DescribeInstanceTypesRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *          and provides an error response. If you have the required permissions, the error response is
-   *          <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The instance types.</p>
+   * The instance types.
+   *
    * @public
    */
   InstanceTypes?: _InstanceType[] | undefined;
 
   /**
-   * <p>One or more filters. Filter names and values are case-sensitive.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>auto-recovery-supported</code> - Indicates whether Amazon CloudWatch action
-   *      based recovery is supported  (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>bare-metal</code> - Indicates whether it is a bare metal instance type
-   *       (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>burstable-performance-supported</code> - Indicates whether the instance type is a
-   *      burstable performance T instance type  (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>current-generation</code> - Indicates whether this instance type is the latest
-   *      generation instance type of an instance family  (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dedicated-hosts-supported</code> - Indicates whether the instance type supports
-   *      Dedicated Hosts.  (<code>true</code> | <code>false</code>)</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.attachment-limit-type</code> - The type of Amazon EBS volume attachment limit
-   *      (<code>shared</code> | <code>dedicated</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.maximum-ebs-attachments</code> - The maximum number of Amazon EBS volumes that
-   *      can be attached to the instance type.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.ebs-optimized-info.baseline-bandwidth-in-mbps</code> - The baseline
-   *      bandwidth performance for an EBS-optimized instance type, in Mbps.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.ebs-optimized-info.baseline-iops</code> - The baseline input/output storage
-   *      operations per second for an EBS-optimized instance type.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.ebs-optimized-info.baseline-throughput-in-mbps</code> - The baseline
-   *      throughput performance for an EBS-optimized instance type, in MB/s.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.ebs-optimized-info.maximum-bandwidth-in-mbps</code> - The maximum bandwidth
-   *      performance for an EBS-optimized instance type, in Mbps.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.ebs-optimized-info.maximum-iops</code> - The maximum input/output storage
-   *      operations per second for an EBS-optimized instance type.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.ebs-optimized-info.maximum-throughput-in-mbps</code> - The maximum
-   *      throughput performance for an EBS-optimized instance type, in MB/s.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.ebs-optimized-support</code> - Indicates whether the instance type is
-   *      EBS-optimized (<code>supported</code> | <code>unsupported</code> |
-   *      <code>default</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.encryption-support</code> - Indicates whether EBS encryption is supported
-   *       (<code>supported</code> | <code>unsupported</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-info.nvme-support</code> - Indicates whether non-volatile memory express (NVMe)
-   *      is supported for EBS volumes (<code>required</code> | <code>supported</code> |
-   *       <code>unsupported</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>free-tier-eligible</code> - A Boolean that indicates whether this instance type can
-   *      be used under the Amazon Web Services Free Tier  (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>hibernation-supported</code> - Indicates whether On-Demand hibernation is supported
-   *       (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>hypervisor</code> - The hypervisor (<code>nitro</code> | <code>xen</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-storage-info.disk.count</code> - The number of local disks.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-storage-info.disk.size-in-gb</code> - The storage size of each instance
-   *      storage disk, in GB.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-storage-info.disk.type</code> - The storage technology for the local
-   *      instance storage disks (<code>hdd</code> | <code>ssd</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-storage-info.encryption-support</code> - Indicates whether data is
-   *      encrypted at rest (<code>required</code> | <code>supported</code> |
-   *      <code>unsupported</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-storage-info.nvme-support</code> - Indicates whether non-volatile memory
-   *      express (NVMe) is supported for instance store (<code>required</code> | <code>supported</code>
-   *      | <code>unsupported</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-storage-info.total-size-in-gb</code> - The total amount of storage
-   *      available from all local instance storage, in GB.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-storage-supported</code> - Indicates whether the instance type has local
-   *      instance storage  (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type (for example <code>c5.2xlarge</code> or
-   *      c5*).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>memory-info.size-in-mib</code> - The memory size.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.bandwidth-weightings</code> - For instances that support bandwidth
-   *      weighting to boost performance (<code>default</code>, <code>vpc-1</code>,
-   *      <code>ebs-1</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.efa-info.maximum-efa-interfaces</code> - The maximum number of Elastic
-   *      Fabric Adapters (EFAs) per instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.efa-supported</code> - Indicates whether the instance type supports
-   *      Elastic Fabric Adapter (EFA)  (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.ena-support</code> - Indicates whether Elastic Network Adapter (ENA) is
-   *      supported or required (<code>required</code> | <code>supported</code> |
-   *       <code>unsupported</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.flexible-ena-queues-support</code> - Indicates whether an instance supports
-   *      flexible ENA queues (<code>supported</code> | <code>unsupported</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.encryption-in-transit-supported</code> - Indicates whether the instance
-   *      type automatically encrypts in-transit traffic between instances  (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.ipv4-addresses-per-interface</code> - The maximum number of private
-   *      IPv4 addresses per network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.ipv6-addresses-per-interface</code> - The maximum number of private
-   *      IPv6 addresses per network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.ipv6-supported</code> - Indicates whether the instance type supports
-   *      IPv6  (<code>true</code> | <code>false</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.maximum-network-cards</code> - The maximum number of network cards per
-   *      instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.maximum-network-interfaces</code> - The maximum number of network
-   *      interfaces per instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-info.network-performance</code> - The network performance (for example, "25
-   *      Gigabit").</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>nitro-enclaves-support</code> - Indicates whether Nitro Enclaves is supported
-   *       (<code>supported</code> | <code>unsupported</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>nitro-tpm-support</code> - Indicates whether NitroTPM is supported
-   *       (<code>supported</code> | <code>unsupported</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>nitro-tpm-info.supported-versions</code> - The supported NitroTPM version
-   *       (<code>2.0</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>processor-info.supported-architecture</code> - The CPU architecture
-   *       (<code>arm64</code> | <code>i386</code> | <code>x86_64</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>processor-info.sustained-clock-speed-in-ghz</code> - The CPU clock speed, in
-   *      GHz.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>processor-info.supported-features</code> - The supported CPU features
-   *       (<code>amd-sev-snp</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>reboot-migration-support</code> - Indicates whether enabling reboot migration is
-   *      supported (<code>supported</code> | <code>unsupported</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>supported-boot-mode</code> - The boot mode (<code>legacy-bios</code> |
-   *       <code>uefi</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>supported-root-device-type</code> - The root device type (<code>ebs</code> |
-   *       <code>instance-store</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>supported-usage-class</code> - The usage class (<code>on-demand</code> |
-   *       <code>spot</code> | <code>capacity-block</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>supported-virtualization-type</code> - The virtualization type (<code>hvm</code> |
-   *       <code>paravirtual</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vcpu-info.default-cores</code> - The default number of cores for the instance
-   *      type.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vcpu-info.default-threads-per-core</code> - The default number of threads per core
-   *      for the instance type.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vcpu-info.default-vcpus</code> - The default number of vCPUs for the instance
-   *      type.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vcpu-info.valid-cores</code> - The number of cores that can be configured for the
-   *      instance type.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vcpu-info.valid-threads-per-core</code> - The number of threads per core that can be
-   *      configured for the instance type. For example, "1" or "1,2".</p>
-   *             </li>
-   *          </ul>
+   * One or more filters. Filter names and values are case-sensitive.
+   *
+   * - `auto-recovery-supported` - Indicates whether Amazon CloudWatch action based recovery is supported (`true` | `false`).
+   * - `bare-metal` - Indicates whether it is a bare metal instance type (`true` | `false`).
+   * - `burstable-performance-supported` - Indicates whether the instance type is a burstable performance T instance type (`true` |
+   *   `false`).
+   * - `current-generation` - Indicates whether this instance type is the latest generation instance type of an instance family (`true` |
+   *   `false`).
+   * - `dedicated-hosts-supported` - Indicates whether the instance type supports Dedicated Hosts. (`true` | `false`)
+   * - `ebs-info.attachment-limit-type` - The type of Amazon EBS volume attachment limit (`shared` | `dedicated`).
+   * - `ebs-info.maximum-ebs-attachments` - The maximum number of Amazon EBS volumes that can be attached to the instance type.
+   * - `ebs-info.ebs-optimized-info.baseline-bandwidth-in-mbps` - The baseline bandwidth performance for an EBS-optimized instance type, in
+   *   Mbps.
+   * - `ebs-info.ebs-optimized-info.baseline-iops` - The baseline input/output storage operations per second for an EBS-optimized instance
+   *   type.
+   * - `ebs-info.ebs-optimized-info.baseline-throughput-in-mbps` - The baseline throughput performance for an EBS-optimized instance type,
+   *   in MB/s.
+   * - `ebs-info.ebs-optimized-info.maximum-bandwidth-in-mbps` - The maximum bandwidth performance for an EBS-optimized instance type, in
+   *   Mbps.
+   * - `ebs-info.ebs-optimized-info.maximum-iops` - The maximum input/output storage operations per second for an EBS-optimized instance
+   *   type.
+   * - `ebs-info.ebs-optimized-info.maximum-throughput-in-mbps` - The maximum throughput performance for an EBS-optimized instance type, in
+   *   MB/s.
+   * - `ebs-info.ebs-optimized-support` - Indicates whether the instance type is EBS-optimized (`supported` | `unsupported` | `default`).
+   * - `ebs-info.encryption-support` - Indicates whether EBS encryption is supported (`supported` | `unsupported`).
+   * - `ebs-info.nvme-support` - Indicates whether non-volatile memory express (NVMe) is supported for EBS volumes (`required` |
+   *   `supported` | `unsupported`).
+   * - `free-tier-eligible` - A Boolean that indicates whether this instance type can be used under the Amazon Web Services Free Tier
+   *   (`true` | `false`).
+   * - `hibernation-supported` - Indicates whether On-Demand hibernation is supported (`true` | `false`).
+   * - `hypervisor` - The hypervisor (`nitro` | `xen`).
+   * - `instance-storage-info.disk.count` - The number of local disks.
+   * - `instance-storage-info.disk.size-in-gb` - The storage size of each instance storage disk, in GB.
+   * - `instance-storage-info.disk.type` - The storage technology for the local instance storage disks (`hdd` | `ssd`).
+   * - `instance-storage-info.encryption-support` - Indicates whether data is encrypted at rest (`required` | `supported` | `unsupported`).
+   * - `instance-storage-info.nvme-support` - Indicates whether non-volatile memory express (NVMe) is supported for instance store
+   *   (`required` | `supported` | `unsupported`).
+   * - `instance-storage-info.total-size-in-gb` - The total amount of storage available from all local instance storage, in GB.
+   * - `instance-storage-supported` - Indicates whether the instance type has local instance storage (`true` | `false`).
+   * - `instance-type` - The instance type (for example `c5.2xlarge` or c5*).
+   * - `memory-info.size-in-mib` - The memory size.
+   * - `network-info.bandwidth-weightings` - For instances that support bandwidth weighting to boost performance (`default`, `vpc-1`,
+   *   `ebs-1`).
+   * - `network-info.efa-info.maximum-efa-interfaces` - The maximum number of Elastic Fabric Adapters (EFAs) per instance.
+   * - `network-info.efa-supported` - Indicates whether the instance type supports Elastic Fabric Adapter (EFA) (`true` | `false`).
+   * - `network-info.ena-support` - Indicates whether Elastic Network Adapter (ENA) is supported or required (`required` | `supported` |
+   *   `unsupported`).
+   * - `network-info.flexible-ena-queues-support` - Indicates whether an instance supports flexible ENA queues (`supported` |
+   *   `unsupported`).
+   * - `network-info.encryption-in-transit-supported` - Indicates whether the instance type automatically encrypts in-transit traffic
+   *   between instances (`true` | `false`).
+   * - `network-info.ipv4-addresses-per-interface` - The maximum number of private IPv4 addresses per network interface.
+   * - `network-info.ipv6-addresses-per-interface` - The maximum number of private IPv6 addresses per network interface.
+   * - `network-info.ipv6-supported` - Indicates whether the instance type supports IPv6 (`true` | `false`).
+   * - `network-info.maximum-network-cards` - The maximum number of network cards per instance.
+   * - `network-info.maximum-network-interfaces` - The maximum number of network interfaces per instance.
+   * - `network-info.network-performance` - The network performance (for example, "25 Gigabit").
+   * - `nitro-enclaves-support` - Indicates whether Nitro Enclaves is supported (`supported` | `unsupported`).
+   * - `nitro-tpm-support` - Indicates whether NitroTPM is supported (`supported` | `unsupported`).
+   * - `nitro-tpm-info.supported-versions` - The supported NitroTPM version (`2.0`).
+   * - `processor-info.supported-architecture` - The CPU architecture (`arm64` | `i386` | `x86_64`).
+   * - `processor-info.sustained-clock-speed-in-ghz` - The CPU clock speed, in GHz.
+   * - `processor-info.supported-features` - The supported CPU features (`amd-sev-snp`).
+   * - `reboot-migration-support` - Indicates whether enabling reboot migration is supported (`supported` | `unsupported`).
+   * - `supported-boot-mode` - The boot mode (`legacy-bios` | `uefi`).
+   * - `supported-root-device-type` - The root device type (`ebs` | `instance-store`).
+   * - `supported-usage-class` - The usage class (`on-demand` | `spot` | `capacity-block`).
+   * - `supported-virtualization-type` - The virtualization type (`hvm` | `paravirtual`).
+   * - `vcpu-info.default-cores` - The default number of cores for the instance type.
+   * - `vcpu-info.default-threads-per-core` - The default number of threads per core for the instance type.
+   * - `vcpu-info.default-vcpus` - The default number of vCPUs for the instance type.
+   * - `vcpu-info.valid-cores` - The number of cores that can be configured for the instance type.
+   * - `vcpu-info.valid-threads-per-core` - The number of threads per core that can be configured for the instance type. For example, "1" or
+   *   "1,2".
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>If <code>true</code>, the response includes instance types that are not supported
-   *    in the current Region, in addition to the supported types. Default: <code>false</code>.</p>
+   * If `true`, the response includes instance types that are not supported in the current Region, in addition to the supported types.
+   * Default: `false`.
+   *
    * @public
    */
   IncludeUnsupportedInRegion?: boolean | undefined;
 }
 
 /**
- * <p>Describes the performance characteristics of an EBS card on the instance type.</p>
+ * Describes the performance characteristics of an EBS card on the instance type.
+ *
  * @public
  */
 export interface EbsCardInfo {
   /**
-   * <p>The index of the EBS card.</p>
+   * The index of the EBS card.
+   *
    * @public
    */
   EbsCardIndex?: number | undefined;
 
   /**
-   * <p>The baseline bandwidth performance for the EBS card, in Mbps.</p>
+   * The baseline bandwidth performance for the EBS card, in Mbps.
+   *
    * @public
    */
   BaselineBandwidthInMbps?: number | undefined;
 
   /**
-   * <p>The baseline throughput performance for the EBS card, in MBps.</p>
+   * The baseline throughput performance for the EBS card, in MBps.
+   *
    * @public
    */
   BaselineThroughputInMBps?: number | undefined;
 
   /**
-   * <p>The baseline IOPS performance for the EBS card.</p>
+   * The baseline IOPS performance for the EBS card.
+   *
    * @public
    */
   BaselineIops?: number | undefined;
 
   /**
-   * <p>The maximum bandwidth performance for the EBS card, in Mbps.</p>
+   * The maximum bandwidth performance for the EBS card, in Mbps.
+   *
    * @public
    */
   MaximumBandwidthInMbps?: number | undefined;
 
   /**
-   * <p>The maximum throughput performance for the EBS card, in MBps.</p>
+   * The maximum throughput performance for the EBS card, in MBps.
+   *
    * @public
    */
   MaximumThroughputInMBps?: number | undefined;
 
   /**
-   * <p>The maximum IOPS performance for the EBS card.</p>
+   * The maximum IOPS performance for the EBS card.
+   *
    * @public
    */
   MaximumIops?: number | undefined;
 }
 
 /**
- * <p>Describes the optimized EBS performance for supported instance types.</p>
+ * Describes the optimized EBS performance for supported instance types.
+ *
  * @public
  */
 export interface EbsOptimizedInfo {
   /**
-   * <p>The baseline bandwidth performance for an EBS-optimized instance type, in Mbps.</p>
+   * The baseline bandwidth performance for an EBS-optimized instance type, in Mbps.
+   *
    * @public
    */
   BaselineBandwidthInMbps?: number | undefined;
 
   /**
-   * <p>The baseline throughput performance for an EBS-optimized instance type, in MB/s.</p>
+   * The baseline throughput performance for an EBS-optimized instance type, in MB/s.
+   *
    * @public
    */
   BaselineThroughputInMBps?: number | undefined;
 
   /**
-   * <p>The baseline input/output storage operations per seconds for an EBS-optimized instance
-   *    type.</p>
+   * The baseline input/output storage operations per seconds for an EBS-optimized instance type.
+   *
    * @public
    */
   BaselineIops?: number | undefined;
 
   /**
-   * <p>The maximum bandwidth performance for an EBS-optimized instance type, in Mbps.</p>
+   * The maximum bandwidth performance for an EBS-optimized instance type, in Mbps.
+   *
    * @public
    */
   MaximumBandwidthInMbps?: number | undefined;
 
   /**
-   * <p>The maximum throughput performance for an EBS-optimized instance type, in MB/s.</p>
+   * The maximum throughput performance for an EBS-optimized instance type, in MB/s.
+   *
    * @public
    */
   MaximumThroughputInMBps?: number | undefined;
 
   /**
-   * <p>The maximum input/output storage operations per second for an EBS-optimized instance
-   *    type.</p>
+   * The maximum input/output storage operations per second for an EBS-optimized instance type.
+   *
    * @public
    */
   MaximumIops?: number | undefined;
 }
 
 /**
- * <p>Describes the Amazon EBS features supported by the instance type.</p>
+ * Describes the Amazon EBS features supported by the instance type.
+ *
  * @public
  */
 export interface EbsInfo {
   /**
-   * <p>Indicates whether the instance type is Amazon EBS-optimized. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html">Amazon EBS-optimized
-   *     instances</a> in <i>Amazon EC2 User Guide</i>.</p>
+   * Indicates whether the instance type is Amazon EBS-optimized. For more information, see [Amazon EBS-optimized
+   * instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) in *Amazon EC2 User Guide*.
+   *
    * @public
    */
   EbsOptimizedSupport?: EbsOptimizedSupport | undefined;
 
   /**
-   * <p>Indicates whether Amazon EBS encryption is supported.</p>
+   * Indicates whether Amazon EBS encryption is supported.
+   *
    * @public
    */
   EncryptionSupport?: EbsEncryptionSupport | undefined;
 
   /**
-   * <p>Describes the optimized EBS performance for the instance type.</p>
+   * Describes the optimized EBS performance for the instance type.
+   *
    * @public
    */
   EbsOptimizedInfo?: EbsOptimizedInfo | undefined;
 
   /**
-   * <p>Indicates whether non-volatile memory express (NVMe) is supported.</p>
+   * Indicates whether non-volatile memory express (NVMe) is supported.
+   *
    * @public
    */
   NvmeSupport?: EbsNvmeSupport | undefined;
 
   /**
-   * <p>Indicates the maximum number of Amazon EBS volumes that can be attached to
-   *    the instance type. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html">Amazon EBS volume limits for
-   *     Amazon EC2 instances</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * Indicates the maximum number of Amazon EBS volumes that can be attached to the instance type. For more information, see [Amazon EBS
+   * volume limits for Amazon EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html) in the *Amazon EC2 User
+   * Guide*.
+   *
    * @public
    */
   MaximumEbsAttachments?: number | undefined;
 
   /**
-   * <p>Indicates whether the instance type features a shared or dedicated Amazon EBS
-   *    volume attachment limit. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html">Amazon EBS volume limits for
-   *     Amazon EC2 instances</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * Indicates whether the instance type features a shared or dedicated Amazon EBS volume attachment limit. For more information, see
+   * [Amazon EBS volume limits for Amazon EC2 instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html) in
+   * the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   AttachmentLimitType?: AttachmentLimitType | undefined;
 
   /**
-   * <p>Indicates the number of EBS cards supported by the instance type.</p>
+   * Indicates the number of EBS cards supported by the instance type.
+   *
    * @public
    */
   MaximumEbsCards?: number | undefined;
 
   /**
-   * <p>Describes the EBS cards available for the instance type.</p>
+   * Describes the EBS cards available for the instance type.
+   *
    * @public
    */
   EbsCards?: EbsCardInfo[] | undefined;
 }
 
 /**
- * <p>Describes the memory for the FPGA accelerator for the instance type.</p>
+ * Describes the memory for the FPGA accelerator for the instance type.
+ *
  * @public
  */
 export interface FpgaDeviceMemoryInfo {
   /**
-   * <p>The size of the memory available to the FPGA accelerator, in MiB.</p>
+   * The size of the memory available to the FPGA accelerator, in MiB.
+   *
    * @public
    */
   SizeInMiB?: number | undefined;
 }
 
 /**
- * <p>Describes the FPGA accelerator for the instance type.</p>
+ * Describes the FPGA accelerator for the instance type.
+ *
  * @public
  */
 export interface FpgaDeviceInfo {
   /**
-   * <p>The name of the FPGA accelerator.</p>
+   * The name of the FPGA accelerator.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The manufacturer of the FPGA accelerator.</p>
+   * The manufacturer of the FPGA accelerator.
+   *
    * @public
    */
   Manufacturer?: string | undefined;
 
   /**
-   * <p>The count of FPGA accelerators for the instance type.</p>
+   * The count of FPGA accelerators for the instance type.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>Describes the memory for the FPGA accelerator for the instance type.</p>
+   * Describes the memory for the FPGA accelerator for the instance type.
+   *
    * @public
    */
   MemoryInfo?: FpgaDeviceMemoryInfo | undefined;
 }
 
 /**
- * <p>Describes the FPGAs for the instance type.</p>
+ * Describes the FPGAs for the instance type.
+ *
  * @public
  */
 export interface FpgaInfo {
   /**
-   * <p>Describes the FPGAs for the instance type.</p>
+   * Describes the FPGAs for the instance type.
+   *
    * @public
    */
   Fpgas?: FpgaDeviceInfo[] | undefined;
 
   /**
-   * <p>The total memory of all FPGA accelerators for the instance type.</p>
+   * The total memory of all FPGA accelerators for the instance type.
+   *
    * @public
    */
   TotalFpgaMemoryInMiB?: number | undefined;
 }
 
 /**
- * <p>Describes the memory available to the GPU accelerator.</p>
+ * Describes the memory available to the GPU accelerator.
+ *
  * @public
  */
 export interface GpuDeviceMemoryInfo {
   /**
-   * <p>The size of the memory available to the GPU accelerator, in MiB.</p>
+   * The size of the memory available to the GPU accelerator, in MiB.
+   *
    * @public
    */
   SizeInMiB?: number | undefined;
 }
 
 /**
- * <p>Describes the GPU accelerators for the instance type.</p>
+ * Describes the GPU accelerators for the instance type.
+ *
  * @public
  */
 export interface GpuDeviceInfo {
   /**
-   * <p>The name of the GPU accelerator.</p>
+   * The name of the GPU accelerator.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The manufacturer of the GPU accelerator.</p>
+   * The manufacturer of the GPU accelerator.
+   *
    * @public
    */
   Manufacturer?: string | undefined;
 
   /**
-   * <p>The number of GPUs for the instance type.</p>
+   * The number of GPUs for the instance type.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>Total number of GPU devices of this type.</p>
+   * Total number of GPU devices of this type.
+   *
    * @public
    */
   LogicalGpuCount?: number | undefined;
 
   /**
-   * <p>The size of each GPU as a fraction of a full GPU, between 0 (excluded) and 1 (included).</p>
+   * The size of each GPU as a fraction of a full GPU, between 0 (excluded) and 1 (included).
+   *
    * @public
    */
   GpuPartitionSize?: number | undefined;
 
   /**
-   * <p>A list of workload types this GPU supports.</p>
+   * A list of workload types this GPU supports.
+   *
    * @public
    */
   Workloads?: string[] | undefined;
 
   /**
-   * <p>Describes the memory available to the GPU accelerator.</p>
+   * Describes the memory available to the GPU accelerator.
+   *
    * @public
    */
   MemoryInfo?: GpuDeviceMemoryInfo | undefined;
 }
 
 /**
- * <p>Describes the GPU accelerators for the instance type.</p>
+ * Describes the GPU accelerators for the instance type.
+ *
  * @public
  */
 export interface GpuInfo {
   /**
-   * <p>Describes the GPU accelerators for the instance type.</p>
+   * Describes the GPU accelerators for the instance type.
+   *
    * @public
    */
   Gpus?: GpuDeviceInfo[] | undefined;
 
   /**
-   * <p>The total size of the memory for the GPU accelerators for the instance type, in MiB.</p>
+   * The total size of the memory for the GPU accelerators for the instance type, in MiB.
+   *
    * @public
    */
   TotalGpuMemoryInMiB?: number | undefined;
 }
 
 /**
- * <note>
- *             <p>Amazon Elastic Inference is no longer available.</p>
- *          </note>
- *          <p>Describes the memory available to the inference accelerator.</p>
+ * > **Note:** Amazon Elastic Inference is no longer available.
+ *
+ * Describes the memory available to the inference accelerator.
+ *
  * @public
  */
 export interface InferenceDeviceMemoryInfo {
   /**
-   * <p>The size of the memory available to the inference accelerator, in MiB.</p>
+   * The size of the memory available to the inference accelerator, in MiB.
+   *
    * @public
    */
   SizeInMiB?: number | undefined;
 }
 
 /**
- * <note>
- *             <p>Amazon Elastic Inference is no longer available.</p>
- *          </note>
- *          <p>Describes the Inference accelerators for the instance type.</p>
+ * > **Note:** Amazon Elastic Inference is no longer available.
+ *
+ * Describes the Inference accelerators for the instance type.
+ *
  * @public
  */
 export interface InferenceDeviceInfo {
   /**
-   * <p>The number of Inference accelerators for the instance type.</p>
+   * The number of Inference accelerators for the instance type.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>The name of the Inference accelerator.</p>
+   * The name of the Inference accelerator.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The manufacturer of the Inference accelerator.</p>
+   * The manufacturer of the Inference accelerator.
+   *
    * @public
    */
   Manufacturer?: string | undefined;
 
   /**
-   * <p>Describes the memory available to the inference accelerator.</p>
+   * Describes the memory available to the inference accelerator.
+   *
    * @public
    */
   MemoryInfo?: InferenceDeviceMemoryInfo | undefined;
 }
 
 /**
- * <note>
- *             <p>Amazon Elastic Inference is no longer available.</p>
- *          </note>
- *          <p>Describes the Inference accelerators for the instance type.</p>
+ * > **Note:** Amazon Elastic Inference is no longer available.
+ *
+ * Describes the Inference accelerators for the instance type.
+ *
  * @public
  */
 export interface InferenceAcceleratorInfo {
   /**
-   * <p>Describes the Inference accelerators for the instance type.</p>
+   * Describes the Inference accelerators for the instance type.
+   *
    * @public
    */
   Accelerators?: InferenceDeviceInfo[] | undefined;
 
   /**
-   * <p>The total size of the memory for the inference accelerators for the instance type, in
-   *    MiB.</p>
+   * The total size of the memory for the inference accelerators for the instance type, in MiB.
+   *
    * @public
    */
   TotalInferenceMemoryInMiB?: number | undefined;
 }
 
 /**
- * <p>Describes a disk.</p>
+ * Describes a disk.
+ *
  * @public
  */
 export interface DiskInfo {
   /**
-   * <p>The size of the disk in GB.</p>
+   * The size of the disk in GB.
+   *
    * @public
    */
   SizeInGB?: number | undefined;
 
   /**
-   * <p>The number of disks with this configuration.</p>
+   * The number of disks with this configuration.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>The type of disk.</p>
+   * The type of disk.
+   *
    * @public
    */
   Type?: DiskType | undefined;
 }
 
 /**
- * <p>Describes the instance store features that are supported by the instance type.</p>
+ * Describes the instance store features that are supported by the instance type.
+ *
  * @public
  */
 export interface InstanceStorageInfo {
   /**
-   * <p>The total size of the disks, in GB.</p>
+   * The total size of the disks, in GB.
+   *
    * @public
    */
   TotalSizeInGB?: number | undefined;
 
   /**
-   * <p>Describes the disks that are available for the instance type.</p>
+   * Describes the disks that are available for the instance type.
+   *
    * @public
    */
   Disks?: DiskInfo[] | undefined;
 
   /**
-   * <p>Indicates whether non-volatile memory express (NVMe) is supported.</p>
+   * Indicates whether non-volatile memory express (NVMe) is supported.
+   *
    * @public
    */
   NvmeSupport?: EphemeralNvmeSupport | undefined;
 
   /**
-   * <p>Indicates whether data is encrypted at rest.</p>
+   * Indicates whether data is encrypted at rest.
+   *
    * @public
    */
   EncryptionSupport?: InstanceStorageEncryptionSupport | undefined;
 }
 
 /**
- * <p>Describes the memory available to the media accelerator.</p>
+ * Describes the memory available to the media accelerator.
+ *
  * @public
  */
 export interface MediaDeviceMemoryInfo {
   /**
-   * <p>The size of the memory available to each media accelerator, in MiB.</p>
+   * The size of the memory available to each media accelerator, in MiB.
+   *
    * @public
    */
   SizeInMiB?: number | undefined;
 }
 
 /**
- * <p>Describes the media accelerators for the instance type.</p>
+ * Describes the media accelerators for the instance type.
+ *
  * @public
  */
 export interface MediaDeviceInfo {
   /**
-   * <p>The number of media accelerators for the instance type.</p>
+   * The number of media accelerators for the instance type.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>The name of the media accelerator.</p>
+   * The name of the media accelerator.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The manufacturer of the media accelerator.</p>
+   * The manufacturer of the media accelerator.
+   *
    * @public
    */
   Manufacturer?: string | undefined;
 
   /**
-   * <p>Describes the memory available to the media accelerator.</p>
+   * Describes the memory available to the media accelerator.
+   *
    * @public
    */
   MemoryInfo?: MediaDeviceMemoryInfo | undefined;
 }
 
 /**
- * <p>Describes the media accelerators for the instance type.</p>
+ * Describes the media accelerators for the instance type.
+ *
  * @public
  */
 export interface MediaAcceleratorInfo {
   /**
-   * <p>Describes the media accelerators for the instance type.</p>
+   * Describes the media accelerators for the instance type.
+   *
    * @public
    */
   Accelerators?: MediaDeviceInfo[] | undefined;
 
   /**
-   * <p>The total size of the memory for the media accelerators for the instance type, in
-   *    MiB.</p>
+   * The total size of the memory for the media accelerators for the instance type, in MiB.
+   *
    * @public
    */
   TotalMediaMemoryInMiB?: number | undefined;
 }
 
 /**
- * <p>Describes the memory for the instance type.</p>
+ * Describes the memory for the instance type.
+ *
  * @public
  */
 export interface MemoryInfo {
   /**
-   * <p>The size of the memory, in MiB.</p>
+   * The size of the memory, in MiB.
+   *
    * @public
    */
   SizeInMiB?: number | undefined;
 }
 
 /**
- * <p>Indicates default conntrack information for the instance type. For more
- *   information, see
- *   <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts"> Connection tracking timeouts
- *   </a> in the Amazon EC2 User Guide.
- *  </p>
+ * Indicates default conntrack information for the instance type. For more information, see [Connection tracking
+ * timeouts](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html#connection-tracking-timeouts) in
+ * the Amazon EC2 User Guide.
+ *
  * @public
  */
 export interface DefaultConnectionTrackingConfiguration {
   /**
-   * <p>Default timeout (in seconds) for idle TCP connections in an established state.</p>
+   * Default timeout (in seconds) for idle TCP connections in an established state.
+   *
    * @public
    */
   DefaultTcpEstablishedTimeout?: number | undefined;
 
   /**
-   * <p>Default timeout (in seconds) for idle UDP flows that have seen traffic only in a single direction or a single request-response transaction.</p>
+   * Default timeout (in seconds) for idle UDP flows that have seen traffic only in a single direction or a single request-response
+   * transaction.
+   *
    * @public
    */
   DefaultUdpTimeout?: number | undefined;
 
   /**
-   * <p>Default timeout (in seconds) for idle UDP flows classified as streams which have seen more than one request-response transaction.</p>
+   * Default timeout (in seconds) for idle UDP flows classified as streams which have seen more than one request-response transaction.
+   *
    * @public
    */
   DefaultUdpStreamTimeout?: number | undefined;
 }
 
 /**
- * <p>Describes the Elastic Fabric Adapters for the instance type.</p>
+ * Describes the Elastic Fabric Adapters for the instance type.
+ *
  * @public
  */
 export interface EfaInfo {
   /**
-   * <p>The maximum number of Elastic Fabric Adapters for the instance type.</p>
+   * The maximum number of Elastic Fabric Adapters for the instance type.
+   *
    * @public
    */
   MaximumEfaInterfaces?: number | undefined;
 }
 
 /**
- * <p>Describes the network card support of the instance type.</p>
+ * Describes the network card support of the instance type.
+ *
  * @public
  */
 export interface NetworkCardInfo {
   /**
-   * <p>The index of the network card.</p>
+   * The index of the network card.
+   *
    * @public
    */
   NetworkCardIndex?: number | undefined;
 
   /**
-   * <p>The network performance of the network card.</p>
+   * The network performance of the network card.
+   *
    * @public
    */
   NetworkPerformance?: string | undefined;
 
   /**
-   * <p>The maximum number of network interfaces for the network card.</p>
+   * The maximum number of network interfaces for the network card.
+   *
    * @public
    */
   MaximumNetworkInterfaces?: number | undefined;
 
   /**
-   * <p>The number of additional network interfaces that can be attached to an instance when using
-   *    flexible Elastic Network Adapter (ENA) queues. This number is in addition to the base number
-   *    specified by <code>maximumNetworkInterfaces</code>.</p>
+   * The number of additional network interfaces that can be attached to an instance when using flexible Elastic Network Adapter (ENA)
+   * queues. This number is in addition to the base number specified by `maximumNetworkInterfaces`.
+   *
    * @public
    */
   AdditionalFlexibleNetworkInterfaces?: number | undefined;
 
   /**
-   * <p>The baseline network performance of the network card, in Gbps.</p>
+   * The baseline network performance of the network card, in Gbps.
+   *
    * @public
    */
   BaselineBandwidthInGbps?: number | undefined;
 
   /**
-   * <p>The peak (burst) network performance of the network card, in Gbps.</p>
+   * The peak (burst) network performance of the network card, in Gbps.
+   *
    * @public
    */
   PeakBandwidthInGbps?: number | undefined;
 
   /**
-   * <p>The default number of the ENA queues for each interface.</p>
+   * The default number of the ENA queues for each interface.
+   *
    * @public
    */
   DefaultEnaQueueCountPerInterface?: number | undefined;
 
   /**
-   * <p>The maximum number of the ENA queues.</p>
+   * The maximum number of the ENA queues.
+   *
    * @public
    */
   MaximumEnaQueueCount?: number | undefined;
 
   /**
-   * <p>The maximum number of the ENA queues for each interface.</p>
+   * The maximum number of the ENA queues for each interface.
+   *
    * @public
    */
   MaximumEnaQueueCountPerInterface?: number | undefined;
 
   /**
-   * <p>The supported interface types for the network card.</p>
+   * The supported interface types for the network card.
+   *
    * @public
    */
   InterfaceTypes?: NetworkCardInterfaceType[] | undefined;
 }
 
 /**
- * <p>Describes the networking features of the instance type.</p>
+ * Describes the networking features of the instance type.
+ *
  * @public
  */
 export interface NetworkInfo {
   /**
-   * <p>The network performance.</p>
+   * The network performance.
+   *
    * @public
    */
   NetworkPerformance?: string | undefined;
 
   /**
-   * <p>The maximum number of network interfaces for the instance type.</p>
+   * The maximum number of network interfaces for the instance type.
+   *
    * @public
    */
   MaximumNetworkInterfaces?: number | undefined;
 
   /**
-   * <p>The maximum number of physical network cards that can be allocated to the instance.</p>
+   * The maximum number of physical network cards that can be allocated to the instance.
+   *
    * @public
    */
   MaximumNetworkCards?: number | undefined;
 
   /**
-   * <p>The index of the default network card, starting at 0.</p>
+   * The index of the default network card, starting at 0.
+   *
    * @public
    */
   DefaultNetworkCardIndex?: number | undefined;
 
   /**
-   * <p>Describes the network cards for the instance type.</p>
+   * Describes the network cards for the instance type.
+   *
    * @public
    */
   NetworkCards?: NetworkCardInfo[] | undefined;
 
   /**
-   * <p>The maximum number of IPv4 addresses per network interface.</p>
+   * The maximum number of IPv4 addresses per network interface.
+   *
    * @public
    */
   Ipv4AddressesPerInterface?: number | undefined;
 
   /**
-   * <p>The maximum number of IPv6 addresses per network interface.</p>
+   * The maximum number of IPv6 addresses per network interface.
+   *
    * @public
    */
   Ipv6AddressesPerInterface?: number | undefined;
 
   /**
-   * <p>Indicates whether IPv6 is supported.</p>
+   * Indicates whether IPv6 is supported.
+   *
    * @public
    */
   Ipv6Supported?: boolean | undefined;
 
   /**
-   * <p>Indicates whether Elastic Network Adapter (ENA) is supported.</p>
+   * Indicates whether Elastic Network Adapter (ENA) is supported.
+   *
    * @public
    */
   EnaSupport?: EnaSupport | undefined;
 
   /**
-   * <p>Indicates whether Elastic Fabric Adapter (EFA) is supported.</p>
+   * Indicates whether Elastic Fabric Adapter (EFA) is supported.
+   *
    * @public
    */
   EfaSupported?: boolean | undefined;
 
   /**
-   * <p>Describes the Elastic Fabric Adapters for the instance type.</p>
+   * Describes the Elastic Fabric Adapters for the instance type.
+   *
    * @public
    */
   EfaInfo?: EfaInfo | undefined;
 
   /**
-   * <p>Indicates whether the instance type automatically encrypts in-transit traffic between
-   *    instances.</p>
+   * Indicates whether the instance type automatically encrypts in-transit traffic between instances.
+   *
    * @public
    */
   EncryptionInTransitSupported?: boolean | undefined;
 
   /**
-   * <p>Indicates whether the instance type supports ENA Express. ENA Express uses Amazon Web Services Scalable Reliable Datagram (SRD) technology to increase the maximum bandwidth used per stream
-   *    and minimize tail latency of network traffic between EC2 instances.</p>
+   * Indicates whether the instance type supports ENA Express. ENA Express uses Amazon Web Services Scalable Reliable Datagram (SRD)
+   * technology to increase the maximum bandwidth used per stream and minimize tail latency of network traffic between EC2 instances.
+   *
    * @public
    */
   EnaSrdSupported?: boolean | undefined;
 
   /**
-   * <p>A list of valid settings for configurable bandwidth weighting for the instance type, if
-   *    supported.</p>
+   * A list of valid settings for configurable bandwidth weighting for the instance type, if supported.
+   *
    * @public
    */
   BandwidthWeightings?: BandwidthWeightingType[] | undefined;
 
   /**
-   * <p>Indicates whether changing the number of ENA queues is supported.</p>
+   * Indicates whether changing the number of ENA queues is supported.
+   *
    * @public
    */
   FlexibleEnaQueuesSupport?: FlexibleEnaQueuesSupport | undefined;
 
   /**
-   * <p>Indicates conntrack information for the instance type</p>
+   * Indicates conntrack information for the instance type
+   *
    * @public
    */
   ConnectionTrackingConfiguration?: DefaultConnectionTrackingConfiguration | undefined;
 
   /**
-   * <p>Indicates whether secondary interface attachments from secondary network are supported.</p>
+   * Indicates whether secondary interface attachments from secondary network are supported.
+   *
    * @public
    */
   SecondaryNetworkSupported?: boolean | undefined;
 
   /**
-   * <p>The maximum number of secondary interfaces for the instance type.</p>
+   * The maximum number of secondary interfaces for the instance type.
+   *
    * @public
    */
   MaximumSecondaryNetworkInterfaces?: number | undefined;
 
   /**
-   * <p>The maximum number of IPv4 addresses per secondary interface.</p>
+   * The maximum number of IPv4 addresses per secondary interface.
+   *
    * @public
    */
   Ipv4AddressesPerSecondaryInterface?: number | undefined;
 }
 
 /**
- * <p>Describes the cores available to the neuron accelerator.</p>
+ * Describes the cores available to the neuron accelerator.
+ *
  * @public
  */
 export interface NeuronDeviceCoreInfo {
   /**
-   * <p>The number of cores available to the neuron accelerator.</p>
+   * The number of cores available to the neuron accelerator.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>The version of the neuron accelerator.</p>
+   * The version of the neuron accelerator.
+   *
    * @public
    */
   Version?: number | undefined;
 }
 
 /**
- * <p>Describes the memory available to the neuron accelerator.</p>
+ * Describes the memory available to the neuron accelerator.
+ *
  * @public
  */
 export interface NeuronDeviceMemoryInfo {
   /**
-   * <p>The size of the memory available to the neuron accelerator, in MiB.</p>
+   * The size of the memory available to the neuron accelerator, in MiB.
+   *
    * @public
    */
   SizeInMiB?: number | undefined;
 }
 
 /**
- * <p>Describes the neuron accelerators for the instance type.</p>
+ * Describes the neuron accelerators for the instance type.
+ *
  * @public
  */
 export interface NeuronDeviceInfo {
   /**
-   * <p>The number of neuron accelerators for the instance type.</p>
+   * The number of neuron accelerators for the instance type.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>The name of the neuron accelerator.</p>
+   * The name of the neuron accelerator.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>Describes the cores available to each neuron accelerator.</p>
+   * Describes the cores available to each neuron accelerator.
+   *
    * @public
    */
   CoreInfo?: NeuronDeviceCoreInfo | undefined;
 
   /**
-   * <p>Describes the memory available to each neuron accelerator.</p>
+   * Describes the memory available to each neuron accelerator.
+   *
    * @public
    */
   MemoryInfo?: NeuronDeviceMemoryInfo | undefined;
 }
 
 /**
- * <p>Describes the neuron accelerators for the instance type.</p>
+ * Describes the neuron accelerators for the instance type.
+ *
  * @public
  */
 export interface NeuronInfo {
   /**
-   * <p>Describes the neuron accelerators for the instance type.</p>
+   * Describes the neuron accelerators for the instance type.
+   *
    * @public
    */
   NeuronDevices?: NeuronDeviceInfo[] | undefined;
 
   /**
-   * <p>The total size of the memory for the neuron accelerators for the instance type, in
-   *    MiB.</p>
+   * The total size of the memory for the neuron accelerators for the instance type, in MiB.
+   *
    * @public
    */
   TotalNeuronDeviceMemoryInMiB?: number | undefined;
 }
 
 /**
- * <p>Describes the supported NitroTPM versions for the instance type.</p>
+ * Describes the supported NitroTPM versions for the instance type.
+ *
  * @public
  */
 export interface NitroTpmInfo {
   /**
-   * <p>Indicates the supported NitroTPM versions.</p>
+   * Indicates the supported NitroTPM versions.
+   *
    * @public
    */
   SupportedVersions?: string[] | undefined;
 }
 
 /**
- * <p>Describes the placement group support of the instance type.</p>
+ * Describes the placement group support of the instance type.
+ *
  * @public
  */
 export interface PlacementGroupInfo {
   /**
-   * <p>The supported placement group types.</p>
+   * The supported placement group types.
+   *
    * @public
    */
   SupportedStrategies?: PlacementGroupStrategy[] | undefined;
 }
 
 /**
- * <p>Describes the processor used by the instance type.</p>
+ * Describes the processor used by the instance type.
+ *
  * @public
  */
 export interface ProcessorInfo {
   /**
-   * <p>The architectures supported by the instance type.</p>
+   * The architectures supported by the instance type.
+   *
    * @public
    */
   SupportedArchitectures?: ArchitectureType[] | undefined;
 
   /**
-   * <p>The speed of the processor, in GHz.</p>
+   * The speed of the processor, in GHz.
+   *
    * @public
    */
   SustainedClockSpeedInGhz?: number | undefined;
 
   /**
-   * <p>Indicates whether the instance type supports AMD SEV-SNP. If the request returns
-   *     <code>amd-sev-snp</code>, AMD SEV-SNP is supported. Otherwise, it is not supported. For more
-   *    information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sev-snp.html"> AMD
-   *     SEV-SNP</a>.</p>
+   * Indicates whether the instance type supports AMD SEV-SNP. If the request returns `amd-sev-snp`, AMD SEV-SNP is supported. Otherwise, it
+   * is not supported. For more information, see [AMD SEV-SNP](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/sev-snp.html).
+   *
    * @public
    */
   SupportedFeatures?: SupportedAdditionalProcessorFeature[] | undefined;
 
   /**
-   * <p>The manufacturer of the processor.</p>
+   * The manufacturer of the processor.
+   *
    * @public
    */
   Manufacturer?: string | undefined;
 }
 
 /**
- * <p>Describes the vCPU configurations for the instance type.</p>
+ * Describes the vCPU configurations for the instance type.
+ *
  * @public
  */
 export interface VCpuInfo {
   /**
-   * <p>The default number of vCPUs for the instance type.</p>
+   * The default number of vCPUs for the instance type.
+   *
    * @public
    */
   DefaultVCpus?: number | undefined;
 
   /**
-   * <p>The default number of cores for the instance type.</p>
+   * The default number of cores for the instance type.
+   *
    * @public
    */
   DefaultCores?: number | undefined;
 
   /**
-   * <p>The default number of threads per core for the instance type.</p>
+   * The default number of threads per core for the instance type.
+   *
    * @public
    */
   DefaultThreadsPerCore?: number | undefined;
 
   /**
-   * <p>The valid number of cores that can be configured for the instance type.</p>
+   * The valid number of cores that can be configured for the instance type.
+   *
    * @public
    */
   ValidCores?: number[] | undefined;
 
   /**
-   * <p>The valid number of threads per core that can be configured for the instance type.</p>
+   * The valid number of threads per core that can be configured for the instance type.
+   *
    * @public
    */
   ValidThreadsPerCore?: number[] | undefined;
 }
 
 /**
- * <p>Describes the instance type.</p>
+ * Describes the instance type.
+ *
  * @public
  */
 export interface InstanceTypeInfo {
   /**
-   * <p>The instance type. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html">Instance types</a> in the <i>Amazon EC2
-   *     User Guide</i>.</p>
+   * The instance type. For more information, see [Instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html)
+   * in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   InstanceType?: _InstanceType | undefined;
 
   /**
-   * <p>Indicates whether the instance type is current generation.</p>
+   * Indicates whether the instance type is current generation.
+   *
    * @public
    */
   CurrentGeneration?: boolean | undefined;
 
   /**
-   * <p>Indicates whether the instance type is eligible for the free tier.</p>
+   * Indicates whether the instance type is eligible for the free tier.
+   *
    * @public
    */
   FreeTierEligible?: boolean | undefined;
 
   /**
-   * <p>Indicates whether the instance type is offered for spot, On-Demand, or Capacity
-   *    Blocks.</p>
+   * Indicates whether the instance type is offered for spot, On-Demand, or Capacity Blocks.
+   *
    * @public
    */
   SupportedUsageClasses?: UsageClassType[] | undefined;
 
   /**
-   * <p>The supported root device types.</p>
+   * The supported root device types.
+   *
    * @public
    */
   SupportedRootDeviceTypes?: RootDeviceType[] | undefined;
 
   /**
-   * <p>The supported virtualization types.</p>
+   * The supported virtualization types.
+   *
    * @public
    */
   SupportedVirtualizationTypes?: VirtualizationType[] | undefined;
 
   /**
-   * <p>Indicates whether the instance is a bare metal instance type.</p>
+   * Indicates whether the instance is a bare metal instance type.
+   *
    * @public
    */
   BareMetal?: boolean | undefined;
 
   /**
-   * <p>The hypervisor for the instance type.</p>
+   * The hypervisor for the instance type.
+   *
    * @public
    */
   Hypervisor?: InstanceTypeHypervisor | undefined;
 
   /**
-   * <p>Describes the processor.</p>
+   * Describes the processor.
+   *
    * @public
    */
   ProcessorInfo?: ProcessorInfo | undefined;
 
   /**
-   * <p>Describes the vCPU configurations for the instance type.</p>
+   * Describes the vCPU configurations for the instance type.
+   *
    * @public
    */
   VCpuInfo?: VCpuInfo | undefined;
 
   /**
-   * <p>Describes the memory for the instance type.</p>
+   * Describes the memory for the instance type.
+   *
    * @public
    */
   MemoryInfo?: MemoryInfo | undefined;
 
   /**
-   * <p>Indicates whether instance storage is supported.</p>
+   * Indicates whether instance storage is supported.
+   *
    * @public
    */
   InstanceStorageSupported?: boolean | undefined;
 
   /**
-   * <p>Describes the instance storage for the instance type.</p>
+   * Describes the instance storage for the instance type.
+   *
    * @public
    */
   InstanceStorageInfo?: InstanceStorageInfo | undefined;
 
   /**
-   * <p>Describes the Amazon EBS settings for the instance type.</p>
+   * Describes the Amazon EBS settings for the instance type.
+   *
    * @public
    */
   EbsInfo?: EbsInfo | undefined;
 
   /**
-   * <p>Describes the network settings for the instance type.</p>
+   * Describes the network settings for the instance type.
+   *
    * @public
    */
   NetworkInfo?: NetworkInfo | undefined;
 
   /**
-   * <p>Describes the GPU accelerator settings for the instance type.</p>
+   * Describes the GPU accelerator settings for the instance type.
+   *
    * @public
    */
   GpuInfo?: GpuInfo | undefined;
 
   /**
-   * <p>Describes the FPGA accelerator settings for the instance type.</p>
+   * Describes the FPGA accelerator settings for the instance type.
+   *
    * @public
    */
   FpgaInfo?: FpgaInfo | undefined;
 
   /**
-   * <p>Describes the placement group settings for the instance type.</p>
+   * Describes the placement group settings for the instance type.
+   *
    * @public
    */
   PlacementGroupInfo?: PlacementGroupInfo | undefined;
 
   /**
-   * <p>Describes the Inference accelerator settings for the instance type.</p>
+   * Describes the Inference accelerator settings for the instance type.
+   *
    * @public
    */
   InferenceAcceleratorInfo?: InferenceAcceleratorInfo | undefined;
 
   /**
-   * <p>Indicates whether On-Demand hibernation is supported.</p>
+   * Indicates whether On-Demand hibernation is supported.
+   *
    * @public
    */
   HibernationSupported?: boolean | undefined;
 
   /**
-   * <p>Indicates whether the instance type is a burstable performance T instance type. For more
-   *    information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html">Burstable performance
-   *     instances</a>.</p>
+   * Indicates whether the instance type is a burstable performance T instance type. For more information, see [Burstable performance
+   * instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html).
+   *
    * @public
    */
   BurstablePerformanceSupported?: boolean | undefined;
 
   /**
-   * <p>Indicates whether Dedicated Hosts are supported on the instance type.</p>
+   * Indicates whether Dedicated Hosts are supported on the instance type.
+   *
    * @public
    */
   DedicatedHostsSupported?: boolean | undefined;
 
   /**
-   * <p>Indicates whether Amazon CloudWatch action based recovery is supported.</p>
+   * Indicates whether Amazon CloudWatch action based recovery is supported.
+   *
    * @public
    */
   AutoRecoverySupported?: boolean | undefined;
 
   /**
-   * <p>The supported boot modes. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html">Boot modes</a> in the <i>Amazon EC2 User
-   *     Guide</i>.</p>
+   * The supported boot modes. For more information, see [Boot modes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-boot.html) in
+   * the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   SupportedBootModes?: BootModeType[] | undefined;
 
   /**
-   * <p>Indicates whether Nitro Enclaves is supported.</p>
+   * Indicates whether Nitro Enclaves is supported.
+   *
    * @public
    */
   NitroEnclavesSupport?: NitroEnclavesSupport | undefined;
 
   /**
-   * <p>Indicates whether NitroTPM is supported.</p>
+   * Indicates whether NitroTPM is supported.
+   *
    * @public
    */
   NitroTpmSupport?: NitroTpmSupport | undefined;
 
   /**
-   * <p>Describes the supported NitroTPM versions for the instance type.</p>
+   * Describes the supported NitroTPM versions for the instance type.
+   *
    * @public
    */
   NitroTpmInfo?: NitroTpmInfo | undefined;
 
   /**
-   * <p>Describes the media accelerator settings for the instance type.</p>
+   * Describes the media accelerator settings for the instance type.
+   *
    * @public
    */
   MediaAcceleratorInfo?: MediaAcceleratorInfo | undefined;
 
   /**
-   * <p>Describes the Neuron accelerator settings for the instance type.</p>
+   * Describes the Neuron accelerator settings for the instance type.
+   *
    * @public
    */
   NeuronInfo?: NeuronInfo | undefined;
 
   /**
-   * <p>Indicates whether a local Precision Time Protocol (PTP) hardware clock (PHC) is
-   *    supported.</p>
+   * Indicates whether a local Precision Time Protocol (PTP) hardware clock (PHC) is supported.
+   *
    * @public
    */
   PhcSupport?: PhcSupport | undefined;
 
   /**
-   * <p>Indicates whether reboot migration during a user-initiated reboot is supported for
-   *    instances that have a scheduled <code>system-reboot</code> event. For more information,
-   *    see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/schedevents_actions_reboot.html#reboot-migration">Enable or disable reboot migration</a> in the
-   *    <i>Amazon EC2 User Guide</i>.</p>
+   * Indicates whether reboot migration during a user-initiated reboot is supported for instances that have a scheduled `system-reboot`
+   * event. For more information, see [Enable or disable reboot
+   * migration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/schedevents_actions_reboot.html#reboot-migration) in the *Amazon EC2
+   * User Guide*.
+   *
    * @public
    */
   RebootMigrationSupport?: RebootMigrationSupport | undefined;
 
   /**
-   * <p>Indicates whether the instance type is supported in the current Region.</p>
+   * Indicates whether the instance type is supported in the current Region.
+   *
    * @public
    */
   SupportedInRegion?: boolean | undefined;
@@ -14726,14 +13890,15 @@ export interface InstanceTypeInfo {
  */
 export interface DescribeInstanceTypesResult {
   /**
-   * <p>The instance type.</p>
+   * The instance type.
+   *
    * @public
    */
   InstanceTypes?: InstanceTypeInfo[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;

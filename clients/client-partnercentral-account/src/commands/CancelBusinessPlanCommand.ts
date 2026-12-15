@@ -23,7 +23,9 @@ export interface CancelBusinessPlanCommandInput extends CancelBusinessPlanReques
 export interface CancelBusinessPlanCommandOutput extends CancelBusinessPlanResponse, __MetadataBearer {}
 
 /**
- * <p>Cancels a business plan in <code>DRAFT</code>, <code>IN_REVIEW</code>, or <code>ACTIVE</code> status and returns the canceled plan. You can't undo this action. Canceling an <code>IN_REVIEW</code> plan also cancels its open submission task.</p>
+ * Cancels a business plan in `DRAFT`, `IN_REVIEW`, or `ACTIVE` status and returns the canceled plan. You can't undo this action.
+ * Canceling an `IN_REVIEW` plan also cancels its open submission task.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,26 +63,34 @@ export interface CancelBusinessPlanCommandOutput extends CancelBusinessPlanRespo
  * @see {@link PartnerCentralAccountClientResolvedConfig | config} for PartnerCentralAccountClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
+ *
+ * The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request could not be completed due to a conflict with the current state of the resource. This typically occurs when trying to create a resource that already exists or modify a resource that has been changed by another process.</p>
+ *
+ * The request could not be completed due to a conflict with the current state of the resource. This typically occurs when trying to
+ * create a resource that already exists or modify a resource that has been changed by another process.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred while processing the request. This is typically a temporary condition and the request may be retried.</p>
+ *
+ * An internal server error occurred while processing the request. This is typically a temporary condition and the request may be retried.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource could not be found. This may occur when referencing a resource that does not exist or has been deleted.</p>
+ *
+ * The specified resource could not be found. This may occur when referencing a resource that does not exist or has been deleted.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled due to too many requests being sent in a short period of time. The client should implement exponential backoff and retry the request.</p>
+ *
+ * The request was throttled due to too many requests being sent in a short period of time. The client should implement exponential
+ * backoff and retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation. One or more input parameters are invalid, missing, or do not meet the required format or constraints.</p>
+ *
+ * The request failed validation. One or more input parameters are invalid, missing, or do not meet the required format or constraints.
  *
  * @throws {@link PartnerCentralAccountServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralAccount service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralAccount service.
  *
  * @example Cancel a business plan
  * ```javascript

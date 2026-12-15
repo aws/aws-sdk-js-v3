@@ -273,7 +273,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -313,12 +314,16 @@ export type PricingPlanManagerClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of PricingPlanManagerClient class. This is resolved and normalized from the {@link PricingPlanManagerClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PricingPlanManagerClient class. This is resolved and normalized from the
+ *  {@link PricingPlanManagerClientConfig | constructor configuration interface}.
  */
 export interface PricingPlanManagerClientResolvedConfig extends PricingPlanManagerClientResolvedConfigType {}
 
 /**
- * <p>Manages flat-rate pricing subscriptions for supported services. Use this API to create, approve, update, and cancel subscriptions; associate and disassociate resources; and retrieve subscription details. With a flat-rate pricing subscription, you pay a fixed recurring fee for eligible resources instead of usage-based pricing.</p>
+ * Manages flat-rate pricing subscriptions for supported services. Use this API to create, approve, update, and cancel subscriptions;
+ * associate and disassociate resources; and retrieve subscription details. With a flat-rate pricing subscription, you pay a fixed
+ * recurring fee for eligible resources instead of usage-based pricing.
+ *
  * @public
  */
 export class PricingPlanManagerClient extends __Client<
@@ -328,7 +333,8 @@ export class PricingPlanManagerClient extends __Client<
   PricingPlanManagerClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PricingPlanManagerClient class. This is resolved and normalized from the {@link PricingPlanManagerClientConfig | constructor configuration interface}.
+   * The resolved configuration of PricingPlanManagerClient class. This is resolved and normalized from the
+   * {@link PricingPlanManagerClientConfig | constructor configuration interface}.
    */
   readonly config: PricingPlanManagerClientResolvedConfig;
 

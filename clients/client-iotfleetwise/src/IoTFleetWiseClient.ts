@@ -498,7 +498,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -538,21 +539,25 @@ export type IoTFleetWiseClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of IoTFleetWiseClient class. This is resolved and normalized from the {@link IoTFleetWiseClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of IoTFleetWiseClient class. This is resolved and normalized from the
+ *  {@link IoTFleetWiseClientConfig | constructor configuration interface}.
  */
 export interface IoTFleetWiseClientResolvedConfig extends IoTFleetWiseClientResolvedConfigType {}
 
 /**
- * <p>Amazon Web Services IoT FleetWise is a fully managed service that you can use to collect, model, and transfer
- *             vehicle data to the Amazon Web Services cloud at scale. With Amazon Web Services IoT FleetWise, you can standardize all of
- *             your vehicle data models, independent of the in-vehicle communication architecture, and
- *             define data collection rules to transfer only high-value data to the cloud.
- *             </p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/">What is Amazon Web Services IoT FleetWise?</a> in the
- *                 <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p>
- *          <important>
- *             <p>Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see <a href="https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html">Amazon Web Services Region and feature availability</a> in the <i>Amazon Web Services IoT FleetWise Developer Guide</i>.</p>
- *          </important>
+ * Amazon Web Services IoT FleetWise is a fully managed service that you can use to collect, model, and transfer vehicle data to the
+ * Amazon Web Services cloud at scale. With Amazon Web Services IoT FleetWise, you can standardize all of your vehicle data models,
+ * independent of the in-vehicle communication architecture, and define data collection rules to transfer only high-value data to the
+ * cloud.
+ *
+ * For more information, see [What is Amazon Web Services IoT
+ * FleetWise?](https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/) in the *Amazon Web Services IoT FleetWise Developer
+ * Guide*.
+ *
+ * > **Important:** Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more information, see [Amazon Web
+ * > Services Region and feature availability](https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html) in
+ * > the *Amazon Web Services IoT FleetWise Developer Guide*.
+ *
  * @public
  */
 export class IoTFleetWiseClient extends __Client<
@@ -562,7 +567,8 @@ export class IoTFleetWiseClient extends __Client<
   IoTFleetWiseClientResolvedConfig
 > {
   /**
-   * The resolved configuration of IoTFleetWiseClient class. This is resolved and normalized from the {@link IoTFleetWiseClientConfig | constructor configuration interface}.
+   * The resolved configuration of IoTFleetWiseClient class. This is resolved and normalized from the
+   * {@link IoTFleetWiseClientConfig | constructor configuration interface}.
    */
   readonly config: IoTFleetWiseClientResolvedConfig;
 

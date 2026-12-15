@@ -476,7 +476,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -518,12 +519,18 @@ export type ContextClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of ContextClient class. This is resolved and normalized from the {@link ContextClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ContextClient class. This is resolved and normalized from the
+ *  {@link ContextClientConfig | constructor configuration interface}.
  */
 export interface ContextClientResolvedConfig extends ContextClientResolvedConfigType {}
 
 /**
- * <p>AWS Context is a service that connects to your data where it already lives and builds an agent context that maps your business: what your terms mean, how your numbers are calculated, and which rules apply. AI agents use an agent context to find and interpret the information they need. This API reference describes the operations that you use to connect data sources, create agent contexts, describe your data with ontologies, govern changes with curation policies and proposals, and search, traverse, query, or ask questions of an agent context.</p>
+ * AWS Context is a service that connects to your data where it already lives and builds an agent context that maps your business: what
+ * your terms mean, how your numbers are calculated, and which rules apply. AI agents use an agent context to find and interpret the
+ * information they need. This API reference describes the operations that you use to connect data sources, create agent contexts,
+ * describe your data with ontologies, govern changes with curation policies and proposals, and search, traverse, query, or ask questions
+ * of an agent context.
+ *
  * @public
  */
 export class ContextClient extends __Client<
@@ -533,7 +540,8 @@ export class ContextClient extends __Client<
   ContextClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ContextClient class. This is resolved and normalized from the {@link ContextClientConfig | constructor configuration interface}.
+   * The resolved configuration of ContextClient class. This is resolved and normalized from the
+   * {@link ContextClientConfig | constructor configuration interface}.
    */
   readonly config: ContextClientResolvedConfig;
 

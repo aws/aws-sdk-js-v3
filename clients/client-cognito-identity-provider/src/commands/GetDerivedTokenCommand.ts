@@ -23,26 +23,21 @@ export interface GetDerivedTokenCommandInput extends GetDerivedTokenRequest {}
 export interface GetDerivedTokenCommandOutput extends GetDerivedTokenResponse, __MetadataBearer {}
 
 /**
- * <p>Exchanges an existing token for a new token that is scoped and audience-bound for a
- *             specific downstream service, following the OAuth 2.0 Token Exchange grant type. For
- *             more information about the OAuth 2.0 Token Exchange grant type, see
- *             <a href="https://tools.ietf.org/html/rfc8693">RFC 8693 - OAuth 2.0 Token
- *                 Exchange</a> on the IETF website. Present a <code>SubjectToken</code>, the
- *             credential that you already hold, to receive a new token appropriate for calling a
- *             specific resource server or audience.</p>
- *          <p>If you also present an <code>ActorToken</code> that identifies an intermediary
- *             service, the issued token carries an <code>act</code> claim that identifies the
- *             intermediary, and downstream services can distinguish a user acting directly from an
- *             intermediary acting on the user's behalf. If you don't present an
- *                 <code>ActorToken</code>, the issued token appears as if the user acted
- *             directly.</p>
- *          <p>To use this operation, you must have IAM credentials, or you must present the
- *             requesting app client's <code>ClientId</code> and, if the client has a secret,
- *                 <code>ClientSecret</code>, in the request.</p>
- *          <p>The requesting app client must have <code>ALLOW_TOKEN_EXCHANGE_IMPERSONATION</code>
- *             or <code>ALLOW_TOKEN_EXCHANGE_DELEGATION</code> in its <code>ExplicitAuthFlows</code>
- *             (depending on whether you include an <code>ActorToken</code>), or the request
- *             fails.</p>
+ * Exchanges an existing token for a new token that is scoped and audience-bound for a specific downstream service, following the
+ * OAuth 2.0 Token Exchange grant type. For more information about the OAuth 2.0 Token Exchange grant type, see [RFC 8693 - OAuth 2.0
+ * Token Exchange](https://tools.ietf.org/html/rfc8693) on the IETF website. Present a `SubjectToken`, the credential that you already
+ * hold, to receive a new token appropriate for calling a specific resource server or audience.
+ *
+ * If you also present an `ActorToken` that identifies an intermediary service, the issued token carries an `act` claim that identifies
+ * the intermediary, and downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf. If
+ * you don't present an `ActorToken`, the issued token appears as if the user acted directly.
+ *
+ * To use this operation, you must have IAM credentials, or you must present the requesting app client's `ClientId` and, if the client has
+ * a secret, `ClientSecret`, in the request.
+ *
+ * The requesting app client must have `ALLOW_TOKEN_EXCHANGE_IMPERSONATION` or `ALLOW_TOKEN_EXCHANGE_DELEGATION` in its
+ * `ExplicitAuthFlows` (depending on whether you include an `ActorToken`), or the request fails.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -92,47 +87,53 @@ export interface GetDerivedTokenCommandOutput extends GetDerivedTokenResponse, _
  * @see {@link CognitoIdentityProviderClientResolvedConfig | config} for CognitoIdentityProviderClient's `config` shape.
  *
  * @throws {@link ForbiddenException} (client fault)
- *  <p>This exception is thrown when WAF doesn't allow your request based on a web
- *             ACL that's associated with your user pool.</p>
+ *
+ * This exception is thrown when WAF doesn't allow your request based on a web ACL that's associated with your user pool.
  *
  * @throws {@link InternalErrorException} (server fault)
- *  <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+ *
+ * This exception is thrown when Amazon Cognito encounters an internal error.
  *
  * @throws {@link InvalidLambdaResponseException} (client fault)
- *  <p>This exception is thrown when Amazon Cognito encounters an invalid Lambda response.</p>
+ *
+ * This exception is thrown when Amazon Cognito encounters an invalid Lambda response.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>This exception is thrown when the Amazon Cognito service encounters an invalid
- *             parameter.</p>
+ *
+ * This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
  *
  * @throws {@link NotAuthorizedException} (client fault)
- *  <p>This exception is thrown when a user isn't authorized.</p>
+ *
+ * This exception is thrown when a user isn't authorized.
  *
  * @throws {@link OperationNotEnabledException} (client fault)
- *  <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+ *
+ * This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can
+ * occur when attempting to perform operations that are not supported in secondary replica regions.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>This exception is thrown when the Amazon Cognito service can't find the requested
- *             resource.</p>
+ *
+ * This exception is thrown when the Amazon Cognito service can't find the requested resource.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>This exception is thrown when the user has made too many requests for a given
- *             operation.</p>
+ *
+ * This exception is thrown when the user has made too many requests for a given operation.
  *
  * @throws {@link UnexpectedLambdaException} (client fault)
- *  <p>This exception is thrown when Amazon Cognito encounters an unexpected exception with
- *             Lambda.</p>
+ *
+ * This exception is thrown when Amazon Cognito encounters an unexpected exception with Lambda.
  *
  * @throws {@link UserLambdaValidationException} (client fault)
- *  <p>This exception is thrown when the Amazon Cognito service encounters a user validation exception
- *             with the Lambda service.</p>
+ *
+ * This exception is thrown when the Amazon Cognito service encounters a user validation exception with the Lambda service.
  *
  * @throws {@link UserNotFoundException} (client fault)
- *  <p>This exception is thrown when a user isn't found.</p>
+ *
+ * This exception is thrown when a user isn't found.
  *
  * @throws {@link CognitoIdentityProviderServiceException}
- * <p>Base exception class for all service exceptions from CognitoIdentityProvider service.</p>
  *
+ * Base exception class for all service exceptions from CognitoIdentityProvider service.
  *
  * @example Example exchange a subject token for an audience-bound access token
  * ```javascript

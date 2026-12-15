@@ -435,7 +435,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -475,17 +476,18 @@ export type KinesisAnalyticsV2ClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of KinesisAnalyticsV2Client class. This is resolved and normalized from the {@link KinesisAnalyticsV2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KinesisAnalyticsV2Client class. This is resolved and normalized from the
+ *  {@link KinesisAnalyticsV2ClientConfig | constructor configuration interface}.
  */
 export interface KinesisAnalyticsV2ClientResolvedConfig extends KinesisAnalyticsV2ClientResolvedConfigType {}
 
 /**
- * <note>
- *             <p>Amazon Managed Service for Apache Flink was previously known as Amazon Kinesis Data Analytics for Apache Flink.</p>
- *          </note>
- *          <p>Amazon Managed Service for Apache Flink is a fully managed service that you can use to process and analyze streaming data using Java, Python, SQL, or Scala. The service
- *       enables you to quickly author and run Java, SQL, or Scala code against streaming sources to perform time
- *       series analytics, feed real-time dashboards, and create real-time metrics.</p>
+ * > **Note:** Amazon Managed Service for Apache Flink was previously known as Amazon Kinesis Data Analytics for Apache Flink.
+ *
+ * Amazon Managed Service for Apache Flink is a fully managed service that you can use to process and analyze streaming data using Java,
+ * Python, SQL, or Scala. The service enables you to quickly author and run Java, SQL, or Scala code against streaming sources to perform
+ * time series analytics, feed real-time dashboards, and create real-time metrics.
+ *
  * @public
  */
 export class KinesisAnalyticsV2Client extends __Client<
@@ -495,7 +497,8 @@ export class KinesisAnalyticsV2Client extends __Client<
   KinesisAnalyticsV2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KinesisAnalyticsV2Client class. This is resolved and normalized from the {@link KinesisAnalyticsV2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of KinesisAnalyticsV2Client class. This is resolved and normalized from the
+   * {@link KinesisAnalyticsV2ClientConfig | constructor configuration interface}.
    */
   readonly config: KinesisAnalyticsV2ClientResolvedConfig;
 

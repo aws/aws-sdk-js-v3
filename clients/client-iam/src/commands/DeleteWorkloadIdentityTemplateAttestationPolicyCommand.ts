@@ -26,10 +26,11 @@ export interface DeleteWorkloadIdentityTemplateAttestationPolicyCommandInput ext
 export interface DeleteWorkloadIdentityTemplateAttestationPolicyCommandOutput extends DeleteWorkloadIdentityTemplateAttestationPolicyResponse, __MetadataBearer {}
 
 /**
- * <p>Removes a workload identity template's attestation policy and leaves the template
- *             itself in place. The template admits nothing until a policy is set again.</p>
- *          <p>A template that holds no policy returns <code>NoSuchEntityException</code> rather
- *             than success.</p>
+ * Removes a workload identity template's attestation policy and leaves the template itself in place. The template admits nothing until a
+ * policy is set again.
+ *
+ * A template that holds no policy returns `NoSuchEntityException` rather than success.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,24 +55,25 @@ export interface DeleteWorkloadIdentityTemplateAttestationPolicyCommandOutput ex
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link ConcurrentModificationException} (client fault)
- *  <p>The request was rejected because multiple requests to change this object were submitted
- *       simultaneously. Wait a few minutes and submit your request again.</p>
+ *
+ * The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit
+ * your request again.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link NoSuchEntityException} (client fault)
- *  <p>The request was rejected because it referenced a resource entity that does not exist. The
- *       error message describes the resource.</p>
+ *
+ * The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

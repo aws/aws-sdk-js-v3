@@ -288,7 +288,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -328,12 +329,16 @@ export type CloudExtensionsClientResolvedConfigType = __SmithyResolvedConfigurat
 /**
  * @public
  *
- *  The resolved configuration interface of CloudExtensionsClient class. This is resolved and normalized from the {@link CloudExtensionsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudExtensionsClient class. This is resolved and normalized from the
+ *  {@link CloudExtensionsClientConfig | constructor configuration interface}.
  */
 export interface CloudExtensionsClientResolvedConfig extends CloudExtensionsClientResolvedConfigType {}
 
 /**
- * AWS Cloud Extensions runs extensions on your hosts. An extension is a WebAssembly module that an AWS service publishes, and the Cloud Extensions Runtime runs it on a host and serves it to local clients. Use this API to find released extensions, add them to profiles as profile entries, and configure each entry's version policy, settings, approved capabilities, and authentication. A Cloud Extensions Runtime syncs one profile and runs that profile's entries.
+ * AWS Cloud Extensions runs extensions on your hosts. An extension is a WebAssembly module that an AWS service publishes, and the Cloud
+ * Extensions Runtime runs it on a host and serves it to local clients. Use this API to find released extensions, add them to profiles as
+ * profile entries, and configure each entry's version policy, settings, approved capabilities, and authentication. A Cloud Extensions
+ * Runtime syncs one profile and runs that profile's entries.
  * @public
  */
 export class CloudExtensionsClient extends __Client<
@@ -343,7 +348,8 @@ export class CloudExtensionsClient extends __Client<
   CloudExtensionsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudExtensionsClient class. This is resolved and normalized from the {@link CloudExtensionsClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudExtensionsClient class. This is resolved and normalized from the
+   * {@link CloudExtensionsClientConfig | constructor configuration interface}.
    */
   readonly config: CloudExtensionsClientResolvedConfig;
 

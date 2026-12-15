@@ -23,7 +23,9 @@ export interface DescribeClusterOperationCommandInput extends DescribeClusterOpe
 export interface DescribeClusterOperationCommandOutput extends DescribeClusterOperationResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves detailed information about a specific operation for a given HyperPod cluster, such as a scaling operation or a deep health check. Use the <code>OperationId</code> returned by the <code>ListClusterOperations</code> operation to identify the operation to describe.</p>
+ * Retrieves detailed information about a specific operation for a given HyperPod cluster, such as a scaling operation or a deep health
+ * check. Use the `OperationId` returned by the `ListClusterOperations` operation to identify the operation to describe.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -82,11 +84,12 @@ export interface DescribeClusterOperationCommandOutput extends DescribeClusterOp
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

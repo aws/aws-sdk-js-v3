@@ -6,7 +6,10 @@ import type { ValidationExceptionField } from "./models_0";
 import { PaymentsServiceException as __BaseException } from "./PaymentsServiceException";
 
 /**
- * <p>The request is denied because you don't have sufficient access to perform this operation. Verify that you have the required permissions and try again. This error is also returned, instead of <code>ResourceNotFoundException</code>, when you aren't authorized for the resource, so the response doesn't reveal whether the resource exists.</p>
+ * The request is denied because you don't have sufficient access to perform this operation. Verify that you have the required permissions
+ * and try again. This error is also returned, instead of `ResourceNotFoundException`, when you aren't authorized for the resource, so the
+ * response doesn't reveal whether the resource exists.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -14,7 +17,13 @@ export class AccessDeniedException extends __BaseException {
   readonly name = "AccessDeniedException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The reason that access was denied. The following values are valid:</p> <ul> <li> <p> <code>NOT_AUTHORIZED</code> – Your IAM policies don't allow this action.</p> </li> <li> <p> <code>INVALID_ACCOUNT_STATE</code> – Your Amazon Web Services account isn't in a state that allows this action, for example because registration isn't complete or the account is suspended.</p> </li> <li> <p> <code>OTHER</code> – Access was denied for another reason.</p> </li> </ul>
+   * The reason that access was denied. The following values are valid:
+   *
+   * - `NOT_AUTHORIZED` – Your IAM policies don't allow this action.
+   * - `INVALID_ACCOUNT_STATE` – Your Amazon Web Services account isn't in a state that allows this action, for example because registration
+   *   isn't complete or the account is suspended.
+   * - `OTHER` – Access was denied for another reason.
+   *
    * @public
    */
   reason?: AccessDeniedExceptionReason | undefined;
@@ -34,7 +43,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request processing failed because of an unknown error, exception, or failure. Retry your request.</p>
+ * The request processing failed because of an unknown error, exception, or failure. Retry your request.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -43,7 +53,8 @@ export class InternalServerException extends __BaseException {
   readonly $fault = "server" as const;
   $retryable = {};
   /**
-   * <p>The suggested number of seconds to wait before retrying the request.</p>
+   * The suggested number of seconds to wait before retrying the request.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -63,7 +74,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+ * The request was denied due to request throttling. Reduce the frequency of your requests and try again.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -74,7 +86,8 @@ export class ThrottlingException extends __BaseException {
     throttling: true,
   };
   /**
-   * <p>The suggested number of seconds to wait before retrying the request.</p>
+   * The suggested number of seconds to wait before retrying the request.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -94,7 +107,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request isn't valid. Check <code>reason</code> and <code>fieldList</code> for the cause, correct the request, and try again.</p>
+ * The request isn't valid. Check `reason` and `fieldList` for the cause, correct the request, and try again.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -102,13 +116,22 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The reason that validation failed. The following values are valid:</p> <ul> <li> <p> <code>CANNOT_PARSE</code> – The request body couldn't be parsed, or a value isn't of the expected type.</p> </li> <li> <p> <code>FIELD_VALIDATION_FAILED</code> – One or more members failed validation. <code>fieldList</code> names them.</p> </li> <li> <p> <code>INVALID_PAGINATION_TOKEN</code> – The <code>nextToken</code> is malformed or expired, or doesn't match the original request. Start again from the first page.</p> </li> <li> <p> <code>UNSUPPORTED_ACTION</code> – The request is well formed, but the action isn't supported for your account, Region, or resource.</p> </li> <li> <p> <code>OTHER</code> – The request isn't valid for another reason.</p> </li> </ul>
+   * The reason that validation failed. The following values are valid:
+   *
+   * - `CANNOT_PARSE` – The request body couldn't be parsed, or a value isn't of the expected type.
+   * - `FIELD_VALIDATION_FAILED` – One or more members failed validation. `fieldList` names them.
+   * - `INVALID_PAGINATION_TOKEN` – The `nextToken` is malformed or expired, or doesn't match the original request. Start again from the
+   *   first page.
+   * - `UNSUPPORTED_ACTION` – The request is well formed, but the action isn't supported for your account, Region, or resource.
+   * - `OTHER` – The request isn't valid for another reason.
+   *
    * @public
    */
   reason: ValidationExceptionReason | undefined;
 
   /**
-   * <p>The request members that failed validation. This member is populated when <code>reason</code> is <code>FIELD_VALIDATION_FAILED</code>.</p>
+   * The request members that failed validation. This member is populated when `reason` is `FIELD_VALIDATION_FAILED`.
+   *
    * @public
    */
   fieldList?: ValidationExceptionField[] | undefined;
@@ -129,7 +152,9 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The requested resource couldn't be found. Verify that the resource ID is correct. This error is returned only when you're authorized for the resource.</p>
+ * The requested resource couldn't be found. Verify that the resource ID is correct. This error is returned only when you're authorized
+ * for the resource.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -137,13 +162,15 @@ export class ResourceNotFoundException extends __BaseException {
   readonly name = "ResourceNotFoundException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The ID of the resource that wasn't found.</p>
+   * The ID of the resource that wasn't found.
+   *
    * @public
    */
   resourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that wasn't found.</p>
+   * The type of the resource that wasn't found.
+   *
    * @public
    */
   resourceType?: string | undefined;

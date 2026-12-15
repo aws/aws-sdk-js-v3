@@ -5340,7 +5340,7 @@ export interface ExperimentRunDataset {
   caseCount?: number | undefined;
 
   /**
-   * A SHA-256 hash of the dataset's content, in the form sha256:<64 hex digits>. Output only for
+   * A SHA-256 hash of the dataset's content, in the form sha256:&lt;64 hex digits&gt;. Output only for
    * hosted runs.
    * @public
    */
@@ -5510,7 +5510,7 @@ export interface ExperimentRule {
   gates: RunGate[] | undefined;
 
   /**
-   * A SHA-256 hash of the rule's caseCriteria and gates, in the form sha256:<64 hex digits>. Output
+   * A SHA-256 hash of the rule's caseCriteria and gates, in the form sha256:&lt;64 hex digits&gt;. Output
    * only; ignored on input. Member order and explicit default values do not affect the hash; list
    * order does.
    * @public
@@ -5641,7 +5641,7 @@ export interface TraceAttributeStats {
   distinct: number | undefined;
 
   /**
-   * A SHA-256 hash of the sorted distinct values, one per line, in the form sha256:<64 hex digits>.
+   * A SHA-256 hash of the sorted distinct values, one per line, in the form sha256:&lt;64 hex digits&gt;.
    * Equal sets of values have equal hashes, even when values is truncated.
    * @public
    */
@@ -8074,7 +8074,8 @@ export interface IntelligenceNotificationFilter {
 
   /**
    * The lowest severity that reaches this target. The observation reaches the target
-   * when its severity, ranked LOW below MEDIUM below HIGH, is at or above this value. Absent means all severities. LOW has the same effect as absent.
+   * when its severity, ranked LOW below MEDIUM below HIGH, is at or above this value. Absent means all severities. LOW has the same effect
+   * as absent.
    * @public
    */
   minimumSeverity?: ObservationSeverity | undefined;
@@ -8827,7 +8828,7 @@ export interface ListAlertsOutput {
  *
  * Time range used to scope anomaly and observation queries.
  * The server validates that end is not before start; a ValidationException is
- * returned if both are provided and end < start.
+ * returned if both are provided and end &lt; start.
  * @public
  */
 export interface IntelligenceTimeRange {

@@ -82,8 +82,8 @@ export interface ListCertificateAssociationsCommandOutput extends ListCertificat
  *  An unexpected error occurred while processing the request.
  *
  * @throws {@link ELBProxyServiceException}
- * <p>Base exception class for all service exceptions from ELBProxy service.</p>
  *
+ * Base exception class for all service exceptions from ELBProxy service.
  *
  * @example To list the certificate associations for a proxy
  * ```javascript

@@ -318,7 +318,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -358,13 +359,15 @@ export type MediaStoreClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of MediaStoreClient class. This is resolved and normalized from the {@link MediaStoreClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MediaStoreClient class. This is resolved and normalized from the
+ *  {@link MediaStoreClientConfig | constructor configuration interface}.
  */
 export interface MediaStoreClientResolvedConfig extends MediaStoreClientResolvedConfigType {}
 
 /**
- * <p>An AWS Elemental MediaStore container is a namespace that holds folders and objects.
- *          You use a container endpoint to create, read, and delete objects. </p>
+ * An AWS Elemental MediaStore container is a namespace that holds folders and objects. You use a container endpoint to create, read, and
+ * delete objects.
+ *
  * @public
  */
 export class MediaStoreClient extends __Client<
@@ -374,7 +377,8 @@ export class MediaStoreClient extends __Client<
   MediaStoreClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MediaStoreClient class. This is resolved and normalized from the {@link MediaStoreClientConfig | constructor configuration interface}.
+   * The resolved configuration of MediaStoreClient class. This is resolved and normalized from the
+   * {@link MediaStoreClientConfig | constructor configuration interface}.
    */
   readonly config: MediaStoreClientResolvedConfig;
 

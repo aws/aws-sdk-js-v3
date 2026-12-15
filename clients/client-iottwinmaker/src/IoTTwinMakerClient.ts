@@ -381,7 +381,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -421,17 +422,16 @@ export type IoTTwinMakerClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of IoTTwinMakerClient class. This is resolved and normalized from the {@link IoTTwinMakerClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of IoTTwinMakerClient class. This is resolved and normalized from the
+ *  {@link IoTTwinMakerClientConfig | constructor configuration interface}.
  */
 export interface IoTTwinMakerClientResolvedConfig extends IoTTwinMakerClientResolvedConfigType {}
 
 /**
- * <p>IoT TwinMaker is a service with which you can
- *          build operational digital twins of physical systems. IoT TwinMaker overlays measurements
- *          and analysis from real-world sensors, cameras, and enterprise applications so you can
- *          create data visualizations to monitor your physical factory, building, or industrial plant.
- *          You can use this real-world data to monitor operations and diagnose and repair
- *          errors.</p>
+ * IoT TwinMaker is a service with which you can build operational digital twins of physical systems. IoT TwinMaker overlays measurements
+ * and analysis from real-world sensors, cameras, and enterprise applications so you can create data visualizations to monitor your
+ * physical factory, building, or industrial plant. You can use this real-world data to monitor operations and diagnose and repair errors.
+ *
  * @public
  */
 export class IoTTwinMakerClient extends __Client<
@@ -441,7 +441,8 @@ export class IoTTwinMakerClient extends __Client<
   IoTTwinMakerClientResolvedConfig
 > {
   /**
-   * The resolved configuration of IoTTwinMakerClient class. This is resolved and normalized from the {@link IoTTwinMakerClientConfig | constructor configuration interface}.
+   * The resolved configuration of IoTTwinMakerClient class. This is resolved and normalized from the
+   * {@link IoTTwinMakerClientConfig | constructor configuration interface}.
    */
   readonly config: IoTTwinMakerClientResolvedConfig;
 

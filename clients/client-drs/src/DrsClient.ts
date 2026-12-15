@@ -612,7 +612,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -652,12 +653,14 @@ export type DrsClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of DrsClient class. This is resolved and normalized from the {@link DrsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DrsClient class. This is resolved and normalized from the
+ *  {@link DrsClientConfig | constructor configuration interface}.
  */
 export interface DrsClientResolvedConfig extends DrsClientResolvedConfigType {}
 
 /**
- * <p>AWS Elastic Disaster Recovery Service.</p>
+ * AWS Elastic Disaster Recovery Service.
+ *
  * @public
  */
 export class DrsClient extends __Client<
@@ -667,7 +670,8 @@ export class DrsClient extends __Client<
   DrsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DrsClient class. This is resolved and normalized from the {@link DrsClientConfig | constructor configuration interface}.
+   * The resolved configuration of DrsClient class. This is resolved and normalized from the
+   * {@link DrsClientConfig | constructor configuration interface}.
    */
   readonly config: DrsClientResolvedConfig;
 

@@ -47,9 +47,8 @@ export interface EmptyInputOutputCommandOutput extends EmptyStructure, __Metadat
  * @see {@link RpcV2ProtocolClientResolvedConfig | config} for RpcV2ProtocolClient's `config` shape.
  *
  * @throws {@link RpcV2ProtocolServiceException}
- * <p>Base exception class for all service exceptions from RpcV2Protocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RpcV2Protocol service.
  */
 export class EmptyInputOutputCommand extends command<EmptyInputOutputCommandInput, EmptyInputOutputCommandOutput>(
   _ep0,

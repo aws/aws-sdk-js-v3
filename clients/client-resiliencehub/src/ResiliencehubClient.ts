@@ -570,7 +570,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -610,16 +611,17 @@ export type ResiliencehubClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of ResiliencehubClient class. This is resolved and normalized from the {@link ResiliencehubClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ResiliencehubClient class. This is resolved and normalized from the
+ *  {@link ResiliencehubClientConfig | constructor configuration interface}.
  */
 export interface ResiliencehubClientResolvedConfig extends ResiliencehubClientResolvedConfigType {}
 
 /**
- * <p>Resilience Hub helps you proactively prepare and protect your Amazon Web Services applications from
- *       disruptions. It offers continual resiliency assessment and validation that integrates
- *       into your software development lifecycle. This enables you to uncover resiliency weaknesses,
- *       ensure recovery time objective (RTO) and recovery point objective (RPO) targets for your
- *       applications are met, and resolve issues before they are released into production. </p>
+ * Resilience Hub helps you proactively prepare and protect your Amazon Web Services applications from disruptions. It offers continual
+ * resiliency assessment and validation that integrates into your software development lifecycle. This enables you to uncover resiliency
+ * weaknesses, ensure recovery time objective (RTO) and recovery point objective (RPO) targets for your applications are met, and resolve
+ * issues before they are released into production.
+ *
  * @public
  */
 export class ResiliencehubClient extends __Client<
@@ -629,7 +631,8 @@ export class ResiliencehubClient extends __Client<
   ResiliencehubClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ResiliencehubClient class. This is resolved and normalized from the {@link ResiliencehubClientConfig | constructor configuration interface}.
+   * The resolved configuration of ResiliencehubClient class. This is resolved and normalized from the
+   * {@link ResiliencehubClientConfig | constructor configuration interface}.
    */
   readonly config: ResiliencehubClientResolvedConfig;
 

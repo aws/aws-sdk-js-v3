@@ -6,7 +6,8 @@ import type { WaveHealthStatus, WaveProgressStatus } from "./enums";
  */
 export interface StartImportFileEnrichmentResponse {
   /**
-   * <p>The unique identifier of the import file enrichment job that was started.</p>
+   * The unique identifier of the import file enrichment job that was started.
+   *
    * @public
    */
   jobID?: string | undefined;
@@ -17,13 +18,15 @@ export interface StartImportFileEnrichmentResponse {
  */
 export interface TagResourceRequest {
   /**
-   * <p>Tag resource by ARN.</p>
+   * Tag resource by ARN.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>Tag resource by Tags.</p>
+   * Tag resource by Tags.
+   *
    * @public
    */
   tags: Record<string, string> | undefined;
@@ -34,13 +37,15 @@ export interface TagResourceRequest {
  */
 export interface UntagResourceRequest {
   /**
-   * <p>Untag resource by ARN.</p>
+   * Untag resource by ARN.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>Untag resource by Keys.</p>
+   * Untag resource by Keys.
+   *
    * @public
    */
   tagKeys: string[] | undefined;
@@ -51,7 +56,8 @@ export interface UntagResourceRequest {
  */
 export interface DeleteVcenterClientRequest {
   /**
-   * <p>ID of resource to be deleted.</p>
+   * ID of resource to be deleted.
+   *
    * @public
    */
   vcenterClientID: string | undefined;
@@ -62,67 +68,78 @@ export interface DeleteVcenterClientRequest {
  */
 export interface DescribeVcenterClientsRequest {
   /**
-   * <p>Maximum results to be returned in DescribeVcenterClients.</p>
+   * Maximum results to be returned in DescribeVcenterClients.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Next pagination token to be provided for DescribeVcenterClients.</p>
+   * Next pagination token to be provided for DescribeVcenterClients.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>vCenter client.</p>
+ * vCenter client.
+ *
  * @public
  */
 export interface VcenterClient {
   /**
-   * <p>ID of vCenter client.</p>
+   * ID of vCenter client.
+   *
    * @public
    */
   vcenterClientID?: string | undefined;
 
   /**
-   * <p>Arn of vCenter client.</p>
+   * Arn of vCenter client.
+   *
    * @public
    */
   arn?: string | undefined;
 
   /**
-   * <p>Hostname of vCenter client .</p>
+   * Hostname of vCenter client .
+   *
    * @public
    */
   hostname?: string | undefined;
 
   /**
-   * <p>Vcenter UUID of vCenter client.</p>
+   * Vcenter UUID of vCenter client.
+   *
    * @public
    */
   vcenterUUID?: string | undefined;
 
   /**
-   * <p>Datacenter name of vCenter client.</p>
+   * Datacenter name of vCenter client.
+   *
    * @public
    */
   datacenterName?: string | undefined;
 
   /**
-   * <p>Last seen time of vCenter client.</p>
+   * Last seen time of vCenter client.
+   *
    * @public
    */
   lastSeenDatetime?: string | undefined;
 
   /**
-   * <p>Tags for Source Server of vCenter client.</p>
+   * Tags for Source Server of vCenter client.
+   *
    * @public
    */
   sourceServerTags?: Record<string, string> | undefined;
 
   /**
-   * <p>Tags for vCenter client.</p>
+   * Tags for vCenter client.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -133,13 +150,15 @@ export interface VcenterClient {
  */
 export interface DescribeVcenterClientsResponse {
   /**
-   * <p>List of items returned by DescribeVcenterClients.</p>
+   * List of items returned by DescribeVcenterClients.
+   *
    * @public
    */
   items?: VcenterClient[] | undefined;
 
   /**
-   * <p>Next pagination token returned from DescribeVcenterClients.</p>
+   * Next pagination token returned from DescribeVcenterClients.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -150,49 +169,57 @@ export interface DescribeVcenterClientsResponse {
  */
 export interface ArchiveWaveRequest {
   /**
-   * <p>Wave ID.</p>
+   * Wave ID.
+   *
    * @public
    */
   waveID: string | undefined;
 
   /**
-   * <p>Account ID.</p>
+   * Account ID.
+   *
    * @public
    */
   accountID?: string | undefined;
 }
 
 /**
- * <p>Wave aggregated status.</p>
+ * Wave aggregated status.
+ *
  * @public
  */
 export interface WaveAggregatedStatus {
   /**
-   * <p>Wave aggregated status last update dateTime.</p>
+   * Wave aggregated status last update dateTime.
+   *
    * @public
    */
   lastUpdateDateTime?: string | undefined;
 
   /**
-   * <p>DateTime marking when the first source server in the wave started replication.</p>
+   * DateTime marking when the first source server in the wave started replication.
+   *
    * @public
    */
   replicationStartedDateTime?: string | undefined;
 
   /**
-   * <p>Wave aggregated status health status.</p>
+   * Wave aggregated status health status.
+   *
    * @public
    */
   healthStatus?: WaveHealthStatus | undefined;
 
   /**
-   * <p>Wave aggregated status progress status.</p>
+   * Wave aggregated status progress status.
+   *
    * @public
    */
   progressStatus?: WaveProgressStatus | undefined;
 
   /**
-   * <p>Wave aggregated status total applications amount.</p>
+   * Wave aggregated status total applications amount.
+   *
    * @public
    */
   totalApplications?: number | undefined;
@@ -203,55 +230,64 @@ export interface WaveAggregatedStatus {
  */
 export interface Wave {
   /**
-   * <p>Wave ID.</p>
+   * Wave ID.
+   *
    * @public
    */
   waveID?: string | undefined;
 
   /**
-   * <p>Wave ARN.</p>
+   * Wave ARN.
+   *
    * @public
    */
   arn?: string | undefined;
 
   /**
-   * <p>Wave name.</p>
+   * Wave name.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Wave description.</p>
+   * Wave description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>Wave archival status.</p>
+   * Wave archival status.
+   *
    * @public
    */
   isArchived?: boolean | undefined;
 
   /**
-   * <p>Wave aggregated status.</p>
+   * Wave aggregated status.
+   *
    * @public
    */
   waveAggregatedStatus?: WaveAggregatedStatus | undefined;
 
   /**
-   * <p>Wave creation dateTime.</p>
+   * Wave creation dateTime.
+   *
    * @public
    */
   creationDateTime?: string | undefined;
 
   /**
-   * <p>Wave last modified dateTime.</p>
+   * Wave last modified dateTime.
+   *
    * @public
    */
   lastModifiedDateTime?: string | undefined;
 
   /**
-   * <p>Wave tags.</p>
+   * Wave tags.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -262,19 +298,22 @@ export interface Wave {
  */
 export interface AssociateApplicationsRequest {
   /**
-   * <p>Wave ID.</p>
+   * Wave ID.
+   *
    * @public
    */
   waveID: string | undefined;
 
   /**
-   * <p>Application IDs list.</p>
+   * Application IDs list.
+   *
    * @public
    */
   applicationIDs: string[] | undefined;
 
   /**
-   * <p>Account ID.</p>
+   * Account ID.
+   *
    * @public
    */
   accountID?: string | undefined;
@@ -290,25 +329,29 @@ export interface AssociateApplicationsResponse {}
  */
 export interface CreateWaveRequest {
   /**
-   * <p>Wave name.</p>
+   * Wave name.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>Wave description.</p>
+   * Wave description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>Wave tags.</p>
+   * Wave tags.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Account ID.</p>
+   * Account ID.
+   *
    * @public
    */
   accountID?: string | undefined;
@@ -319,13 +362,15 @@ export interface CreateWaveRequest {
  */
 export interface DeleteWaveRequest {
   /**
-   * <p>Wave ID.</p>
+   * Wave ID.
+   *
    * @public
    */
   waveID: string | undefined;
 
   /**
-   * <p>Account ID.</p>
+   * Account ID.
+   *
    * @public
    */
   accountID?: string | undefined;
@@ -341,19 +386,22 @@ export interface DeleteWaveResponse {}
  */
 export interface DisassociateApplicationsRequest {
   /**
-   * <p>Wave ID.</p>
+   * Wave ID.
+   *
    * @public
    */
   waveID: string | undefined;
 
   /**
-   * <p>Application IDs list.</p>
+   * Application IDs list.
+   *
    * @public
    */
   applicationIDs: string[] | undefined;
 
   /**
-   * <p>Account ID.</p>
+   * Account ID.
+   *
    * @public
    */
   accountID?: string | undefined;
@@ -365,18 +413,21 @@ export interface DisassociateApplicationsRequest {
 export interface DisassociateApplicationsResponse {}
 
 /**
- * <p>Waves list filters.</p>
+ * Waves list filters.
+ *
  * @public
  */
 export interface ListWavesRequestFilters {
   /**
-   * <p>Filter waves list by wave ID.</p>
+   * Filter waves list by wave ID.
+   *
    * @public
    */
   waveIDs?: string[] | undefined;
 
   /**
-   * <p>Filter waves list by archival status.</p>
+   * Filter waves list by archival status.
+   *
    * @public
    */
   isArchived?: boolean | undefined;
@@ -387,25 +438,29 @@ export interface ListWavesRequestFilters {
  */
 export interface ListWavesRequest {
   /**
-   * <p>Waves list filters.</p>
+   * Waves list filters.
+   *
    * @public
    */
   filters?: ListWavesRequestFilters | undefined;
 
   /**
-   * <p>Maximum results to return when listing waves.</p>
+   * Maximum results to return when listing waves.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Request next token.</p>
+   * Request next token.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>Request account ID.</p>
+   * Request account ID.
+   *
    * @public
    */
   accountID?: string | undefined;
@@ -416,13 +471,15 @@ export interface ListWavesRequest {
  */
 export interface ListWavesResponse {
   /**
-   * <p>Waves list.</p>
+   * Waves list.
+   *
    * @public
    */
   items?: Wave[] | undefined;
 
   /**
-   * <p>Response next token.</p>
+   * Response next token.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -433,13 +490,15 @@ export interface ListWavesResponse {
  */
 export interface UnarchiveWaveRequest {
   /**
-   * <p>Wave ID.</p>
+   * Wave ID.
+   *
    * @public
    */
   waveID: string | undefined;
 
   /**
-   * <p>Account ID.</p>
+   * Account ID.
+   *
    * @public
    */
   accountID?: string | undefined;
@@ -450,25 +509,29 @@ export interface UnarchiveWaveRequest {
  */
 export interface UpdateWaveRequest {
   /**
-   * <p>Wave ID.</p>
+   * Wave ID.
+   *
    * @public
    */
   waveID: string | undefined;
 
   /**
-   * <p>Wave name.</p>
+   * Wave name.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Wave description.</p>
+   * Wave description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>Account ID.</p>
+   * Account ID.
+   *
    * @public
    */
   accountID?: string | undefined;

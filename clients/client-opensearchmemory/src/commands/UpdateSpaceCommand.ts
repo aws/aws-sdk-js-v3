@@ -23,7 +23,16 @@ export interface UpdateSpaceCommandInput extends UpdateSpaceRequest {}
 export interface UpdateSpaceCommandOutput extends UpdateSpaceResponse, __MetadataBearer {}
 
 /**
- * <p>Updates a space's memory strategies, retention settings, or extraction model. Supply only the fields to change. Omitted fields keep their current values.</p> <p>If the request changes the set of strategies, a strategy's configuration, a retention setting, or the extraction model, the space moves to <code>UPDATING</code>. When the change is complete, the space returns to <code>ACTIVE</code>, or moves to <code>FAILED</code> if the change can't be applied. While the space is <code>UPDATING</code>, <code>GetSpace</code> returns the previous configuration. A request that only changes strategy descriptions or repeats the values the space has stored is applied immediately and doesn't change the status. Sending a retention value that the space never set also moves the space to <code>UPDATING</code>, even one that matches the behavior without it, such as 90 for <code>eventExpiryDays</code> or 0 for <code>memoryExpiryDays</code>. A space that is <code>CREATING</code>, <code>UPDATING</code>, or <code>DELETING</code> can't be updated: the request fails with <code>ConflictException</code>.</p>
+ * Updates a space's memory strategies, retention settings, or extraction model. Supply only the fields to change. Omitted fields keep
+ * their current values.
+ *
+ * If the request changes the set of strategies, a strategy's configuration, a retention setting, or the extraction model, the space moves
+ * to `UPDATING`. When the change is complete, the space returns to `ACTIVE`, or moves to `FAILED` if the change can't be applied. While
+ * the space is `UPDATING`, `GetSpace` returns the previous configuration. A request that only changes strategy descriptions or repeats
+ * the values the space has stored is applied immediately and doesn't change the status. Sending a retention value that the space never
+ * set also moves the space to `UPDATING`, even one that matches the behavior without it, such as 90 for `eventExpiryDays` or 0 for
+ * `memoryExpiryDays`. A space that is `CREATING`, `UPDATING`, or `DELETING` can't be updated: the request fails with `ConflictException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -70,29 +79,40 @@ export interface UpdateSpaceCommandOutput extends UpdateSpaceResponse, __Metadat
  * @see {@link OpenSearchMemoryClientResolvedConfig | config} for OpenSearchMemoryClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. To use this operation, you must have AWS Identity and Access Management (IAM) permissions for the operation, and on the resource it acts on. If the space uses a customer managed AWS Key Management Service (AWS KMS) key, you must also have permission to use the key.</p>
+ *
+ * You don't have sufficient access to perform this operation. To use this operation, you must have AWS Identity and Access Management
+ * (IAM) permissions for the operation, and on the resource it acts on. If the space uses a customer managed AWS Key Management Service
+ * (AWS KMS) key, you must also have permission to use the key.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. For example, the space is being created, updated, or deleted, a space with the same name already exists, or you reused a client token with different parameters. Wait for the space to finish being created, updated, or deleted, or use a different name or client token, and then retry.</p>
+ *
+ * The request conflicts with the current state of the resource. For example, the space is being created, updated, or deleted, a space
+ * with the same name already exists, or you reused a client token with different parameters. Wait for the space to finish being created,
+ * updated, or deleted, or use a different name or client token, and then retry.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The service couldn't process the request because of an internal error. Retry the request.</p>
+ *
+ * The service couldn't process the request because of an internal error. Retry the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource doesn't exist. Check the IDs in the request.</p>
+ *
+ * The specified resource doesn't exist. Check the IDs in the request.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a quota, such as the number of spaces in your account or the number of strategies in a space.</p>
+ *
+ * The request would exceed a quota, such as the number of spaces in your account or the number of strategies in a space.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The service throttled the request. Retry the request with exponential backoff.</p>
+ *
+ * The service throttled the request. Retry the request with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. The <code>reason</code>, <code>message</code>, and <code>fieldList</code> members describe the problem. Fix the request, and then try again.</p>
+ *
+ * The request isn't valid. The `reason`, `message`, and `fieldList` members describe the problem. Fix the request, and then try again.
  *
  * @throws {@link OpenSearchMemoryServiceException}
- * <p>Base exception class for all service exceptions from OpenSearchMemory service.</p>
  *
+ * Base exception class for all service exceptions from OpenSearchMemory service.
  *
  * @public
  */

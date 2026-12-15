@@ -504,7 +504,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -544,12 +545,14 @@ export type LocationClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of LocationClient class. This is resolved and normalized from the {@link LocationClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LocationClient class. This is resolved and normalized from the
+ *  {@link LocationClientConfig | constructor configuration interface}.
  */
 export interface LocationClientResolvedConfig extends LocationClientResolvedConfigType {}
 
 /**
- * <p>"Suite of geospatial services including Maps, Places, Routes, Tracking, and Geofencing"</p>
+ * "Suite of geospatial services including Maps, Places, Routes, Tracking, and Geofencing"
+ *
  * @public
  */
 export class LocationClient extends __Client<
@@ -559,7 +562,8 @@ export class LocationClient extends __Client<
   LocationClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LocationClient class. This is resolved and normalized from the {@link LocationClientConfig | constructor configuration interface}.
+   * The resolved configuration of LocationClient class. This is resolved and normalized from the
+   * {@link LocationClientConfig | constructor configuration interface}.
    */
   readonly config: LocationClientResolvedConfig;
 

@@ -573,7 +573,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -613,13 +614,15 @@ export type FSxClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of FSxClient class. This is resolved and normalized from the {@link FSxClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of FSxClient class. This is resolved and normalized from the
+ *  {@link FSxClientConfig | constructor configuration interface}.
  */
 export interface FSxClientResolvedConfig extends FSxClientResolvedConfigType {}
 
 /**
- * <p>Amazon FSx is a fully managed service that makes it easy for storage and
- *             application administrators to launch and use shared file storage.</p>
+ * Amazon FSx is a fully managed service that makes it easy for storage and application administrators to launch and use shared file
+ * storage.
+ *
  * @public
  */
 export class FSxClient extends __Client<
@@ -629,7 +632,8 @@ export class FSxClient extends __Client<
   FSxClientResolvedConfig
 > {
   /**
-   * The resolved configuration of FSxClient class. This is resolved and normalized from the {@link FSxClientConfig | constructor configuration interface}.
+   * The resolved configuration of FSxClient class. This is resolved and normalized from the
+   * {@link FSxClientConfig | constructor configuration interface}.
    */
   readonly config: FSxClientResolvedConfig;
 

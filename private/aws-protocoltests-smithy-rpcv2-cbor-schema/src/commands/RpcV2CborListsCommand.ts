@@ -129,8 +129,8 @@ export interface RpcV2CborListsCommandOutput extends RpcV2CborListInputOutput, _
  * falls outside of the modeled or documented constraints.
  *
  * @throws {@link RpcV2ProtocolServiceException}
- * <p>Base exception class for all service exceptions from RpcV2Protocol service.</p>
  *
+ * Base exception class for all service exceptions from RpcV2Protocol service.
  *
  * @public
  */

@@ -23,7 +23,9 @@ export interface GetSystemTablesConfigurationCommandInput extends GetSystemTable
 export interface GetSystemTablesConfigurationCommandOutput extends GetSystemTablesConfigurationOutput, __MetadataBearer {}
 
 /**
- * <p>Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform.</p>
+ * Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which
+ * system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -67,21 +69,24 @@ export interface GetSystemTablesConfigurationCommandOutput extends GetSystemTabl
  * @see {@link EMRClientResolvedConfig | config} for EMRClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this operation.</p>
+ *
+ * You do not have sufficient permissions to perform this operation.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>This exception occurs when there is an internal failure in the Amazon EMR
- *          service.</p>
+ *
+ * This exception occurs when there is an internal failure in the Amazon EMR service.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because of request throttling. Retry the request after a delay.</p>
+ *
+ * The request was denied because of request throttling. Retry the request after a delay.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed because an input parameter is not valid.</p>
+ *
+ * The request failed because an input parameter is not valid.
  *
  * @throws {@link EMRServiceException}
- * <p>Base exception class for all service exceptions from EMR service.</p>
  *
+ * Base exception class for all service exceptions from EMR service.
  *
  * @public
  */

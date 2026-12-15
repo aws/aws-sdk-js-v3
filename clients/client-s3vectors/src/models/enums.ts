@@ -5,11 +5,11 @@
  */
 export const AnalyzerStatus = {
   /**
-   * <p>The analyzer is built and serving queries.</p>
+   * The analyzer is built and serving queries.
    */
   ACTIVE: "ACTIVE",
   /**
-   * <p>The analyzer is being backfilled and isn't yet serving queries.</p>
+   * The analyzer is being backfilled and isn't yet serving queries.
    */
   BUILDING: "BUILDING",
 } as const;

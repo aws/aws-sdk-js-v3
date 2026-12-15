@@ -23,10 +23,9 @@ export interface TagResourceCommandInput extends TagResourceRequest {}
 export interface TagResourceCommandOutput extends TagResourceResponse, __MetadataBearer {}
 
 /**
- * <p>Associates the specified tags to a resource with the specified <code>resourceArn</code>.
- *          If existing tags on a resource aren't specified in the request parameters, they aren't
- *          changed. When a resource is deleted, the tags associated with that resource are also
- *          deleted.</p>
+ * Associates the specified tags to a resource with the specified `resourceArn`. If existing tags on a resource aren't specified in the
+ * request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -57,32 +56,37 @@ export interface TagResourceCommandOutput extends TagResourceResponse, __Metadat
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>The specified parameter is invalid. Review the available parameters for the API
- *          request.</p>
+ *
+ * The specified parameter is invalid. Review the available parameters for the API request.
  *
  * @throws {@link InvalidTagParameterException} (client fault)
- *  <p>An invalid parameter has been specified. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
+ *
+ * An invalid parameter has been specified. Tag keys can have a maximum character length of 128 characters, and tag values can have a
+ * maximum length of 256 characters.
  *
  * @throws {@link RepositoryNotFoundException} (client fault)
- *  <p>The specified repository can't be found. Check the spelling of the specified repository
- *          and ensure that you're performing operations on the correct registry.</p>
+ *
+ * The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on
+ * the correct registry.
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ *
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
  *
  * @throws {@link TooManyTagsException} (client fault)
- *  <p>The list of tags on the repository is over the limit. A repository can have up to
- *          50 tags. Remove tags with <code>UntagResource</code>, or specify fewer tags, then
- *          try again.</p>
+ *
+ * The list of tags on the repository is over the limit. A repository can have up to 50 tags. Remove tags with `UntagResource`, or specify
+ * fewer tags, then try again.
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region. Check that the action is available in the
- *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ *
+ * The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and
+ * try again in a supported Region.
  *
  * @throws {@link ECRPUBLICServiceException}
- * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
  *
+ * Base exception class for all service exceptions from ECRPUBLIC service.
  *
  * @public
  */

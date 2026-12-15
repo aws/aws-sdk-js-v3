@@ -23,7 +23,8 @@ export interface GetAgenticAccountSetupCommandInput extends GetAgenticAccountSet
 export interface GetAgenticAccountSetupCommandOutput extends GetAgenticAccountSetupResult, __MetadataBearer {}
 
 /**
- * <p>Describes the agentic setup of your account in the current Region. If you haven't set up your account, the status is <code>NOT_SET_UP</code>.</p>
+ * Describes the agentic setup of your account in the current Region. If you haven't set up your account, the status is `NOT_SET_UP`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,14 +53,16 @@ export interface GetAgenticAccountSetupCommandOutput extends GetAgenticAccountSe
  * @see {@link WorkSpacesClientResolvedConfig | config} for WorkSpacesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The user is not authorized to access a resource.</p>
+ *
+ * The user is not authorized to access a resource.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled. Retry the request with exponential backoff.</p>
+ *
+ * The request was throttled. Retry the request with exponential backoff.
  *
  * @throws {@link WorkSpacesServiceException}
- * <p>Base exception class for all service exceptions from WorkSpaces service.</p>
  *
+ * Base exception class for all service exceptions from WorkSpaces service.
  *
  * @example Example – Checking the agentic setup status of an account
  * ```javascript

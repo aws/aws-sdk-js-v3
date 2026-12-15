@@ -175,7 +175,8 @@ export interface FloatSetting {
 }
 
 /**
- * Declares a host capability that an extension requires. Capabilities must be explicitly approved by the deployer before the extension can use them.
+ * Declares a host capability that an extension requires. Capabilities must be explicitly approved by the deployer before the extension
+ * can use them.
  * @public
  */
 export interface Capability {
@@ -284,7 +285,8 @@ export type SecretKey =
  */
 export namespace SecretKey {
   /**
-   * The secret key value supplied inline. Returned unmasked only in the create or update response that sets or rotates it; masked everywhere else.
+   * The secret key value supplied inline. Returned unmasked only in the create or update response that sets or rotates it; masked
+   * everywhere else.
    * @public
    */
   export interface LiteralMember {
@@ -335,14 +337,18 @@ export interface ExtensionKey {
   accessKeyId?: string | undefined;
 
   /**
-   * The SigV4 secret key, supplied inline or by reference to a Secrets Manager secret. If omitted, the service generates a literal; an update that supplies no secret key rotates it.
+   * The SigV4 secret key, supplied inline or by reference to a Secrets Manager secret. If omitted, the service generates a literal; an
+   * update that supplies no secret key rotates it.
    * @public
    */
   secretKey?: SecretKey | undefined;
 }
 
 /**
- * Verifies clients against the Cloud Extensions Runtime's own AWS credentials. Works only when the credential source returns the same credentials to every process that reads it, such as an instance profile, an ECS task role, a Lambda function's environment, or static keys in a shared credentials file. Credentials minted separately for each reader, such as from an assumed-role, IAM Identity Center, or web identity profile, can't be verified.
+ * Verifies clients against the Cloud Extensions Runtime's own AWS credentials. Works only when the credential source returns the same
+ * credentials to every process that reads it, such as an instance profile, an ECS task role, a Lambda function's environment, or static
+ * keys in a shared credentials file. Credentials minted separately for each reader, such as from an assumed-role, IAM Identity Center, or
+ * web identity profile, can't be verified.
  * @public
  */
 export interface RuntimeCredentials {}
@@ -525,7 +531,8 @@ export namespace Conflict {
   }
 
   /**
-   * A resource the request depends on is in a state that doesn't allow the request, such as a draft revised after the caller read its draftRevision.
+   * A resource the request depends on is in a state that doesn't allow the request, such as a draft revised after the caller read its
+   * draftRevision.
    * @public
    */
   export interface DependencyStateMember {
@@ -611,7 +618,8 @@ export interface FieldConstraint {
   constraint?: string | undefined;
 
   /**
-   * Where each of the constraint's values came from, when any was read from another field. Each entry is the path of that field, or a \{label\} such as \{account.maxExtensionSize\} for a value the caller doesn't set.
+   * Where each of the constraint's values came from, when any was read from another field. Each entry is the path of that field, or a
+   * \{label\} such as \{account.maxExtensionSize\} for a value the caller doesn't set.
    * @public
    */
   constraintValuesFrom?: string[] | undefined;
@@ -665,7 +673,8 @@ export namespace ValidationError {
   }
 
   /**
-   * The request has a problem that a single constraint doesn't describe, such as an approve entry that names no capability, or an expired nextToken.
+   * The request has a problem that a single constraint doesn't describe, such as an approve entry that names no capability, or an expired
+   * nextToken.
    * @public
    */
   export interface SemanticErrorMember {
@@ -860,14 +869,16 @@ export interface ListTagsForResourceOutput {
  */
 export interface HttpInterfaceDefaults {
   /**
-   * The default authentication for clients calling an HTTP interface. Applies unless the profile entry sets authentication in that interface's options.
+   * The default authentication for clients calling an HTTP interface. Applies unless the profile entry sets authentication in that
+   * interface's options.
    * @public
    */
   authentication?: Authentication | undefined;
 }
 
 /**
- * Default interface options, with one member per interface type. Each member applies to every interface of that type unless the profile entry sets the same option in that interface's options.
+ * Default interface options, with one member per interface type. Each member applies to every interface of that type unless the profile
+ * entry sets the same option in that interface's options.
  * @public
  */
 export interface InterfaceDefaults {
@@ -884,7 +895,8 @@ export interface InterfaceDefaults {
  */
 export interface ExtensionDefaults {
   /**
-   * The IAM role an extension should assume when calling AWS services. This role must be assumable by the Cloud Extensions Runtime's principal. On update, an empty string removes the default role.
+   * The IAM role an extension should assume when calling AWS services. This role must be assumable by the Cloud Extensions Runtime's
+   * principal. On update, an empty string removes the default role.
    * @public
    */
   executionRole?: string | undefined;
@@ -933,7 +945,8 @@ export interface CreateProfileInput {
 }
 
 /**
- * A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind specific extensions to the profile's execution environment.
+ * A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind
+ * specific extensions to the profile's execution environment.
  * @public
  */
 export interface CreateProfileOutput {
@@ -1011,7 +1024,8 @@ export interface GetProfileInput {
 }
 
 /**
- * A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind specific extensions to the profile's execution environment.
+ * A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind
+ * specific extensions to the profile's execution environment.
  * @public
  */
 export interface GetProfileOutput {
@@ -1217,7 +1231,8 @@ export interface VersionPolicy {
   updateStrategy?: UpdateStrategy | undefined;
 
   /**
-   * An optional version selector that constrains which versions are eligible. If the strategy is AUTOMATIC, this allows limiting updates to patches within a minor version. When MANUAL, the value must correspond to a specific Extension version
+   * An optional version selector that constrains which versions are eligible. If the strategy is AUTOMATIC, this allows limiting updates to
+   * patches within a minor version. When MANUAL, the value must correspond to a specific Extension version
    * @public
    */
   versionSelector?: string | undefined;
@@ -1277,7 +1292,9 @@ export interface CreateProfileEntryInput {
   versionPolicy?: VersionPolicy | undefined;
 
   /**
-   * The setting values to use for this extension, as free-form JSON. Keys are the extension's setting ids and the values are validated against the extension's settings definitions. A setting that is omitted or null takes its default, if it has one. A null inside an array is rejected.
+   * The setting values to use for this extension, as free-form JSON. Keys are the extension's setting ids and the values are validated
+   * against the extension's settings definitions. A setting that is omitted or null takes its default, if it has one. A null inside an
+   * array is rejected.
    * @public
    */
   settings?: __DocumentType | undefined;
@@ -1296,7 +1313,8 @@ export interface CreateProfileEntryInput {
 }
 
 /**
- * A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context. Each profile can have one entry per extension.
+ * A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that
+ * deployment context. Each profile can have one entry per extension.
  * @public
  */
 export interface CreateProfileEntryOutput {
@@ -1385,7 +1403,8 @@ export interface CreateProfileEntryOutput {
   description?: string | undefined;
 
   /**
-   * The setting values to use for this extension, including any applied default values. The settings will be validated against the extension's settings' definitions.
+   * The setting values to use for this extension, including any applied default values. The settings will be validated against the
+   * extension's settings' definitions.
    * @public
    */
   effectiveSettings?: __DocumentType | undefined;
@@ -1446,7 +1465,8 @@ export interface GetProfileEntryInput {
 }
 
 /**
- * A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context. Each profile can have one entry per extension.
+ * A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that
+ * deployment context. Each profile can have one entry per extension.
  * @public
  */
 export interface GetProfileEntryOutput {
@@ -1535,7 +1555,8 @@ export interface GetProfileEntryOutput {
   description?: string | undefined;
 
   /**
-   * The setting values to use for this extension, including any applied default values. The settings will be validated against the extension's settings' definitions.
+   * The setting values to use for this extension, including any applied default values. The settings will be validated against the
+   * extension's settings' definitions.
    * @public
    */
   effectiveSettings?: __DocumentType | undefined;
@@ -1715,7 +1736,8 @@ export interface UpdateProfileEntryInput {
   interfaces?: Record<string, InterfaceOptions> | undefined;
 
   /**
-   * The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal. An empty string removes the entry's role, so the profile's default applies.
+   * The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal. An
+   * empty string removes the entry's role, so the profile's default applies.
    * @public
    */
   executionRole?: string | undefined;
@@ -1727,20 +1749,25 @@ export interface UpdateProfileEntryInput {
   versionPolicy?: VersionPolicy | undefined;
 
   /**
-   * Changes to the entry's setting values, applied as a JSON merge patch (RFC 7396). An omitted setting is unchanged, null removes a setting so it takes its default if it has one, an object merges into a group's stored values, and any other value replaces the stored one. An array replaces the whole stored array, and a null inside an array is rejected. Keys are the extension's setting ids and the merged values are validated against the extension's settings definitions.
+   * Changes to the entry's setting values, applied as a JSON merge patch (RFC 7396). An omitted setting is unchanged, null removes a
+   * setting so it takes its default if it has one, an object merges into a group's stored values, and any other value replaces the stored
+   * one. An array replaces the whole stored array, and a null inside an array is rejected. Keys are the extension's setting ids and the
+   * merged values are validated against the extension's settings definitions.
    * @public
    */
   settings?: __DocumentType | undefined;
 
   /**
-   * The complete list of capability paths to approve, replacing the entry's current approvals. A capability left out of the list is no longer approved. Omit approve to keep the current approvals.
+   * The complete list of capability paths to approve, replacing the entry's current approvals. A capability left out of the list is no
+   * longer approved. Omit approve to keep the current approvals.
    * @public
    */
   approve?: string[] | undefined;
 }
 
 /**
- * A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context. Each profile can have one entry per extension.
+ * A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that
+ * deployment context. Each profile can have one entry per extension.
  * @public
  */
 export interface UpdateProfileEntryOutput {
@@ -1829,7 +1856,8 @@ export interface UpdateProfileEntryOutput {
   description?: string | undefined;
 
   /**
-   * The setting values to use for this extension, including any applied default values. The settings will be validated against the extension's settings' definitions.
+   * The setting values to use for this extension, including any applied default values. The settings will be validated against the
+   * extension's settings' definitions.
    * @public
    */
   effectiveSettings?: __DocumentType | undefined;
@@ -1884,7 +1912,8 @@ export interface UpdateProfileInput {
 }
 
 /**
- * A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind specific extensions to the profile's execution environment.
+ * A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind
+ * specific extensions to the profile's execution environment.
  * @public
  */
 export interface UpdateProfileOutput {
@@ -2135,7 +2164,8 @@ export interface ArraySetting {
 }
 
 /**
- * Defines a configurable setting that an extension exposes to deployers. Settings are part of an extension's declared configuration schema.
+ * Defines a configurable setting that an extension exposes to deployers. Settings are part of an extension's declared configuration
+ * schema.
  * @public
  */
 export interface Setting {
@@ -2164,7 +2194,8 @@ export interface Setting {
   required?: boolean | undefined;
 
   /**
-   * A conditional expression referencing another setting's id. When specified, this setting is only active (visible and applicable) when the referenced condition is met.
+   * A conditional expression referencing another setting's id. When specified, this setting is only active (visible and applicable) when
+   * the referenced condition is met.
    * @public
    */
   activeWhen?: string | undefined;
@@ -2177,7 +2208,8 @@ export interface Setting {
 }
 
 /**
- * Specification for a group-typed setting. A group is a nested configuration block containing its own settings and optional capabilities, enabling hierarchical configuration.
+ * Specification for a group-typed setting. A group is a nested configuration block containing its own settings and optional capabilities,
+ * enabling hierarchical configuration.
  * @public
  */
 export interface GroupSetting {
@@ -2195,7 +2227,8 @@ export interface GroupSetting {
 }
 
 /**
- * The configuration schema declared by an extension, defining settings the deployer can customize and capabilities the extension requires from the host environment.
+ * The configuration schema declared by an extension, defining settings the deployer can customize and capabilities the extension requires
+ * from the host environment.
  * @public
  */
 export interface ExtensionConfiguration {
@@ -2219,7 +2252,8 @@ export interface ExtensionConfiguration {
 }
 
 /**
- * A released, immutable extension package. Represents a versioned unit of compute that can be deployed to profiles via profile entries. Each extension version is a published snapshot of an extension draft.
+ * A released, immutable extension package. Represents a versioned unit of compute that can be deployed to profiles via profile entries.
+ * Each extension version is a published snapshot of an extension draft.
  * @public
  */
 export interface GetExtensionOutput {

@@ -23,7 +23,11 @@ export interface DeleteNetworkScopeCommandInput extends DeleteNetworkScopeReques
 export interface DeleteNetworkScopeCommandOutput extends DeleteNetworkScopeResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes a network scope. You can delete a network scope that is in the <code>AVAILABLE</code>, <code>UPDATING</code>, or <code>FAILED</code> state. The response returns the network scope in the <code>DELETING</code> state. <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return the network scope while it's being deleted and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already <code>DELETING</code>, or it became <code>DELETED</code> less than 2 hours ago, the operation returns it unchanged. After that, the operation returns <code>ResourceNotFoundException</code>.</p>
+ * Deletes a network scope. You can delete a network scope that is in the `AVAILABLE`, `UPDATING`, or `FAILED` state. The response returns
+ * the network scope in the `DELETING` state. `GetNetworkScope` and `ListNetworkScopes` return the network scope while it's being deleted
+ * and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already `DELETING`, or it became `DELETED`
+ * less than 2 hours ago, the operation returns it unchanged. After that, the operation returns `ResourceNotFoundException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -64,27 +68,32 @@ export interface DeleteNetworkScopeCommandOutput extends DeleteNetworkScopeRespo
  * @see {@link NetworkManagerClientResolvedConfig | config} for NetworkManagerClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict processing the request. Updating or deleting the resource can
- *             cause an inconsistent state.</p>
+ *
+ * There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request has failed due to an internal error.</p>
+ *
+ * The request has failed due to an internal error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource could not be found.</p>
+ *
+ * The specified resource could not be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints.</p>
+ *
+ * The input fails to satisfy the constraints.
  *
  * @throws {@link NetworkManagerServiceException}
- * <p>Base exception class for all service exceptions from NetworkManager service.</p>
  *
+ * Base exception class for all service exceptions from NetworkManager service.
  *
  * @example Example – Deleting a network scope
  * ```javascript

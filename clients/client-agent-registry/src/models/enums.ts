@@ -106,7 +106,7 @@ export type ValidationExceptionReason = (typeof ValidationExceptionReason)[keyof
 export const RegistryRecordFilterName = {
   DESCRIPTOR_TYPE: "descriptorType",
   /**
-   * <p> Filters records by record type, such as <code>MCP</code> or <code>AGENT</code>.</p>
+   * Filters records by record type, such as `MCP` or `AGENT`.
    */
   RECORD_TYPE: "recordType",
 } as const;
@@ -121,15 +121,17 @@ export type RegistryRecordFilterName = (typeof RegistryRecordFilterName)[keyof t
  */
 export const SearchType = {
   /**
-   * <p> Combines keyword ranking and semantic ranking. Use this type when a query mixes specific terms with a natural language description.</p>
+   * Combines keyword ranking and semantic ranking. Use this type when a query mixes specific terms with a natural language description.
    */
   HYBRID: "HYBRID",
   /**
-   * <p> Ranks records by keyword match between the query terms and the record name, description, descriptors, and custom metadata text values. Use this type for queries built from specific terms, such as tool names or API names.</p>
+   * Ranks records by keyword match between the query terms and the record name, description, descriptors, and custom metadata text values.
+   * Use this type for queries built from specific terms, such as tool names or API names.
    */
   KEYWORD: "KEYWORD",
   /**
-   * <p> Ranks records by semantic similarity to the query. Use this type for natural language descriptions of a task. Returns the most similar records even when none of them closely matches the query.</p>
+   * Ranks records by semantic similarity to the query. Use this type for natural language descriptions of a task. Returns the most similar
+   * records even when none of them closely matches the query.
    */
   SEMANTIC: "SEMANTIC",
 } as const;

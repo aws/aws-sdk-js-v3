@@ -23,7 +23,8 @@ export interface DescribeSnapshotCommandInput extends DescribeSnapshotRequest {}
 export interface DescribeSnapshotCommandOutput extends DescribeSnapshotResponse, __MetadataBearer {}
 
 /**
- * <p>Returns information about an enhanced snapshot. To see a list of the snapshots in your account, use <code>ListSnapshots</code>.</p>
+ * Returns information about an enhanced snapshot. To see a list of the snapshots in your account, use `ListSnapshots`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -76,18 +77,20 @@ export interface DescribeSnapshotCommandOutput extends DescribeSnapshotResponse,
  * @see {@link KinesisAnalyticsV2ClientResolvedConfig | config} for KinesisAnalyticsV2Client's `config` shape.
  *
  * @throws {@link InvalidArgumentException} (client fault)
- *  <p>The specified input parameter value is not valid.</p>
+ *
+ * The specified input parameter value is not valid.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified application, snapshot, or snapshot operation can't be found.</p>
+ *
+ * The specified application, snapshot, or snapshot operation can't be found.
  *
  * @throws {@link UnsupportedOperationException} (client fault)
- *  <p>The request was rejected because a specified parameter is not supported or a specified resource is not valid for this
- *       operation. </p>
+ *
+ * The request was rejected because a specified parameter is not supported or a specified resource is not valid for this operation.
  *
  * @throws {@link KinesisAnalyticsV2ServiceException}
- * <p>Base exception class for all service exceptions from KinesisAnalyticsV2 service.</p>
  *
+ * Base exception class for all service exceptions from KinesisAnalyticsV2 service.
  *
  * @public
  */

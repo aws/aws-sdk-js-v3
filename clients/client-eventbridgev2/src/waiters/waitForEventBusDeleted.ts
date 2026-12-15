@@ -38,7 +38,8 @@ const checkState = async (client: EventBridgeV2Client, input: DescribeEventBusCo
   return { state: WaiterState.RETRY, reason };
 };
 /**
- * Waits until the event bus is fully deleted, signaled by DescribeEventBus returning ResourceNotFoundException. Use after DeleteEventBus. Fails fast on the terminal DELETE_FAILED state, surfacing StateReason; retry DeleteEventBus after removing subscribers.
+ * Waits until the event bus is fully deleted, signaled by DescribeEventBus returning ResourceNotFoundException. Use after DeleteEventBus.
+ * Fails fast on the terminal DELETE_FAILED state, surfacing StateReason; retry DeleteEventBus after removing subscribers.
  *  @deprecated Use waitUntilEventBusDeleted instead. waitForEventBusDeleted does not throw error in non-success cases.
  */
 export const waitForEventBusDeleted = async (
@@ -49,7 +50,8 @@ export const waitForEventBusDeleted = async (
   return createWaiter({ ...serviceDefaults, ...params }, input, checkState);
 };
 /**
- * Waits until the event bus is fully deleted, signaled by DescribeEventBus returning ResourceNotFoundException. Use after DeleteEventBus. Fails fast on the terminal DELETE_FAILED state, surfacing StateReason; retry DeleteEventBus after removing subscribers.
+ * Waits until the event bus is fully deleted, signaled by DescribeEventBus returning ResourceNotFoundException. Use after DeleteEventBus.
+ * Fails fast on the terminal DELETE_FAILED state, surfacing StateReason; retry DeleteEventBus after removing subscribers.
  *  @param params - Waiter configuration options.
  *  @param input - The input to DescribeEventBusCommand for polling.
  */

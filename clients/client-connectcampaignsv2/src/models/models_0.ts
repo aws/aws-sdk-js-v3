@@ -257,7 +257,8 @@ export interface TelephonyOutboundConfig {
   connectContactFlowId: string | undefined;
 
   /**
-   * The phone number associated with the Amazon Connect instance, in E.164 format. If you do not specify a source phone number, you must specify a queue.
+   * The phone number associated with the Amazon Connect instance, in E.164 format. If you do not specify a source phone number, you must
+   * specify a queue.
    * @public
    */
   connectSourcePhoneNumber?: string | undefined;
@@ -479,7 +480,9 @@ export interface TelephonyChannelSubtypeConfig {
   capacity?: number | undefined;
 
   /**
-   * The queue for the call. If you specify a queue, the phone displayed for caller ID is the phone number specified in the queue. If you do not specify a queue, the queue defined in the contact flow is used. If you do not specify a queue, you must specify a source phone number.
+   * The queue for the call. If you specify a queue, the phone displayed for caller ID is the phone number specified in the queue. If you do
+   * not specify a queue, the queue defined in the contact flow is used. If you do not specify a queue, you must specify a source phone
+   * number.
    * @public
    */
   connectQueueId?: string | undefined;
@@ -893,7 +896,8 @@ export interface CommunicationTimeConfig {
  */
 export interface EntryLimitsConfig {
   /**
-   * Maximum number of times a participant can enter the campaign. A value of 0 indicates unlimited entries. Values of 1 or greater specify the exact number of entries allowed.
+   * Maximum number of times a participant can enter the campaign. A value of 0 indicates unlimited entries. Values of 1 or greater specify
+   * the exact number of entries allowed.
    * @public
    */
   maxEntryCount: number | undefined;
@@ -1411,7 +1415,8 @@ export interface Campaign {
   communicationLimitsOverride?: CommunicationLimitsConfig | undefined;
 
   /**
-   * The timestamp of the most recent modification to the campaign or its configuration. Null for campaigns created before this field was introduced.
+   * The timestamp of the most recent modification to the campaign or its configuration. Null for campaigns created before this field was
+   * introduced.
    * @public
    */
   lastModifiedTime?: Date | undefined;
@@ -1801,7 +1806,8 @@ export interface CampaignSummary {
   connectCampaignFlowArn?: string | undefined;
 
   /**
-   * The timestamp of the most recent modification to the campaign or its configuration. Null for campaigns created before this field was introduced.
+   * The timestamp of the most recent modification to the campaign or its configuration. Null for campaigns created before this field was
+   * introduced.
    * @public
    */
   lastModifiedTime?: Date | undefined;
@@ -2185,7 +2191,8 @@ export interface EmailChannelSubtypeParameters {
   templateArn?: string | undefined;
 
   /**
-   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact flows just like any other contact attributes.
+   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact
+   * flows just like any other contact attributes.
    * @public
    */
   templateParameters: Record<string, string> | undefined;
@@ -2215,7 +2222,8 @@ export interface SmsChannelSubtypeParameters {
   templateArn?: string | undefined;
 
   /**
-   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact flows just like any other contact attributes.
+   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact
+   * flows just like any other contact attributes.
    * @public
    */
   templateParameters: Record<string, string> | undefined;
@@ -2233,13 +2241,15 @@ export interface TelephonyChannelSubtypeParameters {
   destinationPhoneNumber: string | undefined;
 
   /**
-   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact flows just like any other contact attributes.
+   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact
+   * flows just like any other contact attributes.
    * @public
    */
   attributes: Record<string, string> | undefined;
 
   /**
-   * The phone number associated with the Amazon Connect instance, in E.164 format. If you do not specify a source phone number, you must specify a queue.
+   * The phone number associated with the Amazon Connect instance, in E.164 format. If you do not specify a source phone number, you must
+   * specify a queue.
    * @public
    */
   connectSourcePhoneNumber?: string | undefined;
@@ -2281,7 +2291,8 @@ export interface WhatsAppChannelSubtypeParameters {
   templateArn?: string | undefined;
 
   /**
-   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact flows just like any other contact attributes.
+   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact
+   * flows just like any other contact attributes.
    * @public
    */
   templateParameters: Record<string, string> | undefined;

@@ -52,16 +52,11 @@ export interface StartCampaignAssetActivationTaskCommandOutput extends StartCamp
  * a campaign setting an asset in the request needs (ValidationException
  * `CAMPAIGN_INCOMPLETE`), a campaign sender that no longer passes `CreateCampaign`'s
  * sender rules while the request names an email (ValidationException with no
- * `FieldList`, whose message ends with one `Reason: <code>` token per failed rule:
- * `PATTERN_MISMATCH`, `SENDER_DOMAIN_NOT_ALLIANCE_LEAD`, or `SENDER_DOMAIN_DKIM_MISSING`
- * and/or `SENDER_DOMAIN_DMARC_MISSING`) — is thrown, and nothing starts.
- *
- * One task runs on a campaign at a time. A second concurrent call is refused
- * with ConflictException / CAMPAIGN_ACTIVATION_IN_PROGRESS, whose `ResourceId`
- * names the task already holding the campaign. Two tasks over *disjoint* asset
- * sets are refused too: the guard is deliberately campaign-wide, because
- * overlapping runs made the per-asset status misleading rather than merely
- * contended.
+ * `FieldList`, whose message ends with one `Reason: `` ` token per failed rule: `PATTERN_MISMATCH`, `SENDER_DOMAIN_NOT_ALLIANCE_LEAD`, or
+ * `SENDER_DOMAIN_DKIM_MISSING` and/or `SENDER_DOMAIN_DMARC_MISSING`) — is thrown, and nothing starts. One task runs on a campaign at a
+ * time. A second concurrent call is refused with ConflictException / CAMPAIGN_ACTIVATION_IN_PROGRESS, whose `ResourceId` names the task
+ * already holding the campaign. Two tasks over *disjoint* asset sets are refused too: the guard is deliberately campaign-wide, because
+ * overlapping runs made the per-asset status misleading rather than merely contended. ``
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -129,8 +124,8 @@ export interface StartCampaignAssetActivationTaskCommandOutput extends StartCamp
  *  The request was denied due to request throttling.
  *
  * @throws {@link PartnerCentralMarketingServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralMarketing service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralMarketing service.
  *
  * @example Activate a whole campaign kit
  * ```javascript

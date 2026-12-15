@@ -225,7 +225,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -265,12 +266,15 @@ export type InspectorScanClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of InspectorScanClient class. This is resolved and normalized from the {@link InspectorScanClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of InspectorScanClient class. This is resolved and normalized from the
+ *  {@link InspectorScanClientConfig | constructor configuration interface}.
  */
 export interface InspectorScanClientResolvedConfig extends InspectorScanClientResolvedConfigType {}
 
 /**
- * <p>Amazon Inspector Scan is a vulnerability discovery service that scans a provided Software Bill of Materials (SBOM) for security vulnerabilities.</p>
+ * Amazon Inspector Scan is a vulnerability discovery service that scans a provided Software Bill of Materials (SBOM) for security
+ * vulnerabilities.
+ *
  * @public
  */
 export class InspectorScanClient extends __Client<
@@ -280,7 +284,8 @@ export class InspectorScanClient extends __Client<
   InspectorScanClientResolvedConfig
 > {
   /**
-   * The resolved configuration of InspectorScanClient class. This is resolved and normalized from the {@link InspectorScanClientConfig | constructor configuration interface}.
+   * The resolved configuration of InspectorScanClient class. This is resolved and normalized from the
+   * {@link InspectorScanClientConfig | constructor configuration interface}.
    */
   readonly config: InspectorScanClientResolvedConfig;
 

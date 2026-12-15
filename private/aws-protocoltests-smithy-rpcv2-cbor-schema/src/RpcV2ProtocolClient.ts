@@ -265,7 +265,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -305,7 +306,8 @@ export type RpcV2ProtocolClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of RpcV2ProtocolClient class. This is resolved and normalized from the {@link RpcV2ProtocolClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of RpcV2ProtocolClient class. This is resolved and normalized from the
+ *  {@link RpcV2ProtocolClientConfig | constructor configuration interface}.
  */
 export interface RpcV2ProtocolClientResolvedConfig extends RpcV2ProtocolClientResolvedConfigType {}
 
@@ -319,7 +321,8 @@ export class RpcV2ProtocolClient extends __Client<
   RpcV2ProtocolClientResolvedConfig
 > {
   /**
-   * The resolved configuration of RpcV2ProtocolClient class. This is resolved and normalized from the {@link RpcV2ProtocolClientConfig | constructor configuration interface}.
+   * The resolved configuration of RpcV2ProtocolClient class. This is resolved and normalized from the
+   * {@link RpcV2ProtocolClientConfig | constructor configuration interface}.
    */
   readonly config: RpcV2ProtocolClientResolvedConfig;
 

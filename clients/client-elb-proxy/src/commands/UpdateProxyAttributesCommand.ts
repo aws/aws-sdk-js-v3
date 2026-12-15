@@ -74,8 +74,8 @@ export interface UpdateProxyAttributesCommandOutput extends UpdateProxyAttribute
  *  The limit on the number of requests per second was exceeded.
  *
  * @throws {@link ELBProxyServiceException}
- * <p>Base exception class for all service exceptions from ELBProxy service.</p>
  *
+ * Base exception class for all service exceptions from ELBProxy service.
  *
  * @example To enable deletion protection
  * ```javascript

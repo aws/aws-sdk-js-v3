@@ -23,17 +23,16 @@ export interface AcceptVpcPeeringConnectionCommandInput extends AcceptVpcPeering
 export interface AcceptVpcPeeringConnectionCommandOutput extends AcceptVpcPeeringConnectionResult, __MetadataBearer {}
 
 /**
- * <p>Accept a VPC peering connection request. To accept a request, the VPC peering connection must
- *       be in the <code>pending-acceptance</code> state, and you must be the owner of the peer VPC.
- *       Use <a>DescribeVpcPeeringConnections</a> to view your outstanding VPC
- *       peering connection requests.</p>
- *          <p>For an inter-Region VPC peering connection request, you must accept the VPC peering
- *       connection in the Region of the accepter VPC.</p>
- *          <p>If the requester allows multipath resilience, accepting the request also allows multipath resilience
- *       for the accepter VPC, and the <code>multipathResilienceStatus</code> of the VPC peering connection becomes
- *       <code>enabled</code>. Additional charges apply. For more information, see <a href="http://aws.amazon.com/vpc/pricing/">Amazon VPC pricing</a>. To stop allowing
- *       multipath resilience for the accepter VPC, use <a>ModifyVpcPeeringConnectionOptions</a> and set
- *       <code>AllowMultipathResilience</code> to <code>false</code>.</p>
+ * Accept a VPC peering connection request. To accept a request, the VPC peering connection must be in the `pending-acceptance` state, and
+ * you must be the owner of the peer VPC. Use DescribeVpcPeeringConnections to view your outstanding VPC peering connection requests.
+ *
+ * For an inter-Region VPC peering connection request, you must accept the VPC peering connection in the Region of the accepter VPC.
+ *
+ * If the requester allows multipath resilience, accepting the request also allows multipath resilience for the accepter VPC, and the
+ * `multipathResilienceStatus` of the VPC peering connection becomes `enabled`. Additional charges apply. For more information, see
+ * [Amazon VPC pricing](http://aws.amazon.com/vpc/pricing/). To stop allowing multipath resilience for the accepter VPC, use
+ * ModifyVpcPeeringConnectionOptions and set `AllowMultipathResilience` to `false`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -121,8 +120,8 @@ export interface AcceptVpcPeeringConnectionCommandOutput extends AcceptVpcPeerin
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

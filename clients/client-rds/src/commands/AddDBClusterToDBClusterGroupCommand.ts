@@ -23,7 +23,11 @@ export interface AddDBClusterToDBClusterGroupCommandInput extends AddDBClusterTo
 export interface AddDBClusterToDBClusterGroupCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Adds an Aurora DB cluster to a DB cluster group.</p> <p>The DB cluster must use the same database engine as the DB cluster group. The DB cluster's maintenance window can't overlap the backup window of the DB cluster group, and its backup retention period must be at least the backup retention period of the DB cluster group.</p>
+ * Adds an Aurora DB cluster to a DB cluster group.
+ *
+ * The DB cluster must use the same database engine as the DB cluster group. The DB cluster's maintenance window can't overlap the backup
+ * window of the DB cluster group, and its backup retention period must be at least the backup retention period of the DB cluster group.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -50,23 +54,28 @@ export interface AddDBClusterToDBClusterGroupCommandOutput extends __MetadataBea
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupMemberQuotaExceededFault} (client fault)
- *  <p>The DB cluster group already has the maximum number of member DB clusters.</p>
+ *
+ * The DB cluster group already has the maximum number of member DB clusters.
  *
  * @throws {@link DBClusterGroupNotFoundFault} (client fault)
- *  <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+ *
+ * The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.
  *
  * @throws {@link DBClusterNotFoundFault} (client fault)
- *  <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+ *
+ * `DBClusterIdentifier` doesn't refer to an existing DB cluster.
  *
  * @throws {@link InvalidDBClusterGroupStateFault} (client fault)
- *  <p>The DB cluster group isn't in a valid state.</p>
+ *
+ * The DB cluster group isn't in a valid state.
  *
  * @throws {@link InvalidDBClusterStateFault} (client fault)
- *  <p>The requested operation can't be performed while the cluster is in this state.</p>
+ *
+ * The requested operation can't be performed while the cluster is in this state.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To add a DB cluster to a DB cluster group
  * ```javascript

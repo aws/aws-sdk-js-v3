@@ -62,27 +62,27 @@ export type LinkDirection = (typeof LinkDirection)[keyof typeof LinkDirection];
  */
 export const ErrorCode = {
   /**
-   * <p>A security group no longer exists.</p>
+   * A security group no longer exists.
    */
   EC2_SECURITY_GROUP_NOT_FOUND: "EC2_SECURITY_GROUP_NOT_FOUND",
   /**
-   * <p>A subnet has no free IP addresses.</p>
+   * A subnet has no free IP addresses.
    */
   EC2_SUBNET_IP_EXHAUSTION: "EC2_SUBNET_IP_EXHAUSTION",
   /**
-   * <p>A subnet no longer exists.</p>
+   * A subnet no longer exists.
    */
   EC2_SUBNET_NOT_FOUND: "EC2_SUBNET_NOT_FOUND",
   /**
-   * <p>RTB Fabric was denied when it assumed an IAM role in your account.</p>
+   * RTB Fabric was denied when it assumed an IAM role in your account.
    */
   IAM_ASSUME_ROLE_ACCESS_DENIED: "IAM_ASSUME_ROLE_ACCESS_DENIED",
   /**
-   * <p>An internal error in RTB Fabric.</p>
+   * An internal error in RTB Fabric.
    */
   INTERNAL_ERROR: "INTERNAL_ERROR",
   /**
-   * <p>The VPC no longer exists.</p>
+   * The VPC no longer exists.
    */
   VPC_NOT_FOUND: "VPC_NOT_FOUND",
 } as const;
@@ -166,11 +166,11 @@ export type Protocol = (typeof Protocol)[keyof typeof Protocol];
  */
 export const SubscriptionStatus = {
   /**
-   * <p>The access is current, and you can attach the module's versions.</p>
+   * The access is current, and you can attach the module's versions.
    */
   ACTIVE: "ACTIVE",
   /**
-   * <p>The subscription or share ended. The module is still listed, but its versions can't be attached.</p>
+   * The subscription or share ended. The module is still listed, but its versions can't be attached.
    */
   EXPIRED: "EXPIRED",
 } as const;
@@ -185,15 +185,15 @@ export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof Subscr
  */
 export const SubscriptionType = {
   /**
-   * <p>The module is an AWS built-in, available to everyone.</p>
+   * The module is an AWS built-in, available to everyone.
    */
   AWS_BUILT_IN: "AWS_BUILT_IN",
   /**
-   * <p>The access is through an AWS Marketplace subscription.</p>
+   * The access is through an AWS Marketplace subscription.
    */
   MARKETPLACE: "MARKETPLACE",
   /**
-   * <p>The module is your own, or a vendor shares it with you privately.</p>
+   * The module is your own, or a vendor shares it with you privately.
    */
   PRIVATE: "PRIVATE",
 } as const;
@@ -208,19 +208,19 @@ export type SubscriptionType = (typeof SubscriptionType)[keyof typeof Subscripti
  */
 export const ModuleVersionStatus = {
   /**
-   * <p>Attachable.</p>
+   * Attachable.
    */
   ACTIVE: "ACTIVE",
   /**
-   * <p>Terminal. Re-publish as a new version.</p>
+   * Terminal. Re-publish as a new version.
    */
   CREATE_FAILED: "CREATE_FAILED",
   /**
-   * <p>Being validated.</p>
+   * Being validated.
    */
   CREATING: "CREATING",
   /**
-   * <p>Terminal. Can't be attached.</p>
+   * Terminal. Can't be attached.
    */
   DEPRECATED: "DEPRECATED",
 } as const;
@@ -248,19 +248,19 @@ export type ClientRoutingPolicy = (typeof ClientRoutingPolicy)[keyof typeof Clie
  */
 export const ConfigurableAction = {
   /**
-   * <p>Requires ENRICH_REQUEST_EXT.</p>
+   * Requires ENRICH_REQUEST_EXT.
    */
   ENRICH_REQUEST_EXT: "ENRICH_REQUEST_EXT",
   /**
-   * <p>Requires ENRICH_REQUEST_HEADERS.</p>
+   * Requires ENRICH_REQUEST_HEADERS.
    */
   ENRICH_REQUEST_HEADERS: "ENRICH_REQUEST_HEADERS",
   /**
-   * <p>Requires FILTER.</p>
+   * Requires FILTER.
    */
   FILTER: "FILTER",
   /**
-   * <p>Requires READ_REQUEST_BODY or READ_REQUEST_HEADERS.</p>
+   * Requires READ_REQUEST_BODY or READ_REQUEST_HEADERS.
    */
   OBSERVE: "OBSERVE",
 } as const;
@@ -351,11 +351,11 @@ export type ResponderGatewayStatus = (typeof ResponderGatewayStatus)[keyof typeo
  */
 export const FailureMode = {
   /**
-   * <p>Short-circuit with a no-bid.</p>
+   * Short-circuit with a no-bid.
    */
   CLOSED: "CLOSED",
   /**
-   * <p>Continue the flow. The default.</p>
+   * Continue the flow. The default.
    */
   OPEN: "OPEN",
 } as const;
@@ -399,27 +399,27 @@ export type UpdateType = (typeof UpdateType)[keyof typeof UpdateType];
  */
 export const ModulePermission = {
   /**
-   * <p>Write data into the bid request's ext object.</p>
+   * Write data into the bid request's ext object.
    */
   ENRICH_REQUEST_EXT: "ENRICH_REQUEST_EXT",
   /**
-   * <p>Add headers to the bid request.</p>
+   * Add headers to the bid request.
    */
   ENRICH_REQUEST_HEADERS: "ENRICH_REQUEST_HEADERS",
   /**
-   * <p>Drop the bid request and return a no-bid.</p>
+   * Drop the bid request and return a no-bid.
    */
   FILTER: "FILTER",
   /**
-   * <p>Change the bid request body.</p>
+   * Change the bid request body.
    */
   MUTATE_REQUEST_BODY: "MUTATE_REQUEST_BODY",
   /**
-   * <p>Read the bid request body.</p>
+   * Read the bid request body.
    */
   READ_REQUEST_BODY: "READ_REQUEST_BODY",
   /**
-   * <p>Read the bid request headers.</p>
+   * Read the bid request headers.
    */
   READ_REQUEST_HEADERS: "READ_REQUEST_HEADERS",
 } as const;

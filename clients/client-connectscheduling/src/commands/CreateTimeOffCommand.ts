@@ -23,7 +23,38 @@ export interface CreateTimeOffCommandInput extends CreateTimeOffRequest {}
 export interface CreateTimeOffCommandOutput extends CreateTimeOffResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a time off request for a user. You don't provide a status, because Connect Customer owns the request lifecycle. To get the decided status, call <code>GetTimeOff</code> or use the time off state-change events.</p> <p> <code>ApprovalType</code> controls who approves the request. You can specify one of the following values:</p> <ul> <li> <p> <code>AWAIT_APPROVAL</code>: the request waits in <code>AWAITING_APPROVAL</code> until you call <code>ApproveTimeOff</code> or <code>RejectTimeOff</code>. Rule evaluation and the overlap check run at approval, not at creation. A waiting request doesn't reserve its window, so another request for the same window can be approved first.</p> </li> <li> <p> <code>AUTOMATIC</code>: Connect Customer evaluates the rules (time off balances and group allowances) and decides the request. The request can be <code>PENDING</code> while Connect Customer decides, and then ends <code>APPROVED</code> or <code>REJECTED</code>. If it overlaps another time off request for the user, the requested time off ends <code>REJECTED</code> with <code>CONFLICTING_TIME_OFF_REQUEST</code>. It also ends <code>REJECTED</code> if it overlaps overtime or voluntary time off. If the whole window is in the past, Connect Customer records failed rules as <code>WARNING</code> and doesn't reject the request, whatever the <code>RuleFailureAction</code>.</p> </li> </ul> <p>The staffing group's <i>Supervisor approval needed</i> setting doesn't apply to this operation. <code>ApprovalType</code> alone decides whether the request waits for approval. The operation fails with <code>ValidationException</code> on <code>UserId</code> in the following cases:</p> <ul> <li> <p>The user isn't in a staffing group, or the staffing group isn't associated with a forecast group.</p> </li> <li> <p>Time off isn't <a href="https://docs.aws.amazon.com/connect/latest/adminguide/enable-to.html">enabled</a> for the user's staffing group, or the user's staff rules don't allow time off.</p> </li> </ul> <p>To change the dates of a request, cancel it with <code>CancelTimeOff</code> and create a new request. The new request has a new <code>TimeOffId</code>.</p> <note> <p>Connect Customer doesn't check whether the principal that calls this operation supervises the user. The staffing group's approval settings also don't apply. IAM permissions are the only control. If you allow a principal to call this operation, that principal can send <code>ApprovalType</code> <code>AUTOMATIC</code> with <code>RuleFailureAction</code> <code>OVERRIDE</code> and approve a request past failed rules. Grant permission for this operation only to principals that you trust to override time off rules.</p> </note> <p>For information about time off in the Connect Customer admin website, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/scheduling-time-off.html">Time off management</a> in the <i>Connect Customer Administrator Guide</i>.</p>
+ * Creates a time off request for a user. You don't provide a status, because Connect Customer owns the request lifecycle. To get the
+ * decided status, call `GetTimeOff` or use the time off state-change events.
+ *
+ * `ApprovalType` controls who approves the request. You can specify one of the following values:
+ *
+ * - `AWAIT_APPROVAL`: the request waits in `AWAITING_APPROVAL` until you call `ApproveTimeOff` or `RejectTimeOff`. Rule evaluation and
+ *   the overlap check run at approval, not at creation. A waiting request doesn't reserve its window, so another request for the same
+ *   window can be approved first.
+ * - `AUTOMATIC`: Connect Customer evaluates the rules (time off balances and group allowances) and decides the request. The request can
+ *   be `PENDING` while Connect Customer decides, and then ends `APPROVED` or `REJECTED`. If it overlaps another time off request for the
+ *   user, the requested time off ends `REJECTED` with `CONFLICTING_TIME_OFF_REQUEST`. It also ends `REJECTED` if it overlaps overtime or
+ *   voluntary time off. If the whole window is in the past, Connect Customer records failed rules as `WARNING` and doesn't reject the
+ *   request, whatever the `RuleFailureAction`.
+ *
+ * The staffing group's *Supervisor approval needed* setting doesn't apply to this operation. `ApprovalType` alone decides whether the
+ * request waits for approval. The operation fails with `ValidationException` on `UserId` in the following cases:
+ *
+ * - The user isn't in a staffing group, or the staffing group isn't associated with a forecast group.
+ * - Time off isn't [enabled](https://docs.aws.amazon.com/connect/latest/adminguide/enable-to.html) for the user's staffing group, or the
+ *   user's staff rules don't allow time off.
+ *
+ * To change the dates of a request, cancel it with `CancelTimeOff` and create a new request. The new request has a new `TimeOffId`.
+ *
+ * > **Note:** Connect Customer doesn't check whether the principal that calls this operation supervises the user. The staffing group's
+ * > approval settings also don't apply. IAM permissions are the only control. If you allow a principal to call this operation, that
+ * > principal can send `ApprovalType` `AUTOMATIC` with `RuleFailureAction` `OVERRIDE` and approve a request past failed rules. Grant
+ * > permission for this operation only to principals that you trust to override time off rules.
+ *
+ * For information about time off in the Connect Customer admin website, see [Time off
+ * management](https://docs.aws.amazon.com/connect/latest/adminguide/scheduling-time-off.html) in the *Connect Customer Administrator
+ * Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -58,29 +89,36 @@ export interface CreateTimeOffCommandOutput extends CreateTimeOffResponse, __Met
  * @see {@link ConnectSchedulingClientResolvedConfig | config} for ConnectSchedulingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this action.</p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request could not be processed because of a conflict with the current state of the resource.</p>
+ *
+ * The request could not be processed because of a conflict with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing failed because of an error or failure with the service.</p>
+ *
+ * The request processing failed because of an error or failure with the service.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found.</p>
+ *
+ * The specified resource was not found.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would cause a service quota to be exceeded.</p>
+ *
+ * The request would cause a service quota to be exceeded.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by an AWS service.</p>
+ *
+ * The input fails to satisfy the constraints specified by an AWS service.
  *
  * @throws {@link ConnectSchedulingServiceException}
- * <p>Base exception class for all service exceptions from ConnectScheduling service.</p>
  *
+ * Base exception class for all service exceptions from ConnectScheduling service.
  *
  * @example To create a time off request that waits for approval
  * ```javascript

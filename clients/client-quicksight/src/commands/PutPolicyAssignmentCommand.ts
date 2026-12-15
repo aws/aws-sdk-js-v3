@@ -23,12 +23,13 @@ export interface PutPolicyAssignmentCommandInput extends PutPolicyAssignmentRequ
 export interface PutPolicyAssignmentCommandOutput extends PutPolicyAssignmentResponse, __MetadataBearer {}
 
 /**
- * <p>Assigns a governance policy to an Amazon Quick Sight principal. A principal can have one policy of each
- *          policy type. If the principal already has a policy of the same type, this operation replaces it.</p>
- *          <p>To make the change conditional, specify <code>ExistingPolicyArn</code>, <code>Revision</code>, or
- *          both. If the current assignment doesn't match, the request fails with a <code>ConflictException</code>
- *          and makes no change. If the principal already has the specified policy, the request succeeds and makes
- *          no change.</p>
+ * Assigns a governance policy to an Amazon Quick Sight principal. A principal can have one policy of each policy type. If the principal
+ * already has a policy of the same type, this operation replaces it.
+ *
+ * To make the change conditional, specify `ExistingPolicyArn`, `Revision`, or both. If the current assignment doesn't match, the request
+ * fails with a `ConflictException` and makes no change. If the principal already has the specified policy, the request succeeds and makes
+ * no change.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,29 +62,34 @@ export interface PutPolicyAssignmentCommandOutput extends PutPolicyAssignmentRes
  * @see {@link QuickSightClientResolvedConfig | config} for QuickSightClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have access to this item. The provided credentials couldn't be
- * 			validated. You might not be authorized to carry out the request. Make sure that your
- * 			account is authorized to use the Amazon Quick Sight service, that your policies have the
- * 			correct permissions, and that you are using the correct credentials.</p>
+ *
+ * You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the
+ * request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct
+ * permissions, and that you are using the correct credentials.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Updating or deleting a resource can cause an inconsistent state.</p>
+ *
+ * Updating or deleting a resource can cause an inconsistent state.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>An internal failure occurred.</p>
+ *
+ * An internal failure occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>One or more resources can't be found.</p>
+ *
+ * One or more resources can't be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Access is throttled.</p>
+ *
+ * Access is throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link QuickSightServiceException}
- * <p>Base exception class for all service exceptions from QuickSight service.</p>
  *
+ * Base exception class for all service exceptions from QuickSight service.
  *
  * @public
  */

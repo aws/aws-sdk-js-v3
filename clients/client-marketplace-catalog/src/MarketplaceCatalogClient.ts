@@ -291,7 +291,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -331,17 +332,18 @@ export type MarketplaceCatalogClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of MarketplaceCatalogClient class. This is resolved and normalized from the {@link MarketplaceCatalogClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MarketplaceCatalogClient class. This is resolved and normalized from the
+ *  {@link MarketplaceCatalogClientConfig | constructor configuration interface}.
  */
 export interface MarketplaceCatalogClientResolvedConfig extends MarketplaceCatalogClientResolvedConfigType {}
 
 /**
- * <p>Catalog API actions allow you to manage your entities through list, describe, and
- *             update capabilities. An <i>entity</i> can be a product or an offer on AWS Marketplace. </p>
- *          <p>You can automate your entity update process by integrating the AWS Marketplace Catalog
- *             API with your AWS Marketplace product build or deployment pipelines. You can also create
- *             your own applications on top of the Catalog API to manage your products on AWS
- *             Marketplace.</p>
+ * Catalog API actions allow you to manage your entities through list, describe, and update capabilities. An *entity* can be a product or
+ * an offer on AWS Marketplace.
+ *
+ * You can automate your entity update process by integrating the AWS Marketplace Catalog API with your AWS Marketplace product build or
+ * deployment pipelines. You can also create your own applications on top of the Catalog API to manage your products on AWS Marketplace.
+ *
  * @public
  */
 export class MarketplaceCatalogClient extends __Client<
@@ -351,7 +353,8 @@ export class MarketplaceCatalogClient extends __Client<
   MarketplaceCatalogClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MarketplaceCatalogClient class. This is resolved and normalized from the {@link MarketplaceCatalogClientConfig | constructor configuration interface}.
+   * The resolved configuration of MarketplaceCatalogClient class. This is resolved and normalized from the
+   * {@link MarketplaceCatalogClientConfig | constructor configuration interface}.
    */
   readonly config: MarketplaceCatalogClientResolvedConfig;
 

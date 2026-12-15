@@ -23,7 +23,10 @@ export interface AssociateAccountModelsCommandInput extends AssociateAccountMode
 export interface AssociateAccountModelsCommandOutput extends AssociateAccountModelsResult, __MetadataBearer {}
 
 /**
- * <p>Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list. You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the request would exceed the maximum number of models on your account's model list, the operation returns <code>ServiceQuotaExceededException</code>.</p>
+ * Adds models from the supported model catalog to your account's model list. The operation ignores models that are already on the list.
+ * You can specify up to 25 models in a request. If a model isn't in the supported model catalog, the operation returns an error. If the
+ * request would exceed the maximum number of models on your account's model list, the operation returns `ServiceQuotaExceededException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -50,26 +53,33 @@ export interface AssociateAccountModelsCommandOutput extends AssociateAccountMod
  * @see {@link WorkSpacesClientResolvedConfig | config} for WorkSpacesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The user is not authorized to access a resource.</p>
+ *
+ * The user is not authorized to access a resource.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+ *
+ * The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in
+ * use. Resolve the conflict, and then retry your request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource could not be found.</p>
+ *
+ * The resource could not be found.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+ *
+ * The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled. Retry the request with exponential backoff.</p>
+ *
+ * The request was throttled. Retry the request with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+ *
+ * Your request failed validation. Check the error message for the parameter that isn't valid.
  *
  * @throws {@link WorkSpacesServiceException}
- * <p>Base exception class for all service exceptions from WorkSpaces service.</p>
  *
+ * Base exception class for all service exceptions from WorkSpaces service.
  *
  * @example Example – Adding models to an account's model list
  * ```javascript

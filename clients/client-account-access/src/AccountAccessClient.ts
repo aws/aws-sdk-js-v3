@@ -270,7 +270,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -310,12 +311,15 @@ export type AccountAccessClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of AccountAccessClient class. This is resolved and normalized from the {@link AccountAccessClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AccountAccessClient class. This is resolved and normalized from the
+ *  {@link AccountAccessClientConfig | constructor configuration interface}.
  */
 export interface AccountAccessClientResolvedConfig extends AccountAccessClientResolvedConfigType {}
 
 /**
- * <p>Account access manager enables you to manage applications and entitlements that grant IAM Identity Center principals access to IAM roles across accounts.</p>
+ * Account access manager enables you to manage applications and entitlements that grant IAM Identity Center principals access to IAM
+ * roles across accounts.
+ *
  * @public
  */
 export class AccountAccessClient extends __Client<
@@ -325,7 +329,8 @@ export class AccountAccessClient extends __Client<
   AccountAccessClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AccountAccessClient class. This is resolved and normalized from the {@link AccountAccessClientConfig | constructor configuration interface}.
+   * The resolved configuration of AccountAccessClient class. This is resolved and normalized from the
+   * {@link AccountAccessClientConfig | constructor configuration interface}.
    */
   readonly config: AccountAccessClientResolvedConfig;
 

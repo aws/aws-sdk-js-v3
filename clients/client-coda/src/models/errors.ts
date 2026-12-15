@@ -5,7 +5,8 @@ import { CODAServiceException as __BaseException } from "./CODAServiceException"
 import type { ResourceType } from "./enums";
 
 /**
- * <p>You don't have permission to perform this action.</p>
+ * You don't have permission to perform this action.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -13,7 +14,8 @@ export class AccessDeniedException extends __BaseException {
   readonly name = "AccessDeniedException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;
@@ -32,7 +34,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request was rejected because it conflicts with the current state of the resource.</p>
+ * The request was rejected because it conflicts with the current state of the resource.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -40,19 +43,22 @@ export class ConflictException extends __BaseException {
   readonly name = "ConflictException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The ARN of the resource that is in conflict. This member is present only when the error identifies a resource.</p>
+   * The ARN of the resource that is in conflict. This member is present only when the error identifies a resource.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that is in conflict. This member is present only when the error identifies a resource.</p>
+   * The type of the resource that is in conflict. This member is present only when the error identifies a resource.
+   *
    * @public
    */
   ResourceType?: ResourceType | undefined;
@@ -73,7 +79,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>The request failed because of an unexpected server-side error.</p>
+ * The request failed because of an unexpected server-side error.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -82,7 +89,8 @@ export class InternalServerException extends __BaseException {
   readonly $fault = "server" as const;
   $retryable = {};
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;
@@ -101,7 +109,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The request was rejected because it referenced a resource that does not exist.</p>
+ * The request was rejected because it referenced a resource that does not exist.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -109,19 +118,22 @@ export class ResourceNotFoundException extends __BaseException {
   readonly name = "ResourceNotFoundException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The ARN of the resource that was not found. This member is present only when the error identifies a resource.</p>
+   * The ARN of the resource that was not found. This member is present only when the error identifies a resource.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that was not found.</p>
+   * The type of the resource that was not found.
+   *
    * @public
    */
   ResourceType?: ResourceType | undefined;
@@ -142,7 +154,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The request was rejected because it would exceed a service quota.</p>
+ * The request was rejected because it would exceed a service quota.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -150,25 +163,29 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The Service Quotas quota code of the quota that was exceeded.</p>
+   * The Service Quotas quota code of the quota that was exceeded.
+   *
    * @public
    */
   QuotaCode?: string | undefined;
 
   /**
-   * <p>The service code of the quota.</p>
+   * The service code of the quota.
+   *
    * @public
    */
   ServiceCode?: string | undefined;
 
   /**
-   * <p>The type of the resource that the quota limits.</p>
+   * The type of the resource that the quota limits.
+   *
    * @public
    */
   ResourceType?: ResourceType | undefined;
@@ -190,7 +207,8 @@ export class ServiceQuotaExceededException extends __BaseException {
 }
 
 /**
- * <p>The request was rejected because of throttling.</p>
+ * The request was rejected because of throttling.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -201,7 +219,8 @@ export class ThrottlingException extends __BaseException {
     throttling: true,
   };
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;
@@ -220,7 +239,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request was rejected because the input is not valid.</p>
+ * The request was rejected because the input is not valid.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -228,7 +248,8 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;

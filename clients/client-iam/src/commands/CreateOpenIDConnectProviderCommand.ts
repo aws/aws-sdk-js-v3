@@ -23,62 +23,51 @@ export interface CreateOpenIDConnectProviderCommandInput extends CreateOpenIDCon
 export interface CreateOpenIDConnectProviderCommandOutput extends CreateOpenIDConnectProviderResponse, __MetadataBearer {}
 
 /**
- * <p>Creates an IAM entity to describe an identity provider (IdP) that supports <a href="http://openid.net/connect/">OpenID Connect (OIDC)</a>.</p>
- *          <p>The OIDC provider that you create with this operation can be used as a principal in a
- *             role's trust policy. Such a policy establishes a trust relationship between Amazon Web Services and
- *             the OIDC provider.</p>
- *          <p>If you are using an OIDC identity provider from Google, Facebook, or Amazon Cognito, you don't
- *             need to create a separate IAM identity provider. These OIDC identity providers are
- *             already built-in to Amazon Web Services and are available for your use. Instead, you can move directly
- *             to creating new roles using your identity provider. To learn more, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html">Creating
- *                 a role for web identity or OpenID connect federation</a> in the <i>IAM
- *                 User Guide</i>.</p>
- *          <p>When you create the IAM OIDC provider, you specify the following:</p>
- *          <ul>
- *             <li>
- *                <p>The URL of the OIDC identity provider (IdP) to trust</p>
- *             </li>
- *             <li>
- *                <p>A list of client IDs (also known as audiences) that identify the application
- *                     or applications allowed to authenticate using the OIDC provider</p>
- *             </li>
- *             <li>
- *                <p>A list of tags that are attached to the specified IAM OIDC provider</p>
- *             </li>
- *             <li>
- *                <p>A list of thumbprints of one or more server certificates that the IdP
- *                     uses</p>
- *             </li>
- *             <li>
- *                <p>A trusted identity propagation context provider that defines how the subject
- *                     is derived and how keys from the provider's token are mapped into trusted
- *                     context keys. Specifying a context provider enables trusted identity propagation
- *                     for the provider. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html">ContextProvider</a>.</p>
- *             </li>
- *             <li>
- *                <p>The ARN of an IAM Identity Center instance to associate with the OIDC
- *                     provider. If you specify an IAM Identity Center instance, you must also
- *                     specify a context provider.</p>
- *             </li>
- *          </ul>
- *          <p>You get the URL, client IDs, and thumbprints from the OIDC IdP you want to use to
- *             access Amazon Web Services.</p>
- *          <note>
- *             <p>Amazon Web Services secures communication with OIDC identity providers (IdPs) using our library of
- *             trusted root certificate authorities (CAs) to verify the JSON Web Key Set (JWKS)
- *             endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is not signed
- *             by one of these trusted CAs, only then we secure communication using the thumbprints set
- *             in the IdP's configuration.</p>
- *          </note>
- *          <note>
- *             <p>The trust for the OIDC provider is derived from the IAM provider that this
- *                 operation creates. Therefore, it is best to limit access to the <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html">CreateOpenIDConnectProvider</a> operation to highly privileged
- *                 users.</p>
- *          </note>
- *          <p>To control who can configure trusted identity propagation on an OIDC provider, use the
- *             <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation">iam:EnableIdentityPropagation</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation">iam:EnableIdentityCenterAssociation</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers">iam:RequestIdentityProviderIssuers</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers">iam:ResourceIdentityProviderIssuers</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn">iam:RequestIdentityCenterInstanceArn</a>, and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn">iam:ResourceIdentityCenterInstanceArn</a> condition keys in IAM
- *             policies. The <code>Request</code> keys contain the values in the request. The
- *                 <code>Resource</code> keys contain the values stored on the provider.</p>
+ * Creates an IAM entity to describe an identity provider (IdP) that supports [OpenID Connect (OIDC)](http://openid.net/connect/).
+ *
+ * The OIDC provider that you create with this operation can be used as a principal in a role's trust policy. Such a policy establishes a
+ * trust relationship between Amazon Web Services and the OIDC provider.
+ *
+ * If you are using an OIDC identity provider from Google, Facebook, or Amazon Cognito, you don't need to create a separate IAM identity
+ * provider. These OIDC identity providers are already built-in to Amazon Web Services and are available for your use. Instead, you can
+ * move directly to creating new roles using your identity provider. To learn more, see [Creating a role for web identity or OpenID
+ * connect federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html) in the *IAM User Guide*.
+ *
+ * When you create the IAM OIDC provider, you specify the following:
+ *
+ * - The URL of the OIDC identity provider (IdP) to trust
+ * - A list of client IDs (also known as audiences) that identify the application or applications allowed to authenticate using the OIDC
+ *   provider
+ * - A list of tags that are attached to the specified IAM OIDC provider
+ * - A list of thumbprints of one or more server certificates that the IdP uses
+ * - A trusted identity propagation context provider that defines how the subject is derived and how keys from the provider's token are
+ *   mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more
+ *   information, see [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
+ * - The ARN of an IAM Identity Center instance to associate with the OIDC provider. If you specify an IAM Identity Center instance, you
+ *   must also specify a context provider.
+ *
+ * You get the URL, client IDs, and thumbprints from the OIDC IdP you want to use to access Amazon Web Services.
+ *
+ * > **Note:** Amazon Web Services secures communication with OIDC identity providers (IdPs) using our library of trusted root certificate
+ * > authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is
+ * > not signed by one of these trusted CAs, only then we secure communication using the thumbprints set in the IdP's configuration.
+ *
+ * > **Note:** The trust for the OIDC provider is derived from the IAM provider that this operation creates. Therefore, it is best to
+ * > limit access to the
+ * > [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) operation to
+ * > highly privileged users.
+ *
+ * To control who can configure trusted identity propagation on an OIDC provider, use the
+ * [iam:EnableIdentityPropagation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation),
+ * [iam:EnableIdentityCenterAssociation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation),
+ * [iam:RequestIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers),
+ * [iam:ResourceIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers),
+ * [iam:RequestIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn),
+ * and
+ * [iam:ResourceIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn)
+ * condition keys in IAM policies. The `Request` keys contain the values in the request. The `Resource` keys contain the values stored on
+ * the provider.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -135,32 +124,34 @@ export interface CreateOpenIDConnectProviderCommandOutput extends CreateOpenIDCo
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link ConcurrentModificationException} (client fault)
- *  <p>The request was rejected because multiple requests to change this object were submitted
- *       simultaneously. Wait a few minutes and submit your request again.</p>
+ *
+ * The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit
+ * your request again.
  *
  * @throws {@link EntityAlreadyExistsException} (client fault)
- *  <p>The request was rejected because it attempted to create a resource that already
- *       exists.</p>
+ *
+ * The request was rejected because it attempted to create a resource that already exists.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The request was rejected because it attempted to create resources beyond the current
- *       Amazon Web Services account limits. The error message describes the limit exceeded.</p>
+ *
+ * The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error
+ * message describes the limit exceeded.
  *
  * @throws {@link OpenIdIdpCommunicationErrorException} (client fault)
- *  <p>The request failed because IAM cannot connect to the OpenID Connect identity provider
- *       URL.</p>
+ *
+ * The request failed because IAM cannot connect to the OpenID Connect identity provider URL.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @example To create an instance profile
  * ```javascript

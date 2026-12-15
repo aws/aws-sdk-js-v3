@@ -23,9 +23,15 @@ export interface ListSnapshotOperationsCommandInput extends ListSnapshotOperatio
 export interface ListSnapshotOperationsCommandOutput extends ListSnapshotOperationsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the operations that were performed on the specified enhanced snapshot, such as <code>CreateSnapshot</code>, <code>ImportSnapshot</code>, and <code>ExportSnapshot</code>. The response includes a summary of each operation.</p>
- *          <p>You can specify only one of the <code>SnapshotOperation</code> or <code>SnapshotOperationStatus</code> filters in a request. If you specify both, <code>InvalidArgumentException</code> is returned.</p>
- *          <p>To get the complete description of a specific operation, use <code>DescribeSnapshotOperation</code>. Snapshot operations are available for 90 days after they are created.</p>
+ * Lists the operations that were performed on the specified enhanced snapshot, such as `CreateSnapshot`, `ImportSnapshot`, and
+ * `ExportSnapshot`. The response includes a summary of each operation.
+ *
+ * You can specify only one of the `SnapshotOperation` or `SnapshotOperationStatus` filters in a request. If you specify both,
+ * `InvalidArgumentException` is returned.
+ *
+ * To get the complete description of a specific operation, use `DescribeSnapshotOperation`. Snapshot operations are available for 90 days
+ * after they are created.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,18 +71,20 @@ export interface ListSnapshotOperationsCommandOutput extends ListSnapshotOperati
  * @see {@link KinesisAnalyticsV2ClientResolvedConfig | config} for KinesisAnalyticsV2Client's `config` shape.
  *
  * @throws {@link InvalidArgumentException} (client fault)
- *  <p>The specified input parameter value is not valid.</p>
+ *
+ * The specified input parameter value is not valid.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified application, snapshot, or snapshot operation can't be found.</p>
+ *
+ * The specified application, snapshot, or snapshot operation can't be found.
  *
  * @throws {@link UnsupportedOperationException} (client fault)
- *  <p>The request was rejected because a specified parameter is not supported or a specified resource is not valid for this
- *       operation. </p>
+ *
+ * The request was rejected because a specified parameter is not supported or a specified resource is not valid for this operation.
  *
  * @throws {@link KinesisAnalyticsV2ServiceException}
- * <p>Base exception class for all service exceptions from KinesisAnalyticsV2 service.</p>
  *
+ * Base exception class for all service exceptions from KinesisAnalyticsV2 service.
  *
  * @public
  */

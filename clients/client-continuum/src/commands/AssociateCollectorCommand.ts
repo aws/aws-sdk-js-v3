@@ -23,7 +23,12 @@ export interface AssociateCollectorCommandInput extends AssociateCollectorInput 
 export interface AssociateCollectorCommandOutput extends AssociateCollectorOutput, __MetadataBearer {}
 
 /**
- * <p>Associates one Collector with this Environment and configures the customer role Continuum uses to authorize access to associated Collector data. The caller must have permission on the Environment and permission to pass the role. Continuum assumes the supplied role and calls GetCollectorDataAccessAuthorization on the requested Collector; only a successful authorization response permits the association. The caller does not need Collector data-access permission. The Environment retains its other Collector associations. Calling again with an existing association is safe and does not create a duplicate.</p>
+ * Associates one Collector with this Environment and configures the customer role Continuum uses to authorize access to associated
+ * Collector data. The caller must have permission on the Environment and permission to pass the role. Continuum assumes the supplied role
+ * and calls GetCollectorDataAccessAuthorization on the requested Collector; only a successful authorization response permits the
+ * association. The caller does not need Collector data-access permission. The Environment retains its other Collector associations.
+ * Calling again with an existing association is safe and does not create a duplicate.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -58,26 +63,32 @@ export interface AssociateCollectorCommandOutput extends AssociateCollectorOutpu
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+ *
+ * You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the state of the resource and try again.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An unexpected error occurred on the server. Try the request again.</p>
+ *
+ * An unexpected error occurred on the server. Try the request again.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+ *
+ * The resource you requested doesn't exist. Check the identifier and try again.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. Check the request parameters and try again.</p>
+ *
+ * The request isn't valid. Check the request parameters and try again.
  *
  * @throws {@link ContinuumServiceException}
- * <p>Base exception class for all service exceptions from Continuum service.</p>
  *
+ * Base exception class for all service exceptions from Continuum service.
  *
  * @public
  */

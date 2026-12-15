@@ -23,7 +23,8 @@ export interface GetSubscriptionHistoryCommandInput extends GetSubscriptionHisto
 export interface GetSubscriptionHistoryCommandOutput extends GetSubscriptionHistoryResponse, __MetadataBearer {}
 
 /**
- * Returns the historical subscription records for a user. We recommend using pagination to ensure that the operation returns quickly and successfully.
+ * Returns the historical subscription records for a user. We recommend using pagination to ensure that the operation returns quickly and
+ * successfully.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -78,8 +79,8 @@ export interface GetSubscriptionHistoryCommandOutput extends GetSubscriptionHist
  *  The request failed input validation.
  *
  * @throws {@link AppMonetizationServiceException}
- * <p>Base exception class for all service exceptions from AppMonetization service.</p>
  *
+ * Base exception class for all service exceptions from AppMonetization service.
  *
  * @public
  */

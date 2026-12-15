@@ -285,7 +285,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -325,12 +326,19 @@ export type OpenSearchMemoryClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of OpenSearchMemoryClient class. This is resolved and normalized from the {@link OpenSearchMemoryClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of OpenSearchMemoryClient class. This is resolved and normalized from the
+ *  {@link OpenSearchMemoryClientConfig | constructor configuration interface}.
  */
 export interface OpenSearchMemoryClientResolvedConfig extends OpenSearchMemoryClientResolvedConfigType {}
 
 /**
- * <p>Amazon OpenSearch Memory lets your AI agents and applications recall facts and summaries across sessions. Your agents send events, such as conversation turns, and search the memories derived from them.</p> <p>A space groups related events and memories, and holds the memory strategies that you configure for them. Use the space operations to create, get, list, update, and delete spaces. Use the event and memory operations to write, read, list, search, update, and delete a space's events and memories.</p>
+ * Amazon OpenSearch Memory lets your AI agents and applications recall facts and summaries across sessions. Your agents send events, such
+ * as conversation turns, and search the memories derived from them.
+ *
+ * A space groups related events and memories, and holds the memory strategies that you configure for them. Use the space operations to
+ * create, get, list, update, and delete spaces. Use the event and memory operations to write, read, list, search, update, and delete a
+ * space's events and memories.
+ *
  * @public
  */
 export class OpenSearchMemoryClient extends __Client<
@@ -340,7 +348,8 @@ export class OpenSearchMemoryClient extends __Client<
   OpenSearchMemoryClientResolvedConfig
 > {
   /**
-   * The resolved configuration of OpenSearchMemoryClient class. This is resolved and normalized from the {@link OpenSearchMemoryClientConfig | constructor configuration interface}.
+   * The resolved configuration of OpenSearchMemoryClient class. This is resolved and normalized from the
+   * {@link OpenSearchMemoryClientConfig | constructor configuration interface}.
    */
   readonly config: OpenSearchMemoryClientResolvedConfig;
 

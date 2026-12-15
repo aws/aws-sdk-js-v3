@@ -6,7 +6,8 @@ import type { ValidationExceptionReason } from "./enums";
 import type { ValidationExceptionField } from "./models_0";
 
 /**
- * <p>You do not have sufficient permissions to perform this action.</p>
+ * You do not have sufficient permissions to perform this action.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -29,7 +30,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request could not be processed because of a conflict with the current state of the resource.</p>
+ * The request could not be processed because of a conflict with the current state of the resource.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -38,13 +40,15 @@ export class ConflictException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
-   * <p>The identifier or ARN of the resource that is in conflict.</p>
+   * The identifier or ARN of the resource that is in conflict.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that is in conflict.</p>
+   * The type of the resource that is in conflict.
+   *
    * @public
    */
   ResourceType?: string | undefined;
@@ -65,7 +69,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>The request processing failed because of an error or failure with the service.</p>
+ * The request processing failed because of an error or failure with the service.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -75,7 +80,8 @@ export class InternalServerException extends __BaseException {
   $retryable = {};
   Message: string | undefined;
   /**
-   * <p>The number of seconds to wait before retrying.</p>
+   * The number of seconds to wait before retrying.
+   *
    * @public
    */
   RetryAfterSeconds?: number | undefined;
@@ -95,7 +101,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The specified resource was not found.</p>
+ * The specified resource was not found.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -104,13 +111,15 @@ export class ResourceNotFoundException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
-   * <p>The identifier or ARN of the resource that was not found.</p>
+   * The identifier or ARN of the resource that was not found.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that was not found.</p>
+   * The type of the resource that was not found.
+   *
    * @public
    */
   ResourceType?: string | undefined;
@@ -131,7 +140,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The request was denied due to request throttling.</p>
+ * The request was denied due to request throttling.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -143,19 +153,22 @@ export class ThrottlingException extends __BaseException {
   };
   Message: string | undefined;
   /**
-   * <p>The code of the quota that was throttled, for use with the Service Quotas API.</p>
+   * The code of the quota that was throttled, for use with the Service Quotas API.
+   *
    * @public
    */
   QuotaCode?: string | undefined;
 
   /**
-   * <p>The code of the service that owns the quota.</p>
+   * The code of the service that owns the quota.
+   *
    * @public
    */
   ServiceCode?: string | undefined;
 
   /**
-   * <p>The number of seconds to wait before retrying.</p>
+   * The number of seconds to wait before retrying.
+   *
    * @public
    */
   RetryAfterSeconds?: number | undefined;
@@ -177,7 +190,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The input fails to satisfy the constraints specified by an AWS service.</p>
+ * The input fails to satisfy the constraints specified by an AWS service.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -186,13 +200,15 @@ export class ValidationException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
-   * <p>The reason the input failed validation. Branch on this value rather than on the message wording.</p>
+   * The reason the input failed validation. Branch on this value rather than on the message wording.
+   *
    * @public
    */
   Reason?: ValidationExceptionReason | undefined;
 
   /**
-   * <p>The specific input fields that failed validation, when <code>Reason</code> is <code>FIELD_VALIDATION_FAILED</code>.</p>
+   * The specific input fields that failed validation, when `Reason` is `FIELD_VALIDATION_FAILED`.
+   *
    * @public
    */
   FieldList?: ValidationExceptionField[] | undefined;
@@ -213,7 +229,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The request would cause a service quota to be exceeded.</p>
+ * The request would cause a service quota to be exceeded.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -222,25 +239,29 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
-   * <p>The code of the quota that would be exceeded, for use with the Service Quotas API.</p>
+   * The code of the quota that would be exceeded, for use with the Service Quotas API.
+   *
    * @public
    */
   QuotaCode?: string | undefined;
 
   /**
-   * <p>The code of the service that owns the quota.</p>
+   * The code of the service that owns the quota.
+   *
    * @public
    */
   ServiceCode?: string | undefined;
 
   /**
-   * <p>The identifier or ARN of the resource whose quota would be exceeded.</p>
+   * The identifier or ARN of the resource whose quota would be exceeded.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource whose quota would be exceeded.</p>
+   * The type of the resource whose quota would be exceeded.
+   *
    * @public
    */
   ResourceType?: string | undefined;

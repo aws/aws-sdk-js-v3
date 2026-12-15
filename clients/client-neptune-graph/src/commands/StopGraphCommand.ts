@@ -23,7 +23,11 @@ export interface StopGraphCommandInput extends StopGraphInput {}
 export interface StopGraphCommandOutput extends StopGraphOutput, __MetadataBearer {}
 
 /**
- * <p>Stops the specific graph.</p> <note> <p>Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph sessions, it isn't required.</p> </note>
+ * Stops the specific graph.
+ *
+ * > **Note:** Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph
+ * > sessions, it isn't required.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,23 +78,28 @@ export interface StopGraphCommandOutput extends StopGraphOutput, __MetadataBeare
  * @see {@link NeptuneGraphClientResolvedConfig | config} for NeptuneGraphClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Raised when a conflict is encountered.</p>
+ *
+ * Raised when a conflict is encountered.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>A failure occurred on the server.</p>
+ *
+ * A failure occurred on the server.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>A specified resource could not be located.</p>
+ *
+ * A specified resource could not be located.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The exception was interrupted by throttling.</p>
+ *
+ * The exception was interrupted by throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>A resource could not be validated.</p>
+ *
+ * A resource could not be validated.
  *
  * @throws {@link NeptuneGraphServiceException}
- * <p>Base exception class for all service exceptions from NeptuneGraph service.</p>
  *
+ * Base exception class for all service exceptions from NeptuneGraph service.
  *
  * @public
  */

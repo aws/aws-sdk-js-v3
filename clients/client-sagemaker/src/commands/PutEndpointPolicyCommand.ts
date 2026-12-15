@@ -23,7 +23,17 @@ export interface PutEndpointPolicyCommandInput extends PutEndpointPolicyRequest 
 export interface PutEndpointPolicyCommandOutput extends PutEndpointPolicyResponse, __MetadataBearer {}
 
 /**
- * <p>Attaches a resource-based policy to an endpoint. With an endpoint policy, you can allow other Amazon Web Services accounts to send requests to your endpoint, or to inference components on it, through an inference router. The policy that you specify replaces the endpoint's existing policy, if it has one.</p> <p>You can't attach a policy to an endpoint whose status is <code>Deleting</code> or <code>Failed</code>. SageMaker AI rejects a policy that doesn't follow the endpoint policy rules. For information about the policy rules, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-cross-account.html">Use destinations in other accounts</a>.</p> <p>Policy changes typically take effect within 30 seconds, and can take up to 5 minutes. If you delete the endpoint, its policy is also deleted, and a new endpoint with the same name has no policy.</p>
+ * Attaches a resource-based policy to an endpoint. With an endpoint policy, you can allow other Amazon Web Services accounts to send
+ * requests to your endpoint, or to inference components on it, through an inference router. The policy that you specify replaces the
+ * endpoint's existing policy, if it has one.
+ *
+ * You can't attach a policy to an endpoint whose status is `Deleting` or `Failed`. SageMaker AI rejects a policy that doesn't follow the
+ * endpoint policy rules. For information about the policy rules, see [Use destinations in other
+ * accounts](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router-cross-account.html).
+ *
+ * Policy changes typically take effect within 30 seconds, and can take up to 5 minutes. If you delete the endpoint, its policy is also
+ * deleted, and a new endpoint with the same name has no policy.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -51,11 +61,12 @@ export interface PutEndpointPolicyCommandOutput extends PutEndpointPolicyRespons
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

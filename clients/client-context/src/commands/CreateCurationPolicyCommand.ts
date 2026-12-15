@@ -23,7 +23,10 @@ export interface CreateCurationPolicyCommandInput extends CreateCurationPolicyRe
 export interface CreateCurationPolicyCommandOutput extends CreateCurationPolicyResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a curation policy, which decides which changes to an agent context are held for review as curation proposals instead of applied automatically. The policy starts as an unpublished draft. The agent contexts associated with it enforce it once CreateCurationPolicyVersion publishes it.</p>
+ * Creates a curation policy, which decides which changes to an agent context are held for review as curation proposals instead of applied
+ * automatically. The policy starts as an unpublished draft. The agent contexts associated with it enforce it once
+ * CreateCurationPolicyVersion publishes it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -67,26 +70,32 @@ export interface CreateCurationPolicyCommandOutput extends CreateCurationPolicyR
  * @see {@link ContextClientResolvedConfig | config} for ContextClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota. Check the quota that <code>quotaCode</code> names, reduce your usage, and then retry the request.</p>
+ *
+ * The request would exceed a service quota. Check the quota that `quotaCode` names, reduce your usage, and then retry the request.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.</p>
+ *
+ * You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an internal error. Retry the request.</p>
+ *
+ * The request failed because of an internal error. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because it exceeded a request rate quota. Wait, then retry the request.</p>
+ *
+ * The request was denied because it exceeded a request rate quota. Wait, then retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.</p>
+ *
+ * The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.
  *
  * @throws {@link ContextServiceException}
- * <p>Base exception class for all service exceptions from Context service.</p>
  *
+ * Base exception class for all service exceptions from Context service.
  *
  * @example Create a curation policy
  * ```javascript

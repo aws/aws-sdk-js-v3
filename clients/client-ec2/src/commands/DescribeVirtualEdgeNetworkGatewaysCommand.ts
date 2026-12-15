@@ -26,7 +26,8 @@ export interface DescribeVirtualEdgeNetworkGatewaysCommandInput extends Describe
 export interface DescribeVirtualEdgeNetworkGatewaysCommandOutput extends DescribeVirtualEdgeNetworkGatewaysResult, __MetadataBearer {}
 
 /**
- * <p>Describes one or more virtual edge network gateways.</p>
+ * Describes one or more virtual edge network gateways.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -84,8 +85,8 @@ export interface DescribeVirtualEdgeNetworkGatewaysCommandOutput extends Describ
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To describe specified virtual edge network gateways
  * ```javascript

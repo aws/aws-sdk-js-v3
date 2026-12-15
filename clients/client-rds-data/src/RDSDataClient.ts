@@ -249,7 +249,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -289,12 +290,25 @@ export type RDSDataClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of RDSDataClient class. This is resolved and normalized from the {@link RDSDataClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of RDSDataClient class. This is resolved and normalized from the
+ *  {@link RDSDataClientConfig | constructor configuration interface}.
  */
 export interface RDSDataClientResolvedConfig extends RDSDataClientResolvedConfigType {}
 
 /**
- * <fullname>RDS Data API</fullname> <p>Amazon RDS provides an HTTP endpoint to run SQL statements on an Amazon Aurora DB cluster. To run these statements, you use the RDS Data API (Data API).</p> <p>Data API is available with the following types of Aurora databases:</p> <ul> <li> <p>Aurora PostgreSQL - Serverless and provisioned</p> </li> <li> <p>Aurora MySQL - Serverless and provisioned</p> </li> </ul> <p>For more information about the Data API, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html">Using RDS Data API</a> in the <i>Amazon Aurora User Guide</i>.</p>
+ * RDS Data API
+ *
+ * Amazon RDS provides an HTTP endpoint to run SQL statements on an Amazon Aurora DB cluster. To run these statements, you use the RDS
+ * Data API (Data API).
+ *
+ * Data API is available with the following types of Aurora databases:
+ *
+ * - Aurora PostgreSQL - Serverless and provisioned
+ * - Aurora MySQL - Serverless and provisioned
+ *
+ * For more information about the Data API, see [Using RDS Data
+ * API](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html) in the *Amazon Aurora User Guide*.
+ *
  * @public
  */
 export class RDSDataClient extends __Client<
@@ -304,7 +318,8 @@ export class RDSDataClient extends __Client<
   RDSDataClientResolvedConfig
 > {
   /**
-   * The resolved configuration of RDSDataClient class. This is resolved and normalized from the {@link RDSDataClientConfig | constructor configuration interface}.
+   * The resolved configuration of RDSDataClient class. This is resolved and normalized from the
+   * {@link RDSDataClientConfig | constructor configuration interface}.
    */
   readonly config: RDSDataClientResolvedConfig;
 

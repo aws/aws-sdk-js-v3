@@ -27,7 +27,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * The request conflicts with the current state of the resource, such as a duplicate identifier or a version mismatch. Retrieve the current state of the resource and retry the request.
+ * The request conflicts with the current state of the resource, such as a duplicate identifier or a version mismatch. Retrieve the
+ * current state of the resource and retry the request.
  * @public
  */
 export class ConflictException extends __BaseException {

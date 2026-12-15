@@ -330,7 +330,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -350,7 +351,8 @@ export type PartnerCentralRevenueMeasurementClientConfigType = Partial<__SmithyC
 /**
  * @public
  *
- *  The configuration interface of PartnerCentralRevenueMeasurementClient class constructor that set the region, credentials and other options.
+ *  The configuration interface of PartnerCentralRevenueMeasurementClient class constructor that set the region, credentials and other
+ *  options.
  */
 export interface PartnerCentralRevenueMeasurementClientConfig extends PartnerCentralRevenueMeasurementClientConfigType {}
 
@@ -370,12 +372,15 @@ export type PartnerCentralRevenueMeasurementClientResolvedConfigType = __SmithyR
 /**
  * @public
  *
- *  The resolved configuration interface of PartnerCentralRevenueMeasurementClient class. This is resolved and normalized from the {@link PartnerCentralRevenueMeasurementClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PartnerCentralRevenueMeasurementClient class. This is resolved and normalized from the
+ *  {@link PartnerCentralRevenueMeasurementClientConfig | constructor configuration interface}.
  */
 export interface PartnerCentralRevenueMeasurementClientResolvedConfig extends PartnerCentralRevenueMeasurementClientResolvedConfigType {}
 
 /**
- * <p>AWS Partner Central Revenue Measurement API for creating, managing, and tracking revenue attributions and their allocations with deal entities such as offers and opportunities.</p>
+ * AWS Partner Central Revenue Measurement API for creating, managing, and tracking revenue attributions and their allocations with deal
+ * entities such as offers and opportunities.
+ *
  * @public
  */
 export class PartnerCentralRevenueMeasurementClient extends __Client<
@@ -385,7 +390,8 @@ export class PartnerCentralRevenueMeasurementClient extends __Client<
   PartnerCentralRevenueMeasurementClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PartnerCentralRevenueMeasurementClient class. This is resolved and normalized from the {@link PartnerCentralRevenueMeasurementClientConfig | constructor configuration interface}.
+   * The resolved configuration of PartnerCentralRevenueMeasurementClient class. This is resolved and normalized from the
+   * {@link PartnerCentralRevenueMeasurementClientConfig | constructor configuration interface}.
    */
   readonly config: PartnerCentralRevenueMeasurementClientResolvedConfig;
 

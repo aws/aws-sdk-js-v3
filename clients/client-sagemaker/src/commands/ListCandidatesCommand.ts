@@ -23,7 +23,14 @@ export interface ListCandidatesCommandInput extends ListCandidatesRequest {}
 export interface ListCandidatesCommandOutput extends ListCandidatesResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the candidates on a leaderboard. You can filter the candidates by dataset or by evaluation criteria, and sort them by creation time or by a metric.</p> <p>For each evaluation criterion, <code>ListCandidates</code> returns the metrics from the candidate's most recent evaluation run. To get all of a candidate's evaluation metrics, use <code>GetCandidate</code>.</p> <p>Changes that you make with <code>AddCandidate</code> or <code>DeleteCandidate</code> can take a short time to appear in <code>ListCandidates</code> results.</p>
+ * Lists the candidates on a leaderboard. You can filter the candidates by dataset or by evaluation criteria, and sort them by creation
+ * time or by a metric.
+ *
+ * For each evaluation criterion, `ListCandidates` returns the metrics from the candidate's most recent evaluation run. To get all of a
+ * candidate's evaluation metrics, use `GetCandidate`.
+ *
+ * Changes that you make with `AddCandidate` or `DeleteCandidate` can take a short time to appear in `ListCandidates` results.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -95,11 +102,12 @@ export interface ListCandidatesCommandOutput extends ListCandidatesResponse, __M
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

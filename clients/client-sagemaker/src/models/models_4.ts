@@ -255,216 +255,356 @@ import type {
 } from "./models_3";
 
 /**
- * <p>The name, ARN, <code>CreationTime</code>, <code>FeatureGroup</code> values, <code>LastUpdatedTime</code> and <code>EnableOnlineStorage</code> status of a <code>FeatureGroup</code>.</p>
+ * The name, ARN, `CreationTime`, `FeatureGroup` values, `LastUpdatedTime` and `EnableOnlineStorage` status of a `FeatureGroup`.
+ *
  * @public
  */
 export interface FeatureGroupSummary {
   /**
-   * <p>The name of <code>FeatureGroup</code>.</p>
+   * The name of `FeatureGroup`.
+   *
    * @public
    */
   FeatureGroupName: string | undefined;
 
   /**
-   * <p>Unique identifier for the <code>FeatureGroup</code>.</p>
+   * Unique identifier for the `FeatureGroup`.
+   *
    * @public
    */
   FeatureGroupArn: string | undefined;
 
   /**
-   * <p>A timestamp indicating the time of creation time of the <code>FeatureGroup</code>.</p>
+   * A timestamp indicating the time of creation time of the `FeatureGroup`.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The status of a FeatureGroup. The status can be any of the following: <code>Creating</code>, <code>Created</code>, <code>CreateFail</code>, <code>Deleting</code> or <code>DetailFail</code>. </p>
+   * The status of a FeatureGroup. The status can be any of the following: `Creating`, `Created`, `CreateFail`, `Deleting` or `DetailFail`.
+   *
    * @public
    */
   FeatureGroupStatus?: FeatureGroupStatus | undefined;
 
   /**
-   * <p>Notifies you if replicating data into the <code>OfflineStore</code> has failed. Returns either: <code>Active</code> or <code>Blocked</code>.</p>
+   * Notifies you if replicating data into the `OfflineStore` has failed. Returns either: `Active` or `Blocked`.
+   *
    * @public
    */
   OfflineStoreStatus?: OfflineStoreStatus | undefined;
 }
 
 /**
- * <p>The metadata for a feature. It can either be metadata that you specify, or metadata that is updated automatically.</p>
+ * The metadata for a feature. It can either be metadata that you specify, or metadata that is updated automatically.
+ *
  * @public
  */
 export interface FeatureMetadata {
   /**
-   * <p>The Amazon Resource Number (ARN) of the feature group.</p>
+   * The Amazon Resource Number (ARN) of the feature group.
+   *
    * @public
    */
   FeatureGroupArn?: string | undefined;
 
   /**
-   * <p>The name of the feature group containing the feature.</p>
+   * The name of the feature group containing the feature.
+   *
    * @public
    */
   FeatureGroupName?: string | undefined;
 
   /**
-   * <p>The name of feature.</p>
+   * The name of feature.
+   *
    * @public
    */
   FeatureName?: string | undefined;
 
   /**
-   * <p>The data type of the feature.</p>
+   * The data type of the feature.
+   *
    * @public
    */
   FeatureType?: FeatureType | undefined;
 
   /**
-   * <p>A timestamp indicating when the feature was created.</p>
+   * A timestamp indicating when the feature was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>A timestamp indicating when the feature was last modified.</p>
+   * A timestamp indicating when the feature was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>An optional description that you specify to better describe the feature.</p>
+   * An optional description that you specify to better describe the feature.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Optional key-value pairs that you specify to better describe the feature.</p>
+   * Optional key-value pairs that you specify to better describe the feature.
+   *
    * @public
    */
   Parameters?: FeatureParameter[] | undefined;
 }
 
 /**
- * <p>A conditional statement for a search expression that includes a resource property, a Boolean operator, and a value. Resources that match the statement are returned in the results from the <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html">Search</a> API.</p> <p>If you specify a <code>Value</code>, but not an <code>Operator</code>, SageMaker uses the equals operator.</p> <p>In search, there are several property types:</p> <dl> <dt>Metrics</dt> <dd> <p>To define a metric filter, enter a value using the form <code>"Metrics.&lt;name&gt;"</code>, where <code>&lt;name&gt;</code> is a metric name. For example, the following filter searches for training jobs with an <code>"accuracy"</code> metric greater than <code>"0.9"</code>:</p> <p> <code>\{</code> </p> <p> <code>"Name": "Metrics.accuracy",</code> </p> <p> <code>"Operator": "GreaterThan",</code> </p> <p> <code>"Value": "0.9"</code> </p> <p> <code>\}</code> </p> </dd> <dt>HyperParameters</dt> <dd> <p>To define a hyperparameter filter, enter a value with the form <code>"HyperParameters.&lt;name&gt;"</code>. Decimal hyperparameter values are treated as a decimal in a comparison if the specified <code>Value</code> is also a decimal value. If the specified <code>Value</code> is an integer, the decimal hyperparameter values are treated as integers. For example, the following filter is satisfied by training jobs with a <code>"learning_rate"</code> hyperparameter that is less than <code>"0.5"</code>:</p> <p> <code> \{</code> </p> <p> <code> "Name": "HyperParameters.learning_rate",</code> </p> <p> <code> "Operator": "LessThan",</code> </p> <p> <code> "Value": "0.5"</code> </p> <p> <code> \}</code> </p> </dd> <dt>Tags</dt> <dd> <p>To define a tag filter, enter a value with the form <code>Tags.&lt;key&gt;</code>.</p> </dd> </dl>
+ * A conditional statement for a search expression that includes a resource property, a Boolean operator, and a value. Resources that
+ * match the statement are returned in the results from the
+ * [Search](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html) API.
+ *
+ * If you specify a `Value`, but not an `Operator`, SageMaker uses the equals operator.
+ *
+ * In search, there are several property types:
+ *
+ * - **Metrics**
+ *
+ *   To define a metric filter, enter a value using the form `"Metrics.<name>"`, where `<name>` is a metric name. For example, the
+ *   following filter searches for training jobs with an `"accuracy"` metric greater than `"0.9"`:
+ *
+ *   `\{`
+ *
+ *   `"Name": "Metrics.accuracy",`
+ *
+ *   `"Operator": "GreaterThan",`
+ *
+ *   `"Value": "0.9"`
+ *
+ *   `\}`
+ *
+ * - **HyperParameters**
+ *
+ *   To define a hyperparameter filter, enter a value with the form `"HyperParameters.<name>"`. Decimal hyperparameter values are treated
+ *   as a decimal in a comparison if the specified `Value` is also a decimal value. If the specified `Value` is an integer, the decimal
+ *   hyperparameter values are treated as integers. For example, the following filter is satisfied by training jobs with a
+ *   `"learning_rate"` hyperparameter that is less than `"0.5"`:
+ *
+ *   `\{`
+ *
+ *   `"Name": "HyperParameters.learning_rate",`
+ *
+ *   `"Operator": "LessThan",`
+ *
+ *   `"Value": "0.5"`
+ *
+ *   `\}`
+ *
+ * - **Tags**
+ *
+ *   To define a tag filter, enter a value with the form `Tags.<key>`.
+ *
  * @public
  */
 export interface Filter {
   /**
-   * <p>A resource property name. For example, <code>TrainingJobName</code>. For valid property names, see <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchRecord.html">SearchRecord</a>. You must specify a valid property for the resource.</p>
+   * A resource property name. For example, `TrainingJobName`. For valid property names, see
+   * [SearchRecord](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchRecord.html). You must specify a valid property for
+   * the resource.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>A Boolean binary operator that is used to evaluate the filter. The operator field contains one of the following values:</p> <dl> <dt>Equals</dt> <dd> <p>The value of <code>Name</code> equals <code>Value</code>.</p> </dd> <dt>NotEquals</dt> <dd> <p>The value of <code>Name</code> doesn't equal <code>Value</code>.</p> </dd> <dt>Exists</dt> <dd> <p>The <code>Name</code> property exists.</p> </dd> <dt>NotExists</dt> <dd> <p>The <code>Name</code> property does not exist.</p> </dd> <dt>GreaterThan</dt> <dd> <p>The value of <code>Name</code> is greater than <code>Value</code>. Not supported for text properties.</p> </dd> <dt>GreaterThanOrEqualTo</dt> <dd> <p>The value of <code>Name</code> is greater than or equal to <code>Value</code>. Not supported for text properties.</p> </dd> <dt>LessThan</dt> <dd> <p>The value of <code>Name</code> is less than <code>Value</code>. Not supported for text properties.</p> </dd> <dt>LessThanOrEqualTo</dt> <dd> <p>The value of <code>Name</code> is less than or equal to <code>Value</code>. Not supported for text properties.</p> </dd> <dt>In</dt> <dd> <p>The value of <code>Name</code> is one of the comma delimited strings in <code>Value</code>. Only supported for text properties.</p> </dd> <dt>Contains</dt> <dd> <p>The value of <code>Name</code> contains the string <code>Value</code>. Only supported for text properties.</p> <p>A <code>SearchExpression</code> can include the <code>Contains</code> operator multiple times when the value of <code>Name</code> is one of the following:</p> <ul> <li> <p> <code>Experiment.DisplayName</code> </p> </li> <li> <p> <code>Experiment.ExperimentName</code> </p> </li> <li> <p> <code>Experiment.Tags</code> </p> </li> <li> <p> <code>Trial.DisplayName</code> </p> </li> <li> <p> <code>Trial.TrialName</code> </p> </li> <li> <p> <code>Trial.Tags</code> </p> </li> <li> <p> <code>TrialComponent.DisplayName</code> </p> </li> <li> <p> <code>TrialComponent.TrialComponentName</code> </p> </li> <li> <p> <code>TrialComponent.Tags</code> </p> </li> <li> <p> <code>TrialComponent.InputArtifacts</code> </p> </li> <li> <p> <code>TrialComponent.OutputArtifacts</code> </p> </li> </ul> <p>A <code>SearchExpression</code> can include only one <code>Contains</code> operator for all other values of <code>Name</code>. In these cases, if you include multiple <code>Contains</code> operators in the <code>SearchExpression</code>, the result is the following error message: "<code>'CONTAINS' operator usage limit of 1 exceeded.</code>"</p> </dd> </dl>
+   * A Boolean binary operator that is used to evaluate the filter. The operator field contains one of the following values:
+   *
+   * - **Equals**
+   *
+   *   The value of `Name` equals `Value`.
+   *
+   * - **NotEquals**
+   *
+   *   The value of `Name` doesn't equal `Value`.
+   *
+   * - **Exists**
+   *
+   *   The `Name` property exists.
+   *
+   * - **NotExists**
+   *
+   *   The `Name` property does not exist.
+   *
+   * - **GreaterThan**
+   *
+   *   The value of `Name` is greater than `Value`. Not supported for text properties.
+   *
+   * - **GreaterThanOrEqualTo**
+   *
+   *   The value of `Name` is greater than or equal to `Value`. Not supported for text properties.
+   *
+   * - **LessThan**
+   *
+   *   The value of `Name` is less than `Value`. Not supported for text properties.
+   *
+   * - **LessThanOrEqualTo**
+   *
+   *   The value of `Name` is less than or equal to `Value`. Not supported for text properties.
+   *
+   * - **In**
+   *
+   *   The value of `Name` is one of the comma delimited strings in `Value`. Only supported for text properties.
+   *
+   * - **Contains**
+   *
+   *   The value of `Name` contains the string `Value`. Only supported for text properties.
+   *
+   *   A `SearchExpression` can include the `Contains` operator multiple times when the value of `Name` is one of the following:
+   *
+   *   - `Experiment.DisplayName`
+   *   - `Experiment.ExperimentName`
+   *   - `Experiment.Tags`
+   *   - `Trial.DisplayName`
+   *   - `Trial.TrialName`
+   *   - `Trial.Tags`
+   *   - `TrialComponent.DisplayName`
+   *   - `TrialComponent.TrialComponentName`
+   *   - `TrialComponent.Tags`
+   *   - `TrialComponent.InputArtifacts`
+   *   - `TrialComponent.OutputArtifacts`
+   *
+   *   A `SearchExpression` can include only one `Contains` operator for all other values of `Name`. In these cases, if you include multiple
+   *   `Contains` operators in the `SearchExpression`, the result is the following error message:
+   *   "`'CONTAINS' operator usage limit of 1 exceeded.`"
+   *
    * @public
    */
   Operator?: Operator | undefined;
 
   /**
-   * <p>A value used with <code>Name</code> and <code>Operator</code> to determine which resources satisfy the filter's condition. For numerical properties, <code>Value</code> must be an integer or floating-point decimal. For timestamp properties, <code>Value</code> must be an ISO 8601 date-time string of the following format: <code>YYYY-mm-dd'T'HH:MM:SS</code>.</p>
+   * A value used with `Name` and `Operator` to determine which resources satisfy the filter's condition. For numerical properties, `Value`
+   * must be an integer or floating-point decimal. For timestamp properties, `Value` must be an ISO 8601 date-time string of the following
+   * format: `YYYY-mm-dd'T'HH:MM:SS`.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>Contains summary information about the flow definition.</p>
+ * Contains summary information about the flow definition.
+ *
  * @public
  */
 export interface FlowDefinitionSummary {
   /**
-   * <p>The name of the flow definition.</p>
+   * The name of the flow definition.
+   *
    * @public
    */
   FlowDefinitionName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the flow definition.</p>
+   * The Amazon Resource Name (ARN) of the flow definition.
+   *
    * @public
    */
   FlowDefinitionArn: string | undefined;
 
   /**
-   * <p>The status of the flow definition. Valid values:</p>
+   * The status of the flow definition. Valid values:
+   *
    * @public
    */
   FlowDefinitionStatus: FlowDefinitionStatus | undefined;
 
   /**
-   * <p>The timestamp when SageMaker created the flow definition.</p>
+   * The timestamp when SageMaker created the flow definition.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The reason why the flow definition creation failed. A failure reason is returned only when the flow definition status is <code>Failed</code>.</p>
+   * The reason why the flow definition creation failed. A failure reason is returned only when the flow definition status is `Failed`.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 }
 
 /**
- * <p>The result of the selector that identifies an iteration of a ForEach step.</p>
+ * The result of the selector that identifies an iteration of a ForEach step.
+ *
  * @public
  */
 export interface ForEachSelectorResult {
   /**
-   * <p>The name of the step associated with the iteration.</p>
+   * The name of the step associated with the iteration.
+   *
    * @public
    */
   StepName?: string | undefined;
 
   /**
-   * <p>The index of the iteration within the ForEach step.</p>
+   * The index of the iteration within the ForEach step.
+   *
    * @public
    */
   Index?: number | undefined;
 }
 
 /**
- * <p>The status, the iteration-step counts, and the selector information for a ForEach step execution.</p>
+ * The status, the iteration-step counts, and the selector information for a ForEach step execution.
+ *
  * @public
  */
 export interface ForEachStepMetadata {
   /**
-   * <p>The status of the ForEach step execution.</p>
+   * The status of the ForEach step execution.
+   *
    * @public
    */
   Status?: ForEachStatus | undefined;
 
   /**
-   * <p>The number of input items that the ForEach step iterates over.</p>
+   * The number of input items that the ForEach step iterates over.
+   *
    * @public
    */
   InputItemCount?: number | undefined;
 
   /**
-   * <p>The total number of steps generated across all iterations of the ForEach step.</p>
+   * The total number of steps generated across all iterations of the ForEach step.
+   *
    * @public
    */
   TotalStepCount?: number | undefined;
 
   /**
-   * <p>The number of iteration steps that completed successfully.</p>
+   * The number of iteration steps that completed successfully.
+   *
    * @public
    */
   SucceededStepCount?: number | undefined;
 
   /**
-   * <p>The number of iteration steps that failed.</p>
+   * The number of iteration steps that failed.
+   *
    * @public
    */
   FailedStepCount?: number | undefined;
 
   /**
-   * <p>The number of iteration steps that were stopped.</p>
+   * The number of iteration steps that were stopped.
+   *
    * @public
    */
   StoppedStepCount?: number | undefined;
 
   /**
-   * <p>Identifies the body step and iteration selected within the ForEach step.</p>
+   * Identifies the body step and iteration selected within the ForEach step.
+   *
    * @public
    */
   Selector?: ForEachSelectorResult | undefined;
@@ -475,13 +615,15 @@ export interface ForEachStepMetadata {
  */
 export interface GetCandidateRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>
+   * The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
+   *
    * @public
    */
   LeaderboardArn: string | undefined;
 
   /**
-   * <p>The ID of the candidate.</p>
+   * The ID of the candidate.
+   *
    * @public
    */
   CandidateId: string | undefined;
@@ -492,49 +634,57 @@ export interface GetCandidateRequest {
  */
 export interface GetCandidateResponse {
   /**
-   * <p>The ID of the candidate.</p>
+   * The ID of the candidate.
+   *
    * @public
    */
   CandidateId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>
+   * The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
+   *
    * @public
    */
   LeaderboardArn?: string | undefined;
 
   /**
-   * <p>The display name of the candidate.</p>
+   * The display name of the candidate.
+   *
    * @public
    */
   DisplayName?: string | undefined;
 
   /**
-   * <p>The labels of the candidate.</p>
+   * The labels of the candidate.
+   *
    * @public
    */
   Labels?: Record<string, string> | undefined;
 
   /**
-   * <p>The configuration that identifies the candidate.</p>
+   * The configuration that identifies the candidate.
+   *
    * @public
    */
   CandidateConfig?: LeaderboardCandidateConfig | undefined;
 
   /**
-   * <p>All of the evaluation metrics that were added to the candidate, grouped by evaluation criterion.</p>
+   * All of the evaluation metrics that were added to the candidate, grouped by evaluation criterion.
+   *
    * @public
    */
   EvaluationResults?: LeaderboardEvaluationResult[] | undefined;
 
   /**
-   * <p>When the candidate was added to the leaderboard.</p>
+   * When the candidate was added to the leaderboard.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>When the candidate was last modified.</p>
+   * When the candidate was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
@@ -545,19 +695,24 @@ export interface GetCandidateResponse {
  */
 export interface GetCapacityReservationUsageRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format <code>arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id</code>.</p>
+   * The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format
+   * `arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id`.
+   *
    * @public
    */
   SMCapacityReservationArn: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in the response. If more results are available, the response includes a <code>NextToken</code> value.</p>
+   * The maximum number of results to return in the response. If more results are available, the response includes a `NextToken` value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous response was truncated, the response includes a <code>NextToken</code> value. To retrieve the next set of results, use that token in your next request.</p>
+   * If the previous response was truncated, the response includes a `NextToken` value. To retrieve the next set of results, use that token
+   * in your next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -568,37 +723,45 @@ export interface GetCapacityReservationUsageRequest {
  */
 export interface GetCapacityReservationUsageResponse {
   /**
-   * <p>The ID of the SageMaker Capacity Reservation. The ID is the last part of the ARN and starts with <code>smcr-</code>.</p>
+   * The ID of the SageMaker Capacity Reservation. The ID is the last part of the ARN and starts with `smcr-`.
+   *
    * @public
    */
   SMCapacityReservationId: string | undefined;
 
   /**
-   * <p>The number of instances in the SageMaker Capacity Reservation.</p>
+   * The number of instances in the SageMaker Capacity Reservation.
+   *
    * @public
    */
   TotalInstanceCount: number | undefined;
 
   /**
-   * <p>The number of instances in the SageMaker Capacity Reservation that are not in use.</p>
+   * The number of instances in the SageMaker Capacity Reservation that are not in use.
+   *
    * @public
    */
   AvailableInstanceCount: number | undefined;
 
   /**
-   * <p>The time when SageMaker AI last refreshed the usage counts in this response.</p>
+   * The time when SageMaker AI last refreshed the usage counts in this response.
+   *
    * @public
    */
   LastRefreshTime: Date | undefined;
 
   /**
-   * <p>The instance usage for each account that uses instances from the SageMaker Capacity Reservation, sorted by account ID. Each account appears at most once across all pages. The list is empty when no instances are in use.</p>
+   * The instance usage for each account that uses instances from the SageMaker Capacity Reservation, sorted by account ID. Each account
+   * appears at most once across all pages. The list is empty when no instances are in use.
+   *
    * @public
    */
   InstanceUsageSet: CapacityReservationInstanceUsage[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker AI returns this token. To retrieve the next set of results, use this token in your next request.</p>
+   * If the response is truncated, SageMaker AI returns this token. To retrieve the next set of results, use this token in your next
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -609,7 +772,8 @@ export interface GetCapacityReservationUsageResponse {
  */
 export interface GetDeviceFleetReportRequest {
   /**
-   * <p>The name of the fleet.</p>
+   * The name of the fleet.
+   *
    * @public
    */
   DeviceFleetName: string | undefined;
@@ -620,49 +784,57 @@ export interface GetDeviceFleetReportRequest {
  */
 export interface GetDeviceFleetReportResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the device.</p>
+   * The Amazon Resource Name (ARN) of the device.
+   *
    * @public
    */
   DeviceFleetArn: string | undefined;
 
   /**
-   * <p>The name of the fleet.</p>
+   * The name of the fleet.
+   *
    * @public
    */
   DeviceFleetName: string | undefined;
 
   /**
-   * <p>The output configuration for storing sample data collected by the fleet.</p>
+   * The output configuration for storing sample data collected by the fleet.
+   *
    * @public
    */
   OutputConfig?: EdgeOutputConfig | undefined;
 
   /**
-   * <p>Description of the fleet.</p>
+   * Description of the fleet.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Timestamp of when the report was generated.</p>
+   * Timestamp of when the report was generated.
+   *
    * @public
    */
   ReportGenerated?: Date | undefined;
 
   /**
-   * <p>Status of devices.</p>
+   * Status of devices.
+   *
    * @public
    */
   DeviceStats?: DeviceStats | undefined;
 
   /**
-   * <p>The versions of Edge Manager agent deployed on the fleet.</p>
+   * The versions of Edge Manager agent deployed on the fleet.
+   *
    * @public
    */
   AgentVersions?: AgentVersion[] | undefined;
 
   /**
-   * <p>Status of model on device.</p>
+   * Status of model on device.
+   *
    * @public
    */
   ModelStats?: EdgeModelStat[] | undefined;
@@ -673,7 +845,8 @@ export interface GetDeviceFleetReportResponse {
  */
 export interface GetEndpointPolicyRequest {
   /**
-   * <p>The name of the endpoint. The endpoint must be in your account and in the current Amazon Web Services Region.</p>
+   * The name of the endpoint. The endpoint must be in your account and in the current Amazon Web Services Region.
+   *
    * @public
    */
   EndpointName: string | undefined;
@@ -684,19 +857,22 @@ export interface GetEndpointPolicyRequest {
  */
 export interface GetEndpointPolicyResponse {
   /**
-   * <p>The name of the endpoint.</p>
+   * The name of the endpoint.
+   *
    * @public
    */
   EndpointName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the endpoint.</p>
+   * The Amazon Resource Name (ARN) of the endpoint.
+   *
    * @public
    */
   EndpointArn?: string | undefined;
 
   /**
-   * <p>The endpoint policy, as a JSON policy document.</p>
+   * The endpoint policy, as a JSON policy document.
+   *
    * @public
    */
   ResourcePolicy?: string | undefined;
@@ -707,7 +883,8 @@ export interface GetEndpointPolicyResponse {
  */
 export interface GetLeaderboardRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the leaderboard.</p>
+   * The Amazon Resource Name (ARN) of the leaderboard.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -718,43 +895,50 @@ export interface GetLeaderboardRequest {
  */
 export interface GetLeaderboardResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the leaderboard.</p>
+   * The Amazon Resource Name (ARN) of the leaderboard.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The name of the leaderboard.</p>
+   * The name of the leaderboard.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The type of the leaderboard.</p>
+   * The type of the leaderboard.
+   *
    * @public
    */
   Type?: LeaderboardType | undefined;
 
   /**
-   * <p>The description of the leaderboard.</p>
+   * The description of the leaderboard.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The metrics that you specified for the leaderboard when you created it, grouped by evaluation criterion.</p>
+   * The metrics that you specified for the leaderboard when you created it, grouped by evaluation criterion.
+   *
    * @public
    */
   RequiredMetrics?: LeaderboardRequiredMetric[] | undefined;
 
   /**
-   * <p> <code>GetLeaderboard</code> doesn't return this field. To get the tags of a leaderboard, use <code>ListTags</code>.</p>
+   * `GetLeaderboard` doesn't return this field. To get the tags of a leaderboard, use `ListTags`.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>When the leaderboard was created.</p>
+   * When the leaderboard was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
@@ -765,7 +949,8 @@ export interface GetLeaderboardResponse {
  */
 export interface GetLineageGroupPolicyRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the lineage group.</p>
+   * The name or Amazon Resource Name (ARN) of the lineage group.
+   *
    * @public
    */
   LineageGroupName: string | undefined;
@@ -776,13 +961,15 @@ export interface GetLineageGroupPolicyRequest {
  */
 export interface GetLineageGroupPolicyResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the lineage group.</p>
+   * The Amazon Resource Name (ARN) of the lineage group.
+   *
    * @public
    */
   LineageGroupArn?: string | undefined;
 
   /**
-   * <p>The resource policy that gives access to the lineage group in another account.</p>
+   * The resource policy that gives access to the lineage group in another account.
+   *
    * @public
    */
   ResourcePolicy?: string | undefined;
@@ -793,7 +980,11 @@ export interface GetLineageGroupPolicyResponse {
  */
 export interface GetModelMonitorConfigRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
+   * The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:
+   *
+   * - The name of the model monitor configuration.
+   * - The Amazon Resource Name (ARN) of the model monitor configuration.
+   *
    * @public
    */
   ModelMonitorConfigNameOrArn: string | undefined;
@@ -804,67 +995,79 @@ export interface GetModelMonitorConfigRequest {
  */
 export interface GetModelMonitorConfigResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>
+   * The Amazon Resource Name (ARN) of the model monitor configuration.
+   *
    * @public
    */
   ModelMonitorConfigArn: string | undefined;
 
   /**
-   * <p>The name of the model monitor configuration.</p>
+   * The name of the model monitor configuration.
+   *
    * @public
    */
   ModelMonitorConfigName: string | undefined;
 
   /**
-   * <p>The source that the model monitor configuration monitors.</p>
+   * The source that the model monitor configuration monitors.
+   *
    * @public
    */
   MonitoringSource: MonitoringSource | undefined;
 
   /**
-   * <p>The evaluation monitoring settings. This field is present for an evaluation monitor.</p>
+   * The evaluation monitoring settings. This field is present for an evaluation monitor.
+   *
    * @public
    */
   EvaluationConfig?: EvaluationConfig | undefined;
 
   /**
-   * <p>The schedule on which the model monitor configuration runs.</p>
+   * The schedule on which the model monitor configuration runs.
+   *
    * @public
    */
   ScheduleConfig: ModelMonitorScheduleConfig | undefined;
 
   /**
-   * <p>The status of the model monitor configuration.</p>
+   * The status of the model monitor configuration.
+   *
    * @public
    */
   Status: ModelMonitorConfigStatus | undefined;
 
   /**
-   * <p>Details about the failure, if the status of the model monitor configuration is <code>Failed</code> or <code>DeleteFailed</code>.</p>
+   * Details about the failure, if the status of the model monitor configuration is `Failed` or `DeleteFailed`.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>The version of the model monitor configuration. The version increments each time you update the configuration, so you can trace results to the configuration that produced them.</p>
+   * The version of the model monitor configuration. The version increments each time you update the configuration, so you can trace results
+   * to the configuration that produced them.
+   *
    * @public
    */
   Version?: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.</p>
+   * The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>The date and time that the model monitor configuration was created.</p>
+   * The date and time that the model monitor configuration was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time that the model monitor configuration was last updated.</p>
+   * The date and time that the model monitor configuration was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -875,49 +1078,60 @@ export interface GetModelMonitorConfigResponse {
  */
 export interface GetModelMonitorExecutionRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
+   * The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:
+   *
+   * - The name of the model monitor configuration.
+   * - The Amazon Resource Name (ARN) of the model monitor configuration.
+   *
    * @public
    */
   ModelMonitorConfigNameOrArn: string | undefined;
 
   /**
-   * <p>The date and time that the execution was scheduled to run.</p>
+   * The date and time that the execution was scheduled to run.
+   *
    * @public
    */
   ScheduledAt: Date | undefined;
 }
 
 /**
- * <p>The invocation counts for one scorer in an execution.</p>
+ * The invocation counts for one scorer in an execution.
+ *
  * @public
  */
 export interface ModelMonitorScorerStat {
   /**
-   * <p>The Amazon Resource Name (ARN) of the evaluator.</p>
+   * The Amazon Resource Name (ARN) of the evaluator.
+   *
    * @public
    */
   EvaluatorArn?: string | undefined;
 
   /**
-   * <p>The number of scorer invocations that ran.</p>
+   * The number of scorer invocations that ran.
+   *
    * @public
    */
   ScorerInvocationsRun?: number | undefined;
 
   /**
-   * <p>The number of scorer invocations that succeeded.</p>
+   * The number of scorer invocations that succeeded.
+   *
    * @public
    */
   ScorerInvocationsSucceeded?: number | undefined;
 
   /**
-   * <p>The number of scorer invocations that failed.</p>
+   * The number of scorer invocations that failed.
+   *
    * @public
    */
   ScorerInvocationsFailed?: number | undefined;
 
   /**
-   * <p>The kind of failure, if the scorer's invocations failed.</p>
+   * The kind of failure, if the scorer's invocations failed.
+   *
    * @public
    */
   FailureKind?: string | undefined;
@@ -928,103 +1142,120 @@ export interface ModelMonitorScorerStat {
  */
 export interface GetModelMonitorExecutionResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>
+   * The Amazon Resource Name (ARN) of the model monitor configuration.
+   *
    * @public
    */
   ModelMonitorConfigArn: string | undefined;
 
   /**
-   * <p>The name of the model monitor configuration.</p>
+   * The name of the model monitor configuration.
+   *
    * @public
    */
   ModelMonitorConfigName: string | undefined;
 
   /**
-   * <p>The version of the model monitor configuration that the execution used.</p>
+   * The version of the model monitor configuration that the execution used.
+   *
    * @public
    */
   ConfigVersion?: number | undefined;
 
   /**
-   * <p>The date and time that the execution was scheduled to run.</p>
+   * The date and time that the execution was scheduled to run.
+   *
    * @public
    */
   ScheduledAt: Date | undefined;
 
   /**
-   * <p>The date and time that the execution started.</p>
+   * The date and time that the execution started.
+   *
    * @public
    */
   StartedAt?: Date | undefined;
 
   /**
-   * <p>The date and time that the execution ended.</p>
+   * The date and time that the execution ended.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The status of the execution.</p>
+   * The status of the execution.
+   *
    * @public
    */
   Status: ModelMonitorExecutionStatus | undefined;
 
   /**
-   * <p>The reason that the execution failed, if it failed.</p>
+   * The reason that the execution failed, if it failed.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>The reason that the execution produced no scored result. This field is absent when the execution produced a scored result.</p>
+   * The reason that the execution produced no scored result. This field is absent when the execution produced a scored result.
+   *
    * @public
    */
   ReasonCode?: ModelMonitorExecutionReasonCode | undefined;
 
   /**
-   * <p>The number of traces that the execution read.</p>
+   * The number of traces that the execution read.
+   *
    * @public
    */
   TracesRead?: number | undefined;
 
   /**
-   * <p>The number of traces that the execution sampled.</p>
+   * The number of traces that the execution sampled.
+   *
    * @public
    */
   TracesSampled?: number | undefined;
 
   /**
-   * <p>The number of scorers that the execution used.</p>
+   * The number of scorers that the execution used.
+   *
    * @public
    */
   ScorerCount?: number | undefined;
 
   /**
-   * <p>The number of scorer invocations that ran.</p>
+   * The number of scorer invocations that ran.
+   *
    * @public
    */
   ScorerInvocationsRun?: number | undefined;
 
   /**
-   * <p>The number of scorer invocations that succeeded.</p>
+   * The number of scorer invocations that succeeded.
+   *
    * @public
    */
   ScorerInvocationsSucceeded?: number | undefined;
 
   /**
-   * <p>The number of scorer invocations that failed.</p>
+   * The number of scorer invocations that failed.
+   *
    * @public
    */
   ScorerInvocationsFailed?: number | undefined;
 
   /**
-   * <p>The invocation counts for each scorer in the execution.</p>
+   * The invocation counts for each scorer in the execution.
+   *
    * @public
    */
   PerScorer?: ModelMonitorScorerStat[] | undefined;
 
   /**
-   * <p>The version of the Eval Criteria that the execution used.</p>
+   * The version of the Eval Criteria that the execution used.
+   *
    * @public
    */
   EvalCriteriaVersion?: string | undefined;
@@ -1035,7 +1266,8 @@ export interface GetModelMonitorExecutionResponse {
  */
 export interface GetModelPackageGroupPolicyInput {
   /**
-   * <p>The name of the model group for which to get the resource policy.</p>
+   * The name of the model group for which to get the resource policy.
+   *
    * @public
    */
   ModelPackageGroupName: string | undefined;
@@ -1046,7 +1278,8 @@ export interface GetModelPackageGroupPolicyInput {
  */
 export interface GetModelPackageGroupPolicyOutput {
   /**
-   * <p>The resource policy for the model group.</p>
+   * The resource policy for the model group.
+   *
    * @public
    */
   ResourcePolicy: string | undefined;
@@ -1062,25 +1295,29 @@ export interface GetSagemakerServicecatalogPortfolioStatusInput {}
  */
 export interface GetSagemakerServicecatalogPortfolioStatusOutput {
   /**
-   * <p>Whether Service Catalog is enabled or disabled in SageMaker.</p>
+   * Whether Service Catalog is enabled or disabled in SageMaker.
+   *
    * @public
    */
   Status?: SagemakerServicecatalogStatus | undefined;
 }
 
 /**
- * <p>An object where you specify the anticipated traffic pattern for an endpoint.</p>
+ * An object where you specify the anticipated traffic pattern for an endpoint.
+ *
  * @public
  */
 export interface ScalingPolicyObjective {
   /**
-   * <p>The minimum number of expected requests to your endpoint per minute.</p>
+   * The minimum number of expected requests to your endpoint per minute.
+   *
    * @public
    */
   MinInvocationsPerMinute?: number | undefined;
 
   /**
-   * <p>The maximum number of expected requests to your endpoint per minute.</p>
+   * The maximum number of expected requests to your endpoint per minute.
+   *
    * @public
    */
   MaxInvocationsPerMinute?: number | undefined;
@@ -1091,49 +1328,67 @@ export interface ScalingPolicyObjective {
  */
 export interface GetScalingConfigurationRecommendationRequest {
   /**
-   * <p>The name of a previously completed Inference Recommender job.</p>
+   * The name of a previously completed Inference Recommender job.
+   *
    * @public
    */
   InferenceRecommendationsJobName: string | undefined;
 
   /**
-   * <p>The recommendation ID of a previously completed inference recommendation. This ID should come from one of the recommendations returned by the job specified in the <code>InferenceRecommendationsJobName</code> field.</p> <p>Specify either this field or the <code>EndpointName</code> field.</p>
+   * The recommendation ID of a previously completed inference recommendation. This ID should come from one of the recommendations returned
+   * by the job specified in the `InferenceRecommendationsJobName` field.
+   *
+   * Specify either this field or the `EndpointName` field.
+   *
    * @public
    */
   RecommendationId?: string | undefined;
 
   /**
-   * <p>The name of an endpoint benchmarked during a previously completed inference recommendation job. This name should come from one of the recommendations returned by the job specified in the <code>InferenceRecommendationsJobName</code> field.</p> <p>Specify either this field or the <code>RecommendationId</code> field.</p>
+   * The name of an endpoint benchmarked during a previously completed inference recommendation job. This name should come from one of the
+   * recommendations returned by the job specified in the `InferenceRecommendationsJobName` field.
+   *
+   * Specify either this field or the `RecommendationId` field.
+   *
    * @public
    */
   EndpointName?: string | undefined;
 
   /**
-   * <p>The percentage of how much utilization you want an instance to use before autoscaling. The default value is 50%.</p>
+   * The percentage of how much utilization you want an instance to use before autoscaling. The default value is 50%.
+   *
    * @public
    */
   TargetCpuUtilizationPerCore?: number | undefined;
 
   /**
-   * <p>An object where you specify the anticipated traffic pattern for an endpoint.</p>
+   * An object where you specify the anticipated traffic pattern for an endpoint.
+   *
    * @public
    */
   ScalingPolicyObjective?: ScalingPolicyObjective | undefined;
 }
 
 /**
- * <p>The metric for a scaling policy.</p>
+ * The metric for a scaling policy.
+ *
  * @public
  */
 export interface ScalingPolicyMetric {
   /**
-   * <p>The number of invocations sent to a model, normalized by <code>InstanceCount</code> in each ProductionVariant. <code>1/numberOfInstances</code> is sent as the value on each request, where <code>numberOfInstances</code> is the number of active instances for the ProductionVariant behind the endpoint at the time of the request.</p>
+   * The number of invocations sent to a model, normalized by `InstanceCount` in each ProductionVariant. `1/numberOfInstances` is sent as
+   * the value on each request, where `numberOfInstances` is the number of active instances for the ProductionVariant behind the endpoint at
+   * the time of the request.
+   *
    * @public
    */
   InvocationsPerInstance?: number | undefined;
 
   /**
-   * <p>The interval of time taken by a model to respond as viewed from SageMaker. This interval includes the local communication times taken to send the request and to fetch the response from the container of a model and the time taken to complete the inference in the container.</p>
+   * The interval of time taken by a model to respond as viewed from SageMaker. This interval includes the local communication times taken
+   * to send the request and to fetch the response from the container of a model and the time taken to complete the inference in the
+   * container.
+   *
    * @public
    */
   ModelLatency?: number | undefined;
@@ -1144,67 +1399,80 @@ export interface ScalingPolicyMetric {
  */
 export interface GetScalingConfigurationRecommendationResponse {
   /**
-   * <p>The name of a previously completed Inference Recommender job.</p>
+   * The name of a previously completed Inference Recommender job.
+   *
    * @public
    */
   InferenceRecommendationsJobName?: string | undefined;
 
   /**
-   * <p>The recommendation ID of a previously completed inference recommendation.</p>
+   * The recommendation ID of a previously completed inference recommendation.
+   *
    * @public
    */
   RecommendationId?: string | undefined;
 
   /**
-   * <p>The name of an endpoint benchmarked during a previously completed Inference Recommender job.</p>
+   * The name of an endpoint benchmarked during a previously completed Inference Recommender job.
+   *
    * @public
    */
   EndpointName?: string | undefined;
 
   /**
-   * <p>The percentage of how much utilization you want an instance to use before autoscaling, which you specified in the request. The default value is 50%.</p>
+   * The percentage of how much utilization you want an instance to use before autoscaling, which you specified in the request. The default
+   * value is 50%.
+   *
    * @public
    */
   TargetCpuUtilizationPerCore?: number | undefined;
 
   /**
-   * <p>An object representing the anticipated traffic pattern for an endpoint that you specified in the request.</p>
+   * An object representing the anticipated traffic pattern for an endpoint that you specified in the request.
+   *
    * @public
    */
   ScalingPolicyObjective?: ScalingPolicyObjective | undefined;
 
   /**
-   * <p>An object with a list of metrics that were benchmarked during the previously completed Inference Recommender job.</p>
+   * An object with a list of metrics that were benchmarked during the previously completed Inference Recommender job.
+   *
    * @public
    */
   Metric?: ScalingPolicyMetric | undefined;
 
   /**
-   * <p>An object with the recommended values for you to specify when creating an autoscaling policy.</p>
+   * An object with the recommended values for you to specify when creating an autoscaling policy.
+   *
    * @public
    */
   DynamicScalingConfiguration?: DynamicScalingConfiguration | undefined;
 }
 
 /**
- * <p>Part of the <code>SuggestionQuery</code> type. Specifies a hint for retrieving property names that begin with the specified text.</p>
+ * Part of the `SuggestionQuery` type. Specifies a hint for retrieving property names that begin with the specified text.
+ *
  * @public
  */
 export interface PropertyNameQuery {
   /**
-   * <p>Text that begins a property's name.</p>
+   * Text that begins a property's name.
+   *
    * @public
    */
   PropertyNameHint: string | undefined;
 }
 
 /**
- * <p>Specified in the <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetSearchSuggestions.html">GetSearchSuggestions</a> request. Limits the property names that are included in the response.</p>
+ * Specified in the [GetSearchSuggestions](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetSearchSuggestions.html)
+ * request. Limits the property names that are included in the response.
+ *
  * @public
  */
 export interface SuggestionQuery {
   /**
-   * <p>Defines a property name hint. Only property names that begin with the specified hint are included in the response.</p>
+   * Defines a property name hint. Only property names that begin with the specified hint are included in the response.
+   *
    * @public
    */
   PropertyNameQuery?: PropertyNameQuery | undefined;
@@ -1215,25 +1483,29 @@ export interface SuggestionQuery {
  */
 export interface GetSearchSuggestionsRequest {
   /**
-   * <p>The name of the SageMaker resource to search for.</p>
+   * The name of the SageMaker resource to search for.
+   *
    * @public
    */
   Resource: ResourceType | undefined;
 
   /**
-   * <p>Limits the property names that are included in the response.</p>
+   * Limits the property names that are included in the response.
+   *
    * @public
    */
   SuggestionQuery?: SuggestionQuery | undefined;
 }
 
 /**
- * <p>A property name returned from a <code>GetSearchSuggestions</code> call that specifies a value in the <code>PropertyNameQuery</code> field.</p>
+ * A property name returned from a `GetSearchSuggestions` call that specifies a value in the `PropertyNameQuery` field.
+ *
  * @public
  */
 export interface PropertyNameSuggestion {
   /**
-   * <p>A suggested property name based on what you entered in the search textbox in the SageMaker console.</p>
+   * A suggested property name based on what you entered in the search textbox in the SageMaker console.
+   *
    * @public
    */
   PropertyName?: string | undefined;
@@ -1244,19 +1516,25 @@ export interface PropertyNameSuggestion {
  */
 export interface GetSearchSuggestionsResponse {
   /**
-   * <p>A list of property names for a <code>Resource</code> that match a <code>SuggestionQuery</code>.</p>
+   * A list of property names for a `Resource` that match a `SuggestionQuery`.
+   *
    * @public
    */
   PropertyNameSuggestions?: PropertyNameSuggestion[] | undefined;
 }
 
 /**
- * <p>Specifies configuration details for a Git repository when the repository is updated.</p>
+ * Specifies configuration details for a Git repository when the repository is updated.
+ *
  * @public
  */
 export interface GitConfigForUpdate {
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that contains the credentials used to access the git repository. The secret must have a staging label of <code>AWSCURRENT</code> and must be in the following format:</p> <p> <code>\{"username": <i>UserName</i>, "password": <i>Password</i>\}</code> </p>
+   * The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that contains the credentials used to access the git
+   * repository. The secret must have a staging label of `AWSCURRENT` and must be in the following format:
+   *
+   * `\{"username": UserName, "password": Password\}`
+   *
    * @public
    */
   SecretArn?: string | undefined;
@@ -1269,13 +1547,15 @@ export interface GitConfigForUpdate {
  */
 export interface GlobalInferenceGatewayFilter {
   /**
-   * <p>The attribute to filter global inference gateways on. The only supported value is <code>Status</code>.</p>
+   * The attribute to filter global inference gateways on. The only supported value is `Status`.
+   *
    * @public
    */
   Name: GlobalInferenceGatewayFilterName | undefined;
 
   /**
-   * <p>The value to match. For the <code>Status</code> filter, specify a global inference gateway status.</p>
+   * The value to match. For the `Status` filter, specify a global inference gateway status.
+   *
    * @public
    */
   Value: string | undefined;
@@ -1288,13 +1568,16 @@ export interface GlobalInferenceGatewayFilter {
  */
 export interface GlobalInferenceGatewayMemberFilter {
   /**
-   * <p>The attribute to filter in-cluster inference gateways on. Supported values are <code>Status</code> and <code>ClusterArn</code>.</p>
+   * The attribute to filter in-cluster inference gateways on. Supported values are `Status` and `ClusterArn`.
+   *
    * @public
    */
   Name: GlobalInferenceGatewayMemberFilterName | undefined;
 
   /**
-   * <p>The value to match. For the <code>Status</code> filter, specify a status of an in-cluster inference gateway. For the <code>ClusterArn</code> filter, specify the Amazon Resource Name (ARN) of a SageMaker HyperPod cluster.</p>
+   * The value to match. For the `Status` filter, specify a status of an in-cluster inference gateway. For the `ClusterArn` filter, specify
+   * the Amazon Resource Name (ARN) of a SageMaker HyperPod cluster.
+   *
    * @public
    */
   Value: string | undefined;
@@ -1307,25 +1590,30 @@ export interface GlobalInferenceGatewayMemberFilter {
  */
 export interface GlobalInferenceGatewayMemberSummary {
   /**
-   * <p>The name of the <code>InferenceGatewayConfig</code> resource that defines the in-cluster inference gateway.</p>
+   * The name of the `InferenceGatewayConfig` resource that defines the in-cluster inference gateway.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The Kubernetes namespace of the in-cluster inference gateway.</p>
+   * The Kubernetes namespace of the in-cluster inference gateway.
+   *
    * @public
    */
   Namespace: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the in-cluster inference gateway.</p>
+   * The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the in-cluster inference gateway.
+   *
    * @public
    */
   ClusterArn: string | undefined;
 
   /**
-   * <p>The status of the in-cluster inference gateway in the global inference gateway. This status describes the membership in the global inference gateway, not the health of the in-cluster inference gateway.</p>
+   * The status of the in-cluster inference gateway in the global inference gateway. This status describes the membership in the global
+   * inference gateway, not the health of the in-cluster inference gateway.
+   *
    * @public
    */
   Status?: GlobalInferenceGatewayMemberStatus | undefined;
@@ -1339,642 +1627,767 @@ export interface GlobalInferenceGatewayMemberSummary {
 }
 
 /**
- * <p>Summary information about a global inference gateway.</p>
+ * Summary information about a global inference gateway.
+ *
  * @public
  */
 export interface GlobalInferenceGatewaySummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the global inference gateway.</p>
+   * The Amazon Resource Name (ARN) of the global inference gateway.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The ID of the global inference gateway.</p>
+   * The ID of the global inference gateway.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The name of the global inference gateway.</p>
+   * The name of the global inference gateway.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The status of the global inference gateway.</p>
+   * The status of the global inference gateway.
+   *
    * @public
    */
   Status: GlobalInferenceGatewayStatus | undefined;
 
   /**
-   * <p>The time when the global inference gateway was created.</p>
+   * The time when the global inference gateway was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 }
 
 /**
- * <p>Contains information about a hub content resource, including its name, version, type, associated documents, dependencies, and status, as returned by a search result.</p>
+ * Contains information about a hub content resource, including its name, version, type, associated documents, dependencies, and status,
+ * as returned by a search result.
+ *
  * @public
  */
 export interface HubContent {
   /**
-   * <p>The name of the hub content.</p>
+   * The name of the hub content.
+   *
    * @public
    */
   HubContentName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the hub content.</p>
+   * The Amazon Resource Name (ARN) of the hub content.
+   *
    * @public
    */
   HubContentArn: string | undefined;
 
   /**
-   * <p>The version of the hub content.</p>
+   * The version of the hub content.
+   *
    * @public
    */
   HubContentVersion: string | undefined;
 
   /**
-   * <p>The type of hub content.</p>
+   * The type of hub content.
+   *
    * @public
    */
   HubContentType: HubContentType | undefined;
 
   /**
-   * <p>The document schema version for the hub content.</p>
+   * The document schema version for the hub content.
+   *
    * @public
    */
   DocumentSchemaVersion: string | undefined;
 
   /**
-   * <p>The name of the hub that contains the content.</p>
+   * The name of the hub that contains the content.
+   *
    * @public
    */
   HubName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the hub that contains the content.</p>
+   * The Amazon Resource Name (ARN) of the hub that contains the content.
+   *
    * @public
    */
   HubArn: string | undefined;
 
   /**
-   * <p>The display name of the hub content.</p>
+   * The display name of the hub content.
+   *
    * @public
    */
   HubContentDisplayName?: string | undefined;
 
   /**
-   * <p>A description of the hub content.</p>
+   * A description of the hub content.
+   *
    * @public
    */
   HubContentDescription?: string | undefined;
 
   /**
-   * <p>A string that provides a description of the hub content. This string can include links, tables, and standard markdown formatting.</p>
+   * A string that provides a description of the hub content. This string can include links, tables, and standard markdown formatting.
+   *
    * @public
    */
   HubContentMarkdown?: string | undefined;
 
   /**
-   * <p>The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.</p>
+   * The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.
+   *
    * @public
    */
   HubContentDocument?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the public hub content.</p>
+   * The Amazon Resource Name (ARN) of the public hub content.
+   *
    * @public
    */
   SageMakerPublicHubContentArn?: string | undefined;
 
   /**
-   * <p>The minimum version of the hub content.</p>
+   * The minimum version of the hub content.
+   *
    * @public
    */
   ReferenceMinVersion?: string | undefined;
 
   /**
-   * <p>The support status of the hub content.</p>
+   * The support status of the hub content.
+   *
    * @public
    */
   SupportStatus?: HubContentSupportStatus | undefined;
 
   /**
-   * <p>The searchable keywords for the hub content.</p>
+   * The searchable keywords for the hub content.
+   *
    * @public
    */
   HubContentSearchKeywords?: string[] | undefined;
 
   /**
-   * <p>The location of any dependencies that the hub content has, such as scripts, model artifacts, datasets, or notebooks.</p>
+   * The location of any dependencies that the hub content has, such as scripts, model artifacts, datasets, or notebooks.
+   *
    * @public
    */
   HubContentDependencies?: HubContentDependency[] | undefined;
 
   /**
-   * <p>The status of the hub content.</p>
+   * The status of the hub content.
+   *
    * @public
    */
   HubContentStatus: HubContentStatus | undefined;
 
   /**
-   * <p>The failure reason if importing hub content failed.</p>
+   * The failure reason if importing hub content failed.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>The date and time that hub content was created.</p>
+   * The date and time that hub content was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The last modified time of the hub content.</p>
+   * The last modified time of the hub content.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>Information about the user who created the hub content.</p>
+   * Information about the user who created the hub content.
+   *
    * @public
    */
   CreatedBy?: UserContext | undefined;
 
   /**
-   * <p>Information about the user who last modified the hub content.</p>
+   * Information about the user who last modified the hub content.
+   *
    * @public
    */
   LastModifiedBy?: UserContext | undefined;
 
   /**
-   * <p>Any tags associated with the hub content.</p>
+   * Any tags associated with the hub content.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Information about hub content.</p>
+ * Information about hub content.
+ *
  * @public
  */
 export interface HubContentInfo {
   /**
-   * <p>The name of the hub content.</p>
+   * The name of the hub content.
+   *
    * @public
    */
   HubContentName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the hub content.</p>
+   * The Amazon Resource Name (ARN) of the hub content.
+   *
    * @public
    */
   HubContentArn: string | undefined;
 
   /**
-   * <p>The ARN of the public hub content.</p>
+   * The ARN of the public hub content.
+   *
    * @public
    */
   SageMakerPublicHubContentArn?: string | undefined;
 
   /**
-   * <p>The version of the hub content.</p>
+   * The version of the hub content.
+   *
    * @public
    */
   HubContentVersion: string | undefined;
 
   /**
-   * <p>The type of hub content.</p>
+   * The type of hub content.
+   *
    * @public
    */
   HubContentType: HubContentType | undefined;
 
   /**
-   * <p>The version of the hub content document schema.</p>
+   * The version of the hub content document schema.
+   *
    * @public
    */
   DocumentSchemaVersion: string | undefined;
 
   /**
-   * <p>The display name of the hub content.</p>
+   * The display name of the hub content.
+   *
    * @public
    */
   HubContentDisplayName?: string | undefined;
 
   /**
-   * <p>A description of the hub content.</p>
+   * A description of the hub content.
+   *
    * @public
    */
   HubContentDescription?: string | undefined;
 
   /**
-   * <p>The support status of the hub content.</p>
+   * The support status of the hub content.
+   *
    * @public
    */
   SupportStatus?: HubContentSupportStatus | undefined;
 
   /**
-   * <p>The searchable keywords for the hub content.</p>
+   * The searchable keywords for the hub content.
+   *
    * @public
    */
   HubContentSearchKeywords?: string[] | undefined;
 
   /**
-   * <p>The status of the hub content.</p>
+   * The status of the hub content.
+   *
    * @public
    */
   HubContentStatus: HubContentStatus | undefined;
 
   /**
-   * <p>The date and time that the hub content was created.</p>
+   * The date and time that the hub content was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The date and time when the hub content was originally created, before any updates or revisions.</p>
+   * The date and time when the hub content was originally created, before any updates or revisions.
+   *
    * @public
    */
   OriginalCreationTime?: Date | undefined;
 }
 
 /**
- * <p>The hub and the hub content that a HubContent step imported.</p>
+ * The hub and the hub content that a HubContent step imported.
+ *
  * @public
  */
 export interface HubContentStepMetadata {
   /**
-   * <p>The Amazon Resource Name (ARN) of the hub that the step imported the content into.</p>
+   * The Amazon Resource Name (ARN) of the hub that the step imported the content into.
+   *
    * @public
    */
   HubArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the hub content that was imported by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the hub content that was imported by this step execution.
+   *
    * @public
    */
   HubContentArn?: string | undefined;
 }
 
 /**
- * <p>Information about a hub.</p>
+ * Information about a hub.
+ *
  * @public
  */
 export interface HubInfo {
   /**
-   * <p>The name of the hub.</p>
+   * The name of the hub.
+   *
    * @public
    */
   HubName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the hub.</p>
+   * The Amazon Resource Name (ARN) of the hub.
+   *
    * @public
    */
   HubArn: string | undefined;
 
   /**
-   * <p>The display name of the hub.</p>
+   * The display name of the hub.
+   *
    * @public
    */
   HubDisplayName?: string | undefined;
 
   /**
-   * <p>A description of the hub.</p>
+   * A description of the hub.
+   *
    * @public
    */
   HubDescription?: string | undefined;
 
   /**
-   * <p>The searchable keywords for the hub.</p>
+   * The searchable keywords for the hub.
+   *
    * @public
    */
   HubSearchKeywords?: string[] | undefined;
 
   /**
-   * <p>The status of the hub.</p>
+   * The status of the hub.
+   *
    * @public
    */
   HubStatus: HubStatus | undefined;
 
   /**
-   * <p>The date and time that the hub was created.</p>
+   * The date and time that the hub was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The date and time that the hub was last modified.</p>
+   * The date and time that the hub was last modified.
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 }
 
 /**
- * <p>Container for human task user interface information.</p>
+ * Container for human task user interface information.
+ *
  * @public
  */
 export interface HumanTaskUiSummary {
   /**
-   * <p>The name of the human task user interface.</p>
+   * The name of the human task user interface.
+   *
    * @public
    */
   HumanTaskUiName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the human task user interface.</p>
+   * The Amazon Resource Name (ARN) of the human task user interface.
+   *
    * @public
    */
   HumanTaskUiArn: string | undefined;
 
   /**
-   * <p>A timestamp when SageMaker created the human task user interface.</p>
+   * A timestamp when SageMaker created the human task user interface.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 }
 
 /**
- * <p>An entity returned by the <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchRecord.html">SearchRecord</a> API containing the properties of a hyperparameter tuning job.</p>
+ * An entity returned by the [SearchRecord](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchRecord.html) API
+ * containing the properties of a hyperparameter tuning job.
+ *
  * @public
  */
 export interface HyperParameterTuningJobSearchEntity {
   /**
-   * <p>The name of a hyperparameter tuning job.</p>
+   * The name of a hyperparameter tuning job.
+   *
    * @public
    */
   HyperParameterTuningJobName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of a hyperparameter tuning job.</p>
+   * The Amazon Resource Name (ARN) of a hyperparameter tuning job.
+   *
    * @public
    */
   HyperParameterTuningJobArn?: string | undefined;
 
   /**
-   * <p>Configures a hyperparameter tuning job.</p>
+   * Configures a hyperparameter tuning job.
+   *
    * @public
    */
   HyperParameterTuningJobConfig?: HyperParameterTuningJobConfig | undefined;
 
   /**
-   * <p>Defines the training jobs launched by a hyperparameter tuning job.</p>
+   * Defines the training jobs launched by a hyperparameter tuning job.
+   *
    * @public
    */
   TrainingJobDefinition?: HyperParameterTrainingJobDefinition | undefined;
 
   /**
-   * <p>The job definitions included in a hyperparameter tuning job.</p>
+   * The job definitions included in a hyperparameter tuning job.
+   *
    * @public
    */
   TrainingJobDefinitions?: HyperParameterTrainingJobDefinition[] | undefined;
 
   /**
-   * <p>The status of a hyperparameter tuning job.</p>
+   * The status of a hyperparameter tuning job.
+   *
    * @public
    */
   HyperParameterTuningJobStatus?: HyperParameterTuningJobStatus | undefined;
 
   /**
-   * <p>The time that a hyperparameter tuning job was created.</p>
+   * The time that a hyperparameter tuning job was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The time that a hyperparameter tuning job ended.</p>
+   * The time that a hyperparameter tuning job ended.
+   *
    * @public
    */
   HyperParameterTuningEndTime?: Date | undefined;
 
   /**
-   * <p>The time that a hyperparameter tuning job was last modified.</p>
+   * The time that a hyperparameter tuning job was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>The numbers of training jobs launched by a hyperparameter tuning job, categorized by status.</p>
+   * The numbers of training jobs launched by a hyperparameter tuning job, categorized by status.
+   *
    * @public
    */
   TrainingJobStatusCounters?: TrainingJobStatusCounters | undefined;
 
   /**
-   * <p>Specifies the number of training jobs that this hyperparameter tuning job launched, categorized by the status of their objective metric. The objective metric status shows whether the final objective metric for the training job has been evaluated by the tuning job and used in the hyperparameter tuning process.</p>
+   * Specifies the number of training jobs that this hyperparameter tuning job launched, categorized by the status of their objective
+   * metric. The objective metric status shows whether the final objective metric for the training job has been evaluated by the tuning job
+   * and used in the hyperparameter tuning process.
+   *
    * @public
    */
   ObjectiveStatusCounters?: ObjectiveStatusCounters | undefined;
 
   /**
-   * <p>The container for the summary information about a training job.</p>
+   * The container for the summary information about a training job.
+   *
    * @public
    */
   BestTrainingJob?: HyperParameterTrainingJobSummary | undefined;
 
   /**
-   * <p>The container for the summary information about a training job.</p>
+   * The container for the summary information about a training job.
+   *
    * @public
    */
   OverallBestTrainingJob?: HyperParameterTrainingJobSummary | undefined;
 
   /**
-   * <p>Specifies the configuration for a hyperparameter tuning job that uses one or more previous hyperparameter tuning jobs as a starting point. The results of previous tuning jobs are used to inform which combinations of hyperparameters to search over in the new tuning job.</p> <p>All training jobs launched by the new hyperparameter tuning job are evaluated by using the objective metric, and the training job that performs the best is compared to the best training jobs from the parent tuning jobs. From these, the training job that performs the best as measured by the objective metric is returned as the overall best training job.</p> <note> <p>All training jobs launched by parent hyperparameter tuning jobs and the new hyperparameter tuning jobs count against the limit of training jobs for the tuning job.</p> </note>
+   * Specifies the configuration for a hyperparameter tuning job that uses one or more previous hyperparameter tuning jobs as a starting
+   * point. The results of previous tuning jobs are used to inform which combinations of hyperparameters to search over in the new tuning
+   * job.
+   *
+   * All training jobs launched by the new hyperparameter tuning job are evaluated by using the objective metric, and the training job that
+   * performs the best is compared to the best training jobs from the parent tuning jobs. From these, the training job that performs the
+   * best as measured by the objective metric is returned as the overall best training job.
+   *
+   * > **Note:** All training jobs launched by parent hyperparameter tuning jobs and the new hyperparameter tuning jobs count against the
+   * > limit of training jobs for the tuning job.
+   *
    * @public
    */
   WarmStartConfig?: HyperParameterTuningJobWarmStartConfig | undefined;
 
   /**
-   * <p>The error that was created when a hyperparameter tuning job failed.</p>
+   * The error that was created when a hyperparameter tuning job failed.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>Information about either a current or completed hyperparameter tuning job.</p>
+   * Information about either a current or completed hyperparameter tuning job.
+   *
    * @public
    */
   TuningJobCompletionDetails?: HyperParameterTuningJobCompletionDetails | undefined;
 
   /**
-   * <p>The total amount of resources consumed by a hyperparameter tuning job.</p>
+   * The total amount of resources consumed by a hyperparameter tuning job.
+   *
    * @public
    */
   ConsumedResources?: HyperParameterTuningJobConsumedResources | undefined;
 
   /**
-   * <p>The tags associated with a hyperparameter tuning job. For more information see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a>.</p>
+   * The tags associated with a hyperparameter tuning job. For more information see [Tagging Amazon Web Services
+   * resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html).
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Provides summary information about a hyperparameter tuning job.</p>
+ * Provides summary information about a hyperparameter tuning job.
+ *
  * @public
  */
 export interface HyperParameterTuningJobSummary {
   /**
-   * <p>The name of the tuning job.</p>
+   * The name of the tuning job.
+   *
    * @public
    */
   HyperParameterTuningJobName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the tuning job.</p>
+   * The Amazon Resource Name (ARN) of the tuning job.
+   *
    * @public
    */
   HyperParameterTuningJobArn: string | undefined;
 
   /**
-   * <p>The status of the tuning job.</p>
+   * The status of the tuning job.
+   *
    * @public
    */
   HyperParameterTuningJobStatus: HyperParameterTuningJobStatus | undefined;
 
   /**
-   * <p>Specifies the search strategy hyperparameter tuning uses to choose which hyperparameters to evaluate at each iteration.</p>
+   * Specifies the search strategy hyperparameter tuning uses to choose which hyperparameters to evaluate at each iteration.
+   *
    * @public
    */
   Strategy: HyperParameterTuningJobStrategyType | undefined;
 
   /**
-   * <p>The date and time that the tuning job was created.</p>
+   * The date and time that the tuning job was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The date and time that the tuning job ended.</p>
+   * The date and time that the tuning job ended.
+   *
    * @public
    */
   HyperParameterTuningEndTime?: Date | undefined;
 
   /**
-   * <p>The date and time that the tuning job was modified.</p>
+   * The date and time that the tuning job was modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>The <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_TrainingJobStatusCounters.html">TrainingJobStatusCounters</a> object that specifies the numbers of training jobs, categorized by status, that this tuning job launched.</p>
+   * The [TrainingJobStatusCounters](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_TrainingJobStatusCounters.html) object
+   * that specifies the numbers of training jobs, categorized by status, that this tuning job launched.
+   *
    * @public
    */
   TrainingJobStatusCounters: TrainingJobStatusCounters | undefined;
 
   /**
-   * <p>The <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ObjectiveStatusCounters.html">ObjectiveStatusCounters</a> object that specifies the numbers of training jobs, categorized by objective metric status, that this tuning job launched.</p>
+   * The [ObjectiveStatusCounters](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ObjectiveStatusCounters.html) object that
+   * specifies the numbers of training jobs, categorized by objective metric status, that this tuning job launched.
+   *
    * @public
    */
   ObjectiveStatusCounters: ObjectiveStatusCounters | undefined;
 
   /**
-   * <p>The <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ResourceLimits.html">ResourceLimits</a> object that specifies the maximum number of training jobs and parallel training jobs allowed for this tuning job.</p>
+   * The [ResourceLimits](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ResourceLimits.html) object that specifies the
+   * maximum number of training jobs and parallel training jobs allowed for this tuning job.
+   *
    * @public
    */
   ResourceLimits?: ResourceLimits | undefined;
 }
 
 /**
- * <p>A SageMaker AI image. A SageMaker AI image represents a set of container images that are derived from a common base container image. Each of these container images is represented by a SageMaker AI <code>ImageVersion</code>.</p>
+ * A SageMaker AI image. A SageMaker AI image represents a set of container images that are derived from a common base container image.
+ * Each of these container images is represented by a SageMaker AI `ImageVersion`.
+ *
  * @public
  */
 export interface Image {
   /**
-   * <p>When the image was created.</p>
+   * When the image was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The description of the image.</p>
+   * The description of the image.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The name of the image as displayed.</p>
+   * The name of the image as displayed.
+   *
    * @public
    */
   DisplayName?: string | undefined;
 
   /**
-   * <p>When a create, update, or delete operation fails, the reason for the failure.</p>
+   * When a create, update, or delete operation fails, the reason for the failure.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>The ARN of the image.</p>
+   * The ARN of the image.
+   *
    * @public
    */
   ImageArn: string | undefined;
 
   /**
-   * <p>The name of the image.</p>
+   * The name of the image.
+   *
    * @public
    */
   ImageName: string | undefined;
 
   /**
-   * <p>The status of the image.</p>
+   * The status of the image.
+   *
    * @public
    */
   ImageStatus: ImageStatus | undefined;
 
   /**
-   * <p>When the image was last modified.</p>
+   * When the image was last modified.
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 }
 
 /**
- * <p>A version of a SageMaker AI <code>Image</code>. A version represents an existing container image.</p>
+ * A version of a SageMaker AI `Image`. A version represents an existing container image.
+ *
  * @public
  */
 export interface ImageVersion {
   /**
-   * <p>When the version was created.</p>
+   * When the version was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>When a create or delete operation fails, the reason for the failure.</p>
+   * When a create or delete operation fails, the reason for the failure.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>The ARN of the image the version is based on.</p>
+   * The ARN of the image the version is based on.
+   *
    * @public
    */
   ImageArn: string | undefined;
 
   /**
-   * <p>The ARN of the version.</p>
+   * The ARN of the version.
+   *
    * @public
    */
   ImageVersionArn: string | undefined;
 
   /**
-   * <p>The status of the version.</p>
+   * The status of the version.
+   *
    * @public
    */
   ImageVersionStatus: ImageVersionStatus | undefined;
 
   /**
-   * <p>When the version was last modified.</p>
+   * When the version was last modified.
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 
   /**
-   * <p>The version number.</p>
+   * The version number.
+   *
    * @public
    */
   Version: number | undefined;
@@ -1985,73 +2398,85 @@ export interface ImageVersion {
  */
 export interface ImportHubContentRequest {
   /**
-   * <p>The name of the hub content to import.</p>
+   * The name of the hub content to import.
+   *
    * @public
    */
   HubContentName: string | undefined;
 
   /**
-   * <p>The version of the hub content to import.</p>
+   * The version of the hub content to import.
+   *
    * @public
    */
   HubContentVersion?: string | undefined;
 
   /**
-   * <p>The type of hub content to import.</p>
+   * The type of hub content to import.
+   *
    * @public
    */
   HubContentType: HubContentType | undefined;
 
   /**
-   * <p>The version of the hub content schema to import.</p>
+   * The version of the hub content schema to import.
+   *
    * @public
    */
   DocumentSchemaVersion: string | undefined;
 
   /**
-   * <p>The name of the hub to import content into.</p>
+   * The name of the hub to import content into.
+   *
    * @public
    */
   HubName: string | undefined;
 
   /**
-   * <p>The display name of the hub content to import.</p>
+   * The display name of the hub content to import.
+   *
    * @public
    */
   HubContentDisplayName?: string | undefined;
 
   /**
-   * <p>A description of the hub content to import.</p>
+   * A description of the hub content to import.
+   *
    * @public
    */
   HubContentDescription?: string | undefined;
 
   /**
-   * <p>A string that provides a description of the hub content. This string can include links, tables, and standard markdown formating.</p>
+   * A string that provides a description of the hub content. This string can include links, tables, and standard markdown formating.
+   *
    * @public
    */
   HubContentMarkdown?: string | undefined;
 
   /**
-   * <p>The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.</p>
+   * The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.
+   *
    * @public
    */
   HubContentDocument: string | undefined;
 
   /**
-   * <p>The status of the hub content resource.</p>
+   * The status of the hub content resource.
+   *
    * @public
    */
   SupportStatus?: HubContentSupportStatus | undefined;
 
   /**
-   * <p>The searchable keywords of the hub content.</p>
+   * The searchable keywords of the hub content.
+   *
    * @public
    */
   HubContentSearchKeywords?: string[] | undefined;
 
   /**
-   * <p>Any tags associated with the hub content.</p>
+   * Any tags associated with the hub content.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -2062,889 +2487,1052 @@ export interface ImportHubContentRequest {
  */
 export interface ImportHubContentResponse {
   /**
-   * <p>The ARN of the hub that the content was imported into.</p>
+   * The ARN of the hub that the content was imported into.
+   *
    * @public
    */
   HubArn: string | undefined;
 
   /**
-   * <p>The ARN of the hub content that was imported.</p>
+   * The ARN of the hub content that was imported.
+   *
    * @public
    */
   HubContentArn: string | undefined;
 }
 
 /**
- * <p> The metadata of the inference component. </p>
+ * The metadata of the inference component.
+ *
  * @public
  */
 export interface InferenceComponentMetadata {
   /**
-   * <p> The Amazon Resource Name (ARN) of the inference component. </p>
+   * The Amazon Resource Name (ARN) of the inference component.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>A summary of the properties of an inference component.</p>
+ * A summary of the properties of an inference component.
+ *
  * @public
  */
 export interface InferenceComponentSummary {
   /**
-   * <p>The time when the inference component was created.</p>
+   * The time when the inference component was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the inference component.</p>
+   * The Amazon Resource Name (ARN) of the inference component.
+   *
    * @public
    */
   InferenceComponentArn: string | undefined;
 
   /**
-   * <p>The name of the inference component.</p>
+   * The name of the inference component.
+   *
    * @public
    */
   InferenceComponentName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the endpoint that hosts the inference component.</p>
+   * The Amazon Resource Name (ARN) of the endpoint that hosts the inference component.
+   *
    * @public
    */
   EndpointArn: string | undefined;
 
   /**
-   * <p>The name of the endpoint that hosts the inference component.</p>
+   * The name of the endpoint that hosts the inference component.
+   *
    * @public
    */
   EndpointName: string | undefined;
 
   /**
-   * <p>The name of the production variant that hosts the inference component.</p>
+   * The name of the production variant that hosts the inference component.
+   *
    * @public
    */
   VariantName: string | undefined;
 
   /**
-   * <p>The status of the inference component.</p>
+   * The status of the inference component.
+   *
    * @public
    */
   InferenceComponentStatus?: InferenceComponentStatus | undefined;
 
   /**
-   * <p>The time when the inference component was last updated.</p>
+   * The time when the inference component was last updated.
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 }
 
 /**
- * <p>Lists a summary of properties of an inference experiment.</p>
+ * Lists a summary of properties of an inference experiment.
+ *
  * @public
  */
 export interface InferenceExperimentSummary {
   /**
-   * <p>The name of the inference experiment.</p>
+   * The name of the inference experiment.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The type of the inference experiment.</p>
+   * The type of the inference experiment.
+   *
    * @public
    */
   Type: InferenceExperimentType | undefined;
 
   /**
-   * <p>The duration for which the inference experiment ran or will run.</p> <p>The maximum duration that you can set for an inference experiment is 30 days.</p>
+   * The duration for which the inference experiment ran or will run.
+   *
+   * The maximum duration that you can set for an inference experiment is 30 days.
+   *
    * @public
    */
   Schedule?: InferenceExperimentSchedule | undefined;
 
   /**
-   * <p>The status of the inference experiment.</p>
+   * The status of the inference experiment.
+   *
    * @public
    */
   Status: InferenceExperimentStatus | undefined;
 
   /**
-   * <p>The error message for the inference experiment status result.</p>
+   * The error message for the inference experiment status result.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>The description of the inference experiment.</p>
+   * The description of the inference experiment.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The timestamp at which the inference experiment was created.</p>
+   * The timestamp at which the inference experiment was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The timestamp at which the inference experiment was completed.</p>
+   * The timestamp at which the inference experiment was completed.
+   *
    * @public
    */
   CompletionTime?: Date | undefined;
 
   /**
-   * <p>The timestamp when you last modified the inference experiment.</p>
+   * The timestamp when you last modified the inference experiment.
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 
   /**
-   * <p> The ARN of the IAM role that Amazon SageMaker can assume to access model artifacts and container images, and manage Amazon SageMaker Inference endpoints for model deployment. </p>
+   * The ARN of the IAM role that Amazon SageMaker can assume to access model artifacts and container images, and manage Amazon SageMaker
+   * Inference endpoints for model deployment.
+   *
    * @public
    */
   RoleArn?: string | undefined;
 }
 
 /**
- * <p>A structure that contains a list of recommendation jobs.</p>
+ * A structure that contains a list of recommendation jobs.
+ *
  * @public
  */
 export interface InferenceRecommendationsJob {
   /**
-   * <p>The name of the job.</p>
+   * The name of the job.
+   *
    * @public
    */
   JobName: string | undefined;
 
   /**
-   * <p>The job description.</p>
+   * The job description.
+   *
    * @public
    */
   JobDescription: string | undefined;
 
   /**
-   * <p>The recommendation job type.</p>
+   * The recommendation job type.
+   *
    * @public
    */
   JobType: RecommendationJobType | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the recommendation job.</p>
+   * The Amazon Resource Name (ARN) of the recommendation job.
+   *
    * @public
    */
   JobArn: string | undefined;
 
   /**
-   * <p>The status of the job.</p>
+   * The status of the job.
+   *
    * @public
    */
   Status: RecommendationJobStatus | undefined;
 
   /**
-   * <p>A timestamp that shows when the job was created.</p>
+   * A timestamp that shows when the job was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>A timestamp that shows when the job completed.</p>
+   * A timestamp that shows when the job completed.
+   *
    * @public
    */
   CompletionTime?: Date | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker to perform tasks on your behalf.</p>
+   * The Amazon Resource Name (ARN) of an IAM role that enables Amazon SageMaker to perform tasks on your behalf.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>A timestamp that shows when the job was last modified.</p>
+   * A timestamp that shows when the job was last modified.
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 
   /**
-   * <p>If the job fails, provides information why the job failed.</p>
+   * If the job fails, provides information why the job failed.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>The name of the created model.</p>
+   * The name of the created model.
+   *
    * @public
    */
   ModelName?: string | undefined;
 
   /**
-   * <p>The Amazon Simple Storage Service (Amazon S3) path where the sample payload is stored. This path must point to a single gzip compressed tar archive (.tar.gz suffix).</p>
+   * The Amazon Simple Storage Service (Amazon S3) path where the sample payload is stored. This path must point to a single gzip compressed
+   * tar archive (.tar.gz suffix).
+   *
    * @public
    */
   SamplePayloadUrl?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of a versioned model package.</p>
+   * The Amazon Resource Name (ARN) of a versioned model package.
+   *
    * @public
    */
   ModelPackageVersionArn?: string | undefined;
 }
 
 /**
- * <p>The details for a specific benchmark from an Inference Recommender job.</p>
+ * The details for a specific benchmark from an Inference Recommender job.
+ *
  * @public
  */
 export interface RecommendationJobInferenceBenchmark {
   /**
-   * <p>The metrics of recommendations.</p>
+   * The metrics of recommendations.
+   *
    * @public
    */
   Metrics?: RecommendationMetrics | undefined;
 
   /**
-   * <p>The metrics for an existing endpoint compared in an Inference Recommender job.</p>
+   * The metrics for an existing endpoint compared in an Inference Recommender job.
+   *
    * @public
    */
   EndpointMetrics?: InferenceMetrics | undefined;
 
   /**
-   * <p>The endpoint configuration made by Inference Recommender during a recommendation job.</p>
+   * The endpoint configuration made by Inference Recommender during a recommendation job.
+   *
    * @public
    */
   EndpointConfiguration?: EndpointOutputConfiguration | undefined;
 
   /**
-   * <p>Defines the model configuration. Includes the specification name and environment parameters.</p>
+   * Defines the model configuration. Includes the specification name and environment parameters.
+   *
    * @public
    */
   ModelConfiguration: ModelConfiguration | undefined;
 
   /**
-   * <p>The reason why a benchmark failed.</p>
+   * The reason why a benchmark failed.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>A timestamp that shows when the benchmark completed.</p>
+   * A timestamp that shows when the benchmark completed.
+   *
    * @public
    */
   InvocationEndTime?: Date | undefined;
 
   /**
-   * <p>A timestamp that shows when the benchmark started.</p>
+   * A timestamp that shows when the benchmark started.
+   *
    * @public
    */
   InvocationStartTime?: Date | undefined;
 }
 
 /**
- * <p>A returned array object for the <code>Steps</code> response field in the <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListInferenceRecommendationsJobSteps.html">ListInferenceRecommendationsJobSteps</a> API command.</p>
+ * A returned array object for the `Steps` response field in the
+ * [ListInferenceRecommendationsJobSteps](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListInferenceRecommendationsJobSteps.html)
+ * API command.
+ *
  * @public
  */
 export interface InferenceRecommendationsJobStep {
   /**
-   * <p>The type of the subtask.</p> <p> <code>BENCHMARK</code>: Evaluate the performance of your model on different instance types.</p>
+   * The type of the subtask.
+   *
+   * `BENCHMARK`: Evaluate the performance of your model on different instance types.
+   *
    * @public
    */
   StepType: RecommendationStepType | undefined;
 
   /**
-   * <p>The name of the Inference Recommender job.</p>
+   * The name of the Inference Recommender job.
+   *
    * @public
    */
   JobName: string | undefined;
 
   /**
-   * <p>The current status of the benchmark.</p>
+   * The current status of the benchmark.
+   *
    * @public
    */
   Status: RecommendationJobStatus | undefined;
 
   /**
-   * <p>The details for a specific benchmark.</p>
+   * The details for a specific benchmark.
+   *
    * @public
    */
   InferenceBenchmark?: RecommendationJobInferenceBenchmark | undefined;
 }
 
 /**
- * <p>A summary of an inference router.</p>
+ * A summary of an inference router.
+ *
  * @public
  */
 export interface InferenceRouterSummary {
   /**
-   * <p>The name of the inference router.</p>
+   * The name of the inference router.
+   *
    * @public
    */
   InferenceRouterName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the inference router.</p>
+   * The Amazon Resource Name (ARN) of the inference router.
+   *
    * @public
    */
   InferenceRouterArn: string | undefined;
 
   /**
-   * <p>The date and time that the inference router was created.</p>
+   * The date and time that the inference router was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The date and time that the inference router was last updated.</p>
+   * The date and time that the inference router was last updated.
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 }
 
 /**
- * <p>The context for an iteration of a ForEach step.</p>
+ * The context for an iteration of a ForEach step.
+ *
  * @public
  */
 export interface IterationContext {
   /**
-   * <p>The name of the ForEach step that generated this iteration.</p>
+   * The name of the ForEach step that generated this iteration.
+   *
    * @public
    */
   ParentStepName?: string | undefined;
 
   /**
-   * <p>The index of the iteration within the ForEach step.</p>
+   * The index of the iteration within the ForEach step.
+   *
    * @public
    */
   Index?: number | undefined;
 
   /**
-   * <p>The input item that is being processed in this iteration.</p>
+   * The input item that is being processed in this iteration.
+   *
    * @public
    */
   Item?: string | undefined;
 }
 
 /**
- * <p>The properties of a job returned by the <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html">Search</a> API.</p>
+ * The properties of a job returned by the [Search](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html) API.
+ *
  * @public
  */
 export interface Job {
   /**
-   * <p>The name of the job.</p>
+   * The name of the job.
+   *
    * @public
    */
   JobName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the job.</p>
+   * The Amazon Resource Name (ARN) of the job.
+   *
    * @public
    */
   JobArn?: string | undefined;
 
   /**
-   * <p>The ARN of the IAM role associated with the job.</p>
+   * The ARN of the IAM role associated with the job.
+   *
    * @public
    */
   RoleArn?: string | undefined;
 
   /**
-   * <p>The category of the job.</p>
+   * The category of the job.
+   *
    * @public
    */
   JobCategory?: JobCategory | undefined;
 
   /**
-   * <p>The schema version used for the job configuration document.</p>
+   * The schema version used for the job configuration document.
+   *
    * @public
    */
   JobConfigSchemaVersion?: string | undefined;
 
   /**
-   * <p>The JSON configuration document for the job.</p>
+   * The JSON configuration document for the job.
+   *
    * @public
    */
   JobConfigDocument?: string | undefined;
 
   /**
-   * <p>The date and time that the job was created.</p>
+   * The date and time that the job was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The date and time that the job was last modified.</p>
+   * The date and time that the job was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>The date and time that the job ended.</p>
+   * The date and time that the job ended.
+   *
    * @public
    */
   EndTime?: Date | undefined;
 
   /**
-   * <p>The current status of the job.</p>
+   * The current status of the job.
+   *
    * @public
    */
   JobStatus?: JobStatus | undefined;
 
   /**
-   * <p>The detailed secondary status of the job, providing more granular information about the job's progress.</p>
+   * The detailed secondary status of the job, providing more granular information about the job's progress.
+   *
    * @public
    */
   SecondaryStatus?: JobSecondaryStatus | undefined;
 
   /**
-   * <p>A list of secondary status transitions for the job, with timestamps and optional status messages.</p>
+   * A list of secondary status transitions for the job, with timestamps and optional status messages.
+   *
    * @public
    */
   SecondaryStatusTransitions?: JobSecondaryStatusTransition[] | undefined;
 
   /**
-   * <p>If the job failed, the reason it failed.</p>
+   * If the job failed, the reason it failed.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>The tags associated with the job.</p>
+   * The tags associated with the job.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Provides summary information about a job configuration schema version.</p>
+ * Provides summary information about a job configuration schema version.
+ *
  * @public
  */
 export interface JobConfigSchemaVersionSummary {
   /**
-   * <p>The version of the job configuration schema.</p>
+   * The version of the job configuration schema.
+   *
    * @public
    */
   JobConfigSchemaVersion: string | undefined;
 }
 
 /**
- * <p>Metadata for a SageMaker job step.</p>
+ * Metadata for a SageMaker job step.
+ *
  * @public
  */
 export interface JobStepMetadata {
   /**
-   * <p>The Amazon Resource Name (ARN) of the SageMaker job that was run by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the SageMaker job that was run by this step execution.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>Provides summary information about a job, returned by the <code>ListJobs</code> operation. Use <code>DescribeJob</code> to get full details for a specific job.</p>
+ * Provides summary information about a job, returned by the `ListJobs` operation. Use `DescribeJob` to get full details for a specific
+ * job.
+ *
  * @public
  */
 export interface JobSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the job.</p>
+   * The Amazon Resource Name (ARN) of the job.
+   *
    * @public
    */
   JobArn: string | undefined;
 
   /**
-   * <p>The name of the job.</p>
+   * The name of the job.
+   *
    * @public
    */
   JobName: string | undefined;
 
   /**
-   * <p>The category of the job.</p>
+   * The category of the job.
+   *
    * @public
    */
   JobCategory: JobCategory | undefined;
 
   /**
-   * <p>The current status of the job.</p>
+   * The current status of the job.
+   *
    * @public
    */
   JobStatus: JobStatus | undefined;
 
   /**
-   * <p>The secondary status of the job, providing more granular information about the job's progress. Secondary statuses may change between releases.</p>
+   * The secondary status of the job, providing more granular information about the job's progress. Secondary statuses may change between
+   * releases.
+   *
    * @public
    */
   JobSecondaryStatus: JobSecondaryStatus | undefined;
 
   /**
-   * <p>The date and time that the job was created.</p>
+   * The date and time that the job was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The date and time that the job was last modified.</p>
+   * The date and time that the job was last modified.
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 
   /**
-   * <p>The date and time that the job ended.</p>
+   * The date and time that the job ended.
+   *
    * @public
    */
   EndTime?: Date | undefined;
 }
 
 /**
- * <p>Provides counts for human-labeled tasks in the labeling job.</p>
+ * Provides counts for human-labeled tasks in the labeling job.
+ *
  * @public
  */
 export interface LabelCountersForWorkteam {
   /**
-   * <p>The total number of data objects labeled by a human worker.</p>
+   * The total number of data objects labeled by a human worker.
+   *
    * @public
    */
   HumanLabeled?: number | undefined;
 
   /**
-   * <p>The total number of data objects that need to be labeled by a human worker.</p>
+   * The total number of data objects that need to be labeled by a human worker.
+   *
    * @public
    */
   PendingHuman?: number | undefined;
 
   /**
-   * <p>The total number of tasks in the labeling job.</p>
+   * The total number of tasks in the labeling job.
+   *
    * @public
    */
   Total?: number | undefined;
 }
 
 /**
- * <p>Provides summary information for a work team.</p>
+ * Provides summary information for a work team.
+ *
  * @public
  */
 export interface LabelingJobForWorkteamSummary {
   /**
-   * <p>The name of the labeling job that the work team is assigned to.</p>
+   * The name of the labeling job that the work team is assigned to.
+   *
    * @public
    */
   LabelingJobName?: string | undefined;
 
   /**
-   * <p>A unique identifier for a labeling job. You can use this to refer to a specific labeling job.</p>
+   * A unique identifier for a labeling job. You can use this to refer to a specific labeling job.
+   *
    * @public
    */
   JobReferenceCode: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID of the account used to start the labeling job.</p>
+   * The Amazon Web Services account ID of the account used to start the labeling job.
+   *
    * @public
    */
   WorkRequesterAccountId: string | undefined;
 
   /**
-   * <p>The date and time that the labeling job was created.</p>
+   * The date and time that the labeling job was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>Provides information about the progress of a labeling job.</p>
+   * Provides information about the progress of a labeling job.
+   *
    * @public
    */
   LabelCounters?: LabelCountersForWorkteam | undefined;
 
   /**
-   * <p>The configured number of workers per data object.</p>
+   * The configured number of workers per data object.
+   *
    * @public
    */
   NumberOfHumanWorkersPerDataObject?: number | undefined;
 }
 
 /**
- * <p>Provides summary information about a labeling job.</p>
+ * Provides summary information about a labeling job.
+ *
  * @public
  */
 export interface LabelingJobSummary {
   /**
-   * <p>The name of the labeling job.</p>
+   * The name of the labeling job.
+   *
    * @public
    */
   LabelingJobName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) assigned to the labeling job when it was created.</p>
+   * The Amazon Resource Name (ARN) assigned to the labeling job when it was created.
+   *
    * @public
    */
   LabelingJobArn: string | undefined;
 
   /**
-   * <p>The date and time that the job was created (timestamp).</p>
+   * The date and time that the job was created (timestamp).
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The date and time that the job was last modified (timestamp).</p>
+   * The date and time that the job was last modified (timestamp).
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 
   /**
-   * <p>The current status of the labeling job. </p>
+   * The current status of the labeling job.
+   *
    * @public
    */
   LabelingJobStatus: LabelingJobStatus | undefined;
 
   /**
-   * <p>Counts showing the progress of the labeling job.</p>
+   * Counts showing the progress of the labeling job.
+   *
    * @public
    */
   LabelCounters: LabelCounters | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the work team assigned to the job.</p>
+   * The Amazon Resource Name (ARN) of the work team assigned to the job.
+   *
    * @public
    */
   WorkteamArn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of a Lambda function. The function is run before each data object is sent to a worker.</p>
+   * The Amazon Resource Name (ARN) of a Lambda function. The function is run before each data object is sent to a worker.
+   *
    * @public
    */
   PreHumanTaskLambdaArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Lambda function used to consolidate the annotations from individual workers into a label for a data object. For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sms-annotation-consolidation.html">Annotation Consolidation</a>.</p>
+   * The Amazon Resource Name (ARN) of the Lambda function used to consolidate the annotations from individual workers into a label for a
+   * data object. For more information, see [Annotation
+   * Consolidation](https://docs.aws.amazon.com/sagemaker/latest/dg/sms-annotation-consolidation.html).
+   *
    * @public
    */
   AnnotationConsolidationLambdaArn?: string | undefined;
 
   /**
-   * <p>If the <code>LabelingJobStatus</code> field is <code>Failed</code>, this field contains a description of the error.</p>
+   * If the `LabelingJobStatus` field is `Failed`, this field contains a description of the error.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>The location of the output produced by the labeling job.</p>
+   * The location of the output produced by the labeling job.
+   *
    * @public
    */
   LabelingJobOutput?: LabelingJobOutput | undefined;
 
   /**
-   * <p>Input configuration for the labeling job.</p>
+   * Input configuration for the labeling job.
+   *
    * @public
    */
   InputConfig?: LabelingJobInputConfig | undefined;
 }
 
 /**
- * <p>Metadata for a Lambda step.</p>
+ * Metadata for a Lambda step.
+ *
  * @public
  */
 export interface LambdaStepMetadata {
   /**
-   * <p>The Amazon Resource Name (ARN) of the Lambda function that was run by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the Lambda function that was run by this step execution.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>A list of the output parameters of the Lambda step.</p>
+   * A list of the output parameters of the Lambda step.
+   *
    * @public
    */
   OutputParameters?: OutputParameter[] | undefined;
 }
 
 /**
- * <p>The metrics for one evaluation criterion from a candidate's most recent evaluation run, as returned by <code>ListCandidates</code>.</p>
+ * The metrics for one evaluation criterion from a candidate's most recent evaluation run, as returned by `ListCandidates`.
+ *
  * @public
  */
 export interface LeaderboardCandidateEvaluationResult {
   /**
-   * <p>The name of the evaluation criterion.</p>
+   * The name of the evaluation criterion.
+   *
    * @public
    */
   CriterionName?: string | undefined;
 
   /**
-   * <p>The metric values for the criterion, as a map of metric name to value.</p>
+   * The metric values for the criterion, as a map of metric name to value.
+   *
    * @public
    */
   Metrics?: Record<string, number> | undefined;
 
   /**
-   * <p>The identifier of the source run that produced the result, such as an MLflow run ID.</p>
+   * The identifier of the source run that produced the result, such as an MLflow run ID.
+   *
    * @public
    */
   SourceId?: string | undefined;
 
   /**
-   * <p>When the evaluation result was produced.</p>
+   * When the evaluation result was produced.
+   *
    * @public
    */
   RecordedAt?: Date | undefined;
 }
 
 /**
- * <p>Filters for <code>ListCandidates</code>. If you specify more than one filter, a candidate must match all of them.</p>
+ * Filters for `ListCandidates`. If you specify more than one filter, a candidate must match all of them.
+ *
  * @public
  */
 export interface LeaderboardCandidateFilters {
   /**
-   * <p>Returns only the candidates with this dataset. You can specify:</p> <ul> <li> <p>The ARN of a SageMaker hub content document of type <code>DataSet</code>.</p> </li> <li> <p>The S3 URI of the dataset.</p> </li> </ul>
+   * Returns only the candidates with this dataset. You can specify:
+   *
+   * - The ARN of a SageMaker hub content document of type `DataSet`.
+   * - The S3 URI of the dataset.
+   *
    * @public
    */
   DatasetArn?: string | undefined;
 
   /**
-   * <p>Returns only the candidates with this evaluation criteria ARN, the ARN of a SageMaker hub content document of type <code>JsonDoc</code>.</p>
+   * Returns only the candidates with this evaluation criteria ARN, the ARN of a SageMaker hub content document of type `JsonDoc`.
+   *
    * @public
    */
   EvalCriteriaArn?: string | undefined;
 }
 
 /**
- * <p>A candidate in a <code>ListCandidates</code> response.</p>
+ * A candidate in a `ListCandidates` response.
+ *
  * @public
  */
 export interface LeaderboardCandidateSummary {
   /**
-   * <p>The ID of the candidate.</p>
+   * The ID of the candidate.
+   *
    * @public
    */
   CandidateId?: string | undefined;
 
   /**
-   * <p>The display name of the candidate.</p>
+   * The display name of the candidate.
+   *
    * @public
    */
   DisplayName?: string | undefined;
 
   /**
-   * <p>The labels of the candidate.</p>
+   * The labels of the candidate.
+   *
    * @public
    */
   Labels?: Record<string, string> | undefined;
 
   /**
-   * <p>The configuration that identifies the candidate.</p>
+   * The configuration that identifies the candidate.
+   *
    * @public
    */
   CandidateConfig?: LeaderboardCandidateConfig | undefined;
 
   /**
-   * <p>For each evaluation criterion, the metrics from the candidate's most recent evaluation run.</p>
+   * For each evaluation criterion, the metrics from the candidate's most recent evaluation run.
+   *
    * @public
    */
   EvaluationResults?: LeaderboardCandidateEvaluationResult[] | undefined;
 }
 
 /**
- * <p>The metric to sort candidates by in <code>ListCandidates</code>.</p>
+ * The metric to sort candidates by in `ListCandidates`.
+ *
  * @public
  */
 export interface LeaderboardSortMetric {
   /**
-   * <p>The name of the evaluation criterion that reports the metric.</p>
+   * The name of the evaluation criterion that reports the metric.
+   *
    * @public
    */
   CriterionName: string | undefined;
 
   /**
-   * <p>The name of the metric.</p>
+   * The name of the metric.
+   *
    * @public
    */
   MetricName: string | undefined;
 }
 
 /**
- * <p>A leaderboard in a <code>ListLeaderboards</code> response.</p>
+ * A leaderboard in a `ListLeaderboards` response.
+ *
  * @public
  */
 export interface LeaderboardSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the leaderboard.</p>
+   * The Amazon Resource Name (ARN) of the leaderboard.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The name of the leaderboard.</p>
+   * The name of the leaderboard.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The time when the leaderboard was created.</p>
+   * The time when the leaderboard was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The time when the leaderboard was last modified.</p>
+   * The time when the leaderboard was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 }
 
 /**
- * <p>Lists a summary of the properties of a lineage group. A lineage group provides a group of shareable lineage entity resources.</p>
+ * Lists a summary of the properties of a lineage group. A lineage group provides a group of shareable lineage entity resources.
+ *
  * @public
  */
 export interface LineageGroupSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the lineage group resource.</p>
+   * The Amazon Resource Name (ARN) of the lineage group resource.
+   *
    * @public
    */
   LineageGroupArn?: string | undefined;
 
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the lineage group.</p>
+   * The name or Amazon Resource Name (ARN) of the lineage group.
+   *
    * @public
    */
   LineageGroupName?: string | undefined;
 
   /**
-   * <p>The display name of the lineage group summary.</p>
+   * The display name of the lineage group summary.
+   *
    * @public
    */
   DisplayName?: string | undefined;
 
   /**
-   * <p>The creation time of the lineage group summary.</p>
+   * The creation time of the lineage group summary.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The last modified time of the lineage group summary.</p>
+   * The last modified time of the lineage group summary.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 }
 
 /**
- * <p> The metadata that tracks relationships between ML artifacts, actions, and contexts. </p>
+ * The metadata that tracks relationships between ML artifacts, actions, and contexts.
+ *
  * @public
  */
 export interface LineageMetadata {
   /**
-   * <p> The Amazon Resource Name (ARN) of the lineage action. </p>
+   * The Amazon Resource Name (ARN) of the lineage action.
+   *
    * @public
    */
   ActionArns?: Record<string, string> | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the lineage artifact. </p>
+   * The Amazon Resource Name (ARN) of the lineage artifact.
+   *
    * @public
    */
   ArtifactArns?: Record<string, string> | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the lineage context. </p>
+   * The Amazon Resource Name (ARN) of the lineage context.
+   *
    * @public
    */
   ContextArns?: Record<string, string> | undefined;
 
   /**
-   * <p> The lineage associations. </p>
+   * The lineage associations.
+   *
    * @public
    */
   Associations?: AssociationInfo[] | undefined;
@@ -2955,49 +3543,58 @@ export interface LineageMetadata {
  */
 export interface ListActionsRequest {
   /**
-   * <p>A filter that returns only actions with the specified source URI.</p>
+   * A filter that returns only actions with the specified source URI.
+   *
    * @public
    */
   SourceUri?: string | undefined;
 
   /**
-   * <p>A filter that returns only actions of the specified type.</p>
+   * A filter that returns only actions of the specified type.
+   *
    * @public
    */
   ActionType?: string | undefined;
 
   /**
-   * <p>A filter that returns only actions created on or after the specified time.</p>
+   * A filter that returns only actions created on or after the specified time.
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only actions created on or before the specified time.</p>
+   * A filter that returns only actions created on or before the specified time.
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>The property used to sort results. The default value is <code>CreationTime</code>.</p>
+   * The property used to sort results. The default value is `CreationTime`.
+   *
    * @public
    */
   SortBy?: SortActionsBy | undefined;
 
   /**
-   * <p>The sort order. The default value is <code>Descending</code>.</p>
+   * The sort order. The default value is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the previous call to <code>ListActions</code> didn't return the full set of actions, the call returns a token for getting the next set of actions.</p>
+   * If the previous call to `ListActions` didn't return the full set of actions, the call returns a token for getting the next set of
+   * actions.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of actions to return in the response. The default value is 10.</p>
+   * The maximum number of actions to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -3008,13 +3605,15 @@ export interface ListActionsRequest {
  */
 export interface ListActionsResponse {
   /**
-   * <p>A list of actions and their properties.</p>
+   * A list of actions and their properties.
+   *
    * @public
    */
   ActionSummaries?: ActionSummary[] | undefined;
 
   /**
-   * <p>A token for getting the next set of actions, if there are any.</p>
+   * A token for getting the next set of actions, if there are any.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3025,49 +3624,57 @@ export interface ListActionsResponse {
  */
 export interface ListAIBenchmarkJobsRequest {
   /**
-   * <p>The maximum number of benchmark jobs to return in the response.</p>
+   * The maximum number of benchmark jobs to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous call to <code>ListAIBenchmarkJobs</code> didn't return the full set of jobs, the call returns a token for getting the next set.</p>
+   * If the previous call to `ListAIBenchmarkJobs` didn't return the full set of jobs, the call returns a token for getting the next set.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A string in the job name. This filter returns only jobs whose name contains the specified string.</p>
+   * A string in the job name. This filter returns only jobs whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only benchmark jobs with the specified status.</p>
+   * A filter that returns only benchmark jobs with the specified status.
+   *
    * @public
    */
   StatusEquals?: AIBenchmarkJobStatus | undefined;
 
   /**
-   * <p>A filter that returns only jobs created after the specified time.</p>
+   * A filter that returns only jobs created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs created before the specified time.</p>
+   * A filter that returns only jobs created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * The field to sort results by. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: ListAIBenchmarkJobsSortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Descending</code>.</p>
+   * The sort order for results. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
@@ -3078,13 +3685,16 @@ export interface ListAIBenchmarkJobsRequest {
  */
 export interface ListAIBenchmarkJobsResponse {
   /**
-   * <p>An array of <code>AIBenchmarkJobSummary</code> objects, one for each benchmark job that matches the specified filters.</p>
+   * An array of `AIBenchmarkJobSummary` objects, one for each benchmark job that matches the specified filters.
+   *
    * @public
    */
   AIBenchmarkJobs: AIBenchmarkJobSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, Amazon SageMaker AI returns this token. To retrieve the next set of jobs, use it in the subsequent request.</p>
+   * If the response is truncated, Amazon SageMaker AI returns this token. To retrieve the next set of jobs, use it in the subsequent
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3095,49 +3705,58 @@ export interface ListAIBenchmarkJobsResponse {
  */
 export interface ListAIRecommendationJobsRequest {
   /**
-   * <p>The maximum number of recommendation jobs to return in the response.</p>
+   * The maximum number of recommendation jobs to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous call to <code>ListAIRecommendationJobs</code> didn't return the full set of jobs, the call returns a token for getting the next set.</p>
+   * If the previous call to `ListAIRecommendationJobs` didn't return the full set of jobs, the call returns a token for getting the next
+   * set.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A string in the job name. This filter returns only jobs whose name contains the specified string.</p>
+   * A string in the job name. This filter returns only jobs whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only recommendation jobs with the specified status.</p>
+   * A filter that returns only recommendation jobs with the specified status.
+   *
    * @public
    */
   StatusEquals?: AIRecommendationJobStatus | undefined;
 
   /**
-   * <p>A filter that returns only jobs created after the specified time.</p>
+   * A filter that returns only jobs created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs created before the specified time.</p>
+   * A filter that returns only jobs created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * The field to sort results by. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: ListAIRecommendationJobsSortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Descending</code>.</p>
+   * The sort order for results. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
@@ -3148,13 +3767,16 @@ export interface ListAIRecommendationJobsRequest {
  */
 export interface ListAIRecommendationJobsResponse {
   /**
-   * <p>An array of <code>AIRecommendationJobSummary</code> objects, one for each recommendation job that matches the specified filters.</p>
+   * An array of `AIRecommendationJobSummary` objects, one for each recommendation job that matches the specified filters.
+   *
    * @public
    */
   AIRecommendationJobs: AIRecommendationJobSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, Amazon SageMaker AI returns this token. To retrieve the next set of jobs, use it in the subsequent request.</p>
+   * If the response is truncated, Amazon SageMaker AI returns this token. To retrieve the next set of jobs, use it in the subsequent
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3165,43 +3787,51 @@ export interface ListAIRecommendationJobsResponse {
  */
 export interface ListAIWorkloadConfigsRequest {
   /**
-   * <p>The maximum number of AI workload configurations to return in the response.</p>
+   * The maximum number of AI workload configurations to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous call to <code>ListAIWorkloadConfigs</code> didn't return the full set of configurations, the call returns a token for getting the next set of configurations.</p>
+   * If the previous call to `ListAIWorkloadConfigs` didn't return the full set of configurations, the call returns a token for getting the
+   * next set of configurations.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A string in the configuration name. This filter returns only configurations whose name contains the specified string.</p>
+   * A string in the configuration name. This filter returns only configurations whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only configurations created after the specified time.</p>
+   * A filter that returns only configurations created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only configurations created before the specified time.</p>
+   * A filter that returns only configurations created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * The field to sort results by. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: ListAIWorkloadConfigsSortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Descending</code>.</p>
+   * The sort order for results. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
@@ -3212,13 +3842,16 @@ export interface ListAIWorkloadConfigsRequest {
  */
 export interface ListAIWorkloadConfigsResponse {
   /**
-   * <p>An array of <code>AIWorkloadConfigSummary</code> objects, one for each AI workload configuration that matches the specified filters.</p>
+   * An array of `AIWorkloadConfigSummary` objects, one for each AI workload configuration that matches the specified filters.
+   *
    * @public
    */
   AIWorkloadConfigs: AIWorkloadConfigSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, Amazon SageMaker AI returns this token. To retrieve the next set of configurations, use it in the subsequent request.</p>
+   * If the response is truncated, Amazon SageMaker AI returns this token. To retrieve the next set of configurations, use it in the
+   * subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3229,43 +3862,51 @@ export interface ListAIWorkloadConfigsResponse {
  */
 export interface ListAlgorithmsInput {
   /**
-   * <p>A filter that returns only algorithms created after the specified time (timestamp).</p>
+   * A filter that returns only algorithms created after the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only algorithms created before the specified time (timestamp).</p>
+   * A filter that returns only algorithms created before the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of algorithms to return in the response.</p>
+   * The maximum number of algorithms to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A string in the algorithm name. This filter returns only algorithms whose name contains the specified string.</p>
+   * A string in the algorithm name. This filter returns only algorithms whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListAlgorithms</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of algorithms, use the token in the next request.</p>
+   * If the response to a previous `ListAlgorithms` request was truncated, the response includes a `NextToken`. To retrieve the next set of
+   * algorithms, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The parameter by which to sort the results. The default is <code>CreationTime</code>.</p>
+   * The parameter by which to sort the results. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: AlgorithmSortBy | undefined;
 
   /**
-   * <p>The sort order for the results. The default is <code>Ascending</code>.</p>
+   * The sort order for the results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
@@ -3276,13 +3917,15 @@ export interface ListAlgorithmsInput {
  */
 export interface ListAlgorithmsOutput {
   /**
-   * <p>&gt;An array of <code>AlgorithmSummary</code> objects, each of which lists an algorithm.</p>
+   * &gt;An array of `AlgorithmSummary` objects, each of which lists an algorithm.
+   *
    * @public
    */
   AlgorithmSummaryList: AlgorithmSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of algorithms, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of algorithms, use it in the subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3293,31 +3936,37 @@ export interface ListAlgorithmsOutput {
  */
 export interface ListAliasesRequest {
   /**
-   * <p>The name of the image.</p>
+   * The name of the image.
+   *
    * @public
    */
   ImageName: string | undefined;
 
   /**
-   * <p>The alias of the image version.</p>
+   * The alias of the image version.
+   *
    * @public
    */
   Alias?: string | undefined;
 
   /**
-   * <p>The version of the image. If image version is not specified, the aliases of all versions of the image are listed.</p>
+   * The version of the image. If image version is not specified, the aliases of all versions of the image are listed.
+   *
    * @public
    */
   Version?: number | undefined;
 
   /**
-   * <p>The maximum number of aliases to return.</p>
+   * The maximum number of aliases to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous call to <code>ListAliases</code> didn't return the full set of aliases, the call returns a token for retrieving the next set of aliases.</p>
+   * If the previous call to `ListAliases` didn't return the full set of aliases, the call returns a token for retrieving the next set of
+   * aliases.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3328,13 +3977,15 @@ export interface ListAliasesRequest {
  */
 export interface ListAliasesResponse {
   /**
-   * <p>A list of SageMaker AI image version aliases.</p>
+   * A list of SageMaker AI image version aliases.
+   *
    * @public
    */
   SageMakerImageVersionAliases?: string[] | undefined;
 
   /**
-   * <p>A token for getting the next set of aliases, if more aliases exist.</p>
+   * A token for getting the next set of aliases, if more aliases exist.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3345,55 +3996,67 @@ export interface ListAliasesResponse {
  */
 export interface ListAppImageConfigsRequest {
   /**
-   * <p>The total number of items to return in the response. If the total number of items available is more than the value specified, a <code>NextToken</code> is provided in the response. To resume pagination, provide the <code>NextToken</code> value in the as part of a subsequent call. The default value is 10.</p>
+   * The total number of items to return in the response. If the total number of items available is more than the value specified, a
+   * `NextToken` is provided in the response. To resume pagination, provide the `NextToken` value in the as part of a subsequent call. The
+   * default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous call to <code>ListImages</code> didn't return the full set of AppImageConfigs, the call returns a token for getting the next set of AppImageConfigs.</p>
+   * If the previous call to `ListImages` didn't return the full set of AppImageConfigs, the call returns a token for getting the next set
+   * of AppImageConfigs.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A filter that returns only AppImageConfigs whose name contains the specified string.</p>
+   * A filter that returns only AppImageConfigs whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only AppImageConfigs created on or before the specified time.</p>
+   * A filter that returns only AppImageConfigs created on or before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only AppImageConfigs created on or after the specified time.</p>
+   * A filter that returns only AppImageConfigs created on or after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only AppImageConfigs modified on or before the specified time.</p>
+   * A filter that returns only AppImageConfigs modified on or before the specified time.
+   *
    * @public
    */
   ModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only AppImageConfigs modified on or after the specified time.</p>
+   * A filter that returns only AppImageConfigs modified on or after the specified time.
+   *
    * @public
    */
   ModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>The property used to sort results. The default value is <code>CreationTime</code>.</p>
+   * The property used to sort results. The default value is `CreationTime`.
+   *
    * @public
    */
   SortBy?: AppImageConfigSortKey | undefined;
 
   /**
-   * <p>The sort order. The default value is <code>Descending</code>.</p>
+   * The sort order. The default value is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
@@ -3404,13 +4067,15 @@ export interface ListAppImageConfigsRequest {
  */
 export interface ListAppImageConfigsResponse {
   /**
-   * <p>A token for getting the next set of AppImageConfigs, if there are any.</p>
+   * A token for getting the next set of AppImageConfigs, if there are any.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of AppImageConfigs and their properties.</p>
+   * A list of AppImageConfigs and their properties.
+   *
    * @public
    */
   AppImageConfigs?: AppImageConfigDetails[] | undefined;
@@ -3421,43 +4086,53 @@ export interface ListAppImageConfigsResponse {
  */
 export interface ListAppsRequest {
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>This parameter defines the maximum number of results that can be return in a single response. The <code>MaxResults</code> parameter is an upper bound, not a target. If there are more results available than the value specified, a <code>NextToken</code> is provided in the response. The <code>NextToken</code> indicates that the user should get the next set of results by providing this token as a part of a subsequent call. The default value for <code>MaxResults</code> is 10.</p>
+   * This parameter defines the maximum number of results that can be return in a single response. The `MaxResults` parameter is an upper
+   * bound, not a target. If there are more results available than the value specified, a `NextToken` is provided in the response. The
+   * `NextToken` indicates that the user should get the next set of results by providing this token as a part of a subsequent call. The
+   * default value for `MaxResults` is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The sort order for the results. The default is Ascending.</p>
+   * The sort order for the results. The default is Ascending.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The parameter by which to sort the results. The default is CreationTime.</p>
+   * The parameter by which to sort the results. The default is CreationTime.
+   *
    * @public
    */
   SortBy?: AppSortKey | undefined;
 
   /**
-   * <p>A parameter to search for the domain ID.</p>
+   * A parameter to search for the domain ID.
+   *
    * @public
    */
   DomainIdEquals?: string | undefined;
 
   /**
-   * <p>A parameter to search by user profile name. If <code>SpaceNameEquals</code> is set, then this value cannot be set.</p>
+   * A parameter to search by user profile name. If `SpaceNameEquals` is set, then this value cannot be set.
+   *
    * @public
    */
   UserProfileNameEquals?: string | undefined;
 
   /**
-   * <p>A parameter to search by space name. If <code>UserProfileNameEquals</code> is set, then this value cannot be set.</p>
+   * A parameter to search by space name. If `UserProfileNameEquals` is set, then this value cannot be set.
+   *
    * @public
    */
   SpaceNameEquals?: string | undefined;
@@ -3468,13 +4143,15 @@ export interface ListAppsRequest {
  */
 export interface ListAppsResponse {
   /**
-   * <p>The list of apps.</p>
+   * The list of apps.
+   *
    * @public
    */
   Apps?: AppDetails[] | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3485,49 +4162,58 @@ export interface ListAppsResponse {
  */
 export interface ListArtifactsRequest {
   /**
-   * <p>A filter that returns only artifacts with the specified source URI.</p>
+   * A filter that returns only artifacts with the specified source URI.
+   *
    * @public
    */
   SourceUri?: string | undefined;
 
   /**
-   * <p>A filter that returns only artifacts of the specified type.</p>
+   * A filter that returns only artifacts of the specified type.
+   *
    * @public
    */
   ArtifactType?: string | undefined;
 
   /**
-   * <p>A filter that returns only artifacts created on or after the specified time.</p>
+   * A filter that returns only artifacts created on or after the specified time.
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only artifacts created on or before the specified time.</p>
+   * A filter that returns only artifacts created on or before the specified time.
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>The property used to sort results. The default value is <code>CreationTime</code>.</p>
+   * The property used to sort results. The default value is `CreationTime`.
+   *
    * @public
    */
   SortBy?: SortArtifactsBy | undefined;
 
   /**
-   * <p>The sort order. The default value is <code>Descending</code>.</p>
+   * The sort order. The default value is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the previous call to <code>ListArtifacts</code> didn't return the full set of artifacts, the call returns a token for getting the next set of artifacts.</p>
+   * If the previous call to `ListArtifacts` didn't return the full set of artifacts, the call returns a token for getting the next set of
+   * artifacts.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of artifacts to return in the response. The default value is 10.</p>
+   * The maximum number of artifacts to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -3538,13 +4224,15 @@ export interface ListArtifactsRequest {
  */
 export interface ListArtifactsResponse {
   /**
-   * <p>A list of artifacts and their properties.</p>
+   * A list of artifacts and their properties.
+   *
    * @public
    */
   ArtifactSummaries?: ArtifactSummary[] | undefined;
 
   /**
-   * <p>A token for getting the next set of artifacts, if there are any.</p>
+   * A token for getting the next set of artifacts, if there are any.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3555,67 +4243,79 @@ export interface ListArtifactsResponse {
  */
 export interface ListAssociationsRequest {
   /**
-   * <p>A filter that returns only associations with the specified source ARN.</p>
+   * A filter that returns only associations with the specified source ARN.
+   *
    * @public
    */
   SourceArn?: string | undefined;
 
   /**
-   * <p>A filter that returns only associations with the specified destination Amazon Resource Name (ARN).</p>
+   * A filter that returns only associations with the specified destination Amazon Resource Name (ARN).
+   *
    * @public
    */
   DestinationArn?: string | undefined;
 
   /**
-   * <p>A filter that returns only associations with the specified source type.</p>
+   * A filter that returns only associations with the specified source type.
+   *
    * @public
    */
   SourceType?: string | undefined;
 
   /**
-   * <p>A filter that returns only associations with the specified destination type.</p>
+   * A filter that returns only associations with the specified destination type.
+   *
    * @public
    */
   DestinationType?: string | undefined;
 
   /**
-   * <p>A filter that returns only associations of the specified type.</p>
+   * A filter that returns only associations of the specified type.
+   *
    * @public
    */
   AssociationType?: AssociationEdgeType | undefined;
 
   /**
-   * <p>A filter that returns only associations created on or after the specified time.</p>
+   * A filter that returns only associations created on or after the specified time.
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only associations created on or before the specified time.</p>
+   * A filter that returns only associations created on or before the specified time.
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>The property used to sort results. The default value is <code>CreationTime</code>.</p>
+   * The property used to sort results. The default value is `CreationTime`.
+   *
    * @public
    */
   SortBy?: SortAssociationsBy | undefined;
 
   /**
-   * <p>The sort order. The default value is <code>Descending</code>.</p>
+   * The sort order. The default value is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the previous call to <code>ListAssociations</code> didn't return the full set of associations, the call returns a token for getting the next set of associations.</p>
+   * If the previous call to `ListAssociations` didn't return the full set of associations, the call returns a token for getting the next
+   * set of associations.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of associations to return in the response. The default value is 10.</p>
+   * The maximum number of associations to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -3626,13 +4326,15 @@ export interface ListAssociationsRequest {
  */
 export interface ListAssociationsResponse {
   /**
-   * <p>A list of associations and their properties.</p>
+   * A list of associations and their properties.
+   *
    * @public
    */
   AssociationSummaries?: AssociationSummary[] | undefined;
 
   /**
-   * <p>A token for getting the next set of associations, if there are any.</p>
+   * A token for getting the next set of associations, if there are any.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3643,61 +4345,71 @@ export interface ListAssociationsResponse {
  */
 export interface ListAutoMLJobsRequest {
   /**
-   * <p>Request a list of jobs, using a filter for time.</p>
+   * Request a list of jobs, using a filter for time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Request a list of jobs, using a filter for time.</p>
+   * Request a list of jobs, using a filter for time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Request a list of jobs, using a filter for time.</p>
+   * Request a list of jobs, using a filter for time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>Request a list of jobs, using a filter for time.</p>
+   * Request a list of jobs, using a filter for time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>Request a list of jobs, using a search filter for name.</p>
+   * Request a list of jobs, using a search filter for name.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>Request a list of jobs, using a filter for status.</p>
+   * Request a list of jobs, using a filter for status.
+   *
    * @public
    */
   StatusEquals?: AutoMLJobStatus | undefined;
 
   /**
-   * <p>The sort order for the results. The default is <code>Descending</code>.</p>
+   * The sort order for the results. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: AutoMLSortOrder | undefined;
 
   /**
-   * <p>The parameter by which to sort the results. The default is <code>Name</code>.</p>
+   * The parameter by which to sort the results. The default is `Name`.
+   *
    * @public
    */
   SortBy?: AutoMLSortBy | undefined;
 
   /**
-   * <p>Request a list of jobs up to a specified limit.</p>
+   * Request a list of jobs up to a specified limit.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3708,13 +4420,15 @@ export interface ListAutoMLJobsRequest {
  */
 export interface ListAutoMLJobsResponse {
   /**
-   * <p>Returns a summary list of jobs.</p>
+   * Returns a summary list of jobs.
+   *
    * @public
    */
   AutoMLJobSummaries: AutoMLJobSummary[] | undefined;
 
   /**
-   * <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3725,43 +4439,54 @@ export interface ListAutoMLJobsResponse {
  */
 export interface ListCandidatesRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the leaderboard.</p>
+   * The Amazon Resource Name (ARN) of the leaderboard.
+   *
    * @public
    */
   LeaderboardArn: string | undefined;
 
   /**
-   * <p>Filters that return only the candidates that match all of the filter values that you specify.</p>
+   * Filters that return only the candidates that match all of the filter values that you specify.
+   *
    * @public
    */
   Filters?: LeaderboardCandidateFilters | undefined;
 
   /**
-   * <p>The field to sort the candidates by. If you specify <code>METRIC</code>, you must also specify <code>SortMetric</code>. If you don't specify <code>SortBy</code>, the candidates are sorted by <code>CandidateId</code>.</p>
+   * The field to sort the candidates by. If you specify `METRIC`, you must also specify `SortMetric`. If you don't specify `SortBy`, the
+   * candidates are sorted by `CandidateId`.
+   *
    * @public
    */
   SortBy?: LeaderboardSortBy | undefined;
 
   /**
-   * <p>The metric to sort the candidates by. Required when <code>SortBy</code> is <code>METRIC</code>. The response includes only the candidates whose most recent evaluation run reports this metric.</p>
+   * The metric to sort the candidates by. Required when `SortBy` is `METRIC`. The response includes only the candidates whose most recent
+   * evaluation run reports this metric.
+   *
    * @public
    */
   SortMetric?: LeaderboardSortMetric | undefined;
 
   /**
-   * <p>The sort order. The default is <code>DESCENDING</code>.</p>
+   * The sort order. The default is `DESCENDING`.
+   *
    * @public
    */
   SortOrder?: LeaderboardSortOrder | undefined;
 
   /**
-   * <p>The maximum number of candidates to return in the response. The default is 20.</p>
+   * The maximum number of candidates to return in the response. The default is 20.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListCandidates</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of candidates, use the token in the next request. Use the same <code>Filters</code>, <code>SortBy</code>, <code>SortMetric</code>, and <code>SortOrder</code> as in the previous request. Otherwise, <code>ListCandidates</code> returns a <code>ValidationException</code> error.</p>
+   * If the result of the previous `ListCandidates` request was truncated, the response includes a `NextToken`. To retrieve the next set of
+   * candidates, use the token in the next request. Use the same `Filters`, `SortBy`, `SortMetric`, and `SortOrder` as in the previous
+   * request. Otherwise, `ListCandidates` returns a `ValidationException` error.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3772,13 +4497,15 @@ export interface ListCandidatesRequest {
  */
 export interface ListCandidatesResponse {
   /**
-   * <p>The candidates on the leaderboard that match the request.</p>
+   * The candidates on the leaderboard that match the request.
+   *
    * @public
    */
   Items?: LeaderboardCandidateSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of candidates, use it in the next request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of candidates, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3789,43 +4516,50 @@ export interface ListCandidatesResponse {
  */
 export interface ListCandidatesForAutoMLJobRequest {
   /**
-   * <p>List the candidates created for the job by providing the job's name.</p>
+   * List the candidates created for the job by providing the job's name.
+   *
    * @public
    */
   AutoMLJobName: string | undefined;
 
   /**
-   * <p>List the candidates for the job and filter by status.</p>
+   * List the candidates for the job and filter by status.
+   *
    * @public
    */
   StatusEquals?: CandidateStatus | undefined;
 
   /**
-   * <p>List the candidates for the job and filter by candidate name.</p>
+   * List the candidates for the job and filter by candidate name.
+   *
    * @public
    */
   CandidateNameEquals?: string | undefined;
 
   /**
-   * <p>The sort order for the results. The default is <code>Ascending</code>.</p>
+   * The sort order for the results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: AutoMLSortOrder | undefined;
 
   /**
-   * <p>The parameter by which to sort the results. The default is <code>Descending</code>.</p>
+   * The parameter by which to sort the results. The default is `Descending`.
+   *
    * @public
    */
   SortBy?: CandidateSortBy | undefined;
 
   /**
-   * <p>List the job's candidates up to a specified limit.</p>
+   * List the job's candidates up to a specified limit.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3836,13 +4570,15 @@ export interface ListCandidatesForAutoMLJobRequest {
  */
 export interface ListCandidatesForAutoMLJobResponse {
   /**
-   * <p>Summaries about the <code>AutoMLCandidates</code>.</p>
+   * Summaries about the `AutoMLCandidates`.
+   *
    * @public
    */
   Candidates: AutoMLCandidate[] | undefined;
 
   /**
-   * <p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3853,19 +4589,24 @@ export interface ListCandidatesForAutoMLJobResponse {
  */
 export interface ListCapacityReservationsRequest {
   /**
-   * <p>The maximum number of results to return in the response. If more results are available, the response includes a <code>NextToken</code> value.</p>
+   * The maximum number of results to return in the response. If more results are available, the response includes a `NextToken` value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous response was truncated, the response includes a <code>NextToken</code> value. To retrieve the next set of results, use that token in your next request.</p>
+   * If the previous response was truncated, the response includes a `NextToken` value. To retrieve the next set of results, use that token
+   * in your next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A filter that returns only the reservations that match it. You can specify one filter. If you don't specify a filter, the response includes all reservations in your account.</p>
+   * A filter that returns only the reservations that match it. You can specify one filter. If you don't specify a filter, the response
+   * includes all reservations in your account.
+   *
    * @public
    */
   Filters?: CapacityReservationFilter[] | undefined;
@@ -3876,13 +4617,16 @@ export interface ListCapacityReservationsRequest {
  */
 export interface ListCapacityReservationsResponse {
   /**
-   * <p>Summaries of the SageMaker Capacity Reservations in your account.</p>
+   * Summaries of the SageMaker Capacity Reservations in your account.
+   *
    * @public
    */
   CapacityReservationSummaries: CapacityReservationSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker AI returns this token. To retrieve the next set of results, use this token in your next request.</p>
+   * If the response is truncated, SageMaker AI returns this token. To retrieve the next set of results, use this token in your next
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3893,67 +4637,79 @@ export interface ListCapacityReservationsResponse {
  */
 export interface ListClusterEventsRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the HyperPod cluster for which to list events.</p>
+   * The name or Amazon Resource Name (ARN) of the HyperPod cluster for which to list events.
+   *
    * @public
    */
   ClusterName: string | undefined;
 
   /**
-   * <p>The name of the instance group to filter events. If specified, only events related to this instance group are returned.</p>
+   * The name of the instance group to filter events. If specified, only events related to this instance group are returned.
+   *
    * @public
    */
   InstanceGroupName?: string | undefined;
 
   /**
-   * <p>The EC2 instance ID to filter events. If specified, only events related to this instance are returned.</p>
+   * The EC2 instance ID to filter events. If specified, only events related to this instance are returned.
+   *
    * @public
    */
   NodeId?: string | undefined;
 
   /**
-   * <p>The start of the time range for filtering events. Only events that occurred after this time are included in the results.</p>
+   * The start of the time range for filtering events. Only events that occurred after this time are included in the results.
+   *
    * @public
    */
   EventTimeAfter?: Date | undefined;
 
   /**
-   * <p>The end of the time range for filtering events. Only events that occurred before this time are included in the results.</p>
+   * The end of the time range for filtering events. Only events that occurred before this time are included in the results.
+   *
    * @public
    */
   EventTimeBefore?: Date | undefined;
 
   /**
-   * <p>The field to use for sorting the event list. Currently, the only supported value is <code>EventTime</code>.</p>
+   * The field to use for sorting the event list. Currently, the only supported value is `EventTime`.
+   *
    * @public
    */
   SortBy?: EventSortBy | undefined;
 
   /**
-   * <p>The order in which to sort the results. Valid values are <code>Ascending</code> or <code>Descending</code> (the default is <code>Descending</code>).</p>
+   * The order in which to sort the results. Valid values are `Ascending` or `Descending` (the default is `Descending`).
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The type of resource for which to filter events. Valid values are <code>Cluster</code>, <code>InstanceGroup</code>, or <code>Instance</code>.</p>
+   * The type of resource for which to filter events. Valid values are `Cluster`, `InstanceGroup`, or `Instance`.
+   *
    * @public
    */
   ResourceType?: ClusterEventResourceType | undefined;
 
   /**
-   * <p>The unique identifier (UUID) of a cluster operation for which to filter events. If specified, only events associated with this operation are returned. This ID can be obtained from the <code>ListClusterOperations</code> operation.</p>
+   * The unique identifier (UUID) of a cluster operation for which to filter events. If specified, only events associated with this
+   * operation are returned. This ID can be obtained from the `ListClusterOperations` operation.
+   *
    * @public
    */
   OperationId?: string | undefined;
 
   /**
-   * <p>The maximum number of events to return in the response. Valid range is 1 to 100.</p>
+   * The maximum number of events to return in the response. Valid range is 1 to 100.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token to retrieve the next set of results. This token is obtained from the output of a previous <code>ListClusterEvents</code> call.</p>
+   * A token to retrieve the next set of results. This token is obtained from the output of a previous `ListClusterEvents` call.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3964,13 +4720,15 @@ export interface ListClusterEventsRequest {
  */
 export interface ListClusterEventsResponse {
   /**
-   * <p>A token to retrieve the next set of results. Include this token in subsequent <code>ListClusterEvents</code> calls to fetch more events.</p>
+   * A token to retrieve the next set of results. Include this token in subsequent `ListClusterEvents` calls to fetch more events.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of event summaries matching the specified criteria.</p>
+   * A list of event summaries matching the specified criteria.
+   *
    * @public
    */
   Events?: ClusterEventSummary[] | undefined;
@@ -3981,31 +4739,41 @@ export interface ListClusterEventsResponse {
  */
 export interface ListClusterExtensionsRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster whose extensions you want to list.</p>
+   * The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster whose extensions you want to list.
+   *
    * @public
    */
   ClusterArn: string | undefined;
 
   /**
-   * <p>The maximum number of extensions to return in the response. If you don't specify a value, SageMaker HyperPod returns up to 100 extensions.</p>
+   * The maximum number of extensions to return in the response. If you don't specify a value, SageMaker HyperPod returns up to 100
+   * extensions.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListClusterExtensions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of extensions, use the token in the next request. When you use the <code>CreationTimeAfter</code> or <code>CreationTimeBefore</code> filters, a response can contain fewer extensions than <code>MaxResults</code>, or none, and still include a <code>NextToken</code>. Continue until the response doesn't include a <code>NextToken</code>.</p>
+   * If the result of the previous `ListClusterExtensions` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of extensions, use the token in the next request. When you use the `CreationTimeAfter` or `CreationTimeBefore` filters, a response
+   * can contain fewer extensions than `MaxResults`, or none, and still include a `NextToken`. Continue until the response doesn't include a
+   * `NextToken`.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A filter that returns extensions created at or after the specified time. Timestamps are formatted according to the ISO 8601 standard.</p>
+   * A filter that returns extensions created at or after the specified time. Timestamps are formatted according to the ISO 8601 standard.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns extensions created at or before the specified time. The acceptable formats are the same as the timestamp formats for <code>CreationTimeAfter</code>.</p>
+   * A filter that returns extensions created at or before the specified time. The acceptable formats are the same as the timestamp formats
+   * for `CreationTimeAfter`.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
@@ -4016,13 +4784,15 @@ export interface ListClusterExtensionsRequest {
  */
 export interface ListClusterExtensionsResponse {
   /**
-   * <p>The list of extensions installed on the cluster.</p>
+   * The list of extensions installed on the cluster.
+   *
    * @public
    */
   Extensions: ExtensionSummary[] | undefined;
 
   /**
-   * <p>The next token specified for listing extensions on a SageMaker HyperPod cluster.</p>
+   * The next token specified for listing extensions on a SageMaker HyperPod cluster.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4033,19 +4803,23 @@ export interface ListClusterExtensionsResponse {
  */
 export interface ListClusterExtensionVersionsRequest {
   /**
-   * <p>The name of the extension whose versions you want to list, for example <code>sagemaker-observability</code>.</p>
+   * The name of the extension whose versions you want to list, for example `sagemaker-observability`.
+   *
    * @public
    */
   ExtensionName: string | undefined;
 
   /**
-   * <p>The maximum number of versions to return in the response. If you don't specify a value, SageMaker HyperPod returns up to 100 versions.</p>
+   * The maximum number of versions to return in the response. If you don't specify a value, SageMaker HyperPod returns up to 100 versions.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListClusterExtensionVersions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of versions, use the token in the next request.</p>
+   * If the result of the previous `ListClusterExtensionVersions` request was truncated, the response includes a `NextToken`. To retrieve
+   * the next set of versions, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4056,13 +4830,15 @@ export interface ListClusterExtensionVersionsRequest {
  */
 export interface ListClusterExtensionVersionsResponse {
   /**
-   * <p>The versions of the extension that you can install, from the highest version to the lowest.</p>
+   * The versions of the extension that you can install, from the highest version to the lowest.
+   *
    * @public
    */
   ExtensionVersions: ExtensionVersionSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, a token that you can use in the next request to retrieve the next set of versions.</p>
+   * If the response is truncated, a token that you can use in the next request to retrieve the next set of versions.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4073,55 +4849,82 @@ export interface ListClusterExtensionVersionsResponse {
  */
 export interface ListClusterNodesRequest {
   /**
-   * <p>The string name or the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster in which you want to retrieve the list of nodes.</p>
+   * The string name or the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster in which you want to retrieve the list of nodes.
+   *
    * @public
    */
   ClusterName: string | undefined;
 
   /**
-   * <p>A filter that returns nodes in a SageMaker HyperPod cluster created after the specified time. Timestamps are formatted according to the ISO 8601 standard. </p> <p>Acceptable formats include:</p> <ul> <li> <p> <code>YYYY-MM-DDThh:mm:ss.sssTZD</code> (UTC), for example, <code>2014-10-01T20:30:00.000Z</code> </p> </li> <li> <p> <code>YYYY-MM-DDThh:mm:ss.sssTZD</code> (with offset), for example, <code>2014-10-01T12:30:00.000-08:00</code> </p> </li> <li> <p> <code>YYYY-MM-DD</code>, for example, <code>2014-10-01</code> </p> </li> <li> <p>Unix time in seconds, for example, <code>1412195400</code>. This is also referred to as Unix Epoch time and represents the number of seconds since midnight, January 1, 1970 UTC.</p> </li> </ul> <p>For more information about the timestamp format, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html#parameter-type-timestamp">Timestamp</a> in the <i>Amazon Web Services Command Line Interface User Guide</i>.</p>
+   * A filter that returns nodes in a SageMaker HyperPod cluster created after the specified time. Timestamps are formatted according to the
+   * ISO 8601 standard.
+   *
+   * Acceptable formats include:
+   *
+   * - `YYYY-MM-DDThh:mm:ss.sssTZD` (UTC), for example, `2014-10-01T20:30:00.000Z`
+   * - `YYYY-MM-DDThh:mm:ss.sssTZD` (with offset), for example, `2014-10-01T12:30:00.000-08:00`
+   * - `YYYY-MM-DD`, for example, `2014-10-01`
+   * - Unix time in seconds, for example, `1412195400`. This is also referred to as Unix Epoch time and represents the number of seconds
+   *   since midnight, January 1, 1970 UTC.
+   *
+   * For more information about the timestamp format, see
+   * [Timestamp](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html#parameter-type-timestamp) in the *Amazon
+   * Web Services Command Line Interface User Guide*.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns nodes in a SageMaker HyperPod cluster created before the specified time. The acceptable formats are the same as the timestamp formats for <code>CreationTimeAfter</code>. For more information about the timestamp format, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html#parameter-type-timestamp">Timestamp</a> in the <i>Amazon Web Services Command Line Interface User Guide</i>.</p>
+   * A filter that returns nodes in a SageMaker HyperPod cluster created before the specified time. The acceptable formats are the same as
+   * the timestamp formats for `CreationTimeAfter`. For more information about the timestamp format, see
+   * [Timestamp](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html#parameter-type-timestamp) in the *Amazon
+   * Web Services Command Line Interface User Guide*.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns the instance groups whose name contain a specified string.</p>
+   * A filter that returns the instance groups whose name contain a specified string.
+   *
    * @public
    */
   InstanceGroupNameContains?: string | undefined;
 
   /**
-   * <p>The maximum number of nodes to return in the response.</p>
+   * The maximum number of nodes to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListClusterNodes</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of cluster nodes, use the token in the next request.</p>
+   * If the result of the previous `ListClusterNodes` request was truncated, the response includes a `NextToken`. To retrieve the next set
+   * of cluster nodes, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The field by which to sort results. The default value is <code>CREATION_TIME</code>.</p>
+   * The field by which to sort results. The default value is `CREATION_TIME`.
+   *
    * @public
    */
   SortBy?: ClusterSortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default value is <code>Ascending</code>.</p>
+   * The sort order for results. The default value is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>Specifies whether to include nodes that are still being provisioned in the response. When set to true, the response includes all nodes regardless of their provisioning status. When set to <code>False</code> (default), only nodes with assigned <code>InstanceIds</code> are returned.</p>
+   * Specifies whether to include nodes that are still being provisioned in the response. When set to true, the response includes all nodes
+   * regardless of their provisioning status. When set to `False` (default), only nodes with assigned `InstanceIds` are returned.
+   *
    * @public
    */
   IncludeNodeLogicalIds?: boolean | undefined;
@@ -4132,13 +4935,15 @@ export interface ListClusterNodesRequest {
  */
 export interface ListClusterNodesResponse {
   /**
-   * <p>The next token specified for listing instances in a SageMaker HyperPod cluster.</p>
+   * The next token specified for listing instances in a SageMaker HyperPod cluster.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The summaries of listed instances in a SageMaker HyperPod cluster</p>
+   * The summaries of listed instances in a SageMaker HyperPod cluster
+   *
    * @public
    */
   ClusterNodeSummaries: ClusterNodeSummary[] | undefined;
@@ -4149,55 +4954,66 @@ export interface ListClusterNodesResponse {
  */
 export interface ListClusterOperationsRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the HyperPod cluster for which to list operations.</p>
+   * The name or Amazon Resource Name (ARN) of the HyperPod cluster for which to list operations.
+   *
    * @public
    */
   ClusterName: string | undefined;
 
   /**
-   * <p>The operation status to filter by. If specified, only operations with this status are returned. Valid values are <code>InProgress</code>, <code>Superseded</code>, or <code>Done</code>.</p>
+   * The operation status to filter by. If specified, only operations with this status are returned. Valid values are `InProgress`,
+   * `Superseded`, or `Done`.
+   *
    * @public
    */
   Status?: ClusterOperationStatus | undefined;
 
   /**
-   * <p>The operation type to filter by. If specified, only operations of this type are returned. Valid values are <code>Scaling</code> or <code>DeepHealthCheck</code>.</p>
+   * The operation type to filter by. If specified, only operations of this type are returned. Valid values are `Scaling` or
+   * `DeepHealthCheck`.
+   *
    * @public
    */
   Type?: ClusterOperationType | undefined;
 
   /**
-   * <p>The start of the time range for filtering operations. Only operations created after this time are included in the results.</p>
+   * The start of the time range for filtering operations. Only operations created after this time are included in the results.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>The end of the time range for filtering operations. Only operations created before this time are included in the results.</p>
+   * The end of the time range for filtering operations. Only operations created before this time are included in the results.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The field to use for sorting the operation list. Currently, the only supported value is <code>CreationTime</code>.</p>
+   * The field to use for sorting the operation list. Currently, the only supported value is `CreationTime`.
+   *
    * @public
    */
   SortBy?: ClusterOperationSortBy | undefined;
 
   /**
-   * <p>The order in which to sort the results. Valid values are <code>Ascending</code> or <code>Descending</code> (the default is <code>Descending</code>).</p>
+   * The order in which to sort the results. Valid values are `Ascending` or `Descending` (the default is `Descending`).
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The maximum number of operations to return in the response. Valid range is 1 to 100.</p>
+   * The maximum number of operations to return in the response. Valid range is 1 to 100.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token to retrieve the next set of results. This token is obtained from the output of a previous <code>ListClusterOperations</code> call.</p>
+   * A token to retrieve the next set of results. This token is obtained from the output of a previous `ListClusterOperations` call.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4208,13 +5024,15 @@ export interface ListClusterOperationsRequest {
  */
 export interface ListClusterOperationsResponse {
   /**
-   * <p>A token to retrieve the next set of results. Include this token in subsequent <code>ListClusterOperations</code> calls to fetch more operations.</p>
+   * A token to retrieve the next set of results. Include this token in subsequent `ListClusterOperations` calls to fetch more operations.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of operation summaries matching the specified criteria.</p>
+   * A list of operation summaries matching the specified criteria.
+   *
    * @public
    */
   ClusterOperationSummaries?: ClusterOperationSummary[] | undefined;
@@ -4225,49 +5043,77 @@ export interface ListClusterOperationsResponse {
  */
 export interface ListClustersRequest {
   /**
-   * <p>Set a start time for the time range during which you want to list SageMaker HyperPod clusters. Timestamps are formatted according to the ISO 8601 standard. </p> <p>Acceptable formats include:</p> <ul> <li> <p> <code>YYYY-MM-DDThh:mm:ss.sssTZD</code> (UTC), for example, <code>2014-10-01T20:30:00.000Z</code> </p> </li> <li> <p> <code>YYYY-MM-DDThh:mm:ss.sssTZD</code> (with offset), for example, <code>2014-10-01T12:30:00.000-08:00</code> </p> </li> <li> <p> <code>YYYY-MM-DD</code>, for example, <code>2014-10-01</code> </p> </li> <li> <p>Unix time in seconds, for example, <code>1412195400</code>. This is also referred to as Unix Epoch time and represents the number of seconds since midnight, January 1, 1970 UTC.</p> </li> </ul> <p>For more information about the timestamp format, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html#parameter-type-timestamp">Timestamp</a> in the <i>Amazon Web Services Command Line Interface User Guide</i>.</p>
+   * Set a start time for the time range during which you want to list SageMaker HyperPod clusters. Timestamps are formatted according to
+   * the ISO 8601 standard.
+   *
+   * Acceptable formats include:
+   *
+   * - `YYYY-MM-DDThh:mm:ss.sssTZD` (UTC), for example, `2014-10-01T20:30:00.000Z`
+   * - `YYYY-MM-DDThh:mm:ss.sssTZD` (with offset), for example, `2014-10-01T12:30:00.000-08:00`
+   * - `YYYY-MM-DD`, for example, `2014-10-01`
+   * - Unix time in seconds, for example, `1412195400`. This is also referred to as Unix Epoch time and represents the number of seconds
+   *   since midnight, January 1, 1970 UTC.
+   *
+   * For more information about the timestamp format, see
+   * [Timestamp](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html#parameter-type-timestamp) in the *Amazon
+   * Web Services Command Line Interface User Guide*.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Set an end time for the time range during which you want to list SageMaker HyperPod clusters. A filter that returns nodes in a SageMaker HyperPod cluster created before the specified time. The acceptable formats are the same as the timestamp formats for <code>CreationTimeAfter</code>. For more information about the timestamp format, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html#parameter-type-timestamp">Timestamp</a> in the <i>Amazon Web Services Command Line Interface User Guide</i>.</p>
+   * Set an end time for the time range during which you want to list SageMaker HyperPod clusters. A filter that returns nodes in a
+   * SageMaker HyperPod cluster created before the specified time. The acceptable formats are the same as the timestamp formats for
+   * `CreationTimeAfter`. For more information about the timestamp format, see
+   * [Timestamp](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-parameters-types.html#parameter-type-timestamp) in the *Amazon
+   * Web Services Command Line Interface User Guide*.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Specifies the maximum number of clusters to evaluate for the operation (not necessarily the number of matching items). After SageMaker processes the number of clusters up to <code>MaxResults</code>, it stops the operation and returns the matching clusters up to that point. If all the matching clusters are desired, SageMaker will go through all the clusters until <code>NextToken</code> is empty.</p>
+   * Specifies the maximum number of clusters to evaluate for the operation (not necessarily the number of matching items). After SageMaker
+   * processes the number of clusters up to `MaxResults`, it stops the operation and returns the matching clusters up to that point. If all
+   * the matching clusters are desired, SageMaker will go through all the clusters until `NextToken` is empty.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Set the maximum number of instances to print in the list.</p>
+   * Set the maximum number of instances to print in the list.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>Set the next token to retrieve the list of SageMaker HyperPod clusters.</p>
+   * Set the next token to retrieve the list of SageMaker HyperPod clusters.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The field by which to sort results. The default value is <code>CREATION_TIME</code>.</p>
+   * The field by which to sort results. The default value is `CREATION_TIME`.
+   *
    * @public
    */
   SortBy?: ClusterSortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default value is <code>Ascending</code>.</p>
+   * The sort order for results. The default value is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN); of the training plan to filter clusters by. For more information about reserving GPU capacity for your SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html">CreateTrainingPlan</a> </code>.</p>
+   * The Amazon Resource Name (ARN); of the training plan to filter clusters by. For more information about reserving GPU capacity for your
+   * SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see `CreateTrainingPlan`.
+   *
    * @public
    */
   TrainingPlanArn?: string | undefined;
@@ -4278,13 +5124,16 @@ export interface ListClustersRequest {
  */
 export interface ListClustersResponse {
   /**
-   * <p>If the result of the previous <code>ListClusters</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of clusters, use the token in the next request.</p>
+   * If the result of the previous `ListClusters` request was truncated, the response includes a `NextToken`. To retrieve the next set of
+   * clusters, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The summaries of listed SageMaker HyperPod clusters.</p>
+   * The summaries of listed SageMaker HyperPod clusters.
+   *
    * @public
    */
   ClusterSummaries: ClusterSummary[] | undefined;
@@ -4295,55 +5144,67 @@ export interface ListClustersResponse {
  */
 export interface ListClusterSchedulerConfigsRequest {
   /**
-   * <p>Filter for after this creation time. The input for this parameter is a Unix timestamp. To convert a date and time into a Unix timestamp, see <a href="https://www.epochconverter.com/">EpochConverter</a>.</p>
+   * Filter for after this creation time. The input for this parameter is a Unix timestamp. To convert a date and time into a Unix
+   * timestamp, see [EpochConverter](https://www.epochconverter.com/).
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>Filter for before this creation time. The input for this parameter is a Unix timestamp. To convert a date and time into a Unix timestamp, see <a href="https://www.epochconverter.com/">EpochConverter</a>.</p>
+   * Filter for before this creation time. The input for this parameter is a Unix timestamp. To convert a date and time into a Unix
+   * timestamp, see [EpochConverter](https://www.epochconverter.com/).
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>Filter for name containing this string.</p>
+   * Filter for name containing this string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>Filter for ARN of the cluster.</p>
+   * Filter for ARN of the cluster.
+   *
    * @public
    */
   ClusterArn?: string | undefined;
 
   /**
-   * <p>Filter for status.</p>
+   * Filter for status.
+   *
    * @public
    */
   Status?: SchedulerResourceStatus | undefined;
 
   /**
-   * <p>Filter for sorting the list by a given value. For example, sort by name, creation time, or status.</p>
+   * Filter for sorting the list by a given value. For example, sort by name, creation time, or status.
+   *
    * @public
    */
   SortBy?: SortClusterSchedulerConfigBy | undefined;
 
   /**
-   * <p>The order of the list. By default, listed in <code>Descending</code> order according to by <code>SortBy</code>. To change the list order, you can specify <code>SortOrder</code> to be <code>Ascending</code>.</p>
+   * The order of the list. By default, listed in `Descending` order according to by `SortBy`. To change the list order, you can specify
+   * `SortOrder` to be `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of cluster policies to list.</p>
+   * The maximum number of cluster policies to list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -4354,13 +5215,15 @@ export interface ListClusterSchedulerConfigsRequest {
  */
 export interface ListClusterSchedulerConfigsResponse {
   /**
-   * <p>Summaries of the cluster policies.</p>
+   * Summaries of the cluster policies.
+   *
    * @public
    */
   ClusterSchedulerConfigSummaries?: ClusterSchedulerConfigSummary[] | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4371,55 +5234,65 @@ export interface ListClusterSchedulerConfigsResponse {
  */
 export interface ListCodeRepositoriesInput {
   /**
-   * <p>A filter that returns only Git repositories that were created after the specified time.</p>
+   * A filter that returns only Git repositories that were created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only Git repositories that were created before the specified time.</p>
+   * A filter that returns only Git repositories that were created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only Git repositories that were last modified after the specified time.</p>
+   * A filter that returns only Git repositories that were last modified after the specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only Git repositories that were last modified before the specified time.</p>
+   * A filter that returns only Git repositories that were last modified before the specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of Git repositories to return in the response.</p>
+   * The maximum number of Git repositories to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A string in the Git repositories name. This filter returns only repositories whose name contains the specified string.</p>
+   * A string in the Git repositories name. This filter returns only repositories whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>If the result of a <code>ListCodeRepositoriesOutput</code> request was truncated, the response includes a <code>NextToken</code>. To get the next set of Git repositories, use the token in the next request.</p>
+   * If the result of a `ListCodeRepositoriesOutput` request was truncated, the response includes a `NextToken`. To get the next set of Git
+   * repositories, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>Name</code>.</p>
+   * The field to sort results by. The default is `Name`.
+   *
    * @public
    */
   SortBy?: CodeRepositorySortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
+   * The sort order for results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: CodeRepositorySortOrder | undefined;
@@ -4430,13 +5303,23 @@ export interface ListCodeRepositoriesInput {
  */
 export interface ListCodeRepositoriesOutput {
   /**
-   * <p>Gets a list of summaries of the Git repositories. Each summary specifies the following values for the repository: </p> <ul> <li> <p>Name</p> </li> <li> <p>Amazon Resource Name (ARN)</p> </li> <li> <p>Creation time</p> </li> <li> <p>Last modified time</p> </li> <li> <p>Configuration information, including the URL location of the repository and the ARN of the Amazon Web Services Secrets Manager secret that contains the credentials used to access the repository.</p> </li> </ul>
+   * Gets a list of summaries of the Git repositories. Each summary specifies the following values for the repository:
+   *
+   * - Name
+   * - Amazon Resource Name (ARN)
+   * - Creation time
+   * - Last modified time
+   * - Configuration information, including the URL location of the repository and the ARN of the Amazon Web Services Secrets Manager secret
+   *   that contains the credentials used to access the repository.
+   *
    * @public
    */
   CodeRepositorySummaryList: CodeRepositorySummary[] | undefined;
 
   /**
-   * <p>If the result of a <code>ListCodeRepositoriesOutput</code> request was truncated, the response includes a <code>NextToken</code>. To get the next set of Git repositories, use the token in the next request.</p>
+   * If the result of a `ListCodeRepositoriesOutput` request was truncated, the response includes a `NextToken`. To get the next set of Git
+   * repositories, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4447,61 +5330,72 @@ export interface ListCodeRepositoriesOutput {
  */
 export interface ListCompilationJobsRequest {
   /**
-   * <p>If the result of the previous <code>ListCompilationJobs</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of model compilation jobs, use the token in the next request.</p>
+   * If the result of the previous `ListCompilationJobs` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of model compilation jobs, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of model compilation jobs to return in the response.</p>
+   * The maximum number of model compilation jobs to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A filter that returns the model compilation jobs that were created after a specified time. </p>
+   * A filter that returns the model compilation jobs that were created after a specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns the model compilation jobs that were created before a specified time.</p>
+   * A filter that returns the model compilation jobs that were created before a specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns the model compilation jobs that were modified after a specified time.</p>
+   * A filter that returns the model compilation jobs that were modified after a specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns the model compilation jobs that were modified before a specified time.</p>
+   * A filter that returns the model compilation jobs that were modified before a specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns the model compilation jobs whose name contains a specified string.</p>
+   * A filter that returns the model compilation jobs whose name contains a specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that retrieves model compilation jobs with a specific <code>CompilationJobStatus</code> status.</p>
+   * A filter that retrieves model compilation jobs with a specific `CompilationJobStatus` status.
+   *
    * @public
    */
   StatusEquals?: CompilationJobStatus | undefined;
 
   /**
-   * <p>The field by which to sort results. The default is <code>CreationTime</code>.</p>
+   * The field by which to sort results. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: ListCompilationJobsSortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
+   * The sort order for results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
@@ -4512,13 +5406,17 @@ export interface ListCompilationJobsRequest {
  */
 export interface ListCompilationJobsResponse {
   /**
-   * <p>An array of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CompilationJobSummary.html">CompilationJobSummary</a> objects, each describing a model compilation job. </p>
+   * An array of [CompilationJobSummary](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CompilationJobSummary.html) objects,
+   * each describing a model compilation job.
+   *
    * @public
    */
   CompilationJobSummaries: CompilationJobSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, Amazon SageMaker AI returns this <code>NextToken</code>. To retrieve the next set of model compilation jobs, use this token in the next request.</p>
+   * If the response is truncated, Amazon SageMaker AI returns this `NextToken`. To retrieve the next set of model compilation jobs, use
+   * this token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4529,55 +5427,67 @@ export interface ListCompilationJobsResponse {
  */
 export interface ListComputeQuotasRequest {
   /**
-   * <p>Filter for after this creation time. The input for this parameter is a Unix timestamp. To convert a date and time into a Unix timestamp, see <a href="https://www.epochconverter.com/">EpochConverter</a>.</p>
+   * Filter for after this creation time. The input for this parameter is a Unix timestamp. To convert a date and time into a Unix
+   * timestamp, see [EpochConverter](https://www.epochconverter.com/).
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>Filter for before this creation time. The input for this parameter is a Unix timestamp. To convert a date and time into a Unix timestamp, see <a href="https://www.epochconverter.com/">EpochConverter</a>.</p>
+   * Filter for before this creation time. The input for this parameter is a Unix timestamp. To convert a date and time into a Unix
+   * timestamp, see [EpochConverter](https://www.epochconverter.com/).
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>Filter for name containing this string.</p>
+   * Filter for name containing this string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>Filter for status.</p>
+   * Filter for status.
+   *
    * @public
    */
   Status?: SchedulerResourceStatus | undefined;
 
   /**
-   * <p>Filter for ARN of the cluster.</p>
+   * Filter for ARN of the cluster.
+   *
    * @public
    */
   ClusterArn?: string | undefined;
 
   /**
-   * <p>Filter for sorting the list by a given value. For example, sort by name, creation time, or status.</p>
+   * Filter for sorting the list by a given value. For example, sort by name, creation time, or status.
+   *
    * @public
    */
   SortBy?: SortQuotaBy | undefined;
 
   /**
-   * <p>The order of the list. By default, listed in <code>Descending</code> order according to by <code>SortBy</code>. To change the list order, you can specify <code>SortOrder</code> to be <code>Ascending</code>.</p>
+   * The order of the list. By default, listed in `Descending` order according to by `SortBy`. To change the list order, you can specify
+   * `SortOrder` to be `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of compute allocation definitions to list.</p>
+   * The maximum number of compute allocation definitions to list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -4588,13 +5498,15 @@ export interface ListComputeQuotasRequest {
  */
 export interface ListComputeQuotasResponse {
   /**
-   * <p>Summaries of the compute allocation definitions.</p>
+   * Summaries of the compute allocation definitions.
+   *
    * @public
    */
   ComputeQuotaSummaries?: ComputeQuotaSummary[] | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4605,49 +5517,58 @@ export interface ListComputeQuotasResponse {
  */
 export interface ListContextsRequest {
   /**
-   * <p>A filter that returns only contexts with the specified source URI.</p>
+   * A filter that returns only contexts with the specified source URI.
+   *
    * @public
    */
   SourceUri?: string | undefined;
 
   /**
-   * <p>A filter that returns only contexts of the specified type.</p>
+   * A filter that returns only contexts of the specified type.
+   *
    * @public
    */
   ContextType?: string | undefined;
 
   /**
-   * <p>A filter that returns only contexts created on or after the specified time.</p>
+   * A filter that returns only contexts created on or after the specified time.
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only contexts created on or before the specified time.</p>
+   * A filter that returns only contexts created on or before the specified time.
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>The property used to sort results. The default value is <code>CreationTime</code>.</p>
+   * The property used to sort results. The default value is `CreationTime`.
+   *
    * @public
    */
   SortBy?: SortContextsBy | undefined;
 
   /**
-   * <p>The sort order. The default value is <code>Descending</code>.</p>
+   * The sort order. The default value is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the previous call to <code>ListContexts</code> didn't return the full set of contexts, the call returns a token for getting the next set of contexts.</p>
+   * If the previous call to `ListContexts` didn't return the full set of contexts, the call returns a token for getting the next set of
+   * contexts.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of contexts to return in the response. The default value is 10.</p>
+   * The maximum number of contexts to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -4658,13 +5579,15 @@ export interface ListContextsRequest {
  */
 export interface ListContextsResponse {
   /**
-   * <p>A list of contexts and their properties.</p>
+   * A list of contexts and their properties.
+   *
    * @public
    */
   ContextSummaries?: ContextSummary[] | undefined;
 
   /**
-   * <p>A token for getting the next set of contexts, if there are any.</p>
+   * A token for getting the next set of contexts, if there are any.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4675,79 +5598,94 @@ export interface ListContextsResponse {
  */
 export interface ListDataQualityJobDefinitionsRequest {
   /**
-   * <p>A filter that lists the data quality job definitions associated with the specified endpoint.</p>
+   * A filter that lists the data quality job definitions associated with the specified endpoint.
+   *
    * @public
    */
   EndpointName?: string | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * The field to sort results by. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: MonitoringJobDefinitionSortKey | undefined;
 
   /**
-   * <p>Whether to sort the results in <code>Ascending</code> or <code>Descending</code> order. The default is <code>Descending</code>.</p>
+   * Whether to sort the results in `Ascending` or `Descending` order. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListDataQualityJobDefinitions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of transform jobs, use the token in the next request.&gt;</p>
+   * If the result of the previous `ListDataQualityJobDefinitions` request was truncated, the response includes a `NextToken`. To retrieve
+   * the next set of transform jobs, use the token in the next request.&gt;
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of data quality monitoring job definitions to return in the response.</p>
+   * The maximum number of data quality monitoring job definitions to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A string in the data quality monitoring job definition name. This filter returns only data quality monitoring job definitions whose name contains the specified string.</p>
+   * A string in the data quality monitoring job definition name. This filter returns only data quality monitoring job definitions whose
+   * name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only data quality monitoring job definitions created before the specified time.</p>
+   * A filter that returns only data quality monitoring job definitions created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only data quality monitoring job definitions created after the specified time.</p>
+   * A filter that returns only data quality monitoring job definitions created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 }
 
 /**
- * <p>Summary information about a monitoring job.</p>
+ * Summary information about a monitoring job.
+ *
  * @public
  */
 export interface MonitoringJobDefinitionSummary {
   /**
-   * <p>The name of the monitoring job.</p>
+   * The name of the monitoring job.
+   *
    * @public
    */
   MonitoringJobDefinitionName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the monitoring job.</p>
+   * The Amazon Resource Name (ARN) of the monitoring job.
+   *
    * @public
    */
   MonitoringJobDefinitionArn: string | undefined;
 
   /**
-   * <p>The time that the monitoring job was created.</p>
+   * The time that the monitoring job was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The name of the endpoint that the job monitors.</p>
+   * The name of the endpoint that the job monitors.
+   *
    * @public
    */
   EndpointName: string | undefined;
@@ -4758,13 +5696,16 @@ export interface MonitoringJobDefinitionSummary {
  */
 export interface ListDataQualityJobDefinitionsResponse {
   /**
-   * <p>A list of data quality monitoring job definitions.</p>
+   * A list of data quality monitoring job definitions.
+   *
    * @public
    */
   JobDefinitionSummaries: MonitoringJobDefinitionSummary[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListDataQualityJobDefinitions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of data quality monitoring job definitions, use the token in the next request.</p>
+   * If the result of the previous `ListDataQualityJobDefinitions` request was truncated, the response includes a `NextToken`. To retrieve
+   * the next set of data quality monitoring job definitions, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4775,55 +5716,64 @@ export interface ListDataQualityJobDefinitionsResponse {
  */
 export interface ListDeviceFleetsRequest {
   /**
-   * <p>The response from the last list when returning a list large enough to need tokening.</p>
+   * The response from the last list when returning a list large enough to need tokening.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to select.</p>
+   * The maximum number of results to select.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Filter fleets where packaging job was created after specified time.</p>
+   * Filter fleets where packaging job was created after specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Filter fleets where the edge packaging job was created before specified time.</p>
+   * Filter fleets where the edge packaging job was created before specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Select fleets where the job was updated after X</p>
+   * Select fleets where the job was updated after X
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>Select fleets where the job was updated before X</p>
+   * Select fleets where the job was updated before X
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>Filter for fleets containing this name in their fleet device name.</p>
+   * Filter for fleets containing this name in their fleet device name.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>The column to sort by.</p>
+   * The column to sort by.
+   *
    * @public
    */
   SortBy?: ListDeviceFleetsSortBy | undefined;
 
   /**
-   * <p>What direction to sort in.</p>
+   * What direction to sort in.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
@@ -4834,13 +5784,15 @@ export interface ListDeviceFleetsRequest {
  */
 export interface ListDeviceFleetsResponse {
   /**
-   * <p>Summary of the device fleet.</p>
+   * Summary of the device fleet.
+   *
    * @public
    */
   DeviceFleetSummaries: DeviceFleetSummary[] | undefined;
 
   /**
-   * <p>The response from the last list when returning a list large enough to need tokening.</p>
+   * The response from the last list when returning a list large enough to need tokening.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4851,31 +5803,36 @@ export interface ListDeviceFleetsResponse {
  */
 export interface ListDevicesRequest {
   /**
-   * <p>The response from the last list when returning a list large enough to need tokening.</p>
+   * The response from the last list when returning a list large enough to need tokening.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Maximum number of results to select.</p>
+   * Maximum number of results to select.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Select fleets where the job was updated after X</p>
+   * Select fleets where the job was updated after X
+   *
    * @public
    */
   LatestHeartbeatAfter?: Date | undefined;
 
   /**
-   * <p>A filter that searches devices that contains this name in any of their models.</p>
+   * A filter that searches devices that contains this name in any of their models.
+   *
    * @public
    */
   ModelName?: string | undefined;
 
   /**
-   * <p>Filter for fleets containing this name in their device fleet name.</p>
+   * Filter for fleets containing this name in their device fleet name.
+   *
    * @public
    */
   DeviceFleetName?: string | undefined;
@@ -4886,13 +5843,15 @@ export interface ListDevicesRequest {
  */
 export interface ListDevicesResponse {
   /**
-   * <p>Summary of devices.</p>
+   * Summary of devices.
+   *
    * @public
    */
   DeviceSummaries: DeviceSummary[] | undefined;
 
   /**
-   * <p>The response from the last list when returning a list large enough to need tokening.</p>
+   * The response from the last list when returning a list large enough to need tokening.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4903,13 +5862,18 @@ export interface ListDevicesResponse {
  */
 export interface ListDomainsRequest {
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>This parameter defines the maximum number of results that can be return in a single response. The <code>MaxResults</code> parameter is an upper bound, not a target. If there are more results available than the value specified, a <code>NextToken</code> is provided in the response. The <code>NextToken</code> indicates that the user should get the next set of results by providing this token as a part of a subsequent call. The default value for <code>MaxResults</code> is 10.</p>
+   * This parameter defines the maximum number of results that can be return in a single response. The `MaxResults` parameter is an upper
+   * bound, not a target. If there are more results available than the value specified, a `NextToken` is provided in the response. The
+   * `NextToken` indicates that the user should get the next set of results by providing this token as a part of a subsequent call. The
+   * default value for `MaxResults` is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -4920,13 +5884,15 @@ export interface ListDomainsRequest {
  */
 export interface ListDomainsResponse {
   /**
-   * <p>The list of domains.</p>
+   * The list of domains.
+   *
    * @public
    */
   Domains?: DomainDetails[] | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4937,61 +5903,71 @@ export interface ListDomainsResponse {
  */
 export interface ListEdgeDeploymentPlansRequest {
   /**
-   * <p>The response from the last list when returning a list large enough to need tokening.</p>
+   * The response from the last list when returning a list large enough to need tokening.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to select (50 by default).</p>
+   * The maximum number of results to select (50 by default).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Selects edge deployment plans created after this time.</p>
+   * Selects edge deployment plans created after this time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Selects edge deployment plans created before this time.</p>
+   * Selects edge deployment plans created before this time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Selects edge deployment plans that were last updated after this time.</p>
+   * Selects edge deployment plans that were last updated after this time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>Selects edge deployment plans that were last updated before this time.</p>
+   * Selects edge deployment plans that were last updated before this time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>Selects edge deployment plans with names containing this name.</p>
+   * Selects edge deployment plans with names containing this name.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>Selects edge deployment plans with a device fleet name containing this name.</p>
+   * Selects edge deployment plans with a device fleet name containing this name.
+   *
    * @public
    */
   DeviceFleetNameContains?: string | undefined;
 
   /**
-   * <p>The column by which to sort the edge deployment plans. Can be one of <code>NAME</code>, <code>DEVICEFLEETNAME</code>, <code>CREATIONTIME</code>, <code>LASTMODIFIEDTIME</code>.</p>
+   * The column by which to sort the edge deployment plans. Can be one of `NAME`, `DEVICEFLEETNAME`, `CREATIONTIME`, `LASTMODIFIEDTIME`.
+   *
    * @public
    */
   SortBy?: ListEdgeDeploymentPlansSortBy | undefined;
 
   /**
-   * <p>The direction of the sorting (ascending or descending).</p>
+   * The direction of the sorting (ascending or descending).
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
@@ -5002,13 +5978,15 @@ export interface ListEdgeDeploymentPlansRequest {
  */
 export interface ListEdgeDeploymentPlansResponse {
   /**
-   * <p>List of summaries of edge deployment plans.</p>
+   * List of summaries of edge deployment plans.
+   *
    * @public
    */
   EdgeDeploymentPlanSummaries: EdgeDeploymentPlanSummary[] | undefined;
 
   /**
-   * <p>The token to use when calling the next page of results.</p>
+   * The token to use when calling the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5019,67 +5997,78 @@ export interface ListEdgeDeploymentPlansResponse {
  */
 export interface ListEdgePackagingJobsRequest {
   /**
-   * <p>The response from the last list when returning a list large enough to need tokening.</p>
+   * The response from the last list when returning a list large enough to need tokening.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Maximum number of results to select.</p>
+   * Maximum number of results to select.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Select jobs where the job was created after specified time.</p>
+   * Select jobs where the job was created after specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Select jobs where the job was created before specified time.</p>
+   * Select jobs where the job was created before specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Select jobs where the job was updated after specified time.</p>
+   * Select jobs where the job was updated after specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>Select jobs where the job was updated before specified time.</p>
+   * Select jobs where the job was updated before specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>Filter for jobs containing this name in their packaging job name.</p>
+   * Filter for jobs containing this name in their packaging job name.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>Filter for jobs where the model name contains this string.</p>
+   * Filter for jobs where the model name contains this string.
+   *
    * @public
    */
   ModelNameContains?: string | undefined;
 
   /**
-   * <p>The job status to filter for.</p>
+   * The job status to filter for.
+   *
    * @public
    */
   StatusEquals?: EdgePackagingJobStatus | undefined;
 
   /**
-   * <p>Use to specify what column to sort by.</p>
+   * Use to specify what column to sort by.
+   *
    * @public
    */
   SortBy?: ListEdgePackagingJobsSortBy | undefined;
 
   /**
-   * <p>What direction to sort by.</p>
+   * What direction to sort by.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
@@ -5090,13 +6079,15 @@ export interface ListEdgePackagingJobsRequest {
  */
 export interface ListEdgePackagingJobsResponse {
   /**
-   * <p>Summaries of edge packaging jobs.</p>
+   * Summaries of edge packaging jobs.
+   *
    * @public
    */
   EdgePackagingJobSummaries: EdgePackagingJobSummary[] | undefined;
 
   /**
-   * <p>Token to use when calling the next page of results.</p>
+   * Token to use when calling the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5107,43 +6098,51 @@ export interface ListEdgePackagingJobsResponse {
  */
 export interface ListEndpointConfigsInput {
   /**
-   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * The field to sort results by. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: EndpointConfigSortKey | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Descending</code>.</p>
+   * The sort order for results. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: OrderKey | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListEndpointConfig</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of endpoint configurations, use the token in the next request. </p>
+   * If the result of the previous `ListEndpointConfig` request was truncated, the response includes a `NextToken`. To retrieve the next set
+   * of endpoint configurations, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of training jobs to return in the response.</p>
+   * The maximum number of training jobs to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A string in the endpoint configuration name. This filter returns only endpoint configurations whose name contains the specified string. </p>
+   * A string in the endpoint configuration name. This filter returns only endpoint configurations whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only endpoint configurations created before the specified time (timestamp).</p>
+   * A filter that returns only endpoint configurations created before the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only endpoint configurations with a creation time greater than or equal to the specified time (timestamp).</p>
+   * A filter that returns only endpoint configurations with a creation time greater than or equal to the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
@@ -5154,13 +6153,16 @@ export interface ListEndpointConfigsInput {
  */
 export interface ListEndpointConfigsOutput {
   /**
-   * <p>An array of endpoint configurations.</p>
+   * An array of endpoint configurations.
+   *
    * @public
    */
   EndpointConfigs: EndpointConfigSummary[] | undefined;
 
   /**
-   * <p> If the response is truncated, SageMaker returns this token. To retrieve the next set of endpoint configurations, use it in the subsequent request </p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of endpoint configurations, use it in the
+   * subsequent request
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5171,61 +6173,72 @@ export interface ListEndpointConfigsOutput {
  */
 export interface ListEndpointsInput {
   /**
-   * <p>Sorts the list of results. The default is <code>CreationTime</code>.</p>
+   * Sorts the list of results. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: EndpointSortKey | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Descending</code>.</p>
+   * The sort order for results. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: OrderKey | undefined;
 
   /**
-   * <p>If the result of a <code>ListEndpoints</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of endpoints, use the token in the next request.</p>
+   * If the result of a `ListEndpoints` request was truncated, the response includes a `NextToken`. To retrieve the next set of endpoints,
+   * use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of endpoints to return in the response. This value defaults to 10.</p>
+   * The maximum number of endpoints to return in the response. This value defaults to 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A string in endpoint names. This filter returns only endpoints whose name contains the specified string.</p>
+   * A string in endpoint names. This filter returns only endpoints whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only endpoints that were created before the specified time (timestamp).</p>
+   * A filter that returns only endpoints that were created before the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only endpoints with a creation time greater than or equal to the specified time (timestamp).</p>
+   * A filter that returns only endpoints with a creation time greater than or equal to the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p> A filter that returns only endpoints that were modified before the specified timestamp. </p>
+   * A filter that returns only endpoints that were modified before the specified timestamp.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p> A filter that returns only endpoints that were modified after the specified timestamp. </p>
+   * A filter that returns only endpoints that were modified after the specified timestamp.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p> A filter that returns only endpoints with the specified status.</p>
+   * A filter that returns only endpoints with the specified status.
+   *
    * @public
    */
   StatusEquals?: EndpointStatus | undefined;
@@ -5236,13 +6249,16 @@ export interface ListEndpointsInput {
  */
 export interface ListEndpointsOutput {
   /**
-   * <p> An array or endpoint objects. </p>
+   * An array or endpoint objects.
+   *
    * @public
    */
   Endpoints: EndpointSummary[] | undefined;
 
   /**
-   * <p> If the response is truncated, SageMaker returns this token. To retrieve the next set of training jobs, use it in the subsequent request. </p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of training jobs, use it in the subsequent
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5253,37 +6269,44 @@ export interface ListEndpointsOutput {
  */
 export interface ListExperimentsRequest {
   /**
-   * <p>A filter that returns only experiments created after the specified time.</p>
+   * A filter that returns only experiments created after the specified time.
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only experiments created before the specified time.</p>
+   * A filter that returns only experiments created before the specified time.
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>The property used to sort results. The default value is <code>CreationTime</code>.</p>
+   * The property used to sort results. The default value is `CreationTime`.
+   *
    * @public
    */
   SortBy?: SortExperimentsBy | undefined;
 
   /**
-   * <p>The sort order. The default value is <code>Descending</code>.</p>
+   * The sort order. The default value is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the previous call to <code>ListExperiments</code> didn't return the full set of experiments, the call returns a token for getting the next set of experiments.</p>
+   * If the previous call to `ListExperiments` didn't return the full set of experiments, the call returns a token for getting the next set
+   * of experiments.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of experiments to return in the response. The default value is 10.</p>
+   * The maximum number of experiments to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -5294,13 +6317,15 @@ export interface ListExperimentsRequest {
  */
 export interface ListExperimentsResponse {
   /**
-   * <p>A list of the summaries of your experiments.</p>
+   * A list of the summaries of your experiments.
+   *
    * @public
    */
   ExperimentSummaries?: ExperimentSummary[] | undefined;
 
   /**
-   * <p>A token for getting the next set of experiments, if there are any.</p>
+   * A token for getting the next set of experiments, if there are any.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5311,55 +6336,64 @@ export interface ListExperimentsResponse {
  */
 export interface ListFeatureGroupsRequest {
   /**
-   * <p>A string that partially matches one or more <code>FeatureGroup</code>s names. Filters <code>FeatureGroup</code>s by name. </p>
+   * A string that partially matches one or more `FeatureGroup`s names. Filters `FeatureGroup`s by name.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A <code>FeatureGroup</code> status. Filters by <code>FeatureGroup</code> status. </p>
+   * A `FeatureGroup` status. Filters by `FeatureGroup` status.
+   *
    * @public
    */
   FeatureGroupStatusEquals?: FeatureGroupStatus | undefined;
 
   /**
-   * <p>An <code>OfflineStore</code> status. Filters by <code>OfflineStore</code> status. </p>
+   * An `OfflineStore` status. Filters by `OfflineStore` status.
+   *
    * @public
    */
   OfflineStoreStatusEquals?: OfflineStoreStatusValue | undefined;
 
   /**
-   * <p>Use this parameter to search for <code>FeatureGroups</code>s created after a specific date and time.</p>
+   * Use this parameter to search for `FeatureGroups`s created after a specific date and time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Use this parameter to search for <code>FeatureGroups</code>s created before a specific date and time.</p>
+   * Use this parameter to search for `FeatureGroups`s created before a specific date and time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The order in which feature groups are listed.</p>
+   * The order in which feature groups are listed.
+   *
    * @public
    */
   SortOrder?: FeatureGroupSortOrder | undefined;
 
   /**
-   * <p>The value on which the feature group list is sorted.</p>
+   * The value on which the feature group list is sorted.
+   *
    * @public
    */
   SortBy?: FeatureGroupSortBy | undefined;
 
   /**
-   * <p>The maximum number of results returned by <code>ListFeatureGroups</code>.</p>
+   * The maximum number of results returned by `ListFeatureGroups`.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token to resume pagination of <code>ListFeatureGroups</code> results.</p>
+   * A token to resume pagination of `ListFeatureGroups` results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5370,13 +6404,15 @@ export interface ListFeatureGroupsRequest {
  */
 export interface ListFeatureGroupsResponse {
   /**
-   * <p>A summary of feature groups.</p>
+   * A summary of feature groups.
+   *
    * @public
    */
   FeatureGroupSummaries: FeatureGroupSummary[] | undefined;
 
   /**
-   * <p>A token to resume pagination of <code>ListFeatureGroups</code> results.</p>
+   * A token to resume pagination of `ListFeatureGroups` results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5387,31 +6423,37 @@ export interface ListFeatureGroupsResponse {
  */
 export interface ListFlowDefinitionsRequest {
   /**
-   * <p>A filter that returns only flow definitions with a creation time greater than or equal to the specified timestamp.</p>
+   * A filter that returns only flow definitions with a creation time greater than or equal to the specified timestamp.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only flow definitions that were created before the specified timestamp.</p>
+   * A filter that returns only flow definitions that were created before the specified timestamp.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>An optional value that specifies whether you want the results sorted in <code>Ascending</code> or <code>Descending</code> order.</p>
+   * An optional value that specifies whether you want the results sorted in `Ascending` or `Descending` order.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>A token to resume pagination.</p>
+   * A token to resume pagination.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The total number of items to return. If the total number of available items is more than the value specified in <code>MaxResults</code>, then a <code>NextToken</code> will be provided in the output that you can use to resume pagination.</p>
+   * The total number of items to return. If the total number of available items is more than the value specified in `MaxResults`, then a
+   * `NextToken` will be provided in the output that you can use to resume pagination.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -5422,13 +6464,15 @@ export interface ListFlowDefinitionsRequest {
  */
 export interface ListFlowDefinitionsResponse {
   /**
-   * <p>An array of objects describing the flow definitions.</p>
+   * An array of objects describing the flow definitions.
+   *
    * @public
    */
   FlowDefinitionSummaries: FlowDefinitionSummary[] | undefined;
 
   /**
-   * <p>A token to resume pagination.</p>
+   * A token to resume pagination.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5446,13 +6490,16 @@ export interface ListGlobalInferenceGatewaysRequest {
   Filters?: GlobalInferenceGatewayFilter[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListGlobalInferenceGateways</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of global inference gateways, use the token in the next request.</p>
+   * If the result of the previous `ListGlobalInferenceGateways` request was truncated, the response includes a `NextToken`. To retrieve the
+   * next set of global inference gateways, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of global inference gateways to return in the response.</p>
+   * The maximum number of global inference gateways to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -5463,13 +6510,16 @@ export interface ListGlobalInferenceGatewaysRequest {
  */
 export interface ListGlobalInferenceGatewaysResponse {
   /**
-   * <p>The summaries of the global inference gateways.</p>
+   * The summaries of the global inference gateways.
+   *
    * @public
    */
   GlobalInferenceGatewaySummaries: GlobalInferenceGatewaySummary[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListGlobalInferenceGateways</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of global inference gateways, use the token in the next request.</p>
+   * If the result of the previous `ListGlobalInferenceGateways` request was truncated, the response includes a `NextToken`. To retrieve the
+   * next set of global inference gateways, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5480,61 +6530,72 @@ export interface ListGlobalInferenceGatewaysResponse {
  */
 export interface ListHubContentsRequest {
   /**
-   * <p>The name of the hub to list the contents of.</p>
+   * The name of the hub to list the contents of.
+   *
    * @public
    */
   HubName: string | undefined;
 
   /**
-   * <p>The type of hub content to list.</p>
+   * The type of hub content to list.
+   *
    * @public
    */
   HubContentType: HubContentType | undefined;
 
   /**
-   * <p>Only list hub content if the name contains the specified string.</p>
+   * Only list hub content if the name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>The upper bound of the hub content schema verion.</p>
+   * The upper bound of the hub content schema verion.
+   *
    * @public
    */
   MaxSchemaVersion?: string | undefined;
 
   /**
-   * <p>Only list hub content that was created before the time specified.</p>
+   * Only list hub content that was created before the time specified.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Only list hub content that was created after the time specified.</p>
+   * Only list hub content that was created after the time specified.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Sort hub content versions by either name or creation time.</p>
+   * Sort hub content versions by either name or creation time.
+   *
    * @public
    */
   SortBy?: HubContentSortBy | undefined;
 
   /**
-   * <p>Sort hubs by ascending or descending order.</p>
+   * Sort hubs by ascending or descending order.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The maximum amount of hub content to list.</p>
+   * The maximum amount of hub content to list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListHubContents</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of hub content, use the token in the next request.</p>
+   * If the response to a previous `ListHubContents` request was truncated, the response includes a `NextToken`. To retrieve the next set of
+   * hub content, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5545,13 +6606,15 @@ export interface ListHubContentsRequest {
  */
 export interface ListHubContentsResponse {
   /**
-   * <p>The summaries of the listed hub content.</p>
+   * The summaries of the listed hub content.
+   *
    * @public
    */
   HubContentSummaries: HubContentInfo[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of hub content, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of hub content, use it in the subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5562,67 +6625,79 @@ export interface ListHubContentsResponse {
  */
 export interface ListHubContentVersionsRequest {
   /**
-   * <p>The name of the hub to list the content versions of.</p>
+   * The name of the hub to list the content versions of.
+   *
    * @public
    */
   HubName: string | undefined;
 
   /**
-   * <p>The type of hub content to list versions of.</p>
+   * The type of hub content to list versions of.
+   *
    * @public
    */
   HubContentType: HubContentType | undefined;
 
   /**
-   * <p>The name of the hub content.</p>
+   * The name of the hub content.
+   *
    * @public
    */
   HubContentName: string | undefined;
 
   /**
-   * <p>The lower bound of the hub content versions to list.</p>
+   * The lower bound of the hub content versions to list.
+   *
    * @public
    */
   MinVersion?: string | undefined;
 
   /**
-   * <p>The upper bound of the hub content schema version.</p>
+   * The upper bound of the hub content schema version.
+   *
    * @public
    */
   MaxSchemaVersion?: string | undefined;
 
   /**
-   * <p>Only list hub content versions that were created before the time specified.</p>
+   * Only list hub content versions that were created before the time specified.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Only list hub content versions that were created after the time specified.</p>
+   * Only list hub content versions that were created after the time specified.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Sort hub content versions by either name or creation time.</p>
+   * Sort hub content versions by either name or creation time.
+   *
    * @public
    */
   SortBy?: HubContentSortBy | undefined;
 
   /**
-   * <p>Sort hub content versions by ascending or descending order.</p>
+   * Sort hub content versions by ascending or descending order.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The maximum number of hub content versions to list.</p>
+   * The maximum number of hub content versions to list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListHubContentVersions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of hub content versions, use the token in the next request.</p>
+   * If the response to a previous `ListHubContentVersions` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of hub content versions, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5633,13 +6708,16 @@ export interface ListHubContentVersionsRequest {
  */
 export interface ListHubContentVersionsResponse {
   /**
-   * <p>The summaries of the listed hub content versions.</p>
+   * The summaries of the listed hub content versions.
+   *
    * @public
    */
   HubContentSummaries: HubContentInfo[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of hub content versions, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of hub content versions, use it in the subsequent
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5650,55 +6728,65 @@ export interface ListHubContentVersionsResponse {
  */
 export interface ListHubsRequest {
   /**
-   * <p>Only list hubs with names that contain the specified string.</p>
+   * Only list hubs with names that contain the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>Only list hubs that were created before the time specified.</p>
+   * Only list hubs that were created before the time specified.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Only list hubs that were created after the time specified.</p>
+   * Only list hubs that were created after the time specified.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Only list hubs that were last modified before the time specified.</p>
+   * Only list hubs that were last modified before the time specified.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>Only list hubs that were last modified after the time specified.</p>
+   * Only list hubs that were last modified after the time specified.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>Sort hubs by either name or creation time.</p>
+   * Sort hubs by either name or creation time.
+   *
    * @public
    */
   SortBy?: HubSortBy | undefined;
 
   /**
-   * <p>Sort hubs by ascending or descending order.</p>
+   * Sort hubs by ascending or descending order.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The maximum number of hubs to list.</p>
+   * The maximum number of hubs to list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListHubs</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of hubs, use the token in the next request.</p>
+   * If the response to a previous `ListHubs` request was truncated, the response includes a `NextToken`. To retrieve the next set of hubs,
+   * use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5709,13 +6797,15 @@ export interface ListHubsRequest {
  */
 export interface ListHubsResponse {
   /**
-   * <p>The summaries of the listed hubs.</p>
+   * The summaries of the listed hubs.
+   *
    * @public
    */
   HubSummaries: HubInfo[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of hubs, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of hubs, use it in the subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5726,31 +6816,37 @@ export interface ListHubsResponse {
  */
 export interface ListHumanTaskUisRequest {
   /**
-   * <p>A filter that returns only human task user interfaces with a creation time greater than or equal to the specified timestamp.</p>
+   * A filter that returns only human task user interfaces with a creation time greater than or equal to the specified timestamp.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only human task user interfaces that were created before the specified timestamp.</p>
+   * A filter that returns only human task user interfaces that were created before the specified timestamp.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>An optional value that specifies whether you want the results sorted in <code>Ascending</code> or <code>Descending</code> order.</p>
+   * An optional value that specifies whether you want the results sorted in `Ascending` or `Descending` order.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>A token to resume pagination.</p>
+   * A token to resume pagination.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The total number of items to return. If the total number of available items is more than the value specified in <code>MaxResults</code>, then a <code>NextToken</code> will be provided in the output that you can use to resume pagination.</p>
+   * The total number of items to return. If the total number of available items is more than the value specified in `MaxResults`, then a
+   * `NextToken` will be provided in the output that you can use to resume pagination.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -5761,13 +6857,15 @@ export interface ListHumanTaskUisRequest {
  */
 export interface ListHumanTaskUisResponse {
   /**
-   * <p>An array of objects describing the human task user interfaces.</p>
+   * An array of objects describing the human task user interfaces.
+   *
    * @public
    */
   HumanTaskUiSummaries: HumanTaskUiSummary[] | undefined;
 
   /**
-   * <p>A token to resume pagination.</p>
+   * A token to resume pagination.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5778,61 +6876,72 @@ export interface ListHumanTaskUisResponse {
  */
 export interface ListHyperParameterTuningJobsRequest {
   /**
-   * <p>If the result of the previous <code>ListHyperParameterTuningJobs</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of tuning jobs, use the token in the next request.</p>
+   * If the result of the previous `ListHyperParameterTuningJobs` request was truncated, the response includes a `NextToken`. To retrieve
+   * the next set of tuning jobs, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of tuning jobs to return. The default value is 10.</p>
+   * The maximum number of tuning jobs to return. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>Name</code>.</p>
+   * The field to sort results by. The default is `Name`.
+   *
    * @public
    */
   SortBy?: HyperParameterTuningJobSortByOptions | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
+   * The sort order for results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>A string in the tuning job name. This filter returns only tuning jobs whose name contains the specified string.</p>
+   * A string in the tuning job name. This filter returns only tuning jobs whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only tuning jobs that were created after the specified time.</p>
+   * A filter that returns only tuning jobs that were created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only tuning jobs that were created before the specified time.</p>
+   * A filter that returns only tuning jobs that were created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only tuning jobs that were modified after the specified time.</p>
+   * A filter that returns only tuning jobs that were modified after the specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only tuning jobs that were modified before the specified time.</p>
+   * A filter that returns only tuning jobs that were modified before the specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only tuning jobs with the specified status.</p>
+   * A filter that returns only tuning jobs with the specified status.
+   *
    * @public
    */
   StatusEquals?: HyperParameterTuningJobStatus | undefined;
@@ -5843,13 +6952,18 @@ export interface ListHyperParameterTuningJobsRequest {
  */
 export interface ListHyperParameterTuningJobsResponse {
   /**
-   * <p>A list of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobSummary.html">HyperParameterTuningJobSummary</a> objects that describe the tuning jobs that the <code>ListHyperParameterTuningJobs</code> request returned.</p>
+   * A list of
+   * [HyperParameterTuningJobSummary](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_HyperParameterTuningJobSummary.html)
+   * objects that describe the tuning jobs that the `ListHyperParameterTuningJobs` request returned.
+   *
    * @public
    */
   HyperParameterTuningJobSummaries: HyperParameterTuningJobSummary[] | undefined;
 
   /**
-   * <p>If the result of this <code>ListHyperParameterTuningJobs</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of tuning jobs, use the token in the next request.</p>
+   * If the result of this `ListHyperParameterTuningJobs` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of tuning jobs, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5860,55 +6974,64 @@ export interface ListHyperParameterTuningJobsResponse {
  */
 export interface ListImagesRequest {
   /**
-   * <p>A filter that returns only images created on or after the specified time.</p>
+   * A filter that returns only images created on or after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only images created on or before the specified time.</p>
+   * A filter that returns only images created on or before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only images modified on or after the specified time.</p>
+   * A filter that returns only images modified on or after the specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only images modified on or before the specified time.</p>
+   * A filter that returns only images modified on or before the specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of images to return in the response. The default value is 10. </p>
+   * The maximum number of images to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A filter that returns only images whose name contains the specified string.</p>
+   * A filter that returns only images whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>If the previous call to <code>ListImages</code> didn't return the full set of images, the call returns a token for getting the next set of images.</p>
+   * If the previous call to `ListImages` didn't return the full set of images, the call returns a token for getting the next set of images.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The property used to sort results. The default value is <code>CREATION_TIME</code>.</p>
+   * The property used to sort results. The default value is `CREATION_TIME`.
+   *
    * @public
    */
   SortBy?: ImageSortBy | undefined;
 
   /**
-   * <p>The sort order. The default value is <code>DESCENDING</code>.</p>
+   * The sort order. The default value is `DESCENDING`.
+   *
    * @public
    */
   SortOrder?: ImageSortOrder | undefined;
@@ -5919,13 +7042,15 @@ export interface ListImagesRequest {
  */
 export interface ListImagesResponse {
   /**
-   * <p>A list of images and their properties.</p>
+   * A list of images and their properties.
+   *
    * @public
    */
   Images?: Image[] | undefined;
 
   /**
-   * <p>A token for getting the next set of images, if there are any.</p>
+   * A token for getting the next set of images, if there are any.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5936,55 +7061,65 @@ export interface ListImagesResponse {
  */
 export interface ListImageVersionsRequest {
   /**
-   * <p>A filter that returns only versions created on or after the specified time.</p>
+   * A filter that returns only versions created on or after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only versions created on or before the specified time.</p>
+   * A filter that returns only versions created on or before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The name of the image to list the versions of.</p>
+   * The name of the image to list the versions of.
+   *
    * @public
    */
   ImageName: string | undefined;
 
   /**
-   * <p>A filter that returns only versions modified on or after the specified time.</p>
+   * A filter that returns only versions modified on or after the specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only versions modified on or before the specified time.</p>
+   * A filter that returns only versions modified on or before the specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of versions to return in the response. The default value is 10. </p>
+   * The maximum number of versions to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous call to <code>ListImageVersions</code> didn't return the full set of versions, the call returns a token for getting the next set of versions.</p>
+   * If the previous call to `ListImageVersions` didn't return the full set of versions, the call returns a token for getting the next set
+   * of versions.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The property used to sort results. The default value is <code>CREATION_TIME</code>.</p>
+   * The property used to sort results. The default value is `CREATION_TIME`.
+   *
    * @public
    */
   SortBy?: ImageVersionSortBy | undefined;
 
   /**
-   * <p>The sort order. The default value is <code>DESCENDING</code>.</p>
+   * The sort order. The default value is `DESCENDING`.
+   *
    * @public
    */
   SortOrder?: ImageVersionSortOrder | undefined;
@@ -5995,13 +7130,15 @@ export interface ListImageVersionsRequest {
  */
 export interface ListImageVersionsResponse {
   /**
-   * <p>A list of versions and their properties.</p>
+   * A list of versions and their properties.
+   *
    * @public
    */
   ImageVersions?: ImageVersion[] | undefined;
 
   /**
-   * <p>A token for getting the next set of versions, if there are any.</p>
+   * A token for getting the next set of versions, if there are any.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6012,73 +7149,88 @@ export interface ListImageVersionsResponse {
  */
 export interface ListInferenceComponentsInput {
   /**
-   * <p>The field by which to sort the inference components in the response. The default is <code>CreationTime</code>.</p>
+   * The field by which to sort the inference components in the response. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: InferenceComponentSortKey | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Descending</code>.</p>
+   * The sort order for results. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: OrderKey | undefined;
 
   /**
-   * <p>A token that you use to get the next set of results following a truncated response. If the response to the previous request was truncated, that response provides the value for this token.</p>
+   * A token that you use to get the next set of results following a truncated response. If the response to the previous request was
+   * truncated, that response provides the value for this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of inference components to return in the response. This value defaults to 10.</p>
+   * The maximum number of inference components to return in the response. This value defaults to 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Filters the results to only those inference components with a name that contains the specified string.</p>
+   * Filters the results to only those inference components with a name that contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>Filters the results to only those inference components that were created before the specified time.</p>
+   * Filters the results to only those inference components that were created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Filters the results to only those inference components that were created after the specified time.</p>
+   * Filters the results to only those inference components that were created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Filters the results to only those inference components that were updated before the specified time.</p>
+   * Filters the results to only those inference components that were updated before the specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>Filters the results to only those inference components that were updated after the specified time.</p>
+   * Filters the results to only those inference components that were updated after the specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>Filters the results to only those inference components with the specified status.</p>
+   * Filters the results to only those inference components with the specified status.
+   *
    * @public
    */
   StatusEquals?: InferenceComponentStatus | undefined;
 
   /**
-   * <p>An endpoint name to filter the listed inference components. The response includes only those inference components that are hosted at the specified endpoint.</p>
+   * An endpoint name to filter the listed inference components. The response includes only those inference components that are hosted at
+   * the specified endpoint.
+   *
    * @public
    */
   EndpointNameEquals?: string | undefined;
 
   /**
-   * <p>A production variant name to filter the listed inference components. The response includes only those inference components that are hosted at the specified variant.</p>
+   * A production variant name to filter the listed inference components. The response includes only those inference components that are
+   * hosted at the specified variant.
+   *
    * @public
    */
   VariantNameEquals?: string | undefined;
@@ -6089,13 +7241,15 @@ export interface ListInferenceComponentsInput {
  */
 export interface ListInferenceComponentsOutput {
   /**
-   * <p>A list of inference components and their properties that matches any of the filters you specified in the request.</p>
+   * A list of inference components and their properties that matches any of the filters you specified in the request.
+   *
    * @public
    */
   InferenceComponents: InferenceComponentSummary[] | undefined;
 
   /**
-   * <p>The token to use in a subsequent request to get the next set of results following a truncated response.</p>
+   * The token to use in a subsequent request to get the next set of results following a truncated response.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6106,67 +7260,80 @@ export interface ListInferenceComponentsOutput {
  */
 export interface ListInferenceExperimentsRequest {
   /**
-   * <p>Selects inference experiments whose names contain this name.</p>
+   * Selects inference experiments whose names contain this name.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p> Selects inference experiments of this type. For the possible types of inference experiments, see <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateInferenceExperiment.html">CreateInferenceExperiment</a>. </p>
+   * Selects inference experiments of this type. For the possible types of inference experiments, see
+   * [CreateInferenceExperiment](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateInferenceExperiment.html).
+   *
    * @public
    */
   Type?: InferenceExperimentType | undefined;
 
   /**
-   * <p> Selects inference experiments which are in this status. For the possible statuses, see <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeInferenceExperiment.html">DescribeInferenceExperiment</a>. </p>
+   * Selects inference experiments which are in this status. For the possible statuses, see
+   * [DescribeInferenceExperiment](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeInferenceExperiment.html).
+   *
    * @public
    */
   StatusEquals?: InferenceExperimentStatus | undefined;
 
   /**
-   * <p>Selects inference experiments which were created after this timestamp.</p>
+   * Selects inference experiments which were created after this timestamp.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Selects inference experiments which were created before this timestamp.</p>
+   * Selects inference experiments which were created before this timestamp.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Selects inference experiments which were last modified after this timestamp.</p>
+   * Selects inference experiments which were last modified after this timestamp.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>Selects inference experiments which were last modified before this timestamp.</p>
+   * Selects inference experiments which were last modified before this timestamp.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>The column by which to sort the listed inference experiments.</p>
+   * The column by which to sort the listed inference experiments.
+   *
    * @public
    */
   SortBy?: SortInferenceExperimentsBy | undefined;
 
   /**
-   * <p>The direction of sorting (ascending or descending).</p>
+   * The direction of sorting (ascending or descending).
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p> The response from the last list when returning a list large enough to need tokening. </p>
+   * The response from the last list when returning a list large enough to need tokening.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to select.</p>
+   * The maximum number of results to select.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -6177,13 +7344,15 @@ export interface ListInferenceExperimentsRequest {
  */
 export interface ListInferenceExperimentsResponse {
   /**
-   * <p>List of inference experiments.</p>
+   * List of inference experiments.
+   *
    * @public
    */
   InferenceExperiments?: InferenceExperimentSummary[] | undefined;
 
   /**
-   * <p>The token to use when calling the next page of results.</p>
+   * The token to use when calling the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6194,7 +7363,8 @@ export interface ListInferenceExperimentsResponse {
  */
 export interface ListInferenceGatewaysRequest {
   /**
-   * <p>The name, Amazon Resource Name (ARN), or ID of the global inference gateway.</p>
+   * The name, Amazon Resource Name (ARN), or ID of the global inference gateway.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -6207,13 +7377,16 @@ export interface ListInferenceGatewaysRequest {
   Filters?: GlobalInferenceGatewayMemberFilter[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListInferenceGateways</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of in-cluster inference gateways, use the token in the next request.</p>
+   * If the result of the previous `ListInferenceGateways` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of in-cluster inference gateways, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of in-cluster inference gateways to return in the response.</p>
+   * The maximum number of in-cluster inference gateways to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -6230,7 +7403,9 @@ export interface ListInferenceGatewaysResponse {
   InferenceGatewaySummaries: GlobalInferenceGatewayMemberSummary[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListInferenceGateways</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of in-cluster inference gateways, use the token in the next request.</p>
+   * If the result of the previous `ListInferenceGateways` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of in-cluster inference gateways, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6241,73 +7416,86 @@ export interface ListInferenceGatewaysResponse {
  */
 export interface ListInferenceRecommendationsJobsRequest {
   /**
-   * <p>A filter that returns only jobs created after the specified time (timestamp).</p>
+   * A filter that returns only jobs created after the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs created before the specified time (timestamp).</p>
+   * A filter that returns only jobs created before the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs that were last modified after the specified time (timestamp).</p>
+   * A filter that returns only jobs that were last modified after the specified time (timestamp).
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs that were last modified before the specified time (timestamp).</p>
+   * A filter that returns only jobs that were last modified before the specified time (timestamp).
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A string in the job name. This filter returns only recommendations whose name contains the specified string.</p>
+   * A string in the job name. This filter returns only recommendations whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that retrieves only inference recommendations jobs with a specific status.</p>
+   * A filter that retrieves only inference recommendations jobs with a specific status.
+   *
    * @public
    */
   StatusEquals?: RecommendationJobStatus | undefined;
 
   /**
-   * <p>The parameter by which to sort the results.</p>
+   * The parameter by which to sort the results.
+   *
    * @public
    */
   SortBy?: ListInferenceRecommendationsJobsSortBy | undefined;
 
   /**
-   * <p>The sort order for the results.</p>
+   * The sort order for the results.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListInferenceRecommendationsJobsRequest</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of recommendations, use the token in the next request.</p>
+   * If the response to a previous `ListInferenceRecommendationsJobsRequest` request was truncated, the response includes a `NextToken`. To
+   * retrieve the next set of recommendations, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of recommendations to return in the response.</p>
+   * The maximum number of recommendations to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A filter that returns only jobs that were created for this model.</p>
+   * A filter that returns only jobs that were created for this model.
+   *
    * @public
    */
   ModelNameEquals?: string | undefined;
 
   /**
-   * <p>A filter that returns only jobs that were created for this versioned model package.</p>
+   * A filter that returns only jobs that were created for this versioned model package.
+   *
    * @public
    */
   ModelPackageVersionArnEquals?: string | undefined;
@@ -6318,13 +7506,15 @@ export interface ListInferenceRecommendationsJobsRequest {
  */
 export interface ListInferenceRecommendationsJobsResponse {
   /**
-   * <p>The recommendations created from the Amazon SageMaker Inference Recommender job.</p>
+   * The recommendations created from the Amazon SageMaker Inference Recommender job.
+   *
    * @public
    */
   InferenceRecommendationsJobs: InferenceRecommendationsJob[] | undefined;
 
   /**
-   * <p>A token for getting the next set of recommendations, if there are any.</p>
+   * A token for getting the next set of recommendations, if there are any.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6335,31 +7525,39 @@ export interface ListInferenceRecommendationsJobsResponse {
  */
 export interface ListInferenceRecommendationsJobStepsRequest {
   /**
-   * <p>The name for the Inference Recommender job.</p>
+   * The name for the Inference Recommender job.
+   *
    * @public
    */
   JobName: string | undefined;
 
   /**
-   * <p>A filter to return benchmarks of a specified status. If this field is left empty, then all benchmarks are returned.</p>
+   * A filter to return benchmarks of a specified status. If this field is left empty, then all benchmarks are returned.
+   *
    * @public
    */
   Status?: RecommendationJobStatus | undefined;
 
   /**
-   * <p>A filter to return details about the specified type of subtask.</p> <p> <code>BENCHMARK</code>: Evaluate the performance of your model on different instance types.</p>
+   * A filter to return details about the specified type of subtask.
+   *
+   * `BENCHMARK`: Evaluate the performance of your model on different instance types.
+   *
    * @public
    */
   StepType?: RecommendationStepType | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token that you can specify to return more results from the list. Specify this field if you have a token that was returned from a previous request.</p>
+   * A token that you can specify to return more results from the list. Specify this field if you have a token that was returned from a
+   * previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6370,13 +7568,15 @@ export interface ListInferenceRecommendationsJobStepsRequest {
  */
 export interface ListInferenceRecommendationsJobStepsResponse {
   /**
-   * <p>A list of all subtask details in Inference Recommender.</p>
+   * A list of all subtask details in Inference Recommender.
+   *
    * @public
    */
   Steps?: InferenceRecommendationsJobStep[] | undefined;
 
   /**
-   * <p>A token that you can specify in your next request to return more results from the list.</p>
+   * A token that you can specify in your next request to return more results from the list.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6387,13 +7587,15 @@ export interface ListInferenceRecommendationsJobStepsResponse {
  */
 export interface ListInferenceRoutersInput {
   /**
-   * <p>The maximum number of inference routers to return in the response.</p>
+   * The maximum number of inference routers to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous response was truncated, you receive this token. To get the next set of inference routers, use it in your next request.</p>
+   * If the previous response was truncated, you receive this token. To get the next set of inference routers, use it in your next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6404,13 +7606,15 @@ export interface ListInferenceRoutersInput {
  */
 export interface ListInferenceRoutersOutput {
   /**
-   * <p>A list of summaries of the inference routers.</p>
+   * A list of summaries of the inference routers.
+   *
    * @public
    */
   InferenceRouters: InferenceRouterSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker AI returns this token. To get the next set of inference routers, use it in your next request.</p>
+   * If the response is truncated, SageMaker AI returns this token. To get the next set of inference routers, use it in your next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6421,67 +7625,78 @@ export interface ListInferenceRoutersOutput {
  */
 export interface ListJobsRequest {
   /**
-   * <p>The category of jobs to list.</p>
+   * The category of jobs to list.
+   *
    * @public
    */
   JobCategory: JobCategory | undefined;
 
   /**
-   * <p>If the previous response was truncated, this token retrieves the next set of results.</p>
+   * If the previous response was truncated, this token retrieves the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of jobs to return in the response. The default value is 50.</p>
+   * The maximum number of jobs to return in the response. The default value is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A filter that returns only jobs created after the specified time.</p>
+   * A filter that returns only jobs created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs created before the specified time.</p>
+   * A filter that returns only jobs created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs modified after the specified time.</p>
+   * A filter that returns only jobs modified after the specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs modified before the specified time.</p>
+   * A filter that returns only jobs modified before the specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A string in the job name to filter results. Only jobs whose name contains the specified string are returned.</p>
+   * A string in the job name to filter results. Only jobs whose name contains the specified string are returned.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>The field to sort results by.</p>
+   * The field to sort results by.
+   *
    * @public
    */
   SortBy?: SortBy | undefined;
 
   /**
-   * <p>The sort order for results. Valid values are <code>Ascending</code> and <code>Descending</code>.</p>
+   * The sort order for results. Valid values are `Ascending` and `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>A filter that returns only jobs with the specified status.</p>
+   * A filter that returns only jobs with the specified status.
+   *
    * @public
    */
   StatusEquals?: JobStatus | undefined;
@@ -6492,13 +7707,15 @@ export interface ListJobsRequest {
  */
 export interface ListJobsResponse {
   /**
-   * <p>If the response is truncated, this token retrieves the next set of results.</p>
+   * If the response is truncated, this token retrieves the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>An array of <code>JobSummary</code> objects that provide summary information about the jobs.</p>
+   * An array of `JobSummary` objects that provide summary information about the jobs.
+   *
    * @public
    */
   JobSummaries: JobSummary[] | undefined;
@@ -6509,19 +7726,22 @@ export interface ListJobsResponse {
  */
 export interface ListJobSchemaVersionsRequest {
   /**
-   * <p>The category of job schemas to list.</p>
+   * The category of job schemas to list.
+   *
    * @public
    */
   JobCategory: JobCategory | undefined;
 
   /**
-   * <p>If the previous response was truncated, this token retrieves the next set of results.</p>
+   * If the previous response was truncated, this token retrieves the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of schema versions to return in the response. The default value is 5.</p>
+   * The maximum number of schema versions to return in the response. The default value is 5.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -6532,13 +7752,15 @@ export interface ListJobSchemaVersionsRequest {
  */
 export interface ListJobSchemaVersionsResponse {
   /**
-   * <p>If the response is truncated, this token retrieves the next set of results.</p>
+   * If the response is truncated, this token retrieves the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>An array of <code>JobConfigSchemaVersionSummary</code> objects listing the available schema versions.</p>
+   * An array of `JobConfigSchemaVersionSummary` objects listing the available schema versions.
+   *
    * @public
    */
   JobConfigSchemas: JobConfigSchemaVersionSummary[] | undefined;
@@ -6549,61 +7771,72 @@ export interface ListJobSchemaVersionsResponse {
  */
 export interface ListLabelingJobsRequest {
   /**
-   * <p>A filter that returns only labeling jobs created after the specified time (timestamp).</p>
+   * A filter that returns only labeling jobs created after the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only labeling jobs created before the specified time (timestamp).</p>
+   * A filter that returns only labeling jobs created before the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only labeling jobs modified after the specified time (timestamp).</p>
+   * A filter that returns only labeling jobs modified after the specified time (timestamp).
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only labeling jobs modified before the specified time (timestamp).</p>
+   * A filter that returns only labeling jobs modified before the specified time (timestamp).
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of labeling jobs to return in each page of the response.</p>
+   * The maximum number of labeling jobs to return in each page of the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListLabelingJobs</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of labeling jobs, use the token in the next request.</p>
+   * If the result of the previous `ListLabelingJobs` request was truncated, the response includes a `NextToken`. To retrieve the next set
+   * of labeling jobs, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A string in the labeling job name. This filter returns only labeling jobs whose name contains the specified string.</p>
+   * A string in the labeling job name. This filter returns only labeling jobs whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * The field to sort results by. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: SortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
+   * The sort order for results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>A filter that retrieves only labeling jobs with a specific status.</p>
+   * A filter that retrieves only labeling jobs with a specific status.
+   *
    * @public
    */
   StatusEquals?: LabelingJobStatus | undefined;
@@ -6614,13 +7847,16 @@ export interface ListLabelingJobsRequest {
  */
 export interface ListLabelingJobsResponse {
   /**
-   * <p>An array of <code>LabelingJobSummary</code> objects, each describing a labeling job.</p>
+   * An array of `LabelingJobSummary` objects, each describing a labeling job.
+   *
    * @public
    */
   LabelingJobSummaryList?: LabelingJobSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of labeling jobs, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of labeling jobs, use it in the subsequent
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6631,49 +7867,58 @@ export interface ListLabelingJobsResponse {
  */
 export interface ListLabelingJobsForWorkteamRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the work team for which you want to see labeling jobs for.</p>
+   * The Amazon Resource Name (ARN) of the work team for which you want to see labeling jobs for.
+   *
    * @public
    */
   WorkteamArn: string | undefined;
 
   /**
-   * <p>The maximum number of labeling jobs to return in each page of the response.</p>
+   * The maximum number of labeling jobs to return in each page of the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListLabelingJobsForWorkteam</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of labeling jobs, use the token in the next request.</p>
+   * If the result of the previous `ListLabelingJobsForWorkteam` request was truncated, the response includes a `NextToken`. To retrieve the
+   * next set of labeling jobs, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A filter that returns only labeling jobs created after the specified time (timestamp).</p>
+   * A filter that returns only labeling jobs created after the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only labeling jobs created before the specified time (timestamp).</p>
+   * A filter that returns only labeling jobs created before the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter the limits jobs to only the ones whose job reference code contains the specified string.</p>
+   * A filter the limits jobs to only the ones whose job reference code contains the specified string.
+   *
    * @public
    */
   JobReferenceCodeContains?: string | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * The field to sort results by. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: ListLabelingJobsForWorkteamSortByOptions | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
+   * The sort order for results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
@@ -6684,13 +7929,16 @@ export interface ListLabelingJobsForWorkteamRequest {
  */
 export interface ListLabelingJobsForWorkteamResponse {
   /**
-   * <p>An array of <code>LabelingJobSummary</code> objects, each describing a labeling job.</p>
+   * An array of `LabelingJobSummary` objects, each describing a labeling job.
+   *
    * @public
    */
   LabelingJobSummaryList: LabelingJobForWorkteamSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of labeling jobs, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of labeling jobs, use it in the subsequent
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6701,13 +7949,16 @@ export interface ListLabelingJobsForWorkteamResponse {
  */
 export interface ListLeaderboardsRequest {
   /**
-   * <p>The maximum number of leaderboards to return in the response. The default is 20.</p>
+   * The maximum number of leaderboards to return in the response. The default is 20.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListLeaderboards</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of leaderboards, use the token in the next request.</p>
+   * If the result of the previous `ListLeaderboards` request was truncated, the response includes a `NextToken`. To retrieve the next set
+   * of leaderboards, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6718,13 +7969,15 @@ export interface ListLeaderboardsRequest {
  */
 export interface ListLeaderboardsResponse {
   /**
-   * <p>The leaderboards in your account in the current Region.</p>
+   * The leaderboards in your account in the current Region.
+   *
    * @public
    */
   Items?: LeaderboardSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of leaderboards, use it in the next request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of leaderboards, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6735,37 +7988,43 @@ export interface ListLeaderboardsResponse {
  */
 export interface ListLineageGroupsRequest {
   /**
-   * <p>A timestamp to filter against lineage groups created after a certain point in time.</p>
+   * A timestamp to filter against lineage groups created after a certain point in time.
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>A timestamp to filter against lineage groups created before a certain point in time.</p>
+   * A timestamp to filter against lineage groups created before a certain point in time.
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>The parameter by which to sort the results. The default is <code>CreationTime</code>.</p>
+   * The parameter by which to sort the results. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: SortLineageGroupsBy | undefined;
 
   /**
-   * <p>The sort order for the results. The default is <code>Ascending</code>.</p>
+   * The sort order for the results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of algorithms, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of algorithms, use it in the subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of endpoints to return in the response. This value defaults to 10.</p>
+   * The maximum number of endpoints to return in the response. This value defaults to 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -6776,13 +8035,15 @@ export interface ListLineageGroupsRequest {
  */
 export interface ListLineageGroupsResponse {
   /**
-   * <p>A list of lineage groups and their properties.</p>
+   * A list of lineage groups and their properties.
+   *
    * @public
    */
   LineageGroupSummaries?: LineageGroupSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of algorithms, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of algorithms, use it in the subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6793,103 +8054,123 @@ export interface ListLineageGroupsResponse {
  */
 export interface ListMlflowAppsRequest {
   /**
-   * <p>Use the <code>CreatedAfter</code> filter to only list MLflow Apps created after a specific date and time. Listed MLflow Apps are shown with a date and time such as <code>"2024-03-16T01:46:56+00:00"</code>. The <code>CreatedAfter</code> parameter takes in a Unix timestamp.</p>
+   * Use the `CreatedAfter` filter to only list MLflow Apps created after a specific date and time. Listed MLflow Apps are shown with a date
+   * and time such as `"2024-03-16T01:46:56+00:00"`. The `CreatedAfter` parameter takes in a Unix timestamp.
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>Use the <code>CreatedBefore</code> filter to only list MLflow Apps created before a specific date and time. Listed MLflow Apps are shown with a date and time such as <code>"2024-03-16T01:46:56+00:00"</code>. The <code>CreatedAfter</code> parameter takes in a Unix timestamp.</p>
+   * Use the `CreatedBefore` filter to only list MLflow Apps created before a specific date and time. Listed MLflow Apps are shown with a
+   * date and time such as `"2024-03-16T01:46:56+00:00"`. The `CreatedAfter` parameter takes in a Unix timestamp.
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>Filter for Mlflow apps with a specific creation status.</p>
+   * Filter for Mlflow apps with a specific creation status.
+   *
    * @public
    */
   Status?: MlflowAppStatus | undefined;
 
   /**
-   * <p>Filter for Mlflow Apps with the specified version.</p>
+   * Filter for Mlflow Apps with the specified version.
+   *
    * @public
    */
   MlflowVersion?: string | undefined;
 
   /**
-   * <p>Filter for MLflow Apps with the specified default SageMaker Domain ID.</p>
+   * Filter for MLflow Apps with the specified default SageMaker Domain ID.
+   *
    * @public
    */
   DefaultForDomainId?: string | undefined;
 
   /**
-   * <p>Filter for MLflow Apps with the specified <code>AccountDefaultStatus</code>.</p>
+   * Filter for MLflow Apps with the specified `AccountDefaultStatus`.
+   *
    * @public
    */
   AccountDefaultStatus?: AccountDefaultStatus | undefined;
 
   /**
-   * <p>Filter for MLflow Apps sorting by name, creation time, or creation status.</p>
+   * Filter for MLflow Apps sorting by name, creation time, or creation status.
+   *
    * @public
    */
   SortBy?: SortMlflowAppBy | undefined;
 
   /**
-   * <p>Change the order of the listed MLflow Apps. By default, MLflow Apps are listed in <code>Descending</code> order by creation time. To change the list order, specify <code>SortOrder</code> to be <code>Ascending</code>.</p>
+   * Change the order of the listed MLflow Apps. By default, MLflow Apps are listed in `Descending` order by creation time. To change the
+   * list order, specify `SortOrder` to be `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the previous response was truncated, use this token in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, use this token in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of MLflow Apps to list.</p>
+   * The maximum number of MLflow Apps to list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>The summary of the Mlflow App to list.</p>
+ * The summary of the Mlflow App to list.
+ *
  * @public
  */
 export interface MlflowAppSummary {
   /**
-   * <p>The ARN of a listed MLflow App.</p>
+   * The ARN of a listed MLflow App.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The name of the MLflow App.</p>
+   * The name of the MLflow App.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The status of the MLflow App.</p>
+   * The status of the MLflow App.
+   *
    * @public
    */
   Status?: MlflowAppStatus | undefined;
 
   /**
-   * <p>The creation time of a listed MLflow App.</p>
+   * The creation time of a listed MLflow App.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The last modified time of a listed MLflow App.</p>
+   * The last modified time of a listed MLflow App.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>The version of a listed MLflow App.</p>
+   * The version of a listed MLflow App.
+   *
    * @public
    */
   MlflowVersion?: string | undefined;
@@ -6900,13 +8181,15 @@ export interface MlflowAppSummary {
  */
 export interface ListMlflowAppsResponse {
   /**
-   * <p>A list of MLflow Apps according to chosen filters.</p>
+   * A list of MLflow Apps according to chosen filters.
+   *
    * @public
    */
   Summaries?: MlflowAppSummary[] | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6917,97 +8200,118 @@ export interface ListMlflowAppsResponse {
  */
 export interface ListMlflowTrackingServersRequest {
   /**
-   * <p>Use the <code>CreatedAfter</code> filter to only list tracking servers created after a specific date and time. Listed tracking servers are shown with a date and time such as <code>"2024-03-16T01:46:56+00:00"</code>. The <code>CreatedAfter</code> parameter takes in a Unix timestamp. To convert a date and time into a Unix timestamp, see <a href="https://www.epochconverter.com/">EpochConverter</a>.</p>
+   * Use the `CreatedAfter` filter to only list tracking servers created after a specific date and time. Listed tracking servers are shown
+   * with a date and time such as `"2024-03-16T01:46:56+00:00"`. The `CreatedAfter` parameter takes in a Unix timestamp. To convert a date
+   * and time into a Unix timestamp, see [EpochConverter](https://www.epochconverter.com/).
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>Use the <code>CreatedBefore</code> filter to only list tracking servers created before a specific date and time. Listed tracking servers are shown with a date and time such as <code>"2024-03-16T01:46:56+00:00"</code>. The <code>CreatedBefore</code> parameter takes in a Unix timestamp. To convert a date and time into a Unix timestamp, see <a href="https://www.epochconverter.com/">EpochConverter</a>.</p>
+   * Use the `CreatedBefore` filter to only list tracking servers created before a specific date and time. Listed tracking servers are shown
+   * with a date and time such as `"2024-03-16T01:46:56+00:00"`. The `CreatedBefore` parameter takes in a Unix timestamp. To convert a date
+   * and time into a Unix timestamp, see [EpochConverter](https://www.epochconverter.com/).
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>Filter for tracking servers with a specified creation status.</p>
+   * Filter for tracking servers with a specified creation status.
+   *
    * @public
    */
   TrackingServerStatus?: TrackingServerStatus | undefined;
 
   /**
-   * <p>Filter for tracking servers using the specified MLflow version.</p>
+   * Filter for tracking servers using the specified MLflow version.
+   *
    * @public
    */
   MlflowVersion?: string | undefined;
 
   /**
-   * <p>Filter for trackings servers sorting by name, creation time, or creation status.</p>
+   * Filter for trackings servers sorting by name, creation time, or creation status.
+   *
    * @public
    */
   SortBy?: SortTrackingServerBy | undefined;
 
   /**
-   * <p>Change the order of the listed tracking servers. By default, tracking servers are listed in <code>Descending</code> order by creation time. To change the list order, you can specify <code>SortOrder</code> to be <code>Ascending</code>.</p>
+   * Change the order of the listed tracking servers. By default, tracking servers are listed in `Descending` order by creation time. To
+   * change the list order, you can specify `SortOrder` to be `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of tracking servers to list.</p>
+   * The maximum number of tracking servers to list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>The summary of the tracking server to list.</p>
+ * The summary of the tracking server to list.
+ *
  * @public
  */
 export interface TrackingServerSummary {
   /**
-   * <p>The ARN of a listed tracking server.</p>
+   * The ARN of a listed tracking server.
+   *
    * @public
    */
   TrackingServerArn?: string | undefined;
 
   /**
-   * <p>The name of a listed tracking server.</p>
+   * The name of a listed tracking server.
+   *
    * @public
    */
   TrackingServerName?: string | undefined;
 
   /**
-   * <p>The creation time of a listed tracking server.</p>
+   * The creation time of a listed tracking server.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The last modified time of a listed tracking server.</p>
+   * The last modified time of a listed tracking server.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>The creation status of a listed tracking server.</p>
+   * The creation status of a listed tracking server.
+   *
    * @public
    */
   TrackingServerStatus?: TrackingServerStatus | undefined;
 
   /**
-   * <p>The activity status of a listed tracking server.</p>
+   * The activity status of a listed tracking server.
+   *
    * @public
    */
   IsActive?: IsTrackingServerActive | undefined;
 
   /**
-   * <p>The MLflow version used for a listed tracking server.</p>
+   * The MLflow version used for a listed tracking server.
+   *
    * @public
    */
   MlflowVersion?: string | undefined;
@@ -7018,13 +8322,15 @@ export interface TrackingServerSummary {
  */
 export interface ListMlflowTrackingServersResponse {
   /**
-   * <p>A list of tracking servers according to chosen filters.</p>
+   * A list of tracking servers according to chosen filters.
+   *
    * @public
    */
   TrackingServerSummaries?: TrackingServerSummary[] | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7035,49 +8341,57 @@ export interface ListMlflowTrackingServersResponse {
  */
 export interface ListModelBiasJobDefinitionsRequest {
   /**
-   * <p>Name of the endpoint to monitor for model bias.</p>
+   * Name of the endpoint to monitor for model bias.
+   *
    * @public
    */
   EndpointName?: string | undefined;
 
   /**
-   * <p>Whether to sort results by the <code>Name</code> or <code>CreationTime</code> field. The default is <code>CreationTime</code>.</p>
+   * Whether to sort results by the `Name` or `CreationTime` field. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: MonitoringJobDefinitionSortKey | undefined;
 
   /**
-   * <p>Whether to sort the results in <code>Ascending</code> or <code>Descending</code> order. The default is <code>Descending</code>.</p>
+   * Whether to sort the results in `Ascending` or `Descending` order. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.</p>
+   * The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of model bias jobs to return in the response. The default value is 10.</p>
+   * The maximum number of model bias jobs to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Filter for model bias jobs whose name contains a specified string.</p>
+   * Filter for model bias jobs whose name contains a specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only model bias jobs created before a specified time.</p>
+   * A filter that returns only model bias jobs created before a specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only model bias jobs created after a specified time.</p>
+   * A filter that returns only model bias jobs created after a specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
@@ -7088,13 +8402,15 @@ export interface ListModelBiasJobDefinitionsRequest {
  */
 export interface ListModelBiasJobDefinitionsResponse {
   /**
-   * <p>A JSON array in which each element is a summary for a model bias jobs.</p>
+   * A JSON array in which each element is a summary for a model bias jobs.
+   *
    * @public
    */
   JobDefinitionSummaries: MonitoringJobDefinitionSummary[] | undefined;
 
   /**
-   * <p>The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.</p>
+   * The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7105,109 +8421,128 @@ export interface ListModelBiasJobDefinitionsResponse {
  */
 export interface ListModelCardExportJobsRequest {
   /**
-   * <p>List export jobs for the model card with the specified name.</p>
+   * List export jobs for the model card with the specified name.
+   *
    * @public
    */
   ModelCardName: string | undefined;
 
   /**
-   * <p>List export jobs for the model card with the specified version.</p>
+   * List export jobs for the model card with the specified version.
+   *
    * @public
    */
   ModelCardVersion?: number | undefined;
 
   /**
-   * <p>Only list model card export jobs that were created after the time specified.</p>
+   * Only list model card export jobs that were created after the time specified.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Only list model card export jobs that were created before the time specified.</p>
+   * Only list model card export jobs that were created before the time specified.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Only list model card export jobs with names that contain the specified string.</p>
+   * Only list model card export jobs with names that contain the specified string.
+   *
    * @public
    */
   ModelCardExportJobNameContains?: string | undefined;
 
   /**
-   * <p>Only list model card export jobs with the specified status.</p>
+   * Only list model card export jobs with the specified status.
+   *
    * @public
    */
   StatusEquals?: ModelCardExportJobStatus | undefined;
 
   /**
-   * <p>Sort model card export jobs by either name or creation time. Sorts by creation time by default.</p>
+   * Sort model card export jobs by either name or creation time. Sorts by creation time by default.
+   *
    * @public
    */
   SortBy?: ModelCardExportJobSortBy | undefined;
 
   /**
-   * <p>Sort model card export jobs by ascending or descending order.</p>
+   * Sort model card export jobs by ascending or descending order.
+   *
    * @public
    */
   SortOrder?: ModelCardExportJobSortOrder | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListModelCardExportJobs</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of model card export jobs, use the token in the next request.</p>
+   * If the response to a previous `ListModelCardExportJobs` request was truncated, the response includes a `NextToken`. To retrieve the
+   * next set of model card export jobs, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of model card export jobs to list.</p>
+   * The maximum number of model card export jobs to list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>The summary of the Amazon SageMaker Model Card export job.</p>
+ * The summary of the Amazon SageMaker Model Card export job.
+ *
  * @public
  */
 export interface ModelCardExportJobSummary {
   /**
-   * <p>The name of the model card export job.</p>
+   * The name of the model card export job.
+   *
    * @public
    */
   ModelCardExportJobName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the model card export job.</p>
+   * The Amazon Resource Name (ARN) of the model card export job.
+   *
    * @public
    */
   ModelCardExportJobArn: string | undefined;
 
   /**
-   * <p>The completion status of the model card export job.</p>
+   * The completion status of the model card export job.
+   *
    * @public
    */
   Status: ModelCardExportJobStatus | undefined;
 
   /**
-   * <p>The name of the model card that the export job exports.</p>
+   * The name of the model card that the export job exports.
+   *
    * @public
    */
   ModelCardName: string | undefined;
 
   /**
-   * <p>The version of the model card that the export job exports.</p>
+   * The version of the model card that the export job exports.
+   *
    * @public
    */
   ModelCardVersion: number | undefined;
 
   /**
-   * <p>The date and time that the model card export job was created.</p>
+   * The date and time that the model card export job was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time that the model card export job was last modified..</p>
+   * The date and time that the model card export job was last modified..
+   *
    * @public
    */
   LastModifiedAt: Date | undefined;
@@ -7218,13 +8553,16 @@ export interface ModelCardExportJobSummary {
  */
 export interface ListModelCardExportJobsResponse {
   /**
-   * <p>The summaries of the listed model card export jobs.</p>
+   * The summaries of the listed model card export jobs.
+   *
    * @public
    */
   ModelCardExportJobSummaries: ModelCardExportJobSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of model card export jobs, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of model card export jobs, use it in the
+   * subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7235,85 +8573,106 @@ export interface ListModelCardExportJobsResponse {
  */
 export interface ListModelCardsRequest {
   /**
-   * <p>Only list model cards that were created after the time specified.</p>
+   * Only list model cards that were created after the time specified.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Only list model cards that were created before the time specified.</p>
+   * Only list model cards that were created before the time specified.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of model cards to list.</p>
+   * The maximum number of model cards to list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Only list model cards with names that contain the specified string.</p>
+   * Only list model cards with names that contain the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>Only list model cards with the specified approval status.</p>
+   * Only list model cards with the specified approval status.
+   *
    * @public
    */
   ModelCardStatus?: ModelCardStatus | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListModelCards</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of model cards, use the token in the next request.</p>
+   * If the response to a previous `ListModelCards` request was truncated, the response includes a `NextToken`. To retrieve the next set of
+   * model cards, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Sort model cards by either name or creation time. Sorts by creation time by default.</p>
+   * Sort model cards by either name or creation time. Sorts by creation time by default.
+   *
    * @public
    */
   SortBy?: ModelCardSortBy | undefined;
 
   /**
-   * <p>Sort model cards by ascending or descending order.</p>
+   * Sort model cards by ascending or descending order.
+   *
    * @public
    */
   SortOrder?: ModelCardSortOrder | undefined;
 }
 
 /**
- * <p>A summary of the model card.</p>
+ * A summary of the model card.
+ *
  * @public
  */
 export interface ModelCardSummary {
   /**
-   * <p>The name of the model card.</p>
+   * The name of the model card.
+   *
    * @public
    */
   ModelCardName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the model card.</p>
+   * The Amazon Resource Name (ARN) of the model card.
+   *
    * @public
    */
   ModelCardArn: string | undefined;
 
   /**
-   * <p>The approval status of the model card within your organization. Different organizations might have different criteria for model card review and approval.</p> <ul> <li> <p> <code>Draft</code>: The model card is a work in progress.</p> </li> <li> <p> <code>PendingReview</code>: The model card is pending review.</p> </li> <li> <p> <code>Approved</code>: The model card is approved.</p> </li> <li> <p> <code>Archived</code>: The model card is archived. No more updates should be made to the model card, but it can still be exported.</p> </li> </ul>
+   * The approval status of the model card within your organization. Different organizations might have different criteria for model card
+   * review and approval.
+   *
+   * - `Draft`: The model card is a work in progress.
+   * - `PendingReview`: The model card is pending review.
+   * - `Approved`: The model card is approved.
+   * - `Archived`: The model card is archived. No more updates should be made to the model card, but it can still be exported.
+   *
    * @public
    */
   ModelCardStatus: ModelCardStatus | undefined;
 
   /**
-   * <p>The date and time that the model card was created.</p>
+   * The date and time that the model card was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The date and time that the model card was last modified.</p>
+   * The date and time that the model card was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
@@ -7324,13 +8683,15 @@ export interface ModelCardSummary {
  */
 export interface ListModelCardsResponse {
   /**
-   * <p>The summaries of the listed model cards.</p>
+   * The summaries of the listed model cards.
+   *
    * @public
    */
   ModelCardSummaries: ModelCardSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of model cards, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of model cards, use it in the subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7341,91 +8702,113 @@ export interface ListModelCardsResponse {
  */
 export interface ListModelCardVersionsRequest {
   /**
-   * <p>Only list model card versions that were created after the time specified.</p>
+   * Only list model card versions that were created after the time specified.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Only list model card versions that were created before the time specified.</p>
+   * Only list model card versions that were created before the time specified.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of model card versions to list.</p>
+   * The maximum number of model card versions to list.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>List model card versions for the model card with the specified name or Amazon Resource Name (ARN).</p>
+   * List model card versions for the model card with the specified name or Amazon Resource Name (ARN).
+   *
    * @public
    */
   ModelCardName: string | undefined;
 
   /**
-   * <p>Only list model card versions with the specified approval status.</p>
+   * Only list model card versions with the specified approval status.
+   *
    * @public
    */
   ModelCardStatus?: ModelCardStatus | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListModelCardVersions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of model card versions, use the token in the next request.</p>
+   * If the response to a previous `ListModelCardVersions` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of model card versions, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Sort listed model card versions by version. Sorts by version by default.</p>
+   * Sort listed model card versions by version. Sorts by version by default.
+   *
    * @public
    */
   SortBy?: ModelCardVersionSortBy | undefined;
 
   /**
-   * <p>Sort model card versions by ascending or descending order.</p>
+   * Sort model card versions by ascending or descending order.
+   *
    * @public
    */
   SortOrder?: ModelCardSortOrder | undefined;
 }
 
 /**
- * <p>A summary of a specific version of the model card.</p>
+ * A summary of a specific version of the model card.
+ *
  * @public
  */
 export interface ModelCardVersionSummary {
   /**
-   * <p>The name of the model card.</p>
+   * The name of the model card.
+   *
    * @public
    */
   ModelCardName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the model card.</p>
+   * The Amazon Resource Name (ARN) of the model card.
+   *
    * @public
    */
   ModelCardArn: string | undefined;
 
   /**
-   * <p>The approval status of the model card version within your organization. Different organizations might have different criteria for model card review and approval.</p> <ul> <li> <p> <code>Draft</code>: The model card is a work in progress.</p> </li> <li> <p> <code>PendingReview</code>: The model card is pending review.</p> </li> <li> <p> <code>Approved</code>: The model card is approved.</p> </li> <li> <p> <code>Archived</code>: The model card is archived. No more updates should be made to the model card, but it can still be exported.</p> </li> </ul>
+   * The approval status of the model card version within your organization. Different organizations might have different criteria for model
+   * card review and approval.
+   *
+   * - `Draft`: The model card is a work in progress.
+   * - `PendingReview`: The model card is pending review.
+   * - `Approved`: The model card is approved.
+   * - `Archived`: The model card is archived. No more updates should be made to the model card, but it can still be exported.
+   *
    * @public
    */
   ModelCardStatus: ModelCardStatus | undefined;
 
   /**
-   * <p>A version of the model card.</p>
+   * A version of the model card.
+   *
    * @public
    */
   ModelCardVersion: number | undefined;
 
   /**
-   * <p>The date and time that the model card version was created.</p>
+   * The date and time that the model card version was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The time date and time that the model card version was last modified.</p>
+   * The time date and time that the model card version was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
@@ -7436,13 +8819,16 @@ export interface ModelCardVersionSummary {
  */
 export interface ListModelCardVersionsResponse {
   /**
-   * <p>The summaries of the listed versions of the model card.</p>
+   * The summaries of the listed versions of the model card.
+   *
    * @public
    */
   ModelCardVersionSummaryList: ModelCardVersionSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of model card versions, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of model card versions, use it in the subsequent
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7453,49 +8839,57 @@ export interface ListModelCardVersionsResponse {
  */
 export interface ListModelExplainabilityJobDefinitionsRequest {
   /**
-   * <p>Name of the endpoint to monitor for model explainability.</p>
+   * Name of the endpoint to monitor for model explainability.
+   *
    * @public
    */
   EndpointName?: string | undefined;
 
   /**
-   * <p>Whether to sort results by the <code>Name</code> or <code>CreationTime</code> field. The default is <code>CreationTime</code>.</p>
+   * Whether to sort results by the `Name` or `CreationTime` field. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: MonitoringJobDefinitionSortKey | undefined;
 
   /**
-   * <p>Whether to sort the results in <code>Ascending</code> or <code>Descending</code> order. The default is <code>Descending</code>.</p>
+   * Whether to sort the results in `Ascending` or `Descending` order. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.</p>
+   * The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of jobs to return in the response. The default value is 10.</p>
+   * The maximum number of jobs to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Filter for model explainability jobs whose name contains a specified string.</p>
+   * Filter for model explainability jobs whose name contains a specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only model explainability jobs created before a specified time.</p>
+   * A filter that returns only model explainability jobs created before a specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only model explainability jobs created after a specified time.</p>
+   * A filter that returns only model explainability jobs created after a specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
@@ -7506,43 +8900,51 @@ export interface ListModelExplainabilityJobDefinitionsRequest {
  */
 export interface ListModelExplainabilityJobDefinitionsResponse {
   /**
-   * <p>A JSON array in which each element is a summary for a explainability bias jobs.</p>
+   * A JSON array in which each element is a summary for a explainability bias jobs.
+   *
    * @public
    */
   JobDefinitionSummaries: MonitoringJobDefinitionSummary[] | undefined;
 
   /**
-   * <p>The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.</p>
+   * The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Part of the search expression. You can specify the name and value (domain, task, framework, framework version, task, and model).</p>
+ * Part of the search expression. You can specify the name and value (domain, task, framework, framework version, task, and model).
+ *
  * @public
  */
 export interface ModelMetadataFilter {
   /**
-   * <p>The name of the of the model to filter by.</p>
+   * The name of the of the model to filter by.
+   *
    * @public
    */
   Name: ModelMetadataFilterType | undefined;
 
   /**
-   * <p>The value to filter the model metadata.</p>
+   * The value to filter the model metadata.
+   *
    * @public
    */
   Value: string | undefined;
 }
 
 /**
- * <p>One or more filters that searches for the specified resource or resources in a search. All resource objects that satisfy the expression's condition are included in the search results</p>
+ * One or more filters that searches for the specified resource or resources in a search. All resource objects that satisfy the
+ * expression's condition are included in the search results
+ *
  * @public
  */
 export interface ModelMetadataSearchExpression {
   /**
-   * <p>A list of filter objects.</p>
+   * A list of filter objects.
+   *
    * @public
    */
   Filters?: ModelMetadataFilter[] | undefined;
@@ -7553,55 +8955,67 @@ export interface ModelMetadataSearchExpression {
  */
 export interface ListModelMetadataRequest {
   /**
-   * <p>One or more filters that searches for the specified resource or resources in a search. All resource objects that satisfy the expression's condition are included in the search results. Specify the Framework, FrameworkVersion, Domain or Task to filter supported. Filter names and values are case-sensitive.</p>
+   * One or more filters that searches for the specified resource or resources in a search. All resource objects that satisfy the
+   * expression's condition are included in the search results. Specify the Framework, FrameworkVersion, Domain or Task to filter supported.
+   * Filter names and values are case-sensitive.
+   *
    * @public
    */
   SearchExpression?: ModelMetadataSearchExpression | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListModelMetadataResponse</code> request was truncated, the response includes a NextToken. To retrieve the next set of model metadata, use the token in the next request.</p>
+   * If the response to a previous `ListModelMetadataResponse` request was truncated, the response includes a NextToken. To retrieve the
+   * next set of model metadata, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of models to return in the response.</p>
+   * The maximum number of models to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>A summary of the model metadata.</p>
+ * A summary of the model metadata.
+ *
  * @public
  */
 export interface ModelMetadataSummary {
   /**
-   * <p>The machine learning domain of the model.</p>
+   * The machine learning domain of the model.
+   *
    * @public
    */
   Domain: string | undefined;
 
   /**
-   * <p>The machine learning framework of the model.</p>
+   * The machine learning framework of the model.
+   *
    * @public
    */
   Framework: string | undefined;
 
   /**
-   * <p>The machine learning task of the model.</p>
+   * The machine learning task of the model.
+   *
    * @public
    */
   Task: string | undefined;
 
   /**
-   * <p>The name of the model.</p>
+   * The name of the model.
+   *
    * @public
    */
   Model: string | undefined;
 
   /**
-   * <p>The framework version of the model.</p>
+   * The framework version of the model.
+   *
    * @public
    */
   FrameworkVersion: string | undefined;
@@ -7612,13 +9026,15 @@ export interface ModelMetadataSummary {
  */
 export interface ListModelMetadataResponse {
   /**
-   * <p>A structure that holds model metadata.</p>
+   * A structure that holds model metadata.
+   *
    * @public
    */
   ModelMetadataSummaries: ModelMetadataSummary[] | undefined;
 
   /**
-   * <p>A token for getting the next set of recommendations, if there are any.</p>
+   * A token for getting the next set of recommendations, if there are any.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7629,79 +9045,93 @@ export interface ListModelMetadataResponse {
  */
 export interface ListModelMonitorConfigsRequest {
   /**
-   * <p>The type of the target whose model monitor configurations you want to list.</p>
+   * The type of the target whose model monitor configurations you want to list.
+   *
    * @public
    */
   TargetType: ModelMonitorTargetType | undefined;
 
   /**
-   * <p>The name of the target whose model monitor configurations you want to list: the endpoint name or the Amazon Bedrock model ID, depending on <code>TargetType</code>.</p>
+   * The name of the target whose model monitor configurations you want to list: the endpoint name or the Amazon Bedrock model ID, depending
+   * on `TargetType`.
+   *
    * @public
    */
   TargetName: string | undefined;
 
   /**
-   * <p>If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.</p>
+   * If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in the response.</p>
+   * The maximum number of results to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>A monitored target: one SageMaker AI endpoint or Amazon Bedrock model.</p>
+ * A monitored target: one SageMaker AI endpoint or Amazon Bedrock model.
+ *
  * @public
  */
 export interface ModelMonitorTarget {
   /**
-   * <p>The type of the target.</p>
+   * The type of the target.
+   *
    * @public
    */
   TargetType: ModelMonitorTargetType | undefined;
 
   /**
-   * <p>The name of the target: the endpoint name or the Amazon Bedrock model ID, depending on <code>TargetType</code>.</p>
+   * The name of the target: the endpoint name or the Amazon Bedrock model ID, depending on `TargetType`.
+   *
    * @public
    */
   TargetName: string | undefined;
 }
 
 /**
- * <p>Summary information about a model monitor configuration.</p>
+ * Summary information about a model monitor configuration.
+ *
  * @public
  */
 export interface ModelMonitorConfigSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>
+   * The Amazon Resource Name (ARN) of the model monitor configuration.
+   *
    * @public
    */
   ModelMonitorConfigArn: string | undefined;
 
   /**
-   * <p>The name of the model monitor configuration.</p>
+   * The name of the model monitor configuration.
+   *
    * @public
    */
   ModelMonitorConfigName: string | undefined;
 
   /**
-   * <p>The status of the model monitor configuration.</p>
+   * The status of the model monitor configuration.
+   *
    * @public
    */
   Status: ModelMonitorConfigStatus | undefined;
 
   /**
-   * <p>The target that the model monitor configuration is attached to.</p>
+   * The target that the model monitor configuration is attached to.
+   *
    * @public
    */
   Target: ModelMonitorTarget | undefined;
 
   /**
-   * <p>The date and time that the model monitor configuration was created.</p>
+   * The date and time that the model monitor configuration was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
@@ -7712,13 +9142,15 @@ export interface ModelMonitorConfigSummary {
  */
 export interface ListModelMonitorConfigsResponse {
   /**
-   * <p>A list of summaries of the model monitor configurations.</p>
+   * A list of summaries of the model monitor configurations.
+   *
    * @public
    */
   ModelMonitorConfigSummaries: ModelMonitorConfigSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker AI returns this token. To get the next set of results, use it in your next request.</p>
+   * If the response is truncated, SageMaker AI returns this token. To get the next set of results, use it in your next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7729,79 +9161,95 @@ export interface ListModelMonitorConfigsResponse {
  */
 export interface ListModelMonitorExecutionsRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
+   * The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:
+   *
+   * - The name of the model monitor configuration.
+   * - The Amazon Resource Name (ARN) of the model monitor configuration.
+   *
    * @public
    */
   ModelMonitorConfigNameOrArn: string | undefined;
 
   /**
-   * <p>A filter that returns only executions with the specified status.</p>
+   * A filter that returns only executions with the specified status.
+   *
    * @public
    */
   StatusEquals?: ModelMonitorExecutionStatus | undefined;
 
   /**
-   * <p>A filter that returns only executions that were scheduled to run after the specified time.</p>
+   * A filter that returns only executions that were scheduled to run after the specified time.
+   *
    * @public
    */
   ScheduledAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only executions that were scheduled to run before the specified time.</p>
+   * A filter that returns only executions that were scheduled to run before the specified time.
+   *
    * @public
    */
   ScheduledBefore?: Date | undefined;
 
   /**
-   * <p>If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.</p>
+   * If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in the response.</p>
+   * The maximum number of results to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Summary information about an execution of a model monitor configuration.</p>
+ * Summary information about an execution of a model monitor configuration.
+ *
  * @public
  */
 export interface ModelMonitorExecutionSummary {
   /**
-   * <p>The date and time that the execution was scheduled to run.</p>
+   * The date and time that the execution was scheduled to run.
+   *
    * @public
    */
   ScheduledAt: Date | undefined;
 
   /**
-   * <p>The status of the execution.</p>
+   * The status of the execution.
+   *
    * @public
    */
   Status: ModelMonitorExecutionStatus | undefined;
 
   /**
-   * <p>The date and time that the execution started.</p>
+   * The date and time that the execution started.
+   *
    * @public
    */
   StartedAt?: Date | undefined;
 
   /**
-   * <p>The date and time that the execution ended.</p>
+   * The date and time that the execution ended.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The number of traces that the execution sampled.</p>
+   * The number of traces that the execution sampled.
+   *
    * @public
    */
   TracesSampled?: number | undefined;
 
   /**
-   * <p>The reason that the execution produced no scored result. This field is absent when the execution produced a scored result.</p>
+   * The reason that the execution produced no scored result. This field is absent when the execution produced a scored result.
+   *
    * @public
    */
   ReasonCode?: ModelMonitorExecutionReasonCode | undefined;
@@ -7812,13 +9260,15 @@ export interface ModelMonitorExecutionSummary {
  */
 export interface ListModelMonitorExecutionsResponse {
   /**
-   * <p>A list of summaries of the executions.</p>
+   * A list of summaries of the executions.
+   *
    * @public
    */
   ModelMonitorExecutionSummaries: ModelMonitorExecutionSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker AI returns this token. To get the next set of results, use it in your next request.</p>
+   * If the response is truncated, SageMaker AI returns this token. To get the next set of results, use it in your next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7829,91 +9279,109 @@ export interface ListModelMonitorExecutionsResponse {
  */
 export interface ListModelPackageGroupsInput {
   /**
-   * <p>A filter that returns only model groups created after the specified time.</p>
+   * A filter that returns only model groups created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only model groups created before the specified time.</p>
+   * A filter that returns only model groups created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of results to return in the response.</p>
+   * The maximum number of results to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A string in the model group name. This filter returns only model groups whose name contains the specified string.</p>
+   * A string in the model group name. This filter returns only model groups whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListModelPackageGroups</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of model groups, use the token in the next request.</p>
+   * If the result of the previous `ListModelPackageGroups` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of model groups, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * The field to sort results by. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: ModelPackageGroupSortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
+   * The sort order for results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>A filter that returns either model groups shared with you or model groups in your own account. When the value is <code>CrossAccount</code>, the results show the resources made discoverable to you from other accounts. When the value is <code>SameAccount</code> or <code>null</code>, the results show resources from your account. The default is <code>SameAccount</code>.</p>
+   * A filter that returns either model groups shared with you or model groups in your own account. When the value is `CrossAccount`, the
+   * results show the resources made discoverable to you from other accounts. When the value is `SameAccount` or `null`, the results show
+   * resources from your account. The default is `SameAccount`.
+   *
    * @public
    */
   CrossAccountFilterOption?: CrossAccountFilterOption | undefined;
 }
 
 /**
- * <p>Summary information about a model group.</p>
+ * Summary information about a model group.
+ *
  * @public
  */
 export interface ModelPackageGroupSummary {
   /**
-   * <p>The name of the model group.</p>
+   * The name of the model group.
+   *
    * @public
    */
   ModelPackageGroupName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the model group.</p>
+   * The Amazon Resource Name (ARN) of the model group.
+   *
    * @public
    */
   ModelPackageGroupArn: string | undefined;
 
   /**
-   * <p>A description of the model group.</p>
+   * A description of the model group.
+   *
    * @public
    */
   ModelPackageGroupDescription?: string | undefined;
 
   /**
-   * <p>The time that the model group was created.</p>
+   * The time that the model group was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The status of the model group.</p>
+   * The status of the model group.
+   *
    * @public
    */
   ModelPackageGroupStatus: ModelPackageGroupStatus | undefined;
 
   /**
-   * <p>The managed configuration of the model package group.</p>
+   * The managed configuration of the model package group.
+   *
    * @public
    */
   ManagedConfiguration?: ManagedConfiguration | undefined;
@@ -7924,13 +9392,15 @@ export interface ModelPackageGroupSummary {
  */
 export interface ListModelPackageGroupsOutput {
   /**
-   * <p>A list of summaries of the model groups in your Amazon Web Services account.</p>
+   * A list of summaries of the model groups in your Amazon Web Services account.
+   *
    * @public
    */
   ModelPackageGroupSummaryList: ModelPackageGroupSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of model groups, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of model groups, use it in the subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7941,127 +9411,157 @@ export interface ListModelPackageGroupsOutput {
  */
 export interface ListModelPackagesInput {
   /**
-   * <p>A filter that returns only model packages created after the specified time (timestamp).</p>
+   * A filter that returns only model packages created after the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only model packages created before the specified time (timestamp).</p>
+   * A filter that returns only model packages created before the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of model packages to return in the response.</p>
+   * The maximum number of model packages to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A string in the model package name. This filter returns only model packages whose name contains the specified string.</p>
+   * A string in the model package name. This filter returns only model packages whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only the model packages with the specified approval status.</p>
+   * A filter that returns only the model packages with the specified approval status.
+   *
    * @public
    */
   ModelApprovalStatus?: ModelApprovalStatus | undefined;
 
   /**
-   * <p>A filter that returns only model versions that belong to the specified model group.</p>
+   * A filter that returns only model versions that belong to the specified model group.
+   *
    * @public
    */
   ModelPackageGroupName?: string | undefined;
 
   /**
-   * <p>A filter that returns only the model packages of the specified type. This can be one of the following values.</p> <ul> <li> <p> <code>UNVERSIONED</code> - List only unversioined models. This is the default value if no <code>ModelPackageType</code> is specified.</p> </li> <li> <p> <code>VERSIONED</code> - List only versioned models.</p> </li> <li> <p> <code>BOTH</code> - List both versioned and unversioned models.</p> </li> </ul>
+   * A filter that returns only the model packages of the specified type. This can be one of the following values.
+   *
+   * - `UNVERSIONED` - List only unversioined models. This is the default value if no `ModelPackageType` is specified.
+   * - `VERSIONED` - List only versioned models.
+   * - `BOTH` - List both versioned and unversioned models.
+   *
    * @public
    */
   ModelPackageType?: ModelPackageType | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListModelPackages</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of model packages, use the token in the next request.</p>
+   * If the response to a previous `ListModelPackages` request was truncated, the response includes a `NextToken`. To retrieve the next set
+   * of model packages, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The parameter by which to sort the results. The default is <code>CreationTime</code>.</p>
+   * The parameter by which to sort the results. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: ModelPackageSortBy | undefined;
 
   /**
-   * <p>The sort order for the results. The default is <code>Ascending</code>.</p>
+   * The sort order for the results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 }
 
 /**
- * <p>Provides summary information about a model package.</p>
+ * Provides summary information about a model package.
+ *
  * @public
  */
 export interface ModelPackageSummary {
   /**
-   * <p>The name of the model package.</p>
+   * The name of the model package.
+   *
    * @public
    */
   ModelPackageName?: string | undefined;
 
   /**
-   * <p>If the model package is a versioned model, the model group that the versioned model belongs to.</p>
+   * If the model package is a versioned model, the model group that the versioned model belongs to.
+   *
    * @public
    */
   ModelPackageGroupName?: string | undefined;
 
   /**
-   * <p>If the model package is a versioned model, the version of the model.</p>
+   * If the model package is a versioned model, the version of the model.
+   *
    * @public
    */
   ModelPackageVersion?: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the model package.</p>
+   * The Amazon Resource Name (ARN) of the model package.
+   *
    * @public
    */
   ModelPackageArn: string | undefined;
 
   /**
-   * <p>A brief description of the model package.</p>
+   * A brief description of the model package.
+   *
    * @public
    */
   ModelPackageDescription?: string | undefined;
 
   /**
-   * <p>A timestamp that shows when the model package was created.</p>
+   * A timestamp that shows when the model package was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The overall status of the model package.</p>
+   * The overall status of the model package.
+   *
    * @public
    */
   ModelPackageStatus: ModelPackageStatus | undefined;
 
   /**
-   * <p>The approval status of the model. This can be one of the following values.</p> <ul> <li> <p> <code>APPROVED</code> - The model is approved</p> </li> <li> <p> <code>REJECTED</code> - The model is rejected.</p> </li> <li> <p> <code>PENDING_MANUAL_APPROVAL</code> - The model is waiting for manual approval.</p> </li> </ul>
+   * The approval status of the model. This can be one of the following values.
+   *
+   * - `APPROVED` - The model is approved
+   * - `REJECTED` - The model is rejected.
+   * - `PENDING_MANUAL_APPROVAL` - The model is waiting for manual approval.
+   *
    * @public
    */
   ModelApprovalStatus?: ModelApprovalStatus | undefined;
 
   /**
-   * <p> A structure describing the current state of the model in its life cycle. </p>
+   * A structure describing the current state of the model in its life cycle.
+   *
    * @public
    */
   ModelLifeCycle?: ModelLifeCycle | undefined;
 
   /**
-   * <p> The package registration type of the model package summary. </p>
+   * The package registration type of the model package summary.
+   *
    * @public
    */
   ModelPackageRegistrationType?: ModelPackageRegistrationType | undefined;
@@ -8072,13 +9572,16 @@ export interface ModelPackageSummary {
  */
 export interface ListModelPackagesOutput {
   /**
-   * <p>An array of <code>ModelPackageSummary</code> objects, each of which lists a model package.</p>
+   * An array of `ModelPackageSummary` objects, each of which lists a model package.
+   *
    * @public
    */
   ModelPackageSummaryList: ModelPackageSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of model packages, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of model packages, use it in the subsequent
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8089,49 +9592,59 @@ export interface ListModelPackagesOutput {
  */
 export interface ListModelQualityJobDefinitionsRequest {
   /**
-   * <p>A filter that returns only model quality monitoring job definitions that are associated with the specified endpoint.</p>
+   * A filter that returns only model quality monitoring job definitions that are associated with the specified endpoint.
+   *
    * @public
    */
   EndpointName?: string | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * The field to sort results by. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: MonitoringJobDefinitionSortKey | undefined;
 
   /**
-   * <p>Whether to sort the results in <code>Ascending</code> or <code>Descending</code> order. The default is <code>Descending</code>.</p>
+   * Whether to sort the results in `Ascending` or `Descending` order. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListModelQualityJobDefinitions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of model quality monitoring job definitions, use the token in the next request.</p>
+   * If the result of the previous `ListModelQualityJobDefinitions` request was truncated, the response includes a `NextToken`. To retrieve
+   * the next set of model quality monitoring job definitions, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a call to <code>ListModelQualityJobDefinitions</code>.</p>
+   * The maximum number of results to return in a call to `ListModelQualityJobDefinitions`.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A string in the transform job name. This filter returns only model quality monitoring job definitions whose name contains the specified string.</p>
+   * A string in the transform job name. This filter returns only model quality monitoring job definitions whose name contains the specified
+   * string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only model quality monitoring job definitions created before the specified time.</p>
+   * A filter that returns only model quality monitoring job definitions created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only model quality monitoring job definitions created after the specified time.</p>
+   * A filter that returns only model quality monitoring job definitions created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
@@ -8142,13 +9655,16 @@ export interface ListModelQualityJobDefinitionsRequest {
  */
 export interface ListModelQualityJobDefinitionsResponse {
   /**
-   * <p>A list of summaries of model quality monitoring job definitions.</p>
+   * A list of summaries of model quality monitoring job definitions.
+   *
    * @public
    */
   JobDefinitionSummaries: MonitoringJobDefinitionSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, Amazon SageMaker AI returns this token. To retrieve the next set of model quality monitoring job definitions, use it in the next request.</p>
+   * If the response is truncated, Amazon SageMaker AI returns this token. To retrieve the next set of model quality monitoring job
+   * definitions, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8159,67 +9675,79 @@ export interface ListModelQualityJobDefinitionsResponse {
  */
 export interface ListModelsInput {
   /**
-   * <p>Sorts the list of results. The default is <code>CreationTime</code>.</p>
+   * Sorts the list of results. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: ModelSortKey | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Descending</code>.</p>
+   * The sort order for results. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: OrderKey | undefined;
 
   /**
-   * <p>If the response to a previous <code>ListModels</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of models, use the token in the next request.</p>
+   * If the response to a previous `ListModels` request was truncated, the response includes a `NextToken`. To retrieve the next set of
+   * models, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of models to return in the response.</p>
+   * The maximum number of models to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A string in the model name. This filter returns only models whose name contains the specified string.</p>
+   * A string in the model name. This filter returns only models whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only models created before the specified time (timestamp).</p>
+   * A filter that returns only models created before the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only models with a creation time greater than or equal to the specified time (timestamp).</p>
+   * A filter that returns only models with a creation time greater than or equal to the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 }
 
 /**
- * <p>Provides summary information about a model.</p>
+ * Provides summary information about a model.
+ *
  * @public
  */
 export interface ModelSummary {
   /**
-   * <p>The name of the model that you want a summary for.</p>
+   * The name of the model that you want a summary for.
+   *
    * @public
    */
   ModelName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the model.</p>
+   * The Amazon Resource Name (ARN) of the model.
+   *
    * @public
    */
   ModelArn: string | undefined;
 
   /**
-   * <p>A timestamp that indicates when the model was created.</p>
+   * A timestamp that indicates when the model was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
@@ -8230,13 +9758,15 @@ export interface ModelSummary {
  */
 export interface ListModelsOutput {
   /**
-   * <p>An array of <code>ModelSummary</code> objects, each of which lists a model.</p>
+   * An array of `ModelSummary` objects, each of which lists a model.
+   *
    * @public
    */
   Models: ModelSummary[] | undefined;
 
   /**
-   * <p> If the response is truncated, SageMaker returns this token. To retrieve the next set of models, use it in the subsequent request. </p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of models, use it in the subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8247,85 +9777,101 @@ export interface ListModelsOutput {
  */
 export interface ListMonitoringAlertHistoryRequest {
   /**
-   * <p>The name of a monitoring schedule.</p>
+   * The name of a monitoring schedule.
+   *
    * @public
    */
   MonitoringScheduleName?: string | undefined;
 
   /**
-   * <p>The name of a monitoring alert.</p>
+   * The name of a monitoring alert.
+   *
    * @public
    */
   MonitoringAlertName?: string | undefined;
 
   /**
-   * <p>The field used to sort results. The default is <code>CreationTime</code>.</p>
+   * The field used to sort results. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: MonitoringAlertHistorySortKey | undefined;
 
   /**
-   * <p>The sort order, whether <code>Ascending</code> or <code>Descending</code>, of the alert history. The default is <code>Descending</code>.</p>
+   * The sort order, whether `Ascending` or `Descending`, of the alert history. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListMonitoringAlertHistory</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of alerts in the history, use the token in the next request.</p>
+   * If the result of the previous `ListMonitoringAlertHistory` request was truncated, the response includes a `NextToken`. To retrieve the
+   * next set of alerts in the history, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to display. The default is 100.</p>
+   * The maximum number of results to display. The default is 100.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A filter that returns only alerts created on or before the specified time.</p>
+   * A filter that returns only alerts created on or before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only alerts created on or after the specified time.</p>
+   * A filter that returns only alerts created on or after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that retrieves only alerts with a specific status.</p>
+   * A filter that retrieves only alerts with a specific status.
+   *
    * @public
    */
   StatusEquals?: MonitoringAlertStatus | undefined;
 }
 
 /**
- * <p>Provides summary information of an alert's history.</p>
+ * Provides summary information of an alert's history.
+ *
  * @public
  */
 export interface MonitoringAlertHistorySummary {
   /**
-   * <p>The name of a monitoring schedule.</p>
+   * The name of a monitoring schedule.
+   *
    * @public
    */
   MonitoringScheduleName: string | undefined;
 
   /**
-   * <p>The name of a monitoring alert.</p>
+   * The name of a monitoring alert.
+   *
    * @public
    */
   MonitoringAlertName: string | undefined;
 
   /**
-   * <p>A timestamp that indicates when the first alert transition occurred in an alert history. An alert transition can be from status <code>InAlert</code> to <code>OK</code>, or from <code>OK</code> to <code>InAlert</code>.</p>
+   * A timestamp that indicates when the first alert transition occurred in an alert history. An alert transition can be from status
+   * `InAlert` to `OK`, or from `OK` to `InAlert`.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The current alert status of an alert.</p>
+   * The current alert status of an alert.
+   *
    * @public
    */
   AlertStatus: MonitoringAlertStatus | undefined;
@@ -8336,13 +9882,15 @@ export interface MonitoringAlertHistorySummary {
  */
 export interface ListMonitoringAlertHistoryResponse {
   /**
-   * <p>An alert history for a model monitoring schedule.</p>
+   * An alert history for a model monitoring schedule.
+   *
    * @public
    */
   MonitoringAlertHistory?: MonitoringAlertHistorySummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of alerts, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of alerts, use it in the subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8353,91 +9901,107 @@ export interface ListMonitoringAlertHistoryResponse {
  */
 export interface ListMonitoringAlertsRequest {
   /**
-   * <p>The name of a monitoring schedule.</p>
+   * The name of a monitoring schedule.
+   *
    * @public
    */
   MonitoringScheduleName: string | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListMonitoringAlerts</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of alerts in the history, use the token in the next request.</p>
+   * If the result of the previous `ListMonitoringAlerts` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of alerts in the history, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to display. The default is 100.</p>
+   * The maximum number of results to display. The default is 100.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>An alert action taken to light up an icon on the Amazon SageMaker Model Dashboard when an alert goes into <code>InAlert</code> status.</p>
+ * An alert action taken to light up an icon on the Amazon SageMaker Model Dashboard when an alert goes into `InAlert` status.
+ *
  * @public
  */
 export interface ModelDashboardIndicatorAction {
   /**
-   * <p>Indicates whether the alert action is turned on.</p>
+   * Indicates whether the alert action is turned on.
+   *
    * @public
    */
   Enabled?: boolean | undefined;
 }
 
 /**
- * <p>A list of alert actions taken in response to an alert going into <code>InAlert</code> status.</p>
+ * A list of alert actions taken in response to an alert going into `InAlert` status.
+ *
  * @public
  */
 export interface MonitoringAlertActions {
   /**
-   * <p>An alert action taken to light up an icon on the Model Dashboard when an alert goes into <code>InAlert</code> status.</p>
+   * An alert action taken to light up an icon on the Model Dashboard when an alert goes into `InAlert` status.
+   *
    * @public
    */
   ModelDashboardIndicator?: ModelDashboardIndicatorAction | undefined;
 }
 
 /**
- * <p>Provides summary information about a monitor alert.</p>
+ * Provides summary information about a monitor alert.
+ *
  * @public
  */
 export interface MonitoringAlertSummary {
   /**
-   * <p>The name of a monitoring alert.</p>
+   * The name of a monitoring alert.
+   *
    * @public
    */
   MonitoringAlertName: string | undefined;
 
   /**
-   * <p>A timestamp that indicates when a monitor alert was created.</p>
+   * A timestamp that indicates when a monitor alert was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>A timestamp that indicates when a monitor alert was last updated.</p>
+   * A timestamp that indicates when a monitor alert was last updated.
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 
   /**
-   * <p>The current status of an alert.</p>
+   * The current status of an alert.
+   *
    * @public
    */
   AlertStatus: MonitoringAlertStatus | undefined;
 
   /**
-   * <p>Within <code>EvaluationPeriod</code>, how many execution failures will raise an alert.</p>
+   * Within `EvaluationPeriod`, how many execution failures will raise an alert.
+   *
    * @public
    */
   DatapointsToAlert: number | undefined;
 
   /**
-   * <p>The number of most recent monitoring executions to consider when evaluating alert status.</p>
+   * The number of most recent monitoring executions to consider when evaluating alert status.
+   *
    * @public
    */
   EvaluationPeriod: number | undefined;
 
   /**
-   * <p>A list of alert actions taken in response to an alert going into <code>InAlert</code> status.</p>
+   * A list of alert actions taken in response to an alert going into `InAlert` status.
+   *
    * @public
    */
   Actions: MonitoringAlertActions | undefined;
@@ -8448,13 +10012,15 @@ export interface MonitoringAlertSummary {
  */
 export interface ListMonitoringAlertsResponse {
   /**
-   * <p>A JSON array where each element is a summary for a monitoring alert.</p>
+   * A JSON array where each element is a summary for a monitoring alert.
+   *
    * @public
    */
   MonitoringAlertSummaries?: MonitoringAlertSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of alerts, use it in the subsequent request.</p>
+   * If the response is truncated, SageMaker returns this token. To retrieve the next set of alerts, use it in the subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8465,91 +10031,106 @@ export interface ListMonitoringAlertsResponse {
  */
 export interface ListMonitoringExecutionsRequest {
   /**
-   * <p>Name of a specific schedule to fetch jobs for.</p>
+   * Name of a specific schedule to fetch jobs for.
+   *
    * @public
    */
   MonitoringScheduleName?: string | undefined;
 
   /**
-   * <p>Name of a specific endpoint to fetch jobs for.</p>
+   * Name of a specific endpoint to fetch jobs for.
+   *
    * @public
    */
   EndpointName?: string | undefined;
 
   /**
-   * <p>Whether to sort the results by the <code>Status</code>, <code>CreationTime</code>, or <code>ScheduledTime</code> field. The default is <code>CreationTime</code>.</p>
+   * Whether to sort the results by the `Status`, `CreationTime`, or `ScheduledTime` field. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: MonitoringExecutionSortKey | undefined;
 
   /**
-   * <p>Whether to sort the results in <code>Ascending</code> or <code>Descending</code> order. The default is <code>Descending</code>.</p>
+   * Whether to sort the results in `Ascending` or `Descending` order. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.</p>
+   * The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of jobs to return in the response. The default value is 10.</p>
+   * The maximum number of jobs to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Filter for jobs scheduled before a specified time.</p>
+   * Filter for jobs scheduled before a specified time.
+   *
    * @public
    */
   ScheduledTimeBefore?: Date | undefined;
 
   /**
-   * <p>Filter for jobs scheduled after a specified time.</p>
+   * Filter for jobs scheduled after a specified time.
+   *
    * @public
    */
   ScheduledTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs created before a specified time.</p>
+   * A filter that returns only jobs created before a specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs created after a specified time.</p>
+   * A filter that returns only jobs created after a specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs modified after a specified time.</p>
+   * A filter that returns only jobs modified after a specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only jobs modified before a specified time.</p>
+   * A filter that returns only jobs modified before a specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that retrieves only jobs with a specific status.</p>
+   * A filter that retrieves only jobs with a specific status.
+   *
    * @public
    */
   StatusEquals?: ExecutionStatus | undefined;
 
   /**
-   * <p>Gets a list of the monitoring job runs of the specified monitoring job definitions.</p>
+   * Gets a list of the monitoring job runs of the specified monitoring job definitions.
+   *
    * @public
    */
   MonitoringJobDefinitionName?: string | undefined;
 
   /**
-   * <p>A filter that returns only the monitoring job runs of the specified monitoring type.</p>
+   * A filter that returns only the monitoring job runs of the specified monitoring type.
+   *
    * @public
    */
   MonitoringTypeEquals?: MonitoringType | undefined;
@@ -8560,13 +10141,15 @@ export interface ListMonitoringExecutionsRequest {
  */
 export interface ListMonitoringExecutionsResponse {
   /**
-   * <p>A JSON array in which each element is a summary for a monitoring execution.</p>
+   * A JSON array in which each element is a summary for a monitoring execution.
+   *
    * @public
    */
   MonitoringExecutionSummaries: MonitoringExecutionSummary[] | undefined;
 
   /**
-   * <p>The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.</p>
+   * The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8577,133 +10160,155 @@ export interface ListMonitoringExecutionsResponse {
  */
 export interface ListMonitoringSchedulesRequest {
   /**
-   * <p>Name of a specific endpoint to fetch schedules for.</p>
+   * Name of a specific endpoint to fetch schedules for.
+   *
    * @public
    */
   EndpointName?: string | undefined;
 
   /**
-   * <p>Whether to sort the results by the <code>Status</code>, <code>CreationTime</code>, or <code>ScheduledTime</code> field. The default is <code>CreationTime</code>.</p>
+   * Whether to sort the results by the `Status`, `CreationTime`, or `ScheduledTime` field. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: MonitoringScheduleSortKey | undefined;
 
   /**
-   * <p>Whether to sort the results in <code>Ascending</code> or <code>Descending</code> order. The default is <code>Descending</code>.</p>
+   * Whether to sort the results in `Ascending` or `Descending` order. The default is `Descending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.</p>
+   * The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of jobs to return in the response. The default value is 10.</p>
+   * The maximum number of jobs to return in the response. The default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Filter for monitoring schedules whose name contains a specified string.</p>
+   * Filter for monitoring schedules whose name contains a specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only monitoring schedules created before a specified time.</p>
+   * A filter that returns only monitoring schedules created before a specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only monitoring schedules created after a specified time.</p>
+   * A filter that returns only monitoring schedules created after a specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only monitoring schedules modified before a specified time.</p>
+   * A filter that returns only monitoring schedules modified before a specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only monitoring schedules modified after a specified time.</p>
+   * A filter that returns only monitoring schedules modified after a specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only monitoring schedules modified before a specified time.</p>
+   * A filter that returns only monitoring schedules modified before a specified time.
+   *
    * @public
    */
   StatusEquals?: ScheduleStatus | undefined;
 
   /**
-   * <p>Gets a list of the monitoring schedules for the specified monitoring job definition.</p>
+   * Gets a list of the monitoring schedules for the specified monitoring job definition.
+   *
    * @public
    */
   MonitoringJobDefinitionName?: string | undefined;
 
   /**
-   * <p>A filter that returns only the monitoring schedules for the specified monitoring type.</p>
+   * A filter that returns only the monitoring schedules for the specified monitoring type.
+   *
    * @public
    */
   MonitoringTypeEquals?: MonitoringType | undefined;
 }
 
 /**
- * <p>Summarizes the monitoring schedule.</p>
+ * Summarizes the monitoring schedule.
+ *
  * @public
  */
 export interface MonitoringScheduleSummary {
   /**
-   * <p>The name of the monitoring schedule.</p>
+   * The name of the monitoring schedule.
+   *
    * @public
    */
   MonitoringScheduleName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the monitoring schedule.</p>
+   * The Amazon Resource Name (ARN) of the monitoring schedule.
+   *
    * @public
    */
   MonitoringScheduleArn: string | undefined;
 
   /**
-   * <p>The creation time of the monitoring schedule.</p>
+   * The creation time of the monitoring schedule.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The last time the monitoring schedule was modified.</p>
+   * The last time the monitoring schedule was modified.
+   *
    * @public
    */
   LastModifiedTime: Date | undefined;
 
   /**
-   * <p>The status of the monitoring schedule.</p>
+   * The status of the monitoring schedule.
+   *
    * @public
    */
   MonitoringScheduleStatus: ScheduleStatus | undefined;
 
   /**
-   * <p>The name of the endpoint using the monitoring schedule.</p>
+   * The name of the endpoint using the monitoring schedule.
+   *
    * @public
    */
   EndpointName?: string | undefined;
 
   /**
-   * <p>The name of the monitoring job definition that the schedule is for.</p>
+   * The name of the monitoring job definition that the schedule is for.
+   *
    * @public
    */
   MonitoringJobDefinitionName?: string | undefined;
 
   /**
-   * <p>The type of the monitoring job definition that the schedule is for.</p>
+   * The type of the monitoring job definition that the schedule is for.
+   *
    * @public
    */
   MonitoringType?: MonitoringType | undefined;
@@ -8714,13 +10319,15 @@ export interface MonitoringScheduleSummary {
  */
 export interface ListMonitoringSchedulesResponse {
   /**
-   * <p>A JSON array in which each element is a summary for a monitoring schedule.</p>
+   * A JSON array in which each element is a summary for a monitoring schedule.
+   *
    * @public
    */
   MonitoringScheduleSummaries: MonitoringScheduleSummary[] | undefined;
 
   /**
-   * <p>The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.</p>
+   * The token returned if the response is truncated. To retrieve the next set of job executions, use it in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8731,85 +10338,101 @@ export interface ListMonitoringSchedulesResponse {
  */
 export interface ListNotebookInstanceLifecycleConfigsInput {
   /**
-   * <p>If the result of a <code>ListNotebookInstanceLifecycleConfigs</code> request was truncated, the response includes a <code>NextToken</code>. To get the next set of lifecycle configurations, use the token in the next request.</p>
+   * If the result of a `ListNotebookInstanceLifecycleConfigs` request was truncated, the response includes a `NextToken`. To get the next
+   * set of lifecycle configurations, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of lifecycle configurations to return in the response.</p>
+   * The maximum number of lifecycle configurations to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Sorts the list of results. The default is <code>CreationTime</code>.</p>
+   * Sorts the list of results. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: NotebookInstanceLifecycleConfigSortKey | undefined;
 
   /**
-   * <p>The sort order for results.</p>
+   * The sort order for results.
+   *
    * @public
    */
   SortOrder?: NotebookInstanceLifecycleConfigSortOrder | undefined;
 
   /**
-   * <p>A string in the lifecycle configuration name. This filter returns only lifecycle configurations whose name contains the specified string.</p>
+   * A string in the lifecycle configuration name. This filter returns only lifecycle configurations whose name contains the specified
+   * string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only lifecycle configurations that were created before the specified time (timestamp).</p>
+   * A filter that returns only lifecycle configurations that were created before the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only lifecycle configurations that were created after the specified time (timestamp).</p>
+   * A filter that returns only lifecycle configurations that were created after the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only lifecycle configurations that were modified before the specified time (timestamp).</p>
+   * A filter that returns only lifecycle configurations that were modified before the specified time (timestamp).
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only lifecycle configurations that were modified after the specified time (timestamp).</p>
+   * A filter that returns only lifecycle configurations that were modified after the specified time (timestamp).
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 }
 
 /**
- * <p>Provides a summary of a notebook instance lifecycle configuration.</p>
+ * Provides a summary of a notebook instance lifecycle configuration.
+ *
  * @public
  */
 export interface NotebookInstanceLifecycleConfigSummary {
   /**
-   * <p>The name of the lifecycle configuration.</p>
+   * The name of the lifecycle configuration.
+   *
    * @public
    */
   NotebookInstanceLifecycleConfigName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the lifecycle configuration.</p>
+   * The Amazon Resource Name (ARN) of the lifecycle configuration.
+   *
    * @public
    */
   NotebookInstanceLifecycleConfigArn: string | undefined;
 
   /**
-   * <p>A timestamp that tells when the lifecycle configuration was created.</p>
+   * A timestamp that tells when the lifecycle configuration was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>A timestamp that tells when the lifecycle configuration was last modified.</p>
+   * A timestamp that tells when the lifecycle configuration was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
@@ -8820,13 +10443,16 @@ export interface NotebookInstanceLifecycleConfigSummary {
  */
 export interface ListNotebookInstanceLifecycleConfigsOutput {
   /**
-   * <p>If the response is truncated, SageMaker AI returns this token. To get the next set of lifecycle configurations, use it in the next request. </p>
+   * If the response is truncated, SageMaker AI returns this token. To get the next set of lifecycle configurations, use it in the next
+   * request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>An array of <code>NotebookInstanceLifecycleConfiguration</code> objects, each listing a lifecycle configuration.</p>
+   * An array of `NotebookInstanceLifecycleConfiguration` objects, each listing a lifecycle configuration.
+   *
    * @public
    */
   NotebookInstanceLifecycleConfigs?: NotebookInstanceLifecycleConfigSummary[] | undefined;
@@ -8837,145 +10463,186 @@ export interface ListNotebookInstanceLifecycleConfigsOutput {
  */
 export interface ListNotebookInstancesInput {
   /**
-   * <p> If the previous call to the <code>ListNotebookInstances</code> is truncated, the response includes a <code>NextToken</code>. You can use this token in your subsequent <code>ListNotebookInstances</code> request to fetch the next set of notebook instances. </p> <note> <p>You might specify a filter or a sort order in your request. When response is truncated, you must use the same values for the filer and sort order in the next request. </p> </note>
+   * If the previous call to the `ListNotebookInstances` is truncated, the response includes a `NextToken`. You can use this token in your
+   * subsequent `ListNotebookInstances` request to fetch the next set of notebook instances.
+   *
+   * > **Note:** You might specify a filter or a sort order in your request. When response is truncated, you must use the same values for
+   * > the filer and sort order in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of notebook instances to return.</p>
+   * The maximum number of notebook instances to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>Name</code>.</p>
+   * The field to sort results by. The default is `Name`.
+   *
    * @public
    */
   SortBy?: NotebookInstanceSortKey | undefined;
 
   /**
-   * <p>The sort order for results. </p>
+   * The sort order for results.
+   *
    * @public
    */
   SortOrder?: NotebookInstanceSortOrder | undefined;
 
   /**
-   * <p>A string in the notebook instances' name. This filter returns only notebook instances whose name contains the specified string.</p>
+   * A string in the notebook instances' name. This filter returns only notebook instances whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only notebook instances that were created before the specified time (timestamp). </p>
+   * A filter that returns only notebook instances that were created before the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only notebook instances that were created after the specified time (timestamp).</p>
+   * A filter that returns only notebook instances that were created after the specified time (timestamp).
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only notebook instances that were modified before the specified time (timestamp).</p>
+   * A filter that returns only notebook instances that were modified before the specified time (timestamp).
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only notebook instances that were modified after the specified time (timestamp).</p>
+   * A filter that returns only notebook instances that were modified after the specified time (timestamp).
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only notebook instances with the specified status.</p>
+   * A filter that returns only notebook instances with the specified status.
+   *
    * @public
    */
   StatusEquals?: NotebookInstanceStatus | undefined;
 
   /**
-   * <p>A string in the name of a notebook instances lifecycle configuration associated with this notebook instance. This filter returns only notebook instances associated with a lifecycle configuration with a name that contains the specified string.</p>
+   * A string in the name of a notebook instances lifecycle configuration associated with this notebook instance. This filter returns only
+   * notebook instances associated with a lifecycle configuration with a name that contains the specified string.
+   *
    * @public
    */
   NotebookInstanceLifecycleConfigNameContains?: string | undefined;
 
   /**
-   * <p>A string in the name or URL of a Git repository associated with this notebook instance. This filter returns only notebook instances associated with a git repository with a name that contains the specified string.</p>
+   * A string in the name or URL of a Git repository associated with this notebook instance. This filter returns only notebook instances
+   * associated with a git repository with a name that contains the specified string.
+   *
    * @public
    */
   DefaultCodeRepositoryContains?: string | undefined;
 
   /**
-   * <p>A filter that returns only notebook instances with associated with the specified git repository.</p>
+   * A filter that returns only notebook instances with associated with the specified git repository.
+   *
    * @public
    */
   AdditionalCodeRepositoryEquals?: string | undefined;
 }
 
 /**
- * <p>Provides summary information for an SageMaker AI notebook instance.</p>
+ * Provides summary information for an SageMaker AI notebook instance.
+ *
  * @public
  */
 export interface NotebookInstanceSummary {
   /**
-   * <p>The name of the notebook instance that you want a summary for.</p>
+   * The name of the notebook instance that you want a summary for.
+   *
    * @public
    */
   NotebookInstanceName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the notebook instance.</p>
+   * The Amazon Resource Name (ARN) of the notebook instance.
+   *
    * @public
    */
   NotebookInstanceArn: string | undefined;
 
   /**
-   * <p>The status of the notebook instance.</p>
+   * The status of the notebook instance.
+   *
    * @public
    */
   NotebookInstanceStatus?: NotebookInstanceStatus | undefined;
 
   /**
-   * <p>The URL that you use to connect to the Jupyter notebook running in your notebook instance. </p>
+   * The URL that you use to connect to the Jupyter notebook running in your notebook instance.
+   *
    * @public
    */
   Url?: string | undefined;
 
   /**
-   * <p>The type of ML compute instance that the notebook instance is running on.</p>
+   * The type of ML compute instance that the notebook instance is running on.
+   *
    * @public
    */
   InstanceType?: _InstanceType | undefined;
 
   /**
-   * <p>A timestamp that shows when the notebook instance was created.</p>
+   * A timestamp that shows when the notebook instance was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>A timestamp that shows when the notebook instance was last modified.</p>
+   * A timestamp that shows when the notebook instance was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>The name of a notebook instance lifecycle configuration associated with this notebook instance.</p> <p>For information about notebook instance lifestyle configurations, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/notebook-lifecycle-config.html">Step 2.1: (Optional) Customize a Notebook Instance</a>.</p>
+   * The name of a notebook instance lifecycle configuration associated with this notebook instance.
+   *
+   * For information about notebook instance lifestyle configurations, see [Step 2.1: (Optional) Customize a Notebook
+   * Instance](https://docs.aws.amazon.com/sagemaker/latest/dg/notebook-lifecycle-config.html).
+   *
    * @public
    */
   NotebookInstanceLifecycleConfigName?: string | undefined;
 
   /**
-   * <p>The Git repository associated with the notebook instance as its default code repository. This can be either the name of a Git repository stored as a resource in your account, or the URL of a Git repository in <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html">Amazon Web Services CodeCommit</a> or in any other Git repository. When you open a notebook instance, it opens in the directory that contains this repository. For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/nbi-git-repo.html">Associating Git Repositories with SageMaker AI Notebook Instances</a>.</p>
+   * The Git repository associated with the notebook instance as its default code repository. This can be either the name of a Git
+   * repository stored as a resource in your account, or the URL of a Git repository in [Amazon Web Services
+   * CodeCommit](https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html) or in any other Git repository. When you open a
+   * notebook instance, it opens in the directory that contains this repository. For more information, see [Associating Git Repositories
+   * with SageMaker AI Notebook Instances](https://docs.aws.amazon.com/sagemaker/latest/dg/nbi-git-repo.html).
+   *
    * @public
    */
   DefaultCodeRepository?: string | undefined;
 
   /**
-   * <p>An array of up to three Git repositories associated with the notebook instance. These can be either the names of Git repositories stored as resources in your account, or the URL of Git repositories in <a href="https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html">Amazon Web Services CodeCommit</a> or in any other Git repository. These repositories are cloned at the same level as the default repository of your notebook instance. For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/nbi-git-repo.html">Associating Git Repositories with SageMaker AI Notebook Instances</a>.</p>
+   * An array of up to three Git repositories associated with the notebook instance. These can be either the names of Git repositories
+   * stored as resources in your account, or the URL of Git repositories in [Amazon Web Services
+   * CodeCommit](https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html) or in any other Git repository. These repositories
+   * are cloned at the same level as the default repository of your notebook instance. For more information, see [Associating Git
+   * Repositories with SageMaker AI Notebook Instances](https://docs.aws.amazon.com/sagemaker/latest/dg/nbi-git-repo.html).
+   *
    * @public
    */
   AdditionalCodeRepositories?: string[] | undefined;
@@ -8986,13 +10653,16 @@ export interface NotebookInstanceSummary {
  */
 export interface ListNotebookInstancesOutput {
   /**
-   * <p>If the response to the previous <code>ListNotebookInstances</code> request was truncated, SageMaker AI returns this token. To retrieve the next set of notebook instances, use the token in the next request.</p>
+   * If the response to the previous `ListNotebookInstances` request was truncated, SageMaker AI returns this token. To retrieve the next
+   * set of notebook instances, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>An array of <code>NotebookInstanceSummary</code> objects, one for each notebook instance.</p>
+   * An array of `NotebookInstanceSummary` objects, one for each notebook instance.
+   *
    * @public
    */
   NotebookInstances?: NotebookInstanceSummary[] | undefined;
@@ -9003,133 +10673,157 @@ export interface ListNotebookInstancesOutput {
  */
 export interface ListOptimizationJobsRequest {
   /**
-   * <p>A token that you use to get the next set of results following a truncated response. If the response to the previous request was truncated, that response provides the value for this token.</p>
+   * A token that you use to get the next set of results following a truncated response. If the response to the previous request was
+   * truncated, that response provides the value for this token.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of optimization jobs to return in the response. The default is 50.</p>
+   * The maximum number of optimization jobs to return in the response. The default is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Filters the results to only those optimization jobs that were created after the specified time.</p>
+   * Filters the results to only those optimization jobs that were created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>Filters the results to only those optimization jobs that were created before the specified time.</p>
+   * Filters the results to only those optimization jobs that were created before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>Filters the results to only those optimization jobs that were updated after the specified time.</p>
+   * Filters the results to only those optimization jobs that were updated after the specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>Filters the results to only those optimization jobs that were updated before the specified time.</p>
+   * Filters the results to only those optimization jobs that were updated before the specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>Filters the results to only those optimization jobs that apply the specified optimization techniques. You can specify either <code>Quantization</code> or <code>Compilation</code>.</p>
+   * Filters the results to only those optimization jobs that apply the specified optimization techniques. You can specify either
+   * `Quantization` or `Compilation`.
+   *
    * @public
    */
   OptimizationContains?: string | undefined;
 
   /**
-   * <p>Filters the results to only those optimization jobs with a name that contains the specified string.</p>
+   * Filters the results to only those optimization jobs with a name that contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>Filters the results to only those optimization jobs with the specified status.</p>
+   * Filters the results to only those optimization jobs with the specified status.
+   *
    * @public
    */
   StatusEquals?: OptimizationJobStatus | undefined;
 
   /**
-   * <p>The field by which to sort the optimization jobs in the response. The default is <code>CreationTime</code> </p>
+   * The field by which to sort the optimization jobs in the response. The default is `CreationTime`
+   *
    * @public
    */
   SortBy?: ListOptimizationJobsSortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Ascending</code> </p>
+   * The sort order for results. The default is `Ascending`
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 }
 
 /**
- * <p>Summarizes an optimization job by providing some of its key properties.</p>
+ * Summarizes an optimization job by providing some of its key properties.
+ *
  * @public
  */
 export interface OptimizationJobSummary {
   /**
-   * <p>The name that you assigned to the optimization job.</p>
+   * The name that you assigned to the optimization job.
+   *
    * @public
    */
   OptimizationJobName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the optimization job.</p>
+   * The Amazon Resource Name (ARN) of the optimization job.
+   *
    * @public
    */
   OptimizationJobArn: string | undefined;
 
   /**
-   * <p>The time when you created the optimization job.</p>
+   * The time when you created the optimization job.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The current status of the optimization job.</p>
+   * The current status of the optimization job.
+   *
    * @public
    */
   OptimizationJobStatus: OptimizationJobStatus | undefined;
 
   /**
-   * <p>The time when the optimization job started.</p>
+   * The time when the optimization job started.
+   *
    * @public
    */
   OptimizationStartTime?: Date | undefined;
 
   /**
-   * <p>The time when the optimization job finished processing.</p>
+   * The time when the optimization job finished processing.
+   *
    * @public
    */
   OptimizationEndTime?: Date | undefined;
 
   /**
-   * <p>The time when the optimization job was last updated.</p>
+   * The time when the optimization job was last updated.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>The type of instance that hosts the optimized model that you create with the optimization job.</p>
+   * The type of instance that hosts the optimized model that you create with the optimization job.
+   *
    * @public
    */
   DeploymentInstanceType: OptimizationJobDeploymentInstanceType | undefined;
 
   /**
-   * <p>The maximum number of instances to use for the optimization job.</p>
+   * The maximum number of instances to use for the optimization job.
+   *
    * @public
    */
   MaxInstanceCount?: number | undefined;
 
   /**
-   * <p>The optimization techniques that are applied by the optimization job.</p>
+   * The optimization techniques that are applied by the optimization job.
+   *
    * @public
    */
   OptimizationTypes: string[] | undefined;
@@ -9140,13 +10834,15 @@ export interface OptimizationJobSummary {
  */
 export interface ListOptimizationJobsResponse {
   /**
-   * <p>A list of optimization jobs and their properties that matches any of the filters you specified in the request.</p>
+   * A list of optimization jobs and their properties that matches any of the filters you specified in the request.
+   *
    * @public
    */
   OptimizationJobSummaries: OptimizationJobSummary[] | undefined;
 
   /**
-   * <p>The token to use in a subsequent request to get the next set of results following a truncated response.</p>
+   * The token to use in a subsequent request to get the next set of results following a truncated response.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9157,49 +10853,61 @@ export interface ListOptimizationJobsResponse {
  */
 export interface ListPartnerAppsRequest {
   /**
-   * <p>This parameter defines the maximum number of results that can be returned in a single response. The <code>MaxResults</code> parameter is an upper bound, not a target. If there are more results available than the value specified, a <code>NextToken</code> is provided in the response. The <code>NextToken</code> indicates that the user should get the next set of results by providing this token as a part of a subsequent call. The default value for <code>MaxResults</code> is 10.</p>
+   * This parameter defines the maximum number of results that can be returned in a single response. The `MaxResults` parameter is an upper
+   * bound, not a target. If there are more results available than the value specified, a `NextToken` is provided in the response. The
+   * `NextToken` indicates that the user should get the next set of results by providing this token as a part of a subsequent call. The
+   * default value for `MaxResults` is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>A subset of information related to a SageMaker Partner AI App. This information is used as part of the <code>ListPartnerApps</code> API response.</p>
+ * A subset of information related to a SageMaker Partner AI App. This information is used as part of the `ListPartnerApps` API response.
+ *
  * @public
  */
 export interface PartnerAppSummary {
   /**
-   * <p>The ARN of the SageMaker Partner AI App.</p>
+   * The ARN of the SageMaker Partner AI App.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The name of the SageMaker Partner AI App.</p>
+   * The name of the SageMaker Partner AI App.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The type of SageMaker Partner AI App to create. Must be one of the following: <code>lakera-guard</code>, <code>comet</code>, <code>deepchecks-llm-evaluation</code>, or <code>fiddler</code>.</p>
+   * The type of SageMaker Partner AI App to create. Must be one of the following: `lakera-guard`, `comet`, `deepchecks-llm-evaluation`, or
+   * `fiddler`.
+   *
    * @public
    */
   Type?: PartnerAppType | undefined;
 
   /**
-   * <p>The status of the SageMaker Partner AI App.</p>
+   * The status of the SageMaker Partner AI App.
+   *
    * @public
    */
   Status?: PartnerAppStatus | undefined;
 
   /**
-   * <p>The creation time of the SageMaker Partner AI App.</p>
+   * The creation time of the SageMaker Partner AI App.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
@@ -9210,13 +10918,15 @@ export interface PartnerAppSummary {
  */
 export interface ListPartnerAppsResponse {
   /**
-   * <p>The information related to each of the SageMaker Partner AI Apps in an account.</p>
+   * The information related to each of the SageMaker Partner AI Apps in an account.
+   *
    * @public
    */
   Summaries?: PartnerAppSummary[] | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9227,97 +10937,115 @@ export interface ListPartnerAppsResponse {
  */
 export interface ListPipelineExecutionsRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the pipeline.</p>
+   * The name or Amazon Resource Name (ARN) of the pipeline.
+   *
    * @public
    */
   PipelineName: string | undefined;
 
   /**
-   * <p>A filter that returns the pipeline executions that were created after a specified time.</p>
+   * A filter that returns the pipeline executions that were created after a specified time.
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns the pipeline executions that were created before a specified time.</p>
+   * A filter that returns the pipeline executions that were created before a specified time.
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>The field by which to sort results. The default is <code>CreatedTime</code>.</p>
+   * The field by which to sort results. The default is `CreatedTime`.
+   *
    * @public
    */
   SortBy?: SortPipelineExecutionsBy | undefined;
 
   /**
-   * <p>The sort order for results.</p>
+   * The sort order for results.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListPipelineExecutions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of pipeline executions, use the token in the next request.</p>
+   * If the result of the previous `ListPipelineExecutions` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of pipeline executions, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of pipeline executions to return in the response.</p>
+   * The maximum number of pipeline executions to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The alias of a pipeline version. The response includes only the executions of the version that has this alias when you make the request. If no version of the pipeline has this alias, the request fails with a <code>ResourceNotFound</code> error.</p>
+   * The alias of a pipeline version. The response includes only the executions of the version that has this alias when you make the
+   * request. If no version of the pipeline has this alias, the request fails with a `ResourceNotFound` error.
+   *
    * @public
    */
   PipelineVersionAlias?: string | undefined;
 }
 
 /**
- * <p>A pipeline execution summary.</p>
+ * A pipeline execution summary.
+ *
  * @public
  */
 export interface PipelineExecutionSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the pipeline execution.</p>
+   * The Amazon Resource Name (ARN) of the pipeline execution.
+   *
    * @public
    */
   PipelineExecutionArn?: string | undefined;
 
   /**
-   * <p>The start time of the pipeline execution.</p>
+   * The start time of the pipeline execution.
+   *
    * @public
    */
   StartTime?: Date | undefined;
 
   /**
-   * <p>The status of the pipeline execution.</p>
+   * The status of the pipeline execution.
+   *
    * @public
    */
   PipelineExecutionStatus?: PipelineExecutionStatus | undefined;
 
   /**
-   * <p>The description of the pipeline execution.</p>
+   * The description of the pipeline execution.
+   *
    * @public
    */
   PipelineExecutionDescription?: string | undefined;
 
   /**
-   * <p>The display name of the pipeline execution.</p>
+   * The display name of the pipeline execution.
+   *
    * @public
    */
   PipelineExecutionDisplayName?: string | undefined;
 
   /**
-   * <p>A message generated by SageMaker Pipelines describing why the pipeline execution failed.</p>
+   * A message generated by SageMaker Pipelines describing why the pipeline execution failed.
+   *
    * @public
    */
   PipelineExecutionFailureReason?: string | undefined;
 
   /**
-   * <p>The aliases currently assigned to the pipeline version that the execution ran.</p>
+   * The aliases currently assigned to the pipeline version that the execution ran.
+   *
    * @public
    */
   PipelineVersionAliases?: string[] | undefined;
@@ -9328,13 +11056,17 @@ export interface PipelineExecutionSummary {
  */
 export interface ListPipelineExecutionsResponse {
   /**
-   * <p>Contains a sorted list of pipeline execution summary objects matching the specified filters. Each run summary includes the Amazon Resource Name (ARN) of the pipeline execution, the run date, and the status. This list can be empty. </p>
+   * Contains a sorted list of pipeline execution summary objects matching the specified filters. Each run summary includes the Amazon
+   * Resource Name (ARN) of the pipeline execution, the run date, and the status. This list can be empty.
+   *
    * @public
    */
   PipelineExecutionSummaries?: PipelineExecutionSummary[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListPipelineExecutions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of pipeline executions, use the token in the next request.</p>
+   * If the result of the previous `ListPipelineExecutions` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of pipeline executions, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9345,427 +11077,524 @@ export interface ListPipelineExecutionsResponse {
  */
 export interface ListPipelineExecutionStepsRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the pipeline execution.</p>
+   * The Amazon Resource Name (ARN) of the pipeline execution.
+   *
    * @public
    */
   PipelineExecutionArn?: string | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListPipelineExecutionSteps</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of pipeline execution steps, use the token in the next request.</p>
+   * If the result of the previous `ListPipelineExecutionSteps` request was truncated, the response includes a `NextToken`. To retrieve the
+   * next set of pipeline execution steps, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of pipeline execution steps to return in the response.</p>
+   * The maximum number of pipeline execution steps to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The field by which to sort results. The default is <code>CreatedTime</code>.</p>
+   * The field by which to sort results. The default is `CreatedTime`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 }
 
 /**
- * <p>Metadata for Model steps.</p>
+ * Metadata for Model steps.
+ *
  * @public
  */
 export interface ModelStepMetadata {
   /**
-   * <p>The Amazon Resource Name (ARN) of the created model.</p>
+   * The Amazon Resource Name (ARN) of the created model.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>Metadata for a processing job step.</p>
+ * Metadata for a processing job step.
+ *
  * @public
  */
 export interface ProcessingJobStepMetadata {
   /**
-   * <p>The Amazon Resource Name (ARN) of the processing job.</p>
+   * The Amazon Resource Name (ARN) of the processing job.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>Container for the metadata for a Quality check step. For more information, see the topic on <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html#step-type-quality-check">QualityCheck step</a> in the <i>Amazon SageMaker Developer Guide</i>. </p>
+ * Container for the metadata for a Quality check step. For more information, see the topic on [QualityCheck
+ * step](https://docs.aws.amazon.com/sagemaker/latest/dg/build-and-manage-steps.html#step-type-quality-check) in the *Amazon SageMaker
+ * Developer Guide*.
+ *
  * @public
  */
 export interface QualityCheckStepMetadata {
   /**
-   * <p>The type of the Quality check step.</p>
+   * The type of the Quality check step.
+   *
    * @public
    */
   CheckType?: string | undefined;
 
   /**
-   * <p>The Amazon S3 URI of the baseline statistics file used for the drift check.</p>
+   * The Amazon S3 URI of the baseline statistics file used for the drift check.
+   *
    * @public
    */
   BaselineUsedForDriftCheckStatistics?: string | undefined;
 
   /**
-   * <p>The Amazon S3 URI of the baseline constraints file used for the drift check.</p>
+   * The Amazon S3 URI of the baseline constraints file used for the drift check.
+   *
    * @public
    */
   BaselineUsedForDriftCheckConstraints?: string | undefined;
 
   /**
-   * <p>The Amazon S3 URI of the newly calculated baseline statistics file.</p>
+   * The Amazon S3 URI of the newly calculated baseline statistics file.
+   *
    * @public
    */
   CalculatedBaselineStatistics?: string | undefined;
 
   /**
-   * <p>The Amazon S3 URI of the newly calculated baseline constraints file.</p>
+   * The Amazon S3 URI of the newly calculated baseline constraints file.
+   *
    * @public
    */
   CalculatedBaselineConstraints?: string | undefined;
 
   /**
-   * <p>The model package group name.</p>
+   * The model package group name.
+   *
    * @public
    */
   ModelPackageGroupName?: string | undefined;
 
   /**
-   * <p>The Amazon S3 URI of violation report if violations are detected.</p>
+   * The Amazon S3 URI of violation report if violations are detected.
+   *
    * @public
    */
   ViolationReport?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Quality check processing job that was run by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the Quality check processing job that was run by this step execution.
+   *
    * @public
    */
   CheckJobArn?: string | undefined;
 
   /**
-   * <p>This flag indicates if the drift check against the previous baseline will be skipped or not. If it is set to <code>False</code>, the previous baseline of the configured check type must be available.</p>
+   * This flag indicates if the drift check against the previous baseline will be skipped or not. If it is set to `False`, the previous
+   * baseline of the configured check type must be available.
+   *
    * @public
    */
   SkipCheck?: boolean | undefined;
 
   /**
-   * <p>This flag indicates if a newly calculated baseline can be accessed through step properties <code>BaselineUsedForDriftCheckConstraints</code> and <code>BaselineUsedForDriftCheckStatistics</code>. If it is set to <code>False</code>, the previous baseline of the configured check type must also be available. These can be accessed through the <code>BaselineUsedForDriftCheckConstraints</code> and <code> BaselineUsedForDriftCheckStatistics</code> properties. </p>
+   * This flag indicates if a newly calculated baseline can be accessed through step properties `BaselineUsedForDriftCheckConstraints` and
+   * `BaselineUsedForDriftCheckStatistics`. If it is set to `False`, the previous baseline of the configured check type must also be
+   * available. These can be accessed through the `BaselineUsedForDriftCheckConstraints` and `BaselineUsedForDriftCheckStatistics`
+   * properties.
+   *
    * @public
    */
   RegisterNewBaseline?: boolean | undefined;
 }
 
 /**
- * <p>Metadata for a register model job step.</p>
+ * Metadata for a register model job step.
+ *
  * @public
  */
 export interface RegisterModelStepMetadata {
   /**
-   * <p>The Amazon Resource Name (ARN) of the model package.</p>
+   * The Amazon Resource Name (ARN) of the model package.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>Metadata for a training job step.</p>
+ * Metadata for a training job step.
+ *
  * @public
  */
 export interface TrainingJobStepMetadata {
   /**
-   * <p>The Amazon Resource Name (ARN) of the training job that was run by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the training job that was run by this step execution.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>Metadata for a transform job step.</p>
+ * Metadata for a transform job step.
+ *
  * @public
  */
 export interface TransformJobStepMetadata {
   /**
-   * <p>The Amazon Resource Name (ARN) of the transform job that was run by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the transform job that was run by this step execution.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>Metadata for a tuning step.</p>
+ * Metadata for a tuning step.
+ *
  * @public
  */
 export interface TuningJobStepMetaData {
   /**
-   * <p>The Amazon Resource Name (ARN) of the tuning job that was run by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the tuning job that was run by this step execution.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>Metadata for a step execution.</p>
+ * Metadata for a step execution.
+ *
  * @public
  */
 export interface PipelineExecutionStepMetadata {
   /**
-   * <p>The Amazon Resource Name (ARN) of the training job that was run by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the training job that was run by this step execution.
+   *
    * @public
    */
   TrainingJob?: TrainingJobStepMetadata | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the processing job that was run by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the processing job that was run by this step execution.
+   *
    * @public
    */
   ProcessingJob?: ProcessingJobStepMetadata | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the transform job that was run by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the transform job that was run by this step execution.
+   *
    * @public
    */
   TransformJob?: TransformJobStepMetadata | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the tuning job that was run by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the tuning job that was run by this step execution.
+   *
    * @public
    */
   TuningJob?: TuningJobStepMetaData | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the model that was created by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the model that was created by this step execution.
+   *
    * @public
    */
   Model?: ModelStepMetadata | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the model package that the model was registered to by this step execution.</p>
+   * The Amazon Resource Name (ARN) of the model package that the model was registered to by this step execution.
+   *
    * @public
    */
   RegisterModel?: RegisterModelStepMetadata | undefined;
 
   /**
-   * <p>The outcome of the condition evaluation that was run by this step execution.</p>
+   * The outcome of the condition evaluation that was run by this step execution.
+   *
    * @public
    */
   Condition?: ConditionStepMetadata | undefined;
 
   /**
-   * <p>The URL of the Amazon SQS queue used by this step execution, the pipeline generated token, and a list of output parameters.</p>
+   * The URL of the Amazon SQS queue used by this step execution, the pipeline generated token, and a list of output parameters.
+   *
    * @public
    */
   Callback?: CallbackStepMetadata | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Lambda function that was run by this step execution and a list of output parameters.</p>
+   * The Amazon Resource Name (ARN) of the Lambda function that was run by this step execution and a list of output parameters.
+   *
    * @public
    */
   Lambda?: LambdaStepMetadata | undefined;
 
   /**
-   * <p>The configurations and outcomes of an Amazon EMR step execution.</p>
+   * The configurations and outcomes of an Amazon EMR step execution.
+   *
    * @public
    */
   EMR?: EMRStepMetadata | undefined;
 
   /**
-   * <p>The configurations and outcomes of an Amazon EMR Serverless step execution.</p>
+   * The configurations and outcomes of an Amazon EMR Serverless step execution.
+   *
    * @public
    */
   EMRServerless?: EMRServerlessStepMetadata | undefined;
 
   /**
-   * <p>The configurations and outcomes of the check step execution. This includes: </p> <ul> <li> <p>The type of the check conducted.</p> </li> <li> <p>The Amazon S3 URIs of baseline constraints and statistics files to be used for the drift check.</p> </li> <li> <p>The Amazon S3 URIs of newly calculated baseline constraints and statistics.</p> </li> <li> <p>The model package group name provided.</p> </li> <li> <p>The Amazon S3 URI of the violation report if violations detected.</p> </li> <li> <p>The Amazon Resource Name (ARN) of check processing job initiated by the step execution.</p> </li> <li> <p>The Boolean flags indicating if the drift check is skipped.</p> </li> <li> <p>If step property <code>BaselineUsedForDriftCheck</code> is set the same as <code>CalculatedBaseline</code>.</p> </li> </ul>
+   * The configurations and outcomes of the check step execution. This includes:
+   *
+   * - The type of the check conducted.
+   * - The Amazon S3 URIs of baseline constraints and statistics files to be used for the drift check.
+   * - The Amazon S3 URIs of newly calculated baseline constraints and statistics.
+   * - The model package group name provided.
+   * - The Amazon S3 URI of the violation report if violations detected.
+   * - The Amazon Resource Name (ARN) of check processing job initiated by the step execution.
+   * - The Boolean flags indicating if the drift check is skipped.
+   * - If step property `BaselineUsedForDriftCheck` is set the same as `CalculatedBaseline`.
+   *
    * @public
    */
   QualityCheck?: QualityCheckStepMetadata | undefined;
 
   /**
-   * <p>Container for the metadata for a Clarify check step. The configurations and outcomes of the check step execution. This includes: </p> <ul> <li> <p>The type of the check conducted,</p> </li> <li> <p>The Amazon S3 URIs of baseline constraints and statistics files to be used for the drift check.</p> </li> <li> <p>The Amazon S3 URIs of newly calculated baseline constraints and statistics.</p> </li> <li> <p>The model package group name provided.</p> </li> <li> <p>The Amazon S3 URI of the violation report if violations detected.</p> </li> <li> <p>The Amazon Resource Name (ARN) of check processing job initiated by the step execution.</p> </li> <li> <p>The boolean flags indicating if the drift check is skipped.</p> </li> <li> <p>If step property <code>BaselineUsedForDriftCheck</code> is set the same as <code>CalculatedBaseline</code>.</p> </li> </ul>
+   * Container for the metadata for a Clarify check step. The configurations and outcomes of the check step execution. This includes:
+   *
+   * - The type of the check conducted,
+   * - The Amazon S3 URIs of baseline constraints and statistics files to be used for the drift check.
+   * - The Amazon S3 URIs of newly calculated baseline constraints and statistics.
+   * - The model package group name provided.
+   * - The Amazon S3 URI of the violation report if violations detected.
+   * - The Amazon Resource Name (ARN) of check processing job initiated by the step execution.
+   * - The boolean flags indicating if the drift check is skipped.
+   * - If step property `BaselineUsedForDriftCheck` is set the same as `CalculatedBaseline`.
+   *
    * @public
    */
   ClarifyCheck?: ClarifyCheckStepMetadata | undefined;
 
   /**
-   * <p>The configurations and outcomes of a Fail step execution.</p>
+   * The configurations and outcomes of a Fail step execution.
+   *
    * @public
    */
   Fail?: FailStepMetadata | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the AutoML job that was run by this step.</p>
+   * The Amazon Resource Name (ARN) of the AutoML job that was run by this step.
+   *
    * @public
    */
   AutoMLJob?: AutoMLJobStepMetadata | undefined;
 
   /**
-   * <p>The endpoint that was invoked during this step execution.</p>
+   * The endpoint that was invoked during this step execution.
+   *
    * @public
    */
   Endpoint?: EndpointStepMetadata | undefined;
 
   /**
-   * <p>The endpoint configuration used to create an endpoint during this step execution.</p>
+   * The endpoint configuration used to create an endpoint during this step execution.
+   *
    * @public
    */
   EndpointConfig?: EndpointConfigStepMetadata | undefined;
 
   /**
-   * <p> The metadata of the Amazon Bedrock custom model used in the pipeline execution step. </p>
+   * The metadata of the Amazon Bedrock custom model used in the pipeline execution step.
+   *
    * @public
    */
   BedrockCustomModel?: BedrockCustomModelMetadata | undefined;
 
   /**
-   * <p> The metadata of the Amazon Bedrock custom model deployment used in pipeline execution step. </p>
+   * The metadata of the Amazon Bedrock custom model deployment used in pipeline execution step.
+   *
    * @public
    */
   BedrockCustomModelDeployment?: BedrockCustomModelDeploymentMetadata | undefined;
 
   /**
-   * <p> The metadata of the Amazon Bedrock provisioned model throughput used in the pipeline execution step. </p>
+   * The metadata of the Amazon Bedrock provisioned model throughput used in the pipeline execution step.
+   *
    * @public
    */
   BedrockProvisionedModelThroughput?: BedrockProvisionedModelThroughputMetadata | undefined;
 
   /**
-   * <p> The metadata of Amazon Bedrock model import used in pipeline execution step. </p>
+   * The metadata of Amazon Bedrock model import used in pipeline execution step.
+   *
    * @public
    */
   BedrockModelImport?: BedrockModelImportMetadata | undefined;
 
   /**
-   * <p> The metadata of the inference component used in pipeline execution step. </p>
+   * The metadata of the inference component used in pipeline execution step.
+   *
    * @public
    */
   InferenceComponent?: InferenceComponentMetadata | undefined;
 
   /**
-   * <p> The metadata of the lineage used in pipeline execution step. </p>
+   * The metadata of the lineage used in pipeline execution step.
+   *
    * @public
    */
   Lineage?: LineageMetadata | undefined;
 
   /**
-   * <p>The metadata for a SageMaker job used in a pipeline execution step.</p>
+   * The metadata for a SageMaker job used in a pipeline execution step.
+   *
    * @public
    */
   Job?: JobStepMetadata | undefined;
 
   /**
-   * <p>The metadata for the Athena step execution.</p>
+   * The metadata for the Athena step execution.
+   *
    * @public
    */
   Athena?: AthenaStepMetadata | undefined;
 
   /**
-   * <p>The metadata for the cleanup step execution.</p>
+   * The metadata for the cleanup step execution.
+   *
    * @public
    */
   Cleanup?: CleanupStepMetadata | undefined;
 
   /**
-   * <p>The metadata for the ForEach step execution.</p>
+   * The metadata for the ForEach step execution.
+   *
    * @public
    */
   ForEach?: ForEachStepMetadata | undefined;
 
   /**
-   * <p>The metadata for the HubContent step execution.</p>
+   * The metadata for the HubContent step execution.
+   *
    * @public
    */
   HubContent?: HubContentStepMetadata | undefined;
 }
 
 /**
- * <p>The ARN from an execution of the current pipeline.</p>
+ * The ARN from an execution of the current pipeline.
+ *
  * @public
  */
 export interface SelectiveExecutionResult {
   /**
-   * <p>The ARN from an execution of the current pipeline.</p>
+   * The ARN from an execution of the current pipeline.
+   *
    * @public
    */
   SourcePipelineExecutionArn?: string | undefined;
 }
 
 /**
- * <p>An execution of a step in a pipeline.</p>
+ * An execution of a step in a pipeline.
+ *
  * @public
  */
 export interface PipelineExecutionStep {
   /**
-   * <p>The name of the step that is executed.</p>
+   * The name of the step that is executed.
+   *
    * @public
    */
   StepName?: string | undefined;
 
   /**
-   * <p>The display name of the step.</p>
+   * The display name of the step.
+   *
    * @public
    */
   StepDisplayName?: string | undefined;
 
   /**
-   * <p>The description of the step.</p>
+   * The description of the step.
+   *
    * @public
    */
   StepDescription?: string | undefined;
 
   /**
-   * <p>The time that the step started executing.</p>
+   * The time that the step started executing.
+   *
    * @public
    */
   StartTime?: Date | undefined;
 
   /**
-   * <p>The time that the step stopped executing.</p>
+   * The time that the step stopped executing.
+   *
    * @public
    */
   EndTime?: Date | undefined;
 
   /**
-   * <p>The status of the step execution.</p>
+   * The status of the step execution.
+   *
    * @public
    */
   StepStatus?: StepStatus | undefined;
 
   /**
-   * <p>If this pipeline execution step was cached, details on the cache hit.</p>
+   * If this pipeline execution step was cached, details on the cache hit.
+   *
    * @public
    */
   CacheHitResult?: CacheHitResult | undefined;
 
   /**
-   * <p>The reason why the step failed execution. This is only returned if the step failed its execution.</p>
+   * The reason why the step failed execution. This is only returned if the step failed its execution.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>Metadata to run the pipeline step.</p>
+   * Metadata to run the pipeline step.
+   *
    * @public
    */
   Metadata?: PipelineExecutionStepMetadata | undefined;
 
   /**
-   * <p>The current attempt of the execution step. For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-retry-policy.html">Retry Policy for SageMaker Pipelines steps</a>.</p>
+   * The current attempt of the execution step. For more information, see [Retry Policy for SageMaker Pipelines
+   * steps](https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines-retry-policy.html).
+   *
    * @public
    */
   AttemptCount?: number | undefined;
 
   /**
-   * <p>The ARN from an execution of the current pipeline from which results are reused for this step.</p>
+   * The ARN from an execution of the current pipeline from which results are reused for this step.
+   *
    * @public
    */
   SelectiveExecutionResult?: SelectiveExecutionResult | undefined;
 
   /**
-   * <p>The context for the iteration of a ForEach step that generated this step execution.</p>
+   * The context for the iteration of a ForEach step that generated this step execution.
+   *
    * @public
    */
   IterationContext?: IterationContext | undefined;
@@ -9776,13 +11605,17 @@ export interface PipelineExecutionStep {
  */
 export interface ListPipelineExecutionStepsResponse {
   /**
-   * <p>A list of <code>PipeLineExecutionStep</code> objects. Each <code>PipeLineExecutionStep</code> consists of StepName, StartTime, EndTime, StepStatus, and Metadata. Metadata is an object with properties for each job that contains relevant information about the job created by the step.</p>
+   * A list of `PipeLineExecutionStep` objects. Each `PipeLineExecutionStep` consists of StepName, StartTime, EndTime, StepStatus, and
+   * Metadata. Metadata is an object with properties for each job that contains relevant information about the job created by the step.
+   *
    * @public
    */
   PipelineExecutionSteps?: PipelineExecutionStep[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListPipelineExecutionSteps</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of pipeline execution steps, use the token in the next request.</p>
+   * If the result of the previous `ListPipelineExecutionSteps` request was truncated, the response includes a `NextToken`. To retrieve the
+   * next set of pipeline execution steps, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9793,37 +11626,44 @@ export interface ListPipelineExecutionStepsResponse {
  */
 export interface ListPipelineParametersForExecutionRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the pipeline execution.</p>
+   * The Amazon Resource Name (ARN) of the pipeline execution.
+   *
    * @public
    */
   PipelineExecutionArn: string | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListPipelineParametersForExecution</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of parameters, use the token in the next request.</p>
+   * If the result of the previous `ListPipelineParametersForExecution` request was truncated, the response includes a `NextToken`. To
+   * retrieve the next set of parameters, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of parameters to return in the response.</p>
+   * The maximum number of parameters to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Assigns a value to a named Pipeline parameter.</p>
+ * Assigns a value to a named Pipeline parameter.
+ *
  * @public
  */
 export interface Parameter {
   /**
-   * <p>The name of the parameter to assign a value to. This parameter name must match a named parameter in the pipeline definition.</p>
+   * The name of the parameter to assign a value to. This parameter name must match a named parameter in the pipeline definition.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The literal value for the parameter.</p>
+   * The literal value for the parameter.
+   *
    * @public
    */
   Value: string | undefined;
@@ -9834,13 +11674,16 @@ export interface Parameter {
  */
 export interface ListPipelineParametersForExecutionResponse {
   /**
-   * <p>Contains a list of pipeline parameters. This list can be empty. </p>
+   * Contains a list of pipeline parameters. This list can be empty.
+   *
    * @public
    */
   PipelineParameters?: Parameter[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListPipelineParametersForExecution</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of parameters, use the token in the next request.</p>
+   * If the result of the previous `ListPipelineParametersForExecution` request was truncated, the response includes a `NextToken`. To
+   * retrieve the next set of parameters, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9851,103 +11694,122 @@ export interface ListPipelineParametersForExecutionResponse {
  */
 export interface ListPipelinesRequest {
   /**
-   * <p>The prefix of the pipeline name.</p>
+   * The prefix of the pipeline name.
+   *
    * @public
    */
   PipelineNamePrefix?: string | undefined;
 
   /**
-   * <p>A filter that returns the pipelines that were created after a specified time.</p>
+   * A filter that returns the pipelines that were created after a specified time.
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns the pipelines that were created before a specified time.</p>
+   * A filter that returns the pipelines that were created before a specified time.
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>The field by which to sort results. The default is <code>CreatedTime</code>.</p>
+   * The field by which to sort results. The default is `CreatedTime`.
+   *
    * @public
    */
   SortBy?: SortPipelinesBy | undefined;
 
   /**
-   * <p>The sort order for results.</p>
+   * The sort order for results.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListPipelines</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of pipelines, use the token in the next request.</p>
+   * If the result of the previous `ListPipelines` request was truncated, the response includes a `NextToken`. To retrieve the next set of
+   * pipelines, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of pipelines to return in the response.</p>
+   * The maximum number of pipelines to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Filters the pipelines by who manages them. Specify <code>AWS</code> to return pipelines that Amazon Web Services manages, or <code>CUSTOMER</code> to return pipelines that you created. If you don't specify a value, the response includes only pipelines that you created.</p>
+   * Filters the pipelines by who manages them. Specify `AWS` to return pipelines that Amazon Web Services manages, or `CUSTOMER` to return
+   * pipelines that you created. If you don't specify a value, the response includes only pipelines that you created.
+   *
    * @public
    */
   ManagedBy?: PipelineManagedBy | undefined;
 }
 
 /**
- * <p>A summary of a pipeline.</p>
+ * A summary of a pipeline.
+ *
  * @public
  */
 export interface PipelineSummary {
   /**
-   * <p> The Amazon Resource Name (ARN) of the pipeline.</p>
+   * The Amazon Resource Name (ARN) of the pipeline.
+   *
    * @public
    */
   PipelineArn?: string | undefined;
 
   /**
-   * <p>The name of the pipeline.</p>
+   * The name of the pipeline.
+   *
    * @public
    */
   PipelineName?: string | undefined;
 
   /**
-   * <p>The display name of the pipeline.</p>
+   * The display name of the pipeline.
+   *
    * @public
    */
   PipelineDisplayName?: string | undefined;
 
   /**
-   * <p>The description of the pipeline.</p>
+   * The description of the pipeline.
+   *
    * @public
    */
   PipelineDescription?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that the pipeline used to execute.</p>
+   * The Amazon Resource Name (ARN) that the pipeline used to execute.
+   *
    * @public
    */
   RoleArn?: string | undefined;
 
   /**
-   * <p>The creation time of the pipeline.</p>
+   * The creation time of the pipeline.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The time that the pipeline was last modified.</p>
+   * The time that the pipeline was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>The last time that a pipeline execution began.</p>
+   * The last time that a pipeline execution began.
+   *
    * @public
    */
   LastExecutionTime?: Date | undefined;
@@ -9958,13 +11820,17 @@ export interface PipelineSummary {
  */
 export interface ListPipelinesResponse {
   /**
-   * <p>Contains a sorted list of <code>PipelineSummary</code> objects matching the specified filters. Each <code>PipelineSummary</code> consists of PipelineArn, PipelineName, ExperimentName, PipelineDescription, CreationTime, LastModifiedTime, LastRunTime, and RoleArn. This list can be empty. </p>
+   * Contains a sorted list of `PipelineSummary` objects matching the specified filters. Each `PipelineSummary` consists of PipelineArn,
+   * PipelineName, ExperimentName, PipelineDescription, CreationTime, LastModifiedTime, LastRunTime, and RoleArn. This list can be empty.
+   *
    * @public
    */
   PipelineSummaries?: PipelineSummary[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListPipelines</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of pipelines, use the token in the next request.</p>
+   * If the result of the previous `ListPipelines` request was truncated, the response includes a `NextToken`. To retrieve the next set of
+   * pipelines, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -9975,85 +11841,100 @@ export interface ListPipelinesResponse {
  */
 export interface ListPipelineVersionsRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the pipeline.</p>
+   * The Amazon Resource Name (ARN) of the pipeline.
+   *
    * @public
    */
   PipelineName: string | undefined;
 
   /**
-   * <p>A filter that returns the pipeline versions that were created after a specified time.</p>
+   * A filter that returns the pipeline versions that were created after a specified time.
+   *
    * @public
    */
   CreatedAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns the pipeline versions that were created before a specified time.</p>
+   * A filter that returns the pipeline versions that were created before a specified time.
+   *
    * @public
    */
   CreatedBefore?: Date | undefined;
 
   /**
-   * <p>The sort order for the results.</p>
+   * The sort order for the results.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListPipelineVersions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of pipeline versions, use this token in your next request.</p>
+   * If the result of the previous `ListPipelineVersions` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of pipeline versions, use this token in your next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of pipeline versions to return in the response.</p>
+   * The maximum number of pipeline versions to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>The summary of the pipeline version.</p>
+ * The summary of the pipeline version.
+ *
  * @public
  */
 export interface PipelineVersionSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the pipeline.</p>
+   * The Amazon Resource Name (ARN) of the pipeline.
+   *
    * @public
    */
   PipelineArn?: string | undefined;
 
   /**
-   * <p>The ID of the pipeline version.</p>
+   * The ID of the pipeline version.
+   *
    * @public
    */
   PipelineVersionId?: number | undefined;
 
   /**
-   * <p>The creation time of the pipeline version.</p>
+   * The creation time of the pipeline version.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The description of the pipeline version.</p>
+   * The description of the pipeline version.
+   *
    * @public
    */
   PipelineVersionDescription?: string | undefined;
 
   /**
-   * <p>The display name of the pipeline version.</p>
+   * The display name of the pipeline version.
+   *
    * @public
    */
   PipelineVersionDisplayName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the most recent pipeline execution created from this pipeline version.</p>
+   * The Amazon Resource Name (ARN) of the most recent pipeline execution created from this pipeline version.
+   *
    * @public
    */
   LastExecutionPipelineExecutionArn?: string | undefined;
 
   /**
-   * <p>The aliases assigned to the pipeline version.</p>
+   * The aliases assigned to the pipeline version.
+   *
    * @public
    */
   PipelineVersionAliases?: string[] | undefined;
@@ -10064,13 +11945,17 @@ export interface PipelineVersionSummary {
  */
 export interface ListPipelineVersionsResponse {
   /**
-   * <p>Contains a sorted list of pipeline version summary objects matching the specified filters. Each version summary includes the pipeline version ID, the creation date, and the last pipeline execution created from that version. This list can be empty.</p>
+   * Contains a sorted list of pipeline version summary objects matching the specified filters. Each version summary includes the pipeline
+   * version ID, the creation date, and the last pipeline execution created from that version. This list can be empty.
+   *
    * @public
    */
   PipelineVersionSummaries?: PipelineVersionSummary[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListPipelineVersions</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of pipeline versions, use this token in your next request.</p>
+   * If the result of the previous `ListPipelineVersions` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of pipeline versions, use this token in your next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -10081,115 +11966,135 @@ export interface ListPipelineVersionsResponse {
  */
 export interface ListProcessingJobsRequest {
   /**
-   * <p>A filter that returns only processing jobs created after the specified time.</p>
+   * A filter that returns only processing jobs created after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only processing jobs created after the specified time.</p>
+   * A filter that returns only processing jobs created after the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only processing jobs modified after the specified time.</p>
+   * A filter that returns only processing jobs modified after the specified time.
+   *
    * @public
    */
   LastModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only processing jobs modified before the specified time.</p>
+   * A filter that returns only processing jobs modified before the specified time.
+   *
    * @public
    */
   LastModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A string in the processing job name. This filter returns only processing jobs whose name contains the specified string.</p>
+   * A string in the processing job name. This filter returns only processing jobs whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A filter that retrieves only processing jobs with a specific status.</p>
+   * A filter that retrieves only processing jobs with a specific status.
+   *
    * @public
    */
   StatusEquals?: ProcessingJobStatus | undefined;
 
   /**
-   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * The field to sort results by. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: SortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
+   * The sort order for results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListProcessingJobs</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of processing jobs, use the token in the next request.</p>
+   * If the result of the previous `ListProcessingJobs` request was truncated, the response includes a `NextToken`. To retrieve the next set
+   * of processing jobs, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of processing jobs to return in the response.</p>
+   * The maximum number of processing jobs to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Summary of information about a processing job.</p>
+ * Summary of information about a processing job.
+ *
  * @public
  */
 export interface ProcessingJobSummary {
   /**
-   * <p>The name of the processing job.</p>
+   * The name of the processing job.
+   *
    * @public
    */
   ProcessingJobName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the processing job..</p>
+   * The Amazon Resource Name (ARN) of the processing job..
+   *
    * @public
    */
   ProcessingJobArn: string | undefined;
 
   /**
-   * <p>The time at which the processing job was created.</p>
+   * The time at which the processing job was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The time at which the processing job completed.</p>
+   * The time at which the processing job completed.
+   *
    * @public
    */
   ProcessingEndTime?: Date | undefined;
 
   /**
-   * <p>A timestamp that indicates the last time the processing job was modified.</p>
+   * A timestamp that indicates the last time the processing job was modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>The status of the processing job.</p>
+   * The status of the processing job.
+   *
    * @public
    */
   ProcessingJobStatus: ProcessingJobStatus | undefined;
 
   /**
-   * <p>A string, up to one KB in size, that contains the reason a processing job failed, if it failed.</p>
+   * A string, up to one KB in size, that contains the reason a processing job failed, if it failed.
+   *
    * @public
    */
   FailureReason?: string | undefined;
 
   /**
-   * <p>An optional string, up to one KB in size, that contains metadata from the processing container when the processing job exits.</p>
+   * An optional string, up to one KB in size, that contains metadata from the processing container when the processing job exits.
+   *
    * @public
    */
   ExitMessage?: string | undefined;
@@ -10200,13 +12105,16 @@ export interface ProcessingJobSummary {
  */
 export interface ListProcessingJobsResponse {
   /**
-   * <p>An array of <code>ProcessingJobSummary</code> objects, each listing a processing job.</p>
+   * An array of `ProcessingJobSummary` objects, each listing a processing job.
+   *
    * @public
    */
   ProcessingJobSummaries: ProcessingJobSummary[] | undefined;
 
   /**
-   * <p>If the response is truncated, Amazon SageMaker returns this token. To retrieve the next set of processing jobs, use it in the subsequent request.</p>
+   * If the response is truncated, Amazon SageMaker returns this token. To retrieve the next set of processing jobs, use it in the
+   * subsequent request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -10217,97 +12125,114 @@ export interface ListProcessingJobsResponse {
  */
 export interface ListProjectsInput {
   /**
-   * <p>A filter that returns the projects that were created after a specified time.</p>
+   * A filter that returns the projects that were created after a specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns the projects that were created before a specified time.</p>
+   * A filter that returns the projects that were created before a specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>The maximum number of projects to return in the response.</p>
+   * The maximum number of projects to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A filter that returns the projects whose name contains a specified string.</p>
+   * A filter that returns the projects whose name contains a specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListProjects</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of projects, use the token in the next request.</p>
+   * If the result of the previous `ListProjects` request was truncated, the response includes a `NextToken`. To retrieve the next set of
+   * projects, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The field by which to sort results. The default is <code>CreationTime</code>.</p>
+   * The field by which to sort results. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: ProjectSortBy | undefined;
 
   /**
-   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
+   * The sort order for results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: ProjectSortOrder | undefined;
 
   /**
-   * <p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>
+   * A filter that returns only projects of the specified type. A `CLASSIC` filter also returns projects that have no project type.
+   *
    * @public
    */
   ProjectType?: ProjectType | undefined;
 }
 
 /**
- * <p>Information about a project.</p>
+ * Information about a project.
+ *
  * @public
  */
 export interface ProjectSummary {
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   ProjectName: string | undefined;
 
   /**
-   * <p>The description of the project.</p>
+   * The description of the project.
+   *
    * @public
    */
   ProjectDescription?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the project.</p>
+   * The Amazon Resource Name (ARN) of the project.
+   *
    * @public
    */
   ProjectArn: string | undefined;
 
   /**
-   * <p>The ID of the project.</p>
+   * The ID of the project.
+   *
    * @public
    */
   ProjectId: string | undefined;
 
   /**
-   * <p>The time that the project was created.</p>
+   * The time that the project was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
 
   /**
-   * <p>The status of the project.</p>
+   * The status of the project.
+   *
    * @public
    */
   ProjectStatus: ProjectStatus | undefined;
 
   /**
-   * <p>The type of the project.</p>
+   * The type of the project.
+   *
    * @public
    */
   ProjectType?: ProjectType | undefined;
@@ -10318,13 +12243,16 @@ export interface ProjectSummary {
  */
 export interface ListProjectsOutput {
   /**
-   * <p>A list of summaries of projects.</p>
+   * A list of summaries of projects.
+   *
    * @public
    */
   ProjectSummaryList: ProjectSummary[] | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListCompilationJobs</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of model compilation jobs, use the token in the next request.</p>
+   * If the result of the previous `ListCompilationJobs` request was truncated, the response includes a `NextToken`. To retrieve the next
+   * set of model compilation jobs, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -10335,73 +12263,88 @@ export interface ListProjectsOutput {
  */
 export interface ListResourceCatalogsRequest {
   /**
-   * <p> A string that partially matches one or more <code>ResourceCatalog</code>s names. Filters <code>ResourceCatalog</code> by name. </p>
+   * A string that partially matches one or more `ResourceCatalog`s names. Filters `ResourceCatalog` by name.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p> Use this parameter to search for <code>ResourceCatalog</code>s created after a specific date and time. </p>
+   * Use this parameter to search for `ResourceCatalog`s created after a specific date and time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p> Use this parameter to search for <code>ResourceCatalog</code>s created before a specific date and time. </p>
+   * Use this parameter to search for `ResourceCatalog`s created before a specific date and time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p> The order in which the resource catalogs are listed. </p>
+   * The order in which the resource catalogs are listed.
+   *
    * @public
    */
   SortOrder?: ResourceCatalogSortOrder | undefined;
 
   /**
-   * <p> The value on which the resource catalog list is sorted. </p>
+   * The value on which the resource catalog list is sorted.
+   *
    * @public
    */
   SortBy?: ResourceCatalogSortBy | undefined;
 
   /**
-   * <p> The maximum number of results returned by <code>ListResourceCatalogs</code>. </p>
+   * The maximum number of results returned by `ListResourceCatalogs`.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> A token to resume pagination of <code>ListResourceCatalogs</code> results. </p>
+   * A token to resume pagination of `ListResourceCatalogs` results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p> A resource catalog containing all of the resources of a specific resource type within a resource owner account. For an example on sharing the Amazon SageMaker Feature Store <code>DefaultFeatureGroupCatalog</code>, see <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/feature-store-cross-account-discoverability-share-sagemaker-catalog.html">Share Amazon SageMaker Catalog resource type</a> in the Amazon SageMaker Developer Guide. </p>
+ * A resource catalog containing all of the resources of a specific resource type within a resource owner account. For an example on
+ * sharing the Amazon SageMaker Feature Store `DefaultFeatureGroupCatalog`, see [Share Amazon SageMaker Catalog resource
+ * type](https://docs.aws.amazon.com/sagemaker/latest/APIReference/feature-store-cross-account-discoverability-share-sagemaker-catalog.html)
+ * in the Amazon SageMaker Developer Guide.
+ *
  * @public
  */
 export interface ResourceCatalog {
   /**
-   * <p> The Amazon Resource Name (ARN) of the <code>ResourceCatalog</code>. </p>
+   * The Amazon Resource Name (ARN) of the `ResourceCatalog`.
+   *
    * @public
    */
   ResourceCatalogArn: string | undefined;
 
   /**
-   * <p> The name of the <code>ResourceCatalog</code>. </p>
+   * The name of the `ResourceCatalog`.
+   *
    * @public
    */
   ResourceCatalogName: string | undefined;
 
   /**
-   * <p> A free form description of the <code>ResourceCatalog</code>. </p>
+   * A free form description of the `ResourceCatalog`.
+   *
    * @public
    */
   Description: string | undefined;
 
   /**
-   * <p> The time the <code>ResourceCatalog</code> was created. </p>
+   * The time the `ResourceCatalog` was created.
+   *
    * @public
    */
   CreationTime: Date | undefined;
@@ -10412,13 +12355,15 @@ export interface ResourceCatalog {
  */
 export interface ListResourceCatalogsResponse {
   /**
-   * <p> A list of the requested <code>ResourceCatalog</code>s. </p>
+   * A list of the requested `ResourceCatalog`s.
+   *
    * @public
    */
   ResourceCatalogs?: ResourceCatalog[] | undefined;
 
   /**
-   * <p> A token to resume pagination of <code>ListResourceCatalogs</code> results. </p>
+   * A token to resume pagination of `ListResourceCatalogs` results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -10429,145 +12374,173 @@ export interface ListResourceCatalogsResponse {
  */
 export interface ListSpacesRequest {
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>This parameter defines the maximum number of results that can be return in a single response. The <code>MaxResults</code> parameter is an upper bound, not a target. If there are more results available than the value specified, a <code>NextToken</code> is provided in the response. The <code>NextToken</code> indicates that the user should get the next set of results by providing this token as a part of a subsequent call. The default value for <code>MaxResults</code> is 10.</p>
+   * This parameter defines the maximum number of results that can be return in a single response. The `MaxResults` parameter is an upper
+   * bound, not a target. If there are more results available than the value specified, a `NextToken` is provided in the response. The
+   * `NextToken` indicates that the user should get the next set of results by providing this token as a part of a subsequent call. The
+   * default value for `MaxResults` is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The sort order for the results. The default is <code>Ascending</code>.</p>
+   * The sort order for the results. The default is `Ascending`.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The parameter by which to sort the results. The default is <code>CreationTime</code>.</p>
+   * The parameter by which to sort the results. The default is `CreationTime`.
+   *
    * @public
    */
   SortBy?: SpaceSortKey | undefined;
 
   /**
-   * <p>A parameter to search for the domain ID.</p>
+   * A parameter to search for the domain ID.
+   *
    * @public
    */
   DomainIdEquals?: string | undefined;
 
   /**
-   * <p>A parameter by which to filter the results.</p>
+   * A parameter by which to filter the results.
+   *
    * @public
    */
   SpaceNameContains?: string | undefined;
 }
 
 /**
- * <p>Specifies summary information about the ownership settings.</p>
+ * Specifies summary information about the ownership settings.
+ *
  * @public
  */
 export interface OwnershipSettingsSummary {
   /**
-   * <p>The user profile who is the owner of the space.</p>
+   * The user profile who is the owner of the space.
+   *
    * @public
    */
   OwnerUserProfileName?: string | undefined;
 }
 
 /**
- * <p>Specifies summary information about the space settings.</p>
+ * Specifies summary information about the space settings.
+ *
  * @public
  */
 export interface SpaceSettingsSummary {
   /**
-   * <p>The type of app created within the space.</p>
+   * The type of app created within the space.
+   *
    * @public
    */
   AppType?: AppType | undefined;
 
   /**
-   * <p>A setting that enables or disables remote access for a SageMaker space. When enabled, this allows you to connect to the remote space from your local IDE.</p>
+   * A setting that enables or disables remote access for a SageMaker space. When enabled, this allows you to connect to the remote space
+   * from your local IDE.
+   *
    * @public
    */
   RemoteAccess?: FeatureStatus | undefined;
 
   /**
-   * <p>The storage settings for a space.</p>
+   * The storage settings for a space.
+   *
    * @public
    */
   SpaceStorageSettings?: SpaceStorageSettings | undefined;
 }
 
 /**
- * <p>Specifies summary information about the space sharing settings.</p>
+ * Specifies summary information about the space sharing settings.
+ *
  * @public
  */
 export interface SpaceSharingSettingsSummary {
   /**
-   * <p>Specifies the sharing type of the space.</p>
+   * Specifies the sharing type of the space.
+   *
    * @public
    */
   SharingType?: SharingType | undefined;
 }
 
 /**
- * <p>The space's details.</p>
+ * The space's details.
+ *
  * @public
  */
 export interface SpaceDetails {
   /**
-   * <p>The ID of the associated domain.</p>
+   * The ID of the associated domain.
+   *
    * @public
    */
   DomainId?: string | undefined;
 
   /**
-   * <p>The name of the space.</p>
+   * The name of the space.
+   *
    * @public
    */
   SpaceName?: string | undefined;
 
   /**
-   * <p>The status.</p>
+   * The status.
+   *
    * @public
    */
   Status?: SpaceStatus | undefined;
 
   /**
-   * <p>The creation time.</p>
+   * The creation time.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The last modified time.</p>
+   * The last modified time.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>Specifies summary information about the space settings.</p>
+   * Specifies summary information about the space settings.
+   *
    * @public
    */
   SpaceSettingsSummary?: SpaceSettingsSummary | undefined;
 
   /**
-   * <p>Specifies summary information about the space sharing settings.</p>
+   * Specifies summary information about the space sharing settings.
+   *
    * @public
    */
   SpaceSharingSettingsSummary?: SpaceSharingSettingsSummary | undefined;
 
   /**
-   * <p>Specifies summary information about the ownership settings.</p>
+   * Specifies summary information about the ownership settings.
+   *
    * @public
    */
   OwnershipSettingsSummary?: OwnershipSettingsSummary | undefined;
 
   /**
-   * <p>The name of the space that appears in the Studio UI.</p>
+   * The name of the space that appears in the Studio UI.
+   *
    * @public
    */
   SpaceDisplayName?: string | undefined;
@@ -10578,13 +12551,15 @@ export interface SpaceDetails {
  */
 export interface ListSpacesResponse {
   /**
-   * <p>The list of spaces.</p>
+   * The list of spaces.
+   *
    * @public
    */
   Spaces?: SpaceDetails[] | undefined;
 
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -10595,31 +12570,36 @@ export interface ListSpacesResponse {
  */
 export interface ListStageDevicesRequest {
   /**
-   * <p>The response from the last list when returning a list large enough to neeed tokening.</p>
+   * The response from the last list when returning a list large enough to neeed tokening.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of requests to select.</p>
+   * The maximum number of requests to select.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The name of the edge deployment plan.</p>
+   * The name of the edge deployment plan.
+   *
    * @public
    */
   EdgeDeploymentPlanName: string | undefined;
 
   /**
-   * <p>Toggle for excluding devices deployed in other stages.</p>
+   * Toggle for excluding devices deployed in other stages.
+   *
    * @public
    */
   ExcludeDevicesDeployedInOtherStage?: boolean | undefined;
 
   /**
-   * <p>The name of the stage in the deployment.</p>
+   * The name of the stage in the deployment.
+   *
    * @public
    */
   StageName: string | undefined;
@@ -10630,13 +12610,15 @@ export interface ListStageDevicesRequest {
  */
 export interface ListStageDevicesResponse {
   /**
-   * <p>List of summaries of devices allocated to the stage.</p>
+   * List of summaries of devices allocated to the stage.
+   *
    * @public
    */
   DeviceDeploymentSummaries: DeviceDeploymentSummary[] | undefined;
 
   /**
-   * <p>The token to use when calling the next page of results.</p>
+   * The token to use when calling the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -10647,97 +12629,117 @@ export interface ListStageDevicesResponse {
  */
 export interface ListStudioLifecycleConfigsRequest {
   /**
-   * <p>The total number of items to return in the response. If the total number of items available is more than the value specified, a <code>NextToken</code> is provided in the response. To resume pagination, provide the <code>NextToken</code> value in the as part of a subsequent call. The default value is 10.</p>
+   * The total number of items to return in the response. If the total number of items available is more than the value specified, a
+   * `NextToken` is provided in the response. To resume pagination, provide the `NextToken` value in the as part of a subsequent call. The
+   * default value is 10.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>If the previous call to ListStudioLifecycleConfigs didn't return the full set of Lifecycle Configurations, the call returns a token for getting the next set of Lifecycle Configurations.</p>
+   * If the previous call to ListStudioLifecycleConfigs didn't return the full set of Lifecycle Configurations, the call returns a token for
+   * getting the next set of Lifecycle Configurations.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A string in the Lifecycle Configuration name. This filter returns only Lifecycle Configurations whose name contains the specified string.</p>
+   * A string in the Lifecycle Configuration name. This filter returns only Lifecycle Configurations whose name contains the specified
+   * string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>A parameter to search for the App Type to which the Lifecycle Configuration is attached.</p>
+   * A parameter to search for the App Type to which the Lifecycle Configuration is attached.
+   *
    * @public
    */
   AppTypeEquals?: StudioLifecycleConfigAppType | undefined;
 
   /**
-   * <p>A filter that returns only Lifecycle Configurations created on or before the specified time.</p>
+   * A filter that returns only Lifecycle Configurations created on or before the specified time.
+   *
    * @public
    */
   CreationTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only Lifecycle Configurations created on or after the specified time.</p>
+   * A filter that returns only Lifecycle Configurations created on or after the specified time.
+   *
    * @public
    */
   CreationTimeAfter?: Date | undefined;
 
   /**
-   * <p>A filter that returns only Lifecycle Configurations modified before the specified time.</p>
+   * A filter that returns only Lifecycle Configurations modified before the specified time.
+   *
    * @public
    */
   ModifiedTimeBefore?: Date | undefined;
 
   /**
-   * <p>A filter that returns only Lifecycle Configurations modified after the specified time.</p>
+   * A filter that returns only Lifecycle Configurations modified after the specified time.
+   *
    * @public
    */
   ModifiedTimeAfter?: Date | undefined;
 
   /**
-   * <p>The property used to sort results. The default value is CreationTime.</p>
+   * The property used to sort results. The default value is CreationTime.
+   *
    * @public
    */
   SortBy?: StudioLifecycleConfigSortKey | undefined;
 
   /**
-   * <p>The sort order. The default value is Descending.</p>
+   * The sort order. The default value is Descending.
+   *
    * @public
    */
   SortOrder?: SortOrder | undefined;
 }
 
 /**
- * <p>Details of the Amazon SageMaker AI Studio Lifecycle Configuration.</p>
+ * Details of the Amazon SageMaker AI Studio Lifecycle Configuration.
+ *
  * @public
  */
 export interface StudioLifecycleConfigDetails {
   /**
-   * <p> The Amazon Resource Name (ARN) of the Lifecycle Configuration.</p>
+   * The Amazon Resource Name (ARN) of the Lifecycle Configuration.
+   *
    * @public
    */
   StudioLifecycleConfigArn?: string | undefined;
 
   /**
-   * <p>The name of the Amazon SageMaker AI Studio Lifecycle Configuration.</p>
+   * The name of the Amazon SageMaker AI Studio Lifecycle Configuration.
+   *
    * @public
    */
   StudioLifecycleConfigName?: string | undefined;
 
   /**
-   * <p>The creation time of the Amazon SageMaker AI Studio Lifecycle Configuration.</p>
+   * The creation time of the Amazon SageMaker AI Studio Lifecycle Configuration.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>This value is equivalent to CreationTime because Amazon SageMaker AI Studio Lifecycle Configurations are immutable.</p>
+   * This value is equivalent to CreationTime because Amazon SageMaker AI Studio Lifecycle Configurations are immutable.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>The App type to which the Lifecycle Configuration is attached.</p>
+   * The App type to which the Lifecycle Configuration is attached.
+   *
    * @public
    */
   StudioLifecycleConfigAppType?: StudioLifecycleConfigAppType | undefined;
@@ -10748,13 +12750,15 @@ export interface StudioLifecycleConfigDetails {
  */
 export interface ListStudioLifecycleConfigsResponse {
   /**
-   * <p>If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.</p>
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of Lifecycle Configurations and their properties.</p>
+   * A list of Lifecycle Configurations and their properties.
+   *
    * @public
    */
   StudioLifecycleConfigs?: StudioLifecycleConfigDetails[] | undefined;
@@ -10765,19 +12769,23 @@ export interface ListStudioLifecycleConfigsResponse {
  */
 export interface ListSubscribedWorkteamsRequest {
   /**
-   * <p>A string in the work team name. This filter returns only work teams whose name contains the specified string.</p>
+   * A string in the work team name. This filter returns only work teams whose name contains the specified string.
+   *
    * @public
    */
   NameContains?: string | undefined;
 
   /**
-   * <p>If the result of the previous <code>ListSubscribedWorkteams</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of labeling jobs, use the token in the next request.</p>
+   * If the result of the previous `ListSubscribedWorkteams` request was truncated, the response includes a `NextToken`. To retrieve the
+   * next set of labeling jobs, use the token in the next request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of work teams to return in each page of the response.</p>
+   * The maximum number of work teams to return in each page of the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;

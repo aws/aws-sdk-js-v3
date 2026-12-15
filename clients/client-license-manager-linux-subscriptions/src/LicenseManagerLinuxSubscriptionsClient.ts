@@ -282,7 +282,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -302,7 +303,8 @@ export type LicenseManagerLinuxSubscriptionsClientConfigType = Partial<__SmithyC
 /**
  * @public
  *
- *  The configuration interface of LicenseManagerLinuxSubscriptionsClient class constructor that set the region, credentials and other options.
+ *  The configuration interface of LicenseManagerLinuxSubscriptionsClient class constructor that set the region, credentials and other
+ *  options.
  */
 export interface LicenseManagerLinuxSubscriptionsClientConfig extends LicenseManagerLinuxSubscriptionsClientConfigType {}
 
@@ -322,13 +324,14 @@ export type LicenseManagerLinuxSubscriptionsClientResolvedConfigType = __SmithyR
 /**
  * @public
  *
- *  The resolved configuration interface of LicenseManagerLinuxSubscriptionsClient class. This is resolved and normalized from the {@link LicenseManagerLinuxSubscriptionsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LicenseManagerLinuxSubscriptionsClient class. This is resolved and normalized from the
+ *  {@link LicenseManagerLinuxSubscriptionsClientConfig | constructor configuration interface}.
  */
 export interface LicenseManagerLinuxSubscriptionsClientResolvedConfig extends LicenseManagerLinuxSubscriptionsClientResolvedConfigType {}
 
 /**
- * <p>With License Manager, you can discover and track your commercial Linux subscriptions on running
- *       Amazon EC2 instances.</p>
+ * With License Manager, you can discover and track your commercial Linux subscriptions on running Amazon EC2 instances.
+ *
  * @public
  */
 export class LicenseManagerLinuxSubscriptionsClient extends __Client<
@@ -338,7 +341,8 @@ export class LicenseManagerLinuxSubscriptionsClient extends __Client<
   LicenseManagerLinuxSubscriptionsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LicenseManagerLinuxSubscriptionsClient class. This is resolved and normalized from the {@link LicenseManagerLinuxSubscriptionsClientConfig | constructor configuration interface}.
+   * The resolved configuration of LicenseManagerLinuxSubscriptionsClient class. This is resolved and normalized from the
+   * {@link LicenseManagerLinuxSubscriptionsClientConfig | constructor configuration interface}.
    */
   readonly config: LicenseManagerLinuxSubscriptionsClientResolvedConfig;
 

@@ -23,13 +23,13 @@ export interface CreateWorkloadIdentityProviderCommandInput extends CreateWorklo
 export interface CreateWorkloadIdentityProviderCommandOutput extends CreateWorkloadIdentityProviderResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a workload identity provider in your account or in your organization,
- *             according to <code>ResourceScope</code>. A provider is the issuer and the trust boundary
- *             for every workload identifier minted under it.</p>
- *          <p>The provider's name must be unique within the collection it is created in. A name
- *             conflict returns <code>EntityAlreadyExistsException</code>.</p>
- *          <p>IAM creates one JSON Web Token (JWT) outbound signer for each supported signing
- *             algorithm along with the provider.</p>
+ * Creates a workload identity provider in your account or in your organization, according to `ResourceScope`. A provider is the issuer
+ * and the trust boundary for every workload identifier minted under it.
+ *
+ * The provider's name must be unique within the collection it is created in. A name conflict returns `EntityAlreadyExistsException`.
+ *
+ * IAM creates one JSON Web Token (JWT) outbound signer for each supported signing algorithm along with the provider.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -104,28 +104,30 @@ export interface CreateWorkloadIdentityProviderCommandOutput extends CreateWorkl
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link ConcurrentModificationException} (client fault)
- *  <p>The request was rejected because multiple requests to change this object were submitted
- *       simultaneously. Wait a few minutes and submit your request again.</p>
+ *
+ * The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit
+ * your request again.
  *
  * @throws {@link EntityAlreadyExistsException} (client fault)
- *  <p>The request was rejected because it attempted to create a resource that already
- *       exists.</p>
+ *
+ * The request was rejected because it attempted to create a resource that already exists.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The request was rejected because it attempted to create resources beyond the current
- *       Amazon Web Services account limits. The error message describes the limit exceeded.</p>
+ *
+ * The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error
+ * message describes the limit exceeded.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

@@ -63,11 +63,11 @@ export type Status = (typeof Status)[keyof typeof Status];
  */
 export const OnAttributeConflict = {
   /**
-   * <p>Keeps the existing attribute value and ignores the registration value.</p>
+   * Keeps the existing attribute value and ignores the registration value.
    */
   PRESERVE: "PRESERVE",
   /**
-   * <p>Replaces the existing attribute value with the registration value. This is the default.</p>
+   * Replaces the existing attribute value with the registration value. This is the default.
    */
   REPLACE: "REPLACE",
 } as const;
@@ -95,15 +95,15 @@ export type VoiceMessageBodyTextType = (typeof VoiceMessageBodyTextType)[keyof t
  */
 export const CodeType = {
   /**
-   * <p>Uppercase letters A to Z.</p>
+   * Uppercase letters A to Z.
    */
   ALPHA: "ALPHA",
   /**
-   * <p>Uppercase letters A to Z and digits 0 to 9.</p>
+   * Uppercase letters A to Z and digits 0 to 9.
    */
   ALPHANUMERIC: "ALPHANUMERIC",
   /**
-   * <p>Digits 0 to 9.</p>
+   * Digits 0 to 9.
    */
   NUMERIC: "NUMERIC",
 } as const;
@@ -145,15 +145,15 @@ export type JobStatus = (typeof JobStatus)[keyof typeof JobStatus];
  */
 export const NotifyChannel = {
   /**
-   * <p>Delivers the code in an SMS text message.</p>
+   * Delivers the code in an SMS text message.
    */
   TEXT: "TEXT",
   /**
-   * <p>Delivers the code in a voice call.</p>
+   * Delivers the code in a voice call.
    */
   VOICE: "VOICE",
   /**
-   * <p>Delivers the code in a WhatsApp message that uses an authentication template.</p>
+   * Delivers the code in a WhatsApp message that uses an authentication template.
    */
   WHATSAPP: "WHATSAPP",
 } as const;
@@ -168,11 +168,12 @@ export type NotifyChannel = (typeof NotifyChannel)[keyof typeof NotifyChannel];
  */
 export const VerificationStatus = {
   /**
-   * <p>The submitted code doesn't match, has expired, or has used all of its allowed attempts. If the code expired or has no attempts left, request a new verification code.</p>
+   * The submitted code doesn't match, has expired, or has used all of its allowed attempts. If the code expired or has no attempts left,
+   * request a new verification code.
    */
   INVALID: "INVALID",
   /**
-   * <p>The submitted code matches an active verification within its validity period.</p>
+   * The submitted code matches an active verification within its validity period.
    */
   VALID: "VALID",
 } as const;

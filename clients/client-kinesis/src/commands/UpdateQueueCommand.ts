@@ -23,20 +23,20 @@ export interface UpdateQueueCommandInput extends UpdateQueueInput {}
 export interface UpdateQueueCommandOutput extends UpdateQueueOutput, __MetadataBearer {}
 
 /**
- * <p>Updates the configuration attributes of the specified queue. You can change the queue's
- *             visibility timeout, its dead-letter handling configuration, or both.</p>
- *          <p>A new visibility timeout applies to records received after the update completes. Records
- *             that are already in flight keep the visibility timeout they were received with. To change
- *             the visibility timeout of a record that is already in flight, use
- *             <a>UpdateQueueRecordsVisibility</a>.</p>
- *          <p>
- *             <code>UpdateQueue</code> is an asynchronous operation. Upon receiving an
- *             <code>UpdateQueue</code> request, Amazon Kinesis Data Streams sets the
- *             <code>QueueStatus</code> to <code>UPDATING</code>, and sets it back to
- *             <code>ACTIVE</code> when the update is complete. You can continue to receive and
- *             acknowledge records while the queue is <code>UPDATING</code>.</p>
- *          <p>You can't change the data stream or the starting position of a queue after you create
- *             it. To read from a different stream or position, create a new queue.</p>
+ * Updates the configuration attributes of the specified queue. You can change the queue's visibility timeout, its dead-letter handling
+ * configuration, or both.
+ *
+ * A new visibility timeout applies to records received after the update completes. Records that are already in flight keep the visibility
+ * timeout they were received with. To change the visibility timeout of a record that is already in flight, use
+ * UpdateQueueRecordsVisibility.
+ *
+ * `UpdateQueue` is an asynchronous operation. Upon receiving an `UpdateQueue` request, Amazon Kinesis Data Streams sets the `QueueStatus`
+ * to `UPDATING`, and sets it back to `ACTIVE` when the update is complete. You can continue to receive and acknowledge records while the
+ * queue is `UPDATING`.
+ *
+ * You can't change the data stream or the starting position of a queue after you create it. To read from a different stream or position,
+ * create a new queue.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -91,37 +91,38 @@ export interface UpdateQueueCommandOutput extends UpdateQueueOutput, __MetadataB
  * @see {@link KinesisClientResolvedConfig | config} for KinesisClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Specifies that you do not have the permissions required to perform this
- *             operation.</p>
+ *
+ * Specifies that you do not have the permissions required to perform this operation.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>The processing of the request failed because of an unknown error, exception, or
- *             failure.</p>
+ *
+ * The processing of the request failed because of an unknown error, exception, or failure.
  *
  * @throws {@link InvalidArgumentException} (client fault)
- *  <p>A specified parameter exceeds its restrictions, is not supported, or can't be used.
- *             For more information, see the returned message.</p>
+ *
+ * A specified parameter exceeds its restrictions, is not supported, or can't be used. For more information, see the returned message.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The requested resource exceeds the maximum number allowed, or the number of concurrent
- *             stream requests exceeds the maximum number allowed. </p>
+ *
+ * The requested resource exceeds the maximum number allowed, or the number of concurrent stream requests exceeds the maximum number
+ * allowed.
  *
  * @throws {@link ResourceInUseException} (client fault)
- *  <p>The resource is not available for this operation. For successful operation, the
- *             resource must be in the <code>ACTIVE</code> state.</p>
+ *
+ * The resource is not available for this operation. For successful operation, the resource must be in the `ACTIVE` state.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource could not be found. The stream might not be specified
- *             correctly.</p>
+ *
+ * The requested resource could not be found. The stream might not be specified correctly.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation. For example, a parameter value is not valid, a
- *             combination of parameters is not supported, or the operation is not supported for the
- *             stream's capacity mode. The error message describes the specific reason.</p>
+ *
+ * The request failed validation. For example, a parameter value is not valid, a combination of parameters is not supported, or the
+ * operation is not supported for the stream's capacity mode. The error message describes the specific reason.
  *
  * @throws {@link KinesisServiceException}
- * <p>Base exception class for all service exceptions from Kinesis service.</p>
  *
+ * Base exception class for all service exceptions from Kinesis service.
  *
  * @public
  */

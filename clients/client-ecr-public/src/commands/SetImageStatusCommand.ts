@@ -23,10 +23,9 @@ export interface SetImageStatusCommandInput extends SetImageStatusRequest {}
 export interface SetImageStatusCommandOutput extends SetImageStatusResponse, __MetadataBearer {}
 
 /**
- * <p>Sets the status of an image in a premium repository to <code>ACTIVE</code> or
- *          <code>DEPRECATED</code>. When you deprecate an image, Amazon ECR deletes it after the
- *          deprecation period ends. You can't use this operation while the repository is in the
- *          <code>DRAFT</code> state.</p>
+ * Sets the status of an image in a premium repository to `ACTIVE` or `DEPRECATED`. When you deprecate an image, Amazon ECR deletes it
+ * after the deprecation period ends. You can't use this operation while the repository is in the `DRAFT` state.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -68,38 +67,41 @@ export interface SetImageStatusCommandOutput extends SetImageStatusResponse, __M
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Another operation is in progress on the same resource. Wait and then retry the
- *          request.</p>
+ *
+ * Another operation is in progress on the same resource. Wait and then retry the request.
  *
  * @throws {@link ImageNotFoundException} (client fault)
- *  <p>The image requested doesn't exist in the specified repository. Check the image tag or
- *          digest. To list the images in a repository, use <code>DescribeImages</code> or
- *          <code>DescribeImageTags</code>, or for a premium repository that you're entitled to,
- *          <code>DescribeEntitledImages</code> or <code>DescribeEntitledImageTags</code>.</p>
+ *
+ * The image requested doesn't exist in the specified repository. Check the image tag or digest. To list the images in a repository, use
+ * `DescribeImages` or `DescribeImageTags`, or for a premium repository that you're entitled to, `DescribeEntitledImages` or
+ * `DescribeEntitledImageTags`.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>The specified parameter is invalid. Review the available parameters for the API
- *          request.</p>
+ *
+ * The specified parameter is invalid. Review the available parameters for the API request.
  *
  * @throws {@link RepositoryNotFoundException} (client fault)
- *  <p>The specified repository can't be found. Check the spelling of the specified repository
- *          and ensure that you're performing operations on the correct registry.</p>
+ *
+ * The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on
+ * the correct registry.
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ *
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region. Check that the action is available in the
- *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ *
+ * The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and
+ * try again in a supported Region.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>There was an error validating the request. Check the request parameters and try
- *          again.</p>
+ *
+ * There was an error validating the request. Check the request parameters and try again.
  *
  * @throws {@link ECRPUBLICServiceException}
- * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
  *
+ * Base exception class for all service exceptions from ECRPUBLIC service.
  *
  * @example To deprecate an image in a premium repository
  * ```javascript

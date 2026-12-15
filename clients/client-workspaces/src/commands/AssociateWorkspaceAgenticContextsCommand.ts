@@ -26,7 +26,10 @@ export interface AssociateWorkspaceAgenticContextsCommandInput extends Associate
 export interface AssociateWorkspaceAgenticContextsCommandOutput extends AssociateWorkspaceAgenticContextsResult, __MetadataBearer {}
 
 /**
- * <p>Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns <code>ServiceQuotaExceededException</code>.</p>
+ * Associates agentic contexts with the specified WorkSpace. The operation ignores contexts that are already associated with the
+ * WorkSpace. A WorkSpace can have up to 50 contexts. If the request would exceed this limit, the operation returns
+ * `ServiceQuotaExceededException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,26 +57,33 @@ export interface AssociateWorkspaceAgenticContextsCommandOutput extends Associat
  * @see {@link WorkSpacesClientResolvedConfig | config} for WorkSpacesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The user is not authorized to access a resource.</p>
+ *
+ * The user is not authorized to access a resource.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+ *
+ * The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in
+ * use. Resolve the conflict, and then retry your request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource could not be found.</p>
+ *
+ * The resource could not be found.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+ *
+ * The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled. Retry the request with exponential backoff.</p>
+ *
+ * The request was throttled. Retry the request with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+ *
+ * Your request failed validation. Check the error message for the parameter that isn't valid.
  *
  * @throws {@link WorkSpacesServiceException}
- * <p>Base exception class for all service exceptions from WorkSpaces service.</p>
  *
+ * Base exception class for all service exceptions from WorkSpaces service.
  *
  * @example Example – Adding a context to a WorkSpace
  * ```javascript

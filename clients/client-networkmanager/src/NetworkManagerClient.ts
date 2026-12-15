@@ -888,7 +888,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -928,12 +929,15 @@ export type NetworkManagerClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of NetworkManagerClient class. This is resolved and normalized from the {@link NetworkManagerClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of NetworkManagerClient class. This is resolved and normalized from the
+ *  {@link NetworkManagerClientConfig | constructor configuration interface}.
  */
 export interface NetworkManagerClientResolvedConfig extends NetworkManagerClientResolvedConfigType {}
 
 /**
- * <p>Amazon Web Services enables you to centrally manage your Amazon Web Services Cloud WAN core network and your Transit Gateway network across Amazon Web Services accounts, Regions, and on-premises locations.</p>
+ * Amazon Web Services enables you to centrally manage your Amazon Web Services Cloud WAN core network and your Transit Gateway network
+ * across Amazon Web Services accounts, Regions, and on-premises locations.
+ *
  * @public
  */
 export class NetworkManagerClient extends __Client<
@@ -943,7 +947,8 @@ export class NetworkManagerClient extends __Client<
   NetworkManagerClientResolvedConfig
 > {
   /**
-   * The resolved configuration of NetworkManagerClient class. This is resolved and normalized from the {@link NetworkManagerClientConfig | constructor configuration interface}.
+   * The resolved configuration of NetworkManagerClient class. This is resolved and normalized from the
+   * {@link NetworkManagerClientConfig | constructor configuration interface}.
    */
   readonly config: NetworkManagerClientResolvedConfig;
 

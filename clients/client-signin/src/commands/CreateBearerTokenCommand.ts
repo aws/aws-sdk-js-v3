@@ -23,7 +23,8 @@ export interface CreateBearerTokenCommandInput extends CreateBearerTokenRequest 
 export interface CreateBearerTokenCommandOutput extends CreateBearerTokenResponse, __MetadataBearer {}
 
 /**
- * Creates a bearer token that represents your IAM credentials and can be used to access a supported AWS service. By default, the token is valid for 12 hours.
+ * Creates a bearer token that represents your IAM credentials and can be used to access a supported AWS service. By default, the token is
+ * valid for 12 hours.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,8 +67,8 @@ export interface CreateBearerTokenCommandOutput extends CreateBearerTokenRespons
  *  The request failed because it contains a malformed, missing, or invalid parameter.
  *
  * @throws {@link SigninServiceException}
- * <p>Base exception class for all service exceptions from Signin service.</p>
  *
+ * Base exception class for all service exceptions from Signin service.
  *
  * @public
  */

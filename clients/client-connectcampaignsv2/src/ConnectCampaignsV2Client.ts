@@ -411,7 +411,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -451,7 +452,8 @@ export type ConnectCampaignsV2ClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of ConnectCampaignsV2Client class. This is resolved and normalized from the {@link ConnectCampaignsV2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ConnectCampaignsV2Client class. This is resolved and normalized from the
+ *  {@link ConnectCampaignsV2ClientConfig | constructor configuration interface}.
  */
 export interface ConnectCampaignsV2ClientResolvedConfig extends ConnectCampaignsV2ClientResolvedConfigType {}
 
@@ -466,7 +468,8 @@ export class ConnectCampaignsV2Client extends __Client<
   ConnectCampaignsV2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ConnectCampaignsV2Client class. This is resolved and normalized from the {@link ConnectCampaignsV2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of ConnectCampaignsV2Client class. This is resolved and normalized from the
+   * {@link ConnectCampaignsV2ClientConfig | constructor configuration interface}.
    */
   readonly config: ConnectCampaignsV2ClientResolvedConfig;
 

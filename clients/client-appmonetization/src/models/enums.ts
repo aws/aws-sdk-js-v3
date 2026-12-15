@@ -567,7 +567,8 @@ export const EntitlementReasonCategory = {
    */
   CAPABILITY: "CAPABILITY",
   /**
-   * Decision produced by the service itself rather than a plan gate: a fail-open ALLOW on an internal or data-integrity fault (see SERVICE_DEGRADED).
+   * Decision produced by the service itself rather than a plan gate: a fail-open ALLOW on an internal or data-integrity fault (see
+   * SERVICE_DEGRADED).
    */
   SYSTEM: "SYSTEM",
   /**
@@ -606,7 +607,8 @@ export const EntitlementReasonCode = {
    */
   NO_SUBSCRIPTION: "NO_SUBSCRIPTION",
   /**
-   * Denied; the buyer has no subscription and the prepaid usage-pack units for this action's metric are exhausted. This is the buy-more-units signal.
+   * Denied; the buyer has no subscription and the prepaid usage-pack units for this action's metric are exhausted. This is the
+   * buy-more-units signal.
    */
   OUT_OF_UNITS: "OUT_OF_UNITS",
   /**
@@ -614,7 +616,8 @@ export const EntitlementReasonCode = {
    */
   OVERAGE_ACCRUING: "OVERAGE_ACCRUING",
   /**
-   * Allowed; the subscription's last payment failed and the buyer is inside the grace period. Access is retained; show the buyer a prompt to update their payment method.
+   * Allowed; the subscription's last payment failed and the buyer is inside the grace period. Access is retained; show the buyer a prompt
+   * to update their payment method.
    */
   PAYMENT_PAST_DUE: "PAYMENT_PAST_DUE",
   /**
@@ -622,7 +625,8 @@ export const EntitlementReasonCode = {
    */
   QUOTA_EXCEEDED: "QUOTA_EXCEEDED",
   /**
-   * Allowed; the service could not fully evaluate the request (for example, the user's plan could not be read) and failed open. The decision is ALLOW; apply your own stricter policy if your action is costly. Category is SYSTEM.
+   * Allowed; the service could not fully evaluate the request (for example, the user's plan could not be read) and failed open. The
+   * decision is ALLOW; apply your own stricter policy if your action is costly. Category is SYSTEM.
    */
   SERVICE_DEGRADED: "SERVICE_DEGRADED",
   /**
@@ -630,7 +634,8 @@ export const EntitlementReasonCode = {
    */
   SUBSCRIPTION_INACTIVE: "SUBSCRIPTION_INACTIVE",
   /**
-   * Denied; the subscription is suspended for non-payment after the grace period. Cured when the outstanding invoice is paid or the payment method is updated.
+   * Denied; the subscription is suspended for non-payment after the grace period. Cured when the outstanding invoice is paid or the payment
+   * method is updated.
    */
   SUBSCRIPTION_SUSPENDED: "SUBSCRIPTION_SUSPENDED",
   /**

@@ -355,7 +355,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -401,12 +402,16 @@ export type NeptuneGraphClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of NeptuneGraphClient class. This is resolved and normalized from the {@link NeptuneGraphClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of NeptuneGraphClient class. This is resolved and normalized from the
+ *  {@link NeptuneGraphClientConfig | constructor configuration interface}.
  */
 export interface NeptuneGraphClientResolvedConfig extends NeptuneGraphClientResolvedConfigType {}
 
 /**
- * <p>Neptune Analytics is a new analytics database engine for Amazon Neptune that helps customers get to insights faster by quickly processing large amounts of graph data, invoking popular graph analytic algorithms in low-latency queries, and getting analytics results in seconds.</p>
+ * Neptune Analytics is a new analytics database engine for Amazon Neptune that helps customers get to insights faster by quickly
+ * processing large amounts of graph data, invoking popular graph analytic algorithms in low-latency queries, and getting analytics
+ * results in seconds.
+ *
  * @public
  */
 export class NeptuneGraphClient extends __Client<
@@ -416,7 +421,8 @@ export class NeptuneGraphClient extends __Client<
   NeptuneGraphClientResolvedConfig
 > {
   /**
-   * The resolved configuration of NeptuneGraphClient class. This is resolved and normalized from the {@link NeptuneGraphClientConfig | constructor configuration interface}.
+   * The resolved configuration of NeptuneGraphClient class. This is resolved and normalized from the
+   * {@link NeptuneGraphClientConfig | constructor configuration interface}.
    */
   readonly config: NeptuneGraphClientResolvedConfig;
 

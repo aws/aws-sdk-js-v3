@@ -699,7 +699,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -739,12 +740,20 @@ export type SecurityAgentClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of SecurityAgentClient class. This is resolved and normalized from the {@link SecurityAgentClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SecurityAgentClient class. This is resolved and normalized from the
+ *  {@link SecurityAgentClientConfig | constructor configuration interface}.
  */
 export interface SecurityAgentClientResolvedConfig extends SecurityAgentClientResolvedConfigType {}
 
 /**
- * <p>AWS Security Agent is a frontier agent that proactively secures your applications throughout the development lifecycle. It conducts automated security reviews tailored to your organizational requirements and delivers context-aware penetration testing on demand. By continuously validating security from design to deployment, AWS Security Agent helps prevent vulnerabilities early across all your environments. Key capabilities include design security review for architecture documents, code security review for pull requests in connected repositories, and on-demand penetration testing that discovers, validates, and remediates security vulnerabilities through tailored multi-step attack scenarios. For more information, see the <a href="https://docs.aws.amazon.com/securityagent/latest/userguide/what-is.html">AWS Security Agent User Guide</a>.</p>
+ * AWS Security Agent is a frontier agent that proactively secures your applications throughout the development lifecycle. It conducts
+ * automated security reviews tailored to your organizational requirements and delivers context-aware penetration testing on demand. By
+ * continuously validating security from design to deployment, AWS Security Agent helps prevent vulnerabilities early across all your
+ * environments. Key capabilities include design security review for architecture documents, code security review for pull requests in
+ * connected repositories, and on-demand penetration testing that discovers, validates, and remediates security vulnerabilities through
+ * tailored multi-step attack scenarios. For more information, see the [AWS Security Agent User
+ * Guide](https://docs.aws.amazon.com/securityagent/latest/userguide/what-is.html).
+ *
  * @public
  */
 export class SecurityAgentClient extends __Client<
@@ -754,7 +763,8 @@ export class SecurityAgentClient extends __Client<
   SecurityAgentClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SecurityAgentClient class. This is resolved and normalized from the {@link SecurityAgentClientConfig | constructor configuration interface}.
+   * The resolved configuration of SecurityAgentClient class. This is resolved and normalized from the
+   * {@link SecurityAgentClientConfig | constructor configuration interface}.
    */
   readonly config: SecurityAgentClientResolvedConfig;
 

@@ -156,6 +156,10 @@ const equivalentContents = (expected: any, generated: any): boolean => {
     return expected === generated;
   }
 
+  if (expected instanceof Date || generated instanceof Date) {
+    return expected instanceof Date && generated instanceof Date && expected.getTime() === generated.getTime();
+  }
+
   // If a test fails with an issue in the below 6 lines, it's likely
   // due to an issue in the nestedness or existence of the property
   // being compared.
@@ -224,6 +228,9 @@ function normalizeByteArrayType(data: any) {
   if (data instanceof Uint8Array) {
     return Uint8Array.from(data);
   }
+  if (data instanceof Date) {
+    return new Date(data.getTime());
+  }
   if (data instanceof String || data instanceof Boolean || data instanceof Number) {
     return data.valueOf();
   }
@@ -246,12 +253,7 @@ it("AwsQueryDateTimeWithNegativeOffset:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<DatetimeOffsetsResponse xmlns="https://example.com/">
-          <DatetimeOffsetsResult>
-              <datetime>2019-12-16T22:48:18-01:00</datetime>
-          </DatetimeOffsetsResult>
-      </DatetimeOffsetsResponse>
-      `
+      "<DatetimeOffsetsResponse xmlns=\"https://example.com/\">\n    <DatetimeOffsetsResult>\n        <datetime>2019-12-16T22:48:18-01:00</datetime>\n    </DatetimeOffsetsResult>\n</DatetimeOffsetsResponse>\n"
     ),
   });
 
@@ -296,12 +298,7 @@ it("AwsQueryDateTimeWithPositiveOffset:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<DatetimeOffsetsResponse xmlns="https://example.com/">
-          <DatetimeOffsetsResult>
-              <datetime>2019-12-17T00:48:18+01:00</datetime>
-          </DatetimeOffsetsResult>
-      </DatetimeOffsetsResponse>
-      `
+      "<DatetimeOffsetsResponse xmlns=\"https://example.com/\">\n    <DatetimeOffsetsResult>\n        <datetime>2019-12-17T00:48:18+01:00</datetime>\n    </DatetimeOffsetsResult>\n</DatetimeOffsetsResponse>\n"
     ),
   });
 
@@ -364,7 +361,7 @@ it("QueryEmptyInputAndEmptyOutput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=EmptyInputAndEmptyOutput&Version=2020-01-08`;
+    const bodyString = "Action=EmptyInputAndEmptyOutput&Version=2020-01-08";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -427,7 +424,7 @@ it("AwsQueryEndpointTrait:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=EndpointOperation&Version=2020-01-08`;
+    const bodyString = "Action=EndpointOperation&Version=2020-01-08";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -469,7 +466,7 @@ it("AwsQueryEndpointTraitWithHostLabel:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=EndpointWithHostLabelOperation&Version=2020-01-08&label=bar`;
+    const bodyString = "Action=EndpointWithHostLabelOperation&Version=2020-01-08&label=bar";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -487,18 +484,7 @@ it("QueryQueryFlattenedXmlMap:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<FlattenedXmlMapResponse xmlns="https://example.com/">
-          <FlattenedXmlMapResult>
-              <myMap>
-                  <key>foo</key>
-                  <value>Foo</value>
-              </myMap>
-              <myMap>
-                  <key>baz</key>
-                  <value>Baz</value>
-              </myMap>
-          </FlattenedXmlMapResult>
-      </FlattenedXmlMapResponse>`
+      "<FlattenedXmlMapResponse xmlns=\"https://example.com/\">\n    <FlattenedXmlMapResult>\n        <myMap>\n            <key>foo</key>\n            <value>Foo</value>\n        </myMap>\n        <myMap>\n            <key>baz</key>\n            <value>Baz</value>\n        </myMap>\n    </FlattenedXmlMapResult>\n</FlattenedXmlMapResponse>"
     ),
   });
 
@@ -546,18 +532,7 @@ it("QueryQueryFlattenedXmlMapWithXmlName:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<FlattenedXmlMapWithXmlNameResponse xmlns="https://example.com/">
-          <FlattenedXmlMapWithXmlNameResult>
-              <KVP>
-                  <K>a</K>
-                  <V>A</V>
-              </KVP>
-              <KVP>
-                  <K>b</K>
-                  <V>B</V>
-              </KVP>
-          </FlattenedXmlMapWithXmlNameResult>
-      </FlattenedXmlMapWithXmlNameResponse>`
+      "<FlattenedXmlMapWithXmlNameResponse xmlns=\"https://example.com/\">\n    <FlattenedXmlMapWithXmlNameResult>\n        <KVP>\n            <K>a</K>\n            <V>A</V>\n        </KVP>\n        <KVP>\n            <K>b</K>\n            <V>B</V>\n        </KVP>\n    </FlattenedXmlMapWithXmlNameResult>\n</FlattenedXmlMapWithXmlNameResponse>"
     ),
   });
 
@@ -605,18 +580,7 @@ it("QueryQueryFlattenedXmlMapWithXmlNamespace:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<FlattenedXmlMapWithXmlNamespaceResponse xmlns="https://example.com/">
-          <FlattenedXmlMapWithXmlNamespaceResult>
-              <KVP xmlns="https://the-member.example.com">
-                  <K xmlns="https://the-key.example.com">a</K>
-                  <V xmlns="https://the-value.example.com">A</V>
-              </KVP>
-              <KVP xmlns="https://the-member.example.com">
-                  <K xmlns="https://the-key.example.com">b</K>
-                  <V xmlns="https://the-value.example.com">B</V>
-              </KVP>
-          </FlattenedXmlMapWithXmlNamespaceResult>
-      </FlattenedXmlMapWithXmlNamespaceResponse>`
+      "<FlattenedXmlMapWithXmlNamespaceResponse xmlns=\"https://example.com/\">\n    <FlattenedXmlMapWithXmlNamespaceResult>\n        <KVP xmlns=\"https://the-member.example.com\">\n            <K xmlns=\"https://the-key.example.com\">a</K>\n            <V xmlns=\"https://the-value.example.com\">A</V>\n        </KVP>\n        <KVP xmlns=\"https://the-member.example.com\">\n            <K xmlns=\"https://the-key.example.com\">b</K>\n            <V xmlns=\"https://the-value.example.com\">B</V>\n        </KVP>\n    </FlattenedXmlMapWithXmlNamespaceResult>\n</FlattenedXmlMapWithXmlNamespaceResponse>"
     ),
   });
 
@@ -664,12 +628,7 @@ it("AwsQueryDateTimeWithFractionalSeconds:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<FractionalSecondsResponse xmlns="https://example.com/">
-          <FractionalSecondsResult>
-              <datetime>2000-01-02T20:34:56.123Z</datetime>
-          </FractionalSecondsResult>
-      </FractionalSecondsResponse>
-      `
+      "<FractionalSecondsResponse xmlns=\"https://example.com/\">\n    <FractionalSecondsResult>\n        <datetime>2000-01-02T20:34:56.123Z</datetime>\n    </FractionalSecondsResult>\n</FractionalSecondsResponse>\n"
     ),
   });
 
@@ -714,12 +673,7 @@ it("QueryGreetingWithErrors:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<GreetingWithErrorsResponse xmlns="https://example.com/">
-          <GreetingWithErrorsResult>
-              <greeting>Hello</greeting>
-          </GreetingWithErrorsResult>
-      </GreetingWithErrorsResponse>
-      `
+      "<GreetingWithErrorsResponse xmlns=\"https://example.com/\">\n    <GreetingWithErrorsResult>\n        <greeting>Hello</greeting>\n    </GreetingWithErrorsResult>\n</GreetingWithErrorsResponse>\n"
     ),
   });
 
@@ -764,15 +718,7 @@ it("QueryInvalidGreetingError:Error:GreetingWithErrors", async () => {
       {
         "content-type": "text/xml",
       },
-      `<ErrorResponse>
-         <Error>
-            <Type>Sender</Type>
-            <Code>InvalidGreeting</Code>
-            <Message>Hi</Message>
-         </Error>
-         <RequestId>foo-id</RequestId>
-      </ErrorResponse>
-      `
+      "<ErrorResponse>\n   <Error>\n      <Type>Sender</Type>\n      <Code>InvalidGreeting</Code>\n      <Message>Hi</Message>\n   </Error>\n   <RequestId>foo-id</RequestId>\n</ErrorResponse>\n"
     ),
   });
 
@@ -819,18 +765,7 @@ it("QueryComplexError:Error:GreetingWithErrors", async () => {
       {
         "content-type": "text/xml",
       },
-      `<ErrorResponse>
-         <Error>
-            <Type>Sender</Type>
-            <Code>ComplexError</Code>
-            <TopLevel>Top level</TopLevel>
-            <Nested>
-                <Foo>bar</Foo>
-            </Nested>
-         </Error>
-         <RequestId>foo-id</RequestId>
-      </ErrorResponse>
-      `
+      "<ErrorResponse>\n   <Error>\n      <Type>Sender</Type>\n      <Code>ComplexError</Code>\n      <TopLevel>Top level</TopLevel>\n      <Nested>\n          <Foo>bar</Foo>\n      </Nested>\n   </Error>\n   <RequestId>foo-id</RequestId>\n</ErrorResponse>\n"
     ),
   });
 
@@ -883,15 +818,7 @@ it("QueryCustomizedError:Error:GreetingWithErrors", async () => {
       {
         "content-type": "text/xml",
       },
-      `<ErrorResponse>
-         <Error>
-            <Type>Sender</Type>
-            <Code>Customized</Code>
-            <Message>Hi</Message>
-         </Error>
-         <RequestId>foo-id</RequestId>
-      </ErrorResponse>
-      `
+      "<ErrorResponse>\n   <Error>\n      <Type>Sender</Type>\n      <Code>Customized</Code>\n      <Message>Hi</Message>\n   </Error>\n   <RequestId>foo-id</RequestId>\n</ErrorResponse>\n"
     ),
   });
 
@@ -955,7 +882,7 @@ it("QueryHostWithPath:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=HostWithPathOperation&Version=2020-01-08`;
+    const bodyString = "Action=HostWithPathOperation&Version=2020-01-08";
     const unequalParts: any = compareEquivalentUnknownTypeBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -973,12 +900,7 @@ it("QueryIgnoresWrappingXmlName:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<IgnoresWrappingXmlNameResponse xmlns="https://example.com/">
-          <IgnoresWrappingXmlNameResult>
-              <foo>bar</foo>
-          </IgnoresWrappingXmlNameResult>
-      </IgnoresWrappingXmlNameResponse>
-      `
+      "<IgnoresWrappingXmlNameResponse xmlns=\"https://example.com/\">\n    <IgnoresWrappingXmlNameResult>\n        <foo>bar</foo>\n    </IgnoresWrappingXmlNameResult>\n</IgnoresWrappingXmlNameResponse>\n"
     ),
   });
 
@@ -1052,7 +974,7 @@ it("NestedStructures:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=NestedStructures&Version=2020-01-08&Nested.StringArg=foo&Nested.OtherArg=true&Nested.RecursiveArg.StringArg=baz`;
+    const bodyString = "Action=NestedStructures&Version=2020-01-08&Nested.StringArg=foo&Nested.OtherArg=true&Nested.RecursiveArg.StringArg=baz";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1085,7 +1007,7 @@ it("QueryNoInputAndNoOutput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=NoInputAndNoOutput&Version=2020-01-08`;
+    const bodyString = "Action=NoInputAndNoOutput&Version=2020-01-08";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1127,12 +1049,7 @@ it("QueryNoInputAndNoOutputWithResponseMetadata:Response", async () => {
       true,
       200,
       undefined,
-      `<NoInputAndNoOutputResponse>
-          <ResponseMetadata>
-              <RequestId>abc-123</RequestId>
-          </ResponseMetadata>
-      </NoInputAndNoOutputResponse>
-      `
+      "<NoInputAndNoOutputResponse>\n    <ResponseMetadata>\n        <RequestId>abc-123</RequestId>\n    </ResponseMetadata>\n</NoInputAndNoOutputResponse>\n"
     ),
   });
 
@@ -1179,7 +1096,7 @@ it("QueryNoInputAndOutput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=NoInputAndOutput&Version=2020-01-08`;
+    const bodyString = "Action=NoInputAndOutput&Version=2020-01-08";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1314,7 +1231,7 @@ it("QueryProtocolIdempotencyTokenAutoFill:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryIdempotencyTokenAutoFill&Version=2020-01-08&token=00000000-0000-4000-8000-000000000000`;
+    const bodyString = "Action=QueryIdempotencyTokenAutoFill&Version=2020-01-08&token=00000000-0000-4000-8000-000000000000";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1355,7 +1272,7 @@ it("QueryProtocolIdempotencyTokenAutoFillIsSet:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryIdempotencyTokenAutoFill&Version=2020-01-08&token=00000000-0000-4000-8000-000000000123`;
+    const bodyString = "Action=QueryIdempotencyTokenAutoFill&Version=2020-01-08&token=00000000-0000-4000-8000-000000000123";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1404,7 +1321,7 @@ it("QueryLists:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08&ListArg.member.1=foo&ListArg.member.2=bar&ListArg.member.3=baz&ComplexListArg.member.1.hi=hello&ComplexListArg.member.2.hi=hola`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08&ListArg.member.1=foo&ListArg.member.2=bar&ListArg.member.3=baz&ComplexListArg.member.1.hi=hello&ComplexListArg.member.2.hi=hola";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1442,7 +1359,7 @@ it("EmptyQueryLists:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08&ListArg=`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08&ListArg=";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1482,7 +1399,7 @@ it("FlattenedQueryLists:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08&FlattenedListArg.1=A&FlattenedListArg.2=B`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08&FlattenedListArg.1=A&FlattenedListArg.2=B";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1522,7 +1439,7 @@ it("QueryListArgWithXmlNameMember:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08&ListArgWithXmlNameMember.item.1=A&ListArgWithXmlNameMember.item.2=B`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08&ListArgWithXmlNameMember.item.1=A&ListArgWithXmlNameMember.item.2=B";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1562,7 +1479,7 @@ it("QueryFlattenedListArgWithXmlName:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08&Hi.1=A&Hi.2=B`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08&Hi.1=A&Hi.2=B";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1604,7 +1521,7 @@ it("QueryNestedStructWithList:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08&NestedWithList.ListArg.member.1=A&NestedWithList.ListArg.member.2=B`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08&NestedWithList.ListArg.member.1=A&NestedWithList.ListArg.member.2=B";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1644,7 +1561,7 @@ it("QuerySimpleQueryMaps:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryMaps&Version=2020-01-08&MapArg.entry.1.key=bar&MapArg.entry.1.value=Bar&MapArg.entry.2.key=foo&MapArg.entry.2.value=Foo`;
+    const bodyString = "Action=QueryMaps&Version=2020-01-08&MapArg.entry.1.key=bar&MapArg.entry.1.value=Bar&MapArg.entry.2.key=foo&MapArg.entry.2.value=Foo";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1683,7 +1600,7 @@ it("QuerySimpleQueryMapsWithXmlName:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryMaps&Version=2020-01-08&Foo.entry.1.key=foo&Foo.entry.1.value=Foo`;
+    const bodyString = "Action=QueryMaps&Version=2020-01-08&Foo.entry.1.key=foo&Foo.entry.1.value=Foo";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1727,7 +1644,7 @@ it("QueryComplexQueryMaps:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryMaps&Version=2020-01-08&ComplexMapArg.entry.1.key=bar&ComplexMapArg.entry.1.value.hi=Bar&ComplexMapArg.entry.2.key=foo&ComplexMapArg.entry.2.value.hi=Foo`;
+    const bodyString = "Action=QueryMaps&Version=2020-01-08&ComplexMapArg.entry.1.key=bar&ComplexMapArg.entry.1.value.hi=Bar&ComplexMapArg.entry.2.key=foo&ComplexMapArg.entry.2.value.hi=Foo";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1765,7 +1682,7 @@ it("QueryEmptyQueryMaps:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryMaps&Version=2020-01-08`;
+    const bodyString = "Action=QueryMaps&Version=2020-01-08";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1805,7 +1722,7 @@ it("QueryQueryMapWithMemberXmlName:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryMaps&Version=2020-01-08&MapWithXmlMemberName.entry.1.K=bar&MapWithXmlMemberName.entry.1.V=Bar&MapWithXmlMemberName.entry.2.K=foo&MapWithXmlMemberName.entry.2.V=Foo`;
+    const bodyString = "Action=QueryMaps&Version=2020-01-08&MapWithXmlMemberName.entry.1.K=bar&MapWithXmlMemberName.entry.1.V=Bar&MapWithXmlMemberName.entry.2.K=foo&MapWithXmlMemberName.entry.2.V=Foo";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1845,7 +1762,7 @@ it("QueryFlattenedQueryMaps:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryMaps&Version=2020-01-08&FlattenedMap.1.key=bar&FlattenedMap.1.value=Bar&FlattenedMap.2.key=foo&FlattenedMap.2.value=Foo`;
+    const bodyString = "Action=QueryMaps&Version=2020-01-08&FlattenedMap.1.key=bar&FlattenedMap.1.value=Bar&FlattenedMap.2.key=foo&FlattenedMap.2.value=Foo";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1885,7 +1802,7 @@ it("QueryFlattenedQueryMapsWithXmlName:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryMaps&Version=2020-01-08&Hi.1.K=bar&Hi.1.V=Bar&Hi.2.K=foo&Hi.2.V=Foo`;
+    const bodyString = "Action=QueryMaps&Version=2020-01-08&Hi.1.K=bar&Hi.1.V=Bar&Hi.2.K=foo&Hi.2.V=Foo";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1931,7 +1848,7 @@ it("QueryQueryMapOfLists:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryMaps&Version=2020-01-08&MapOfLists.entry.1.key=bar&MapOfLists.entry.1.value.member.1=C&MapOfLists.entry.1.value.member.2=D&MapOfLists.entry.2.key=foo&MapOfLists.entry.2.value.member.1=A&MapOfLists.entry.2.value.member.2=B`;
+    const bodyString = "Action=QueryMaps&Version=2020-01-08&MapOfLists.entry.1.key=bar&MapOfLists.entry.1.value.member.1=C&MapOfLists.entry.1.value.member.2=D&MapOfLists.entry.2.key=foo&MapOfLists.entry.2.value.member.1=A&MapOfLists.entry.2.value.member.2=B";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1973,7 +1890,7 @@ it("QueryNestedStructWithMap:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryMaps&Version=2020-01-08&NestedStructWithMap.MapArg.entry.1.key=bar&NestedStructWithMap.MapArg.entry.1.value=Bar&NestedStructWithMap.MapArg.entry.2.key=foo&NestedStructWithMap.MapArg.entry.2.value=Foo`;
+    const bodyString = "Action=QueryMaps&Version=2020-01-08&NestedStructWithMap.MapArg.entry.1.key=bar&NestedStructWithMap.MapArg.entry.1.value=Bar&NestedStructWithMap.MapArg.entry.2.key=foo&NestedStructWithMap.MapArg.entry.2.value=Foo";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2016,7 +1933,7 @@ it("QueryTimestampsInput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryTimestamps&Version=2020-01-08&normalFormat=2015-01-25T08%3A00%3A00Z&epochMember=1422172800&epochTarget=1422172800`;
+    const bodyString = "Action=QueryTimestamps&Version=2020-01-08&normalFormat=2015-01-25T08%3A00%3A00Z&epochMember=1422172800&epochTarget=1422172800";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2034,23 +1951,7 @@ it("QueryRecursiveShapes:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<RecursiveXmlShapesResponse xmlns="https://example.com/">
-          <RecursiveXmlShapesResult>
-              <nested>
-                  <foo>Foo1</foo>
-                  <nested>
-                      <bar>Bar1</bar>
-                      <recursiveMember>
-                          <foo>Foo2</foo>
-                          <nested>
-                              <bar>Bar2</bar>
-                          </nested>
-                      </recursiveMember>
-                  </nested>
-              </nested>
-          </RecursiveXmlShapesResult>
-      </RecursiveXmlShapesResponse>
-      `
+      "<RecursiveXmlShapesResponse xmlns=\"https://example.com/\">\n    <RecursiveXmlShapesResult>\n        <nested>\n            <foo>Foo1</foo>\n            <nested>\n                <bar>Bar1</bar>\n                <recursiveMember>\n                    <foo>Foo2</foo>\n                    <nested>\n                        <bar>Bar2</bar>\n                    </nested>\n                </recursiveMember>\n            </nested>\n        </nested>\n    </RecursiveXmlShapesResult>\n</RecursiveXmlShapesResponse>\n"
     ),
   });
 
@@ -2130,7 +2031,7 @@ it("QuerySimpleInputParamsStrings:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Foo=val1&Bar=val2`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Foo=val1&Bar=val2";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2172,7 +2073,7 @@ it("QuerySimpleInputParamsStringAndBooleanTrue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Foo=val1&Baz=true`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Foo=val1&Baz=true";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2213,7 +2114,7 @@ it("QuerySimpleInputParamsStringsAndBooleanFalse:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Baz=false`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Baz=false";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2254,7 +2155,7 @@ it("QuerySimpleInputParamsInteger:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Bam=10`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Bam=10";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2295,7 +2196,7 @@ it("QuerySimpleInputParamsFloat:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Boo=10.8`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Boo=10.8";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2336,7 +2237,7 @@ it("QuerySimpleInputParamsBlob:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Qux=dmFsdWU%3D`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Qux=dmFsdWU%3D";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2377,7 +2278,7 @@ it("QueryEnums:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&FooEnum=Foo`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&FooEnum=Foo";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2418,7 +2319,7 @@ it("QueryIntEnums:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&IntegerEnum=1`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&IntegerEnum=1";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2460,7 +2361,7 @@ it("AwsQuerySupportsNaNFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&FloatValue=NaN&Boo=NaN`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&FloatValue=NaN&Boo=NaN";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2502,7 +2403,7 @@ it("AwsQuerySupportsInfinityFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&FloatValue=Infinity&Boo=Infinity`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&FloatValue=Infinity&Boo=Infinity";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2544,7 +2445,7 @@ it("AwsQuerySupportsNegativeInfinityFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&FloatValue=-Infinity&Boo=-Infinity`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&FloatValue=-Infinity&Boo=-Infinity";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2562,21 +2463,7 @@ it("QuerySimpleScalarProperties:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<SimpleScalarXmlPropertiesResponse xmlns="https://example.com/">
-          <SimpleScalarXmlPropertiesResult>
-              <stringValue>string</stringValue>
-              <emptyStringValue/>
-              <trueBooleanValue>true</trueBooleanValue>
-              <falseBooleanValue>false</falseBooleanValue>
-              <byteValue>1</byteValue>
-              <shortValue>2</shortValue>
-              <integerValue>3</integerValue>
-              <longValue>4</longValue>
-              <floatValue>5.5</floatValue>
-              <DoubleDribble>6.5</DoubleDribble>
-          </SimpleScalarXmlPropertiesResult>
-      </SimpleScalarXmlPropertiesResponse>
-      `
+      "<SimpleScalarXmlPropertiesResponse xmlns=\"https://example.com/\">\n    <SimpleScalarXmlPropertiesResult>\n        <stringValue>string</stringValue>\n        <emptyStringValue/>\n        <trueBooleanValue>true</trueBooleanValue>\n        <falseBooleanValue>false</falseBooleanValue>\n        <byteValue>1</byteValue>\n        <shortValue>2</shortValue>\n        <integerValue>3</integerValue>\n        <longValue>4</longValue>\n        <floatValue>5.5</floatValue>\n        <DoubleDribble>6.5</DoubleDribble>\n    </SimpleScalarXmlPropertiesResult>\n</SimpleScalarXmlPropertiesResponse>\n"
     ),
   });
 
@@ -2630,13 +2517,7 @@ it("AwsQuerySupportsNaNFloatOutputs:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<SimpleScalarXmlPropertiesResponse xmlns="https://example.com/">
-          <SimpleScalarXmlPropertiesResult>
-              <floatValue>NaN</floatValue>
-              <DoubleDribble>NaN</DoubleDribble>
-          </SimpleScalarXmlPropertiesResult>
-      </SimpleScalarXmlPropertiesResponse>
-      `
+      "<SimpleScalarXmlPropertiesResponse xmlns=\"https://example.com/\">\n    <SimpleScalarXmlPropertiesResult>\n        <floatValue>NaN</floatValue>\n        <DoubleDribble>NaN</DoubleDribble>\n    </SimpleScalarXmlPropertiesResult>\n</SimpleScalarXmlPropertiesResponse>\n"
     ),
   });
 
@@ -2682,13 +2563,7 @@ it("AwsQuerySupportsInfinityFloatOutputs:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<SimpleScalarXmlPropertiesResponse xmlns="https://example.com/">
-          <SimpleScalarXmlPropertiesResult>
-              <floatValue>Infinity</floatValue>
-              <DoubleDribble>Infinity</DoubleDribble>
-          </SimpleScalarXmlPropertiesResult>
-      </SimpleScalarXmlPropertiesResponse>
-      `
+      "<SimpleScalarXmlPropertiesResponse xmlns=\"https://example.com/\">\n    <SimpleScalarXmlPropertiesResult>\n        <floatValue>Infinity</floatValue>\n        <DoubleDribble>Infinity</DoubleDribble>\n    </SimpleScalarXmlPropertiesResult>\n</SimpleScalarXmlPropertiesResponse>\n"
     ),
   });
 
@@ -2734,13 +2609,7 @@ it("AwsQuerySupportsNegativeInfinityFloatOutputs:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<SimpleScalarXmlPropertiesResponse xmlns="https://example.com/">
-          <SimpleScalarXmlPropertiesResult>
-              <floatValue>-Infinity</floatValue>
-              <DoubleDribble>-Infinity</DoubleDribble>
-          </SimpleScalarXmlPropertiesResult>
-      </SimpleScalarXmlPropertiesResponse>
-      `
+      "<SimpleScalarXmlPropertiesResponse xmlns=\"https://example.com/\">\n    <SimpleScalarXmlPropertiesResult>\n        <floatValue>-Infinity</floatValue>\n        <DoubleDribble>-Infinity</DoubleDribble>\n    </SimpleScalarXmlPropertiesResult>\n</SimpleScalarXmlPropertiesResponse>\n"
     ),
   });
 
@@ -2786,12 +2655,7 @@ it("QueryXmlBlobs:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlBlobsResponse xmlns="https://example.com/">
-          <XmlBlobsResult>
-              <data>dmFsdWU=</data>
-          </XmlBlobsResult>
-      </XmlBlobsResponse>
-      `
+      "<XmlBlobsResponse xmlns=\"https://example.com/\">\n    <XmlBlobsResult>\n        <data>dmFsdWU=</data>\n    </XmlBlobsResult>\n</XmlBlobsResponse>\n"
     ),
   });
 
@@ -2836,12 +2700,7 @@ it("QueryXmlEmptyBlobs:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlEmptyBlobsResponse xmlns="https://example.com/">
-          <XmlEmptyBlobsResult>
-              <data></data>
-          </XmlEmptyBlobsResult>
-      </XmlEmptyBlobsResponse>
-      `
+      "<XmlEmptyBlobsResponse xmlns=\"https://example.com/\">\n    <XmlEmptyBlobsResult>\n        <data></data>\n    </XmlEmptyBlobsResult>\n</XmlEmptyBlobsResponse>\n"
     ),
   });
 
@@ -2886,12 +2745,7 @@ it("QueryXmlEmptySelfClosedBlobs:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlEmptyBlobsResponse xmlns="https://example.com/">
-          <XmlEmptyBlobsResult>
-              <data/>
-          </XmlEmptyBlobsResult>
-      </XmlEmptyBlobsResponse>
-      `
+      "<XmlEmptyBlobsResponse xmlns=\"https://example.com/\">\n    <XmlEmptyBlobsResult>\n        <data/>\n    </XmlEmptyBlobsResult>\n</XmlEmptyBlobsResponse>\n"
     ),
   });
 
@@ -2936,13 +2790,7 @@ it("QueryXmlEmptyLists:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlEmptyListsResponse xmlns="https://example.com/">
-          <XmlEmptyListsResult>
-              <stringList/>
-              <stringSet></stringSet>
-          </XmlEmptyListsResult>
-      </XmlEmptyListsResponse>
-      `
+      "<XmlEmptyListsResponse xmlns=\"https://example.com/\">\n    <XmlEmptyListsResult>\n        <stringList/>\n        <stringSet></stringSet>\n    </XmlEmptyListsResult>\n</XmlEmptyListsResponse>\n"
     ),
   });
 
@@ -2990,13 +2838,7 @@ it("QueryXmlEmptyMaps:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlEmptyMapsResponse xmlns="https://example.com/">
-          <XmlEmptyMapsResult>
-              <myMap>
-              </myMap>
-          </XmlEmptyMapsResult>
-      </XmlEmptyMapsResponse>
-      `
+      "<XmlEmptyMapsResponse xmlns=\"https://example.com/\">\n    <XmlEmptyMapsResult>\n        <myMap>\n        </myMap>\n    </XmlEmptyMapsResult>\n</XmlEmptyMapsResponse>\n"
     ),
   });
 
@@ -3042,12 +2884,7 @@ it("QueryXmlEmptySelfClosedMaps:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlEmptyMapsResponse xmlns="https://example.com/">
-          <XmlEmptyMapsResult>
-              <myMap/>
-          </XmlEmptyMapsResult>
-      </XmlEmptyMapsResponse>
-      `
+      "<XmlEmptyMapsResponse xmlns=\"https://example.com/\">\n    <XmlEmptyMapsResult>\n        <myMap/>\n    </XmlEmptyMapsResult>\n</XmlEmptyMapsResponse>\n"
     ),
   });
 
@@ -3093,32 +2930,7 @@ it("QueryXmlEnums:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlEnumsResponse xmlns="https://example.com/">
-          <XmlEnumsResult>
-              <fooEnum1>Foo</fooEnum1>
-              <fooEnum2>0</fooEnum2>
-              <fooEnum3>1</fooEnum3>
-              <fooEnumList>
-                  <member>Foo</member>
-                  <member>0</member>
-              </fooEnumList>
-              <fooEnumSet>
-                  <member>Foo</member>
-                  <member>0</member>
-              </fooEnumSet>
-              <fooEnumMap>
-                  <entry>
-                      <key>hi</key>
-                      <value>Foo</value>
-                  </entry>
-                  <entry>
-                      <key>zero</key>
-                      <value>0</value>
-                  </entry>
-              </fooEnumMap>
-          </XmlEnumsResult>
-      </XmlEnumsResponse>
-      `
+      "<XmlEnumsResponse xmlns=\"https://example.com/\">\n    <XmlEnumsResult>\n        <fooEnum1>Foo</fooEnum1>\n        <fooEnum2>0</fooEnum2>\n        <fooEnum3>1</fooEnum3>\n        <fooEnumList>\n            <member>Foo</member>\n            <member>0</member>\n        </fooEnumList>\n        <fooEnumSet>\n            <member>Foo</member>\n            <member>0</member>\n        </fooEnumSet>\n        <fooEnumMap>\n            <entry>\n                <key>hi</key>\n                <value>Foo</value>\n            </entry>\n            <entry>\n                <key>zero</key>\n                <value>0</value>\n            </entry>\n        </fooEnumMap>\n    </XmlEnumsResult>\n</XmlEnumsResponse>\n"
     ),
   });
 
@@ -3177,32 +2989,7 @@ it("QueryXmlIntEnums:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlIntEnumsResponse xmlns="https://example.com/">
-          <XmlIntEnumsResult>
-              <intEnum1>1</intEnum1>
-              <intEnum2>2</intEnum2>
-              <intEnum3>3</intEnum3>
-              <intEnumList>
-                  <member>1</member>
-                  <member>2</member>
-              </intEnumList>
-              <intEnumSet>
-                  <member>1</member>
-                  <member>2</member>
-              </intEnumSet>
-              <intEnumMap>
-                  <entry>
-                      <key>a</key>
-                      <value>1</value>
-                  </entry>
-                  <entry>
-                      <key>b</key>
-                      <value>2</value>
-                  </entry>
-              </intEnumMap>
-          </XmlIntEnumsResult>
-      </XmlIntEnumsResponse>
-      `
+      "<XmlIntEnumsResponse xmlns=\"https://example.com/\">\n    <XmlIntEnumsResult>\n        <intEnum1>1</intEnum1>\n        <intEnum2>2</intEnum2>\n        <intEnum3>3</intEnum3>\n        <intEnumList>\n            <member>1</member>\n            <member>2</member>\n        </intEnumList>\n        <intEnumSet>\n            <member>1</member>\n            <member>2</member>\n        </intEnumSet>\n        <intEnumMap>\n            <entry>\n                <key>a</key>\n                <value>1</value>\n            </entry>\n            <entry>\n                <key>b</key>\n                <value>2</value>\n            </entry>\n        </intEnumMap>\n    </XmlIntEnumsResult>\n</XmlIntEnumsResponse>\n"
     ),
   });
 
@@ -3261,71 +3048,7 @@ it("QueryXmlLists:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlListsResponse xmlns="https://example.com/">
-          <XmlListsResult>
-              <stringList>
-                  <member>foo</member>
-                  <member>bar</member>
-              </stringList>
-              <stringSet>
-                  <member>foo</member>
-                  <member>bar</member>
-              </stringSet>
-              <integerList>
-                  <member>1</member>
-                  <member>2</member>
-              </integerList>
-              <booleanList>
-                  <member>true</member>
-                  <member>false</member>
-              </booleanList>
-              <timestampList>
-                  <member>2014-04-29T18:30:38Z</member>
-                  <member>2014-04-29T18:30:38Z</member>
-              </timestampList>
-              <enumList>
-                  <member>Foo</member>
-                  <member>0</member>
-              </enumList>
-              <intEnumList>
-                  <member>1</member>
-                  <member>2</member>
-              </intEnumList>
-              <nestedStringList>
-                  <member>
-                      <member>foo</member>
-                      <member>bar</member>
-                  </member>
-                  <member>
-                      <member>baz</member>
-                      <member>qux</member>
-                  </member>
-              </nestedStringList>
-              <renamed>
-                  <item>foo</item>
-                  <item>bar</item>
-              </renamed>
-              <flattenedList>hi</flattenedList>
-              <flattenedList>bye</flattenedList>
-              <customName>yep</customName>
-              <customName>nope</customName>
-              <flattenedListWithMemberNamespace xmlns="https://xml-member.example.com">a</flattenedListWithMemberNamespace>
-              <flattenedListWithMemberNamespace xmlns="https://xml-member.example.com">b</flattenedListWithMemberNamespace>
-              <flattenedListWithNamespace>a</flattenedListWithNamespace>
-              <flattenedListWithNamespace>b</flattenedListWithNamespace>
-              <myStructureList>
-                  <item>
-                      <value>1</value>
-                      <other>2</other>
-                  </item>
-                  <item>
-                      <value>3</value>
-                      <other>4</other>
-                  </item>
-              </myStructureList>
-          </XmlListsResult>
-      </XmlListsResponse>
-      `
+      "<XmlListsResponse xmlns=\"https://example.com/\">\n    <XmlListsResult>\n        <stringList>\n            <member>foo</member>\n            <member>bar</member>\n        </stringList>\n        <stringSet>\n            <member>foo</member>\n            <member>bar</member>\n        </stringSet>\n        <integerList>\n            <member>1</member>\n            <member>2</member>\n        </integerList>\n        <booleanList>\n            <member>true</member>\n            <member>false</member>\n        </booleanList>\n        <timestampList>\n            <member>2014-04-29T18:30:38Z</member>\n            <member>2014-04-29T18:30:38Z</member>\n        </timestampList>\n        <enumList>\n            <member>Foo</member>\n            <member>0</member>\n        </enumList>\n        <intEnumList>\n            <member>1</member>\n            <member>2</member>\n        </intEnumList>\n        <nestedStringList>\n            <member>\n                <member>foo</member>\n                <member>bar</member>\n            </member>\n            <member>\n                <member>baz</member>\n                <member>qux</member>\n            </member>\n        </nestedStringList>\n        <renamed>\n            <item>foo</item>\n            <item>bar</item>\n        </renamed>\n        <flattenedList>hi</flattenedList>\n        <flattenedList>bye</flattenedList>\n        <customName>yep</customName>\n        <customName>nope</customName>\n        <flattenedListWithMemberNamespace xmlns=\"https://xml-member.example.com\">a</flattenedListWithMemberNamespace>\n        <flattenedListWithMemberNamespace xmlns=\"https://xml-member.example.com\">b</flattenedListWithMemberNamespace>\n        <flattenedListWithNamespace>a</flattenedListWithNamespace>\n        <flattenedListWithNamespace>b</flattenedListWithNamespace>\n        <myStructureList>\n            <item>\n                <value>1</value>\n                <other>2</other>\n            </item>\n            <item>\n                <value>3</value>\n                <other>4</other>\n            </item>\n        </myStructureList>\n    </XmlListsResult>\n</XmlListsResponse>\n"
     ),
   });
 
@@ -3437,25 +3160,7 @@ it("QueryXmlMaps:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlMapsResponse xmlns="https://example.com/">
-          <XmlMapsResult>
-              <myMap>
-                  <entry>
-                      <key>foo</key>
-                      <value>
-                          <hi>there</hi>
-                      </value>
-                  </entry>
-                  <entry>
-                      <key>baz</key>
-                      <value>
-                          <hi>bye</hi>
-                      </value>
-                  </entry>
-              </myMap>
-          </XmlMapsResult>
-      </XmlMapsResponse>
-      `
+      "<XmlMapsResponse xmlns=\"https://example.com/\">\n    <XmlMapsResult>\n        <myMap>\n            <entry>\n                <key>foo</key>\n                <value>\n                    <hi>there</hi>\n                </value>\n            </entry>\n            <entry>\n                <key>baz</key>\n                <value>\n                    <hi>bye</hi>\n                </value>\n            </entry>\n        </myMap>\n    </XmlMapsResult>\n</XmlMapsResponse>\n"
     ),
   });
 
@@ -3507,25 +3212,7 @@ it("QueryQueryXmlMapsXmlName:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlMapsXmlNameResponse xmlns="https://example.com/">
-          <XmlMapsXmlNameResult>
-              <myMap>
-                  <entry>
-                      <Attribute>foo</Attribute>
-                      <Setting>
-                          <hi>there</hi>
-                      </Setting>
-                  </entry>
-                  <entry>
-                      <Attribute>baz</Attribute>
-                      <Setting>
-                          <hi>bye</hi>
-                      </Setting>
-                  </entry>
-              </myMap>
-          </XmlMapsXmlNameResult>
-      </XmlMapsXmlNameResponse>
-      `
+      "<XmlMapsXmlNameResponse xmlns=\"https://example.com/\">\n    <XmlMapsXmlNameResult>\n        <myMap>\n            <entry>\n                <Attribute>foo</Attribute>\n                <Setting>\n                    <hi>there</hi>\n                </Setting>\n            </entry>\n            <entry>\n                <Attribute>baz</Attribute>\n                <Setting>\n                    <hi>bye</hi>\n                </Setting>\n            </entry>\n        </myMap>\n    </XmlMapsXmlNameResult>\n</XmlMapsXmlNameResponse>\n"
     ),
   });
 
@@ -3577,18 +3264,7 @@ it("QueryXmlNamespaces:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlNamespacesResponse xmlns="https://example.com/">
-          <XmlNamespacesResult>
-              <nested>
-                  <foo xmlns:baz="http://baz.com">Foo</foo>
-                  <values xmlns="http://qux.com">
-                      <member xmlns="http://bux.com">Bar</member>
-                      <member xmlns="http://bux.com">Baz</member>
-                  </values>
-              </nested>
-          </XmlNamespacesResult>
-      </XmlNamespacesResponse>
-      `
+      "<XmlNamespacesResponse xmlns=\"https://example.com/\">\n    <XmlNamespacesResult>\n        <nested>\n            <foo xmlns:baz=\"http://baz.com\">Foo</foo>\n            <values xmlns=\"http://qux.com\">\n                <member xmlns=\"http://bux.com\">Bar</member>\n                <member xmlns=\"http://bux.com\">Baz</member>\n            </values>\n        </nested>\n    </XmlNamespacesResult>\n</XmlNamespacesResponse>\n"
     ),
   });
 
@@ -3639,12 +3315,7 @@ it("QueryXmlTimestamps:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <XmlTimestampsResult>
-              <normal>2014-04-29T18:30:38Z</normal>
-          </XmlTimestampsResult>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <XmlTimestampsResult>\n        <normal>2014-04-29T18:30:38Z</normal>\n    </XmlTimestampsResult>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -3689,12 +3360,7 @@ it("QueryXmlTimestampsWithDateTimeFormat:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <XmlTimestampsResult>
-              <dateTime>2014-04-29T18:30:38Z</dateTime>
-          </XmlTimestampsResult>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <XmlTimestampsResult>\n        <dateTime>2014-04-29T18:30:38Z</dateTime>\n    </XmlTimestampsResult>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -3739,12 +3405,7 @@ it("QueryXmlTimestampsWithDateTimeOnTargetFormat:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <XmlTimestampsResult>
-              <dateTimeOnTarget>2014-04-29T18:30:38Z</dateTimeOnTarget>
-          </XmlTimestampsResult>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <XmlTimestampsResult>\n        <dateTimeOnTarget>2014-04-29T18:30:38Z</dateTimeOnTarget>\n    </XmlTimestampsResult>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -3789,12 +3450,7 @@ it("QueryXmlTimestampsWithEpochSecondsFormat:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <XmlTimestampsResult>
-              <epochSeconds>1398796238</epochSeconds>
-          </XmlTimestampsResult>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <XmlTimestampsResult>\n        <epochSeconds>1398796238</epochSeconds>\n    </XmlTimestampsResult>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -3839,12 +3495,7 @@ it("QueryXmlTimestampsWithEpochSecondsOnTargetFormat:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <XmlTimestampsResult>
-              <epochSecondsOnTarget>1398796238</epochSecondsOnTarget>
-          </XmlTimestampsResult>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <XmlTimestampsResult>\n        <epochSecondsOnTarget>1398796238</epochSecondsOnTarget>\n    </XmlTimestampsResult>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -3889,12 +3540,7 @@ it("QueryXmlTimestampsWithHttpDateFormat:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <XmlTimestampsResult>
-              <httpDate>Tue, 29 Apr 2014 18:30:38 GMT</httpDate>
-          </XmlTimestampsResult>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <XmlTimestampsResult>\n        <httpDate>Tue, 29 Apr 2014 18:30:38 GMT</httpDate>\n    </XmlTimestampsResult>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -3939,12 +3585,7 @@ it("QueryXmlTimestampsWithHttpDateOnTargetFormat:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <XmlTimestampsResult>
-              <httpDateOnTarget>Tue, 29 Apr 2014 18:30:38 GMT</httpDateOnTarget>
-          </XmlTimestampsResult>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <XmlTimestampsResult>\n        <httpDateOnTarget>Tue, 29 Apr 2014 18:30:38 GMT</httpDateOnTarget>\n    </XmlTimestampsResult>\n</XmlTimestampsResponse>\n"
     ),
   });
 

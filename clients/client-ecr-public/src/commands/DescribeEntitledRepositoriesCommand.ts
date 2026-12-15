@@ -23,11 +23,10 @@ export interface DescribeEntitledRepositoriesCommandInput extends DescribeEntitl
 export interface DescribeEntitledRepositoriesCommandOutput extends DescribeEntitledRepositoriesResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the premium repositories that you're entitled to through your active Amazon Web Services Marketplace
- *          purchases. Amazon ECR looks up your purchases by calling the Amazon Web Services Marketplace <code>SearchAgreements</code>
- *          operation on your behalf, so you need permission for the
- *          <code>aws-marketplace:SearchAgreements</code> action in addition to
- *          <code>ecr-public:DescribeEntitledRepositories</code>.</p>
+ * Returns the premium repositories that you're entitled to through your active Amazon Web Services Marketplace purchases. Amazon ECR
+ * looks up your purchases by calling the Amazon Web Services Marketplace `SearchAgreements` operation on your behalf, so you need
+ * permission for the `aws-marketplace:SearchAgreements` action in addition to `ecr-public:DescribeEntitledRepositories`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,25 +65,28 @@ export interface DescribeEntitledRepositoriesCommandOutput extends DescribeEntit
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>The specified parameter is invalid. Review the available parameters for the API
- *          request.</p>
+ *
+ * The specified parameter is invalid. Review the available parameters for the API request.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The operation didn't succeed because it would have exceeded a service limit for your
- *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service
- *             quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
+ *
+ * The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see [Amazon ECR
+ * Public service quotas](https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html) in the Amazon Elastic Container
+ * Registry Public User Guide.
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ *
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region. Check that the action is available in the
- *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ *
+ * The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and
+ * try again in a supported Region.
  *
  * @throws {@link ECRPUBLICServiceException}
- * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
  *
+ * Base exception class for all service exceptions from ECRPUBLIC service.
  *
  * @example To list the premium repositories you're entitled to
  * ```javascript

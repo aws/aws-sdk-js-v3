@@ -23,7 +23,8 @@ export interface ListJobTemplatesCommandInput extends ListJobTemplatesRequest {}
 export interface ListJobTemplatesCommandOutput extends ListJobTemplatesResponse, __MetadataBearer {}
 
 /**
- * Retrieve a JSON array of up to twenty of your job templates. This will return the templates themselves, not just a list of them. To retrieve the next twenty templates, use the nextToken string returned with the array
+ * Retrieve a JSON array of up to twenty of your job templates. This will return the templates themselves, not just a list of them. To
+ * retrieve the next twenty templates, use the nextToken string returned with the array
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -1803,8 +1804,8 @@ export interface ListJobTemplatesCommandOutput extends ListJobTemplatesResponse,
  *  Too many requests have been sent in too short of a time. The service limits the rate at which it will accept requests.
  *
  * @throws {@link MediaConvertServiceException}
- * <p>Base exception class for all service exceptions from MediaConvert service.</p>
  *
+ * Base exception class for all service exceptions from MediaConvert service.
  *
  * @public
  */

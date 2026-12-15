@@ -240,7 +240,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -280,12 +281,19 @@ export type CredentialBrokerClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of CredentialBrokerClient class. This is resolved and normalized from the {@link CredentialBrokerClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CredentialBrokerClient class. This is resolved and normalized from the
+ *  {@link CredentialBrokerClientConfig | constructor configuration interface}.
  */
 export interface CredentialBrokerClientResolvedConfig extends CredentialBrokerClientResolvedConfigType {}
 
 /**
- * <fullname>AWS IAM CredentialBroker</fullname> <p>AWS IAM CredentialBroker manages credentials that your workloads use to call non-AWS parties. A workload presents its AWS IAM credentials, and the broker returns a credential obtained from the third party — exchanging and refreshing it against the authorization server on the workload's behalf — so the workload never holds the third party's long-lived secrets. Credential providers are configured with the AWS IAM CredentialBroker Control API. The operations here retrieve credentials from a provider that already exists.</p>
+ * AWS IAM CredentialBroker
+ *
+ * AWS IAM CredentialBroker manages credentials that your workloads use to call non-AWS parties. A workload presents its AWS IAM
+ * credentials, and the broker returns a credential obtained from the third party — exchanging and refreshing it against the authorization
+ * server on the workload's behalf — so the workload never holds the third party's long-lived secrets. Credential providers are configured
+ * with the AWS IAM CredentialBroker Control API. The operations here retrieve credentials from a provider that already exists.
+ *
  * @public
  */
 export class CredentialBrokerClient extends __Client<
@@ -295,7 +303,8 @@ export class CredentialBrokerClient extends __Client<
   CredentialBrokerClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CredentialBrokerClient class. This is resolved and normalized from the {@link CredentialBrokerClientConfig | constructor configuration interface}.
+   * The resolved configuration of CredentialBrokerClient class. This is resolved and normalized from the
+   * {@link CredentialBrokerClientConfig | constructor configuration interface}.
    */
   readonly config: CredentialBrokerClientResolvedConfig;
 

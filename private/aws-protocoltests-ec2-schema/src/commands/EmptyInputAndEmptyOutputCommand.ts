@@ -49,8 +49,8 @@ export interface EmptyInputAndEmptyOutputCommandOutput extends EmptyInputAndEmpt
  * @see {@link EC2ProtocolClientResolvedConfig | config} for EC2ProtocolClient's `config` shape.
  *
  * @throws {@link EC2ProtocolServiceException}
- * <p>Base exception class for all service exceptions from EC2Protocol service.</p>
  *
+ * Base exception class for all service exceptions from EC2Protocol service.
  *
  * @public
  */

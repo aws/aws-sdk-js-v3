@@ -23,7 +23,8 @@ export interface UpdateConnectivityInfoCommandInput extends UpdateConnectivityIn
 export interface UpdateConnectivityInfoCommandOutput extends UpdateConnectivityInfoResponse, __MetadataBearer {}
 
 /**
- * Updates the connectivity information for the core. Any devices that belong to the group which has this core will receive this information in order to find the location of the core and connect to it.
+ * Updates the connectivity information for the core. Any devices that belong to the group which has this core will receive this
+ * information in order to find the location of the core and connect to it.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,8 +66,8 @@ export interface UpdateConnectivityInfoCommandOutput extends UpdateConnectivityI
  *  General error information.
  *
  * @throws {@link GreengrassServiceException}
- * <p>Base exception class for all service exceptions from Greengrass service.</p>
  *
+ * Base exception class for all service exceptions from Greengrass service.
  *
  * @public
  */

@@ -23,7 +23,8 @@ export interface RotateChannelCredentialsCommandInput extends RotateChannelCrede
 export interface RotateChannelCredentialsCommandOutput extends RotateChannelCredentialsResponse, __MetadataBearer {}
 
 /**
- * Changes the Channel's first IngestEndpoint's username and password. WARNING - This API is deprecated. Please use RotateIngestEndpointCredentials instead.
+ * Changes the Channel's first IngestEndpoint's username and password. WARNING - This API is deprecated. Please use
+ * RotateIngestEndpointCredentials instead.
  *
  * @deprecated This API is deprecated. Please use RotateIngestEndpointCredentials instead.
  * @example
@@ -92,8 +93,8 @@ export interface RotateChannelCredentialsCommandOutput extends RotateChannelCred
  *  The parameters sent in the request are not valid.
  *
  * @throws {@link MediaPackageServiceException}
- * <p>Base exception class for all service exceptions from MediaPackage service.</p>
  *
+ * Base exception class for all service exceptions from MediaPackage service.
  *
  * @public
  */

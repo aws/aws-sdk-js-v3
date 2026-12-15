@@ -23,7 +23,20 @@ export interface CreateInferenceRouterCommandInput extends CreateInferenceRouter
 export interface CreateInferenceRouterCommandOutput extends CreateInferenceRouterOutput, __MetadataBearer {}
 
 /**
- * <p>Creates an inference router. An inference router is a Regional SageMaker AI resource that sends each inference request to one of the endpoints or inference components that you list for a routing target. These destinations can be in any Amazon Web Services account, and in any Amazon Web Services Region in the same partition as the router.</p> <p>The router's status is <code>Creating</code> until it's ready to use. SageMaker AI checks that each endpoint is a real-time or asynchronous endpoint, as the routing target requires, and rejects one of the wrong type. It checks endpoints in other accounts with your credentials, so the endpoint policy must allow <code>sagemaker:DescribeEndpoint</code>. SageMaker AI accepts an endpoint that it can't check, for example one that doesn't exist. Requests to it fail if it's the wrong type or doesn't exist. To see the status of each destination, call <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeInferenceRouter.html">DescribeInferenceRouter</a> and see the <code>RoutingStatus</code> of each destination.</p> <p>To invoke the router, use <code>InvokeInferenceRouter</code> or <code>InvokeInferenceRouterAsync</code>. For information about inference routers, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html">Route requests across Regions with inference routers</a>.</p>
+ * Creates an inference router. An inference router is a Regional SageMaker AI resource that sends each inference request to one of the
+ * endpoints or inference components that you list for a routing target. These destinations can be in any Amazon Web Services account, and
+ * in any Amazon Web Services Region in the same partition as the router.
+ *
+ * The router's status is `Creating` until it's ready to use. SageMaker AI checks that each endpoint is a real-time or asynchronous
+ * endpoint, as the routing target requires, and rejects one of the wrong type. It checks endpoints in other accounts with your
+ * credentials, so the endpoint policy must allow `sagemaker:DescribeEndpoint`. SageMaker AI accepts an endpoint that it can't check, for
+ * example one that doesn't exist. Requests to it fail if it's the wrong type or doesn't exist. To see the status of each destination,
+ * call [DescribeInferenceRouter](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeInferenceRouter.html) and see the
+ * `RoutingStatus` of each destination.
+ *
+ * To invoke the router, use `InvokeInferenceRouter` or `InvokeInferenceRouterAsync`. For information about inference routers, see [Route
+ * requests across Regions with inference routers](https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html).
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -83,17 +96,21 @@ export interface CreateInferenceRouterCommandOutput extends CreateInferenceRoute
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+ *
+ * There was a conflict when you attempted to modify a SageMaker entity such as an `Experiment` or `Artifact`.
  *
  * @throws {@link ResourceAlreadyExists} (client fault)
- *  <p>The resource that you are trying to create already exists. Use a different resource name, or delete the existing resource before retrying.</p>
+ *
+ * The resource that you are trying to create already exists. Use a different resource name, or delete the existing resource before
+ * retrying.
  *
  * @throws {@link ResourceLimitExceeded} (client fault)
- *  <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
+ *
+ * You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

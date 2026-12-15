@@ -774,7 +774,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -814,12 +815,14 @@ export type MgnClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of MgnClient class. This is resolved and normalized from the {@link MgnClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MgnClient class. This is resolved and normalized from the
+ *  {@link MgnClientConfig | constructor configuration interface}.
  */
 export interface MgnClientResolvedConfig extends MgnClientResolvedConfigType {}
 
 /**
- * <p>Application Migration Service.</p>
+ * Application Migration Service.
+ *
  * @public
  */
 export class MgnClient extends __Client<
@@ -829,7 +832,8 @@ export class MgnClient extends __Client<
   MgnClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MgnClient class. This is resolved and normalized from the {@link MgnClientConfig | constructor configuration interface}.
+   * The resolved configuration of MgnClient class. This is resolved and normalized from the
+   * {@link MgnClientConfig | constructor configuration interface}.
    */
   readonly config: MgnClientResolvedConfig;
 

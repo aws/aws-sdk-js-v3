@@ -26,9 +26,14 @@ export interface CreateVirtualEdgeNetworkRouteServerPeerCommandInput extends Cre
 export interface CreateVirtualEdgeNetworkRouteServerPeerCommandOutput extends CreateVirtualEdgeNetworkRouteServerPeerResult, __MetadataBearer {}
 
 /**
- * <p>Creates a virtual edge network route server peer in a secondary subnet.</p>
- *          <p>A route server peer authorizes Border Gateway Protocol (BGP) sessions between a route server endpoint and your instances that run a BGP daemon in the secondary subnet.</p>
- *          <p>Each secondary subnet has two route server endpoints, <code>endpoint-1</code> and <code>endpoint-2</code>. Each route server peer connects to one endpoint, so for redundancy, create a route server peer for each endpoint with the same settings.</p>
+ * Creates a virtual edge network route server peer in a secondary subnet.
+ *
+ * A route server peer authorizes Border Gateway Protocol (BGP) sessions between a route server endpoint and your instances that run a BGP
+ * daemon in the secondary subnet.
+ *
+ * Each secondary subnet has two route server endpoints, `endpoint-1` and `endpoint-2`. Each route server peer connects to one endpoint,
+ * so for redundancy, create a route server peer for each endpoint with the same settings.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -108,8 +113,8 @@ export interface CreateVirtualEdgeNetworkRouteServerPeerCommandOutput extends Cr
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To create a route server peer
  * ```javascript

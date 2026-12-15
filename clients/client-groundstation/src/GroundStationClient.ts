@@ -399,7 +399,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -439,12 +440,16 @@ export type GroundStationClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of GroundStationClient class. This is resolved and normalized from the {@link GroundStationClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of GroundStationClient class. This is resolved and normalized from the
+ *  {@link GroundStationClientConfig | constructor configuration interface}.
  */
 export interface GroundStationClientResolvedConfig extends GroundStationClientResolvedConfigType {}
 
 /**
- * <p>Welcome to the AWS Ground Station API Reference. AWS Ground Station is a fully managed service that enables you to control satellite communications, downlink and process satellite data, and scale your satellite operations efficiently and cost-effectively without having to build or manage your own ground station infrastructure.</p>
+ * Welcome to the AWS Ground Station API Reference. AWS Ground Station is a fully managed service that enables you to control satellite
+ * communications, downlink and process satellite data, and scale your satellite operations efficiently and cost-effectively without
+ * having to build or manage your own ground station infrastructure.
+ *
  * @public
  */
 export class GroundStationClient extends __Client<
@@ -454,7 +459,8 @@ export class GroundStationClient extends __Client<
   GroundStationClientResolvedConfig
 > {
   /**
-   * The resolved configuration of GroundStationClient class. This is resolved and normalized from the {@link GroundStationClientConfig | constructor configuration interface}.
+   * The resolved configuration of GroundStationClient class. This is resolved and normalized from the
+   * {@link GroundStationClientConfig | constructor configuration interface}.
    */
   readonly config: GroundStationClientResolvedConfig;
 

@@ -489,7 +489,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -529,15 +530,17 @@ export type ChimeSDKMessagingClientResolvedConfigType = __SmithyResolvedConfigur
 /**
  * @public
  *
- *  The resolved configuration interface of ChimeSDKMessagingClient class. This is resolved and normalized from the {@link ChimeSDKMessagingClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ChimeSDKMessagingClient class. This is resolved and normalized from the
+ *  {@link ChimeSDKMessagingClientConfig | constructor configuration interface}.
  */
 export interface ChimeSDKMessagingClientResolvedConfig extends ChimeSDKMessagingClientResolvedConfigType {}
 
 /**
- * <p>The Amazon Chime SDK messaging APIs in this section allow software developers to send
- *          and receive messages in custom messaging applications. These APIs depend on the frameworks
- *          provided by the Amazon Chime SDK identity APIs. For more information about the messaging
- *          APIs, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_Operations_Amazon_Chime_SDK_Messaging.html">Amazon Chime SDK messaging</a>.</p>
+ * The Amazon Chime SDK messaging APIs in this section allow software developers to send and receive messages in custom messaging
+ * applications. These APIs depend on the frameworks provided by the Amazon Chime SDK identity APIs. For more information about the
+ * messaging APIs, see [Amazon Chime SDK
+ * messaging](https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_Operations_Amazon_Chime_SDK_Messaging.html).
+ *
  * @public
  */
 export class ChimeSDKMessagingClient extends __Client<
@@ -547,7 +550,8 @@ export class ChimeSDKMessagingClient extends __Client<
   ChimeSDKMessagingClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ChimeSDKMessagingClient class. This is resolved and normalized from the {@link ChimeSDKMessagingClientConfig | constructor configuration interface}.
+   * The resolved configuration of ChimeSDKMessagingClient class. This is resolved and normalized from the
+   * {@link ChimeSDKMessagingClientConfig | constructor configuration interface}.
    */
   readonly config: ChimeSDKMessagingClientResolvedConfig;
 

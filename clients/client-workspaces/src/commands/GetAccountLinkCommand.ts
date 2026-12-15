@@ -23,7 +23,8 @@ export interface GetAccountLinkCommandInput extends GetAccountLinkRequest {}
 export interface GetAccountLinkCommandOutput extends GetAccountLinkResult, __MetadataBearer {}
 
 /**
- * <p>Retrieves account link information.</p>
+ * Retrieves account link information.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -56,20 +57,24 @@ export interface GetAccountLinkCommandOutput extends GetAccountLinkResult, __Met
  * @see {@link WorkSpacesClientResolvedConfig | config} for WorkSpacesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The user is not authorized to access a resource.</p>
+ *
+ * The user is not authorized to access a resource.
  *
  * @throws {@link InternalServerException} (client fault)
- *  <p>An unexpected server error occurred. Retry your request.</p>
+ *
+ * An unexpected server error occurred. Retry your request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource could not be found.</p>
+ *
+ * The resource could not be found.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+ *
+ * Your request failed validation. Check the error message for the parameter that isn't valid.
  *
  * @throws {@link WorkSpacesServiceException}
- * <p>Base exception class for all service exceptions from WorkSpaces service.</p>
  *
+ * Base exception class for all service exceptions from WorkSpaces service.
  *
  * @public
  */

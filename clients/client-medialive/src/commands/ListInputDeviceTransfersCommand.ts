@@ -23,7 +23,8 @@ export interface ListInputDeviceTransfersCommandInput extends ListInputDeviceTra
 export interface ListInputDeviceTransfersCommandOutput extends ListInputDeviceTransfersResponse, __MetadataBearer {}
 
 /**
- * List input devices that are currently being transferred. List input devices that you are transferring from your AWS account or input devices that another AWS account is transferring to you.
+ * List input devices that are currently being transferred. List input devices that you are transferring from your AWS account or input
+ * devices that another AWS account is transferring to you.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -81,8 +82,8 @@ export interface ListInputDeviceTransfersCommandOutput extends ListInputDeviceTr
  *  Placeholder documentation for UnprocessableEntityException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

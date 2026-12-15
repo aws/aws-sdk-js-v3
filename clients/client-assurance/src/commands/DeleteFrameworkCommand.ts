@@ -23,7 +23,29 @@ export interface DeleteFrameworkCommandInput extends DeleteFrameworkInput {}
 export interface DeleteFrameworkCommandOutput extends DeleteFrameworkOutput, __MetadataBearer {}
 
 /**
- * <p>Deletes a custom framework that you no longer need. You can delete only custom frameworks. Managed frameworks are read-only. Before you delete a framework, you must disable it in every project where it is enabled. Otherwise, you receive a <code>ConflictException</code>.</p> <p>A framework in <code>PENDING</code> status must be empty (no control groups or controls) before you delete it. Otherwise, you receive a <code>ConflictException</code>. When you delete an <code>ACTIVE</code> (published) framework, AWS Assurance also deletes its control groups and controls.</p> <p>In every project, AWS Assurance also deletes your data for this framework version:</p> <ul> <li> <p>Assessments and their results</p> </li> <li> <p>Annotations</p> </li> <li> <p>Tasks, task history, and comments</p> </li> <li> <p>Decisions that mark a control or requirement as not applicable, and their justifications</p> </li> </ul> <p>Consider this data permanently deleted as soon as the operation succeeds. Your evidence remains available, but it is no longer linked to the framework's controls.</p> <p>To keep an assessment report, export it before you disable the framework. First, call <code>StartAssessmentReportExport</code>. Then wait until <code>GetAssessmentReportExport</code> reports <code>COMPLETED</code>. Finally, get the report with <code>GetAssessmentReportContent</code>.</p> <p>The deletion can continue after the operation returns and might take some time. For example, the deletion might take longer while an assessment that uses the framework is still running. Until the deletion completes, creating a framework with the same name and version returns a <code>ConflictException</code>.</p>
+ * Deletes a custom framework that you no longer need. You can delete only custom frameworks. Managed frameworks are read-only. Before you
+ * delete a framework, you must disable it in every project where it is enabled. Otherwise, you receive a `ConflictException`.
+ *
+ * A framework in `PENDING` status must be empty (no control groups or controls) before you delete it. Otherwise, you receive a
+ * `ConflictException`. When you delete an `ACTIVE` (published) framework, AWS Assurance also deletes its control groups and controls.
+ *
+ * In every project, AWS Assurance also deletes your data for this framework version:
+ *
+ * - Assessments and their results
+ * - Annotations
+ * - Tasks, task history, and comments
+ * - Decisions that mark a control or requirement as not applicable, and their justifications
+ *
+ * Consider this data permanently deleted as soon as the operation succeeds. Your evidence remains available, but it is no longer linked
+ * to the framework's controls.
+ *
+ * To keep an assessment report, export it before you disable the framework. First, call `StartAssessmentReportExport`. Then wait until
+ * `GetAssessmentReportExport` reports `COMPLETED`. Finally, get the report with `GetAssessmentReportContent`.
+ *
+ * The deletion can continue after the operation returns and might take some time. For example, the deletion might take longer while an
+ * assessment that uses the framework is still running. Until the deletion completes, creating a framework with the same name and version
+ * returns a `ConflictException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -50,26 +72,33 @@ export interface DeleteFrameworkCommandOutput extends DeleteFrameworkOutput, __M
  * @see {@link AssuranceClientResolvedConfig | config} for AssuranceClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.</p>
+ *
+ * You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated
+ * but lacks permission to invoke the operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>A conflict occurred (for example, resource already exists).</p>
+ *
+ * A conflict occurred (for example, resource already exists).
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred.</p>
+ *
+ * An internal server error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled.</p>
+ *
+ * The request was throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation.</p>
+ *
+ * The request failed validation.
  *
  * @throws {@link AssuranceServiceException}
- * <p>Base exception class for all service exceptions from Assurance service.</p>
  *
+ * Base exception class for all service exceptions from Assurance service.
  *
  * @example Delete a custom framework
  * ```javascript

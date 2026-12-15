@@ -23,7 +23,8 @@ export interface DescribeDataGroupsCommandInput extends DescribeDataGroupsMessag
 export interface DescribeDataGroupsCommandOutput extends DescribeDataGroupsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns information about data groups.</p>
+ * Returns information about data groups.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -86,14 +87,16 @@ export interface DescribeDataGroupsCommandOutput extends DescribeDataGroupsRespo
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DataGroupNotFoundFault} (client fault)
- *  <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+ *
+ * Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.
  *
  * @throws {@link DBClusterNotFoundFault} (client fault)
- *  <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+ *
+ * `DBClusterIdentifier` doesn't refer to an existing DB cluster.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To describe a data group
  * ```javascript

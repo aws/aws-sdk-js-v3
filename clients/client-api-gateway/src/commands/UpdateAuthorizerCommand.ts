@@ -23,7 +23,11 @@ export interface UpdateAuthorizerCommandInput extends UpdateAuthorizerRequest {}
 export interface UpdateAuthorizerCommandOutput extends Authorizer, __MetadataBearer {}
 
 /**
- * <p>Updates an existing Authorizer resource. For a <code>JWT</code> authorizer, the only JWT patch operation is <code>replace</code> on the path <code>/jwtConfiguration</code>. Its value is the complete configuration as a JSON string in the <code>JwtConfigurationInput</code> shape. This replaces the entire configuration; nothing from the previous configuration is retained. A <code>replace</code> operation on the path <code>/type</code> is supported in both directions.</p>
+ * Updates an existing Authorizer resource. For a `JWT` authorizer, the only JWT patch operation is `replace` on the path
+ * `/jwtConfiguration`. Its value is the complete configuration as a JSON string in the `JwtConfigurationInput` shape. This replaces the
+ * entire configuration; nothing from the previous configuration is retained. A `replace` operation on the path `/type` is supported in
+ * both directions.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -94,26 +98,32 @@ export interface UpdateAuthorizerCommandOutput extends Authorizer, __MetadataBea
  * @see {@link APIGatewayClientResolvedConfig | config} for APIGatewayClient's `config` shape.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.</p>
+ *
+ * The submitted request is not valid, for example, the input is incomplete or incorrect. See the accompanying error message for details.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
+ *
+ * The request configuration has conflicts. For details, see the accompanying error message.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The request exceeded the rate limit. Retry after the specified time period.</p>
+ *
+ * The request exceeded the rate limit. Retry after the specified time period.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>The requested resource is not found. Make sure that the request URI is correct.</p>
+ *
+ * The requested resource is not found. Make sure that the request URI is correct.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>The request has reached its throttling limit. Retry after the specified time period.</p>
+ *
+ * The request has reached its throttling limit. Retry after the specified time period.
  *
  * @throws {@link UnauthorizedException} (client fault)
- *  <p>The request is denied because the caller has insufficient permissions.</p>
+ *
+ * The request is denied because the caller has insufficient permissions.
  *
  * @throws {@link APIGatewayServiceException}
- * <p>Base exception class for all service exceptions from APIGateway service.</p>
  *
+ * Base exception class for all service exceptions from APIGateway service.
  *
  * @public
  */

@@ -23,11 +23,20 @@ export interface GetSoftwareStatisticsV2CommandInput extends GetSoftwareStatisti
 export interface GetSoftwareStatisticsV2CommandOutput extends GetSoftwareStatisticsV2Response, __MetadataBearer {}
 
 /**
- * <p>Retrieves aggregated counts of software packages installed on your resources, grouped by a field that you specify. For example, you can return the most common package types or the accounts with the most installed packages.</p>
- *          <p>Each count is the number of package-to-resource pairs that match the grouping value. A package installed on three resources contributes three to the count.</p>
- *          <p>You can use the <code>Scopes</code> parameter to define the data boundary for the query. Currently, <code>Scopes</code> supports <code>AwsOrganizations</code>. With <code>AwsOrganizations</code>, you can aggregate software from your entire organization or from specific organizational units. Only the delegated administrator account can use <code>Scopes</code>.</p>
- *          <p>This operation doesn't paginate. Use <code>MaxStatisticResults</code> to control how many grouping values are returned.</p>
- *          <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>.</p>
+ * Retrieves aggregated counts of software packages installed on your resources, grouped by a field that you specify. For example, you can
+ * return the most common package types or the accounts with the most installed packages.
+ *
+ * Each count is the number of package-to-resource pairs that match the grouping value. A package installed on three resources contributes
+ * three to the count.
+ *
+ * You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`. With
+ * `AwsOrganizations`, you can aggregate software from your entire organization or from specific organizational units. Only the delegated
+ * administrator account can use `Scopes`.
+ *
+ * This operation doesn't paginate. Use `MaxStatisticResults` to control how many grouping values are returned.
+ *
+ * If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -110,36 +119,40 @@ export interface GetSoftwareStatisticsV2CommandOutput extends GetSoftwareStatist
  * @see {@link SecurityHubClientResolvedConfig | config} for SecurityHubClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform the action specified in the request.</p>
+ *
+ * You don't have permission to perform the action specified in the request.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request causes conflict with the current state of the service resource.</p>
+ *
+ * The request causes conflict with the current state of the service resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>
- *          The request has failed due to an internal failure of the service.
- *       </p>
+ *
+ * The request has failed due to an internal failure of the service.
  *
  * @throws {@link OrganizationalUnitNotFoundException} (client fault)
- *  <p>The request failed because one or more organizational units specified in the request don't exist within the caller's organization.</p>
+ *
+ * The request failed because one or more organizational units specified in the request don't exist within the caller's organization.
  *
  * @throws {@link OrganizationNotFoundException} (client fault)
- *  <p>The request failed because one or more organizations specified in the request don't exist or don't belong to the caller's organization.</p>
+ *
+ * The request failed because one or more organizations specified in the request don't exist or don't belong to the caller's organization.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The request was rejected because we can't find the specified resource.</p>
+ *
+ * The request was rejected because we can't find the specified resource.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>
- *          The limit on the number of requests per second was exceeded.
- *       </p>
+ *
+ * The limit on the number of requests per second was exceeded.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+ *
+ * The request has failed validation because it's missing required fields or has invalid inputs.
  *
  * @throws {@link SecurityHubServiceException}
- * <p>Base exception class for all service exceptions from SecurityHub service.</p>
  *
+ * Base exception class for all service exceptions from SecurityHub service.
  *
  * @public
  */

@@ -26,23 +26,16 @@ export interface AssociateNetworkingFlexCostAllocationPolicyCommandInput extends
 export interface AssociateNetworkingFlexCostAllocationPolicyCommandOutput extends AssociateNetworkingFlexCostAllocationPolicyResult, __MetadataBearer {}
 
 /**
- * <p>Associates a flex cost allocation policy with one or more network resources. You can
- *             associate the policy directly with specific resources by resource ID, or you can associate it with
- *             a scope of resources in an account, Amazon VPC, or subnet.</p>
- *          <p>The following limits apply:</p>
- *          <ul>
- *             <li>
- *                <p>A request can associate up to 20 resources.</p>
- *             </li>
- *             <li>
- *                <p>A policy can have up to 100 active associations.</p>
- *             </li>
- *             <li>
- *                <p>A network resource can have only one active association, across all policies. If a resource
- *                     is already associated, the response includes it in the failures with the code
- *                     <code>ResourceAlreadyAssociated</code>.</p>
- *             </li>
- *          </ul>
+ * Associates a flex cost allocation policy with one or more network resources. You can associate the policy directly with specific
+ * resources by resource ID, or you can associate it with a scope of resources in an account, Amazon VPC, or subnet.
+ *
+ * The following limits apply:
+ *
+ * - A request can associate up to 20 resources.
+ * - A policy can have up to 100 active associations.
+ * - A network resource can have only one active association, across all policies. If a resource is already associated, the response
+ *   includes it in the failures with the code `ResourceAlreadyAssociated`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -98,8 +91,8 @@ export interface AssociateNetworkingFlexCostAllocationPolicyCommandOutput extend
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

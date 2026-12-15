@@ -23,7 +23,15 @@ export interface PutSystemTablesConfigurationCommandInput extends PutSystemTable
 export interface PutSystemTablesConfigurationCommandOutput extends PutSystemTablesConfigurationOutput, __MetadataBearer {}
 
 /**
- * <p>Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call <code>GetSystemTablesConfiguration</code> to see the current configuration of each platform before you retry. Tables are set up asynchronously: a table that you enable reports <code>PROVISIONING</code> until it is ready. Use <code>GetSystemTablesConfiguration</code> to check its status. If the storage for your system tables is still transitioning after a recent deletion, the operation returns a <code>ConflictException</code>. Wait a few minutes and retry.</p>
+ * Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store
+ * Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the
+ * operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't
+ * atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call
+ * `GetSystemTablesConfiguration` to see the current configuration of each platform before you retry. Tables are set up asynchronously: a
+ * table that you enable reports `PROVISIONING` until it is ready. Use `GetSystemTablesConfiguration` to check its status. If the storage
+ * for your system tables is still transitioning after a recent deletion, the operation returns a `ConflictException`. Wait a few minutes
+ * and retry.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -77,24 +85,28 @@ export interface PutSystemTablesConfigurationCommandOutput extends PutSystemTabl
  * @see {@link EMRClientResolvedConfig | config} for EMRClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this operation.</p>
+ *
+ * You do not have sufficient permissions to perform this operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource.</p>
+ *
+ * The request conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>This exception occurs when there is an internal failure in the Amazon EMR
- *          service.</p>
+ *
+ * This exception occurs when there is an internal failure in the Amazon EMR service.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because of request throttling. Retry the request after a delay.</p>
+ *
+ * The request was denied because of request throttling. Retry the request after a delay.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed because an input parameter is not valid.</p>
+ *
+ * The request failed because an input parameter is not valid.
  *
  * @throws {@link EMRServiceException}
- * <p>Base exception class for all service exceptions from EMR service.</p>
  *
+ * Base exception class for all service exceptions from EMR service.
  *
  * @public
  */

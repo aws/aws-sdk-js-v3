@@ -23,9 +23,10 @@ export interface StartCostAllocationTagBackfillCommandInput extends StartCostAll
 export interface StartCostAllocationTagBackfillCommandOutput extends StartCostAllocationTagBackfillResponse, __MetadataBearer {}
 
 /**
- * <p>
- *       Backfills the activation status (either <code>active</code> or <code>inactive</code>) of all tag keys from <code>BackfillFrom</code> up to the time that you make this request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and only when no other backfill is in progress. Otherwise, the request fails with a <code>BackfillLimitExceededException</code>.
- *     </p>
+ * Backfills the activation status (either `active` or `inactive`) of all tag keys from `BackfillFrom` up to the time that you make this
+ * request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and
+ * only when no other backfill is in progress. Otherwise, the request fails with a `BackfillLimitExceededException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -58,16 +59,17 @@ export interface StartCostAllocationTagBackfillCommandOutput extends StartCostAl
  * @see {@link CostExplorerClientResolvedConfig | config} for CostExplorerClient's `config` shape.
  *
  * @throws {@link BackfillLimitExceededException} (client fault)
- *  <p>
- *             The error that's returned when a backfill request is already in progress or was made less than 24 hours ago. Wait until the current request finishes and 24 hours have passed since your last request, then try again.
- *         </p>
+ *
+ * The error that's returned when a backfill request is already in progress or was made less than 24 hours ago. Wait until the current
+ * request finishes and 24 hours have passed since your last request, then try again.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>You made too many calls in a short period of time. Try again later.</p>
+ *
+ * You made too many calls in a short period of time. Try again later.
  *
  * @throws {@link CostExplorerServiceException}
- * <p>Base exception class for all service exceptions from CostExplorer service.</p>
  *
+ * Base exception class for all service exceptions from CostExplorer service.
  *
  * @public
  */

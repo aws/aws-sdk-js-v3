@@ -45,9 +45,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 147 [header-size] 106 [prelude-crc] 1591937775
-:event-type: InternalStreamingException
-:message-type: event
+  [total-size] 155 [header-size] 114 [prelude-crc] 2113919352
+:message-type: exception
+:exception-type: InternalStreamingException
 :content-type: application/x-amz-json-1.1
 
 [json]
@@ -55,7 +55,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 3305538111
+[message-crc] 3058239682
 ============================================================
 
 [chunk (b64)]
@@ -63,32 +63,13 @@ Cg==
 
 
 
---- [output object] ---
+[ExpectedCommandError]
 {
-  fieldStream: async_it[
-    {
-      fields: {
-        data: (Uint8Array) bytes[1, 0, 0, 1]
-      }
-    },
-    {
-      InternalStreamingException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "InternalStreamingException",
-        message: "__message__"
-      }
-    }
-  ],
-  $metadata: {
-    httpStatusCode: (number) 200,
-    requestId: "1111amzn-requ-stid-uuid-000000001111",
-    extendedRequestId: (undefined),
-    cfId: (undefined),
-    attempts: (number) 1,
-    totalRetryDelay: (number) 0
-  }
+  $fault: "client",
+  $response: (undefined),
+  $retryable: (undefined),
+  $metadata: (undefined),
+  name: "InternalStreamingException",
+  message: "__message__"
 }
 

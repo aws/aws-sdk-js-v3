@@ -23,11 +23,14 @@ export interface ModifyMetricCategoryCommandInput extends ModifyMetricCategoryRe
 export interface ModifyMetricCategoryCommandOutput extends ModifyMetricCategoryResult, __MetadataBearer {}
 
 /**
- * <p>Modifies the metrics in the specified metric category. The metrics that you specify
- *             replace the existing metrics.</p>
- *          <p>Instances that are associated with the metric category are updated
- *             asynchronously.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html#detailed-monitoring-metric-categories">Use metric categories for additional metrics</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * Modifies the metrics in the specified metric category. The metrics that you specify replace the existing metrics.
+ *
+ * Instances that are associated with the metric category are updated asynchronously.
+ *
+ * For more information, see [Use metric categories for additional
+ * metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html#detailed-monitoring-metric-categories) in
+ * the *Amazon EC2 User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,8 +72,8 @@ export interface ModifyMetricCategoryCommandOutput extends ModifyMetricCategoryR
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

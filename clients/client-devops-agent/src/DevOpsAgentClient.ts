@@ -494,7 +494,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -536,12 +537,18 @@ export type DevOpsAgentClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of DevOpsAgentClient class. This is resolved and normalized from the {@link DevOpsAgentClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DevOpsAgentClient class. This is resolved and normalized from the
+ *  {@link DevOpsAgentClientConfig | constructor configuration interface}.
  */
 export interface DevOpsAgentClientResolvedConfig extends DevOpsAgentClientResolvedConfigType {}
 
 /**
- * <p>AWS DevOps Agent is your always-available operations teammate. It resolves and proactively prevents incidents, optimizes application reliability and performance, and handles on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS DevOps Agent investigates incidents as an experienced DevOps engineer would. It learns your applications and their relationships. It works with your observability tools, runbooks, code repositories, and CI/CD pipelines. The agent correlates telemetry, code, and deployment data across all of them.</p>
+ * AWS DevOps Agent is your always-available operations teammate. It resolves and proactively prevents incidents, optimizes application
+ * reliability and performance, and handles on-demand SRE tasks across AWS, multicloud, and on-premises environments. AWS DevOps Agent
+ * investigates incidents as an experienced DevOps engineer would. It learns your applications and their relationships. It works with your
+ * observability tools, runbooks, code repositories, and CI/CD pipelines. The agent correlates telemetry, code, and deployment data across
+ * all of them.
+ *
  * @public
  */
 export class DevOpsAgentClient extends __Client<
@@ -551,7 +558,8 @@ export class DevOpsAgentClient extends __Client<
   DevOpsAgentClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DevOpsAgentClient class. This is resolved and normalized from the {@link DevOpsAgentClientConfig | constructor configuration interface}.
+   * The resolved configuration of DevOpsAgentClient class. This is resolved and normalized from the
+   * {@link DevOpsAgentClientConfig | constructor configuration interface}.
    */
   readonly config: DevOpsAgentClientResolvedConfig;
 

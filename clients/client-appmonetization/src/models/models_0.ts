@@ -794,7 +794,13 @@ export interface CancelSubscriptionRequest {
   userId: string | undefined;
 
   /**
-   * The subscription's current effective time, as returned by GetSubscription, used as an optimistic-concurrency check. If GetSubscription returns a pending change, pass `pendingChange.effectiveAt`; otherwise pass `subscription.effectiveAt`. This value does not choose when the cancellation takes effect: a new cancellation takes effect at the end of the current billing period, returned as `cancellationEffectiveAt`. If the subscription's effective time has changed since you read it (for example, because another plan change was made), the value no longer matches and the request fails with ConflictException; call GetSubscription again and retry with the new value. If the subscription is already cancelled or a cancellation is already scheduled, the request returns its current state and does not compare this value.
+   * The subscription's current effective time, as returned by GetSubscription, used as an optimistic-concurrency check. If GetSubscription
+   * returns a pending change, pass `pendingChange.effectiveAt`; otherwise pass `subscription.effectiveAt`. This value does not choose when
+   * the cancellation takes effect: a new cancellation takes effect at the end of the current billing period, returned as
+   * `cancellationEffectiveAt`. If the subscription's effective time has changed since you read it (for example, because another plan change
+   * was made), the value no longer matches and the request fails with ConflictException; call GetSubscription again and retry with the new
+   * value. If the subscription is already cancelled or a cancellation is already scheduled, the request returns its current state and does
+   * not compare this value.
    * @public
    */
   effectiveAt: Date | undefined;
@@ -836,7 +842,10 @@ export interface Subscription {
   effectiveAt: Date | undefined;
 
   /**
-   * The fixed reference instant the recurring billing cycle is measured from. It is set when the subscription first takes effect and stays fixed as periods roll forward, so it is normally an older date than the current period — not the start of the current period. For the end of the current cycle, use `currentPeriodEndsAt` on GetSubscriptionResponse (derived from this anchor and the billing cycle) rather than this value.
+   * The fixed reference instant the recurring billing cycle is measured from. It is set when the subscription first takes effect and stays
+   * fixed as periods roll forward, so it is normally an older date than the current period — not the start of the current period. For the
+   * end of the current cycle, use `currentPeriodEndsAt` on GetSubscriptionResponse (derived from this anchor and the billing cycle) rather
+   * than this value.
    * @public
    */
   billingAnchorDate: Date | undefined;
@@ -877,7 +886,7 @@ export interface CostTrackingConfiguration {
    * its name (after any path) must start with AppMonetizationCostTracking. You need iam:PassRole
    * on it. Its trust policy must allow appmonetization.amazonaws.com to assume it, with conditions
    * that pin aws:SourceAccount to your account ID and aws:SourceArn to your account's apps
-   * (arn:aws:appmonetization:<Region>:<account>:apps/*). The setup runs in the background after the
+   * (arn:aws:appmonetization:&lt;Region&gt;:&lt;account&gt;:apps/*). The setup runs in the background after the
    * call returns, and cost data starts arriving within 24-48 hours. Calling UpdateApp with a role
    * again re-runs the setup. A CreateApp retry with the same clientToken must carry the same
    * role: a different role, or a role added or dropped, fails with IdempotencyConflictException.
@@ -976,7 +985,8 @@ export interface CreateAppPaymentRegistrationRequest {
   businessType?: BusinessType | undefined;
 
   /**
-   * Your primary contact email for this registration, distinct from supportEmail (the address shown to customers). If you omit it, AWS App Monetization uses supportEmail.
+   * Your primary contact email for this registration, distinct from supportEmail (the address shown to customers). If you omit it, AWS App
+   * Monetization uses supportEmail.
    * @public
    */
   email?: string | undefined;
@@ -1481,7 +1491,8 @@ export interface CreateOneTimePriceRequest {
   definition: OneTimePriceDefinition | undefined;
 
   /**
-   * A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+   * A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous
+   * request, the service ignores the request but does not return an error.
    * @public
    */
   clientToken?: string | undefined;
@@ -1995,7 +2006,8 @@ export interface DeleteOneTimePriceRequest {
   oneTimePriceId: string | undefined;
 
   /**
-   * A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+   * A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous
+   * request, the service ignores the request but does not return an error.
    * @public
    */
   clientToken?: string | undefined;
@@ -2579,25 +2591,32 @@ export interface GetEntitlementDecisionRequest {
   userId: string | undefined;
 
   /**
-   * The type of action the user is attempting, used to determine the applicable plan capability and quota. Use the same event type you will send on the event.
+   * The type of action the user is attempting, used to determine the applicable plan capability and quota. Use the same event type you will
+   * send on the event.
    * @public
    */
   eventType: string | undefined;
 
   /**
-   * The environment of the app that this operation applies to. Specify live to use the live app, or sandbox to use the app's isolated test environment.
+   * The environment of the app that this operation applies to. Specify live to use the live app, or sandbox to use the app's isolated test
+   * environment.
    * @public
    */
   scope: RequestScope | undefined;
 
   /**
-   * The number of units the pending action will consume, as a non-negative decimal string (the same Quantity shape PutEvent uses). Send the real amount if known, otherwise your best upper estimate (for example a request's max tokens). Used when a metric counts events or sums or maxes the event quantity itself. The decision is DENY when usage already reached the limit, or when folding this event in would push it past (SUM and COUNT add the increment; MAX takes the larger of current usage and the increment).
+   * The number of units the pending action will consume, as a non-negative decimal string (the same Quantity shape PutEvent uses). Send the
+   * real amount if known, otherwise your best upper estimate (for example a request's max tokens). Used when a metric counts events or sums
+   * or maxes the event quantity itself. The decision is DENY when usage already reached the limit, or when folding this event in would push
+   * it past (SUM and COUNT add the increment; MAX takes the larger of current usage and the increment).
    * @public
    */
   quantity: string | undefined;
 
   /**
-   * The same event properties you will send on the event. Each metric's filter is applied to them, and a summed or maxed field value is read from them. Omit them or send \{\} when the event has none; a metric that sums or maxes a property then rejects the check, as PutEvent rejects the event. Do not include personally identifiable or otherwise sensitive data in these values.
+   * The same event properties you will send on the event. Each metric's filter is applied to them, and a summed or maxed field value is
+   * read from them. Omit them or send \{\} when the event has none; a metric that sums or maxes a property then rejects the check, as
+   * PutEvent rejects the event. Do not include personally identifiable or otherwise sensitive data in these values.
    * @public
    */
   properties?: Record<string, string> | undefined;
@@ -4171,7 +4190,8 @@ export interface GetSubscriptionResponse {
   pendingChange?: PendingChange | undefined;
 
   /**
-   * The time when the current billing period ends and the next begins. Pending changes take effect and usage quotas reset at this time. Null for one-time subscriptions.
+   * The time when the current billing period ends and the next begins. Pending changes take effect and usage quotas reset at this time.
+   * Null for one-time subscriptions.
    * @public
    */
   currentPeriodEndsAt?: Date | undefined;
@@ -4213,7 +4233,8 @@ export interface GetSubscriptionHistoryRequest {
   maxResults?: number | undefined;
 
   /**
-   * An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
+   * An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when
+   * there are no more results.
    * @public
    */
   nextToken?: string | undefined;
@@ -4237,7 +4258,8 @@ export interface GetSubscriptionHistoryResponse {
   items: Subscription[] | undefined;
 
   /**
-   * An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
+   * An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when
+   * there are no more results.
    * @public
    */
   nextToken?: string | undefined;
@@ -4462,13 +4484,15 @@ export interface ListOneTimePricesRequest {
   stage?: PlanStage | undefined;
 
   /**
-   * The maximum number of one-time prices to return in a single call. To retrieve the remaining results, make another call with the nextToken value that is returned in the response.
+   * The maximum number of one-time prices to return in a single call. To retrieve the remaining results, make another call with the
+   * nextToken value that is returned in the response.
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * The pagination token that is returned by a previous call. Use it to retrieve the next page of results. Omit this parameter on the first call.
+   * The pagination token that is returned by a previous call. Use it to retrieve the next page of results. Omit this parameter on the first
+   * call.
    * @public
    */
   nextToken?: string | undefined;
@@ -4493,7 +4517,8 @@ export interface ListOneTimePricesResponse {
   oneTimePrices: OneTimePrice[] | undefined;
 
   /**
-   * The pagination token to use in a subsequent call to retrieve the next page of results. This value is absent when there are no more results to return.
+   * The pagination token to use in a subsequent call to retrieve the next page of results. This value is absent when there are no more
+   * results to return.
    * @public
    */
   nextToken?: string | undefined;
@@ -4576,7 +4601,8 @@ export interface ListSubscriptionsRequest {
   maxResults?: number | undefined;
 
   /**
-   * An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
+   * An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when
+   * there are no more results.
    * @public
    */
   nextToken?: string | undefined;
@@ -4622,7 +4648,10 @@ export interface SubscriptionSummary {
   effectiveAt: Date | undefined;
 
   /**
-   * The fixed reference instant the recurring billing cycle is measured from. It is set when the subscription first takes effect and stays fixed as periods roll forward, so it is normally an older date than the current period — not the start of the current period. The resolved current-period end (`currentPeriodEndsAt`) is available on GetSubscription for a single user; this summary carries only the anchor.
+   * The fixed reference instant the recurring billing cycle is measured from. It is set when the subscription first takes effect and stays
+   * fixed as periods roll forward, so it is normally an older date than the current period — not the start of the current period. The
+   * resolved current-period end (`currentPeriodEndsAt`) is available on GetSubscription for a single user; this summary carries only the
+   * anchor.
    * @public
    */
   billingAnchorDate: Date | undefined;
@@ -4646,7 +4675,8 @@ export interface ListSubscriptionsResponse {
   items: SubscriptionSummary[] | undefined;
 
   /**
-   * An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when there are no more results.
+   * An opaque pagination token. Pass the value returned in a response back on the next request to retrieve the following page; absent when
+   * there are no more results.
    * @public
    */
   nextToken?: string | undefined;
@@ -4757,7 +4787,8 @@ export interface PutAwsServiceEventRequest {
   appId: string | undefined;
 
   /**
-   * A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
+   * A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous
+   * request, the service ignores the request, but does not return an error.
    * @public
    */
   clientToken?: string | undefined;
@@ -4805,7 +4836,8 @@ export interface PutAwsServiceEventRequest {
   properties?: Record<string, string> | undefined;
 
   /**
-   * The environment of the app that this operation applies to. Specify live to use the live app, or sandbox to use the app's isolated test environment.
+   * The environment of the app that this operation applies to. Specify live to use the live app, or sandbox to use the app's isolated test
+   * environment.
    * @public
    */
   scope: RequestScope | undefined;
@@ -5381,7 +5413,8 @@ export interface UpdateOneTimePriceRequest {
   definition: OneTimePriceDefinition | undefined;
 
   /**
-   * A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request but does not return an error.
+   * A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous
+   * request, the service ignores the request but does not return an error.
    * @public
    */
   clientToken?: string | undefined;

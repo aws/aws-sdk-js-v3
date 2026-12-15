@@ -23,7 +23,15 @@ export interface CreateDelegationRenewalCommandInput extends CreateDelegationRen
 export interface CreateDelegationRenewalCommandOutput extends CreateDelegationRenewalOutput, __MetadataBearer {}
 
 /**
- * <p>Proposes a new expiration date for a delegation. Only the service provider that created the delegation can call this operation, and only while the delegation is <code>ACCEPTED</code>, has not expired, and has no pending renewal. Otherwise, the operation fails with <code>ConflictException</code>. Your account must have an eligible Amazon Web Services Support plan; otherwise, the operation fails with <code>AccessDeniedException</code>.</p> <p>The customer responds with AcceptDelegationRenewal or RejectDelegationRenewal. While the renewal is pending, the delegation's <code>RenewalStatus</code> is <code>PENDING_RENEWAL</code> and its <code>Status</code> does not change. You cannot replace a pending renewal; propose a new one after the customer accepts or rejects it.</p>
+ * Proposes a new expiration date for a delegation. Only the service provider that created the delegation can call this operation, and
+ * only while the delegation is `ACCEPTED`, has not expired, and has no pending renewal. Otherwise, the operation fails with
+ * `ConflictException`. Your account must have an eligible Amazon Web Services Support plan; otherwise, the operation fails with
+ * `AccessDeniedException`.
+ *
+ * The customer responds with AcceptDelegationRenewal or RejectDelegationRenewal. While the renewal is pending, the delegation's
+ * `RenewalStatus` is `PENDING_RENEWAL` and its `Status` does not change. You cannot replace a pending renewal; propose a new one after
+ * the customer accepts or rejects it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -91,26 +99,32 @@ export interface CreateDelegationRenewalCommandOutput extends CreateDelegationRe
  * @see {@link CODAClientResolvedConfig | config} for CODAClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action.</p>
+ *
+ * You don't have permission to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request was rejected because it conflicts with the current state of the resource.</p>
+ *
+ * The request was rejected because it conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected server-side error.</p>
+ *
+ * The request failed because of an unexpected server-side error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The request was rejected because it referenced a resource that does not exist.</p>
+ *
+ * The request was rejected because it referenced a resource that does not exist.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was rejected because of throttling.</p>
+ *
+ * The request was rejected because of throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request was rejected because the input is not valid.</p>
+ *
+ * The request was rejected because the input is not valid.
  *
  * @throws {@link CODAServiceException}
- * <p>Base exception class for all service exceptions from CODA service.</p>
  *
+ * Base exception class for all service exceptions from CODA service.
  *
  * @public
  */

@@ -49,9 +49,8 @@ export interface XmlEmptyBlobsCommandOutput extends XmlBlobsOutput, __MetadataBe
  * @see {@link QueryProtocolClientResolvedConfig | config} for QueryProtocolClient's `config` shape.
  *
  * @throws {@link QueryProtocolServiceException}
- * <p>Base exception class for all service exceptions from QueryProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from QueryProtocol service.
  */
 export class XmlEmptyBlobsCommand extends command<XmlEmptyBlobsCommandInput, XmlEmptyBlobsCommandOutput>(
   _ep0,

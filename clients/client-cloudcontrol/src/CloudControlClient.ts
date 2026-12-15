@@ -255,7 +255,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -295,13 +296,15 @@ export type CloudControlClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of CloudControlClient class. This is resolved and normalized from the {@link CloudControlClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudControlClient class. This is resolved and normalized from the
+ *  {@link CloudControlClientConfig | constructor configuration interface}.
  */
 export interface CloudControlClientResolvedConfig extends CloudControlClientResolvedConfigType {}
 
 /**
- * <p>For more information about Amazon Web Services Cloud Control API, see the <a href="https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/what-is-cloudcontrolapi.html">Amazon Web Services Cloud Control API User
- *         Guide</a>.</p>
+ * For more information about Amazon Web Services Cloud Control API, see the [Amazon Web Services Cloud Control API User
+ * Guide](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/what-is-cloudcontrolapi.html).
+ *
  * @public
  */
 export class CloudControlClient extends __Client<
@@ -311,7 +314,8 @@ export class CloudControlClient extends __Client<
   CloudControlClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudControlClient class. This is resolved and normalized from the {@link CloudControlClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudControlClient class. This is resolved and normalized from the
+   * {@link CloudControlClientConfig | constructor configuration interface}.
    */
   readonly config: CloudControlClientResolvedConfig;
 

@@ -23,7 +23,8 @@ export interface GetAppSubscriptionSummaryCommandInput extends GetAppSubscriptio
 export interface GetAppSubscriptionSummaryCommandOutput extends GetAppSubscriptionSummaryResponse, __MetadataBearer {}
 
 /**
- * Returns subscription counts for an app, grouped by status (the default) or by plan. The summary contains no subscriber personally identifiable information.
+ * Returns subscription counts for an app, grouped by status (the default) or by plan. The summary contains no subscriber personally
+ * identifiable information.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -81,8 +82,8 @@ export interface GetAppSubscriptionSummaryCommandOutput extends GetAppSubscripti
  *  The request failed input validation.
  *
  * @throws {@link AppMonetizationServiceException}
- * <p>Base exception class for all service exceptions from AppMonetization service.</p>
  *
+ * Base exception class for all service exceptions from AppMonetization service.
  *
  * @public
  */

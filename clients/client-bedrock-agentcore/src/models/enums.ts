@@ -303,23 +303,23 @@ export type BatchEvaluationStatus = (typeof BatchEvaluationStatus)[keyof typeof 
  */
 export const DatasetGenerationStatus = {
   /**
-   * <p>The generation finished and added its examples to the dataset's draft.</p>
+   * The generation finished and added its examples to the dataset's draft.
    */
   COMPLETED: "COMPLETED",
   /**
-   * <p>The generation finished, but some sessions failed. See <code>errorDetails</code> for the errors.</p>
+   * The generation finished, but some sessions failed. See `errorDetails` for the errors.
    */
   COMPLETED_WITH_ERRORS: "COMPLETED_WITH_ERRORS",
   /**
-   * <p>The generation record is being deleted.</p>
+   * The generation record is being deleted.
    */
   DELETING: "DELETING",
   /**
-   * <p>The generation failed. See <code>failureReason</code> for the reason.</p>
+   * The generation failed. See `failureReason` for the reason.
    */
   FAILED: "FAILED",
   /**
-   * <p>The generation is running.</p>
+   * The generation is running.
    */
   IN_PROGRESS: "IN_PROGRESS",
 } as const;
@@ -377,11 +377,11 @@ export type ResultDestination = (typeof ResultDestination)[keyof typeof ResultDe
  */
 export const ScenarioType = {
   /**
-   * <p>A conversation driven by a simulated user, described by an actor profile, an initial input and a maximum number of turns.</p>
+   * A conversation driven by a simulated user, described by an actor profile, an initial input and a maximum number of turns.
    */
   DYNAMIC: "DYNAMIC",
   /**
-   * <p>A fixed list of turns, with an optional expected response and expected trajectory.</p>
+   * A fixed list of turns, with an optional expected response and expected trajectory.
    */
   FIXED: "FIXED",
 } as const;
@@ -396,11 +396,11 @@ export type ScenarioType = (typeof ScenarioType)[keyof typeof ScenarioType];
  */
 export const GroundTruthField = {
   /**
-   * <p>The agent's final response.</p>
+   * The agent's final response.
    */
   EXPECTED_RESPONSE: "expected_response",
   /**
-   * <p>The sequence of tool calls the agent made.</p>
+   * The sequence of tool calls the agent made.
    */
   EXPECTED_TRAJECTORY: "expected_trajectory",
 } as const;
@@ -415,23 +415,23 @@ export type GroundTruthField = (typeof GroundTruthField)[keyof typeof GroundTrut
  */
 export const ResultAggregation = {
   /**
-   * <p>Matches when every result has the label.</p>
+   * Matches when every result has the label.
    */
   ALL_MATCH: "AllMatch",
   /**
-   * <p>Matches when at least one result has the label.</p>
+   * Matches when at least one result has the label.
    */
   ANY_MATCH: "AnyMatch",
   /**
-   * <p>Uses the highest score.</p>
+   * Uses the highest score.
    */
   MAX: "Max",
   /**
-   * <p>Uses the average score.</p>
+   * Uses the average score.
    */
   MEAN: "Mean",
   /**
-   * <p>Uses the lowest score.</p>
+   * Uses the lowest score.
    */
   MIN: "Min",
 } as const;
@@ -777,15 +777,15 @@ export type HarnessConversationRole = (typeof HarnessConversationRole)[keyof typ
  */
 export const HarnessBedrockApiFormat = {
   /**
-   * <p>Use the Chat Completions API format.</p>
+   * Use the Chat Completions API format.
    */
   CHAT_COMPLETIONS: "chat_completions",
   /**
-   * <p>Use the Bedrock Converse Stream API format.</p>
+   * Use the Bedrock Converse Stream API format.
    */
   CONVERSE_STREAM: "converse_stream",
   /**
-   * <p>Use the Responses API format.</p>
+   * Use the Responses API format.
    */
   RESPONSES: "responses",
 } as const;
@@ -800,11 +800,11 @@ export type HarnessBedrockApiFormat = (typeof HarnessBedrockApiFormat)[keyof typ
  */
 export const HarnessOpenAiApiFormat = {
   /**
-   * <p>Use the Chat Completions API format.</p>
+   * Use the Chat Completions API format.
    */
   CHAT_COMPLETIONS: "chat_completions",
   /**
-   * <p>Use the Responses API format.</p>
+   * Use the Responses API format.
    */
   RESPONSES: "responses",
 } as const;
@@ -1055,23 +1055,23 @@ export type PaymentInstrumentStatus = (typeof PaymentInstrumentStatus)[keyof typ
  */
 export const BlockchainChainId = {
   /**
-   * <p>Base Mainnet (EVM L2)</p>
+   * Base Mainnet (EVM L2)
    */
   BASE: "BASE",
   /**
-   * <p>Base Sepolia testnet (EVM L2)</p>
+   * Base Sepolia testnet (EVM L2)
    */
   BASE_SEPOLIA: "BASE_SEPOLIA",
   /**
-   * <p>Ethereum Mainnet (EVM L1)</p>
+   * Ethereum Mainnet (EVM L1)
    */
   ETHEREUM: "ETHEREUM",
   /**
-   * <p>Solana Mainnet</p>
+   * Solana Mainnet
    */
   SOLANA: "SOLANA",
   /**
-   * <p>Solana Devnet testnet</p>
+   * Solana Devnet testnet
    */
   SOLANA_DEVNET: "SOLANA_DEVNET",
 } as const;
@@ -1098,11 +1098,11 @@ export type InstrumentBalanceToken = (typeof InstrumentBalanceToken)[keyof typeo
  */
 export const PaymentIntentCurrency = {
   /**
-   * <p>Euro.</p>
+   * Euro.
    */
   EUR: "EUR",
   /**
-   * <p>US dollar.</p>
+   * US dollar.
    */
   USD: "USD",
 } as const;
@@ -1117,15 +1117,17 @@ export type PaymentIntentCurrency = (typeof PaymentIntentCurrency)[keyof typeof 
  */
 export const CaptureStatus = {
   /**
-   * <p>The funds were captured.</p>
+   * The funds were captured.
    */
   CAPTURED: "CAPTURED",
   /**
-   * <p>The payment provider accepted the capture but hasn't confirmed it yet, for example a PayPal capture with the status <code>PENDING</code> or an Amazon Pay capture with the status <code>Pending</code>. A pending capture isn't counted in the payment intent's <code>capturedAmount</code> until it settles.</p>
+   * The payment provider accepted the capture but hasn't confirmed it yet, for example a PayPal capture with the status `PENDING` or an
+   * Amazon Pay capture with the status `Pending`. A pending capture isn't counted in the payment intent's `capturedAmount` until it
+   * settles.
    */
   CAPTURE_PENDING: "CAPTURE_PENDING",
   /**
-   * <p>The capture failed.</p>
+   * The capture failed.
    */
   FAILED: "FAILED",
 } as const;
@@ -1140,23 +1142,23 @@ export type CaptureStatus = (typeof CaptureStatus)[keyof typeof CaptureStatus];
  */
 export const BuyerApprovalStatus = {
   /**
-   * <p>The buyer approved the current version of the payment intent.</p>
+   * The buyer approved the current version of the payment intent.
    */
   BUYER_APPROVAL_CONFIRMED: "BUYER_APPROVAL_CONFIRMED",
   /**
-   * <p>The buyer approval expired before the buyer decided.</p>
+   * The buyer approval expired before the buyer decided.
    */
   BUYER_APPROVAL_EXPIRED: "BUYER_APPROVAL_EXPIRED",
   /**
-   * <p>The buyer opened the buyer approval URL and hasn't decided yet.</p>
+   * The buyer opened the buyer approval URL and hasn't decided yet.
    */
   BUYER_APPROVAL_IN_PROGRESS: "BUYER_APPROVAL_IN_PROGRESS",
   /**
-   * <p>The buyer declined the current version of the payment intent.</p>
+   * The buyer declined the current version of the payment intent.
    */
   BUYER_APPROVAL_REJECTED: "BUYER_APPROVAL_REJECTED",
   /**
-   * <p>The buyer hasn't started approving the current version of the payment intent.</p>
+   * The buyer hasn't started approving the current version of the payment intent.
    */
   BUYER_APPROVAL_REQUIRED: "BUYER_APPROVAL_REQUIRED",
 } as const;
@@ -1171,15 +1173,17 @@ export type BuyerApprovalStatus = (typeof BuyerApprovalStatus)[keyof typeof Buye
  */
 export const CaptureStrategy = {
   /**
-   * <p>Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p>
+   * Holds the funds when the payment intent is authorized, so that you can capture them later with `CapturePaymentIntent`.
    */
   FUTURE: "FUTURE",
   /**
-   * <p>Captures the funds when the payment intent is authorized.</p>
+   * Captures the funds when the payment intent is authorized.
    */
   INSTANT: "INSTANT",
   /**
-   * <p>Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p>
+   * Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later
+   * `CapturePaymentIntent` calls charge the saved payment method off-session, one or more times, until the charges reach the total amount.
+   * Use it with the `UPTO` amount mode. Supported for Stripe payment connectors only.
    */
   SETUP: "SETUP",
 } as const;
@@ -1194,11 +1198,12 @@ export type CaptureStrategy = (typeof CaptureStrategy)[keyof typeof CaptureStrat
  */
 export const AmountMode = {
   /**
-   * <p>Charges exactly the total amount. This is the default, for a purchase that the buyer completes now.</p>
+   * Charges exactly the total amount. This is the default, for a purchase that the buyer completes now.
    */
   EXACT: "EXACT",
   /**
-   * <p>Treats the total amount as a maximum. Off-session charges can add up to this amount, and the service rejects any charge that would take the total above it. Use it with the <code>SETUP</code> capture strategy.</p>
+   * Treats the total amount as a maximum. Off-session charges can add up to this amount, and the service rejects any charge that would take
+   * the total above it. Use it with the `SETUP` capture strategy.
    */
   UPTO: "UPTO",
 } as const;
@@ -1213,51 +1218,55 @@ export type AmountMode = (typeof AmountMode)[keyof typeof AmountMode];
  */
 export const PaymentIntentStatus = {
   /**
-   * <p>The funds are authorized (held) but not yet captured. Applies to the <code>FUTURE</code> capture strategy.</p>
+   * The funds are authorized (held) but not yet captured. Applies to the `FUTURE` capture strategy.
    */
   AUTHORIZED: "AUTHORIZED",
   /**
-   * <p>The payment intent was cancelled before authorization, or its authorization was voided.</p>
+   * The payment intent was cancelled before authorization, or its authorization was voided.
    */
   CANCELLED: "CANCELLED",
   /**
-   * <p>The funds were captured.</p>
+   * The funds were captured.
    */
   CAPTURED: "CAPTURED",
   /**
-   * <p>The payment intent was created.</p>
+   * The payment intent was created.
    */
   CREATED: "CREATED",
   /**
-   * <p>The payment failed, for example because it was declined, the authorization expired, or a terminal error occurred.</p>
+   * The payment failed, for example because it was declined, the authorization expired, or a terminal error occurred.
    */
   FAILED: "FAILED",
   /**
-   * <p>The payment intent was initiated with the payment provider.</p>
+   * The payment intent was initiated with the payment provider.
    */
   INITIATED: "INITIATED",
   /**
-   * <p>Part of the authorized funds was captured, and more captures can follow. For the <code>SETUP</code> capture strategy, part of the total amount was charged off-session, and more charges can follow until the total amount is reached.</p>
+   * Part of the authorized funds was captured, and more captures can follow. For the `SETUP` capture strategy, part of the total amount was
+   * charged off-session, and more charges can follow until the total amount is reached.
    */
   PARTIALLY_CAPTURED: "PARTIALLY_CAPTURED",
   /**
-   * <p>For the <code>SETUP</code> capture strategy, the first off-session charge against the saved payment method was declined. This status is terminal. A later declined charge fails without changing a <code>PARTIALLY_CAPTURED</code> payment intent.</p>
+   * For the `SETUP` capture strategy, the first off-session charge against the saved payment method was declined. This status is terminal.
+   * A later declined charge fails without changing a `PARTIALLY_CAPTURED` payment intent.
    */
   PAYMENT_DECLINED: "PAYMENT_DECLINED",
   /**
-   * <p>For the <code>SETUP</code> capture strategy, the first off-session charge requires the buyer to authenticate again. This status is terminal. A later charge that requires authentication fails without changing a <code>PARTIALLY_CAPTURED</code> payment intent.</p>
+   * For the `SETUP` capture strategy, the first off-session charge requires the buyer to authenticate again. This status is terminal. A
+   * later charge that requires authentication fails without changing a `PARTIALLY_CAPTURED` payment intent.
    */
   REAUTH_REQUIRED: "REAUTH_REQUIRED",
   /**
-   * <p>For the <code>SETUP</code> capture strategy, a payment method was saved and can be charged off-session.</p>
+   * For the `SETUP` capture strategy, a payment method was saved and can be charged off-session.
    */
   SAVED: "SAVED",
   /**
-   * <p>For the <code>SETUP</code> capture strategy, the buyer abandoned or failed to save a payment method. This status is terminal.</p>
+   * For the `SETUP` capture strategy, the buyer abandoned or failed to save a payment method. This status is terminal.
    */
   SAVE_FAILED: "SAVE_FAILED",
   /**
-   * <p>For the <code>SETUP</code> capture strategy, the Stripe-hosted setup Checkout Session was created and is waiting for the buyer to save a payment method.</p>
+   * For the `SETUP` capture strategy, the Stripe-hosted setup Checkout Session was created and is waiting for the buyer to save a payment
+   * method.
    */
   SAVE_PENDING: "SAVE_PENDING",
 } as const;

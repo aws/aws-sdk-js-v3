@@ -26,8 +26,12 @@ export interface DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput exte
 export interface DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput extends DescribeVirtualEdgeNetworkGatewayRouteTableRibResult, __MetadataBearer {}
 
 /**
- * <p>Describes the routing information base (RIB) of a virtual edge network gateway route table.</p>
- *          <p>The RIB contains all candidate routes for the route table, including static routes and routes learned from route server peers. For each route, <code>filtered</code> indicates whether the route is filtered out of the forwarding information base (FIB), and <code>filteredReason</code> indicates why. To view only the routes that are applied to traffic, use <a>DescribeVirtualEdgeNetworkGatewayRouteTableFib</a>.</p>
+ * Describes the routing information base (RIB) of a virtual edge network gateway route table.
+ *
+ * The RIB contains all candidate routes for the route table, including static routes and routes learned from route server peers. For each
+ * route, `filtered` indicates whether the route is filtered out of the forwarding information base (FIB), and `filteredReason` indicates
+ * why. To view only the routes that are applied to traffic, use DescribeVirtualEdgeNetworkGatewayRouteTableFib.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -94,8 +98,8 @@ export interface DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput ext
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To describe the RIB of a route table
  * ```javascript

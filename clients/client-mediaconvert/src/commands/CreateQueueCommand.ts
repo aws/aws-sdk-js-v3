@@ -23,7 +23,8 @@ export interface CreateQueueCommandInput extends CreateQueueRequest {}
 export interface CreateQueueCommandOutput extends CreateQueueResponse, __MetadataBearer {}
 
 /**
- * Create a new transcoding queue. For information about queues, see Working With Queues in the User Guide at https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-queues.html
+ * Create a new transcoding queue. For information about queues, see Working With Queues in the User Guide at
+ * https://docs.aws.amazon.com/mediaconvert/latest/ug/working-with-queues.html
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -113,8 +114,8 @@ export interface CreateQueueCommandOutput extends CreateQueueResponse, __Metadat
  *  Too many requests have been sent in too short of a time. The service limits the rate at which it will accept requests.
  *
  * @throws {@link MediaConvertServiceException}
- * <p>Base exception class for all service exceptions from MediaConvert service.</p>
  *
+ * Base exception class for all service exceptions from MediaConvert service.
  *
  * @public
  */

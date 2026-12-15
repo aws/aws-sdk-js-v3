@@ -23,7 +23,12 @@ export interface DeleteInvitationCommandInput extends DeleteInvitationInput {}
 export interface DeleteInvitationCommandOutput extends DeleteInvitationOutput, __MetadataBearer {}
 
 /**
- * <p>Deletes an invitation or unlinks a connected account for an environment. Call this operation from the environment owner account. This operation is idempotent—deleting an already-removed invitation or connection has no effect.</p> <p>Withdraws a pending invitation or removes an active connection, in any state. After you remove the connection, AWS Assurance no longer evaluates that account.</p>
+ * Deletes an invitation or unlinks a connected account for an environment. Call this operation from the environment owner account. This
+ * operation is idempotent—deleting an already-removed invitation or connection has no effect.
+ *
+ * Withdraws a pending invitation or removes an active connection, in any state. After you remove the connection, AWS Assurance no longer
+ * evaluates that account.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -49,23 +54,29 @@ export interface DeleteInvitationCommandOutput extends DeleteInvitationOutput, _
  * @see {@link AssuranceClientResolvedConfig | config} for AssuranceClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.</p>
+ *
+ * You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated
+ * but lacks permission to invoke the operation.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred.</p>
+ *
+ * An internal server error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled.</p>
+ *
+ * The request was throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation.</p>
+ *
+ * The request failed validation.
  *
  * @throws {@link AssuranceServiceException}
- * <p>Base exception class for all service exceptions from Assurance service.</p>
  *
+ * Base exception class for all service exceptions from Assurance service.
  *
  * @example Delete an invitation or unlink an account
  * ```javascript

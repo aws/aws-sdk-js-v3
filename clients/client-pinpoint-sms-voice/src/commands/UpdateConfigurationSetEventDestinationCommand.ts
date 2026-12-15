@@ -26,7 +26,8 @@ export interface UpdateConfigurationSetEventDestinationCommandInput extends Upda
 export interface UpdateConfigurationSetEventDestinationCommandOutput extends UpdateConfigurationSetEventDestinationResponse, __MetadataBearer {}
 
 /**
- * Update an event destination in a configuration set. An event destination is a location that you publish information about your voice calls to. For example, you can log an event to an Amazon CloudWatch destination when a call fails.
+ * Update an event destination in a configuration set. An event destination is a location that you publish information about your voice
+ * calls to. For example, you can log an event to an Amazon CloudWatch destination when a call fails.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,7 +73,8 @@ export interface UpdateConfigurationSetEventDestinationCommandOutput extends Upd
  *  The input you provided is invalid.
  *
  * @throws {@link InternalServiceErrorException} (server fault)
- *  The API encountered an unexpected error and couldn't complete the request. You might be able to successfully issue the request again in the future.
+ *  The API encountered an unexpected error and couldn't complete the request. You might be able to successfully issue the request again
+ *  in the future.
  *
  * @throws {@link NotFoundException} (client fault)
  *  The resource you attempted to access doesn't exist.
@@ -81,8 +83,8 @@ export interface UpdateConfigurationSetEventDestinationCommandOutput extends Upd
  *  You've issued too many requests to the resource. Wait a few minutes, and then try again.
  *
  * @throws {@link PinpointSMSVoiceServiceException}
- * <p>Base exception class for all service exceptions from PinpointSMSVoice service.</p>
  *
+ * Base exception class for all service exceptions from PinpointSMSVoice service.
  *
  * @public
  */

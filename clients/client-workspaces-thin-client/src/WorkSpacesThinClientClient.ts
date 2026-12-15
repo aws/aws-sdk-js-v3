@@ -285,7 +285,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -325,12 +326,24 @@ export type WorkSpacesThinClientClientResolvedConfigType = __SmithyResolvedConfi
 /**
  * @public
  *
- *  The resolved configuration interface of WorkSpacesThinClientClient class. This is resolved and normalized from the {@link WorkSpacesThinClientClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of WorkSpacesThinClientClient class. This is resolved and normalized from the
+ *  {@link WorkSpacesThinClientClientConfig | constructor configuration interface}.
  */
 export interface WorkSpacesThinClientClientResolvedConfig extends WorkSpacesThinClientClientResolvedConfigType {}
 
 /**
- * <p>Amazon WorkSpaces Thin Client is an affordable device built to work with Amazon Web Services End User Computing (EUC) virtual desktops to provide users with a complete cloud desktop solution. WorkSpaces Thin Client is a compact device designed to connect up to two monitors and USB devices like a keyboard, mouse, headset, and webcam. To maximize endpoint security, WorkSpaces Thin Client devices do not allow local data storage or installation of unapproved applications. The WorkSpaces Thin Client device ships preloaded with device management software.</p> <p>You can use these APIs to complete WorkSpaces Thin Client tasks, such as creating environments or viewing devices. For more information about WorkSpaces Thin Client, including the required permissions to use the service, see the <a href="https://docs.aws.amazon.com/workspaces-thin-client/latest/ag/">Amazon WorkSpaces Thin Client Administrator Guide</a>. For more information about using the Command Line Interface (CLI) to manage your WorkSpaces Thin Client resources, see the <a href="https://docs.aws.amazon.com/cli/latest/reference/workspaces-thin-client/index.html">WorkSpaces Thin Client section of the CLI Reference</a>.</p>
+ * Amazon WorkSpaces Thin Client is an affordable device built to work with Amazon Web Services End User Computing (EUC) virtual desktops
+ * to provide users with a complete cloud desktop solution. WorkSpaces Thin Client is a compact device designed to connect up to two
+ * monitors and USB devices like a keyboard, mouse, headset, and webcam. To maximize endpoint security, WorkSpaces Thin Client devices do
+ * not allow local data storage or installation of unapproved applications. The WorkSpaces Thin Client device ships preloaded with device
+ * management software.
+ *
+ * You can use these APIs to complete WorkSpaces Thin Client tasks, such as creating environments or viewing devices. For more information
+ * about WorkSpaces Thin Client, including the required permissions to use the service, see the [Amazon WorkSpaces Thin Client
+ * Administrator Guide](https://docs.aws.amazon.com/workspaces-thin-client/latest/ag/). For more information about using the Command Line
+ * Interface (CLI) to manage your WorkSpaces Thin Client resources, see the [WorkSpaces Thin Client section of the CLI
+ * Reference](https://docs.aws.amazon.com/cli/latest/reference/workspaces-thin-client/index.html).
+ *
  * @public
  */
 export class WorkSpacesThinClientClient extends __Client<
@@ -340,7 +353,8 @@ export class WorkSpacesThinClientClient extends __Client<
   WorkSpacesThinClientClientResolvedConfig
 > {
   /**
-   * The resolved configuration of WorkSpacesThinClientClient class. This is resolved and normalized from the {@link WorkSpacesThinClientClientConfig | constructor configuration interface}.
+   * The resolved configuration of WorkSpacesThinClientClient class. This is resolved and normalized from the
+   * {@link WorkSpacesThinClientClientConfig | constructor configuration interface}.
    */
   readonly config: WorkSpacesThinClientClientResolvedConfig;
 

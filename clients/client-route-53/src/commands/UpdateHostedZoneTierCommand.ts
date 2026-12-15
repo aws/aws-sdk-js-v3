@@ -23,9 +23,15 @@ export interface UpdateHostedZoneTierCommandInput extends UpdateHostedZoneTierRe
 export interface UpdateHostedZoneTierCommandOutput extends UpdateHostedZoneTierResponse, __MetadataBearer {}
 
 /**
- * <p>Changes the tier of a hosted zone. The tier determines which features the hosted zone includes and which optional features you can turn on. For pricing information, see <a href="https://aws.amazon.com/route53/pricing/">Amazon Route 53 pricing</a> on the AWS website.</p>
- *          <p>When the hosted zone moves to a new tier, Route 53 turns on the features that the new tier includes. Route 53 also disables any enabled features that the new tier doesn't include.</p>
- *          <p>Before you move a hosted zone to a tier that doesn't offer an optional feature that you turned on, turn off that feature. You can't change the tier of a hosted zone that uses a CloudFront flat-rate pricing plan.</p>
+ * Changes the tier of a hosted zone. The tier determines which features the hosted zone includes and which optional features you can turn
+ * on. For pricing information, see [Amazon Route 53 pricing](https://aws.amazon.com/route53/pricing/) on the AWS website.
+ *
+ * When the hosted zone moves to a new tier, Route 53 turns on the features that the new tier includes. Route 53 also disables any enabled
+ * features that the new tier doesn't include.
+ *
+ * Before you move a hosted zone to a tier that doesn't offer an optional feature that you turned on, turn off that feature. You can't
+ * change the tier of a hosted zone that uses a CloudFront flat-rate pricing plan.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,21 +58,22 @@ export interface UpdateHostedZoneTierCommandOutput extends UpdateHostedZoneTierR
  * @see {@link Route53ClientResolvedConfig | config} for Route53Client's `config` shape.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The input is not valid.</p>
+ *
+ * The input is not valid.
  *
  * @throws {@link NoSuchHostedZone} (client fault)
- *  <p>No hosted zone exists with the ID that you specified.</p>
+ *
+ * No hosted zone exists with the ID that you specified.
  *
  * @throws {@link PriorRequestNotComplete} (client fault)
- *  <p>If Amazon Route 53 can't process a request before the next request arrives, it will
- * 			reject subsequent requests for the same hosted zone and return an <code>HTTP 400
- * 				error</code> (<code>Bad request</code>). If Route 53 returns this error repeatedly
- * 			for the same request, we recommend that you wait, in intervals of increasing duration,
- * 			before you try the request again.</p>
+ *
+ * If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same hosted zone
+ * and return an `HTTP 400 error` (`Bad request`). If Route 53 returns this error repeatedly for the same request, we recommend that you
+ * wait, in intervals of increasing duration, before you try the request again.
  *
  * @throws {@link Route53ServiceException}
- * <p>Base exception class for all service exceptions from Route53 service.</p>
  *
+ * Base exception class for all service exceptions from Route53 service.
  *
  * @public
  */

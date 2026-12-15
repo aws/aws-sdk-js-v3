@@ -58,8 +58,8 @@ export interface GreetingWithErrorsCommandOutput extends GreetingWithErrorsOutpu
  *  This error is thrown when a request is invalid.
  *
  * @throws {@link EC2ProtocolServiceException}
- * <p>Base exception class for all service exceptions from EC2Protocol service.</p>
  *
+ * Base exception class for all service exceptions from EC2Protocol service.
  *
  * @public
  */

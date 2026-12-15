@@ -309,7 +309,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -349,15 +350,23 @@ export type ManagedBlockchainClientResolvedConfigType = __SmithyResolvedConfigur
 /**
  * @public
  *
- *  The resolved configuration interface of ManagedBlockchainClient class. This is resolved and normalized from the {@link ManagedBlockchainClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ManagedBlockchainClient class. This is resolved and normalized from the
+ *  {@link ManagedBlockchainClientConfig | constructor configuration interface}.
  */
 export interface ManagedBlockchainClientResolvedConfig extends ManagedBlockchainClientResolvedConfigType {}
 
 /**
- * <p></p>
- *          <p>Amazon Managed Blockchain is a fully managed service for creating and managing blockchain networks using open-source frameworks. Blockchain allows you to build applications where multiple parties can securely and transparently run transactions and share data without the need for a trusted, central authority.</p>
- *          <p>Managed Blockchain supports the Hyperledger Fabric and Ethereum open-source frameworks. Because of fundamental differences between the frameworks, some API actions or data types may only apply in the context of one framework and not the other. For example, actions related to Hyperledger Fabric network members such as <code>CreateMember</code> and <code>DeleteMember</code> don't apply to Ethereum.</p>
- *          <p>The description for each action indicates the framework or frameworks to which it applies. Data types and properties that apply only in the context of a particular framework are similarly indicated.</p>
+ * Amazon Managed Blockchain is a fully managed service for creating and managing blockchain networks using open-source frameworks.
+ * Blockchain allows you to build applications where multiple parties can securely and transparently run transactions and share data
+ * without the need for a trusted, central authority.
+ *
+ * Managed Blockchain supports the Hyperledger Fabric and Ethereum open-source frameworks. Because of fundamental differences between the
+ * frameworks, some API actions or data types may only apply in the context of one framework and not the other. For example, actions
+ * related to Hyperledger Fabric network members such as `CreateMember` and `DeleteMember` don't apply to Ethereum.
+ *
+ * The description for each action indicates the framework or frameworks to which it applies. Data types and properties that apply only in
+ * the context of a particular framework are similarly indicated.
+ *
  * @public
  */
 export class ManagedBlockchainClient extends __Client<
@@ -367,7 +376,8 @@ export class ManagedBlockchainClient extends __Client<
   ManagedBlockchainClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ManagedBlockchainClient class. This is resolved and normalized from the {@link ManagedBlockchainClientConfig | constructor configuration interface}.
+   * The resolved configuration of ManagedBlockchainClient class. This is resolved and normalized from the
+   * {@link ManagedBlockchainClientConfig | constructor configuration interface}.
    */
   readonly config: ManagedBlockchainClientResolvedConfig;
 

@@ -23,7 +23,8 @@ export interface DeleteCloudWatchAlarmTemplateGroupCommandInput extends DeleteCl
 export interface DeleteCloudWatchAlarmTemplateGroupCommandOutput extends __MetadataBearer {}
 
 /**
- * Deletes a cloudwatch alarm template group. You must detach this group from all signal maps and ensure its existing templates are moved to another group or deleted.
+ * Deletes a cloudwatch alarm template group. You must detach this group from all signal maps and ensure its existing templates are moved
+ * to another group or deleted.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,8 +67,8 @@ export interface DeleteCloudWatchAlarmTemplateGroupCommandOutput extends __Metad
  *  Placeholder documentation for TooManyRequestsException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

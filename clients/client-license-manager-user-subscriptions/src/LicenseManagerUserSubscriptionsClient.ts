@@ -309,7 +309,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -329,7 +330,8 @@ export type LicenseManagerUserSubscriptionsClientConfigType = Partial<__SmithyCo
 /**
  * @public
  *
- *  The configuration interface of LicenseManagerUserSubscriptionsClient class constructor that set the region, credentials and other options.
+ *  The configuration interface of LicenseManagerUserSubscriptionsClient class constructor that set the region, credentials and other
+ *  options.
  */
 export interface LicenseManagerUserSubscriptionsClientConfig extends LicenseManagerUserSubscriptionsClientConfigType {}
 
@@ -349,12 +351,15 @@ export type LicenseManagerUserSubscriptionsClientResolvedConfigType = __SmithyRe
 /**
  * @public
  *
- *  The resolved configuration interface of LicenseManagerUserSubscriptionsClient class. This is resolved and normalized from the {@link LicenseManagerUserSubscriptionsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LicenseManagerUserSubscriptionsClient class. This is resolved and normalized from the
+ *  {@link LicenseManagerUserSubscriptionsClientConfig | constructor configuration interface}.
  */
 export interface LicenseManagerUserSubscriptionsClientResolvedConfig extends LicenseManagerUserSubscriptionsClientResolvedConfigType {}
 
 /**
- * <p>With License Manager, you can create user-based subscriptions to utilize licensed software with a per user subscription fee on Amazon EC2 instances.</p>
+ * With License Manager, you can create user-based subscriptions to utilize licensed software with a per user subscription fee on Amazon
+ * EC2 instances.
+ *
  * @public
  */
 export class LicenseManagerUserSubscriptionsClient extends __Client<
@@ -364,7 +369,8 @@ export class LicenseManagerUserSubscriptionsClient extends __Client<
   LicenseManagerUserSubscriptionsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LicenseManagerUserSubscriptionsClient class. This is resolved and normalized from the {@link LicenseManagerUserSubscriptionsClientConfig | constructor configuration interface}.
+   * The resolved configuration of LicenseManagerUserSubscriptionsClient class. This is resolved and normalized from the
+   * {@link LicenseManagerUserSubscriptionsClientConfig | constructor configuration interface}.
    */
   readonly config: LicenseManagerUserSubscriptionsClientResolvedConfig;
 

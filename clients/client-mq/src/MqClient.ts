@@ -327,7 +327,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -367,12 +368,16 @@ export type MqClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHan
 /**
  * @public
  *
- *  The resolved configuration interface of MqClient class. This is resolved and normalized from the {@link MqClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MqClient class. This is resolved and normalized from the
+ *  {@link MqClientConfig | constructor configuration interface}.
  */
 export interface MqClientResolvedConfig extends MqClientResolvedConfigType {}
 
 /**
- * <p>Amazon MQ is a managed message broker service for Apache ActiveMQ and RabbitMQ that makes it easy to set up and operate message brokers in the cloud. A message broker allows software applications and components to communicate using various programming languages, operating systems, and formal messaging protocols.</p>
+ * Amazon MQ is a managed message broker service for Apache ActiveMQ and RabbitMQ that makes it easy to set up and operate message brokers
+ * in the cloud. A message broker allows software applications and components to communicate using various programming languages,
+ * operating systems, and formal messaging protocols.
+ *
  * @public
  */
 export class MqClient extends __Client<
@@ -382,7 +387,8 @@ export class MqClient extends __Client<
   MqClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MqClient class. This is resolved and normalized from the {@link MqClientConfig | constructor configuration interface}.
+   * The resolved configuration of MqClient class. This is resolved and normalized from the
+   * {@link MqClientConfig | constructor configuration interface}.
    */
   readonly config: MqClientResolvedConfig;
 

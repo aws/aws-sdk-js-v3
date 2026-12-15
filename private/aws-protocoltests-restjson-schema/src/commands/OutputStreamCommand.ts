@@ -91,9 +91,8 @@ export interface OutputStreamCommandOutput extends OutputStreamOutput, __Metadat
  * @throws {@link ServiceUnavailableError} (server fault)
  *
  * @throws {@link RestJsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestJsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestJsonProtocol service.
  */
 export class OutputStreamCommand extends command<OutputStreamCommandInput, OutputStreamCommandOutput>(
   _ep0,

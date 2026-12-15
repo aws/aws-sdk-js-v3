@@ -23,15 +23,16 @@ export interface DeleteWorkloadIdentityProviderCommandInput extends DeleteWorklo
 export interface DeleteWorkloadIdentityProviderCommandOutput extends DeleteWorkloadIdentityProviderResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes a workload identity provider.</p>
- *          <p>The provider must be empty first. A workload identity template that still references
- *             it causes <code>DeleteConflictException</code>. Delete every X.509 outbound signer on
- *             the provider before you delete the provider itself. A provider that does not exist
- *             returns <code>NoSuchEntityException</code> rather than success, so a mis-addressed ARN
- *             cannot read as a completed delete.</p>
- *          <p>The response carries a <code>DeletionTaskId</code>, a unique token that expires 24
- *             hours after the call. Pass it to <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html">GetWorkloadIdentityProviderDeletionStatus</a> to read the status of the
- *             deletion.</p>
+ * Deletes a workload identity provider.
+ *
+ * The provider must be empty first. A workload identity template that still references it causes `DeleteConflictException`. Delete every
+ * X.509 outbound signer on the provider before you delete the provider itself. A provider that does not exist returns
+ * `NoSuchEntityException` rather than success, so a mis-addressed ARN cannot read as a completed delete.
+ *
+ * The response carries a `DeletionTaskId`, a unique token that expires 24 hours after the call. Pass it to
+ * [GetWorkloadIdentityProviderDeletionStatus](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html)
+ * to read the status of the deletion.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -58,28 +59,30 @@ export interface DeleteWorkloadIdentityProviderCommandOutput extends DeleteWorkl
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link ConcurrentModificationException} (client fault)
- *  <p>The request was rejected because multiple requests to change this object were submitted
- *       simultaneously. Wait a few minutes and submit your request again.</p>
+ *
+ * The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit
+ * your request again.
  *
  * @throws {@link DeleteConflictException} (client fault)
- *  <p>The request was rejected because it attempted to delete a resource that has attached
- *       subordinate entities. The error message describes these entities.</p>
+ *
+ * The request was rejected because it attempted to delete a resource that has attached subordinate entities. The error message describes
+ * these entities.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link NoSuchEntityException} (client fault)
- *  <p>The request was rejected because it referenced a resource entity that does not exist. The
- *       error message describes the resource.</p>
+ *
+ * The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

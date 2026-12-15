@@ -23,7 +23,9 @@ export interface CreateFunctionDefinitionCommandInput extends CreateFunctionDefi
 export interface CreateFunctionDefinitionCommandOutput extends CreateFunctionDefinitionResponse, __MetadataBearer {}
 
 /**
- * Creates a Lambda function definition which contains a list of Lambda functions and their configurations to be used in a group. You can create an initial version of the definition by providing a list of Lambda functions and their configurations now, or use ''CreateFunctionDefinitionVersion'' later.
+ * Creates a Lambda function definition which contains a list of Lambda functions and their configurations to be used in a group. You can
+ * create an initial version of the definition by providing a list of Lambda functions and their configurations now, or use
+ * ''CreateFunctionDefinitionVersion'' later.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -108,8 +110,8 @@ export interface CreateFunctionDefinitionCommandOutput extends CreateFunctionDef
  *  General error information.
  *
  * @throws {@link GreengrassServiceException}
- * <p>Base exception class for all service exceptions from Greengrass service.</p>
  *
+ * Base exception class for all service exceptions from Greengrass service.
  *
  * @public
  */

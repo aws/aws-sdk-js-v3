@@ -23,21 +23,17 @@ export interface CreateLocalBackupVaultCommandInput extends CreateLocalBackupVau
 export interface CreateLocalBackupVaultCommandOutput extends CreateLocalBackupVaultOutput, __MetadataBearer {}
 
 /**
- * <p>Creates a local backup vault for a backup appliance. A local backup vault represents,
- *          in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in
- *          your own environment. Recovery points in a local backup vault are stored on the
- *          appliance.</p>
- *          <p>Resources that you register with a backup appliance always back up to the
- *          appliance's local backup vault. To store those recovery points in the
- *          Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped
- *          backup vault.</p>
- *          <p>Each backup appliance can have one local backup vault. A local backup vault must be
- *          encrypted with a customer managed KMS key, and you can't change the key after you
- *          create the vault.</p>
- *          <note>
- *             <p>Do not include sensitive data, such as passport numbers, in the name of a backup
- *          vault.</p>
- *          </note>
+ * Creates a local backup vault for a backup appliance. A local backup vault represents, in the Amazon Web Services Cloud, the backup
+ * storage on a backup appliance that runs in your own environment. Recovery points in a local backup vault are stored on the appliance.
+ *
+ * Resources that you register with a backup appliance always back up to the appliance's local backup vault. To store those recovery
+ * points in the Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped backup vault.
+ *
+ * Each backup appliance can have one local backup vault. A local backup vault must be encrypted with a customer managed KMS key, and you
+ * can't change the key after you create the vault.
+ *
+ * > **Note:** Do not include sensitive data, such as passport numbers, in the name of a backup vault.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,28 +68,32 @@ export interface CreateLocalBackupVaultCommandOutput extends CreateLocalBackupVa
  * @see {@link BackupClientResolvedConfig | config} for BackupClient's `config` shape.
  *
  * @throws {@link AlreadyExistsException} (client fault)
- *  <p>The required resource already exists.</p>
+ *
+ * The required resource already exists.
  *
  * @throws {@link InvalidParameterValueException} (client fault)
- *  <p>Indicates that something is wrong with a parameter's value. For example, the value is
- *          out of range.</p>
+ *
+ * Indicates that something is wrong with a parameter's value. For example, the value is out of range.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>A limit in the request has been exceeded; for example, a maximum number of items allowed
- *          in a request.</p>
+ *
+ * A limit in the request has been exceeded; for example, a maximum number of items allowed in a request.
  *
  * @throws {@link MissingParameterValueException} (client fault)
- *  <p>Indicates that a required parameter is missing.</p>
+ *
+ * Indicates that a required parameter is missing.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>A resource that is required for the action doesn't exist.</p>
+ *
+ * A resource that is required for the action doesn't exist.
  *
  * @throws {@link ServiceUnavailableException} (server fault)
- *  <p>The request failed due to a temporary failure of the server.</p>
+ *
+ * The request failed due to a temporary failure of the server.
  *
  * @throws {@link BackupServiceException}
- * <p>Base exception class for all service exceptions from Backup service.</p>
  *
+ * Base exception class for all service exceptions from Backup service.
  *
  * @public
  */

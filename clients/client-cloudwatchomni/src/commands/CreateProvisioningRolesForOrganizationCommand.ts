@@ -109,8 +109,8 @@ export interface CreateProvisioningRolesForOrganizationCommandOutput extends Cre
  *  A parameter is specified incorrectly.
  *
  * @throws {@link CloudWatchOmniServiceException}
- * <p>Base exception class for all service exceptions from CloudWatchOmni service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatchOmni service.
  *
  * @example Create the default provisioning role and other roles required to set up an Omni space and enable dataset forwarding in a member account
  * ```javascript

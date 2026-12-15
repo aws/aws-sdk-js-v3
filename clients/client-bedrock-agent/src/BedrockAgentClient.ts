@@ -618,7 +618,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -658,12 +659,19 @@ export type BedrockAgentClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of BedrockAgentClient class. This is resolved and normalized from the {@link BedrockAgentClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BedrockAgentClient class. This is resolved and normalized from the
+ *  {@link BedrockAgentClientConfig | constructor configuration interface}.
  */
 export interface BedrockAgentClientResolvedConfig extends BedrockAgentClientResolvedConfigType {}
 
 /**
- * <note> <p>Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html">Amazon Bedrock Agents Classic availability change</a>.</p> </note> <p>Describes the API operations for creating and managing Amazon Bedrock agents.</p>
+ * > **Note:** Amazon Bedrock Agents (now Amazon Bedrock Agents Classic) is no longer open to new customers. For capabilities similar to
+ * > Bedrock Agents Classic, explore Amazon Bedrock AgentCore. Existing customers can continue to use the service as normal. For more
+ * > information, see [Amazon Bedrock Agents Classic availability
+ * > change](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html).
+ *
+ * Describes the API operations for creating and managing Amazon Bedrock agents.
+ *
  * @public
  */
 export class BedrockAgentClient extends __Client<
@@ -673,7 +681,8 @@ export class BedrockAgentClient extends __Client<
   BedrockAgentClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BedrockAgentClient class. This is resolved and normalized from the {@link BedrockAgentClientConfig | constructor configuration interface}.
+   * The resolved configuration of BedrockAgentClient class. This is resolved and normalized from the
+   * {@link BedrockAgentClientConfig | constructor configuration interface}.
    */
   readonly config: BedrockAgentClientResolvedConfig;
 

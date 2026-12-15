@@ -23,7 +23,10 @@ export interface DeleteDataGroupCommandInput extends DeleteDataGroupMessage {}
 export interface DeleteDataGroupCommandOutput extends DeleteDataGroupResult, __MetadataBearer {}
 
 /**
- * <p>Deletes a data group. Before you delete a data group, drop the databases in it.</p> <p>You can delete a data group only when its status is <code>active</code>, <code>create-failed</code>, or <code>inaccessible-encryption-credentials</code>.</p>
+ * Deletes a data group. Before you delete a data group, drop the databases in it.
+ *
+ * You can delete a data group only when its status is `active`, `create-failed`, or `inaccessible-encryption-credentials`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,17 +75,20 @@ export interface DeleteDataGroupCommandOutput extends DeleteDataGroupResult, __M
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DataGroupNotFoundFault} (client fault)
- *  <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+ *
+ * Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.
  *
  * @throws {@link InvalidDataGroupStateFault} (client fault)
- *  <p>The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.</p>
+ *
+ * The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.
  *
  * @throws {@link InvalidDBClusterStateFault} (client fault)
- *  <p>The requested operation can't be performed while the cluster is in this state.</p>
+ *
+ * The requested operation can't be performed while the cluster is in this state.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To delete a data group
  * ```javascript

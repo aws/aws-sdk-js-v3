@@ -23,8 +23,8 @@ export interface RemoveAliasCommandInput extends RemoveAliasInput {}
 export interface RemoveAliasCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Removes an alias from a stack. After the alias is removed successfully, it can no longer be used to
- *       reference the stack in API calls.</p>
+ * Removes an alias from a stack. After the alias is removed successfully, it can no longer be used to reference the stack in API calls.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -49,8 +49,8 @@ export interface RemoveAliasCommandOutput extends __MetadataBearer {}
  * @see {@link CloudFormationClientResolvedConfig | config} for CloudFormationClient's `config` shape.
  *
  * @throws {@link CloudFormationServiceException}
- * <p>Base exception class for all service exceptions from CloudFormation service.</p>
  *
+ * Base exception class for all service exceptions from CloudFormation service.
  *
  * @example Example – Remove an alias from a stack
  * ```javascript

@@ -50,7 +50,8 @@ export class BadRequestException extends __BaseException {
 }
 
 /**
- * The API encountered an unexpected error and couldn't complete the request. You might be able to successfully issue the request again in the future.
+ * The API encountered an unexpected error and couldn't complete the request. You might be able to successfully issue the request again in
+ * the future.
  * @public
  */
 export class InternalServiceErrorException extends __BaseException {

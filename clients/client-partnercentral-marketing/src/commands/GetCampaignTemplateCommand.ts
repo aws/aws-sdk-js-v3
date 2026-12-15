@@ -164,8 +164,8 @@ export interface GetCampaignTemplateCommandOutput extends GetCampaignTemplateRes
  * `FieldList` rather than parsing `Message`, which is prose and may change.
  *
  * @throws {@link PartnerCentralMarketingServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralMarketing service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralMarketing service.
  *
  * @example Get a campaign template
  * ```javascript

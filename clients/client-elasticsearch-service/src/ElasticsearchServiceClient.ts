@@ -498,7 +498,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -538,18 +539,25 @@ export type ElasticsearchServiceClientResolvedConfigType = __SmithyResolvedConfi
 /**
  * @public
  *
- *  The resolved configuration interface of ElasticsearchServiceClient class. This is resolved and normalized from the {@link ElasticsearchServiceClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ElasticsearchServiceClient class. This is resolved and normalized from the
+ *  {@link ElasticsearchServiceClientConfig | constructor configuration interface}.
  */
 export interface ElasticsearchServiceClientResolvedConfig extends ElasticsearchServiceClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Elasticsearch Configuration Service</fullname>
- *       <p>Use the Amazon Elasticsearch Configuration API to create, configure, and manage Elasticsearch domains.</p>
- *       <p>For sample code that uses the Configuration API, see the <a href="https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-configuration-samples.html">Amazon Elasticsearch Service Developer Guide</a>.
- *       The guide also contains <a href="https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-request-signing.html">sample code for sending signed HTTP requests to the Elasticsearch APIs</a>.</p>
- *       <p>The endpoint for configuration service requests is region-specific: es.<i>region</i>.amazonaws.com.
- *          For example, es.us-east-1.amazonaws.com. For a current list of supported regions and endpoints,
- *          see <a href="http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticsearch-service-regions" target="_blank">Regions and Endpoints</a>.</p>
+ * Amazon Elasticsearch Configuration Service
+ *
+ * Use the Amazon Elasticsearch Configuration API to create, configure, and manage Elasticsearch domains.
+ *
+ * For sample code that uses the Configuration API, see the [Amazon Elasticsearch Service Developer
+ * Guide](https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-configuration-samples.html). The guide also contains
+ * [sample code for sending signed HTTP requests to the Elasticsearch
+ * APIs](https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-request-signing.html).
+ *
+ * The endpoint for configuration service requests is region-specific: es.*region*.amazonaws.com. For example, es.us-east-1.amazonaws.com.
+ * For a current list of supported regions and endpoints, see [Regions and
+ * Endpoints](http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticsearch-service-regions).
+ *
  * @public
  */
 export class ElasticsearchServiceClient extends __Client<
@@ -559,7 +567,8 @@ export class ElasticsearchServiceClient extends __Client<
   ElasticsearchServiceClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ElasticsearchServiceClient class. This is resolved and normalized from the {@link ElasticsearchServiceClientConfig | constructor configuration interface}.
+   * The resolved configuration of ElasticsearchServiceClient class. This is resolved and normalized from the
+   * {@link ElasticsearchServiceClientConfig | constructor configuration interface}.
    */
   readonly config: ElasticsearchServiceClientResolvedConfig;
 

@@ -23,7 +23,10 @@ export interface UpdateChatCommandInput extends UpdateChatRequest {}
 export interface UpdateChatCommandOutput extends UpdateChatResponse, __MetadataBearer {}
 
 /**
- * <p>Updates a chat execution. You can use this operation to change the chat execution's summary or to archive or unarchive it.</p><p>Archiving a chat execution hides it from the default chat list. Unarchiving a chat execution restores it to the default chat list.</p>
+ * Updates a chat execution. You can use this operation to change the chat execution's summary or to archive or unarchive it.
+ *
+ * Archiving a chat execution hides it from the default chat list. Unarchiving a chat execution restores it to the default chat list.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -57,35 +60,44 @@ export interface UpdateChatCommandOutput extends UpdateChatResponse, __MetadataB
  * @see {@link DevOpsAgentClientResolvedConfig | config} for DevOpsAgentClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access to the requested resource is denied due to insufficient permissions.</p>
+ *
+ * Access to the requested resource is denied due to insufficient permissions.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource.</p>
+ *
+ * The request conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>This exception is thrown when an unexpected error occurs in the processing of a request.</p>
+ *
+ * This exception is thrown when an unexpected error occurs in the processing of a request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource could not be found.</p>
+ *
+ * The requested resource could not be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled due to too many requests. Please slow down and try again.</p>
+ *
+ * The request was throttled due to too many requests. Please slow down and try again.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link ContentSizeExceededException} (client fault)
- *  <p>This exception is thrown when the content size exceeds the allowed limit.</p>
+ *
+ * This exception is thrown when the content size exceeds the allowed limit.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>One or more parameters provided in the request are invalid.</p>
+ *
+ * One or more parameters provided in the request are invalid.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed the service quota limit.</p>
+ *
+ * The request would exceed the service quota limit.
  *
  * @throws {@link DevOpsAgentServiceException}
- * <p>Base exception class for all service exceptions from DevOpsAgent service.</p>
  *
+ * Base exception class for all service exceptions from DevOpsAgent service.
  *
  * @public
  */

@@ -168,8 +168,8 @@ export interface ListExperimentsCommandOutput extends ListExperimentsOutput, __M
  *  A parameter is specified incorrectly.
  *
  * @throws {@link CloudWatchOmniServiceException}
- * <p>Base exception class for all service exceptions from CloudWatchOmni service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatchOmni service.
  *
  * @example List DATASET experiments
  * ```javascript

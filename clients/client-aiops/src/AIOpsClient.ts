@@ -282,7 +282,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -322,12 +323,19 @@ export type AIOpsClientResolvedConfigType = __SmithyResolvedConfiguration<__Http
 /**
  * @public
  *
- *  The resolved configuration interface of AIOpsClient class. This is resolved and normalized from the {@link AIOpsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AIOpsClient class. This is resolved and normalized from the
+ *  {@link AIOpsClientConfig | constructor configuration interface}.
  */
 export interface AIOpsClientResolvedConfig extends AIOpsClientResolvedConfigType {}
 
 /**
- * <p>The CloudWatch investigations feature is a generative AI-powered assistant that can help you respond to incidents in your system. It uses generative AI to scan your system's telemetry and quickly surface suggestions that might be related to your issue. These suggestions include metrics, logs, deployment events, and root-cause hypotheses. </p> <p>You can use API actions to create, manage, and delete investigation groups and investigation group policies. To start and manage investigations, you must use the CloudWatch console.</p>
+ * The CloudWatch investigations feature is a generative AI-powered assistant that can help you respond to incidents in your system. It
+ * uses generative AI to scan your system's telemetry and quickly surface suggestions that might be related to your issue. These
+ * suggestions include metrics, logs, deployment events, and root-cause hypotheses.
+ *
+ * You can use API actions to create, manage, and delete investigation groups and investigation group policies. To start and manage
+ * investigations, you must use the CloudWatch console.
+ *
  * @public
  */
 export class AIOpsClient extends __Client<
@@ -337,7 +345,8 @@ export class AIOpsClient extends __Client<
   AIOpsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AIOpsClient class. This is resolved and normalized from the {@link AIOpsClientConfig | constructor configuration interface}.
+   * The resolved configuration of AIOpsClient class. This is resolved and normalized from the
+   * {@link AIOpsClientConfig | constructor configuration interface}.
    */
   readonly config: AIOpsClientResolvedConfig;
 

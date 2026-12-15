@@ -285,7 +285,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -325,12 +326,16 @@ export type LaunchWizardClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of LaunchWizardClient class. This is resolved and normalized from the {@link LaunchWizardClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LaunchWizardClient class. This is resolved and normalized from the
+ *  {@link LaunchWizardClientConfig | constructor configuration interface}.
  */
 export interface LaunchWizardClientResolvedConfig extends LaunchWizardClientResolvedConfigType {}
 
 /**
- * <p>Launch Wizard offers a guided way of sizing, configuring, and deploying Amazon Web Services resources for third party applications, such as Microsoft SQL Server Always On and HANA based SAP systems, without the need to manually identify and provision individual Amazon Web Services resources.</p>
+ * Launch Wizard offers a guided way of sizing, configuring, and deploying Amazon Web Services resources for third party applications,
+ * such as Microsoft SQL Server Always On and HANA based SAP systems, without the need to manually identify and provision individual
+ * Amazon Web Services resources.
+ *
  * @public
  */
 export class LaunchWizardClient extends __Client<
@@ -340,7 +345,8 @@ export class LaunchWizardClient extends __Client<
   LaunchWizardClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LaunchWizardClient class. This is resolved and normalized from the {@link LaunchWizardClientConfig | constructor configuration interface}.
+   * The resolved configuration of LaunchWizardClient class. This is resolved and normalized from the
+   * {@link LaunchWizardClientConfig | constructor configuration interface}.
    */
   readonly config: LaunchWizardClientResolvedConfig;
 

@@ -140,6 +140,10 @@ const equivalentContents = (expected: any, generated: any): boolean => {
     return expected === generated;
   }
 
+  if (expected instanceof Date || generated instanceof Date) {
+    return expected instanceof Date && generated instanceof Date && expected.getTime() === generated.getTime();
+  }
+
   // If a test fails with an issue in the below 6 lines, it's likely
   // due to an issue in the nestedness or existence of the property
   // being compared.
@@ -208,6 +212,9 @@ function normalizeByteArrayType(data: any) {
   if (data instanceof Uint8Array) {
     return Uint8Array.from(data);
   }
+  if (data instanceof Date) {
+    return new Date(data.getTime());
+  }
   if (data instanceof String || data instanceof Boolean || data instanceof Number) {
     return data.valueOf();
   }
@@ -249,7 +256,7 @@ it("AwsJson10EmptyInputAndEmptyOutput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{}`;
+    const bodyString = "{}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -267,7 +274,7 @@ it("AwsJson10EmptyInputAndEmptyOutputSendJsonObject:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -313,7 +320,7 @@ it("AwsJson10EndpointTrait:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{}`;
+    const bodyString = "{}";
     const unequalParts: any = compareEquivalentUnknownTypeBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -353,7 +360,7 @@ it("AwsJson10EndpointTraitWithHostLabel:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{\"label\": \"bar\"}`;
+    const bodyString = "{\"label\": \"bar\"}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -371,10 +378,7 @@ it("AwsJson10InvalidGreetingError:Error:GreetingWithErrors", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "__type": "aws.protocoltests.json10#InvalidGreeting",
-          "Message": "Hi"
-      }`
+      "{\n    \"__type\": \"aws.protocoltests.json10#InvalidGreeting\",\n    \"Message\": \"Hi\"\n}"
     ),
   });
 
@@ -424,13 +428,7 @@ it("AwsJson10ComplexError:Error:GreetingWithErrors", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "__type": "aws.protocoltests.json10#ComplexError",
-          "TopLevel": "Top level",
-          "Nested": {
-              "Foo": "bar"
-          }
-      }`
+      "{\n    \"__type\": \"aws.protocoltests.json10#ComplexError\",\n    \"TopLevel\": \"Top level\",\n    \"Nested\": {\n        \"Foo\": \"bar\"\n    }\n}"
     ),
   });
 
@@ -483,9 +481,7 @@ it("AwsJson10EmptyComplexError:Error:GreetingWithErrors", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "__type": "aws.protocoltests.json10#ComplexError"
-      }`
+      "{\n    \"__type\": \"aws.protocoltests.json10#ComplexError\"\n}"
     ),
   });
 
@@ -541,7 +537,8 @@ it("AwsJson10FooErrorUsingXAmznErrorType:Error:GreetingWithErrors", async () => 
 });
 
 /**
- * Some X-Amzn-Errortype headers contain URLs. Clients need to split the URL on ':' and take only the first half of the string. For example, 'ValidationException:http://internal.amazon.com/coral/com.amazon.coral.validate/'
+ * Some X-Amzn-Errortype headers contain URLs. Clients need to split the URL on ':' and take only the first half of the string. For
+ * example, 'ValidationException:http://internal.amazon.com/coral/com.amazon.coral.validate/'
  * is to be interpreted as 'ValidationException'.
  *
  * For an example service see Amazon Polly.
@@ -577,7 +574,8 @@ it("AwsJson10FooErrorUsingXAmznErrorTypeWithUri:Error:GreetingWithErrors", async
 });
 
 /**
- * X-Amzn-Errortype might contain a URL and a namespace. Client should extract only the shape name. This is a pathalogical case that might not actually happen in any deployed AWS service.
+ * X-Amzn-Errortype might contain a URL and a namespace. Client should extract only the shape name. This is a pathalogical case that might
+ * not actually happen in any deployed AWS service.
  */
 it("AwsJson10FooErrorUsingXAmznErrorTypeWithUriAndNamespace:Error:GreetingWithErrors", async () => {
   const client = new JSONRPC10Client({
@@ -610,7 +608,8 @@ it("AwsJson10FooErrorUsingXAmznErrorTypeWithUriAndNamespace:Error:GreetingWithEr
 });
 
 /**
- * This example uses the 'code' property in the output rather than X-Amzn-Errortype. Some services do this though it's preferable to send the X-Amzn-Errortype. Client implementations must first check for the X-Amzn-Errortype and then check for a top-level 'code' property.
+ * This example uses the 'code' property in the output rather than X-Amzn-Errortype. Some services do this though it's preferable to send
+ * the X-Amzn-Errortype. Client implementations must first check for the X-Amzn-Errortype and then check for a top-level 'code' property.
  *
  * For example service see Amazon S3 Glacier.
  */
@@ -623,9 +622,7 @@ it("AwsJson10FooErrorUsingCode:Error:GreetingWithErrors", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "code": "FooError"
-      }`
+      "{\n    \"code\": \"FooError\"\n}"
     ),
   });
 
@@ -648,7 +645,8 @@ it("AwsJson10FooErrorUsingCode:Error:GreetingWithErrors", async () => {
 });
 
 /**
- * Some services serialize errors using code, and it might contain a namespace. Clients should just take the last part of the string after '#'.
+ * Some services serialize errors using code, and it might contain a namespace. Clients should just take the last part of the string after
+ * '#'.
  */
 it("AwsJson10FooErrorUsingCodeAndNamespace:Error:GreetingWithErrors", async () => {
   const client = new JSONRPC10Client({
@@ -659,9 +657,7 @@ it("AwsJson10FooErrorUsingCodeAndNamespace:Error:GreetingWithErrors", async () =
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "code": "aws.protocoltests.json10#FooError"
-      }`
+      "{\n    \"code\": \"aws.protocoltests.json10#FooError\"\n}"
     ),
   });
 
@@ -684,7 +680,8 @@ it("AwsJson10FooErrorUsingCodeAndNamespace:Error:GreetingWithErrors", async () =
 });
 
 /**
- * Some services serialize errors using code, and it might contain a namespace. It also might contain a URI. Clients should just take the last part of the string after '#' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.
+ * Some services serialize errors using code, and it might contain a namespace. It also might contain a URI. Clients should just take the
+ * last part of the string after '#' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.
  */
 it("AwsJson10FooErrorUsingCodeUriAndNamespace:Error:GreetingWithErrors", async () => {
   const client = new JSONRPC10Client({
@@ -695,9 +692,7 @@ it("AwsJson10FooErrorUsingCodeUriAndNamespace:Error:GreetingWithErrors", async (
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "code": "aws.protocoltests.json10#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/"
-      }`
+      "{\n    \"code\": \"aws.protocoltests.json10#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/\"\n}"
     ),
   });
 
@@ -731,9 +726,7 @@ it("AwsJson10FooErrorWithDunderType:Error:GreetingWithErrors", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "__type": "FooError"
-      }`
+      "{\n    \"__type\": \"FooError\"\n}"
     ),
   });
 
@@ -756,7 +749,8 @@ it("AwsJson10FooErrorWithDunderType:Error:GreetingWithErrors", async () => {
 });
 
 /**
- * Some services serialize errors using __type, and it might contain a namespace. Clients should just take the last part of the string after '#'.
+ * Some services serialize errors using __type, and it might contain a namespace. Clients should just take the last part of the string
+ * after '#'.
  */
 it("AwsJson10FooErrorWithDunderTypeAndNamespace:Error:GreetingWithErrors", async () => {
   const client = new JSONRPC10Client({
@@ -767,9 +761,7 @@ it("AwsJson10FooErrorWithDunderTypeAndNamespace:Error:GreetingWithErrors", async
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "__type": "aws.protocoltests.json10#FooError"
-      }`
+      "{\n    \"__type\": \"aws.protocoltests.json10#FooError\"\n}"
     ),
   });
 
@@ -803,9 +795,7 @@ it("AwsJson10FooErrorWithDunderTypeAndDifferentNamespace:Error:GreetingWithError
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "__type": "aws.different.namespace#FooError"
-      }`
+      "{\n    \"__type\": \"aws.different.namespace#FooError\"\n}"
     ),
   });
 
@@ -828,7 +818,8 @@ it("AwsJson10FooErrorWithDunderTypeAndDifferentNamespace:Error:GreetingWithError
 });
 
 /**
- * Some services serialize errors using __type, and it might contain a namespace. It also might contain a URI. Clients should just take the last part of the string after '#' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.
+ * Some services serialize errors using __type, and it might contain a namespace. It also might contain a URI. Clients should just take
+ * the last part of the string after '#' and before ":". This is a pathalogical case that might not occur in any deployed AWS service.
  */
 it("AwsJson10FooErrorWithDunderTypeUriAndNamespace:Error:GreetingWithErrors", async () => {
   const client = new JSONRPC10Client({
@@ -839,9 +830,7 @@ it("AwsJson10FooErrorWithDunderTypeUriAndNamespace:Error:GreetingWithErrors", as
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "__type": "aws.protocoltests.json10#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/"
-      }`
+      "{\n    \"__type\": \"aws.protocoltests.json10#FooError:http://internal.amazon.com/coral/com.amazon.coral.validate/\"\n}"
     ),
   });
 
@@ -864,7 +853,8 @@ it("AwsJson10FooErrorWithDunderTypeUriAndNamespace:Error:GreetingWithErrors", as
 });
 
 /**
- * Some services serialize errors using __type, and if the response includes additional shapes that belong to a different namespace there'll be a nested __type property that must not be considered when determining which error to be surfaced.
+ * Some services serialize errors using __type, and if the response includes additional shapes that belong to a different namespace
+ * there'll be a nested __type property that must not be considered when determining which error to be surfaced.
  *
  * For an example service see Amazon DynamoDB.
  */
@@ -877,15 +867,7 @@ it("AwsJson10FooErrorWithNestedTypeProperty:Error:GreetingWithErrors", async () 
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "__type": "aws.protocoltests.json10#FooError",
-          "ErrorDetails": [
-            {
-                "__type": "com.amazon.internal#ErrorDetails",
-                "reason": "Some reason"
-            }
-          ]
-      }`
+      "{\n    \"__type\": \"aws.protocoltests.json10#FooError\",\n    \"ErrorDetails\": [\n      {\n          \"__type\": \"com.amazon.internal#ErrorDetails\",\n          \"reason\": \"Some reason\"\n      }\n    ]\n}"
     ),
   });
 
@@ -933,7 +915,7 @@ it("AwsJson10HostWithPath:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{}`;
+    const bodyString = "{}";
     const unequalParts: any = compareEquivalentUnknownTypeBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -973,11 +955,7 @@ it("AwsJson10SerializeStringUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"stringValue\": \"foo\"
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"stringValue\": \"foo\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1017,11 +995,7 @@ it("AwsJson10SerializeBooleanUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"booleanValue\": true
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"booleanValue\": true\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1061,11 +1035,7 @@ it("AwsJson10SerializeNumberUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"numberValue\": 1
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"numberValue\": 1\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1105,11 +1075,7 @@ it("AwsJson10SerializeBlobUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"blobValue\": \"Zm9v\"
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"blobValue\": \"Zm9v\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1149,11 +1115,7 @@ it("AwsJson10SerializeTimestampUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"timestampValue\": 1398796238
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"timestampValue\": 1398796238\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1193,11 +1155,7 @@ it("AwsJson10SerializeEnumUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"enumValue\": \"Foo\"
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"enumValue\": \"Foo\"\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1237,11 +1195,7 @@ it("AwsJson10SerializeIntEnumUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"intEnumValue\": 1
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"intEnumValue\": 1\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1284,11 +1238,7 @@ it("AwsJson10SerializeListUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"listValue\": [\"foo\", \"bar\"]
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"listValue\": [\"foo\", \"bar\"]\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1331,14 +1281,7 @@ it("AwsJson10SerializeMapUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"mapValue\": {
-                \"foo\": \"bar\",
-                \"spam\": \"eggs\"
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"mapValue\": {\n            \"foo\": \"bar\",\n            \"spam\": \"eggs\"\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1380,13 +1323,7 @@ it("AwsJson10SerializeStructureUnionValue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"contents\": {
-            \"structureValue\": {
-                \"hi\": \"hello\"
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"contents\": {\n        \"structureValue\": {\n            \"hi\": \"hello\"\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1404,11 +1341,7 @@ it("AwsJson10DeserializeStringUnionValue:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "stringValue": "foo"
-          }
-      }`
+      "{\n    \"contents\": {\n        \"stringValue\": \"foo\"\n    }\n}"
     ),
   });
 
@@ -1455,11 +1388,7 @@ it("AwsJson10DeserializeBooleanUnionValue:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "booleanValue": true
-          }
-      }`
+      "{\n    \"contents\": {\n        \"booleanValue\": true\n    }\n}"
     ),
   });
 
@@ -1506,11 +1435,7 @@ it("AwsJson10DeserializeNumberUnionValue:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "numberValue": 1
-          }
-      }`
+      "{\n    \"contents\": {\n        \"numberValue\": 1\n    }\n}"
     ),
   });
 
@@ -1557,11 +1482,7 @@ it("AwsJson10DeserializeBlobUnionValue:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "blobValue": "Zm9v"
-          }
-      }`
+      "{\n    \"contents\": {\n        \"blobValue\": \"Zm9v\"\n    }\n}"
     ),
   });
 
@@ -1608,11 +1529,7 @@ it("AwsJson10DeserializeTimestampUnionValue:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "timestampValue": 1398796238
-          }
-      }`
+      "{\n    \"contents\": {\n        \"timestampValue\": 1398796238\n    }\n}"
     ),
   });
 
@@ -1659,11 +1576,7 @@ it("AwsJson10DeserializeEnumUnionValue:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "enumValue": "Foo"
-          }
-      }`
+      "{\n    \"contents\": {\n        \"enumValue\": \"Foo\"\n    }\n}"
     ),
   });
 
@@ -1710,11 +1623,7 @@ it("AwsJson10DeserializeIntEnumUnionValue:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "intEnumValue": 1
-          }
-      }`
+      "{\n    \"contents\": {\n        \"intEnumValue\": 1\n    }\n}"
     ),
   });
 
@@ -1761,11 +1670,7 @@ it("AwsJson10DeserializeListUnionValue:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "listValue": ["foo", "bar"]
-          }
-      }`
+      "{\n    \"contents\": {\n        \"listValue\": [\"foo\", \"bar\"]\n    }\n}"
     ),
   });
 
@@ -1815,14 +1720,7 @@ it("AwsJson10DeserializeMapUnionValue:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "mapValue": {
-                  "foo": "bar",
-                  "spam": "eggs"
-              }
-          }
-      }`
+      "{\n    \"contents\": {\n        \"mapValue\": {\n            \"foo\": \"bar\",\n            \"spam\": \"eggs\"\n        }\n    }\n}"
     ),
   });
 
@@ -1872,13 +1770,7 @@ it("AwsJson10DeserializeStructureUnionValue:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "structureValue": {
-                  "hi": "hello"
-              }
-          }
-      }`
+      "{\n    \"contents\": {\n        \"structureValue\": {\n            \"hi\": \"hello\"\n        }\n    }\n}"
     ),
   });
 
@@ -1927,14 +1819,7 @@ it("AwsJson10DeserializeIgnoreType:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-              "__type": "aws.protocoltests.json10#MyUnion",
-              "structureValue": {
-                  "hi": "hello"
-              }
-          }
-      }`
+      "{\n    \"contents\": {\n        \"__type\": \"aws.protocoltests.json10#MyUnion\",\n        \"structureValue\": {\n            \"hi\": \"hello\"\n        }\n    }\n}"
     ),
   });
 
@@ -1983,22 +1868,7 @@ it("AwsJson10DeserializeAllowNulls:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "contents": {
-            "stringValue": null,
-            "booleanValue": null,
-            "numberValue": null,
-            "blobValue": null,
-            "timestampValue": null,
-            "enumValue": null,
-            "intEnumValue": null,
-            "listValue": null,
-            "mapValue": null,
-            "structureValue": {
-                "hi": "hello"
-            }
-          }
-      }`
+      "{\n    \"contents\": {\n      \"stringValue\": null,\n      \"booleanValue\": null,\n      \"numberValue\": null,\n      \"blobValue\": null,\n      \"timestampValue\": null,\n      \"enumValue\": null,\n      \"intEnumValue\": null,\n      \"listValue\": null,\n      \"mapValue\": null,\n      \"structureValue\": {\n          \"hi\": \"hello\"\n      }\n    }\n}"
     ),
   });
 
@@ -2068,7 +1938,7 @@ it("AwsJson10MustAlwaysSendEmptyJsonPayload:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{}`;
+    const bodyString = "{}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2089,7 +1959,7 @@ it("AwsJson10HandlesEmptyOutputShape:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -2121,9 +1991,7 @@ it("AwsJson10HandlesUnexpectedJsonOutput:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "foo": true
-      }`
+      "{\n    \"foo\": true\n}"
     ),
   });
 
@@ -2156,7 +2024,7 @@ it("AwsJson10ServiceRespondsWithNoPayload:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      ``
+      ""
     ),
   });
 
@@ -2201,7 +2069,7 @@ it("AwsJson10NoInputAndOutput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{}`;
+    const bodyString = "{}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2219,7 +2087,7 @@ it("AwsJson10NoInputAndOutput:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -2268,37 +2136,7 @@ it.skip("AwsJson10ClientPopulatesDefaultValuesInInput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"defaults\": {
-            \"defaultString\": \"hi\",
-            \"defaultBoolean\": true,
-            \"defaultList\": [],
-            \"defaultDocumentMap\": {},
-            \"defaultDocumentString\": \"hi\",
-            \"defaultDocumentBoolean\": true,
-            \"defaultDocumentList\": [],
-            \"defaultTimestamp\": 0,
-            \"defaultBlob\": \"YWJj\",
-            \"defaultByte\": 1,
-            \"defaultShort\": 1,
-            \"defaultInteger\": 10,
-            \"defaultLong\": 100,
-            \"defaultFloat\": 1.0,
-            \"defaultDouble\": 1.0,
-            \"defaultMap\": {},
-            \"defaultEnum\": \"FOO\",
-            \"defaultIntEnum\": 1,
-            \"emptyString\": \"\",
-            \"falseBoolean\": false,
-            \"emptyBlob\": \"\",
-            \"zeroByte\": 0,
-            \"zeroShort\": 0,
-            \"zeroInteger\": 0,
-            \"zeroLong\": 0,
-            \"zeroFloat\": 0.0,
-            \"zeroDouble\": 0.0
-        }
-    }`;
+    const bodyString = "{\n    \"defaults\": {\n        \"defaultString\": \"hi\",\n        \"defaultBoolean\": true,\n        \"defaultList\": [],\n        \"defaultDocumentMap\": {},\n        \"defaultDocumentString\": \"hi\",\n        \"defaultDocumentBoolean\": true,\n        \"defaultDocumentList\": [],\n        \"defaultTimestamp\": 0,\n        \"defaultBlob\": \"YWJj\",\n        \"defaultByte\": 1,\n        \"defaultShort\": 1,\n        \"defaultInteger\": 10,\n        \"defaultLong\": 100,\n        \"defaultFloat\": 1.0,\n        \"defaultDouble\": 1.0,\n        \"defaultMap\": {},\n        \"defaultEnum\": \"FOO\",\n        \"defaultIntEnum\": 1,\n        \"emptyString\": \"\",\n        \"falseBoolean\": false,\n        \"emptyBlob\": \"\",\n        \"zeroByte\": 0,\n        \"zeroShort\": 0,\n        \"zeroInteger\": 0,\n        \"zeroLong\": 0,\n        \"zeroFloat\": 0.0,\n        \"zeroDouble\": 0.0\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2334,8 +2172,7 @@ it.skip("AwsJson10ClientSkipsTopLevelDefaultValuesInInput:Request", async () => 
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-    }`;
+    const bodyString = "{\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2408,38 +2245,7 @@ it.skip("AwsJson10ClientUsesExplicitlyProvidedMemberValuesOverDefaults:Request",
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"defaults\": {
-            \"defaultString\": \"bye\",
-            \"defaultBoolean\": true,
-            \"defaultList\": [\"a\"],
-            \"defaultDocumentMap\": {\"name\": \"Jack\"},
-            \"defaultDocumentString\": \"bye\",
-            \"defaultDocumentBoolean\": true,
-            \"defaultDocumentList\": [\"b\"],
-            \"defaultNullDocument\": \"notNull\",
-            \"defaultTimestamp\": 1,
-            \"defaultBlob\": \"aGk=\",
-            \"defaultByte\": 2,
-            \"defaultShort\": 2,
-            \"defaultInteger\": 20,
-            \"defaultLong\": 200,
-            \"defaultFloat\": 2.0,
-            \"defaultDouble\": 2.0,
-            \"defaultMap\": {\"name\": \"Jack\"},
-            \"defaultEnum\": \"BAR\",
-            \"defaultIntEnum\": 2,
-            \"emptyString\": \"foo\",
-            \"falseBoolean\": true,
-            \"emptyBlob\": \"aGk=\",
-            \"zeroByte\": 1,
-            \"zeroShort\": 1,
-            \"zeroInteger\": 1,
-            \"zeroLong\": 1,
-            \"zeroFloat\": 1.0,
-            \"zeroDouble\": 1.0
-        }
-    }`;
+    const bodyString = "{\n    \"defaults\": {\n        \"defaultString\": \"bye\",\n        \"defaultBoolean\": true,\n        \"defaultList\": [\"a\"],\n        \"defaultDocumentMap\": {\"name\": \"Jack\"},\n        \"defaultDocumentString\": \"bye\",\n        \"defaultDocumentBoolean\": true,\n        \"defaultDocumentList\": [\"b\"],\n        \"defaultNullDocument\": \"notNull\",\n        \"defaultTimestamp\": 1,\n        \"defaultBlob\": \"aGk=\",\n        \"defaultByte\": 2,\n        \"defaultShort\": 2,\n        \"defaultInteger\": 20,\n        \"defaultLong\": 200,\n        \"defaultFloat\": 2.0,\n        \"defaultDouble\": 2.0,\n        \"defaultMap\": {\"name\": \"Jack\"},\n        \"defaultEnum\": \"BAR\",\n        \"defaultIntEnum\": 2,\n        \"emptyString\": \"foo\",\n        \"falseBoolean\": true,\n        \"emptyBlob\": \"aGk=\",\n        \"zeroByte\": 1,\n        \"zeroShort\": 1,\n        \"zeroInteger\": 1,\n        \"zeroLong\": 1,\n        \"zeroFloat\": 1.0,\n        \"zeroDouble\": 1.0\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2477,17 +2283,15 @@ it.skip("AwsJson10ClientUsesExplicitlyProvidedValuesInTopLevel:Request", async (
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"topLevelDefault\": \"hi\",
-        \"otherTopLevelDefault\": 0
-    }`;
+    const bodyString = "{\n    \"topLevelDefault\": \"hi\",\n    \"otherTopLevelDefault\": 0\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
 });
 
 /**
- * Typically, non top-level members would have defaults filled in, but if they have the clientOptional trait, the defaults should be ignored.
+ * Typically, non top-level members would have defaults filled in, but if they have the clientOptional trait, the defaults should be
+ * ignored.
  */
 it.skip("AwsJson10ClientIgnoresNonTopLevelDefaultsOnMembersWithClientOptional:Request", async () => {
   const client = new JSONRPC10Client({
@@ -2518,9 +2322,7 @@ it.skip("AwsJson10ClientIgnoresNonTopLevelDefaultsOnMembersWithClientOptional:Re
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"clientOptionalDefaults\": {}
-    }`;
+    const bodyString = "{\n    \"clientOptionalDefaults\": {}\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2538,7 +2340,7 @@ it.skip("AwsJson10ClientPopulatesDefaultsValuesWhenMissingInResponse:Response", 
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -2611,36 +2413,7 @@ it.skip("AwsJson10ClientIgnoresDefaultValuesIfMemberValuesArePresentInResponse:R
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "defaultString": "bye",
-          "defaultBoolean": false,
-          "defaultList": ["a"],
-          "defaultDocumentMap": {"name": "Jack"},
-          "defaultDocumentString": "bye",
-          "defaultDocumentBoolean": false,
-          "defaultDocumentList": ["b"],
-          "defaultNullDocument": "notNull",
-          "defaultTimestamp": 2,
-          "defaultBlob": "aGk=",
-          "defaultByte": 2,
-          "defaultShort": 2,
-          "defaultInteger": 20,
-          "defaultLong": 200,
-          "defaultFloat": 2.0,
-          "defaultDouble": 2.0,
-          "defaultMap": {"name": "Jack"},
-          "defaultEnum": "BAR",
-          "defaultIntEnum": 2,
-          "emptyString": "foo",
-          "falseBoolean": true,
-          "emptyBlob": "aGk=",
-          "zeroByte": 1,
-          "zeroShort": 1,
-          "zeroInteger": 1,
-          "zeroLong": 1,
-          "zeroFloat": 1.0,
-          "zeroDouble": 1.0
-      }`
+      "{\n    \"defaultString\": \"bye\",\n    \"defaultBoolean\": false,\n    \"defaultList\": [\"a\"],\n    \"defaultDocumentMap\": {\"name\": \"Jack\"},\n    \"defaultDocumentString\": \"bye\",\n    \"defaultDocumentBoolean\": false,\n    \"defaultDocumentList\": [\"b\"],\n    \"defaultNullDocument\": \"notNull\",\n    \"defaultTimestamp\": 2,\n    \"defaultBlob\": \"aGk=\",\n    \"defaultByte\": 2,\n    \"defaultShort\": 2,\n    \"defaultInteger\": 20,\n    \"defaultLong\": 200,\n    \"defaultFloat\": 2.0,\n    \"defaultDouble\": 2.0,\n    \"defaultMap\": {\"name\": \"Jack\"},\n    \"defaultEnum\": \"BAR\",\n    \"defaultIntEnum\": 2,\n    \"emptyString\": \"foo\",\n    \"falseBoolean\": true,\n    \"emptyBlob\": \"aGk=\",\n    \"zeroByte\": 1,\n    \"zeroShort\": 1,\n    \"zeroInteger\": 1,\n    \"zeroLong\": 1,\n    \"zeroFloat\": 1.0,\n    \"zeroDouble\": 1.0\n}"
     ),
   });
 
@@ -2772,50 +2545,7 @@ it.skip("AwsJson10ClientPopulatesNestedDefaultValuesWhenMissing:Request", async 
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"topLevel\": {
-            \"dialog\": {
-                \"language\": \"en\",
-                \"greeting\": \"hi\"
-            },
-            \"dialogList\": [
-                {
-                    \"greeting\": \"hi\"
-                },
-                {
-                    \"greeting\": \"hi\",
-                    \"farewell\": {
-                        \"phrase\": \"bye\"
-                    }
-                },
-                {
-                    \"language\": \"it\",
-                    \"greeting\": \"ciao\",
-                    \"farewell\": {
-                        \"phrase\": \"arrivederci\"
-                    }
-                }
-            ],
-            \"dialogMap\": {
-                \"emptyDialog\": {
-                    \"greeting\": \"hi\"
-                },
-                \"partialEmptyDialog\": {
-                    \"language\": \"en\",
-                    \"greeting\": \"hi\",
-                    \"farewell\": {
-                        \"phrase\": \"bye\"
-                    }
-                },
-                \"nonEmptyDialog\": {
-                    \"greeting\": \"konnichiwa\",
-                    \"farewell\": {
-                        \"phrase\": \"sayonara\"
-                    }
-                }
-            }
-        }
-    }`;
+    const bodyString = "{\n    \"topLevel\": {\n        \"dialog\": {\n            \"language\": \"en\",\n            \"greeting\": \"hi\"\n        },\n        \"dialogList\": [\n            {\n                \"greeting\": \"hi\"\n            },\n            {\n                \"greeting\": \"hi\",\n                \"farewell\": {\n                    \"phrase\": \"bye\"\n                }\n            },\n            {\n                \"language\": \"it\",\n                \"greeting\": \"ciao\",\n                \"farewell\": {\n                    \"phrase\": \"arrivederci\"\n                }\n            }\n        ],\n        \"dialogMap\": {\n            \"emptyDialog\": {\n                \"greeting\": \"hi\"\n            },\n            \"partialEmptyDialog\": {\n                \"language\": \"en\",\n                \"greeting\": \"hi\",\n                \"farewell\": {\n                    \"phrase\": \"bye\"\n                }\n            },\n            \"nonEmptyDialog\": {\n                \"greeting\": \"konnichiwa\",\n                \"farewell\": {\n                    \"phrase\": \"sayonara\"\n                }\n            }\n        }\n    }\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -2833,39 +2563,7 @@ it.skip("AwsJson10ClientPopulatesNestedDefaultsWhenMissingInResponseBody:Respons
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "dialog": {
-              "language": "en"
-          },
-          "dialogList": [
-              {
-              },
-              {
-                  "farewell": {}
-              },
-              {
-                  "language": "it",
-                  "greeting": "ciao",
-                  "farewell": {
-                      "phrase": "arrivederci"
-                  }
-              }
-          ],
-          "dialogMap": {
-              "emptyDialog": {
-              },
-              "partialEmptyDialog": {
-                  "language": "en",
-                  "farewell": {}
-              },
-              "nonEmptyDialog": {
-                  "greeting": "konnichiwa",
-                  "farewell": {
-                      "phrase": "sayonara"
-                  }
-              }
-          }
-      }`
+      "{\n    \"dialog\": {\n        \"language\": \"en\"\n    },\n    \"dialogList\": [\n        {\n        },\n        {\n            \"farewell\": {}\n        },\n        {\n            \"language\": \"it\",\n            \"greeting\": \"ciao\",\n            \"farewell\": {\n                \"phrase\": \"arrivederci\"\n            }\n        }\n    ],\n    \"dialogMap\": {\n        \"emptyDialog\": {\n        },\n        \"partialEmptyDialog\": {\n            \"language\": \"en\",\n            \"farewell\": {}\n        },\n        \"nonEmptyDialog\": {\n            \"greeting\": \"konnichiwa\",\n            \"farewell\": {\n                \"phrase\": \"sayonara\"\n            }\n        }\n    }\n}"
     ),
   });
 
@@ -2949,7 +2647,7 @@ it.skip("AwsJson10ClientErrorCorrectsWhenServerFailsToSerializeRequiredValues:Re
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -3007,7 +2705,7 @@ it.skip("AwsJson10ClientErrorCorrectsWithDefaultValuesWhenServerFailsToSerialize
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{}`
+      "{}"
     ),
   });
 
@@ -3151,7 +2849,7 @@ it("NonQueryCompatibleAwsJson10ForbidsQueryModeHeader:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{}`;
+    const bodyString = "{}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -3190,10 +2888,7 @@ it("AwsJson10SupportsNaNFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"floatValue\": \"NaN\",
-        \"doubleValue\": \"NaN\"
-    }`;
+    const bodyString = "{\n    \"floatValue\": \"NaN\",\n    \"doubleValue\": \"NaN\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -3232,10 +2927,7 @@ it("AwsJson10SupportsInfinityFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"floatValue\": \"Infinity\",
-        \"doubleValue\": \"Infinity\"
-    }`;
+    const bodyString = "{\n    \"floatValue\": \"Infinity\",\n    \"doubleValue\": \"Infinity\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -3274,10 +2966,7 @@ it("AwsJson10SupportsNegativeInfinityFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `{
-        \"floatValue\": \"-Infinity\",
-        \"doubleValue\": \"-Infinity\"
-    }`;
+    const bodyString = "{\n    \"floatValue\": \"-Infinity\",\n    \"doubleValue\": \"-Infinity\"\n}";
     const unequalParts: any = compareEquivalentJsonBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -3295,10 +2984,7 @@ it("AwsJson10SupportsNaNFloatInputs:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "floatValue": "NaN",
-          "doubleValue": "NaN"
-      }`
+      "{\n    \"floatValue\": \"NaN\",\n    \"doubleValue\": \"NaN\"\n}"
     ),
   });
 
@@ -3344,10 +3030,7 @@ it("AwsJson10SupportsInfinityFloatInputs:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "floatValue": "Infinity",
-          "doubleValue": "Infinity"
-      }`
+      "{\n    \"floatValue\": \"Infinity\",\n    \"doubleValue\": \"Infinity\"\n}"
     ),
   });
 
@@ -3393,10 +3076,7 @@ it("AwsJson10SupportsNegativeInfinityFloatInputs:Response", async () => {
       {
         "content-type": "application/x-amz-json-1.0",
       },
-      `{
-          "floatValue": "-Infinity",
-          "doubleValue": "-Infinity"
-      }`
+      "{\n    \"floatValue\": \"-Infinity\",\n    \"doubleValue\": \"-Infinity\"\n}"
     ),
   });
 

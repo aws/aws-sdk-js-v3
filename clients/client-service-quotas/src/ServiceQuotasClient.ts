@@ -366,7 +366,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -406,16 +407,19 @@ export type ServiceQuotasClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of ServiceQuotasClient class. This is resolved and normalized from the {@link ServiceQuotasClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ServiceQuotasClient class. This is resolved and normalized from the
+ *  {@link ServiceQuotasClientConfig | constructor configuration interface}.
  */
 export interface ServiceQuotasClientResolvedConfig extends ServiceQuotasClientResolvedConfigType {}
 
 /**
- * <p>With Service Quotas, you can view and manage your quotas easily as your Amazon Web Services workloads grow.
- *             Quotas, also referred to as limits, are the maximum number of resources that you can
- *             create in your Amazon Web Services account. For more information, see the <a href="https://docs.aws.amazon.com/servicequotas/latest/userguide/">Service Quotas User Guide</a>.</p>
- *          <p>You need Amazon Web Services CLI version 2.13.20 or higher to view and manage resource-level quotas such as <code>Instances
- *         per domain</code> for Amazon OpenSearch Service.</p>
+ * With Service Quotas, you can view and manage your quotas easily as your Amazon Web Services workloads grow. Quotas, also referred to as
+ * limits, are the maximum number of resources that you can create in your Amazon Web Services account. For more information, see the
+ * [Service Quotas User Guide](https://docs.aws.amazon.com/servicequotas/latest/userguide/).
+ *
+ * You need Amazon Web Services CLI version 2.13.20 or higher to view and manage resource-level quotas such as `Instances per domain` for
+ * Amazon OpenSearch Service.
+ *
  * @public
  */
 export class ServiceQuotasClient extends __Client<
@@ -425,7 +429,8 @@ export class ServiceQuotasClient extends __Client<
   ServiceQuotasClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ServiceQuotasClient class. This is resolved and normalized from the {@link ServiceQuotasClientConfig | constructor configuration interface}.
+   * The resolved configuration of ServiceQuotasClient class. This is resolved and normalized from the
+   * {@link ServiceQuotasClientConfig | constructor configuration interface}.
    */
   readonly config: ServiceQuotasClientResolvedConfig;
 

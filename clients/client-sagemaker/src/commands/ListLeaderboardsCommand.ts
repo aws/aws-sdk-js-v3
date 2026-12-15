@@ -23,7 +23,8 @@ export interface ListLeaderboardsCommandInput extends ListLeaderboardsRequest {}
 export interface ListLeaderboardsCommandOutput extends ListLeaderboardsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the leaderboards in your account in the current Region.</p>
+ * Lists the leaderboards in your account in the current Region.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,8 +60,8 @@ export interface ListLeaderboardsCommandOutput extends ListLeaderboardsResponse,
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

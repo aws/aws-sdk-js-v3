@@ -23,8 +23,12 @@ export interface PutCatalogDiscoveryCommandInput extends PutCatalogDiscoveryInpu
 export interface PutCatalogDiscoveryCommandOutput extends PutCatalogDiscoveryOutput, __MetadataBearer {}
 
 /**
- * <p>Turns business context and search on or off for the Glue Data Catalog in your account. Set <code>Mode</code> to <code>OPTED_IN</code> to turn it on, or to <code>OPTED_OUT</code> to turn it off.</p>
- *          <p>A call with the mode that is already set has no effect, unless the last change failed. In that case the call runs the change again. If an earlier change is still in progress, the call fails with a <code>ConflictException</code>.</p>
+ * Turns business context and search on or off for the Glue Data Catalog in your account. Set `Mode` to `OPTED_IN` to turn it on, or to
+ * `OPTED_OUT` to turn it off.
+ *
+ * A call with the mode that is already set has no effect, unless the last change failed. In that case the call runs the change again. If
+ * an earlier change is still in progress, the call fails with a `ConflictException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -57,23 +61,28 @@ export interface PutCatalogDiscoveryCommandOutput extends PutCatalogDiscoveryOut
  * @see {@link GlueClientResolvedConfig | config} for GlueClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access to a resource was denied.</p>
+ *
+ * Access to a resource was denied.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The <code>CreatePartitions</code> API was called on a table that has indexes enabled.	</p>
+ *
+ * The `CreatePartitions` API was called on a table that has indexes enabled.
  *
  * @throws {@link InternalServiceException} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The input provided was not valid.</p>
+ *
+ * The input provided was not valid.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The throttling threshhold was exceeded.</p>
+ *
+ * The throttling threshhold was exceeded.
  *
  * @throws {@link GlueServiceException}
- * <p>Base exception class for all service exceptions from Glue service.</p>
  *
+ * Base exception class for all service exceptions from Glue service.
  *
  * @public
  */

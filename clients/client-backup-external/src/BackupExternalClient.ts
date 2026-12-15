@@ -363,7 +363,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -403,7 +404,8 @@ export type BackupExternalClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of BackupExternalClient class. This is resolved and normalized from the {@link BackupExternalClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BackupExternalClient class. This is resolved and normalized from the
+ *  {@link BackupExternalClientConfig | constructor configuration interface}.
  */
 export interface BackupExternalClientResolvedConfig extends BackupExternalClientResolvedConfigType {}
 
@@ -418,7 +420,8 @@ export class BackupExternalClient extends __Client<
   BackupExternalClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BackupExternalClient class. This is resolved and normalized from the {@link BackupExternalClientConfig | constructor configuration interface}.
+   * The resolved configuration of BackupExternalClient class. This is resolved and normalized from the
+   * {@link BackupExternalClientConfig | constructor configuration interface}.
    */
   readonly config: BackupExternalClientResolvedConfig;
 

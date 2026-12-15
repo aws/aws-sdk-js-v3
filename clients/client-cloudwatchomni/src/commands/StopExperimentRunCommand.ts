@@ -301,8 +301,8 @@ export interface StopExperimentRunCommandOutput extends StopExperimentRunOutput,
  *  A parameter is specified incorrectly.
  *
  * @throws {@link CloudWatchOmniServiceException}
- * <p>Base exception class for all service exceptions from CloudWatchOmni service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatchOmni service.
  *
  * @example Stop a reported run
  * ```javascript

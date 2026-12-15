@@ -49,9 +49,8 @@ export interface FractionalSecondsCommandOutput extends FractionalSecondsOutput,
  * @see {@link JsonProtocolClientResolvedConfig | config} for JsonProtocolClient's `config` shape.
  *
  * @throws {@link JsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from JsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from JsonProtocol service.
  */
 export class FractionalSecondsCommand extends command<FractionalSecondsCommandInput, FractionalSecondsCommandOutput>(
   _ep0,

@@ -22,7 +22,8 @@ export interface DisableTagsForOrganizationCommandInput {}
 export interface DisableTagsForOrganizationCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Disables the Health tags feature for all accounts in your organization.</p>
+ * Disables the Health tags feature for all accounts in your organization.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -45,8 +46,8 @@ export interface DisableTagsForOrganizationCommandOutput extends __MetadataBeare
  * @see {@link HealthClientResolvedConfig | config} for HealthClient's `config` shape.
  *
  * @throws {@link HealthServiceException}
- * <p>Base exception class for all service exceptions from Health service.</p>
  *
+ * Base exception class for all service exceptions from Health service.
  *
  * @public
  */

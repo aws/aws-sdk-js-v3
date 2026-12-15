@@ -274,7 +274,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -314,28 +315,21 @@ export type ConnectParticipantClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of ConnectParticipantClient class. This is resolved and normalized from the {@link ConnectParticipantClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ConnectParticipantClient class. This is resolved and normalized from the
+ *  {@link ConnectParticipantClientConfig | constructor configuration interface}.
  */
 export interface ConnectParticipantClientResolvedConfig extends ConnectParticipantClientResolvedConfigType {}
 
 /**
- * <ul>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Participant_Service.html">Participant Service actions</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Participant_Service.html">Participant Service data types</a>
- *                </p>
- *             </li>
- *          </ul>
- *          <p>Use the Connect Customer Participant Service to manage participants (for example,
- *             agents, customers, and managers listening in), and to send messages and events within a
- *             chat contact. The APIs in the service enable the following: sending chat messages,
- *             attachment sharing, managing a participant's connection state and message events, and
- *             retrieving chat transcripts.</p>
+ * - [Participant Service
+ *   actions](https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Participant_Service.html)
+ * - [Participant Service data
+ *   types](https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Participant_Service.html)
+ *
+ * Use the Connect Customer Participant Service to manage participants (for example, agents, customers, and managers listening in), and to
+ * send messages and events within a chat contact. The APIs in the service enable the following: sending chat messages, attachment
+ * sharing, managing a participant's connection state and message events, and retrieving chat transcripts.
+ *
  * @public
  */
 export class ConnectParticipantClient extends __Client<
@@ -345,7 +339,8 @@ export class ConnectParticipantClient extends __Client<
   ConnectParticipantClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ConnectParticipantClient class. This is resolved and normalized from the {@link ConnectParticipantClientConfig | constructor configuration interface}.
+   * The resolved configuration of ConnectParticipantClient class. This is resolved and normalized from the
+   * {@link ConnectParticipantClientConfig | constructor configuration interface}.
    */
   readonly config: ConnectParticipantClientResolvedConfig;
 

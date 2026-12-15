@@ -363,7 +363,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -403,7 +404,8 @@ export type BedrockDataAutomationClientResolvedConfigType = __SmithyResolvedConf
 /**
  * @public
  *
- *  The resolved configuration interface of BedrockDataAutomationClient class. This is resolved and normalized from the {@link BedrockDataAutomationClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BedrockDataAutomationClient class. This is resolved and normalized from the
+ *  {@link BedrockDataAutomationClientConfig | constructor configuration interface}.
  */
 export interface BedrockDataAutomationClientResolvedConfig extends BedrockDataAutomationClientResolvedConfigType {}
 
@@ -418,7 +420,8 @@ export class BedrockDataAutomationClient extends __Client<
   BedrockDataAutomationClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BedrockDataAutomationClient class. This is resolved and normalized from the {@link BedrockDataAutomationClientConfig | constructor configuration interface}.
+   * The resolved configuration of BedrockDataAutomationClient class. This is resolved and normalized from the
+   * {@link BedrockDataAutomationClientConfig | constructor configuration interface}.
    */
   readonly config: BedrockDataAutomationClientResolvedConfig;
 

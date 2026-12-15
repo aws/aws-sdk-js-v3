@@ -23,7 +23,12 @@ export interface CancelTimeOffCommandInput extends CancelTimeOffRequest {}
 export interface CancelTimeOffCommandOutput extends CancelTimeOffResponse, __MetadataBearer {}
 
 /**
- * <p>Cancels a time off request.</p> <p>Cancelling a <code>CANCELLED</code> request succeeds without a change. Returns <code>ConflictException</code> if the request is <code>PENDING</code>, which means Connect Customer is still processing the request asynchronously. Wait until <code>GetTimeOff</code> returns a status other than <code>PENDING</code>, and then retry.</p>
+ * Cancels a time off request.
+ *
+ * Cancelling a `CANCELLED` request succeeds without a change. Returns `ConflictException` if the request is `PENDING`, which means
+ * Connect Customer is still processing the request asynchronously. Wait until `GetTimeOff` returns a status other than `PENDING`, and
+ * then retry.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -51,26 +56,32 @@ export interface CancelTimeOffCommandOutput extends CancelTimeOffResponse, __Met
  * @see {@link ConnectSchedulingClientResolvedConfig | config} for ConnectSchedulingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this action.</p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request could not be processed because of a conflict with the current state of the resource.</p>
+ *
+ * The request could not be processed because of a conflict with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing failed because of an error or failure with the service.</p>
+ *
+ * The request processing failed because of an error or failure with the service.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found.</p>
+ *
+ * The specified resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by an AWS service.</p>
+ *
+ * The input fails to satisfy the constraints specified by an AWS service.
  *
  * @throws {@link ConnectSchedulingServiceException}
- * <p>Base exception class for all service exceptions from ConnectScheduling service.</p>
  *
+ * Base exception class for all service exceptions from ConnectScheduling service.
  *
  * @example To cancel a time off request
  * ```javascript

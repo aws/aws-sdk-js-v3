@@ -23,7 +23,11 @@ export interface CreateLimitCommandInput extends CreateLimitRequest {}
 export interface CreateLimitCommandOutput extends CreateLimitResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a limit that manages the distribution of shared resources, such as floating licenses. A limit can throttle work assignments, help manage workloads, and track current usage. Before you use a limit, you must associate the limit with one or more queues. </p> <p>You must add the <code>amountRequirementName</code> to a step in a job template to declare the limit requirement.</p>
+ * Creates a limit that manages the distribution of shared resources, such as floating licenses. A limit can throttle work assignments,
+ * help manage workloads, and track current usage. Before you use a limit, you must associate the limit with one or more queues.
+ *
+ * You must add the `amountRequirementName` to a step in a job template to declare the limit requirement.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -64,7 +68,8 @@ export interface CreateLimitCommandOutput extends CreateLimitResponse, __Metadat
  *  The requested resource can't be found.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  You exceeded your service quota. Service quotas, also referred to as limits, are the maximum number of service resources or operations for your Amazon Web Services account.
+ *  You exceeded your service quota. Service quotas, also referred to as limits, are the maximum number of service resources or operations
+ *  for your Amazon Web Services account.
  *
  * @throws {@link ThrottlingException} (client fault)
  *  Your request exceeded a request rate quota.
@@ -73,8 +78,8 @@ export interface CreateLimitCommandOutput extends CreateLimitResponse, __Metadat
  *  The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters.
  *
  * @throws {@link DeadlineServiceException}
- * <p>Base exception class for all service exceptions from Deadline service.</p>
  *
+ * Base exception class for all service exceptions from Deadline service.
  *
  * @public
  */

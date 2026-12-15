@@ -23,7 +23,12 @@ export interface GetDeploymentConfigurationCommandInput extends GetDeploymentCon
 export interface GetDeploymentConfigurationCommandOutput extends GetDeploymentConfigurationResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation.</p> <p>If the product and delivery option have no active deployment configuration, the operation returns a <code>ResourceNotFoundException</code>.</p>
+ * Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration
+ * from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can
+ * call this operation.
+ *
+ * If the product and delivery option have no active deployment configuration, the operation returns a `ResourceNotFoundException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -56,23 +61,28 @@ export interface GetDeploymentConfigurationCommandOutput extends GetDeploymentCo
  * @see {@link MarketplaceDeploymentClientResolvedConfig | config} for MarketplaceDeploymentClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>There was an internal service exception.</p>
+ *
+ * There was an internal service exception.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource wasn't found.</p>
+ *
+ * The specified resource wasn't found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Too many requests.</p>
+ *
+ * Too many requests.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>An error occurred during validation.</p>
+ *
+ * An error occurred during validation.
  *
  * @throws {@link MarketplaceDeploymentServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceDeployment service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceDeployment service.
  *
  * @example Get the active deployment configuration
  * ```javascript

@@ -23,7 +23,9 @@ export interface UpdateTestTemplateCommandInput extends UpdateTestTemplateReques
 export interface UpdateTestTemplateCommandOutput extends UpdateTestTemplateResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use <code>CreateTestTemplateVersion</code>.</p>
+ * Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't
+ * create a new version. To change the actions or evaluation criteria, use `CreateTestTemplateVersion`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -93,26 +95,32 @@ export interface UpdateTestTemplateCommandOutput extends UpdateTestTemplateRespo
  * @see {@link Resiliencehubv2ClientResolvedConfig | config} for Resiliencehubv2Client's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access denied — caller lacks required permissions.</p>
+ *
+ * Access denied — caller lacks required permissions.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Conflict — resource already exists.</p>
+ *
+ * Conflict — resource already exists.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Internal service error.</p>
+ *
+ * Internal service error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>Resource not found.</p>
+ *
+ * Resource not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Too many requests — rate limit exceeded.</p>
+ *
+ * Too many requests — rate limit exceeded.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Validation error — invalid input parameters.</p>
+ *
+ * Validation error — invalid input parameters.
  *
  * @throws {@link Resiliencehubv2ServiceException}
- * <p>Base exception class for all service exceptions from Resiliencehubv2 service.</p>
  *
+ * Base exception class for all service exceptions from Resiliencehubv2 service.
  *
  * @public
  */

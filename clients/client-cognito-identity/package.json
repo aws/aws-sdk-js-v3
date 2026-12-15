@@ -55,7 +55,7 @@
     "@aws-sdk/core": "workspace:^3.982.0",
     "@aws-sdk/credential-provider-node": "workspace:^3.973.0",
     "@aws-sdk/types": "workspace:^3.975.2",
-    "@smithy/core": "^3.42.0",
+    "@smithy/core": "^3.43.1",
     "@smithy/fetch-http-handler": "^5.8.1",
     "@smithy/node-http-handler": "^4.14.2",
     "@smithy/types": "^4.21.0",
@@ -63,7 +63,7 @@
   },
   "devDependencies": {
     "@aws-sdk/client-iam": "workspace:3.1191.0",
-    "@smithy/snapshot-testing": "^2.4.0",
+    "@smithy/snapshot-testing": "^2.4.1",
     "@tsconfig/node20": "20.1.8",
     "@types/chai": "^4.2.11",
     "@types/node": "^20.14.8",

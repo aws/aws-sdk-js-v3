@@ -274,7 +274,7 @@ export interface Tag {
   key: string | undefined;
 
   /**
-   * Defines the value within the context. e.g. <key=reason, value=training>.
+   * Defines the value within the context. e.g. &lt;key=reason, value=training&gt;.
    * @public
    */
   value: string | undefined;

@@ -23,7 +23,11 @@ export interface GetModelMonitorConfigCommandInput extends GetModelMonitorConfig
 export interface GetModelMonitorConfigCommandOutput extends GetModelMonitorConfigResponse, __MetadataBearer {}
 
 /**
- * <p>Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+ * Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).
+ *
+ * > **Note:** This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not
+ * > recommended for production environments.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -92,11 +96,12 @@ export interface GetModelMonitorConfigCommandOutput extends GetModelMonitorConfi
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

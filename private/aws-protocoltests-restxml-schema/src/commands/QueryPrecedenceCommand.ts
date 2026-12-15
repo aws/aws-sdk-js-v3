@@ -52,9 +52,8 @@ export interface QueryPrecedenceCommandOutput extends __MetadataBearer {}
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class QueryPrecedenceCommand extends command<QueryPrecedenceCommandInput, QueryPrecedenceCommandOutput>(
   _ep0,

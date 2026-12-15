@@ -83,111 +83,111 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 123 [header-size] 105 [prelude-crc] 3746486091
-:event-type: ResourceNotFoundException
-:message-type: event
+  [total-size] 131 [header-size] 113 [prelude-crc] 3026605185
+:message-type: exception
+:exception-type: ResourceNotFoundException
 :content-type: application/x-amz-json-1.1
 
 [json]
 {}
 
-[message-crc] 3122291661
+[message-crc] 2218604749
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 120 [header-size] 102 [prelude-crc] 139571210
-:event-type: ResourceInUseException
-:message-type: event
+  [total-size] 128 [header-size] 110 [prelude-crc] 2127438756
+:message-type: exception
+:exception-type: ResourceInUseException
 :content-type: application/x-amz-json-1.1
 
 [json]
 {}
 
-[message-crc] 2828997253
+[message-crc] 1258518731
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 118 [header-size] 100 [prelude-crc] 1500475207
-:event-type: KMSDisabledException
-:message-type: event
+  [total-size] 126 [header-size] 108 [prelude-crc] 1740942516
+:message-type: exception
+:exception-type: KMSDisabledException
 :content-type: application/x-amz-json-1.1
 
 [json]
 {}
 
-[message-crc] 2475585225
+[message-crc] 2258586277
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 122 [header-size] 104 [prelude-crc] 2502545005
-:event-type: KMSInvalidStateException
-:message-type: event
+  [total-size] 130 [header-size] 112 [prelude-crc] 4261498279
+:message-type: exception
+:exception-type: KMSInvalidStateException
 :content-type: application/x-amz-json-1.1
 
 [json]
 {}
 
-[message-crc] 3521750863
+[message-crc] 3986462096
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 122 [header-size] 104 [prelude-crc] 2502545005
-:event-type: KMSAccessDeniedException
-:message-type: event
+  [total-size] 130 [header-size] 112 [prelude-crc] 4261498279
+:message-type: exception
+:exception-type: KMSAccessDeniedException
 :content-type: application/x-amz-json-1.1
 
 [json]
 {}
 
-[message-crc] 4031518365
+[message-crc] 1436547031
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 118 [header-size] 100 [prelude-crc] 1500475207
-:event-type: KMSNotFoundException
-:message-type: event
+  [total-size] 126 [header-size] 108 [prelude-crc] 1740942516
+:message-type: exception
+:exception-type: KMSNotFoundException
 :content-type: application/x-amz-json-1.1
 
 [json]
 {}
 
-[message-crc] 1577738341
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 114 [header-size] 96 [prelude-crc] 2877427102
-:event-type: KMSOptInRequired
-:message-type: event
-:content-type: application/x-amz-json-1.1
-
-[json]
-{}
-
-[message-crc] 2886074759
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 120 [header-size] 102 [prelude-crc] 139571210
-:event-type: KMSThrottlingException
-:message-type: event
-:content-type: application/x-amz-json-1.1
-
-[json]
-{}
-
-[message-crc] 900223794
+[message-crc] 158302867
 ============================================================
 
 [chunk (event-stream object view)]
   [total-size] 122 [header-size] 104 [prelude-crc] 2502545005
-:event-type: InternalFailureException
-:message-type: event
+:message-type: exception
+:exception-type: KMSOptInRequired
 :content-type: application/x-amz-json-1.1
 
 [json]
 {}
 
-[message-crc] 2043811444
+[message-crc] 999196565
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 128 [header-size] 110 [prelude-crc] 2127438756
+:message-type: exception
+:exception-type: KMSThrottlingException
+:content-type: application/x-amz-json-1.1
+
+[json]
+{}
+
+[message-crc] 850189743
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 130 [header-size] 112 [prelude-crc] 4261498279
+:message-type: exception
+:exception-type: InternalFailureException
+:content-type: application/x-amz-json-1.1
+
+[json]
+{}
+
+[message-crc] 1100633227
 ============================================================
 
 [chunk (b64)]
@@ -195,175 +195,14 @@ Cg==
 
 
 
---- [output object] ---
+[ExpectedCommandError]
 {
-  EventStream: async_it[
-    {
-      SubscribeToShardEvent: {
-        Records: [
-          {
-            SequenceNumber: "__SequenceNumber__",
-            Data: (Uint8Array) bytes[1, 0, 0, 1],
-            ApproximateArrivalTimestamp: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-            PartitionKey: "__PartitionKey__",
-            EncryptionType: "__EncryptionType__"
-          },
-          {
-            SequenceNumber: "__SequenceNumber__",
-            Data: (Uint8Array) bytes[1, 0, 0, 1],
-            ApproximateArrivalTimestamp: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-            PartitionKey: "__PartitionKey__",
-            EncryptionType: "__EncryptionType__"
-          },
-          {
-            SequenceNumber: "__SequenceNumber__",
-            Data: (Uint8Array) bytes[1, 0, 0, 1],
-            ApproximateArrivalTimestamp: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-            PartitionKey: "__PartitionKey__",
-            EncryptionType: "__EncryptionType__"
-          }
-        ],
-        ContinuationSequenceNumber: "__ContinuationSequenceNumber__",
-        MillisBehindLatest: (number) 0,
-        ChildShards: [
-          {
-            ShardId: "__ShardId__",
-            ParentShards: [
-              "__member__",
-              "__member__",
-              "__member__"
-            ],
-            HashKeyRange: {
-              StartingHashKey: "__StartingHashKey__",
-              EndingHashKey: "__EndingHashKey__"
-            }
-          },
-          {
-            ShardId: "__ShardId__",
-            ParentShards: [
-              "__member__",
-              "__member__",
-              "__member__"
-            ],
-            HashKeyRange: {
-              StartingHashKey: "__StartingHashKey__",
-              EndingHashKey: "__EndingHashKey__"
-            }
-          },
-          {
-            ShardId: "__ShardId__",
-            ParentShards: [
-              "__member__",
-              "__member__",
-              "__member__"
-            ],
-            HashKeyRange: {
-              StartingHashKey: "__StartingHashKey__",
-              EndingHashKey: "__EndingHashKey__"
-            }
-          }
-        ]
-      }
-    },
-    {
-      ResourceNotFoundException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ResourceNotFoundException",
-        message: "Unknown"
-      }
-    },
-    {
-      ResourceInUseException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ResourceInUseException",
-        message: "Unknown"
-      }
-    },
-    {
-      KMSDisabledException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSDisabledException",
-        message: "Unknown"
-      }
-    },
-    {
-      KMSInvalidStateException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSInvalidStateException",
-        message: "Unknown"
-      }
-    },
-    {
-      KMSAccessDeniedException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSAccessDeniedException",
-        message: "Unknown"
-      }
-    },
-    {
-      KMSNotFoundException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSNotFoundException",
-        message: "Unknown"
-      }
-    },
-    {
-      KMSOptInRequired: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSOptInRequired",
-        message: "Unknown"
-      }
-    },
-    {
-      KMSThrottlingException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSThrottlingException",
-        message: "Unknown"
-      }
-    },
-    {
-      InternalFailureException: {
-        $fault: "server",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "InternalFailureException",
-        message: "Unknown"
-      }
-    }
-  ],
-  $metadata: {
-    httpStatusCode: (number) 200,
-    requestId: "1111amzn-requ-stid-uuid-000000001111",
-    extendedRequestId: (undefined),
-    cfId: (undefined),
-    attempts: (number) 1,
-    totalRetryDelay: (number) 0
-  }
+  $fault: "client",
+  $response: (undefined),
+  $retryable: (undefined),
+  $metadata: (undefined),
+  name: "ResourceNotFoundException",
+  message: "Unknown"
 }
 
 ======================== w/ optional fields ========================
@@ -451,9 +290,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 146 [header-size] 105 [prelude-crc] 4203377381
-:event-type: ResourceNotFoundException
-:message-type: event
+  [total-size] 154 [header-size] 113 [prelude-crc] 3650527602
+:message-type: exception
+:exception-type: ResourceNotFoundException
 :content-type: application/x-amz-json-1.1
 
 [json]
@@ -461,13 +300,13 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 4141791068
+[message-crc] 2467849182
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 143 [header-size] 102 [prelude-crc] 4064623687
-:event-type: ResourceInUseException
-:message-type: event
+  [total-size] 151 [header-size] 110 [prelude-crc] 2886625334
+:message-type: exception
+:exception-type: ResourceInUseException
 :content-type: application/x-amz-json-1.1
 
 [json]
@@ -475,13 +314,13 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 3476851672
+[message-crc] 219600298
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 141 [header-size] 100 [prelude-crc] 1720389131
-:event-type: KMSDisabledException
-:message-type: event
+  [total-size] 149 [header-size] 108 [prelude-crc] 952130170
+:message-type: exception
+:exception-type: KMSDisabledException
 :content-type: application/x-amz-json-1.1
 
 [json]
@@ -489,13 +328,13 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 3301242461
+[message-crc] 90365885
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 145 [header-size] 104 [prelude-crc] 3391961251
-:event-type: KMSInvalidStateException
-:message-type: event
+  [total-size] 153 [header-size] 112 [prelude-crc] 3912362804
+:message-type: exception
+:exception-type: KMSInvalidStateException
 :content-type: application/x-amz-json-1.1
 
 [json]
@@ -503,13 +342,13 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 61963634
+[message-crc] 2130919385
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 145 [header-size] 104 [prelude-crc] 3391961251
-:event-type: KMSAccessDeniedException
-:message-type: event
+  [total-size] 153 [header-size] 112 [prelude-crc] 3912362804
+:message-type: exception
+:exception-type: KMSAccessDeniedException
 :content-type: application/x-amz-json-1.1
 
 [json]
@@ -517,13 +356,13 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 3479546393
+[message-crc] 402598288
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 141 [header-size] 100 [prelude-crc] 1720389131
-:event-type: KMSNotFoundException
-:message-type: event
+  [total-size] 149 [header-size] 108 [prelude-crc] 952130170
+:message-type: exception
+:exception-type: KMSNotFoundException
 :content-type: application/x-amz-json-1.1
 
 [json]
@@ -531,41 +370,13 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 3471845663
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 137 [header-size] 96 [prelude-crc] 2489740498
-:event-type: KMSOptInRequired
-:message-type: event
-:content-type: application/x-amz-json-1.1
-
-[json]
-{
-  "message": "__message__"
-}
-
-[message-crc] 3924143351
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 143 [header-size] 102 [prelude-crc] 4064623687
-:event-type: KMSThrottlingException
-:message-type: event
-:content-type: application/x-amz-json-1.1
-
-[json]
-{
-  "message": "__message__"
-}
-
-[message-crc] 3830296589
+[message-crc] 3671045232
 ============================================================
 
 [chunk (event-stream object view)]
   [total-size] 145 [header-size] 104 [prelude-crc] 3391961251
-:event-type: InternalFailureException
-:message-type: event
+:message-type: exception
+:exception-type: KMSOptInRequired
 :content-type: application/x-amz-json-1.1
 
 [json]
@@ -573,7 +384,35 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 1640040964
+[message-crc] 1879256092
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 151 [header-size] 110 [prelude-crc] 2886625334
+:message-type: exception
+:exception-type: KMSThrottlingException
+:content-type: application/x-amz-json-1.1
+
+[json]
+{
+  "message": "__message__"
+}
+
+[message-crc] 1485751492
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 153 [header-size] 112 [prelude-crc] 3912362804
+:message-type: exception
+:exception-type: InternalFailureException
+:content-type: application/x-amz-json-1.1
+
+[json]
+{
+  "message": "__message__"
+}
+
+[message-crc] 3466653004
 ============================================================
 
 [chunk (b64)]
@@ -581,174 +420,13 @@ Cg==
 
 
 
---- [output object] ---
+[ExpectedCommandError]
 {
-  EventStream: async_it[
-    {
-      SubscribeToShardEvent: {
-        Records: [
-          {
-            SequenceNumber: "__SequenceNumber__",
-            Data: (Uint8Array) bytes[1, 0, 0, 1],
-            ApproximateArrivalTimestamp: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-            PartitionKey: "__PartitionKey__",
-            EncryptionType: "__EncryptionType__"
-          },
-          {
-            SequenceNumber: "__SequenceNumber__",
-            Data: (Uint8Array) bytes[1, 0, 0, 1],
-            ApproximateArrivalTimestamp: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-            PartitionKey: "__PartitionKey__",
-            EncryptionType: "__EncryptionType__"
-          },
-          {
-            SequenceNumber: "__SequenceNumber__",
-            Data: (Uint8Array) bytes[1, 0, 0, 1],
-            ApproximateArrivalTimestamp: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-            PartitionKey: "__PartitionKey__",
-            EncryptionType: "__EncryptionType__"
-          }
-        ],
-        ContinuationSequenceNumber: "__ContinuationSequenceNumber__",
-        MillisBehindLatest: (number) 0,
-        ChildShards: [
-          {
-            ShardId: "__ShardId__",
-            ParentShards: [
-              "__member__",
-              "__member__",
-              "__member__"
-            ],
-            HashKeyRange: {
-              StartingHashKey: "__StartingHashKey__",
-              EndingHashKey: "__EndingHashKey__"
-            }
-          },
-          {
-            ShardId: "__ShardId__",
-            ParentShards: [
-              "__member__",
-              "__member__",
-              "__member__"
-            ],
-            HashKeyRange: {
-              StartingHashKey: "__StartingHashKey__",
-              EndingHashKey: "__EndingHashKey__"
-            }
-          },
-          {
-            ShardId: "__ShardId__",
-            ParentShards: [
-              "__member__",
-              "__member__",
-              "__member__"
-            ],
-            HashKeyRange: {
-              StartingHashKey: "__StartingHashKey__",
-              EndingHashKey: "__EndingHashKey__"
-            }
-          }
-        ]
-      }
-    },
-    {
-      ResourceNotFoundException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ResourceNotFoundException",
-        message: "__message__"
-      }
-    },
-    {
-      ResourceInUseException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ResourceInUseException",
-        message: "__message__"
-      }
-    },
-    {
-      KMSDisabledException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSDisabledException",
-        message: "__message__"
-      }
-    },
-    {
-      KMSInvalidStateException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSInvalidStateException",
-        message: "__message__"
-      }
-    },
-    {
-      KMSAccessDeniedException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSAccessDeniedException",
-        message: "__message__"
-      }
-    },
-    {
-      KMSNotFoundException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSNotFoundException",
-        message: "__message__"
-      }
-    },
-    {
-      KMSOptInRequired: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSOptInRequired",
-        message: "__message__"
-      }
-    },
-    {
-      KMSThrottlingException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "KMSThrottlingException",
-        message: "__message__"
-      }
-    },
-    {
-      InternalFailureException: {
-        $fault: "server",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "InternalFailureException",
-        message: "__message__"
-      }
-    }
-  ],
-  $metadata: {
-    httpStatusCode: (number) 200,
-    requestId: "1111amzn-requ-stid-uuid-000000001111",
-    extendedRequestId: (undefined),
-    cfId: (undefined),
-    attempts: (number) 1,
-    totalRetryDelay: (number) 0
-  }
+  $fault: "client",
+  $response: (undefined),
+  $retryable: (undefined),
+  $metadata: (undefined),
+  name: "ResourceNotFoundException",
+  message: "__message__"
 }
 

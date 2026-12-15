@@ -294,7 +294,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -334,13 +335,15 @@ export type CloudHSMV2ClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of CloudHSMV2Client class. This is resolved and normalized from the {@link CloudHSMV2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudHSMV2Client class. This is resolved and normalized from the
+ *  {@link CloudHSMV2ClientConfig | constructor configuration interface}.
  */
 export interface CloudHSMV2ClientResolvedConfig extends CloudHSMV2ClientResolvedConfigType {}
 
 /**
- * <p>For more information about CloudHSM, see <a href="http://aws.amazon.com/cloudhsm/">CloudHSM</a> and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">
- *       CloudHSM User Guide</a>.</p>
+ * For more information about CloudHSM, see [CloudHSM](http://aws.amazon.com/cloudhsm/) and the [CloudHSM User
+ * Guide](https://docs.aws.amazon.com/cloudhsm/latest/userguide/).
+ *
  * @public
  */
 export class CloudHSMV2Client extends __Client<
@@ -350,7 +353,8 @@ export class CloudHSMV2Client extends __Client<
   CloudHSMV2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudHSMV2Client class. This is resolved and normalized from the {@link CloudHSMV2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudHSMV2Client class. This is resolved and normalized from the
+   * {@link CloudHSMV2ClientConfig | constructor configuration interface}.
    */
   readonly config: CloudHSMV2ClientResolvedConfig;
 

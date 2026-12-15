@@ -23,8 +23,10 @@ export interface ListHealthChecksBySourceCommandInput extends ListHealthChecksBy
 export interface ListHealthChecksBySourceCommandOutput extends ListHealthChecksBySourceResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves a list of the health checks that use a specified health check source.</p>
- *          <p>Results are paginated. If <code>IsTruncated</code> is <code>true</code>, specify the <code>NextMarker</code> value for <code>marker</code> to get more results.</p>
+ * Retrieves a list of the health checks that use a specified health check source.
+ *
+ * Results are paginated. If `IsTruncated` is `true`, specify the `NextMarker` value for `marker` to get more results.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -111,14 +113,17 @@ export interface ListHealthChecksBySourceCommandOutput extends ListHealthChecksB
  * @see {@link Route53ClientResolvedConfig | config} for Route53Client's `config` shape.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The input is not valid.</p>
+ *
+ * The input is not valid.
  *
  * @throws {@link NoSuchHealthCheckSource} (client fault)
- *  <p>No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been deleted.</p>
+ *
+ * No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been
+ * deleted.
  *
  * @throws {@link Route53ServiceException}
- * <p>Base exception class for all service exceptions from Route53 service.</p>
  *
+ * Base exception class for all service exceptions from Route53 service.
  *
  * @public
  */

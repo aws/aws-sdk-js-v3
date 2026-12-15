@@ -23,9 +23,9 @@ export interface CreateSystemTableConfigurationCommandInput extends CreateSystem
 export interface CreateSystemTableConfigurationCommandOutput extends CreateSystemTableConfigurationOutput, __MetadataBearer {}
 
 /**
- * <p>Enables system tables for the current account. System tables are enabled or disabled for
- *             the entire account: creating this configuration enables them. If a configuration
- *             already exists, use <a>UpdateSystemTableConfiguration</a> to update it.</p>
+ * Enables system tables for the current account. System tables are enabled or disabled for the entire account: creating this
+ * configuration enables them. If a configuration already exists, use UpdateSystemTableConfiguration to update it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -63,19 +63,20 @@ export interface CreateSystemTableConfigurationCommandOutput extends CreateSyste
  * @see {@link AthenaClientResolvedConfig | config} for AthenaClient's `config` shape.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Indicates a platform issue, which may be due to a transient condition or
- *             outage.</p>
+ *
+ * Indicates a platform issue, which may be due to a transient condition or outage.
  *
  * @throws {@link InvalidRequestException} (client fault)
- *  <p>Indicates that something is wrong with the input to the request. For example, a
- *             required parameter may be missing or out of range.</p>
+ *
+ * Indicates that something is wrong with the input to the request. For example, a required parameter may be missing or out of range.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>Indicates that the request was throttled.</p>
+ *
+ * Indicates that the request was throttled.
  *
  * @throws {@link AthenaServiceException}
- * <p>Base exception class for all service exceptions from Athena service.</p>
  *
+ * Base exception class for all service exceptions from Athena service.
  *
  * @public
  */

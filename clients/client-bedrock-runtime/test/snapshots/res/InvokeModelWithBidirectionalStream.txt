@@ -19,75 +19,75 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 111 [header-size] 93 [prelude-crc] 1805259452
-:event-type: internalServerException
-:message-type: event
+  [total-size] 119 [header-size] 101 [prelude-crc] 319321697
+:message-type: exception
+:exception-type: internalServerException
 :content-type: application/json
 
 [json]
 {}
 
-[message-crc] 4208551713
+[message-crc] 1072809400
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 113 [header-size] 95 [prelude-crc] 1514429043
-:event-type: modelStreamErrorException
-:message-type: event
+  [total-size] 121 [header-size] 103 [prelude-crc] 1110878508
+:message-type: exception
+:exception-type: modelStreamErrorException
 :content-type: application/json
 
 [json]
 {}
 
-[message-crc] 2768969912
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 107 [header-size] 89 [prelude-crc] 2574741605
-:event-type: validationException
-:message-type: event
-:content-type: application/json
-
-[json]
-{}
-
-[message-crc] 1508021316
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 107 [header-size] 89 [prelude-crc] 2574741605
-:event-type: throttlingException
-:message-type: event
-:content-type: application/json
-
-[json]
-{}
-
-[message-crc] 900585804
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 109 [header-size] 91 [prelude-crc] 4164543721
-:event-type: modelTimeoutException
-:message-type: event
-:content-type: application/json
-
-[json]
-{}
-
-[message-crc] 1919303831
+[message-crc] 2271677377
 ============================================================
 
 [chunk (event-stream object view)]
   [total-size] 115 [header-size] 97 [prelude-crc] 3789886648
-:event-type: serviceUnavailableException
-:message-type: event
+:message-type: exception
+:exception-type: validationException
 :content-type: application/json
 
 [json]
 {}
 
-[message-crc] 3847737427
+[message-crc] 345959625
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 115 [header-size] 97 [prelude-crc] 3789886648
+:message-type: exception
+:exception-type: throttlingException
+:content-type: application/json
+
+[json]
+{}
+
+[message-crc] 2006461424
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 117 [header-size] 99 [prelude-crc] 2158723124
+:message-type: exception
+:exception-type: modelTimeoutException
+:content-type: application/json
+
+[json]
+{}
+
+[message-crc] 1858492635
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 123 [header-size] 105 [prelude-crc] 3746486091
+:message-type: exception
+:exception-type: serviceUnavailableException
+:content-type: application/json
+
+[json]
+{}
+
+[message-crc] 2500154742
 ============================================================
 
 [chunk (b64)]
@@ -95,83 +95,14 @@ Cg==
 
 
 
---- [output object] ---
+[ExpectedCommandError]
 {
-  body: async_it[
-    {
-      chunk: {}
-    },
-    {
-      internalServerException: {
-        $fault: "server",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "InternalServerException",
-        message: "Unknown"
-      }
-    },
-    {
-      modelStreamErrorException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ModelStreamErrorException",
-        originalStatusCode: (undefined),
-        originalMessage: (undefined),
-        message: "Unknown"
-      }
-    },
-    {
-      validationException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ValidationException",
-        message: "Unknown"
-      }
-    },
-    {
-      throttlingException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ThrottlingException",
-        message: "Unknown"
-      }
-    },
-    {
-      modelTimeoutException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ModelTimeoutException",
-        message: "Unknown"
-      }
-    },
-    {
-      serviceUnavailableException: {
-        $fault: "server",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ServiceUnavailableException",
-        message: "Unknown"
-      }
-    }
-  ],
-  $metadata: {
-    httpStatusCode: (number) 200,
-    requestId: "1111amzn-requ-stid-uuid-000000001111",
-    extendedRequestId: (undefined),
-    cfId: (undefined),
-    attempts: (number) 1,
-    totalRetryDelay: (number) 0
-  }
+  $fault: "server",
+  $response: (undefined),
+  $retryable: (undefined),
+  $metadata: (undefined),
+  name: "InternalServerException",
+  message: "Unknown"
 }
 
 ======================== w/ optional fields ========================
@@ -197,9 +128,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 134 [header-size] 93 [prelude-crc] 1314830098
-:event-type: internalServerException
-:message-type: event
+  [total-size] 142 [header-size] 101 [prelude-crc] 1445741645
+:message-type: exception
+:exception-type: internalServerException
 :content-type: application/json
 
 [json]
@@ -207,13 +138,13 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 2687650811
+[message-crc] 4284136130
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 199 [header-size] 95 [prelude-crc] 3317934023
-:event-type: modelStreamErrorException
-:message-type: event
+  [total-size] 207 [header-size] 103 [prelude-crc] 3719386264
+:message-type: exception
+:exception-type: modelStreamErrorException
 :content-type: application/json
 
 [json]
@@ -223,55 +154,13 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "originalMessage": "__originalMessage__"
 }
 
-[message-crc] 4192425637
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 130 [header-size] 89 [prelude-crc] 3165902283
-:event-type: validationException
-:message-type: event
-:content-type: application/json
-
-[json]
-{
-  "message": "__message__"
-}
-
-[message-crc] 1820325195
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 130 [header-size] 89 [prelude-crc] 3165902283
-:event-type: throttlingException
-:message-type: event
-:content-type: application/json
-
-[json]
-{
-  "message": "__message__"
-}
-
-[message-crc] 277105475
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 132 [header-size] 91 [prelude-crc] 3724362055
-:event-type: modelTimeoutException
-:message-type: event
-:content-type: application/json
-
-[json]
-{
-  "message": "__message__"
-}
-
-[message-crc] 3447874713
+[message-crc] 2405264432
 ============================================================
 
 [chunk (event-stream object view)]
   [total-size] 138 [header-size] 97 [prelude-crc] 2764121748
-:event-type: serviceUnavailableException
-:message-type: event
+:message-type: exception
+:exception-type: validationException
 :content-type: application/json
 
 [json]
@@ -279,7 +168,49 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 12874618
+[message-crc] 2661892339
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 138 [header-size] 97 [prelude-crc] 2764121748
+:message-type: exception
+:exception-type: throttlingException
+:content-type: application/json
+
+[json]
+{
+  "message": "__message__"
+}
+
+[message-crc] 2417919884
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 140 [header-size] 99 [prelude-crc] 3314528792
+:message-type: exception
+:exception-type: modelTimeoutException
+:content-type: application/json
+
+[json]
+{
+  "message": "__message__"
+}
+
+[message-crc] 1304621158
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 146 [header-size] 105 [prelude-crc] 4203377381
+:message-type: exception
+:exception-type: serviceUnavailableException
+:content-type: application/json
+
+[json]
+{
+  "message": "__message__"
+}
+
+[message-crc] 3129625113
 ============================================================
 
 [chunk (b64)]
@@ -287,84 +218,13 @@ Cg==
 
 
 
---- [output object] ---
+[ExpectedCommandError]
 {
-  body: async_it[
-    {
-      chunk: {
-        bytes: (Uint8Array) bytes[1, 0, 0, 1]
-      }
-    },
-    {
-      internalServerException: {
-        $fault: "server",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "InternalServerException",
-        message: "__message__"
-      }
-    },
-    {
-      modelStreamErrorException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ModelStreamErrorException",
-        originalStatusCode: (number) 0,
-        originalMessage: "__originalMessage__",
-        message: "__message__"
-      }
-    },
-    {
-      validationException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ValidationException",
-        message: "__message__"
-      }
-    },
-    {
-      throttlingException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ThrottlingException",
-        message: "__message__"
-      }
-    },
-    {
-      modelTimeoutException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ModelTimeoutException",
-        message: "__message__"
-      }
-    },
-    {
-      serviceUnavailableException: {
-        $fault: "server",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ServiceUnavailableException",
-        message: "__message__"
-      }
-    }
-  ],
-  $metadata: {
-    httpStatusCode: (number) 200,
-    requestId: "1111amzn-requ-stid-uuid-000000001111",
-    extendedRequestId: (undefined),
-    cfId: (undefined),
-    attempts: (number) 1,
-    totalRetryDelay: (number) 0
-  }
+  $fault: "server",
+  $response: (undefined),
+  $retryable: (undefined),
+  $metadata: (undefined),
+  name: "InternalServerException",
+  message: "__message__"
 }
 

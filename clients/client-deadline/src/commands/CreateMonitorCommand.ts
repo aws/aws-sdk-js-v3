@@ -23,7 +23,9 @@ export interface CreateMonitorCommandInput extends CreateMonitorRequest {}
 export interface CreateMonitorCommandOutput extends CreateMonitorResponse, __MetadataBearer {}
 
 /**
- * <p>Creates an Amazon Web Services Deadline Cloud monitor that you can use to view your farms, queues, and fleets. After you submit a job, you can track the progress of the tasks and steps that make up the job, and then download the job's results. </p>
+ * Creates an Amazon Web Services Deadline Cloud monitor that you can use to view your farms, queues, and fleets. After you submit a job,
+ * you can track the progress of the tasks and steps that make up the job, and then download the job's results.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,7 +67,8 @@ export interface CreateMonitorCommandOutput extends CreateMonitorResponse, __Met
  *  Deadline Cloud can't process your request right now. Try again later.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  You exceeded your service quota. Service quotas, also referred to as limits, are the maximum number of service resources or operations for your Amazon Web Services account.
+ *  You exceeded your service quota. Service quotas, also referred to as limits, are the maximum number of service resources or operations
+ *  for your Amazon Web Services account.
  *
  * @throws {@link ThrottlingException} (client fault)
  *  Your request exceeded a request rate quota.
@@ -74,8 +77,8 @@ export interface CreateMonitorCommandOutput extends CreateMonitorResponse, __Met
  *  The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters.
  *
  * @throws {@link DeadlineServiceException}
- * <p>Base exception class for all service exceptions from Deadline service.</p>
  *
+ * Base exception class for all service exceptions from Deadline service.
  *
  * @public
  */

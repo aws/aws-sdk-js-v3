@@ -347,25 +347,21 @@ export class ValidationException extends __BaseException {
   /**
    * Every field that failed, not just the first.
    *
-   * <p>⚠️ **Every field, deliberately.** The convention comment carried by most internal models — *"if more
-   * than one field caused the error, pick one and elaborate in the message"* — is the reading this service
-   * does NOT take: a partner editing a form would then discover their errors one request at a time. The whole
-   * request is validated and the full set reported, so one round of fixes is one call.
+   * ⚠️ **Every field, deliberately.** The convention comment carried by most internal models — *"if more than one field caused the error,
+   * pick one and elaborate in the message"* — is the reading this service does NOT take: a partner editing a form would then discover their
+   * errors one request at a time. The whole request is validated and the full set reported, so one round of fixes is one call.
    *
-   * <p><strong>Each entry names a member of the request just sent</strong>, and only that: the value to change
-   * and send again. A template field value is `Name` `FieldValues` with the template field in `FieldId`, one
-   * entry per failing field.
+   * **Each entry names a member of the request just sent**, and only that: the value to change and send again. A template field value is
+   * `Name` `FieldValues` with the template field in `FieldId`, one entry per failing field.
    *
-   * <p><strong>When it is present.</strong> Only when the refusal points at something the partner fixes in a
-   * form, and then every such refusal carries it:
-   * - `UpdateCampaignAsset`: `FieldValues` (including a file the content scan declined, which is why a partner
-   *   handles image failures and text failures the same way, through this list), `Layout`, `SendMode` and
-   *   `ScheduledSendAt`;
-   * - `CreateCampaign` and `UpdateCampaign`: campaign settings and files;
-   * - `GetCampaignTemplate`: `Identifier`.
+   * **When it is present.** Only when the refusal points at something the partner fixes in a form, and then every such refusal carries
+   * it: - `UpdateCampaignAsset`: `FieldValues` (including a file the content scan declined, which is why a partner handles image failures
+   * and text failures the same way, through this list), `Layout`, `SendMode` and `ScheduledSendAt`; - `CreateCampaign` and
+   * `UpdateCampaign`: campaign settings and files; - `GetCampaignTemplate`: `Identifier`.
    *
-   * <p>Every other `ValidationException` carries `Message` only — tags, ARNs, social connections, exports, and
-   * `CAMPAIGN_INCOMPLETE`, whose missing settings are not members of the request it refuses.
+   * Every other `ValidationException` carries `Message` only — tags, ARNs, social connections, exports, and `CAMPAIGN_INCOMPLETE`, whose
+   * missing settings are not members of the request it refuses.
+   *
    * @public
    */
   FieldList?: ValidationExceptionField[] | undefined;

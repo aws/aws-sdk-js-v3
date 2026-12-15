@@ -387,7 +387,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -427,15 +428,17 @@ export type LexModelBuildingServiceClientResolvedConfigType = __SmithyResolvedCo
 /**
  * @public
  *
- *  The resolved configuration interface of LexModelBuildingServiceClient class. This is resolved and normalized from the {@link LexModelBuildingServiceClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LexModelBuildingServiceClient class. This is resolved and normalized from the
+ *  {@link LexModelBuildingServiceClientConfig | constructor configuration interface}.
  */
 export interface LexModelBuildingServiceClientResolvedConfig extends LexModelBuildingServiceClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Lex Build-Time Actions</fullname>
- *          <p> Amazon Lex is an AWS service for building conversational voice and text
- *       interfaces. Use these actions to create, update, and delete conversational
- *       bots for new and existing client applications. </p>
+ * Amazon Lex Build-Time Actions
+ *
+ * Amazon Lex is an AWS service for building conversational voice and text interfaces. Use these actions to create, update, and delete
+ * conversational bots for new and existing client applications.
+ *
  * @public
  */
 export class LexModelBuildingServiceClient extends __Client<
@@ -445,7 +448,8 @@ export class LexModelBuildingServiceClient extends __Client<
   LexModelBuildingServiceClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LexModelBuildingServiceClient class. This is resolved and normalized from the {@link LexModelBuildingServiceClientConfig | constructor configuration interface}.
+   * The resolved configuration of LexModelBuildingServiceClient class. This is resolved and normalized from the
+   * {@link LexModelBuildingServiceClientConfig | constructor configuration interface}.
    */
   readonly config: LexModelBuildingServiceClientResolvedConfig;
 

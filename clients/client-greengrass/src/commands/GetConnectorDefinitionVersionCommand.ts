@@ -23,7 +23,8 @@ export interface GetConnectorDefinitionVersionCommandInput extends GetConnectorD
 export interface GetConnectorDefinitionVersionCommandOutput extends GetConnectorDefinitionVersionResponse, __MetadataBearer {}
 
 /**
- * Retrieves information about a connector definition version, including the connectors that the version contains. Connectors are prebuilt modules that interact with local infrastructure, device protocols, AWS, and other cloud services.
+ * Retrieves information about a connector definition version, including the connectors that the version contains. Connectors are prebuilt
+ * modules that interact with local infrastructure, device protocols, AWS, and other cloud services.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -70,8 +71,8 @@ export interface GetConnectorDefinitionVersionCommandOutput extends GetConnector
  *  General error information.
  *
  * @throws {@link GreengrassServiceException}
- * <p>Base exception class for all service exceptions from Greengrass service.</p>
  *
+ * Base exception class for all service exceptions from Greengrass service.
  *
  * @public
  */

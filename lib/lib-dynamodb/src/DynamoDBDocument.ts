@@ -81,9 +81,9 @@ import type { DynamoDBClient } from "@aws-sdk/client-dynamodb";
  * |               null                | NULL                    |
  * |               Array               | L                       |
  * |              Object               | M                       |
- * |   Set\<Uint8Array, Blob, ...\>    | BS                      |
- * |       Set\<Number, BigInt\>       | NS                      |
- * |           Set\<String\>           | SS                      |
+ * |   Set\&lt;Uint8Array, Blob, ...\&gt;    | BS                      |
+ * |       Set\&lt;Number, BigInt\&gt;       | NS                      |
+ * |           Set\&lt;String\&gt;           | SS                      |
  * | Uint8Array, Buffer, File, Blob... | B                       |
  *
  * ### Example

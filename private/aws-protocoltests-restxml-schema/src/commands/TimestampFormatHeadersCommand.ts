@@ -62,8 +62,8 @@ export interface TimestampFormatHeadersCommandOutput extends TimestampFormatHead
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  *
  * @public
  */

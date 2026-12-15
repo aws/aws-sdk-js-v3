@@ -387,7 +387,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -427,19 +428,20 @@ export type EFSClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of EFSClient class. This is resolved and normalized from the {@link EFSClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of EFSClient class. This is resolved and normalized from the
+ *  {@link EFSClientConfig | constructor configuration interface}.
  */
 export interface EFSClientResolvedConfig extends EFSClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Elastic File System</fullname>
- *          <p>Amazon Elastic File System (Amazon EFS) provides simple, scalable file storage for
- *       use with Amazon EC2 Linux and Mac instances in the Amazon Web Services Cloud. With
- *         Amazon EFS, storage capacity is elastic, growing and shrinking automatically as you
- *       add and remove files, so that your applications have the storage they need, when they need it.
- *       For more information, see the <a href="https://docs.aws.amazon.com/efs/latest/ug/api-reference.html">Amazon Elastic File System API Reference</a> and
- *       the <a href="https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html">Amazon Elastic File System
- *         User Guide</a>.</p>
+ * Amazon Elastic File System
+ *
+ * Amazon Elastic File System (Amazon EFS) provides simple, scalable file storage for use with Amazon EC2 Linux and Mac instances in the
+ * Amazon Web Services Cloud. With Amazon EFS, storage capacity is elastic, growing and shrinking automatically as you add and remove
+ * files, so that your applications have the storage they need, when they need it. For more information, see the [Amazon Elastic File
+ * System API Reference](https://docs.aws.amazon.com/efs/latest/ug/api-reference.html) and the [Amazon Elastic File System User
+ * Guide](https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html).
+ *
  * @public
  */
 export class EFSClient extends __Client<
@@ -449,7 +451,8 @@ export class EFSClient extends __Client<
   EFSClientResolvedConfig
 > {
   /**
-   * The resolved configuration of EFSClient class. This is resolved and normalized from the {@link EFSClientConfig | constructor configuration interface}.
+   * The resolved configuration of EFSClient class. This is resolved and normalized from the
+   * {@link EFSClientConfig | constructor configuration interface}.
    */
   readonly config: EFSClientResolvedConfig;
 

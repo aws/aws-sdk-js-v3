@@ -561,7 +561,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -601,12 +602,14 @@ export type KafkaClientResolvedConfigType = __SmithyResolvedConfiguration<__Http
 /**
  * @public
  *
- *  The resolved configuration interface of KafkaClient class. This is resolved and normalized from the {@link KafkaClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KafkaClient class. This is resolved and normalized from the
+ *  {@link KafkaClientConfig | constructor configuration interface}.
  */
 export interface KafkaClientResolvedConfig extends KafkaClientResolvedConfigType {}
 
 /**
- * <p>The operations for managing an Amazon MSK cluster.</p>
+ * The operations for managing an Amazon MSK cluster.
+ *
  * @public
  */
 export class KafkaClient extends __Client<
@@ -616,7 +619,8 @@ export class KafkaClient extends __Client<
   KafkaClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KafkaClient class. This is resolved and normalized from the {@link KafkaClientConfig | constructor configuration interface}.
+   * The resolved configuration of KafkaClient class. This is resolved and normalized from the
+   * {@link KafkaClientConfig | constructor configuration interface}.
    */
   readonly config: KafkaClientResolvedConfig;
 

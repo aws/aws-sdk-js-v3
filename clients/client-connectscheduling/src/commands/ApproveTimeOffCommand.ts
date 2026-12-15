@@ -23,7 +23,27 @@ export interface ApproveTimeOffCommandInput extends ApproveTimeOffRequest {}
 export interface ApproveTimeOffCommandOutput extends ApproveTimeOffResponse, __MetadataBearer {}
 
 /**
- * <p>Approves a time off request. Evaluates agent time off balances and group time off allowances before approving. <code>RuleFailureAction</code> controls what happens when these evaluations fail. The request is rejected with <code>CONFLICTING_TIME_OFF_REQUEST</code> if it overlaps another time off request for the user that is <code>APPROVED</code> or being approved.</p> <p>The time off request is processed asynchronously, so a successful call doesn't indicate the final status. Read the resulting status with <code>GetTimeOff</code> or from the time off state-change events.</p> <p>Approving an <code>APPROVED</code> request succeeds without a change. Approving a <code>REJECTED</code> request evaluates the rules again, so it can end <code>APPROVED</code> or <code>REJECTED</code>, and repeating the call can give a different result. Check the status with <code>GetTimeOff</code> before you retry.</p> <p>Returns <code>ConflictException</code> if the request is <code>PENDING</code> or <code>CANCELLED</code>. <code>PENDING</code> means Connect Customer is still processing the request asynchronously. Wait until <code>GetTimeOff</code> returns a status other than <code>PENDING</code>, and then retry.</p> <important> <p>When the approval succeeds, Connect Customer cancels any overtime or voluntary time off activity that overlaps the approved window.</p> </important> <note> <p>Connect Customer doesn't check whether the principal that calls this operation supervises the user. The staffing group's approval settings also don't apply. IAM permissions are the only control. If you allow a principal to call this operation, that principal can send <code>RuleFailureAction</code> <code>OVERRIDE</code> and approve a request past failed rules. Grant permission for this operation only to principals that you trust to override time off rules.</p> </note>
+ * Approves a time off request. Evaluates agent time off balances and group time off allowances before approving. `RuleFailureAction`
+ * controls what happens when these evaluations fail. The request is rejected with `CONFLICTING_TIME_OFF_REQUEST` if it overlaps another
+ * time off request for the user that is `APPROVED` or being approved.
+ *
+ * The time off request is processed asynchronously, so a successful call doesn't indicate the final status. Read the resulting status
+ * with `GetTimeOff` or from the time off state-change events.
+ *
+ * Approving an `APPROVED` request succeeds without a change. Approving a `REJECTED` request evaluates the rules again, so it can end
+ * `APPROVED` or `REJECTED`, and repeating the call can give a different result. Check the status with `GetTimeOff` before you retry.
+ *
+ * Returns `ConflictException` if the request is `PENDING` or `CANCELLED`. `PENDING` means Connect Customer is still processing the
+ * request asynchronously. Wait until `GetTimeOff` returns a status other than `PENDING`, and then retry.
+ *
+ * > **Important:** When the approval succeeds, Connect Customer cancels any overtime or voluntary time off activity that overlaps the
+ * > approved window.
+ *
+ * > **Note:** Connect Customer doesn't check whether the principal that calls this operation supervises the user. The staffing group's
+ * > approval settings also don't apply. IAM permissions are the only control. If you allow a principal to call this operation, that
+ * > principal can send `RuleFailureAction` `OVERRIDE` and approve a request past failed rules. Grant permission for this operation only
+ * > to principals that you trust to override time off rules.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,26 +72,32 @@ export interface ApproveTimeOffCommandOutput extends ApproveTimeOffResponse, __M
  * @see {@link ConnectSchedulingClientResolvedConfig | config} for ConnectSchedulingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this action.</p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request could not be processed because of a conflict with the current state of the resource.</p>
+ *
+ * The request could not be processed because of a conflict with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing failed because of an error or failure with the service.</p>
+ *
+ * The request processing failed because of an error or failure with the service.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found.</p>
+ *
+ * The specified resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by an AWS service.</p>
+ *
+ * The input fails to satisfy the constraints specified by an AWS service.
  *
  * @throws {@link ConnectSchedulingServiceException}
- * <p>Base exception class for all service exceptions from ConnectScheduling service.</p>
  *
+ * Base exception class for all service exceptions from ConnectScheduling service.
  *
  * @example To approve a time off request past a failed rule
  * ```javascript

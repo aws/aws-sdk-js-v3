@@ -46,9 +46,8 @@ export interface HostWithPathOperationCommandOutput extends __MetadataBearer {}
  * @see {@link JsonProtocolClientResolvedConfig | config} for JsonProtocolClient's `config` shape.
  *
  * @throws {@link JsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from JsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from JsonProtocol service.
  */
 export class HostWithPathOperationCommand extends command<HostWithPathOperationCommandInput, HostWithPathOperationCommandOutput>(
   _ep0,

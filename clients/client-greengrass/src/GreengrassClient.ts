@@ -741,7 +741,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -781,12 +782,16 @@ export type GreengrassClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of GreengrassClient class. This is resolved and normalized from the {@link GreengrassClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of GreengrassClient class. This is resolved and normalized from the
+ *  {@link GreengrassClientConfig | constructor configuration interface}.
  */
 export interface GreengrassClientResolvedConfig extends GreengrassClientResolvedConfigType {}
 
 /**
- * AWS IoT Greengrass seamlessly extends AWS onto physical devices so they can act locally on the data they generate, while still using the cloud for management, analytics, and durable storage. AWS IoT Greengrass ensures your devices can respond quickly to local events and operate with intermittent connectivity. AWS IoT Greengrass minimizes the cost of transmitting data to the cloud by allowing you to author AWS Lambda functions that execute locally.
+ * AWS IoT Greengrass seamlessly extends AWS onto physical devices so they can act locally on the data they generate, while still using
+ * the cloud for management, analytics, and durable storage. AWS IoT Greengrass ensures your devices can respond quickly to local events
+ * and operate with intermittent connectivity. AWS IoT Greengrass minimizes the cost of transmitting data to the cloud by allowing you to
+ * author AWS Lambda functions that execute locally.
  * @public
  */
 export class GreengrassClient extends __Client<
@@ -796,7 +801,8 @@ export class GreengrassClient extends __Client<
   GreengrassClientResolvedConfig
 > {
   /**
-   * The resolved configuration of GreengrassClient class. This is resolved and normalized from the {@link GreengrassClientConfig | constructor configuration interface}.
+   * The resolved configuration of GreengrassClient class. This is resolved and normalized from the
+   * {@link GreengrassClientConfig | constructor configuration interface}.
    */
   readonly config: GreengrassClientResolvedConfig;
 

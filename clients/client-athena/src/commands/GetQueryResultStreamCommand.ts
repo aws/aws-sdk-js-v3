@@ -25,10 +25,9 @@ export interface GetQueryResultStreamCommandOutput extends Omit<GetQueryResultSt
 }
 
 /**
- * <p>Returns query results as a raw binary stream for a single query execution specified by
- *                 <code>QueryExecutionId</code>. Streams the raw result data in Apache Arrow
- *                 Inter-Process Communication (IPC) Stream format without transformation.
- *                 Use <a>StartQueryExecution</a> to run a query.</p>
+ * Returns query results as a raw binary stream for a single query execution specified by `QueryExecutionId`. Streams the raw result data
+ * in Apache Arrow Inter-Process Communication (IPC) Stream format without transformation. Use StartQueryExecution to run a query.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -64,23 +63,24 @@ export interface GetQueryResultStreamCommandOutput extends Omit<GetQueryResultSt
  * @see {@link AthenaClientResolvedConfig | config} for AthenaClient's `config` shape.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Indicates a platform issue, which may be due to a transient condition or
- *             outage.</p>
+ *
+ * Indicates a platform issue, which may be due to a transient condition or outage.
  *
  * @throws {@link InvalidRequestException} (client fault)
- *  <p>Indicates that something is wrong with the input to the request. For example, a
- *             required parameter may be missing or out of range.</p>
+ *
+ * Indicates that something is wrong with the input to the request. For example, a required parameter may be missing or out of range.
  *
  * @throws {@link RangeNotSatisfiableException} (client fault)
- *  <p>The byte range specified in the <code>Range</code> header cannot be satisfied for the
- *                 query result. Returned with HTTP status code 416.</p>
+ *
+ * The byte range specified in the `Range` header cannot be satisfied for the query result. Returned with HTTP status code 416.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>Indicates that the request was throttled.</p>
+ *
+ * Indicates that the request was throttled.
  *
  * @throws {@link AthenaServiceException}
- * <p>Base exception class for all service exceptions from Athena service.</p>
  *
+ * Base exception class for all service exceptions from Athena service.
  *
  * @public
  */

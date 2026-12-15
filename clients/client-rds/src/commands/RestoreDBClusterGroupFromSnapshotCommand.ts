@@ -26,7 +26,9 @@ export interface RestoreDBClusterGroupFromSnapshotCommandInput extends RestoreDB
 export interface RestoreDBClusterGroupFromSnapshotCommandOutput extends RestoreDBClusterGroupFromSnapshotResult, __MetadataBearer {}
 
 /**
- * <p>Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates a DB cluster for each member DB cluster in the snapshot. The restored DB clusters have no DB instances. Add DB instances to them with <code>CreateDBInstance</code>.</p>
+ * Creates a new DB cluster group from a DB cluster group snapshot. Amazon RDS creates a DB cluster for each member DB cluster in the
+ * snapshot. The restored DB clusters have no DB instances. Add DB instances to them with `CreateDBInstance`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -174,41 +176,55 @@ export interface RestoreDBClusterGroupFromSnapshotCommandOutput extends RestoreD
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterAlreadyExistsFault} (client fault)
- *  <p>The user already has a DB cluster with the given identifier.</p>
+ *
+ * The user already has a DB cluster with the given identifier.
  *
  * @throws {@link DBClusterGroupAlreadyExistsFault} (client fault)
- *  <p>The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.</p>
+ *
+ * The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services
+ * Region. Specify a different identifier.
  *
  * @throws {@link DBClusterGroupQuotaExceededFault} (client fault)
- *  <p>The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or request a quota increase.</p>
+ *
+ * The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or
+ * request a quota increase.
  *
  * @throws {@link DBClusterGroupSnapshotNotFoundFault} (client fault)
- *  <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
+ *
+ * The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.
  *
  * @throws {@link DBClusterQuotaExceededFault} (client fault)
- *  <p>The user attempted to create a new DB cluster and the user has already reached the maximum allowed DB cluster quota.</p>
+ *
+ * The user attempted to create a new DB cluster and the user has already reached the maximum allowed DB cluster quota.
  *
  * @throws {@link DBSubnetGroupNotFoundFault} (client fault)
- *  <p> <code>DBSubnetGroupName</code> doesn't refer to an existing DB subnet group.</p>
+ *
+ * `DBSubnetGroupName` doesn't refer to an existing DB subnet group.
  *
  * @throws {@link InsufficientAvailableIPsInSubnetFault} (client fault)
- *  <p>The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.</p>
+ *
+ * The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR
+ * blocks to the VPC or remove IP address that aren't required from the subnets.
  *
  * @throws {@link InvalidDBClusterGroupSnapshotStateFault} (client fault)
- *  <p>The DB cluster group snapshot isn't in a valid state.</p>
+ *
+ * The DB cluster group snapshot isn't in a valid state.
  *
  * @throws {@link InvalidSubnet} (client fault)
- *  <p>The requested subnet is invalid, or multiple subnets were requested that are not all in a common VPC.</p>
+ *
+ * The requested subnet is invalid, or multiple subnets were requested that are not all in a common VPC.
  *
  * @throws {@link InvalidVPCNetworkStateFault} (client fault)
- *  <p>The DB subnet group doesn't cover all Availability Zones after it's created because of users' change.</p>
+ *
+ * The DB subnet group doesn't cover all Availability Zones after it's created because of users' change.
  *
  * @throws {@link KMSKeyNotAccessibleFault} (client fault)
- *  <p>An error occurred accessing an Amazon Web Services KMS key.</p>
+ *
+ * An error occurred accessing an Amazon Web Services KMS key.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To restore a DB cluster group from a snapshot
  * ```javascript

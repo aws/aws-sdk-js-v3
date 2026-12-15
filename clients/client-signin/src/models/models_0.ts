@@ -123,7 +123,8 @@ export interface CreateBearerTokenRequest {
   resource: string | undefined;
 
   /**
-   * The requested token lifetime in seconds, from 300 (5 minutes) up to the maximum allowed for the service, currently 43200 (12 hours). If omitted, the token is valid for 12 hours.
+   * The requested token lifetime in seconds, from 300 (5 minutes) up to the maximum allowed for the service, currently 43200 (12 hours). If
+   * omitted, the token is valid for 12 hours.
    * @public
    */
   durationSeconds?: number | undefined;
@@ -364,7 +365,8 @@ export interface CreateOAuth2TokenWithTokenExchangeRequest {
    * The OAuth resource for which the access token is requested:
    *
    * - "grant_type=urn:ietf:params:oauth:grant-type:token-exchange": Required. Must be a service principal. Example: "glue.amazonaws.com".
-   * - "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer": Required when the assertion has no "resource" claim, otherwise must match it. Must be a URI. Example: "https://aws-mcp.us-east-1.api.aws/mcp".
+   * - "grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer": Required when the assertion has no "resource" claim, otherwise must match
+   *   it. Must be a URI. Example: "https://aws-mcp.us-east-1.api.aws/mcp".
    * @public
    */
   resource?: string | undefined;

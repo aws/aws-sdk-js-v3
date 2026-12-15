@@ -23,36 +23,30 @@ export interface DescribeVoicesCommandInput extends DescribeVoicesInput {}
 export interface DescribeVoicesCommandOutput extends DescribeVoicesOutput, __MetadataBearer {}
 
 /**
- * <p>Returns the list of voices: the voices that Amazon Polly provides and
- *       the custom voices in your account. Each voice speaks a specified language
- *       and is identified by an ID. A voice that Amazon Polly provides is either male or
- *       female, and its ID is the ASCII version of the voice name.</p>
- *          <p>When synthesizing speech (<code>SynthesizeSpeech</code>), you
- *       provide the voice ID for the voice you want from the list of voices
- *       returned by <code>DescribeVoices</code>.</p>
- *          <p>For example, your news reader application reads news in a specific
- *       language, and you want to give users the option to choose the voice. With
- *       the <code>DescribeVoices</code> operation, you can provide a list of
- *       available voices for users to choose from.</p>
- *          <p> You can optionally specify a language code to filter the available
- *       voices. For example, if you specify <code>en-US</code>, the operation
- *       returns a list of all available US English voices. </p>
- *          <p>The list includes custom voices in every status. For each voice, <code>Origin</code> indicates whether Amazon Polly
- *       provides the voice or you created it. You can use a custom voice for
- *       synthesis only when its status is <code>active</code>. A voice in
- *       <code>failed</code> status stays in the list until you delete it.</p>
- *          <p>For a custom voice, <code>DescribeVoices</code> returns
- *       <code>Origin</code>, <code>Id</code>, <code>Name</code>,
- *       <code>Status</code>, <code>LanguageCode</code>, <code>LanguageName</code>,
- *       <code>SupportedEngines</code>, and <code>CreationTime</code>. To get
- *       <code>Arn</code>, <code>StatusReason</code>,
- *       <code>VoiceCreationData</code>, and
- *       <code>CustomerManagedEncryption</code>, use <code>GetVoice</code>.</p>
- *          <p>The <code>LanguageCode</code> and <code>Engine</code> filters apply
- *       to custom voices in the same way as to voices that Amazon Polly
- *       provides.</p>
- *          <p>This operation requires permissions to perform the
- *         <code>polly:DescribeVoices</code> action.</p>
+ * Returns the list of voices: the voices that Amazon Polly provides and the custom voices in your account. Each voice speaks a specified
+ * language and is identified by an ID. A voice that Amazon Polly provides is either male or female, and its ID is the ASCII version of
+ * the voice name.
+ *
+ * When synthesizing speech (`SynthesizeSpeech`), you provide the voice ID for the voice you want from the list of voices returned by
+ * `DescribeVoices`.
+ *
+ * For example, your news reader application reads news in a specific language, and you want to give users the option to choose the voice.
+ * With the `DescribeVoices` operation, you can provide a list of available voices for users to choose from.
+ *
+ * You can optionally specify a language code to filter the available voices. For example, if you specify `en-US`, the operation returns a
+ * list of all available US English voices.
+ *
+ * The list includes custom voices in every status. For each voice, `Origin` indicates whether Amazon Polly provides the voice or you
+ * created it. You can use a custom voice for synthesis only when its status is `active`. A voice in `failed` status stays in the list
+ * until you delete it.
+ *
+ * For a custom voice, `DescribeVoices` returns `Origin`, `Id`, `Name`, `Status`, `LanguageCode`, `LanguageName`, `SupportedEngines`, and
+ * `CreationTime`. To get `Arn`, `StatusReason`, `VoiceCreationData`, and `CustomerManagedEncryption`, use `GetVoice`.
+ *
+ * The `LanguageCode` and `Engine` filters apply to custom voices in the same way as to voices that Amazon Polly provides.
+ *
+ * This operation requires permissions to perform the `polly:DescribeVoices` action.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -119,15 +113,16 @@ export interface DescribeVoicesCommandOutput extends DescribeVoicesOutput, __Met
  * @see {@link PollyClientResolvedConfig | config} for PollyClient's `config` shape.
  *
  * @throws {@link InvalidNextTokenException} (client fault)
- *  <p>The NextToken is invalid. Verify that it's spelled correctly, and
- *       then try again.</p>
+ *
+ * The NextToken is invalid. Verify that it's spelled correctly, and then try again.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>An unknown condition has caused a service failure.</p>
+ *
+ * An unknown condition has caused a service failure.
  *
  * @throws {@link PollyServiceException}
- * <p>Base exception class for all service exceptions from Polly service.</p>
  *
+ * Base exception class for all service exceptions from Polly service.
  *
  * @example To describe available voices
  * ```javascript

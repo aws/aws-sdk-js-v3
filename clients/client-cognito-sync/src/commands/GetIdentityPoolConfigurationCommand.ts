@@ -23,19 +23,24 @@ export interface GetIdentityPoolConfigurationCommandInput extends GetIdentityPoo
 export interface GetIdentityPoolConfigurationCommandOutput extends GetIdentityPoolConfigurationResponse, __MetadataBearer {}
 
 /**
- * <p>Gets the configuration settings of an identity pool.</p><p>This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by Cognito Identity.</p>
- *       <examples>
- *          <example>
- *             <name>GetIdentityPoolConfiguration</name>
- *             <description>The following examples have been edited for readability.</description>
- *             <request>
+ * Gets the configuration settings of an identity pool.
+ *
+ * This API can only be called with developer credentials. You cannot call this API with the temporary user credentials provided by
+ * Cognito Identity.
+ *
+ *       &lt;examples&gt;
+ *          &lt;example&gt;
+ *             &lt;name&gt;GetIdentityPoolConfiguration&lt;/name&gt;
+ *             &lt;description&gt;The following examples have been edited for readability.&lt;/description&gt;
+ *             &lt;request&gt;
  * POST / HTTP/1.1
  * CONTENT-TYPE: application/json
  * X-AMZN-REQUESTID: b1cfdd4b-f620-4fe4-be0f-02024a1d33da
  * X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.GetIdentityPoolConfiguration
  * HOST: cognito-sync.us-east-1.amazonaws.com
  * X-AMZ-DATE: 20141004T195722Z
- * AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;content-length;host;x-amz-date;x-amz-target, Signature=<signature>
+ * AUTHORIZATION: AWS4-HMAC-SHA256 Credential=&lt;credential&gt;, SignedHeaders=content-type;content-length;host;x-amz-date;x-amz-target,
+ * Signature=&lt;signature&gt;
  *
  * \{
  *     "Operation": "com.amazonaws.cognito.sync.model#GetIdentityPoolConfiguration",
@@ -46,8 +51,8 @@ export interface GetIdentityPoolConfigurationCommandOutput extends GetIdentityPo
  *     \}
  * \}
  *
- *             </request>
- *             <response>
+ *             &lt;/request&gt;
+ *             &lt;response&gt;
  * 1.1 200 OK
  * x-amzn-requestid: b1cfdd4b-f620-4fe4-be0f-02024a1d33da
  * date: Sat, 04 Oct 2014 19:57:22 GMT
@@ -67,9 +72,9 @@ export interface GetIdentityPoolConfigurationCommandOutput extends GetIdentityPo
  *     \},
  *     "Version": "1.0"
  * \}
- *  </response>
- *          </example>
- *       </examples>
+ *  &lt;/response&gt;
+ *          &lt;/example&gt;
+ *       &lt;/examples&gt;
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -127,8 +132,8 @@ export interface GetIdentityPoolConfigurationCommandOutput extends GetIdentityPo
  *       throttled.
  *
  * @throws {@link CognitoSyncServiceException}
- * <p>Base exception class for all service exceptions from CognitoSync service.</p>
  *
+ * Base exception class for all service exceptions from CognitoSync service.
  *
  * @public
  */

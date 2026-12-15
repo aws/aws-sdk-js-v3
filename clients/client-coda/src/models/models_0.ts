@@ -14,42 +14,52 @@ import type {
 } from "./enums";
 
 /**
- * <p>A value supplied for a capability parameter.</p>
+ * A value supplied for a capability parameter.
+ *
  * @public
  */
 export interface ParameterValue {
   /**
-   * <p>The name of the parameter, which must match one of the capability's parameter definitions.</p>
+   * The name of the parameter, which must match one of the capability's parameter definitions.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The value of the parameter, which must match the parameter's declared type.</p>
+   * The value of the parameter, which must match the parameter's declared type.
+   *
    * @public
    */
   Value: string | undefined;
 }
 
 /**
- * <p>Per-capability inputs for one capability in a delegation: parameter values and an IAM role name. On AcceptDelegation, an entry must set a member other than <code>CapabilityArn</code>. On CreateDelegation, an entry that sets no other member has no effect.</p>
+ * Per-capability inputs for one capability in a delegation: parameter values and an IAM role name. On AcceptDelegation, an entry must set
+ * a member other than `CapabilityArn`. On CreateDelegation, an entry that sets no other member has no effect.
+ *
  * @public
  */
 export interface DelegationCapabilityParameter {
   /**
-   * <p>The ARN of the capability that the entry applies to.</p>
+   * The ARN of the capability that the entry applies to.
+   *
    * @public
    */
   CapabilityArn: string | undefined;
 
   /**
-   * <p>Values for the capability's parameters, each naming one of its parameter definitions. You can set this member only on CreateDelegation, and the values cannot be changed after creation.</p>
+   * Values for the capability's parameters, each naming one of its parameter definitions. You can set this member only on CreateDelegation,
+   * and the values cannot be changed after creation.
+   *
    * @public
    */
   Parameters?: ParameterValue[] | undefined;
 
   /**
-   * <p>The name of the IAM role to provision in linked accounts for the capability. On CreateDelegation, the name replaces the capability's <code>DefaultRoleName</code>. On AcceptDelegation, it replaces the name set on CreateDelegation.</p>
+   * The name of the IAM role to provision in linked accounts for the capability. On CreateDelegation, the name replaces the capability's
+   * `DefaultRoleName`. On AcceptDelegation, it replaces the name set on CreateDelegation.
+   *
    * @public
    */
   RoleName?: string | undefined;
@@ -60,62 +70,84 @@ export interface DelegationCapabilityParameter {
  */
 export interface AcceptDelegationInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the delegation to accept.</p>
+   * The ARN of the delegation to accept.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 
   /**
-   * <p>The acknowledgments that you make when accepting the delegation. The list must contain <code>POLICY_AND_SCOPE_REVIEWED</code>; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.</p>
+   * The acknowledgments that you make when accepting the delegation. The list must contain `POLICY_AND_SCOPE_REVIEWED`; otherwise, the
+   * request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and
+   * that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated
+   * party using credentials issued under this delegation.
+   *
    * @public
    */
   Acknowledgments: DelegationAcknowledgment[] | undefined;
 
   /**
-   * <p>Per-capability inputs, keyed by capability ARN. You can set only <code>RoleName</code>, which replaces the role name set on CreateDelegation. <code>RoleName</code> is required for a capability that provisions an IAM role and has no role name set, and is not allowed for a capability that provisions no IAM role. If an entry sets <code>Parameters</code> or sets neither member, the request fails.</p>
+   * Per-capability inputs, keyed by capability ARN. You can set only `RoleName`, which replaces the role name set on CreateDelegation.
+   * `RoleName` is required for a capability that provisions an IAM role and has no role name set, and is not allowed for a capability that
+   * provisions no IAM role. If an entry sets `Parameters` or sets neither member, the request fails.
+   *
    * @public
    */
   CapabilityParameters?: DelegationCapabilityParameter[] | undefined;
 }
 
 /**
- * <p>An entire customer organization in Organizations, identified by its management account. The delegation covers every account in the organization, including the organization's management account. Accounts that join the organization later are covered, and accounts that leave it are no longer covered. IAM CODA does not create capability grants for accounts that are suspended or closed.</p>
+ * An entire customer organization in Organizations, identified by its management account. The delegation covers every account in the
+ * organization, including the organization's management account. Accounts that join the organization later are covered, and accounts that
+ * leave it are no longer covered. IAM CODA does not create capability grants for accounts that are suspended or closed.
+ *
  * @public
  */
 export interface OrganizationTarget {
   /**
-   * <p>The account ID of the organization's management account. The delegation can be accepted only from this account.</p>
+   * The account ID of the organization's management account. The delegation can be accepted only from this account.
+   *
    * @public
    */
   ManagementAccountId: string | undefined;
 }
 
 /**
- * <p>Specific organizational units (OUs) within a customer organization in Organizations. The delegation covers every account in the specified OUs and in any OUs nested beneath them. The organization's management account is not covered, even if it belongs to one of those OUs. Accounts that later move into or out of those OUs gain or lose coverage. IAM CODA does not create capability grants for accounts that are suspended or closed.</p>
+ * Specific organizational units (OUs) within a customer organization in Organizations. The delegation covers every account in the
+ * specified OUs and in any OUs nested beneath them. The organization's management account is not covered, even if it belongs to one of
+ * those OUs. Accounts that later move into or out of those OUs gain or lose coverage. IAM CODA does not create capability grants for
+ * accounts that are suspended or closed.
+ *
  * @public
  */
 export interface OrganizationalUnitsTarget {
   /**
-   * <p>The account ID of the organization's management account. The delegation can be accepted only from this account.</p>
+   * The account ID of the organization's management account. The delegation can be accepted only from this account.
+   *
    * @public
    */
   ManagementAccountId: string | undefined;
 
   /**
-   * <p>The IDs of the organizational units (OUs) that the delegation targets. Specify at least one, each only once. Every OU must belong to the organization whose management account is <code>ManagementAccountId</code>; otherwise, the delegation cannot be accepted.</p>
+   * The IDs of the organizational units (OUs) that the delegation targets. Specify at least one, each only once. Every OU must belong to
+   * the organization whose management account is `ManagementAccountId`; otherwise, the delegation cannot be accepted.
+   *
    * @public
    */
   OrganizationalUnitIds: string[] | undefined;
 }
 
 /**
- * <p>The customer target of a delegation: a single account, an entire organization in Organizations, or specific organizational units (OUs) within an organization.</p>
+ * The customer target of a delegation: a single account, an entire organization in Organizations, or specific organizational units (OUs)
+ * within an organization.
+ *
  * @public
  */
 export type DelegationTarget =
@@ -129,7 +161,8 @@ export type DelegationTarget =
  */
 export namespace DelegationTarget {
   /**
-   * <p>A single customer account.</p>
+   * A single customer account.
+   *
    * @public
    */
   export interface AccountMember {
@@ -140,7 +173,8 @@ export namespace DelegationTarget {
   }
 
   /**
-   * <p>An entire customer organization.</p>
+   * An entire customer organization.
+   *
    * @public
    */
   export interface OrganizationMember {
@@ -151,7 +185,8 @@ export namespace DelegationTarget {
   }
 
   /**
-   * <p>Specific organizational units (OUs) within a customer organization.</p>
+   * Specific organizational units (OUs) within a customer organization.
+   *
    * @public
    */
   export interface OrganizationalUnitsMember {
@@ -184,90 +219,108 @@ export namespace DelegationTarget {
 }
 
 /**
- * <p>A delegation as returned by the operations that accept, reject, or revoke it, and by the operations that accept or reject its renewal. For full detail, call GetDelegation.</p>
+ * A delegation as returned by the operations that accept, reject, or revoke it, and by the operations that accept or reject its renewal.
+ * For full detail, call GetDelegation.
+ *
  * @public
  */
 export interface DelegationTransition {
   /**
-   * <p>The ARN of the delegation.</p>
+   * The ARN of the delegation.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 
   /**
-   * <p>The ARN of the delegated package.</p>
+   * The ARN of the delegated package.
+   *
    * @public
    */
   PackageArn: string | undefined;
 
   /**
-   * <p>The account that the delegation is offered to and that accepts it: the target account, or the organization's management account for an organization or organizational unit (OU) target. An OU target does not cover this account. For the full scope, see the delegation's <code>Target</code>.</p>
+   * The account that the delegation is offered to and that accepts it: the target account, or the organization's management account for an
+   * organization or organizational unit (OU) target. An OU target does not cover this account. For the full scope, see the delegation's
+   * `Target`.
+   *
    * @public
    */
   TargetAccountId: string | undefined;
 
   /**
-   * <p>The status of the delegation.</p>
+   * The status of the delegation.
+   *
    * @public
    */
   Status: DelegationStatus | undefined;
 
   /**
-   * <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
+   * The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
+   * A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The date and time when the delegation and its grants expire.</p>
+   * The date and time when the delegation and its grants expire.
+   *
    * @public
    */
   ExpiresAt: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was accepted.</p>
+   * The date and time when the delegation was accepted.
+   *
    * @public
    */
   AcceptedAt?: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was revoked.</p>
+   * The date and time when the delegation was revoked.
+   *
    * @public
    */
   RevokedAt?: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was created.</p>
+   * The date and time when the delegation was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was last updated.</p>
+   * The date and time when the delegation was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The status of the delegation's most recent renewal. <code>Status</code> remains <code>ACCEPTED</code> throughout a renewal.</p>
+   * The status of the delegation's most recent renewal. `Status` remains `ACCEPTED` throughout a renewal.
+   *
    * @public
    */
   RenewalStatus?: RenewalStatus | undefined;
 
   /**
-   * <p>The target as the delegation was created: a single account, an entire organization, or specific organizational units (OUs).</p>
+   * The target as the delegation was created: a single account, an entire organization, or specific organizational units (OUs).
+   *
    * @public
    */
   Target: DelegationTarget | undefined;
 
   /**
-   * <p>The acknowledgments that the customer made when accepting the delegation.</p>
+   * The acknowledgments that the customer made when accepting the delegation.
+   *
    * @public
    */
   AcceptanceAcknowledgments?: DelegationAcknowledgment[] | undefined;
@@ -278,7 +331,8 @@ export interface DelegationTransition {
  */
 export interface AcceptDelegationOutput {
   /**
-   * <p>The updated delegation.</p>
+   * The updated delegation.
+   *
    * @public
    */
   Delegation: DelegationTransition | undefined;
@@ -289,13 +343,15 @@ export interface AcceptDelegationOutput {
  */
 export interface AcceptDelegationRenewalInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the delegation whose pending renewal to accept.</p>
+   * The ARN of the delegation whose pending renewal to accept.
+   *
    * @public
    */
   DelegationArn: string | undefined;
@@ -306,79 +362,93 @@ export interface AcceptDelegationRenewalInput {
  */
 export interface AcceptDelegationRenewalOutput {
   /**
-   * <p>The updated delegation.</p>
+   * The updated delegation.
+   *
    * @public
    */
   Delegation: DelegationTransition | undefined;
 }
 
 /**
- * <p>An access group. The resource policy of an access group controls which principals can call the IssueGrantContext operation of IAM CODA Access for the capability grants associated with it. To get the resource policy, call GetAccessGroupPolicy.</p>
+ * An access group. The resource policy of an access group controls which principals can call the IssueGrantContext operation of IAM CODA
+ * Access for the capability grants associated with it. To get the resource policy, call GetAccessGroupPolicy.
+ *
  * @public
  */
 export interface AccessGroupDetail {
   /**
-   * <p>The ARN of the access group.</p>
+   * The ARN of the access group.
+   *
    * @public
    */
   AccessGroupArn: string | undefined;
 
   /**
-   * <p>The name of the access group.</p>
+   * The name of the access group.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The date and time when the access group was created.</p>
+   * The date and time when the access group was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the access group was last updated.</p>
+   * The date and time when the access group was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>A description of the access group.</p>
+   * A description of the access group.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The tags attached to the access group.</p>
+   * The tags attached to the access group.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>An access group as returned by ListAccessGroups. For full detail, call GetAccessGroup.</p>
+ * An access group as returned by ListAccessGroups. For full detail, call GetAccessGroup.
+ *
  * @public
  */
 export interface AccessGroupSummary {
   /**
-   * <p>The ARN of the access group.</p>
+   * The ARN of the access group.
+   *
    * @public
    */
   AccessGroupArn: string | undefined;
 
   /**
-   * <p>The name of the access group.</p>
+   * The name of the access group.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The date and time when the access group was created.</p>
+   * The date and time when the access group was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the access group was last updated.</p>
+   * The date and time when the access group was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -389,19 +459,22 @@ export interface AccessGroupSummary {
  */
 export interface AssociateCapabilityGrantInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the access group to associate the capability grant with.</p>
+   * The ARN of the access group to associate the capability grant with.
+   *
    * @public
    */
   AccessGroupArn: string | undefined;
 
   /**
-   * <p>The ARN of the capability grant to associate.</p>
+   * The ARN of the capability grant to associate.
+   *
    * @public
    */
   CapabilityGrantArn: string | undefined;
@@ -417,139 +490,172 @@ export interface AssociateCapabilityGrantOutput {}
  */
 export interface CancelDelegationInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the delegation to cancel.</p>
+   * The ARN of the delegation to cancel.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 }
 
 /**
- * <p>A service provider's offer to provision one or more capabilities in a customer account, or in an organization or organizational units (OUs) in Organizations.</p> <p>A delegation in <code>REJECTED</code>, <code>CANCELLED</code>, <code>REQUEST_EXPIRED</code>, <code>EXPIRED</code>, or <code>REVOKED</code> status continues to appear in ListDelegations results.</p>
+ * A service provider's offer to provision one or more capabilities in a customer account, or in an organization or organizational units
+ * (OUs) in Organizations.
+ *
+ * A delegation in `REJECTED`, `CANCELLED`, `REQUEST_EXPIRED`, `EXPIRED`, or `REVOKED` status continues to appear in ListDelegations
+ * results.
+ *
  * @public
  */
 export interface DelegationDetail {
   /**
-   * <p>The ARN of the delegation.</p>
+   * The ARN of the delegation.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 
   /**
-   * <p>The ARN of the delegated package.</p>
+   * The ARN of the delegated package.
+   *
    * @public
    */
   PackageArn: string | undefined;
 
   /**
-   * <p>The account that the delegation is offered to and that accepts it: the target account, or the organization's management account for an organization or organizational unit (OU) target. An OU target does not cover this account. For the full scope, see the delegation's <code>Target</code>.</p>
+   * The account that the delegation is offered to and that accepts it: the target account, or the organization's management account for an
+   * organization or organizational unit (OU) target. An OU target does not cover this account. For the full scope, see the delegation's
+   * `Target`.
+   *
    * @public
    */
   TargetAccountId: string | undefined;
 
   /**
-   * <p>The status of the delegation.</p>
+   * The status of the delegation.
+   *
    * @public
    */
   Status: DelegationStatus | undefined;
 
   /**
-   * <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
+   * The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
+   * A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The date and time when the delegation and its grants expire.</p>
+   * The date and time when the delegation and its grants expire.
+   *
    * @public
    */
   ExpiresAt: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was accepted.</p>
+   * The date and time when the delegation was accepted.
+   *
    * @public
    */
   AcceptedAt?: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was revoked.</p>
+   * The date and time when the delegation was revoked.
+   *
    * @public
    */
   RevokedAt?: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was created.</p>
+   * The date and time when the delegation was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was last updated.</p>
+   * The date and time when the delegation was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The status of the delegation's most recent renewal. <code>Status</code> remains <code>ACCEPTED</code> throughout a renewal.</p>
+   * The status of the delegation's most recent renewal. `Status` remains `ACCEPTED` throughout a renewal.
+   *
    * @public
    */
   RenewalStatus?: RenewalStatus | undefined;
 
   /**
-   * <p>The expiration date and time that the service provider most recently proposed in a renewal. The proposal is pending only while <code>RenewalStatus</code> is <code>PENDING_RENEWAL</code>. After a rejection, this member keeps the rejected value. After an acceptance, this member is removed and <code>ExpiresAt</code> has the accepted value.</p>
+   * The expiration date and time that the service provider most recently proposed in a renewal. The proposal is pending only while
+   * `RenewalStatus` is `PENDING_RENEWAL`. After a rejection, this member keeps the rejected value. After an acceptance, this member is
+   * removed and `ExpiresAt` has the accepted value.
+   *
    * @public
    */
   ProposedExpiresAt?: Date | undefined;
 
   /**
-   * <p>The ARN of the access group that capability grants are associated with when the delegation is accepted. This member is returned only to the service provider that created the delegation.</p>
+   * The ARN of the access group that capability grants are associated with when the delegation is accepted. This member is returned only to
+   * the service provider that created the delegation.
+   *
    * @public
    */
   DefaultAccessGroupArn?: string | undefined;
 
   /**
-   * <p>The target as the delegation was created: a single account, an entire organization, or specific organizational units (OUs).</p>
+   * The target as the delegation was created: a single account, an entire organization, or specific organizational units (OUs).
+   *
    * @public
    */
   Target: DelegationTarget | undefined;
 
   /**
-   * <p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+   * A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service
+   * provider that created the delegation and cannot be changed after creation.
+   *
    * @public
    */
   TargetName?: string | undefined;
 
   /**
-   * <p>The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.</p>
+   * The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.
+   *
    * @public
    */
   Message?: string | undefined;
 
   /**
-   * <p>The tags attached to the delegation. This member is returned only to the service provider that created the delegation.</p>
+   * The tags attached to the delegation. This member is returned only to the service provider that created the delegation.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The tags applied to the IAM roles provisioned in linked accounts.</p>
+   * The tags applied to the IAM roles provisioned in linked accounts.
+   *
    * @public
    */
   RoleTags?: Record<string, string> | undefined;
 
   /**
-   * <p>The acknowledgments that the customer made when accepting the delegation.</p>
+   * The acknowledgments that the customer made when accepting the delegation.
+   *
    * @public
    */
   AcceptanceAcknowledgments?: DelegationAcknowledgment[] | undefined;
@@ -560,331 +666,392 @@ export interface DelegationDetail {
  */
 export interface CancelDelegationOutput {
   /**
-   * <p>The updated delegation.</p>
+   * The updated delegation.
+   *
    * @public
    */
   Delegation: DelegationDetail | undefined;
 }
 
 /**
- * <p>A parameter that a capability accepts when it is delegated.</p>
+ * A parameter that a capability accepts when it is delegated.
+ *
  * @public
  */
 export interface CapabilityParameterDefinition {
   /**
-   * <p>The name of the parameter.</p>
+   * The name of the parameter.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The data type of the parameter's value.</p>
+   * The data type of the parameter's value.
+   *
    * @public
    */
   Type: ParameterType | undefined;
 
   /**
-   * <p>A description of the parameter.</p>
+   * A description of the parameter.
+   *
    * @public
    */
   Description: string | undefined;
 
   /**
-   * <p>Specifies whether a value for the parameter is required.</p>
+   * Specifies whether a value for the parameter is required.
+   *
    * @public
    */
   IsRequired: boolean | undefined;
 
   /**
-   * <p>The source of the parameter's value.</p>
+   * The source of the parameter's value.
+   *
    * @public
    */
   Source: ParameterSource | undefined;
 }
 
 /**
- * <p>A permission template that a service provider can delegate to a customer's accounts. A <code>DELEGATION_AND_ACCESS</code> capability provisions an IAM role; a <code>DELEGATION_ONLY</code> capability does not. A capability cannot be changed after creation.</p>
+ * A permission template that a service provider can delegate to a customer's accounts. A `DELEGATION_AND_ACCESS` capability provisions an
+ * IAM role; a `DELEGATION_ONLY` capability does not. A capability cannot be changed after creation.
+ *
  * @public
  */
 export interface CapabilityDetail {
   /**
-   * <p>The ARN of the capability.</p>
+   * The ARN of the capability.
+   *
    * @public
    */
   CapabilityArn: string | undefined;
 
   /**
-   * <p>The type of owner of the capability.</p>
+   * The type of owner of the capability.
+   *
    * @public
    */
   OwnerType: OwnerType | undefined;
 
   /**
-   * <p>The name of the capability.</p>
+   * The name of the capability.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>A description of the capability.</p>
+   * A description of the capability.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The type of the capability.</p>
+   * The type of the capability.
+   *
    * @public
    */
   Type: CapabilityType | undefined;
 
   /**
-   * <p>The default name for the IAM role provisioned in linked accounts.</p>
+   * The default name for the IAM role provisioned in linked accounts.
+   *
    * @public
    */
   DefaultRoleName?: string | undefined;
 
   /**
-   * <p>The date and time when the capability was created.</p>
+   * The date and time when the capability was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the capability was last updated.</p>
+   * The date and time when the capability was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The ARNs of the Amazon Web Services managed policies attached to the role.</p>
+   * The ARNs of the Amazon Web Services managed policies attached to the role.
+   *
    * @public
    */
   ManagedPolicyArns?: string[] | undefined;
 
   /**
-   * <p>The inline IAM policy template of a <code>DELEGATION_AND_ACCESS</code> capability. String values can use <code>\{\{AccountId\}\}</code>, which resolves to the account that each role is created in, and <code>\{\{params.&lt;name&gt;\}\}</code>, where <code>&lt;name&gt;</code> is a parameter declared in <code>ParameterDefinitions</code>.</p>
+   * The inline IAM policy template of a `DELEGATION_AND_ACCESS` capability. String values can use `\{\{AccountId\}\}`, which resolves to
+   * the account that each role is created in, and `\{\{params.<name>\}\}`, where `<name>` is a parameter declared in
+   * `ParameterDefinitions`.
+   *
    * @public
    */
   PolicyDocument?: string | undefined;
 
   /**
-   * <p>The parameters that the capability accepts.</p>
+   * The parameters that the capability accepts.
+   *
    * @public
    */
   ParameterDefinitions?: CapabilityParameterDefinition[] | undefined;
 
   /**
-   * <p>The tags attached to the capability.</p>
+   * The tags attached to the capability.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>A capability grant for one capability of an accepted delegation in one linked account. A <code>DELEGATION_AND_ACCESS</code> grant has an IAM role in the linked account; a <code>DELEGATION_ONLY</code> grant is an entitlement with no role.</p>
+ * A capability grant for one capability of an accepted delegation in one linked account. A `DELEGATION_AND_ACCESS` grant has an IAM role
+ * in the linked account; a `DELEGATION_ONLY` grant is an entitlement with no role.
+ *
  * @public
  */
 export interface CapabilityGrantDetail {
   /**
-   * <p>The ARN of the grant.</p>
+   * The ARN of the grant.
+   *
    * @public
    */
   CapabilityGrantArn: string | undefined;
 
   /**
-   * <p>The ARN of the delegation that the grant belongs to.</p>
+   * The ARN of the delegation that the grant belongs to.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 
   /**
-   * <p>The ARN of the capability that the grant was issued against.</p>
+   * The ARN of the capability that the grant was issued against.
+   *
    * @public
    */
   CapabilityArn: string | undefined;
 
   /**
-   * <p>The ARN of the linked account that the grant is for. For a <code>DELEGATION_AND_ACCESS</code> grant, the grant's IAM role is in this account.</p>
+   * The ARN of the linked account that the grant is for. For a `DELEGATION_AND_ACCESS` grant, the grant's IAM role is in this account.
+   *
    * @public
    */
   LinkedAccountArn: string | undefined;
 
   /**
-   * <p>The type of the grant.</p>
+   * The type of the grant.
+   *
    * @public
    */
   Type: GrantType | undefined;
 
   /**
-   * <p>The status of the grant.</p>
+   * The status of the grant.
+   *
    * @public
    */
   Status: GrantStatus | undefined;
 
   /**
-   * <p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>
+   * The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration,
+   * see the delegation's `ExpiresAt`.
+   *
    * @public
    */
   ExpiresAt: Date | undefined;
 
   /**
-   * <p>The date and time when the grant was created.</p>
+   * The date and time when the grant was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the grant was last updated.</p>
+   * The date and time when the grant was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The ARN of the IAM role provisioned for the grant. This member is present only for <code>DELEGATION_AND_ACCESS</code> grants.</p>
+   * The ARN of the IAM role provisioned for the grant. This member is present only for `DELEGATION_AND_ACCESS` grants.
+   *
    * @public
    */
   RoleArn?: string | undefined;
 
   /**
-   * <p>The parameter values of the grant, as supplied on its delegation.</p>
+   * The parameter values of the grant, as supplied on its delegation.
+   *
    * @public
    */
   Parameters?: ParameterValue[] | undefined;
 
   /**
-   * <p>The tags attached to the grant.</p>
+   * The tags attached to the grant.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>A capability grant as returned by ListCapabilityGrants. For full detail, call GetCapabilityGrant.</p>
+ * A capability grant as returned by ListCapabilityGrants. For full detail, call GetCapabilityGrant.
+ *
  * @public
  */
 export interface CapabilityGrantSummary {
   /**
-   * <p>The ARN of the grant.</p>
+   * The ARN of the grant.
+   *
    * @public
    */
   CapabilityGrantArn: string | undefined;
 
   /**
-   * <p>The ARN of the delegation that the grant belongs to.</p>
+   * The ARN of the delegation that the grant belongs to.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 
   /**
-   * <p>The ARN of the capability that the grant was issued against.</p>
+   * The ARN of the capability that the grant was issued against.
+   *
    * @public
    */
   CapabilityArn: string | undefined;
 
   /**
-   * <p>The ARN of the linked account that the grant is for. For a <code>DELEGATION_AND_ACCESS</code> grant, the grant's IAM role is in this account.</p>
+   * The ARN of the linked account that the grant is for. For a `DELEGATION_AND_ACCESS` grant, the grant's IAM role is in this account.
+   *
    * @public
    */
   LinkedAccountArn: string | undefined;
 
   /**
-   * <p>The type of the grant.</p>
+   * The type of the grant.
+   *
    * @public
    */
   Type: GrantType | undefined;
 
   /**
-   * <p>The status of the grant.</p>
+   * The status of the grant.
+   *
    * @public
    */
   Status: GrantStatus | undefined;
 
   /**
-   * <p>The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration, see the delegation's <code>ExpiresAt</code>.</p>
+   * The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration,
+   * see the delegation's `ExpiresAt`.
+   *
    * @public
    */
   ExpiresAt: Date | undefined;
 
   /**
-   * <p>The date and time when the grant was created.</p>
+   * The date and time when the grant was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the grant was last updated.</p>
+   * The date and time when the grant was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 }
 
 /**
- * <p>A capability as returned by ListCapabilities. For full detail, call GetCapability.</p>
+ * A capability as returned by ListCapabilities. For full detail, call GetCapability.
+ *
  * @public
  */
 export interface CapabilitySummary {
   /**
-   * <p>The ARN of the capability.</p>
+   * The ARN of the capability.
+   *
    * @public
    */
   CapabilityArn: string | undefined;
 
   /**
-   * <p>The type of owner of the capability.</p>
+   * The type of owner of the capability.
+   *
    * @public
    */
   OwnerType: OwnerType | undefined;
 
   /**
-   * <p>The name of the capability.</p>
+   * The name of the capability.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>A description of the capability.</p>
+   * A description of the capability.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The type of the capability.</p>
+   * The type of the capability.
+   *
    * @public
    */
   Type: CapabilityType | undefined;
 
   /**
-   * <p>The default name for the IAM role provisioned in linked accounts.</p>
+   * The default name for the IAM role provisioned in linked accounts.
+   *
    * @public
    */
   DefaultRoleName?: string | undefined;
 
   /**
-   * <p>The date and time when the capability was created.</p>
+   * The date and time when the capability was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the capability was last updated.</p>
+   * The date and time when the capability was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 }
 
 /**
- * <p>A list filter condition on the type of a capability.</p>
+ * A list filter condition on the type of a capability.
+ *
  * @public
  */
 export interface CapabilityTypeFilter {
   /**
-   * <p>The comparison applied to <code>Value</code>.</p>
+   * The comparison applied to `Value`.
+   *
    * @public
    */
   Comparison: FilterComparison | undefined;
 
   /**
-   * <p>The type to compare with. If the condition has no value, the request fails.</p>
+   * The type to compare with. If the condition has no value, the request fails.
+   *
    * @public
    */
   Value?: CapabilityType | undefined;
@@ -895,25 +1062,29 @@ export interface CapabilityTypeFilter {
  */
 export interface CreateAccessGroupInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The name of the access group. Names do not have to be unique.</p>
+   * The name of the access group. Names do not have to be unique.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>A description of the access group.</p>
+   * A description of the access group.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The tags to attach to the access group.</p>
+   * The tags to attach to the access group.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -924,7 +1095,8 @@ export interface CreateAccessGroupInput {
  */
 export interface CreateAccessGroupOutput {
   /**
-   * <p>The created access group.</p>
+   * The created access group.
+   *
    * @public
    */
   AccessGroup: AccessGroupDetail | undefined;
@@ -935,55 +1107,69 @@ export interface CreateAccessGroupOutput {
  */
 export interface CreateCapabilityInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The name of the capability. Names do not have to be unique.</p>
+   * The name of the capability. Names do not have to be unique.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The type of the capability. A <code>DELEGATION_AND_ACCESS</code> capability must specify <code>ManagedPolicyArns</code>, <code>PolicyDocument</code>, or both. A <code>DELEGATION_ONLY</code> capability cannot specify <code>DefaultRoleName</code>, <code>ManagedPolicyArns</code>, or <code>PolicyDocument</code>.</p>
+   * The type of the capability. A `DELEGATION_AND_ACCESS` capability must specify `ManagedPolicyArns`, `PolicyDocument`, or both. A
+   * `DELEGATION_ONLY` capability cannot specify `DefaultRoleName`, `ManagedPolicyArns`, or `PolicyDocument`.
+   *
    * @public
    */
   Type: CapabilityType | undefined;
 
   /**
-   * <p>A description of the capability, shown to the customer in each delegation that includes the capability.</p>
+   * A description of the capability, shown to the customer in each delegation that includes the capability.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The default name for the IAM role provisioned in linked accounts.</p>
+   * The default name for the IAM role provisioned in linked accounts.
+   *
    * @public
    */
   DefaultRoleName?: string | undefined;
 
   /**
-   * <p>The ARNs of the Amazon Web Services managed policies to attach to the role. Each ARN must identify an existing Amazon Web Services managed policy.</p>
+   * The ARNs of the Amazon Web Services managed policies to attach to the role. Each ARN must identify an existing Amazon Web Services
+   * managed policy.
+   *
    * @public
    */
   ManagedPolicyArns?: string[] | undefined;
 
   /**
-   * <p>The inline IAM policy template of the capability. String values can use <code>\{\{AccountId\}\}</code>, which resolves to the account that each role is created in, and <code>\{\{params.&lt;name&gt;\}\}</code>, where <code>&lt;name&gt;</code> is a parameter declared in <code>ParameterDefinitions</code>. If the template contains any other <code>\{\{...\}\}</code> text, the request fails. With its variables resolved, the document must be a valid IAM identity-based policy of at most 10,240 characters, not counting white space.</p>
+   * The inline IAM policy template of the capability. String values can use `\{\{AccountId\}\}`, which resolves to the account that each
+   * role is created in, and `\{\{params.<name>\}\}`, where `<name>` is a parameter declared in `ParameterDefinitions`. If the template
+   * contains any other `\{\{...\}\}` text, the request fails. With its variables resolved, the document must be a valid IAM identity-based
+   * policy of at most 10,240 characters, not counting white space.
+   *
    * @public
    */
   PolicyDocument?: string | undefined;
 
   /**
-   * <p>The parameters that the capability accepts.</p>
+   * The parameters that the capability accepts.
+   *
    * @public
    */
   ParameterDefinitions?: CapabilityParameterDefinition[] | undefined;
 
   /**
-   * <p>The tags to attach to the capability.</p>
+   * The tags to attach to the capability.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -994,7 +1180,8 @@ export interface CreateCapabilityInput {
  */
 export interface CreateCapabilityOutput {
   /**
-   * <p>The created capability.</p>
+   * The created capability.
+   *
    * @public
    */
   Capability: CapabilityDetail | undefined;
@@ -1005,67 +1192,82 @@ export interface CreateCapabilityOutput {
  */
 export interface CreateDelegationInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the package to delegate. You must own the package.</p>
+   * The ARN of the package to delegate. You must own the package.
+   *
    * @public
    */
   PackageArn: string | undefined;
 
   /**
-   * <p>The ARN of the access group that capability grants are associated with when the delegation is accepted. You must own the access group.</p>
+   * The ARN of the access group that capability grants are associated with when the delegation is accepted. You must own the access group.
+   *
    * @public
    */
   DefaultAccessGroupArn: string | undefined;
 
   /**
-   * <p>The customer target: a single account, an entire organization, or specific organizational units (OUs). The target account, or the management account of the target organization, cannot be your account.</p>
+   * The customer target: a single account, an entire organization, or specific organizational units (OUs). The target account, or the
+   * management account of the target organization, cannot be your account.
+   *
    * @public
    */
   Target: DelegationTarget | undefined;
 
   /**
-   * <p>A label that you assign to the delegation's target, such as the customer's name. It cannot be changed after creation.</p>
+   * A label that you assign to the delegation's target, such as the customer's name. It cannot be changed after creation.
+   *
    * @public
    */
   TargetName?: string | undefined;
 
   /**
-   * <p>The date and time when the delegation and its grants expire. The value must be at least 8 days after the request and no later than 23:59:59 UTC on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29). Both bounds are inclusive.</p>
+   * The date and time when the delegation and its grants expire. The value must be at least 8 days after the request and no later than
+   * 23:59:59 UTC on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29). Both bounds are
+   * inclusive.
+   *
    * @public
    */
   ExpiresAt: Date | undefined;
 
   /**
-   * <p>A message delivered to the customer with the offer.</p>
+   * A message delivered to the customer with the offer.
+   *
    * @public
    */
   Message?: string | undefined;
 
   /**
-   * <p>A description of the delegation, shown to the customer.</p>
+   * A description of the delegation, shown to the customer.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Per-capability inputs for the package's capabilities, one entry per capability, keyed by capability ARN. An entry can set parameter values and a <code>RoleName</code> to use for the capability in place of its <code>DefaultRoleName</code>. An entry that sets neither has no effect.</p>
+   * Per-capability inputs for the package's capabilities, one entry per capability, keyed by capability ARN. An entry can set parameter
+   * values and a `RoleName` to use for the capability in place of its `DefaultRoleName`. An entry that sets neither has no effect.
+   *
    * @public
    */
   CapabilityParameters?: DelegationCapabilityParameter[] | undefined;
 
   /**
-   * <p>The tags to apply to the IAM roles provisioned in linked accounts. Tag keys cannot begin with <code>aws:</code> or <code>coda:</code>.</p>
+   * The tags to apply to the IAM roles provisioned in linked accounts. Tag keys cannot begin with `aws:` or `coda:`.
+   *
    * @public
    */
   RoleTags?: Record<string, string> | undefined;
 
   /**
-   * <p>The tags to attach to the delegation.</p>
+   * The tags to attach to the delegation.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -1076,7 +1278,8 @@ export interface CreateDelegationInput {
  */
 export interface CreateDelegationOutput {
   /**
-   * <p>The created delegation.</p>
+   * The created delegation.
+   *
    * @public
    */
   Delegation: DelegationDetail | undefined;
@@ -1087,25 +1290,30 @@ export interface CreateDelegationOutput {
  */
 export interface CreateDelegationRenewalInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the delegation to renew.</p>
+   * The ARN of the delegation to renew.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 
   /**
-   * <p>The proposed expiration date and time. The value must be in the future, after the delegation's current <code>ExpiresAt</code>, and no later than 23:59:59 UTC (inclusive) on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29).</p>
+   * The proposed expiration date and time. The value must be in the future, after the delegation's current `ExpiresAt`, and no later than
+   * 23:59:59 UTC (inclusive) on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29).
+   *
    * @public
    */
   ProposedExpiresAt: Date | undefined;
 
   /**
-   * <p>A message delivered to the customer with the renewal proposal.</p>
+   * A message delivered to the customer with the renewal proposal.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -1116,7 +1324,8 @@ export interface CreateDelegationRenewalInput {
  */
 export interface CreateDelegationRenewalOutput {
   /**
-   * <p>The updated delegation.</p>
+   * The updated delegation.
+   *
    * @public
    */
   Delegation: DelegationDetail | undefined;
@@ -1127,85 +1336,99 @@ export interface CreateDelegationRenewalOutput {
  */
 export interface CreatePackageInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The name of the package. Names do not have to be unique.</p>
+   * The name of the package. Names do not have to be unique.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The ARNs of the capabilities to bundle.</p>
+   * The ARNs of the capabilities to bundle.
+   *
    * @public
    */
   CapabilityArns: string[] | undefined;
 
   /**
-   * <p>A description of the package.</p>
+   * A description of the package.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The tags to attach to the package.</p>
+   * The tags to attach to the package.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>A reusable bundle of capabilities that can be delegated together. A package cannot be changed after creation.</p>
+ * A reusable bundle of capabilities that can be delegated together. A package cannot be changed after creation.
+ *
  * @public
  */
 export interface PackageDetail {
   /**
-   * <p>The ARN of the package.</p>
+   * The ARN of the package.
+   *
    * @public
    */
   PackageArn: string | undefined;
 
   /**
-   * <p>The type of owner of the package.</p>
+   * The type of owner of the package.
+   *
    * @public
    */
   OwnerType: OwnerType | undefined;
 
   /**
-   * <p>The name of the package.</p>
+   * The name of the package.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>A description of the package.</p>
+   * A description of the package.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The ARNs of the capabilities bundled in the package.</p>
+   * The ARNs of the capabilities bundled in the package.
+   *
    * @public
    */
   CapabilityArns: string[] | undefined;
 
   /**
-   * <p>The date and time when the package was created.</p>
+   * The date and time when the package was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the package was last updated.</p>
+   * The date and time when the package was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The tags attached to the package.</p>
+   * The tags attached to the package.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -1216,7 +1439,8 @@ export interface PackageDetail {
  */
 export interface CreatePackageOutput {
   /**
-   * <p>The created package.</p>
+   * The created package.
+   *
    * @public
    */
   Package: PackageDetail | undefined;
@@ -1227,13 +1451,15 @@ export interface CreatePackageOutput {
  */
 export interface DeleteAccessGroupInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the access group to delete.</p>
+   * The ARN of the access group to delete.
+   *
    * @public
    */
   AccessGroupArn: string | undefined;
@@ -1249,13 +1475,15 @@ export interface DeleteAccessGroupOutput {}
  */
 export interface DeleteCapabilityInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the capability to delete.</p>
+   * The ARN of the capability to delete.
+   *
    * @public
    */
   CapabilityArn: string | undefined;
@@ -1271,13 +1499,15 @@ export interface DeleteCapabilityOutput {}
  */
 export interface DeletePackageInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the package to delete.</p>
+   * The ARN of the package to delete.
+   *
    * @public
    */
   PackageArn: string | undefined;
@@ -1293,19 +1523,22 @@ export interface DeletePackageOutput {}
  */
 export interface DisassociateCapabilityGrantInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the access group to disassociate the capability grant from.</p>
+   * The ARN of the access group to disassociate the capability grant from.
+   *
    * @public
    */
   AccessGroupArn: string | undefined;
 
   /**
-   * <p>The ARN of the capability grant to disassociate.</p>
+   * The ARN of the capability grant to disassociate.
+   *
    * @public
    */
   CapabilityGrantArn: string | undefined;
@@ -1321,7 +1554,8 @@ export interface DisassociateCapabilityGrantOutput {}
  */
 export interface GetAccessGroupInput {
   /**
-   * <p>The ARN of the access group to return.</p>
+   * The ARN of the access group to return.
+   *
    * @public
    */
   AccessGroupArn: string | undefined;
@@ -1332,7 +1566,8 @@ export interface GetAccessGroupInput {
  */
 export interface GetAccessGroupOutput {
   /**
-   * <p>The access group.</p>
+   * The access group.
+   *
    * @public
    */
   AccessGroup: AccessGroupDetail | undefined;
@@ -1343,7 +1578,8 @@ export interface GetAccessGroupOutput {
  */
 export interface GetAccessGroupPolicyInput {
   /**
-   * <p>The ARN of the access group whose resource policy to return.</p>
+   * The ARN of the access group whose resource policy to return.
+   *
    * @public
    */
   AccessGroupArn: string | undefined;
@@ -1354,7 +1590,8 @@ export interface GetAccessGroupPolicyInput {
  */
 export interface GetAccessGroupPolicyOutput {
   /**
-   * <p>The resource policy of the access group.</p>
+   * The resource policy of the access group.
+   *
    * @public
    */
   PolicyDocument: string | undefined;
@@ -1365,7 +1602,8 @@ export interface GetAccessGroupPolicyOutput {
  */
 export interface GetCapabilityInput {
   /**
-   * <p>The ARN of the capability to return.</p>
+   * The ARN of the capability to return.
+   *
    * @public
    */
   CapabilityArn: string | undefined;
@@ -1376,7 +1614,8 @@ export interface GetCapabilityInput {
  */
 export interface GetCapabilityOutput {
   /**
-   * <p>The capability.</p>
+   * The capability.
+   *
    * @public
    */
   Capability: CapabilityDetail | undefined;
@@ -1387,7 +1626,8 @@ export interface GetCapabilityOutput {
  */
 export interface GetCapabilityGrantInput {
   /**
-   * <p>The ARN of the capability grant to return.</p>
+   * The ARN of the capability grant to return.
+   *
    * @public
    */
   CapabilityGrantArn: string | undefined;
@@ -1398,7 +1638,8 @@ export interface GetCapabilityGrantInput {
  */
 export interface GetCapabilityGrantOutput {
   /**
-   * <p>The capability grant.</p>
+   * The capability grant.
+   *
    * @public
    */
   CapabilityGrant: CapabilityGrantDetail | undefined;
@@ -1409,61 +1650,72 @@ export interface GetCapabilityGrantOutput {
  */
 export interface GetDelegationInput {
   /**
-   * <p>The ARN of the delegation to return.</p>
+   * The ARN of the delegation to return.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 }
 
 /**
- * <p>The permissions that a delegation provisions for one capability, shown to the customer before acceptance.</p>
+ * The permissions that a delegation provisions for one capability, shown to the customer before acceptance.
+ *
  * @public
  */
 export interface DelegationCapability {
   /**
-   * <p>The ARN of the capability.</p>
+   * The ARN of the capability.
+   *
    * @public
    */
   CapabilityArn: string | undefined;
 
   /**
-   * <p>The name of the capability as it was when the delegation was created.</p>
+   * The name of the capability as it was when the delegation was created.
+   *
    * @public
    */
   CapabilityName?: string | undefined;
 
   /**
-   * <p>A description of the capability, shown to the customer before acceptance.</p>
+   * A description of the capability, shown to the customer before acceptance.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The type of capability grant that the capability provisions.</p>
+   * The type of capability grant that the capability provisions.
+   *
    * @public
    */
   GrantType?: GrantType | undefined;
 
   /**
-   * <p>The name of the IAM role provisioned in each linked account for the capability. This member is present only when the capability provisions an IAM role and a role name is set.</p>
+   * The name of the IAM role provisioned in each linked account for the capability. This member is present only when the capability
+   * provisions an IAM role and a role name is set.
+   *
    * @public
    */
   RoleName?: string | undefined;
 
   /**
-   * <p>The parameter values supplied for the capability on the delegation.</p>
+   * The parameter values supplied for the capability on the delegation.
+   *
    * @public
    */
   Parameters?: ParameterValue[] | undefined;
 
   /**
-   * <p>The ARNs of the Amazon Web Services managed policies attached to the role.</p>
+   * The ARNs of the Amazon Web Services managed policies attached to the role.
+   *
    * @public
    */
   ManagedPolicyArns?: string[] | undefined;
 
   /**
-   * <p>The inline IAM policy template of the capability as it was when the delegation was created. Variables are not substituted.</p>
+   * The inline IAM policy template of the capability as it was when the delegation was created. Variables are not substituted.
+   *
    * @public
    */
   PolicyDocument?: string | undefined;
@@ -1474,13 +1726,15 @@ export interface DelegationCapability {
  */
 export interface GetDelegationOutput {
   /**
-   * <p>The delegation.</p>
+   * The delegation.
+   *
    * @public
    */
   Delegation: DelegationDetail | undefined;
 
   /**
-   * <p>The permissions that each capability of the delegation provisions, shown to the customer before acceptance.</p>
+   * The permissions that each capability of the delegation provisions, shown to the customer before acceptance.
+   *
    * @public
    */
   Capabilities?: DelegationCapability[] | undefined;
@@ -1491,43 +1745,52 @@ export interface GetDelegationOutput {
  */
 export interface GetLinkedAccountInput {
   /**
-   * <p>The ARN of the linked account to return.</p>
+   * The ARN of the linked account to return.
+   *
    * @public
    */
   LinkedAccountArn: string | undefined;
 }
 
 /**
- * <p>A customer Amazon Web Services account for which the service provider has at least one capability grant. IAM CODA creates the linked account when it first creates a grant for the account and deletes it when the service provider's last grant for the account ends. The display name and tags are set by the service provider; a linked account that is created again later starts without them.</p>
+ * A customer Amazon Web Services account for which the service provider has at least one capability grant. IAM CODA creates the linked
+ * account when it first creates a grant for the account and deletes it when the service provider's last grant for the account ends. The
+ * display name and tags are set by the service provider; a linked account that is created again later starts without them.
+ *
  * @public
  */
 export interface LinkedAccountDetail {
   /**
-   * <p>The ARN of the linked account.</p>
+   * The ARN of the linked account.
+   *
    * @public
    */
   LinkedAccountArn: string | undefined;
 
   /**
-   * <p>The display name that the service provider set for the linked account.</p>
+   * The display name that the service provider set for the linked account.
+   *
    * @public
    */
   DisplayName?: string | undefined;
 
   /**
-   * <p>The date and time when the linked account was created.</p>
+   * The date and time when the linked account was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the linked account was last updated.</p>
+   * The date and time when the linked account was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The tags attached to the linked account.</p>
+   * The tags attached to the linked account.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -1538,7 +1801,8 @@ export interface LinkedAccountDetail {
  */
 export interface GetLinkedAccountOutput {
   /**
-   * <p>The linked account.</p>
+   * The linked account.
+   *
    * @public
    */
   LinkedAccount: LinkedAccountDetail | undefined;
@@ -1549,7 +1813,8 @@ export interface GetLinkedAccountOutput {
  */
 export interface GetPackageInput {
   /**
-   * <p>The ARN of the package to return.</p>
+   * The ARN of the package to return.
+   *
    * @public
    */
   PackageArn: string | undefined;
@@ -1560,7 +1825,8 @@ export interface GetPackageInput {
  */
 export interface GetPackageOutput {
   /**
-   * <p>The package.</p>
+   * The package.
+   *
    * @public
    */
   Package: PackageDetail | undefined;
@@ -1572,54 +1838,68 @@ export interface GetPackageOutput {
 export interface GetSettingsInput {}
 
 /**
- * <p>Maps operator attributes to value expressions. IAM CODA uses the mapping to set the operator context keys of each grant context that the IssueGrantContext operation of IAM CODA Access returns: <code>aws:CodaOperator</code>, <code>aws:CodaOperatorEntity</code>, <code>aws:CodaOperatorDepartment</code>, and <code>aws:CodaOperatorTeam</code>. You can use these keys in IAM policy conditions. They are not session tags, and they are not present in sessions that a capability provider obtains through IAM CODA Capability. If <code>Operator</code> or <code>OperatorEntity</code> cannot be resolved, that operation fails with <code>ValidationException</code>. If a resolved value is longer than 256 characters or contains characters that are not allowed, it fails with <code>AccessDeniedException</code>.</p>
+ * Maps operator attributes to value expressions. IAM CODA uses the mapping to set the operator context keys of each grant context that
+ * the IssueGrantContext operation of IAM CODA Access returns: `aws:CodaOperator`, `aws:CodaOperatorEntity`, `aws:CodaOperatorDepartment`,
+ * and `aws:CodaOperatorTeam`. You can use these keys in IAM policy conditions. They are not session tags, and they are not present in
+ * sessions that a capability provider obtains through IAM CODA Capability. If `Operator` or `OperatorEntity` cannot be resolved, that
+ * operation fails with `ValidationException`. If a resolved value is longer than 256 characters or contains characters that are not
+ * allowed, it fails with `AccessDeniedException`.
+ *
  * @public
  */
 export interface SessionContextMapping {
   /**
-   * <p>The value expression for the operator entity, which sets <code>aws:CodaOperatorEntity</code>.</p>
+   * The value expression for the operator entity, which sets `aws:CodaOperatorEntity`.
+   *
    * @public
    */
   OperatorEntity: string | undefined;
 
   /**
-   * <p>The value expression for the operator department, which sets <code>aws:CodaOperatorDepartment</code>.</p>
+   * The value expression for the operator department, which sets `aws:CodaOperatorDepartment`.
+   *
    * @public
    */
   OperatorDepartment?: string | undefined;
 
   /**
-   * <p>The value expression for the operator team, which sets <code>aws:CodaOperatorTeam</code>.</p>
+   * The value expression for the operator team, which sets `aws:CodaOperatorTeam`.
+   *
    * @public
    */
   OperatorTeam?: string | undefined;
 
   /**
-   * <p>The value expression for the operator, which sets <code>aws:CodaOperator</code>.</p>
+   * The value expression for the operator, which sets `aws:CodaOperator`.
+   *
    * @public
    */
   Operator: string | undefined;
 }
 
 /**
- * <p>The settings of a service provider account.</p>
+ * The settings of a service provider account.
+ *
  * @public
  */
 export interface SettingsDetail {
   /**
-   * <p>The session context mapping of the account.</p>
+   * The session context mapping of the account.
+   *
    * @public
    */
   SessionContextMapping: SessionContextMapping | undefined;
 
   /**
-   * <p>The date and time when the settings were created.</p>
+   * The date and time when the settings were created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the settings were last updated.</p>
+   * The date and time when the settings were last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -1630,25 +1910,29 @@ export interface SettingsDetail {
  */
 export interface GetSettingsOutput {
   /**
-   * <p>The settings of the account. This member is present only when the account has settings.</p>
+   * The settings of the account. This member is present only when the account has settings.
+   *
    * @public
    */
   Settings?: SettingsDetail | undefined;
 }
 
 /**
- * <p>A list filter condition on a text attribute, such as a name, an ARN, or an account ID.</p>
+ * A list filter condition on a text attribute, such as a name, an ARN, or an account ID.
+ *
  * @public
  */
 export interface StringFilter {
   /**
-   * <p>The comparison applied to <code>Value</code>.</p>
+   * The comparison applied to `Value`.
+   *
    * @public
    */
   Comparison: FilterComparison | undefined;
 
   /**
-   * <p>The value to compare with the attribute. If the condition has no value, the request fails.</p>
+   * The value to compare with the attribute. If the condition has no value, the request fails.
+   *
    * @public
    */
   Value?: string | undefined;
@@ -1659,31 +1943,41 @@ export interface StringFilter {
  */
 export interface ListAccessGroupsInput {
   /**
-   * <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+   * The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer
+   * results, or none, when more are available.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+   * The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the
+   * request fails.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A filter that returns only access groups whose name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
+   * A filter that returns only access groups whose name contains the specified value (case-sensitive). The value can have up to 256
+   * characters. This filter accepts the `CONTAINS` comparison.
+   *
    * @public
    */
   Name?: StringFilter[] | undefined;
 
   /**
-   * <p>A filter that returns only access groups that the specified capability grant is associated with. This filter accepts the <code>EQUALS</code> comparison. To list the grants associated with an access group, call ListCapabilityGrants with <code>AccessGroupArn</code>.</p>
+   * A filter that returns only access groups that the specified capability grant is associated with. This filter accepts the `EQUALS`
+   * comparison. To list the grants associated with an access group, call ListCapabilityGrants with `AccessGroupArn`.
+   *
    * @public
    */
   CapabilityGrantArn?: StringFilter[] | undefined;
 
   /**
-   * <p>A filter that returns only access groups that have associated grants for the specified linked account. This filter accepts the <code>EQUALS</code> comparison. To list the grants associated with an access group, call ListCapabilityGrants with <code>AccessGroupArn</code>.</p>
+   * A filter that returns only access groups that have associated grants for the specified linked account. This filter accepts the `EQUALS`
+   * comparison. To list the grants associated with an access group, call ListCapabilityGrants with `AccessGroupArn`.
+   *
    * @public
    */
   LinkedAccountArn?: StringFilter[] | undefined;
@@ -1694,13 +1988,15 @@ export interface ListAccessGroupsInput {
  */
 export interface ListAccessGroupsOutput {
   /**
-   * <p>The pagination token to pass to the next request. This member is present only when more results are available.</p>
+   * The pagination token to pass to the next request. This member is present only when more results are available.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of access groups.</p>
+   * A list of access groups.
+   *
    * @public
    */
   AccessGroups: AccessGroupSummary[] | undefined;
@@ -1711,31 +2007,40 @@ export interface ListAccessGroupsOutput {
  */
 export interface ListCapabilitiesInput {
   /**
-   * <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+   * The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer
+   * results, or none, when more are available.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+   * The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the
+   * request fails.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The ownership scope to list. <code>SERVICE_PROVIDER</code> lists your capabilities, and <code>AWS_MANAGED</code> lists Amazon Web Services managed capabilities.</p>
+   * The ownership scope to list. `SERVICE_PROVIDER` lists your capabilities, and `AWS_MANAGED` lists Amazon Web Services managed
+   * capabilities.
+   *
    * @public
    */
   OwnerType: OwnerType | undefined;
 
   /**
-   * <p>A filter that returns only capabilities whose name contains the specified value (case-sensitive). The value can have up to 128 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
+   * A filter that returns only capabilities whose name contains the specified value (case-sensitive). The value can have up to 128
+   * characters. This filter accepts the `CONTAINS` comparison.
+   *
    * @public
    */
   Name?: StringFilter[] | undefined;
 
   /**
-   * <p>A filter that returns only capabilities of the specified type. This filter accepts the <code>EQUALS</code> comparison.</p>
+   * A filter that returns only capabilities of the specified type. This filter accepts the `EQUALS` comparison.
+   *
    * @public
    */
   Type?: CapabilityTypeFilter[] | undefined;
@@ -1746,49 +2051,57 @@ export interface ListCapabilitiesInput {
  */
 export interface ListCapabilitiesOutput {
   /**
-   * <p>The pagination token to pass to the next request. This member is present only when more results are available.</p>
+   * The pagination token to pass to the next request. This member is present only when more results are available.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of capabilities.</p>
+   * A list of capabilities.
+   *
    * @public
    */
   Capabilities: CapabilitySummary[] | undefined;
 }
 
 /**
- * <p>A list filter condition on the status of a capability grant.</p>
+ * A list filter condition on the status of a capability grant.
+ *
  * @public
  */
 export interface GrantStatusFilter {
   /**
-   * <p>The comparison applied to <code>Value</code>.</p>
+   * The comparison applied to `Value`.
+   *
    * @public
    */
   Comparison: FilterComparison | undefined;
 
   /**
-   * <p>The status to compare with. If the condition has no value, the request fails.</p>
+   * The status to compare with. If the condition has no value, the request fails.
+   *
    * @public
    */
   Value?: GrantStatus | undefined;
 }
 
 /**
- * <p>A list filter condition on the type of a capability grant.</p>
+ * A list filter condition on the type of a capability grant.
+ *
  * @public
  */
 export interface GrantTypeFilter {
   /**
-   * <p>The comparison applied to <code>Value</code>.</p>
+   * The comparison applied to `Value`.
+   *
    * @public
    */
   Comparison: FilterComparison | undefined;
 
   /**
-   * <p>The type to compare with. If the condition has no value, the request fails.</p>
+   * The type to compare with. If the condition has no value, the request fails.
+   *
    * @public
    */
   Value?: GrantType | undefined;
@@ -1799,49 +2112,61 @@ export interface GrantTypeFilter {
  */
 export interface ListCapabilityGrantsInput {
   /**
-   * <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+   * The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer
+   * results, or none, when more are available.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+   * The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the
+   * request fails.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A filter that returns only grants associated with the specified access group. This filter accepts the <code>EQUALS</code> comparison.</p>
+   * A filter that returns only grants associated with the specified access group. This filter accepts the `EQUALS` comparison.
+   *
    * @public
    */
   AccessGroupArn?: StringFilter[] | undefined;
 
   /**
-   * <p>A filter on the capability of the grants. If you own the grants, only grants for the specified capability are returned. If you are the delegation's target account, you must specify this filter with <code>DelegationArn</code>, the capability must be in the delegation, and the grants of all of the delegation's capabilities are returned. This filter accepts the <code>EQUALS</code> comparison.</p>
+   * A filter on the capability of the grants. If you own the grants, only grants for the specified capability are returned. If you are the
+   * delegation's target account, you must specify this filter with `DelegationArn`, the capability must be in the delegation, and the
+   * grants of all of the delegation's capabilities are returned. This filter accepts the `EQUALS` comparison.
+   *
    * @public
    */
   CapabilityArn?: StringFilter[] | undefined;
 
   /**
-   * <p>A filter that returns only grants produced by the specified delegation. This filter accepts the <code>EQUALS</code> comparison.</p>
+   * A filter that returns only grants produced by the specified delegation. This filter accepts the `EQUALS` comparison.
+   *
    * @public
    */
   DelegationArn?: StringFilter[] | undefined;
 
   /**
-   * <p>A filter that returns only grants for the specified linked account. This filter accepts the <code>EQUALS</code> comparison.</p>
+   * A filter that returns only grants for the specified linked account. This filter accepts the `EQUALS` comparison.
+   *
    * @public
    */
   LinkedAccountArn?: StringFilter[] | undefined;
 
   /**
-   * <p>A filter that returns only grants with the specified status. This filter accepts the <code>EQUALS</code> comparison.</p>
+   * A filter that returns only grants with the specified status. This filter accepts the `EQUALS` comparison.
+   *
    * @public
    */
   Status?: GrantStatusFilter[] | undefined;
 
   /**
-   * <p>A filter that returns only grants of the specified type. This filter accepts the <code>EQUALS</code> comparison.</p>
+   * A filter that returns only grants of the specified type. This filter accepts the `EQUALS` comparison.
+   *
    * @public
    */
   Type?: GrantTypeFilter[] | undefined;
@@ -1852,49 +2177,57 @@ export interface ListCapabilityGrantsInput {
  */
 export interface ListCapabilityGrantsOutput {
   /**
-   * <p>The pagination token to pass to the next request. This member is present only when more results are available.</p>
+   * The pagination token to pass to the next request. This member is present only when more results are available.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of capability grants.</p>
+   * A list of capability grants.
+   *
    * @public
    */
   CapabilityGrants: CapabilityGrantSummary[] | undefined;
 }
 
 /**
- * <p>A list filter condition on the renewal status of a delegation.</p>
+ * A list filter condition on the renewal status of a delegation.
+ *
  * @public
  */
 export interface RenewalStatusFilter {
   /**
-   * <p>The comparison applied to <code>Value</code>.</p>
+   * The comparison applied to `Value`.
+   *
    * @public
    */
   Comparison: FilterComparison | undefined;
 
   /**
-   * <p>The renewal status to compare with. If the condition has no value, the request fails.</p>
+   * The renewal status to compare with. If the condition has no value, the request fails.
+   *
    * @public
    */
   Value?: RenewalStatus | undefined;
 }
 
 /**
- * <p>A list filter condition on the status of a delegation.</p>
+ * A list filter condition on the status of a delegation.
+ *
  * @public
  */
 export interface DelegationStatusFilter {
   /**
-   * <p>The comparison applied to <code>Value</code>.</p>
+   * The comparison applied to `Value`.
+   *
    * @public
    */
   Comparison: FilterComparison | undefined;
 
   /**
-   * <p>The status to compare with. If the condition has no value, the request fails.</p>
+   * The status to compare with. If the condition has no value, the request fails.
+   *
    * @public
    */
   Value?: DelegationStatus | undefined;
@@ -1905,127 +2238,158 @@ export interface DelegationStatusFilter {
  */
 export interface ListDelegationsInput {
   /**
-   * <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+   * The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer
+   * results, or none, when more are available.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+   * The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the
+   * request fails.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The direction of the listing. <code>OUTGOING</code> lists delegations that you offered. <code>INCOMING</code> lists delegations whose <code>TargetAccountId</code> is your account; member accounts of a targeted organization do not see the delegation. If you do not specify this parameter, the default is <code>OUTGOING</code>.</p>
+   * The direction of the listing. `OUTGOING` lists delegations that you offered. `INCOMING` lists delegations whose `TargetAccountId` is
+   * your account; member accounts of a targeted organization do not see the delegation. If you do not specify this parameter, the default
+   * is `OUTGOING`.
+   *
    * @public
    */
   Direction?: DelegationDirection | undefined;
 
   /**
-   * <p>A filter that returns only delegations with the specified status. This filter accepts the <code>EQUALS</code> comparison.</p>
+   * A filter that returns only delegations with the specified status. This filter accepts the `EQUALS` comparison.
+   *
    * @public
    */
   Status?: DelegationStatusFilter[] | undefined;
 
   /**
-   * <p>A filter that returns only delegations with the specified renewal status. You can combine this filter with <code>Status</code>, which remains <code>ACCEPTED</code> throughout a renewal. This filter accepts the <code>EQUALS</code> comparison.</p>
+   * A filter that returns only delegations with the specified renewal status. You can combine this filter with `Status`, which remains
+   * `ACCEPTED` throughout a renewal. This filter accepts the `EQUALS` comparison.
+   *
    * @public
    */
   RenewalStatus?: RenewalStatusFilter[] | undefined;
 
   /**
-   * <p>A filter that returns only delegations that target the specified Amazon Web Services account. For a delegation that targets an organization or organizational units (OUs), this is the organization's management account, not a member account. If <code>Direction</code> is <code>INCOMING</code>, the request fails. This filter accepts the <code>EQUALS</code> comparison.</p>
+   * A filter that returns only delegations that target the specified Amazon Web Services account. For a delegation that targets an
+   * organization or organizational units (OUs), this is the organization's management account, not a member account. If `Direction` is
+   * `INCOMING`, the request fails. This filter accepts the `EQUALS` comparison.
+   *
    * @public
    */
   TargetAccountId?: StringFilter[] | undefined;
 }
 
 /**
- * <p>A delegation as returned by ListDelegations. For full detail, call GetDelegation.</p>
+ * A delegation as returned by ListDelegations. For full detail, call GetDelegation.
+ *
  * @public
  */
 export interface DelegationSummary {
   /**
-   * <p>The ARN of the delegation.</p>
+   * The ARN of the delegation.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 
   /**
-   * <p>The ARN of the delegated package.</p>
+   * The ARN of the delegated package.
+   *
    * @public
    */
   PackageArn: string | undefined;
 
   /**
-   * <p>The account that the delegation is offered to and that accepts it: the target account, or the organization's management account for an organization or organizational unit (OU) target. An OU target does not cover this account. For the full scope, see the delegation's <code>Target</code>.</p>
+   * The account that the delegation is offered to and that accepts it: the target account, or the organization's management account for an
+   * organization or organizational unit (OU) target. An OU target does not cover this account. For the full scope, see the delegation's
+   * `Target`.
+   *
    * @public
    */
   TargetAccountId: string | undefined;
 
   /**
-   * <p>The status of the delegation.</p>
+   * The status of the delegation.
+   *
    * @public
    */
   Status: DelegationStatus | undefined;
 
   /**
-   * <p>The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.</p>
+   * The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.</p>
+   * A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The date and time when the delegation and its grants expire.</p>
+   * The date and time when the delegation and its grants expire.
+   *
    * @public
    */
   ExpiresAt: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was accepted.</p>
+   * The date and time when the delegation was accepted.
+   *
    * @public
    */
   AcceptedAt?: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was revoked.</p>
+   * The date and time when the delegation was revoked.
+   *
    * @public
    */
   RevokedAt?: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was created.</p>
+   * The date and time when the delegation was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the delegation was last updated.</p>
+   * The date and time when the delegation was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The status of the delegation's most recent renewal. <code>Status</code> remains <code>ACCEPTED</code> throughout a renewal.</p>
+   * The status of the delegation's most recent renewal. `Status` remains `ACCEPTED` throughout a renewal.
+   *
    * @public
    */
   RenewalStatus?: RenewalStatus | undefined;
 
   /**
-   * <p>A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service provider that created the delegation and cannot be changed after creation.</p>
+   * A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service
+   * provider that created the delegation and cannot be changed after creation.
+   *
    * @public
    */
   TargetName?: string | undefined;
 
   /**
-   * <p>The tags attached to the delegation. This member is returned only to the service provider that created the delegation.</p>
+   * The tags attached to the delegation. This member is returned only to the service provider that created the delegation.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -2036,13 +2400,15 @@ export interface DelegationSummary {
  */
 export interface ListDelegationsOutput {
   /**
-   * <p>The pagination token to pass to the next request. This member is present only when more results are available.</p>
+   * The pagination token to pass to the next request. This member is present only when more results are available.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of delegations.</p>
+   * A list of delegations.
+   *
    * @public
    */
   Delegations: DelegationSummary[] | undefined;
@@ -2053,49 +2419,60 @@ export interface ListDelegationsOutput {
  */
 export interface ListLinkedAccountsInput {
   /**
-   * <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+   * The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer
+   * results, or none, when more are available.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+   * The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the
+   * request fails.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A filter that returns only linked accounts whose display name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
+   * A filter that returns only linked accounts whose display name contains the specified value (case-sensitive). The value can have up to
+   * 256 characters. This filter accepts the `CONTAINS` comparison.
+   *
    * @public
    */
   DisplayName?: StringFilter[] | undefined;
 }
 
 /**
- * <p>A linked account as returned by ListLinkedAccounts. For full detail, call GetLinkedAccount.</p>
+ * A linked account as returned by ListLinkedAccounts. For full detail, call GetLinkedAccount.
+ *
  * @public
  */
 export interface LinkedAccountSummary {
   /**
-   * <p>The ARN of the linked account.</p>
+   * The ARN of the linked account.
+   *
    * @public
    */
   LinkedAccountArn: string | undefined;
 
   /**
-   * <p>The display name that the service provider set for the linked account.</p>
+   * The display name that the service provider set for the linked account.
+   *
    * @public
    */
   DisplayName?: string | undefined;
 
   /**
-   * <p>The date and time when the linked account was created.</p>
+   * The date and time when the linked account was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the linked account was last updated.</p>
+   * The date and time when the linked account was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -2106,13 +2483,15 @@ export interface LinkedAccountSummary {
  */
 export interface ListLinkedAccountsOutput {
   /**
-   * <p>The pagination token to pass to the next request. This member is present only when more results are available.</p>
+   * The pagination token to pass to the next request. This member is present only when more results are available.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of linked accounts.</p>
+   * A list of linked accounts.
+   *
    * @public
    */
   LinkedAccounts: LinkedAccountSummary[] | undefined;
@@ -2123,67 +2502,81 @@ export interface ListLinkedAccountsOutput {
  */
 export interface ListPackagesInput {
   /**
-   * <p>The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer results, or none, when more are available.</p>
+   * The maximum number of results to return per page. If you do not specify this parameter, the default is 50. A page can contain fewer
+   * results, or none, when more are available.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the request fails.</p>
+   * The pagination token returned by a previous request. Use it with the same request parameters. If the token is expired or not valid, the
+   * request fails.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A filter that returns only packages whose name contains the specified value (case-sensitive). The value can have up to 256 characters. This filter accepts the <code>CONTAINS</code> comparison.</p>
+   * A filter that returns only packages whose name contains the specified value (case-sensitive). The value can have up to 256 characters.
+   * This filter accepts the `CONTAINS` comparison.
+   *
    * @public
    */
   Name?: StringFilter[] | undefined;
 }
 
 /**
- * <p>A package as returned by ListPackages. For full detail, call GetPackage.</p>
+ * A package as returned by ListPackages. For full detail, call GetPackage.
+ *
  * @public
  */
 export interface PackageSummary {
   /**
-   * <p>The ARN of the package.</p>
+   * The ARN of the package.
+   *
    * @public
    */
   PackageArn: string | undefined;
 
   /**
-   * <p>The type of owner of the package.</p>
+   * The type of owner of the package.
+   *
    * @public
    */
   OwnerType: OwnerType | undefined;
 
   /**
-   * <p>The name of the package.</p>
+   * The name of the package.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>A description of the package.</p>
+   * A description of the package.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The ARNs of the capabilities bundled in the package.</p>
+   * The ARNs of the capabilities bundled in the package.
+   *
    * @public
    */
   CapabilityArns: string[] | undefined;
 
   /**
-   * <p>The date and time when the package was created.</p>
+   * The date and time when the package was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the package was last updated.</p>
+   * The date and time when the package was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -2194,13 +2587,15 @@ export interface PackageSummary {
  */
 export interface ListPackagesOutput {
   /**
-   * <p>The pagination token to pass to the next request. This member is present only when more results are available.</p>
+   * The pagination token to pass to the next request. This member is present only when more results are available.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of packages.</p>
+   * A list of packages.
+   *
    * @public
    */
   Packages: PackageSummary[] | undefined;
@@ -2211,7 +2606,8 @@ export interface ListPackagesOutput {
  */
 export interface ListTagsForResourceInput {
   /**
-   * <p>The ARN of the resource whose tags to return.</p>
+   * The ARN of the resource whose tags to return.
+   *
    * @public
    */
   ResourceArn: string | undefined;
@@ -2222,7 +2618,8 @@ export interface ListTagsForResourceInput {
  */
 export interface ListTagsForResourceOutput {
   /**
-   * <p>The tags attached to the resource.</p>
+   * The tags attached to the resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -2233,19 +2630,23 @@ export interface ListTagsForResourceOutput {
  */
 export interface PutAccessGroupPolicyInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the access group whose resource policy to set.</p>
+   * The ARN of the access group whose resource policy to set.
+   *
    * @public
    */
   AccessGroupArn: string | undefined;
 
   /**
-   * <p>The resource policy to set, in JSON format. Every principal that the policy names must exist. Specify an empty string to reset the access group to its default policy.</p>
+   * The resource policy to set, in JSON format. Every principal that the policy names must exist. Specify an empty string to reset the
+   * access group to its default policy.
+   *
    * @public
    */
   PolicyDocument: string | undefined;
@@ -2261,19 +2662,22 @@ export interface PutAccessGroupPolicyOutput {}
  */
 export interface RejectDelegationInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the delegation to reject.</p>
+   * The ARN of the delegation to reject.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 
   /**
-   * <p>The reason for rejecting the delegation.</p>
+   * The reason for rejecting the delegation.
+   *
    * @public
    */
   StatusReason?: string | undefined;
@@ -2284,7 +2688,8 @@ export interface RejectDelegationInput {
  */
 export interface RejectDelegationOutput {
   /**
-   * <p>The updated delegation.</p>
+   * The updated delegation.
+   *
    * @public
    */
   Delegation: DelegationTransition | undefined;
@@ -2295,19 +2700,22 @@ export interface RejectDelegationOutput {
  */
 export interface RejectDelegationRenewalInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the delegation whose pending renewal to reject.</p>
+   * The ARN of the delegation whose pending renewal to reject.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 
   /**
-   * <p>The reason for rejecting the renewal.</p>
+   * The reason for rejecting the renewal.
+   *
    * @public
    */
   StatusReason?: string | undefined;
@@ -2318,7 +2726,8 @@ export interface RejectDelegationRenewalInput {
  */
 export interface RejectDelegationRenewalOutput {
   /**
-   * <p>The updated delegation.</p>
+   * The updated delegation.
+   *
    * @public
    */
   Delegation: DelegationTransition | undefined;
@@ -2329,19 +2738,22 @@ export interface RejectDelegationRenewalOutput {
  */
 export interface RevokeDelegationInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the delegation to revoke.</p>
+   * The ARN of the delegation to revoke.
+   *
    * @public
    */
   DelegationArn: string | undefined;
 
   /**
-   * <p>The reason for revoking the delegation.</p>
+   * The reason for revoking the delegation.
+   *
    * @public
    */
   StatusReason?: string | undefined;
@@ -2352,7 +2764,8 @@ export interface RevokeDelegationInput {
  */
 export interface RevokeDelegationOutput {
   /**
-   * <p>The updated delegation.</p>
+   * The updated delegation.
+   *
    * @public
    */
   Delegation: DelegationTransition | undefined;
@@ -2363,19 +2776,22 @@ export interface RevokeDelegationOutput {
  */
 export interface TagResourceInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the resource to tag.</p>
+   * The ARN of the resource to tag.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>The tags to add. A resource can have up to 50 tags.</p>
+   * The tags to add. A resource can have up to 50 tags.
+   *
    * @public
    */
   Tags: Record<string, string> | undefined;
@@ -2391,19 +2807,22 @@ export interface TagResourceOutput {}
  */
 export interface UntagResourceInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the resource to untag.</p>
+   * The ARN of the resource to untag.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>The keys of the tags to remove from the resource.</p>
+   * The keys of the tags to remove from the resource.
+   *
    * @public
    */
   TagKeys: string[] | undefined;
@@ -2419,25 +2838,30 @@ export interface UntagResourceOutput {}
  */
 export interface UpdateAccessGroupInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the access group to update.</p>
+   * The ARN of the access group to update.
+   *
    * @public
    */
   AccessGroupArn: string | undefined;
 
   /**
-   * <p>The new name of the access group. If you do not specify this parameter, the name does not change.</p>
+   * The new name of the access group. If you do not specify this parameter, the name does not change.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The new description of the access group. If you do not specify this parameter, the description does not change. Specify an empty string to remove the description.</p>
+   * The new description of the access group. If you do not specify this parameter, the description does not change. Specify an empty string
+   * to remove the description.
+   *
    * @public
    */
   Description?: string | undefined;
@@ -2448,7 +2872,8 @@ export interface UpdateAccessGroupInput {
  */
 export interface UpdateAccessGroupOutput {
   /**
-   * <p>The updated access group.</p>
+   * The updated access group.
+   *
    * @public
    */
   AccessGroup: AccessGroupDetail | undefined;
@@ -2459,19 +2884,23 @@ export interface UpdateAccessGroupOutput {
  */
 export interface UpdateLinkedAccountInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ARN of the linked account to update.</p>
+   * The ARN of the linked account to update.
+   *
    * @public
    */
   LinkedAccountArn: string | undefined;
 
   /**
-   * <p>The new display name of the linked account. If you do not specify this parameter, the display name does not change. Specify an empty string to remove the display name.</p>
+   * The new display name of the linked account. If you do not specify this parameter, the display name does not change. Specify an empty
+   * string to remove the display name.
+   *
    * @public
    */
   DisplayName?: string | undefined;
@@ -2482,7 +2911,8 @@ export interface UpdateLinkedAccountInput {
  */
 export interface UpdateLinkedAccountOutput {
   /**
-   * <p>The updated linked account.</p>
+   * The updated linked account.
+   *
    * @public
    */
   LinkedAccount: LinkedAccountDetail | undefined;
@@ -2493,13 +2923,15 @@ export interface UpdateLinkedAccountOutput {
  */
 export interface UpdateSettingsInput {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The new session context mapping.</p>
+   * The new session context mapping.
+   *
    * @public
    */
   SessionContextMapping: SessionContextMapping | undefined;
@@ -2510,7 +2942,8 @@ export interface UpdateSettingsInput {
  */
 export interface UpdateSettingsOutput {
   /**
-   * <p>The updated settings.</p>
+   * The updated settings.
+   *
    * @public
    */
   Settings: SettingsDetail | undefined;

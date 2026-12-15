@@ -23,7 +23,14 @@ export interface ListBusinessPlanItemsCommandInput extends ListBusinessPlanItems
 export interface ListBusinessPlanItemsCommandOutput extends ListBusinessPlanItemsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists business plan items, most recently updated first. To list the items of one plan, provide <code>PlanIdentifier</code>. If you don't, the operation lists the items of all your plans in the catalog. If the response includes <code>NextToken</code>, call the operation again with that token to get the next page.</p> <p>The filters match item fields such as <code>Type</code> and <code>Status</code>, not the fields in an item's <code>Detail</code>. Use <code>ParentItemId</code> to list an initiative's activities, <code>ContributionByItemId</code> to list the goals and key performance indicators (KPIs) that an item contributes to, and <code>ContributionToItemId</code> to list the items that contribute to a goal or KPI.</p>
+ * Lists business plan items, most recently updated first. To list the items of one plan, provide `PlanIdentifier`. If you don't, the
+ * operation lists the items of all your plans in the catalog. If the response includes `NextToken`, call the operation again with that
+ * token to get the next page.
+ *
+ * The filters match item fields such as `Type` and `Status`, not the fields in an item's `Detail`. Use `ParentItemId` to list an
+ * initiative's activities, `ContributionByItemId` to list the goals and key performance indicators (KPIs) that an item contributes to,
+ * and `ContributionToItemId` to list the items that contribute to a goal or KPI.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -76,20 +83,25 @@ export interface ListBusinessPlanItemsCommandOutput extends ListBusinessPlanItem
  * @see {@link PartnerCentralAccountClientResolvedConfig | config} for PartnerCentralAccountClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
+ *
+ * The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred while processing the request. This is typically a temporary condition and the request may be retried.</p>
+ *
+ * An internal server error occurred while processing the request. This is typically a temporary condition and the request may be retried.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled due to too many requests being sent in a short period of time. The client should implement exponential backoff and retry the request.</p>
+ *
+ * The request was throttled due to too many requests being sent in a short period of time. The client should implement exponential
+ * backoff and retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation. One or more input parameters are invalid, missing, or do not meet the required format or constraints.</p>
+ *
+ * The request failed validation. One or more input parameters are invalid, missing, or do not meet the required format or constraints.
  *
  * @throws {@link PartnerCentralAccountServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralAccount service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralAccount service.
  *
  * @example List the on-track items of a business plan
  * ```javascript

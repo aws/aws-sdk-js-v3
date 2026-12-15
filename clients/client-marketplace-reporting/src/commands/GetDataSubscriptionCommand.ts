@@ -23,7 +23,8 @@ export interface GetDataSubscriptionCommandInput extends GetDataSubscriptionInpu
 export interface GetDataSubscriptionCommandOutput extends GetDataSubscriptionOutput, __MetadataBearer {}
 
 /**
- * Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
+ * Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has
+ * progressed.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,13 +60,16 @@ export interface GetDataSubscriptionCommandOutput extends GetDataSubscriptionOut
  * @see {@link MarketplaceReportingClientResolvedConfig | config} for MarketplaceReportingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The request is malformed, or it contains an error such as an invalid parameter. Ensure the request has all required parameters.</p>
+ *
+ * The request is malformed, or it contains an error such as an invalid parameter. Ensure the request has all required parameters.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The operation failed due to a server error.</p>
+ *
+ * The operation failed due to a server error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  The requested data subscription does not exist or is not owned by the calling account.
@@ -74,11 +78,12 @@ export interface GetDataSubscriptionCommandOutput extends GetDataSubscriptionOut
  *  The request was throttled. Retry with exponential backoff.
  *
  * @throws {@link UnauthorizedException} (client fault)
- *  <p>You do not have permission to perform this action.</p>
+ *
+ * You do not have permission to perform this action.
  *
  * @throws {@link MarketplaceReportingServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceReporting service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceReporting service.
  *
  * @example Getting a data subscription
  * ```javascript

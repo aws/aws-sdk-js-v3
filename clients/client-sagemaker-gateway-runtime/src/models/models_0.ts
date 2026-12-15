@@ -9,7 +9,7 @@ export interface InvokeGlobalInferenceGatewayInput {
   /**
    * The ID of the Global Inference Gateway to invoke. IAM policies refer to the
    * gateway by its ARN,
-   * `arn:<partition>:sagemaker:<region>:<account>:global-inference-gateway/<id>`.
+   * `arn:&lt;partition&gt;:sagemaker:&lt;region&gt;:&lt;account&gt;:global-inference-gateway/&lt;id&gt;`.
    * @public
    */
   GatewayId: string | undefined;

@@ -26,13 +26,12 @@ export interface PutWorkloadIdentityProviderResourcePolicyCommandInput extends P
 export interface PutWorkloadIdentityProviderResourcePolicyCommandOutput extends PutWorkloadIdentityProviderResourcePolicyResponse, __MetadataBearer {}
 
 /**
- * <p>Attaches a resource policy to a workload identity provider, or replaces the one
- *             attached. A provider carries at most one resource policy, and the policy is a property
- *             of the provider rather than a resource of its own.</p>
- *          <p>A member account binding to an organization-scoped provider needs a matching
- *             <code>Allow</code> here for <code>iam:AssociateWorkloadIdentityTemplate</code> or
- *             <code>iam:DisassociateWorkloadIdentityTemplate</code>, in addition to its own identity
- *             policy.</p>
+ * Attaches a resource policy to a workload identity provider, or replaces the one attached. A provider carries at most one resource
+ * policy, and the policy is a property of the provider rather than a resource of its own.
+ *
+ * A member account binding to an organization-scoped provider needs a matching `Allow` here for `iam:AssociateWorkloadIdentityTemplate`
+ * or `iam:DisassociateWorkloadIdentityTemplate`, in addition to its own identity policy.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -58,32 +57,34 @@ export interface PutWorkloadIdentityProviderResourcePolicyCommandOutput extends 
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link ConcurrentModificationException} (client fault)
- *  <p>The request was rejected because multiple requests to change this object were submitted
- *       simultaneously. Wait a few minutes and submit your request again.</p>
+ *
+ * The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit
+ * your request again.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The request was rejected because it attempted to create resources beyond the current
- *       Amazon Web Services account limits. The error message describes the limit exceeded.</p>
+ *
+ * The request was rejected because it attempted to create resources beyond the current Amazon Web Services account limits. The error
+ * message describes the limit exceeded.
  *
  * @throws {@link MalformedPolicyDocumentException} (client fault)
- *  <p>The request was rejected because the policy document was malformed. The error message
- *       describes the specific error.</p>
+ *
+ * The request was rejected because the policy document was malformed. The error message describes the specific error.
  *
  * @throws {@link NoSuchEntityException} (client fault)
- *  <p>The request was rejected because it referenced a resource entity that does not exist. The
- *       error message describes the resource.</p>
+ *
+ * The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

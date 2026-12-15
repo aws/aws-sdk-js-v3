@@ -23,14 +23,13 @@ export interface GetMetricDataQueryDefinitionCommandInput extends GetMetricDataQ
 export interface GetMetricDataQueryDefinitionCommandOutput extends GetMetricDataQueryDefinitionOutput, __MetadataBearer {}
 
 /**
- * <p>Returns a metric data query definition, including its expression.</p>
- *          <p>
- *             <b>Permissions</b>
- *          </p>
- *          <p>To get a definition, you need the
- *                 <code>cloudwatch:GetMetricDataQueryDefinition</code> permission on the metric data
- *             query definition resource. You can use the <code>aws:ResourceTag/$\{TagKey\}</code>
- *             condition key to control access based on the tags of the definition.</p>
+ * Returns a metric data query definition, including its expression.
+ *
+ * **Permissions**
+ *
+ * To get a definition, you need the `cloudwatch:GetMetricDataQueryDefinition` permission on the metric data query definition resource.
+ * You can use the `aws:ResourceTag/$\{TagKey\}` condition key to control access based on the tags of the definition.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -63,11 +62,12 @@ export interface GetMetricDataQueryDefinitionCommandOutput extends GetMetricData
  * @see {@link CloudWatchClientResolvedConfig | config} for CloudWatchClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The named resource does not exist.</p>
+ *
+ * The named resource does not exist.
  *
  * @throws {@link CloudWatchServiceException}
- * <p>Base exception class for all service exceptions from CloudWatch service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatch service.
  *
  * @public
  */

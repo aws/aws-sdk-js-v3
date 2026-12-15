@@ -26,11 +26,10 @@ export interface GetUserPoolSessionConfigurationCommandInput extends GetUserPool
 export interface GetUserPoolSessionConfigurationCommandOutput extends GetUserPoolSessionConfigurationResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves the session tracking configuration for a user pool, including whether session
- *             tracking is enabled and the pool-wide maximum number of active token sessions for
- *             each user. If you have never called <code>SetUserPoolSessionConfiguration</code> for the
- *             user pool, this operation returns the default values: <code>UserSessionTracking</code> as
- *             <code>DISABLED</code> and a <code>MaxPerUser</code> value of <code>20</code>.</p>
+ * Retrieves the session tracking configuration for a user pool, including whether session tracking is enabled and the pool-wide maximum
+ * number of active token sessions for each user. If you have never called `SetUserPoolSessionConfiguration` for the user pool, this
+ * operation returns the default values: `UserSessionTracking` as `DISABLED` and a `MaxPerUser` value of `20`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,29 +60,33 @@ export interface GetUserPoolSessionConfigurationCommandOutput extends GetUserPoo
  * @see {@link CognitoIdentityProviderClientResolvedConfig | config} for CognitoIdentityProviderClient's `config` shape.
  *
  * @throws {@link InternalErrorException} (server fault)
- *  <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+ *
+ * This exception is thrown when Amazon Cognito encounters an internal error.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>This exception is thrown when the Amazon Cognito service encounters an invalid
- *             parameter.</p>
+ *
+ * This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
  *
  * @throws {@link NotAuthorizedException} (client fault)
- *  <p>This exception is thrown when a user isn't authorized.</p>
+ *
+ * This exception is thrown when a user isn't authorized.
  *
  * @throws {@link OperationNotEnabledException} (client fault)
- *  <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+ *
+ * This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can
+ * occur when attempting to perform operations that are not supported in secondary replica regions.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>This exception is thrown when the Amazon Cognito service can't find the requested
- *             resource.</p>
+ *
+ * This exception is thrown when the Amazon Cognito service can't find the requested resource.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>This exception is thrown when the user has made too many requests for a given
- *             operation.</p>
+ *
+ * This exception is thrown when the user has made too many requests for a given operation.
  *
  * @throws {@link CognitoIdentityProviderServiceException}
- * <p>Base exception class for all service exceptions from CognitoIdentityProvider service.</p>
  *
+ * Base exception class for all service exceptions from CognitoIdentityProvider service.
  *
  * @example Example get the session configuration of a user pool
  * ```javascript

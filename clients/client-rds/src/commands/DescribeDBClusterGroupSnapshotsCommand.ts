@@ -26,7 +26,8 @@ export interface DescribeDBClusterGroupSnapshotsCommandInput extends DescribeDBC
 export interface DescribeDBClusterGroupSnapshotsCommandOutput extends DescribeDBClusterGroupSnapshotsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns information about DB cluster group snapshots.</p>
+ * Returns information about DB cluster group snapshots.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -96,11 +97,12 @@ export interface DescribeDBClusterGroupSnapshotsCommandOutput extends DescribeDB
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupSnapshotNotFoundFault} (client fault)
- *  <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
+ *
+ * The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To describe the manual snapshots of a DB cluster group
  * ```javascript

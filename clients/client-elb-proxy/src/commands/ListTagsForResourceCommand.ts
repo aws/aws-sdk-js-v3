@@ -64,8 +64,8 @@ export interface ListTagsForResourceCommandOutput extends ListTagsForResourceOut
  *  An unexpected error occurred while processing the request.
  *
  * @throws {@link ELBProxyServiceException}
- * <p>Base exception class for all service exceptions from ELBProxy service.</p>
  *
+ * Base exception class for all service exceptions from ELBProxy service.
  *
  * @example To list the tags for a proxy
  * ```javascript

@@ -54,16 +54,16 @@ export interface InvokeGlobalInferenceGatewayWithResponseStreamCommandOutput ext
  *   itself: validation, authorization, throttling, routing (the gateway or
  *   model was not found, or no capacity is available), a gateway limit or time
  *   limit, or failing to reach the inference gateway
- *   (`Global Inference Gateway: could not reach the inference gateway: <reason>`,
+ *   (`Global Inference Gateway: could not reach the inference gateway: &lt;reason&gt;`,
  *   or `Global Inference Gateway: timed out waiting for the inference gateway`).
  *   This includes the 400 for an invalid request and the 413 for a request
  *   body that is too large.
  * * `inference gateway: ` -- the inference gateway serving the model returned
  *   an error status. The message gives that status code and up to 256 bytes of
- *   its error message, for example `inference gateway: 503 <message>`.
- * * `inference gateway (<component>): ` -- the same, when the inference
+ *   its error message, for example `inference gateway: 503 &lt;message&gt;`.
+ * * `inference gateway (&lt;component&gt;): ` -- the same, when the inference
  *   gateway reports which of its components produced the error, for example
- *   `inference gateway (model server): 502 <message>`. The component is one of:
+ *   `inference gateway (model server): 502 &lt;message&gt;`. The component is one of:
  *   * `config` -- the inference gateway's configuration and proxy layer.
  *   * `scheduler` -- the inference gateway's request scheduler.
  *   * `model selector` -- the inference gateway's model selector.
@@ -144,7 +144,7 @@ export interface InvokeGlobalInferenceGatewayWithResponseStreamCommandOutput ext
  *  502 -- The gateway could not get a usable response from the inference
  * gateway. The `Message` prefix says why:
  *
- * * `Global Inference Gateway: could not reach the inference gateway: <reason>`
+ * * `Global Inference Gateway: could not reach the inference gateway: &lt;reason&gt;`
  *   -- the request could not be sent, or the connection closed before a
  *   response arrived (for example, the connection failed, or the inference
  *   gateway closed it after reading the request).
@@ -156,7 +156,7 @@ export interface InvokeGlobalInferenceGatewayWithResponseStreamCommandOutput ext
  *   response before it was complete, for example because it exceeded the
  *   10 MiB limit of the buffered operation, the request exceeded its maximum
  *   duration, or the inference gateway was taken out of service.
- * * `inference gateway: <status> <message>` -- the inference gateway serving
+ * * `inference gateway: &lt;status&gt; &lt;message&gt;` -- the inference gateway serving
  *   the model returned a 502, 500, 503 or another 5xx error. Its status code
  *   is in the message (the response status is 502), and up to 256 bytes of its
  *   error message are quoted.
@@ -164,7 +164,7 @@ export interface InvokeGlobalInferenceGatewayWithResponseStreamCommandOutput ext
  *   gateway's connection failed while it was sending the response.
  *
  * The inference gateway names a component in the prefix when it reports one:
- * `inference gateway (<component>): `, where the component is `config` (the
+ * `inference gateway (&lt;component&gt;): `, where the component is `config` (the
  * inference gateway's configuration and proxy layer), `scheduler` (its request
  * scheduler), `model selector` (its model selector) or `model server` (the
  * model server).
@@ -180,14 +180,14 @@ export interface InvokeGlobalInferenceGatewayWithResponseStreamCommandOutput ext
  *
  * * `Global Inference Gateway: timed out waiting for the inference gateway`
  *   -- the gateway's limit on the wait for the first part of the response.
- * * `inference gateway: <status> <message>` -- the inference gateway serving
+ * * `inference gateway: &lt;status&gt; &lt;message&gt;` -- the inference gateway serving
  *   the model returned a 504, or a 408 because it timed out waiting for the
  *   request to arrive. Its status code is
  *   in the message (the response status is 504), and up to 256 bytes of its
  *   error message are quoted.
  *
  * The inference gateway names a component in the prefix when it reports one:
- * `inference gateway (<component>): `, where the component is `config` (the
+ * `inference gateway (&lt;component&gt;): `, where the component is `config` (the
  * inference gateway's configuration and proxy layer), `scheduler` (its request
  * scheduler), `model selector` (its model selector) or `model server` (the
  * model server).
@@ -241,8 +241,8 @@ export interface InvokeGlobalInferenceGatewayWithResponseStreamCommandOutput ext
  * bytes of its error message are quoted.
  *
  * @throws {@link SageMakerGatewayRuntimeServiceException}
- * <p>Base exception class for all service exceptions from SageMakerGatewayRuntime service.</p>
  *
+ * Base exception class for all service exceptions from SageMakerGatewayRuntime service.
  *
  * @public
  */

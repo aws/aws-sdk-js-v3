@@ -504,7 +504,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -544,12 +545,21 @@ export type OpenSearchServerlessClientResolvedConfigType = __SmithyResolvedConfi
 /**
  * @public
  *
- *  The resolved configuration interface of OpenSearchServerlessClient class. This is resolved and normalized from the {@link OpenSearchServerlessClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of OpenSearchServerlessClient class. This is resolved and normalized from the
+ *  {@link OpenSearchServerlessClientConfig | constructor configuration interface}.
  */
 export interface OpenSearchServerlessClientResolvedConfig extends OpenSearchServerlessClientResolvedConfigType {}
 
 /**
- * <p>Use the Amazon OpenSearch Serverless API to create, configure, and manage OpenSearch Serverless collections and security policies.</p> <p>OpenSearch Serverless is an on-demand, pre-provisioned serverless configuration for Amazon OpenSearch Service. OpenSearch Serverless removes the operational complexities of provisioning, configuring, and tuning your OpenSearch clusters. It enables you to easily search and analyze petabytes of data without having to worry about the underlying infrastructure and data management.</p> <p>To learn more about OpenSearch Serverless, see <a href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-overview.html">What is Amazon OpenSearch Serverless?</a> </p>
+ * Use the Amazon OpenSearch Serverless API to create, configure, and manage OpenSearch Serverless collections and security policies.
+ *
+ * OpenSearch Serverless is an on-demand, pre-provisioned serverless configuration for Amazon OpenSearch Service. OpenSearch Serverless
+ * removes the operational complexities of provisioning, configuring, and tuning your OpenSearch clusters. It enables you to easily search
+ * and analyze petabytes of data without having to worry about the underlying infrastructure and data management.
+ *
+ * To learn more about OpenSearch Serverless, see [What is Amazon OpenSearch
+ * Serverless?](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-overview.html)
+ *
  * @public
  */
 export class OpenSearchServerlessClient extends __Client<
@@ -559,7 +569,8 @@ export class OpenSearchServerlessClient extends __Client<
   OpenSearchServerlessClientResolvedConfig
 > {
   /**
-   * The resolved configuration of OpenSearchServerlessClient class. This is resolved and normalized from the {@link OpenSearchServerlessClientConfig | constructor configuration interface}.
+   * The resolved configuration of OpenSearchServerlessClient class. This is resolved and normalized from the
+   * {@link OpenSearchServerlessClientConfig | constructor configuration interface}.
    */
   readonly config: OpenSearchServerlessClientResolvedConfig;
 

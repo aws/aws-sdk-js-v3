@@ -636,7 +636,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -676,21 +677,23 @@ export type ElastiCacheClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of ElastiCacheClient class. This is resolved and normalized from the {@link ElastiCacheClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ElastiCacheClient class. This is resolved and normalized from the
+ *  {@link ElastiCacheClientConfig | constructor configuration interface}.
  */
 export interface ElastiCacheClientResolvedConfig extends ElastiCacheClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon ElastiCache</fullname>
- *          <p>Amazon ElastiCache is a web service that makes it easier to set up, operate, and scale
- *             a distributed cache in the cloud.</p>
- *          <p>With ElastiCache, customers get all of the benefits of a high-performance, in-memory
- *             cache with less of the administrative burden involved in launching and managing a
- *             distributed cache. The service makes setup, scaling, and cluster failure handling much
- *             simpler than in a self-managed cache deployment.</p>
- *          <p>In addition, through integration with Amazon CloudWatch, customers get enhanced
- *             visibility into the key performance statistics associated with their cache and can
- *             receive alarms if a part of their cache runs hot.</p>
+ * Amazon ElastiCache
+ *
+ * Amazon ElastiCache is a web service that makes it easier to set up, operate, and scale a distributed cache in the cloud.
+ *
+ * With ElastiCache, customers get all of the benefits of a high-performance, in-memory cache with less of the administrative burden
+ * involved in launching and managing a distributed cache. The service makes setup, scaling, and cluster failure handling much simpler
+ * than in a self-managed cache deployment.
+ *
+ * In addition, through integration with Amazon CloudWatch, customers get enhanced visibility into the key performance statistics
+ * associated with their cache and can receive alarms if a part of their cache runs hot.
+ *
  * @public
  */
 export class ElastiCacheClient extends __Client<
@@ -700,7 +703,8 @@ export class ElastiCacheClient extends __Client<
   ElastiCacheClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ElastiCacheClient class. This is resolved and normalized from the {@link ElastiCacheClientConfig | constructor configuration interface}.
+   * The resolved configuration of ElastiCacheClient class. This is resolved and normalized from the
+   * {@link ElastiCacheClientConfig | constructor configuration interface}.
    */
   readonly config: ElastiCacheClientResolvedConfig;
 

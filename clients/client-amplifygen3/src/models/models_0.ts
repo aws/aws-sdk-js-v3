@@ -58,25 +58,29 @@ import type {
  */
 export interface AcceptForkPullRequestDeploymentRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The full commit SHA in the forked-repository pull request to accept.</p>
+   * The full commit SHA in the forked-repository pull request to accept.
+   *
    * @public
    */
   CommitSha: string | undefined;
 
   /**
-   * <p>The number of the forked-repository pull request.</p>
+   * The number of the forked-repository pull request.
+   *
    * @public
    */
   PullRequestNumber?: string | undefined;
@@ -87,7 +91,8 @@ export interface AcceptForkPullRequestDeploymentRequest {
  */
 export interface AcceptForkPullRequestDeploymentResponse {
   /**
-   * <p>The outcome of the request. Indicates whether the commit was newly accepted or had already been accepted.</p>
+   * The outcome of the request. Indicates whether the commit was newly accepted or had already been accepted.
+   *
    * @public
    */
   Outcome: ForkPullRequestAcceptanceOutcome | undefined;
@@ -99,31 +104,36 @@ export interface AcceptForkPullRequestDeploymentResponse {
 export interface Unit {}
 
 /**
- * <p>A condition that a user's claims must satisfy to be granted access.</p>
+ * A condition that a user's claims must satisfy to be granted access.
+ *
  * @public
  */
 export interface AccessRuleCondition {
   /**
-   * <p>The name of the user claim to evaluate.</p>
+   * The name of the user claim to evaluate.
+   *
    * @public
    */
   Key: string | undefined;
 
   /**
-   * <p>The operator used to compare the claim value.</p>
+   * The operator used to compare the claim value.
+   *
    * @public
    */
   Operator?: AccessRuleOperator | undefined;
 
   /**
-   * <p>The value to compare the claim against.</p>
+   * The value to compare the claim against.
+   *
    * @public
    */
   Value: string | undefined;
 }
 
 /**
- * <p>A rule that determines which authenticated users can access deployments that require sign-in.</p>
+ * A rule that determines which authenticated users can access deployments that require sign-in.
+ *
  * @public
  */
 export type AccessControlRule =
@@ -136,7 +146,8 @@ export type AccessControlRule =
  */
 export namespace AccessControlRule {
   /**
-   * <p>Admits any user who signs in successfully.</p>
+   * Admits any user who signs in successfully.
+   *
    * @public
    */
   export interface AnyAuthenticatedUserMember {
@@ -146,7 +157,8 @@ export namespace AccessControlRule {
   }
 
   /**
-   * <p>Admits users whose token claims match the specified conditions.</p>
+   * Admits users whose token claims match the specified conditions.
+   *
    * @public
    */
   export interface UserClaimsMember {
@@ -176,168 +188,197 @@ export namespace AccessControlRule {
 }
 
 /**
- * <p>Summary information for an environment's access control configuration.</p>
+ * Summary information for an environment's access control configuration.
+ *
  * @public
  */
 export interface AccessControlSummary {
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The type of identity provider.</p>
+   * The type of identity provider.
+   *
    * @public
    */
   ProviderType?: ProviderType | undefined;
 
   /**
-   * <p>The scope that the access control configuration applies to.</p>
+   * The scope that the access control configuration applies to.
+   *
    * @public
    */
   Scope?: AccessControlScope | undefined;
 
   /**
-   * <p>The rule that determines which users are granted access.</p>
+   * The rule that determines which users are granted access.
+   *
    * @public
    */
   Rule?: AccessControlRule | undefined;
 
   /**
-   * <p>The status of the access control configuration.</p>
+   * The status of the access control configuration.
+   *
    * @public
    */
   Status: AccessControlStatus | undefined;
 
   /**
-   * <p>The time at which access control was enabled for the environment.</p>
+   * The time at which access control was enabled for the environment.
+   *
    * @public
    */
   EnabledAt?: Date | undefined;
 }
 
 /**
- * <p>The Amazon CloudWatch Logs delivery settings for access logs.</p>
+ * The Amazon CloudWatch Logs delivery settings for access logs.
+ *
  * @public
  */
 export interface CloudWatchLogsDeliveryConfig {
   /**
-   * <p>The status of the resource.</p>
+   * The status of the resource.
+   *
    * @public
    */
   Status: CloudWatchLogsDeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of requests to log.</p>
+   * The percentage of requests to log.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon CloudWatch Logs log group.</p>
+   * The Amazon Resource Name (ARN) of the Amazon CloudWatch Logs log group.
+   *
    * @public
    */
   LogGroupArn?: string | undefined;
 }
 
 /**
- * <p>The Amazon S3 delivery settings for access logs.</p>
+ * The Amazon S3 delivery settings for access logs.
+ *
  * @public
  */
 export interface S3DeliveryConfig {
   /**
-   * <p>The status of the resource.</p>
+   * The status of the resource.
+   *
    * @public
    */
   Status: S3DeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of requests to log.</p>
+   * The percentage of requests to log.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket.</p>
+   * The Amazon Resource Name (ARN) of the Amazon S3 bucket.
+   *
    * @public
    */
   BucketArn?: string | undefined;
 }
 
 /**
- * <p>The access log delivery settings for an environment.</p>
+ * The access log delivery settings for an environment.
+ *
  * @public
  */
 export interface AccessLogConfig {
   /**
-   * <p>The Amazon CloudWatch Logs delivery settings.</p>
+   * The Amazon CloudWatch Logs delivery settings.
+   *
    * @public
    */
   CloudWatchLogsConfig?: CloudWatchLogsDeliveryConfig | undefined;
 
   /**
-   * <p>The Amazon S3 delivery settings.</p>
+   * The Amazon S3 delivery settings.
+   *
    * @public
    */
   S3Config?: S3DeliveryConfig | undefined;
 }
 
 /**
- * <p>The Amazon CloudWatch Logs delivery settings to apply for access logs.</p>
+ * The Amazon CloudWatch Logs delivery settings to apply for access logs.
+ *
  * @public
  */
 export interface CloudWatchLogsDeliveryConfigRequest {
   /**
-   * <p>The status of the resource.</p>
+   * The status of the resource.
+   *
    * @public
    */
   Status: CloudWatchLogsDeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of requests to log.</p>
+   * The percentage of requests to log.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 }
 
 /**
- * <p>The Amazon S3 delivery settings to apply for access logs.</p>
+ * The Amazon S3 delivery settings to apply for access logs.
+ *
  * @public
  */
 export interface S3DeliveryConfigRequest {
   /**
-   * <p>The status of the resource.</p>
+   * The status of the resource.
+   *
    * @public
    */
   Status: S3DeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of requests to log.</p>
+   * The percentage of requests to log.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket. If you specify a different bucket while S3 delivery is enabled, delivery moves to that bucket. Logs written during the move may be lost.</p>
+   * The Amazon Resource Name (ARN) of the Amazon S3 bucket. If you specify a different bucket while S3 delivery is enabled, delivery moves
+   * to that bucket. Logs written during the move may be lost.
+   *
    * @public
    */
   BucketArn?: string | undefined;
 }
 
 /**
- * <p>The access log delivery settings to apply to an environment.</p>
+ * The access log delivery settings to apply to an environment.
+ *
  * @public
  */
 export interface AccessLogConfigRequest {
   /**
-   * <p>The Amazon CloudWatch Logs delivery settings.</p>
+   * The Amazon CloudWatch Logs delivery settings.
+   *
    * @public
    */
   CloudWatchLogsConfig?: CloudWatchLogsDeliveryConfigRequest | undefined;
 
   /**
-   * <p>The Amazon S3 delivery settings.</p>
+   * The Amazon S3 delivery settings.
+   *
    * @public
    */
   S3Config?: S3DeliveryConfigRequest | undefined;
@@ -348,19 +389,22 @@ export interface AccessLogConfigRequest {
  */
 export interface CancelGradualRolloutRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The name of the alias.</p>
+   * The name of the alias.
+   *
    * @public
    */
   AliasName: string | undefined;
@@ -376,19 +420,22 @@ export interface CancelGradualRolloutResponse {}
  */
 export interface DeleteAliasRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The name of the alias.</p>
+   * The name of the alias.
+   *
    * @public
    */
   AliasName: string | undefined;
@@ -404,38 +451,44 @@ export interface DeleteAliasResponse {}
  */
 export interface GetAliasRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The name of the alias.</p>
+   * The name of the alias.
+   *
    * @public
    */
   AliasName: string | undefined;
 }
 
 /**
- * <p>A predefined gradual rollout schedule.</p>
+ * A predefined gradual rollout schedule.
+ *
  * @public
  */
 export interface PresetConfig {
   /**
-   * <p>The predefined gradual rollout schedule to use.</p>
+   * The predefined gradual rollout schedule to use.
+   *
    * @public
    */
   Preset: RolloutPreset | undefined;
 }
 
 /**
- * <p>The settings for a gradual rollout.</p>
+ * The settings for a gradual rollout.
+ *
  * @public
  */
 export type GradualRolloutConfig =
@@ -447,7 +500,8 @@ export type GradualRolloutConfig =
  */
 export namespace GradualRolloutConfig {
   /**
-   * <p>The predefined gradual rollout schedule.</p>
+   * The predefined gradual rollout schedule.
+   *
    * @public
    */
   export interface PresetConfigMember {
@@ -474,84 +528,98 @@ export namespace GradualRolloutConfig {
 }
 
 /**
- * <p>A stage in a gradual rollout schedule.</p>
+ * A stage in a gradual rollout schedule.
+ *
  * @public
  */
 export interface RolloutStage {
   /**
-   * <p>The percentage of traffic shifted to the new deployment at this stage.</p>
+   * The percentage of traffic shifted to the new deployment at this stage.
+   *
    * @public
    */
   Weight: number | undefined;
 
   /**
-   * <p>The time at which this rollout stage takes effect. The value is in ISO-8601 format.</p>
+   * The time at which this rollout stage takes effect. The value is in ISO-8601 format.
+   *
    * @public
    */
   EffectiveAt?: Date | undefined;
 }
 
 /**
- * <p>An entry that maps a portion of traffic to a deployment.</p>
+ * An entry that maps a portion of traffic to a deployment.
+ *
  * @public
  */
 export interface RoutingConfigEntry {
   /**
-   * <p>The ID of the deployment that receives the traffic.</p>
+   * The ID of the deployment that receives the traffic.
+   *
    * @public
    */
   DeploymentId: string | undefined;
 
   /**
-   * <p>The percentage of traffic to route to the deployment.</p>
+   * The percentage of traffic to route to the deployment.
+   *
    * @public
    */
   Weight: number | undefined;
 }
 
 /**
- * <p>The current state of a gradual rollout.</p>
+ * The current state of a gradual rollout.
+ *
  * @public
  */
 export interface GradualRolloutState {
   /**
-   * <p>The status of the resource.</p>
+   * The status of the resource.
+   *
    * @public
    */
   Status: GradualRolloutStatus | undefined;
 
   /**
-   * <p>The traffic routing at the start of the gradual rollout.</p>
+   * The traffic routing at the start of the gradual rollout.
+   *
    * @public
    */
   SourceRoutingConfig: RoutingConfigEntry[] | undefined;
 
   /**
-   * <p>The traffic routing at the end of the gradual rollout.</p>
+   * The traffic routing at the end of the gradual rollout.
+   *
    * @public
    */
   TargetRoutingConfig: RoutingConfigEntry[] | undefined;
 
   /**
-   * <p>The stages of the gradual rollout.</p>
+   * The stages of the gradual rollout.
+   *
    * @public
    */
   Schedule: RolloutStage[] | undefined;
 
   /**
-   * <p>The index of the current gradual rollout stage.</p>
+   * The index of the current gradual rollout stage.
+   *
    * @public
    */
   CurrentStageIndex: number | undefined;
 
   /**
-   * <p>The time at which processing started. The value is in ISO-8601 format.</p>
+   * The time at which processing started. The value is in ISO-8601 format.
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The time at which processing ended. The value is in ISO-8601 format.</p>
+   * The time at which processing ended. The value is in ISO-8601 format.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
@@ -562,55 +630,64 @@ export interface GradualRolloutState {
  */
 export interface GetAliasResponse {
   /**
-   * <p>The name of the alias.</p>
+   * The name of the alias.
+   *
    * @public
    */
   AliasName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the alias.</p>
+   * The Amazon Resource Name (ARN) of the alias.
+   *
    * @public
    */
   AliasArn: string | undefined;
 
   /**
-   * <p>The type of the alias.</p>
+   * The type of the alias.
+   *
    * @public
    */
   Type: AliasType | undefined;
 
   /**
-   * <p>The URL of the alias.</p>
+   * The URL of the alias.
+   *
    * @public
    */
   Url?: string | undefined;
 
   /**
-   * <p>The traffic routing configuration.</p>
+   * The traffic routing configuration.
+   *
    * @public
    */
   RoutingConfig?: RoutingConfigEntry[] | undefined;
 
   /**
-   * <p>The gradual rollout settings.</p>
+   * The gradual rollout settings.
+   *
    * @public
    */
   GradualRolloutConfig?: GradualRolloutConfig | undefined;
 
   /**
-   * <p>The current state of the gradual rollout.</p>
+   * The current state of the gradual rollout.
+   *
    * @public
    */
   GradualRolloutState?: GradualRolloutState | undefined;
 
   /**
-   * <p>The time at which the alias was created. The value is in ISO-8601 format.</p>
+   * The time at which the alias was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the alias was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the alias was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -621,73 +698,85 @@ export interface GetAliasResponse {
  */
 export interface ListAliasesRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Summary information for an alias.</p>
+ * Summary information for an alias.
+ *
  * @public
  */
 export interface AliasSummary {
   /**
-   * <p>The name of the alias.</p>
+   * The name of the alias.
+   *
    * @public
    */
   AliasName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the alias.</p>
+   * The Amazon Resource Name (ARN) of the alias.
+   *
    * @public
    */
   AliasArn: string | undefined;
 
   /**
-   * <p>The type of the alias.</p>
+   * The type of the alias.
+   *
    * @public
    */
   Type: AliasType | undefined;
 
   /**
-   * <p>The URL of the alias.</p>
+   * The URL of the alias.
+   *
    * @public
    */
   Url?: string | undefined;
 
   /**
-   * <p>The traffic routing configuration.</p>
+   * The traffic routing configuration.
+   *
    * @public
    */
   RoutingConfig?: RoutingConfigEntry[] | undefined;
 
   /**
-   * <p>The time at which the alias was created. The value is in ISO-8601 format.</p>
+   * The time at which the alias was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the alias was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the alias was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -698,13 +787,15 @@ export interface AliasSummary {
  */
 export interface ListAliasesResponse {
   /**
-   * <p>The aliases.</p>
+   * The aliases.
+   *
    * @public
    */
   Aliases: AliasSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -715,31 +806,36 @@ export interface ListAliasesResponse {
  */
 export interface UpdateAliasRoutingRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The name of the alias.</p>
+   * The name of the alias.
+   *
    * @public
    */
   AliasName: string | undefined;
 
   /**
-   * <p>The traffic routing configuration to apply to the alias.</p>
+   * The traffic routing configuration to apply to the alias.
+   *
    * @public
    */
   RoutingConfig: RoutingConfigEntry[] | undefined;
 
   /**
-   * <p>The gradual rollout settings to apply to the alias.</p>
+   * The gradual rollout settings to apply to the alias.
+   *
    * @public
    */
   GradualRolloutConfig?: GradualRolloutConfig | undefined;
@@ -750,212 +846,254 @@ export interface UpdateAliasRoutingRequest {
  */
 export interface UpdateAliasRoutingResponse {
   /**
-   * <p>The current state of the gradual rollout.</p>
+   * The current state of the gradual rollout.
+   *
    * @public
    */
   GradualRolloutState?: GradualRolloutState | undefined;
 }
 
 /**
- * <p>The routing settings for an alias.</p>
+ * The routing settings for an alias.
+ *
  * @public
  */
 export interface AliasRouting {
   /**
-   * <p>The Amazon Resource Name (ARN) of the alias.</p>
+   * The Amazon Resource Name (ARN) of the alias.
+   *
    * @public
    */
   AliasArn: string | undefined;
 }
 
 /**
- * <p>Summary information about an API key. The summary doesn't include the key value.</p>
+ * Summary information about an API key. The summary doesn't include the key value.
+ *
  * @public
  */
 export interface ApiKeySummary {
   /**
-   * <p>The ID of the API key.</p>
+   * The ID of the API key.
+   *
    * @public
    */
   ApiKeyId: string | undefined;
 
   /**
-   * <p>The status of the API key.</p>
+   * The status of the API key.
+   *
    * @public
    */
   Status: ApiKeyStatus | undefined;
 
   /**
-   * <p>The time at which the API key was created. The value is in ISO-8601 format.</p>
+   * The time at which the API key was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the API key was last updated. The value is in ISO-8601 format. For a key that was never updated, this is the same as the creation time.</p>
+   * The time at which the API key was last updated. The value is in ISO-8601 format. For a key that was never updated, this is the same as
+   * the creation time.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 }
 
 /**
- * <p>The backend settings for an app. To add a backend with the default settings, specify an empty structure.</p>
+ * The backend settings for an app. To add a backend with the default settings, specify an empty structure.
+ *
  * @public
  */
 export interface AppBackendRequest {
   /**
-   * <p>The directory that contains the migration files, relative to the root of the source. The default is migrations. Specify an empty string to reset to the default.</p>
+   * The directory that contains the migration files, relative to the root of the source. The default is migrations. Specify an empty string
+   * to reset to the default.
+   *
    * @public
    */
   MigrationsDirectory?: string | undefined;
 }
 
 /**
- * <p>The database settings to apply to an environment. A member that you omit uses the plan's default. A value above your plan's limit causes the next deployment to fail.</p>
+ * The database settings to apply to an environment. A member that you omit uses the plan's default. A value above your plan's limit
+ * causes the next deployment to fail.
+ *
  * @public
  */
 export interface DatabaseConfigRequest {
   /**
-   * <p>The maximum number of backend capacity units that the environment's database can scale to.</p>
+   * The maximum number of backend capacity units that the environment's database can scale to.
+   *
    * @public
    */
   MaxBackendCapacityUnits?: number | undefined;
 
   /**
-   * <p>The number of days to keep automated backups. This is also how far back the environment's database can be restored.</p>
+   * The number of days to keep automated backups. This is also how far back the environment's database can be restored.
+   *
    * @public
    */
   BackupRetentionDays?: number | undefined;
 }
 
 /**
- * <p>The backend settings to apply to an environment when you create it. You can specify these only when the app has a backend.</p>
+ * The backend settings to apply to an environment when you create it. You can specify these only when the app has a backend.
+ *
  * @public
  */
 export interface EnvironmentBackendConfigRequest {
   /**
-   * <p>The authentication settings for the environment's backend, as a JSON document. A secret value must be a reference to a BACKEND-scoped environment variable, in the form $\{env:NAME\}. If you omit this, the default settings are used.</p>
+   * The authentication settings for the environment's backend, as a JSON document. A secret value must be a reference to a BACKEND-scoped
+   * environment variable, in the form $\{env:NAME\}. If you omit this, the default settings are used.
+   *
    * @public
    */
   Auth?: string | undefined;
 
   /**
-   * <p>The database settings for the environment. If you omit this, the plan's defaults are used. A value above the limit of the account's plan causes the next deployment to fail, not this request, because the plan can change between the two.</p>
+   * The database settings for the environment. If you omit this, the plan's defaults are used. A value above the limit of the account's
+   * plan causes the next deployment to fail, not this request, because the plan can change between the two.
+   *
    * @public
    */
   Database?: DatabaseConfigRequest | undefined;
 }
 
 /**
- * <p>The VPC network configuration to set for an environment.</p>
+ * The VPC network configuration to set for an environment.
+ *
  * @public
  */
 export interface EnvironmentNetworkConfigRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the network connector used for VPC access during builds.</p>
+   * The Amazon Resource Name (ARN) of the network connector used for VPC access during builds.
+   *
    * @public
    */
   BuildNetworkConnectorArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the network connector used for VPC access at runtime.</p>
+   * The Amazon Resource Name (ARN) of the network connector used for VPC access at runtime.
+   *
    * @public
    */
   ComputeNetworkConnectorArn?: string | undefined;
 }
 
 /**
- * <p>The IAM role settings for an environment.</p>
+ * The IAM role settings for an environment.
+ *
  * @public
  */
 export interface EnvironmentPermissionsConfigRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>
+   * The Amazon Resource Name (ARN) of the IAM role for the environment.
+   *
    * @public
    */
   ExecutionRoleArn: string | undefined;
 
   /**
-   * <p>The permission mode for the environment's IAM role. The default is SCOPED.</p>
+   * The permission mode for the environment's IAM role. The default is SCOPED.
+   *
    * @public
    */
   PermissionMode?: EnvironmentRolePermissionMode | undefined;
 }
 
 /**
- * <p>The settings for one of the environments that Amplify creates with an app.</p>
+ * The settings for one of the environments that Amplify creates with an app.
+ *
  * @public
  */
 export interface DefaultEnvironmentConfiguration {
   /**
-   * <p>The type of the environment that these settings apply to.</p>
+   * The type of the environment that these settings apply to.
+   *
    * @public
    */
   EnvironmentType: AppEnvironmentType | undefined;
 
   /**
-   * <p>The IAM role settings for the environment.</p>
+   * The IAM role settings for the environment.
+   *
    * @public
    */
   EnvironmentPermissionsConfig: EnvironmentPermissionsConfigRequest | undefined;
 
   /**
-   * <p>The VPC network configuration for the environment's build and server-side rendering compute.</p>
+   * The VPC network configuration for the environment's build and server-side rendering compute.
+   *
    * @public
    */
   EnvironmentNetworkConfig?: EnvironmentNetworkConfigRequest | undefined;
 
   /**
-   * <p>The backend settings for the environment. You can specify this only when the app has a backend.</p>
+   * The backend settings for the environment. You can specify this only when the app has a backend.
+   *
    * @public
    */
   Backend?: EnvironmentBackendConfigRequest | undefined;
 }
 
 /**
- * <p>The GitHub source repository settings to apply to a Gen 3 app.</p>
+ * The GitHub source repository settings to apply to a Gen 3 app.
+ *
  * @public
  */
 export interface AppGitHubSourceRequest {
   /**
-   * <p>The URL of the source repository.</p>
+   * The URL of the source repository.
+   *
    * @public
    */
   RepositoryUrl: string | undefined;
 
   /**
-   * <p>The name of the production branch. CreateApp uses this only to set the branch patterns of the Production and Preview environments that it creates. The app doesn't store it. To change the branches that an environment tracks, use UpdateEnvironment.</p>
+   * The name of the production branch. CreateApp uses this only to set the branch patterns of the Production and Preview environments that
+   * it creates. The app doesn't store it. To change the branches that an environment tracks, use UpdateEnvironment.
+   *
    * @public
    */
   ProductionBranch: string | undefined;
 }
 
 /**
- * <p>The GitLab source repository settings to apply to a Gen 3 app.</p>
+ * The GitLab source repository settings to apply to a Gen 3 app.
+ *
  * @public
  */
 export interface AppGitLabSourceRequest {
   /**
-   * <p>The URL of the source repository.</p>
+   * The URL of the source repository.
+   *
    * @public
    */
   RepositoryUrl: string | undefined;
 
   /**
-   * <p>The owner of the repository in the Git provider.</p>
+   * The owner of the repository in the Git provider.
+   *
    * @public
    */
   Owner: string | undefined;
 
   /**
-   * <p>The name of the production branch. CreateApp uses this only to set the branch patterns of the Production and Preview environments that it creates. The app doesn't store it. To change the branches that an environment tracks, use UpdateEnvironment.</p>
+   * The name of the production branch. CreateApp uses this only to set the branch patterns of the Production and Preview environments that
+   * it creates. The app doesn't store it. To change the branches that an environment tracks, use UpdateEnvironment.
+   *
    * @public
    */
   ProductionBranch: string | undefined;
 }
 
 /**
- * <p>The source repository configuration to apply to a Gen 3 app.</p>
+ * The source repository configuration to apply to a Gen 3 app.
+ *
  * @public
  */
 export type AppSourceConfigRequest =
@@ -968,7 +1106,8 @@ export type AppSourceConfigRequest =
  */
 export namespace AppSourceConfigRequest {
   /**
-   * <p>The GitHub source repository settings.</p>
+   * The GitHub source repository settings.
+   *
    * @public
    */
   export interface GitHubSourceMember {
@@ -978,7 +1117,8 @@ export namespace AppSourceConfigRequest {
   }
 
   /**
-   * <p>The GitLab source repository settings.</p>
+   * The GitLab source repository settings.
+   *
    * @public
    */
   export interface GitLabSourceMember {
@@ -1008,42 +1148,49 @@ export namespace AppSourceConfigRequest {
 }
 
 /**
- * <p>The build settings to apply to a Gen 3 app.</p>
+ * The build settings to apply to a Gen 3 app.
+ *
  * @public
  */
 export interface AppBuildConfigRequest {
   /**
-   * <p>The command that installs dependencies during the build.</p>
+   * The command that installs dependencies during the build.
+   *
    * @public
    */
   InstallCommand?: string | undefined;
 
   /**
-   * <p>The command that builds the application.</p>
+   * The command that builds the application.
+   *
    * @public
    */
   BuildCommand?: string | undefined;
 
   /**
-   * <p>The directory in the repository that contains the application source.</p>
+   * The directory in the repository that contains the application source.
+   *
    * @public
    */
   RootDirectory?: string | undefined;
 
   /**
-   * <p>The directory that contains the build output to deploy.</p>
+   * The directory that contains the build output to deploy.
+   *
    * @public
    */
   OutputDirectory?: string | undefined;
 }
 
 /**
- * <p>The web hosting settings to apply to a Gen 3 app.</p>
+ * The web hosting settings to apply to a Gen 3 app.
+ *
  * @public
  */
 export interface AppWebConfigRequest {
   /**
-   * <p>The build settings.</p>
+   * The build settings.
+   *
    * @public
    */
   BuildConfig?: AppBuildConfigRequest | undefined;
@@ -1054,37 +1201,43 @@ export interface AppWebConfigRequest {
  */
 export interface CreateAppRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The source repository configuration for the app.</p>
+   * The source repository configuration for the app.
+   *
    * @public
    */
   SourceConfig?: AppSourceConfigRequest | undefined;
 
   /**
-   * <p>The web hosting settings for the app.</p>
+   * The web hosting settings for the app.
+   *
    * @public
    */
   Web?: AppWebConfigRequest | undefined;
 
   /**
-   * <p>The backend settings for the app. Omit this for a frontend-only app.</p>
+   * The backend settings for the app. Omit this for a frontend-only app.
+   *
    * @public
    */
   Backend?: AppBackendRequest | undefined;
 
   /**
-   * <p>The settings for the Production and Preview environments that Amplify creates for the app. Specify one entry for each environment.</p>
+   * The settings for the Production and Preview environments that Amplify creates for the app. Specify one entry for each environment.
+   *
    * @public
    */
   DefaultEnvironmentsConfiguration: DefaultEnvironmentConfiguration[] | undefined;
 
   /**
-   * <p>The tags to apply to the resource.</p>
+   * The tags to apply to the resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -1095,7 +1248,8 @@ export interface CreateAppRequest {
  */
 export interface CreateAppResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the app.</p>
+   * The Amazon Resource Name (ARN) of the app.
+   *
    * @public
    */
   AppArn: string | undefined;
@@ -1106,7 +1260,8 @@ export interface CreateAppResponse {
  */
 export interface DeleteAppRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
@@ -1122,7 +1277,8 @@ export interface DeleteAppResponse {}
  */
 export interface DeleteBackendFromAppRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
@@ -1134,25 +1290,29 @@ export interface DeleteBackendFromAppRequest {
 export interface DeleteBackendFromAppResponse {}
 
 /**
- * <p>The redirect settings for a domain.</p>
+ * The redirect settings for a domain.
+ *
  * @public
  */
 export interface RedirectRouting {
   /**
-   * <p>The URL to redirect requests to.</p>
+   * The URL to redirect requests to.
+   *
    * @public
    */
   TargetUrl: string | undefined;
 
   /**
-   * <p>The HTTP status code to return for the redirect.</p>
+   * The HTTP status code to return for the redirect.
+   *
    * @public
    */
   StatusCode: RedirectStatusCode | undefined;
 }
 
 /**
- * <p>The routing configuration for a domain.</p>
+ * The routing configuration for a domain.
+ *
  * @public
  */
 export type Routing =
@@ -1165,7 +1325,8 @@ export type Routing =
  */
 export namespace Routing {
   /**
-   * <p>Routes traffic for the domain to an alias.</p>
+   * Routes traffic for the domain to an alias.
+   *
    * @public
    */
   export interface AliasMember {
@@ -1175,7 +1336,8 @@ export namespace Routing {
   }
 
   /**
-   * <p>Redirects traffic for the domain to another URL.</p>
+   * Redirects traffic for the domain to another URL.
+   *
    * @public
    */
   export interface RedirectMember {
@@ -1209,61 +1371,71 @@ export namespace Routing {
  */
 export interface CreateDomainAssociationRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The fully qualified domain name.</p>
+   * The fully qualified domain name.
+   *
    * @public
    */
   DomainName: string | undefined;
 
   /**
-   * <p>The routing configuration for the domain.</p>
+   * The routing configuration for the domain.
+   *
    * @public
    */
   Routing: Routing | undefined;
 
   /**
-   * <p>How DNS records for the domain are managed.</p>
+   * How DNS records for the domain are managed.
+   *
    * @public
    */
   DnsManagementType: DnsManagementType | undefined;
 
   /**
-   * <p>The tags to apply to the resource.</p>
+   * The tags to apply to the resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>A DNS record that must be configured for a domain association.</p>
+ * A DNS record that must be configured for a domain association.
+ *
  * @public
  */
 export interface DnsRecord {
   /**
-   * <p>The type of the DNS record.</p>
+   * The type of the DNS record.
+   *
    * @public
    */
   Type: DnsRecordType | undefined;
 
   /**
-   * <p>The name of the DNS record.</p>
+   * The name of the DNS record.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The value of the DNS record.</p>
+   * The value of the DNS record.
+   *
    * @public
    */
   Value: string | undefined;
 
   /**
-   * <p>The purpose of the DNS record.</p>
+   * The purpose of the DNS record.
+   *
    * @public
    */
   Purpose: DnsRecordPurpose | undefined;
@@ -1274,19 +1446,22 @@ export interface DnsRecord {
  */
 export interface CreateDomainAssociationResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the domain association.</p>
+   * The Amazon Resource Name (ARN) of the domain association.
+   *
    * @public
    */
   DomainAssociationArn: string | undefined;
 
   /**
-   * <p>The status of the domain association.</p>
+   * The status of the domain association.
+   *
    * @public
    */
   DomainStatus: DomainAssociationStatus | undefined;
 
   /**
-   * <p>The DNS records that must be configured for the domain.</p>
+   * The DNS records that must be configured for the domain.
+   *
    * @public
    */
   DnsRecords: DnsRecord[] | undefined;
@@ -1297,13 +1472,15 @@ export interface CreateDomainAssociationResponse {
  */
 export interface DeleteDomainAssociationRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The fully qualified domain name.</p>
+   * The fully qualified domain name.
+   *
    * @public
    */
   DomainName: string | undefined;
@@ -1314,7 +1491,8 @@ export interface DeleteDomainAssociationRequest {
  */
 export interface DeleteDomainAssociationResponse {
   /**
-   * <p>The status of the domain association.</p>
+   * The status of the domain association.
+   *
    * @public
    */
   DomainStatus: DomainAssociationStatus | undefined;
@@ -1325,13 +1503,15 @@ export interface DeleteDomainAssociationResponse {
  */
 export interface GetDomainAssociationRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The fully qualified domain name.</p>
+   * The fully qualified domain name.
+   *
    * @public
    */
   DomainName: string | undefined;
@@ -1342,79 +1522,92 @@ export interface GetDomainAssociationRequest {
  */
 export interface GetDomainAssociationResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the domain association.</p>
+   * The Amazon Resource Name (ARN) of the domain association.
+   *
    * @public
    */
   DomainAssociationArn: string | undefined;
 
   /**
-   * <p>The fully qualified domain name.</p>
+   * The fully qualified domain name.
+   *
    * @public
    */
   DomainName: string | undefined;
 
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The routing configuration for the domain.</p>
+   * The routing configuration for the domain.
+   *
    * @public
    */
   Routing: Routing | undefined;
 
   /**
-   * <p>How DNS records for the domain are managed.</p>
+   * How DNS records for the domain are managed.
+   *
    * @public
    */
   DnsManagementType: DnsManagementType | undefined;
 
   /**
-   * <p>The status of the domain association.</p>
+   * The status of the domain association.
+   *
    * @public
    */
   DomainStatus: DomainAssociationStatus | undefined;
 
   /**
-   * <p>A code that identifies the reason for the status.</p>
+   * A code that identifies the reason for the status.
+   *
    * @public
    */
   StatusReasonCode?: DomainStatusReasonCode | undefined;
 
   /**
-   * <p>A message describing the status.</p>
+   * A message describing the status.
+   *
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>The status of domain ownership verification.</p>
+   * The status of domain ownership verification.
+   *
    * @public
    */
   OwnershipVerificationStatus?: OwnershipVerificationStatus | undefined;
 
   /**
-   * <p>The status of the domain's TLS certificate.</p>
+   * The status of the domain's TLS certificate.
+   *
    * @public
    */
   CertificateStatus?: CertificateStatus | undefined;
 
   /**
-   * <p>The DNS records that must be configured for the domain.</p>
+   * The DNS records that must be configured for the domain.
+   *
    * @public
    */
   DnsRecords: DnsRecord[] | undefined;
 
   /**
-   * <p>The time at which the domain association was created. The value is in ISO-8601 format.</p>
+   * The time at which the domain association was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the domain association was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the domain association was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -1425,19 +1618,22 @@ export interface GetDomainAssociationResponse {
  */
 export interface GetDomainConnectUrlRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The domain name.</p>
+   * The domain name.
+   *
    * @public
    */
   DomainName: string | undefined;
 
   /**
-   * <p>The URL to return to after the registrar setup completes.</p>
+   * The URL to return to after the registrar setup completes.
+   *
    * @public
    */
   CallbackUrl?: string | undefined;
@@ -1448,25 +1644,29 @@ export interface GetDomainConnectUrlRequest {
  */
 export interface GetDomainConnectUrlResponse {
   /**
-   * <p>Whether one-click setup is available for the domain's registrar.</p>
+   * Whether one-click setup is available for the domain's registrar.
+   *
    * @public
    */
   Status: DomainConnectStatus | undefined;
 
   /**
-   * <p>The signed URL that starts the registrar setup. Present only when one-click setup is available.</p>
+   * The signed URL that starts the registrar setup. Present only when one-click setup is available.
+   *
    * @public
    */
   SignedRedirectUrl?: string | undefined;
 
   /**
-   * <p>The identifier of the domain's registrar.</p>
+   * The identifier of the domain's registrar.
+   *
    * @public
    */
   ProviderId?: string | undefined;
 
   /**
-   * <p>The display name of the domain's registrar.</p>
+   * The display name of the domain's registrar.
+   *
    * @public
    */
   ProviderDisplayName?: string | undefined;
@@ -1477,49 +1677,57 @@ export interface GetDomainConnectUrlResponse {
  */
 export interface ListDomainAssociationsForAppRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information for a domain association.</p>
+ * Summary information for a domain association.
+ *
  * @public
  */
 export interface DomainAssociationSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the domain association.</p>
+   * The Amazon Resource Name (ARN) of the domain association.
+   *
    * @public
    */
   DomainAssociationArn: string | undefined;
 
   /**
-   * <p>The fully qualified domain name.</p>
+   * The fully qualified domain name.
+   *
    * @public
    */
   DomainName: string | undefined;
 
   /**
-   * <p>The status of the domain association.</p>
+   * The status of the domain association.
+   *
    * @public
    */
   DomainStatus: DomainAssociationStatus | undefined;
 
   /**
-   * <p>The routing configuration for the domain.</p>
+   * The routing configuration for the domain.
+   *
    * @public
    */
   Routing: Routing | undefined;
@@ -1530,13 +1738,15 @@ export interface DomainAssociationSummary {
  */
 export interface ListDomainAssociationsForAppResponse {
   /**
-   * <p>The domain associations.</p>
+   * The domain associations.
+   *
    * @public
    */
   DomainAssociations: DomainAssociationSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1547,19 +1757,22 @@ export interface ListDomainAssociationsForAppResponse {
  */
 export interface UpdateDomainAssociationRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The fully qualified domain name.</p>
+   * The fully qualified domain name.
+   *
    * @public
    */
   DomainName: string | undefined;
 
   /**
-   * <p>The routing configuration for the domain.</p>
+   * The routing configuration for the domain.
+   *
    * @public
    */
   Routing?: Routing | undefined;
@@ -1570,7 +1783,8 @@ export interface UpdateDomainAssociationRequest {
  */
 export interface UpdateDomainAssociationResponse {
   /**
-   * <p>The status of the domain association.</p>
+   * The status of the domain association.
+   *
    * @public
    */
   DomainStatus: DomainAssociationStatus | undefined;
@@ -1581,19 +1795,22 @@ export interface UpdateDomainAssociationResponse {
  */
 export interface DeleteBranchRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The name of the branch to delete.</p>
+   * The name of the branch to delete.
+   *
    * @public
    */
   BranchName: string | undefined;
@@ -1609,169 +1826,211 @@ export interface DeleteBranchResponse {}
  */
 export interface GetBranchRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The name of the branch.</p>
+   * The name of the branch.
+   *
    * @public
    */
   BranchName: string | undefined;
 }
 
 /**
- * <p>The database settings that are in effect on a branch. A member is absent when its value isn't available.</p>
+ * The database settings that are in effect on a branch. A member is absent when its value isn't available.
+ *
  * @public
  */
 export interface BranchDatabaseConfiguration {
   /**
-   * <p>The maximum number of backend capacity units that the branch's database can scale to.</p>
+   * The maximum number of backend capacity units that the branch's database can scale to.
+   *
    * @public
    */
   MaxBackendCapacityUnits?: number | undefined;
 
   /**
-   * <p>The number of days that automated backups are kept.</p>
+   * The number of days that automated backups are kept.
+   *
    * @public
    */
   BackupRetentionDays?: number | undefined;
 }
 
 /**
- * <p>The connection details for a branch's database. To get the password, generate an authentication token with your own credentials. None of these values is a credential.</p>
+ * The connection details for a branch's database. To get the password, generate an authentication token with your own credentials. None
+ * of these values is a credential.
+ *
  * @public
  */
 export interface BranchDatabaseConnection {
   /**
-   * <p>The host name to connect to. Connect to this name, not to an IP address, because the TLS server name routes the session.</p>
+   * The host name to connect to. Connect to this name, not to an IP address, because the TLS server name routes the session.
+   *
    * @public
    */
   Host: string | undefined;
 
   /**
-   * <p>The port to connect to.</p>
+   * The port to connect to.
+   *
    * @public
    */
   Port: number | undefined;
 
   /**
-   * <p>The user name to connect as.</p>
+   * The user name to connect as.
+   *
    * @public
    */
   Username: string | undefined;
 
   /**
-   * <p>The name of the database to connect to.</p>
+   * The name of the database to connect to.
+   *
    * @public
    */
   DatabaseName: string | undefined;
 }
 
 /**
- * <p>The usage of a branch's database, sampled once per sampling window of a few minutes. Sampling stops while the backend is paused. A member is absent when its value isn't reported.</p>
+ * The usage of a branch's database, sampled once per sampling window of a few minutes. Sampling stops while the backend is paused. A
+ * member is absent when its value isn't reported.
+ *
  * @public
  */
 export interface BranchDatabaseUsage {
   /**
-   * <p>The size of the database, in bytes. The database's storage limit applies to this size.</p>
+   * The size of the database, in bytes. The database's storage limit applies to this size.
+   *
    * @public
    */
   StorageBytes?: number | undefined;
 
   /**
-   * <p>The number of sessions, including idle sessions, that were connected to the database at the time of SampledAt.</p>
+   * The number of sessions, including idle sessions, that were connected to the database at the time of SampledAt.
+   *
    * @public
    */
   Connections?: number | undefined;
 
   /**
-   * <p>The end of the most recent sampling window in which the database was used, either by a new connection or by load on an existing connection. The value is in ISO-8601 format.</p>
+   * The end of the most recent sampling window in which the database was used, either by a new connection or by load on an existing
+   * connection. The value is in ISO-8601 format.
+   *
    * @public
    */
   LastUsedAt?: Date | undefined;
 
   /**
-   * <p>The end of the most recent sampling window in which one of these values changed. For a branch with steady usage, this time can be old even though the values are current. The value is in ISO-8601 format.</p>
+   * The end of the most recent sampling window in which one of these values changed. For a branch with steady usage, this time can be old
+   * even though the values are current. The value is in ISO-8601 format.
+   *
    * @public
    */
   SampledAt?: Date | undefined;
 
   /**
-   * <p>The backend capacity unit hours (BCU-hours) that the branch's database used in the current calendar month (UTC). This value is the branch's share of the backend's MonthlyBackendCapacityUnitHours and is counted the same way. The value is 0 when the database used none this month, resets to 0 at 00:00 UTC on the first day of each month, and lags actual use by about one hour. It is absent when the value can't be read.</p>
+   * The backend capacity unit hours (BCU-hours) that the branch's database used in the current calendar month (UTC). This value is the
+   * branch's share of the backend's MonthlyBackendCapacityUnitHours and is counted the same way. The value is 0 when the database used none
+   * this month, resets to 0 at 00:00 UTC on the first day of each month, and lags actual use by about one hour. It is absent when the value
+   * can't be read.
+   *
    * @public
    */
   MonthlyBackendCapacityUnitHours?: number | undefined;
 }
 
 /**
- * <p>The backend of a branch. Every member except Url is read from the backend each time you call GetBranch. If the backend can't be read, GetBranch fails with a ThrottlingException when the request is throttled, or with a server error otherwise.</p>
+ * The backend of a branch. Every member except Url is read from the backend each time you call GetBranch. If the backend can't be read,
+ * GetBranch fails with a ThrottlingException when the request is throttled, or with a server error otherwise.
+ *
  * @public
  */
 export interface BranchBackend {
   /**
-   * <p>The URL of the branch's backend.</p>
+   * The URL of the branch's backend.
+   *
    * @public
    */
   Url?: string | undefined;
 
   /**
-   * <p>The lifecycle status of the branch. Absent only when the status isn't one that this API recognizes.</p>
+   * The lifecycle status of the branch. Absent only when the status isn't one that this API recognizes.
+   *
    * @public
    */
   Status?: BranchStatus | undefined;
 
   /**
-   * <p>The database settings that are in effect on the branch's database cluster. These are the settings that the most recent deployment applied, or the cluster's defaults if no deployment has set any. A deployment that changes them completes only after they are applied. They can differ from the environment's Backend.Database settings, which take effect at the next deployment. Absent before the branch has its own database cluster.</p>
+   * The database settings that are in effect on the branch's database cluster. These are the settings that the most recent deployment
+   * applied, or the cluster's defaults if no deployment has set any. A deployment that changes them completes only after they are applied.
+   * They can differ from the environment's Backend.Database settings, which take effect at the next deployment. Absent before the branch
+   * has its own database cluster.
+   *
    * @public
    */
   DatabaseConfig?: BranchDatabaseConfiguration | undefined;
 
   /**
-   * <p>The authentication settings of the branch's live deployment, as a JSON document. These can differ from the environment's Backend.Auth settings, which take effect at the next deployment. Absent when the live deployment's configuration has no authentication settings, or when no deployment with backend settings has gone live.</p>
+   * The authentication settings of the branch's live deployment, as a JSON document. These can differ from the environment's Backend.Auth
+   * settings, which take effect at the next deployment. Absent when the live deployment's configuration has no authentication settings, or
+   * when no deployment with backend settings has gone live.
+   *
    * @public
    */
   Auth?: string | undefined;
 
   /**
-   * <p>The latest usage sample of the branch's database. Absent before the first sample, or for a branch that was created by RestoreBranch.</p>
+   * The latest usage sample of the branch's database. Absent before the first sample, or for a branch that was created by RestoreBranch.
+   *
    * @public
    */
   DatabaseUsage?: BranchDatabaseUsage | undefined;
 
   /**
-   * <p>The connection details for the branch's database. Absent when connections aren't available for the branch, or before the branch has a database.</p>
+   * The connection details for the branch's database. Absent when connections aren't available for the branch, or before the branch has a
+   * database.
+   *
    * @public
    */
   DatabaseConnection?: BranchDatabaseConnection | undefined;
 }
 
 /**
- * <p>The branch that a restored branch was restored from, and the point in time it was restored to.</p>
+ * The branch that a restored branch was restored from, and the point in time it was restored to.
+ *
  * @public
  */
 export interface RestoreSourceBranch {
   /**
-   * <p>The name of the branch that the data was restored from.</p>
+   * The name of the branch that the data was restored from.
+   *
    * @public
    */
   BranchName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the branch that the data was restored from.</p>
+   * The Amazon Resource Name (ARN) of the branch that the data was restored from.
+   *
    * @public
    */
   BranchArn: string | undefined;
 
   /**
-   * <p>The point in time that the data was restored to.</p>
+   * The point in time that the data was restored to.
+   *
    * @public
    */
   RestoreToTime: Date | undefined;
@@ -1782,49 +2041,58 @@ export interface RestoreSourceBranch {
  */
 export interface GetBranchResponse {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The name of the branch.</p>
+   * The name of the branch.
+   *
    * @public
    */
   BranchName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the branch.</p>
+   * The Amazon Resource Name (ARN) of the branch.
+   *
    * @public
    */
   BranchArn: string | undefined;
 
   /**
-   * <p>The name of the Git branch that the branch was created for. Present only for a branch that was created for a Git branch.</p>
+   * The name of the Git branch that the branch was created for. Present only for a branch that was created for a Git branch.
+   *
    * @public
    */
   GitBranchName?: string | undefined;
 
   /**
-   * <p>The time at which the branch was created. The value is in ISO-8601 format.</p>
+   * The time at which the branch was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The backend of the branch. If Amplify can't read the state of the backend, the request fails.</p>
+   * The backend of the branch. If Amplify can't read the state of the backend, the request fails.
+   *
    * @public
    */
   Backend?: BranchBackend | undefined;
 
   /**
-   * <p>The branch that this branch was restored from, and the point in time it was restored to. Present only for a branch that was created by RestoreBranch.</p>
+   * The branch that this branch was restored from, and the point in time it was restored to. Present only for a branch that was created by
+   * RestoreBranch.
+   *
    * @public
    */
   SourceBranch?: RestoreSourceBranch | undefined;
@@ -1835,61 +2103,71 @@ export interface GetBranchResponse {
  */
 export interface ListBranchesRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Summary information about a branch.</p>
+ * Summary information about a branch.
+ *
  * @public
  */
 export interface BranchSummary {
   /**
-   * <p>The name of the branch.</p>
+   * The name of the branch.
+   *
    * @public
    */
   BranchName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the branch.</p>
+   * The Amazon Resource Name (ARN) of the branch.
+   *
    * @public
    */
   BranchArn: string | undefined;
 
   /**
-   * <p>The name of the Git branch that the branch was created for. Present only for a branch that was created for a Git branch.</p>
+   * The name of the Git branch that the branch was created for. Present only for a branch that was created for a Git branch.
+   *
    * @public
    */
   GitBranchName?: string | undefined;
 
   /**
-   * <p>The time at which the branch was created. The value is in ISO-8601 format.</p>
+   * The time at which the branch was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The branch that this branch was restored from. Present only for a branch that was created by RestoreBranch.</p>
+   * The branch that this branch was restored from. Present only for a branch that was created by RestoreBranch.
+   *
    * @public
    */
   SourceBranch?: RestoreSourceBranch | undefined;
@@ -1900,38 +2178,44 @@ export interface BranchSummary {
  */
 export interface ListBranchesResponse {
   /**
-   * <p>The branches for the environment.</p>
+   * The branches for the environment.
+   *
    * @public
    */
   Branches: BranchSummary[] | undefined;
 
   /**
-   * <p>The pagination token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
+   * The pagination token to use to retrieve the next page of results. This value is null when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>The Git source settings to apply to an environment.</p>
+ * The Git source settings to apply to an environment.
+ *
  * @public
  */
 export interface EnvironmentGitSourceRequest {
   /**
-   * <p>The branch name patterns that trigger a deployment.</p>
+   * The branch name patterns that trigger a deployment.
+   *
    * @public
    */
   BranchMatchPatterns: string[] | undefined;
 
   /**
-   * <p>The Git events that trigger a deployment.</p>
+   * The Git events that trigger a deployment.
+   *
    * @public
    */
   DeploymentTriggerEvents?: DeploymentTriggerEvent[] | undefined;
 }
 
 /**
- * <p>The source configuration to apply to an environment.</p>
+ * The source configuration to apply to an environment.
+ *
  * @public
  */
 export type EnvironmentSourceConfigRequest =
@@ -1943,7 +2227,8 @@ export type EnvironmentSourceConfigRequest =
  */
 export namespace EnvironmentSourceConfigRequest {
   /**
-   * <p>The Git source information.</p>
+   * The Git source information.
+   *
    * @public
    */
   export interface GitSourceMember {
@@ -1970,48 +2255,56 @@ export namespace EnvironmentSourceConfigRequest {
 }
 
 /**
- * <p>The alias routing settings for an environment.</p>
+ * The alias routing settings for an environment.
+ *
  * @public
  */
 export interface EnvironmentAliasConfig {
   /**
-   * <p>How the environment alias routes traffic to deployments.</p>
+   * How the environment alias routes traffic to deployments.
+   *
    * @public
    */
   RoutingMode?: EnvironmentAliasRoutingMode | undefined;
 }
 
 /**
- * <p>The version skew protection settings for an environment.</p>
+ * The version skew protection settings for an environment.
+ *
  * @public
  */
 export interface SkewProtectionConfig {
   /**
-   * <p>The status of the resource.</p>
+   * The status of the resource.
+   *
    * @public
    */
   Status?: SkewProtectionStatus | undefined;
 
   /**
-   * <p>The maximum age, in seconds, of the version skew protection cookie.</p>
+   * The maximum age, in seconds, of the version skew protection cookie.
+   *
    * @public
    */
   CookieMaxAgeSeconds?: number | undefined;
 }
 
 /**
- * <p>The web hosting settings to apply to an environment.</p>
+ * The web hosting settings to apply to an environment.
+ *
  * @public
  */
 export interface EnvironmentWebConfigRequest {
   /**
-   * <p>The alias routing settings for the environment.</p>
+   * The alias routing settings for the environment.
+   *
    * @public
    */
   EnvironmentAliasConfig?: EnvironmentAliasConfig | undefined;
 
   /**
-   * <p>The version skew protection settings.</p>
+   * The version skew protection settings.
+   *
    * @public
    */
   SkewProtectionConfig?: SkewProtectionConfig | undefined;
@@ -2022,61 +2315,72 @@ export interface EnvironmentWebConfigRequest {
  */
 export interface CreateEnvironmentRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>
+   * The Amazon Resource Name (ARN) of the IAM role for the environment.
+   *
    * @public
    */
   EnvironmentRoleArn: string | undefined;
 
   /**
-   * <p>The permission mode for the environment's IAM role.</p>
+   * The permission mode for the environment's IAM role.
+   *
    * @public
    */
   EnvironmentRolePermissionMode?: EnvironmentRolePermissionMode | undefined;
 
   /**
-   * <p>The source configuration for the environment.</p>
+   * The source configuration for the environment.
+   *
    * @public
    */
   SourceConfig?: EnvironmentSourceConfigRequest | undefined;
 
   /**
-   * <p>The gradual rollout settings for the environment.</p>
+   * The gradual rollout settings for the environment.
+   *
    * @public
    */
   GradualRolloutConfig?: GradualRolloutConfig | undefined;
 
   /**
-   * <p>The tags to apply to the resource.</p>
+   * The tags to apply to the resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The web hosting settings for the environment.</p>
+   * The web hosting settings for the environment.
+   *
    * @public
    */
   Web?: EnvironmentWebConfigRequest | undefined;
 
   /**
-   * <p>The VPC network configuration for the environment.</p>
+   * The VPC network configuration for the environment.
+   *
    * @public
    */
   NetworkConfig?: EnvironmentNetworkConfigRequest | undefined;
 
   /**
-   * <p>The backend settings for the environment. You can specify this only when the app has a backend. If you omit this, the default authentication settings and the plan's default database settings are used.</p>
+   * The backend settings for the environment. You can specify this only when the app has a backend. If you omit this, the default
+   * authentication settings and the plan's default database settings are used.
+   *
    * @public
    */
   Backend?: EnvironmentBackendConfigRequest | undefined;
@@ -2087,7 +2391,8 @@ export interface CreateEnvironmentRequest {
  */
 export interface CreateEnvironmentResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   EnvironmentArn: string | undefined;
@@ -2098,13 +2403,15 @@ export interface CreateEnvironmentResponse {
  */
 export interface DeleteEnvironmentRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
@@ -2120,19 +2427,22 @@ export interface DeleteEnvironmentResponse {}
  */
 export interface DeleteEnvironmentVariablesRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The keys of the environment variables to delete.</p>
+   * The keys of the environment variables to delete.
+   *
    * @public
    */
   Keys: string[] | undefined;
@@ -2144,37 +2454,43 @@ export interface DeleteEnvironmentVariablesRequest {
 export interface DeleteEnvironmentVariablesResponse {}
 
 /**
- * <p>The Git source information to use for a deployment.</p>
+ * The Git source information to use for a deployment.
+ *
  * @public
  */
 export interface DeploymentGitSourceRequest {
   /**
-   * <p>The Git reference to deploy, such as a branch or tag.</p>
+   * The Git reference to deploy, such as a branch or tag.
+   *
    * @public
    */
   GitRef: string | undefined;
 }
 
 /**
- * <p>The manually uploaded source information to use for a deployment.</p>
+ * The manually uploaded source information to use for a deployment.
+ *
  * @public
  */
 export interface DeploymentManualUploadSourceRequest {
   /**
-   * <p>The ID of the source upload.</p>
+   * The ID of the source upload.
+   *
    * @public
    */
   SourceUploadId: string | undefined;
 
   /**
-   * <p>The type of source, such as source code or a prebuilt artifact.</p>
+   * The type of source, such as source code or a prebuilt artifact.
+   *
    * @public
    */
   SourceType: SourceType | undefined;
 }
 
 /**
- * <p>The source configuration to use for a deployment.</p>
+ * The source configuration to use for a deployment.
+ *
  * @public
  */
 export type DeploymentSourceConfigRequest =
@@ -2187,7 +2503,8 @@ export type DeploymentSourceConfigRequest =
  */
 export namespace DeploymentSourceConfigRequest {
   /**
-   * <p>The Git source information.</p>
+   * The Git source information.
+   *
    * @public
    */
   export interface GitSourceMember {
@@ -2197,7 +2514,8 @@ export namespace DeploymentSourceConfigRequest {
   }
 
   /**
-   * <p>The manually uploaded source information.</p>
+   * The manually uploaded source information.
+   *
    * @public
    */
   export interface ManualUploadSourceMember {
@@ -2231,43 +2549,54 @@ export namespace DeploymentSourceConfigRequest {
  */
 export interface CreateDeploymentRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The source to deploy.</p>
+   * The source to deploy.
+   *
    * @public
    */
   SourceConfig?: DeploymentSourceConfigRequest | undefined;
 
   /**
-   * <p>The description of the deployment.</p>
+   * The description of the deployment.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The tags to apply to the resource.</p>
+   * The tags to apply to the resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the branch to deploy to. This applies only to an app with a backend. The branch must belong to the same app and environment. In the Production environment, it must be the production branch. If you omit this, Amplify chooses the branch and creates it if it doesn't exist.</p>
+   * The Amazon Resource Name (ARN) of the branch to deploy to. This applies only to an app with a backend. The branch must belong to the
+   * same app and environment. In the Production environment, it must be the production branch. If you omit this, Amplify chooses the branch
+   * and creates it if it doesn't exist.
+   *
    * @public
    */
   BranchArn?: string | undefined;
 
   /**
-   * <p>Specifies what the deployment does with the branch's publishable key, for an app with a backend. CREATE_NEW creates a new key that this deployment and later deployments use. The previous key stays active until you revoke it with RevokeApiKey. REUSE, the default, uses the branch's current key.</p>
+   * Specifies what the deployment does with the branch's publishable key, for an app with a backend. CREATE_NEW creates a new key that this
+   * deployment and later deployments use. The previous key stays active until you revoke it with RevokeApiKey. REUSE, the default, uses the
+   * branch's current key.
+   *
    * @public
    */
   PublishableKeyAction?: PublishableKeyAction | undefined;
@@ -2278,19 +2607,22 @@ export interface CreateDeploymentRequest {
  */
 export interface CreateDeploymentResponse {
   /**
-   * <p>The ID of the deployment.</p>
+   * The ID of the deployment.
+   *
    * @public
    */
   DeploymentId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the deployment.</p>
+   * The Amazon Resource Name (ARN) of the deployment.
+   *
    * @public
    */
   DeploymentArn: string | undefined;
 
   /**
-   * <p>The status of the deployment.</p>
+   * The status of the deployment.
+   *
    * @public
    */
   Status: DeploymentStatus | undefined;
@@ -2301,19 +2633,22 @@ export interface CreateDeploymentResponse {
  */
 export interface DeleteDeploymentRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The ID of the deployment.</p>
+   * The ID of the deployment.
+   *
    * @public
    */
   DeploymentId: string | undefined;
@@ -2329,206 +2664,241 @@ export interface DeleteDeploymentResponse {}
  */
 export interface GetDeploymentRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The ID of the deployment.</p>
+   * The ID of the deployment.
+   *
    * @public
    */
   DeploymentId: string | undefined;
 }
 
 /**
- * <p>The database settings for an environment. An absent member uses the plan's default.</p>
+ * The database settings for an environment. An absent member uses the plan's default.
+ *
  * @public
  */
 export interface DatabaseConfig {
   /**
-   * <p>The maximum number of backend capacity units that the environment's database can scale to.</p>
+   * The maximum number of backend capacity units that the environment's database can scale to.
+   *
    * @public
    */
   MaxBackendCapacityUnits?: number | undefined;
 
   /**
-   * <p>The number of days that automated backups are kept. This is also how far back the environment's database can be restored.</p>
+   * The number of days that automated backups are kept. This is also how far back the environment's database can be restored.
+   *
    * @public
    */
   BackupRetentionDays?: number | undefined;
 }
 
 /**
- * <p>The backend settings that a deployment captured when it was created.</p>
+ * The backend settings that a deployment captured when it was created.
+ *
  * @public
  */
 export interface DeploymentBackend {
   /**
-   * <p>The directory that contains the migration files, relative to the root of the source.</p>
+   * The directory that contains the migration files, relative to the root of the source.
+   *
    * @public
    */
   MigrationsDirectory?: string | undefined;
 
   /**
-   * <p>The authentication settings that the deployment sent to its branch, as a JSON document, whether or not the deployment succeeded.</p>
+   * The authentication settings that the deployment sent to its branch, as a JSON document, whether or not the deployment succeeded.
+   *
    * @public
    */
   Auth?: string | undefined;
 
   /**
-   * <p>The database settings that the deployment sent to its branch, whether or not the deployment succeeded.</p>
+   * The database settings that the deployment sent to its branch, whether or not the deployment succeeded.
+   *
    * @public
    */
   Database?: DatabaseConfig | undefined;
 }
 
 /**
- * <p>The backend settings of a branch when a deployment ran.</p>
+ * The backend settings of a branch when a deployment ran.
+ *
  * @public
  */
 export interface DeploymentBranchBackend {
   /**
-   * <p>The URL of the branch's backend when the deployment ran.</p>
+   * The URL of the branch's backend when the deployment ran.
+   *
    * @public
    */
   Url?: string | undefined;
 
   /**
-   * <p>The ID of the publishable key that the deployment was built with. Use this ID with GetApiKey or RevokeApiKey.</p>
+   * The ID of the publishable key that the deployment was built with. Use this ID with GetApiKey or RevokeApiKey.
+   *
    * @public
    */
   PublishableKeyId?: string | undefined;
 }
 
 /**
- * <p>The branch that a deployment ran against.</p>
+ * The branch that a deployment ran against.
+ *
  * @public
  */
 export interface DeploymentBranch {
   /**
-   * <p>The name of the branch.</p>
+   * The name of the branch.
+   *
    * @public
    */
   BranchName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the branch.</p>
+   * The Amazon Resource Name (ARN) of the branch.
+   *
    * @public
    */
   BranchArn: string | undefined;
 
   /**
-   * <p>The backend settings of the branch when the deployment ran.</p>
+   * The backend settings of the branch when the deployment ran.
+   *
    * @public
    */
   Backend?: DeploymentBranchBackend | undefined;
 }
 
 /**
- * <p>An environment variable for an environment.</p>
+ * An environment variable for an environment.
+ *
  * @public
  */
 export interface EnvironmentVariableOutput {
   /**
-   * <p>The key of the environment variable.</p>
+   * The key of the environment variable.
+   *
    * @public
    */
   Key: string | undefined;
 
   /**
-   * <p>The value of the environment variable. Omitted for secrets.</p>
+   * The value of the environment variable. Omitted for secrets.
+   *
    * @public
    */
   Value?: string | undefined;
 
   /**
-   * <p>The type of the environment variable.</p>
+   * The type of the environment variable.
+   *
    * @public
    */
   Type: EnvironmentVariableType | undefined;
 
   /**
-   * <p>An optional comment describing the environment variable.</p>
+   * An optional comment describing the environment variable.
+   *
    * @public
    */
   Comment?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the integration that provides this environment variable, if any.</p>
+   * The Amazon Resource Name (ARN) of the integration that provides this environment variable, if any.
+   *
    * @public
    */
   SourceIntegrationArn?: string | undefined;
 
   /**
-   * <p>The scope where the environment variable is available.</p>
+   * The scope where the environment variable is available.
+   *
    * @public
    */
   Scope?: EnvironmentVariableScope | undefined;
 }
 
 /**
- * <p>The Git source information for a deployment.</p>
+ * The Git source information for a deployment.
+ *
  * @public
  */
 export interface DeploymentGitSource {
   /**
-   * <p>The Git reference to deploy, such as a branch or tag.</p>
+   * The Git reference to deploy, such as a branch or tag.
+   *
    * @public
    */
   GitRef: string | undefined;
 
   /**
-   * <p>The URL of the source repository.</p>
+   * The URL of the source repository.
+   *
    * @public
    */
   RepositoryUrl: string | undefined;
 
   /**
-   * <p>The commit ID of the source.</p>
+   * The commit ID of the source.
+   *
    * @public
    */
   CommitId?: string | undefined;
 
   /**
-   * <p>The commit message of the source.</p>
+   * The commit message of the source.
+   *
    * @public
    */
   CommitMessage?: string | undefined;
 
   /**
-   * <p>The author of the commit.</p>
+   * The author of the commit.
+   *
    * @public
    */
   Author?: string | undefined;
 }
 
 /**
- * <p>The manually uploaded source information for a deployment.</p>
+ * The manually uploaded source information for a deployment.
+ *
  * @public
  */
 export interface DeploymentManualUploadSource {
   /**
-   * <p>The ID of the source upload.</p>
+   * The ID of the source upload.
+   *
    * @public
    */
   SourceUploadId: string | undefined;
 
   /**
-   * <p>The type of source, such as source code or a prebuilt artifact. If you use PREBUILT_ARTIFACT, Amplify Gen 3 uploads your source as-is; however, when you deploy your app, Amplify Gen 3 still optimizes artifacts for performance.</p>
+   * The type of source, such as source code or a prebuilt artifact. If you use PREBUILT_ARTIFACT, Amplify Gen 3 uploads your source as-is;
+   * however, when you deploy your app, Amplify Gen 3 still optimizes artifacts for performance.
+   *
    * @public
    */
   SourceType: SourceType | undefined;
 }
 
 /**
- * <p>The source configuration for a deployment.</p>
+ * The source configuration for a deployment.
+ *
  * @public
  */
 export type DeploymentSourceConfig =
@@ -2541,7 +2911,8 @@ export type DeploymentSourceConfig =
  */
 export namespace DeploymentSourceConfig {
   /**
-   * <p>The Git source information.</p>
+   * The Git source information.
+   *
    * @public
    */
   export interface GitSourceMember {
@@ -2551,7 +2922,8 @@ export namespace DeploymentSourceConfig {
   }
 
   /**
-   * <p>The manually uploaded source information.</p>
+   * The manually uploaded source information.
+   *
    * @public
    */
   export interface ManualUploadSourceMember {
@@ -2581,108 +2953,127 @@ export namespace DeploymentSourceConfig {
 }
 
 /**
- * <p>The build step of a deployment.</p>
+ * The build step of a deployment.
+ *
  * @public
  */
 export interface BuildStep {
   /**
-   * <p>The status of the step.</p>
+   * The status of the step.
+   *
    * @public
    */
   Status: DeploymentStepStatus | undefined;
 
   /**
-   * <p>The time at which the step started.</p>
+   * The time at which the step started.
+   *
    * @public
    */
   StartedAt?: Date | undefined;
 
   /**
-   * <p>The time at which the step ended.</p>
+   * The time at which the step ended.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 }
 
 /**
- * <p>The deploy step of a deployment.</p>
+ * The deploy step of a deployment.
+ *
  * @public
  */
 export interface DeployStep {
   /**
-   * <p>The status of the step.</p>
+   * The status of the step.
+   *
    * @public
    */
   Status: DeploymentStepStatus | undefined;
 
   /**
-   * <p>The time at which the step started.</p>
+   * The time at which the step started.
+   *
    * @public
    */
   StartedAt?: Date | undefined;
 
   /**
-   * <p>The time at which the step ended.</p>
+   * The time at which the step ended.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 }
 
 /**
- * <p>The database migration step of a deployment. A step with no migrations to apply succeeds with an empty list of applied migrations.</p>
+ * The database migration step of a deployment. A step with no migrations to apply succeeds with an empty list of applied migrations.
+ *
  * @public
  */
 export interface MigrationStep {
   /**
-   * <p>The status of the step.</p>
+   * The status of the step.
+   *
    * @public
    */
   Status: DeploymentStepStatus | undefined;
 
   /**
-   * <p>The time at which the step started.</p>
+   * The time at which the step started.
+   *
    * @public
    */
   StartedAt?: Date | undefined;
 
   /**
-   * <p>The time at which the step ended.</p>
+   * The time at which the step ended.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The names of the migrations that the step applied.</p>
+   * The names of the migrations that the step applied.
+   *
    * @public
    */
   AppliedMigrationNames?: string[] | undefined;
 
   /**
-   * <p>The names of the migrations that the step skipped.</p>
+   * The names of the migrations that the step skipped.
+   *
    * @public
    */
   SkippedMigrationNames?: string[] | undefined;
 }
 
 /**
- * <p>The steps of a deployment. A step that doesn't apply to the deployment is absent. For example, a frontend-only app has no migration step. A step that hasn't run has a status of NOT_STARTED.</p>
+ * The steps of a deployment. A step that doesn't apply to the deployment is absent. For example, a frontend-only app has no migration
+ * step. A step that hasn't run has a status of NOT_STARTED.
+ *
  * @public
  */
 export interface DeploymentSteps {
   /**
-   * <p>The build step.</p>
+   * The build step.
+   *
    * @public
    */
   Build?: BuildStep | undefined;
 
   /**
-   * <p>The database migration step.</p>
+   * The database migration step.
+   *
    * @public
    */
   Migration?: MigrationStep | undefined;
 
   /**
-   * <p>The deploy step.</p>
+   * The deploy step.
+   *
    * @public
    */
   Deploy?: DeployStep | undefined;
@@ -2693,121 +3084,141 @@ export interface DeploymentSteps {
  */
 export interface GetDeploymentResponse {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The ID of the deployment.</p>
+   * The ID of the deployment.
+   *
    * @public
    */
   DeploymentId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the deployment.</p>
+   * The Amazon Resource Name (ARN) of the deployment.
+   *
    * @public
    */
   DeploymentArn: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The source configuration for the deployment.</p>
+   * The source configuration for the deployment.
+   *
    * @public
    */
   SourceConfig?: DeploymentSourceConfig | undefined;
 
   /**
-   * <p>The description of the deployment.</p>
+   * The description of the deployment.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The status of the deployment.</p>
+   * The status of the deployment.
+   *
    * @public
    */
   Status: DeploymentStatus | undefined;
 
   /**
-   * <p>The fully qualified domain name.</p>
+   * The fully qualified domain name.
+   *
    * @public
    */
   DomainName?: string | undefined;
 
   /**
-   * <p>The aliases.</p>
+   * The aliases.
+   *
    * @public
    */
   Aliases?: AliasSummary[] | undefined;
 
   /**
-   * <p>The environment variables.</p>
+   * The environment variables.
+   *
    * @public
    */
   EnvironmentVariables?: EnvironmentVariableOutput[] | undefined;
 
   /**
-   * <p>The time at which the deployment was created. The value is in ISO-8601 format.</p>
+   * The time at which the deployment was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which processing started. The value is in ISO-8601 format.</p>
+   * The time at which processing started. The value is in ISO-8601 format.
+   *
    * @public
    */
   StartedAt?: Date | undefined;
 
   /**
-   * <p>The time at which processing ended. The value is in ISO-8601 format.</p>
+   * The time at which processing ended. The value is in ISO-8601 format.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The time at which the deployment expired. The value is in ISO-8601 format.</p>
+   * The time at which the deployment expired. The value is in ISO-8601 format.
+   *
    * @public
    */
   ExpiredAt?: Date | undefined;
 
   /**
-   * <p>The reason for the status.</p>
+   * The reason for the status.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>A code that identifies the reason for the status.</p>
+   * A code that identifies the reason for the status.
+   *
    * @public
    */
   StatusReasonCode?: DeploymentStatusReasonCode | undefined;
 
   /**
-   * <p>The IAM session policy, as a JSON document, that the app's runtime was scoped to for this deployment.</p>
+   * The IAM session policy, as a JSON document, that the app's runtime was scoped to for this deployment.
+   *
    * @public
    */
   SessionPolicy?: string | undefined;
 
   /**
-   * <p>The branch that the deployment ran against. Present after the deployment's branch exists.</p>
+   * The branch that the deployment ran against. Present after the deployment's branch exists.
+   *
    * @public
    */
   Branch?: DeploymentBranch | undefined;
 
   /**
-   * <p>The backend settings that the deployment captured when it was created. Present only when the app has a backend.</p>
+   * The backend settings that the deployment captured when it was created. Present only when the app has a backend.
+   *
    * @public
    */
   Backend?: DeploymentBackend | undefined;
 
   /**
-   * <p>The steps of the deployment. Each step that applies to the deployment is present from the time that the deployment is created.</p>
+   * The steps of the deployment. Each step that applies to the deployment is present from the time that the deployment is created.
+   *
    * @public
    */
   Steps?: DeploymentSteps | undefined;
@@ -2818,146 +3229,177 @@ export interface GetDeploymentResponse {
  */
 export interface GetEnvironmentRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 }
 
 /**
- * <p>The Amazon CloudWatch Logs delivery settings for database logs. Amplify delivers the logs to a log group that it creates in your account, named /aws/amplifygen3/app-name/environment-name/database-logs.</p>
+ * The Amazon CloudWatch Logs delivery settings for database logs. Amplify delivers the logs to a log group that it creates in your
+ * account, named /aws/amplifygen3/app-name/environment-name/database-logs.
+ *
  * @public
  */
 export interface DatabaseCloudWatchLogsDeliveryConfig {
   /**
-   * <p>Specifies whether database logs are delivered to CloudWatch Logs.</p>
+   * Specifies whether database logs are delivered to CloudWatch Logs.
+   *
    * @public
    */
   Status: DatabaseCloudWatchLogsDeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of database log lines that are delivered to CloudWatch Logs, from 0 to 100. Absent when no rate is stored, in which case 100% of the lines are delivered.</p>
+   * The percentage of database log lines that are delivered to CloudWatch Logs, from 0 to 100. Absent when no rate is stored, in which case
+   * 100% of the lines are delivered.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon CloudWatch Logs log group that receives the database logs. Present while delivery is ENABLED.</p>
+   * The Amazon Resource Name (ARN) of the Amazon CloudWatch Logs log group that receives the database logs. Present while delivery is
+   * ENABLED.
+   *
    * @public
    */
   LogGroupArn?: string | undefined;
 }
 
 /**
- * <p>The Amazon S3 delivery settings for database logs. Amplify delivers the logs to an S3 bucket in your account.</p>
+ * The Amazon S3 delivery settings for database logs. Amplify delivers the logs to an S3 bucket in your account.
+ *
  * @public
  */
 export interface DatabaseS3DeliveryConfig {
   /**
-   * <p>Specifies whether database logs are delivered to Amazon S3.</p>
+   * Specifies whether database logs are delivered to Amazon S3.
+   *
    * @public
    */
   Status: DatabaseS3DeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of database log lines that are delivered to Amazon S3, from 0 to 100. Absent when no rate is stored, in which case 100% of the lines are delivered.</p>
+   * The percentage of database log lines that are delivered to Amazon S3, from 0 to 100. Absent when no rate is stored, in which case 100%
+   * of the lines are delivered.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the S3 bucket that receives the database logs. The bucket is kept while delivery is DISABLED.</p>
+   * The Amazon Resource Name (ARN) of the S3 bucket that receives the database logs. The bucket is kept while delivery is DISABLED.
+   *
    * @public
    */
   BucketArn?: string | undefined;
 }
 
 /**
- * <p>The delivery settings for an environment's database logs. Database logs contain the error, warning, and migration messages from the databases of every branch of the environment. Each destination has its own status and sampling rate.</p>
+ * The delivery settings for an environment's database logs. Database logs contain the error, warning, and migration messages from the
+ * databases of every branch of the environment. Each destination has its own status and sampling rate.
+ *
  * @public
  */
 export interface DatabaseLogConfig {
   /**
-   * <p>The Amazon CloudWatch Logs delivery settings.</p>
+   * The Amazon CloudWatch Logs delivery settings.
+   *
    * @public
    */
   CloudWatchLogsConfig?: DatabaseCloudWatchLogsDeliveryConfig | undefined;
 
   /**
-   * <p>The Amazon S3 delivery settings.</p>
+   * The Amazon S3 delivery settings.
+   *
    * @public
    */
   S3Config?: DatabaseS3DeliveryConfig | undefined;
 }
 
 /**
- * <p>The backend settings for an environment.</p>
+ * The backend settings for an environment.
+ *
  * @public
  */
 export interface EnvironmentBackend {
   /**
-   * <p>The authentication settings for the environment's backend, as a JSON document, from the most recent successful CreateEnvironment or UpdateEnvironment request. The settings take effect at the next deployment.</p>
+   * The authentication settings for the environment's backend, as a JSON document, from the most recent successful CreateEnvironment or
+   * UpdateEnvironment request. The settings take effect at the next deployment.
+   *
    * @public
    */
   Auth?: string | undefined;
 
   /**
-   * <p>The database settings for the environment, from the most recent successful CreateEnvironment or UpdateEnvironment request. The settings take effect at the next deployment.</p>
+   * The database settings for the environment, from the most recent successful CreateEnvironment or UpdateEnvironment request. The settings
+   * take effect at the next deployment.
+   *
    * @public
    */
   Database?: DatabaseConfig | undefined;
 
   /**
-   * <p>The delivery settings for the environment's database logs.</p>
+   * The delivery settings for the environment's database logs.
+   *
    * @public
    */
   DatabaseLogConfig?: DatabaseLogConfig | undefined;
 }
 
 /**
- * <p>The VPC network configuration for an environment.</p>
+ * The VPC network configuration for an environment.
+ *
  * @public
  */
 export interface EnvironmentNetworkConfig {
   /**
-   * <p>The Amazon Resource Name (ARN) of the network connector used for VPC access during builds.</p>
+   * The Amazon Resource Name (ARN) of the network connector used for VPC access during builds.
+   *
    * @public
    */
   BuildNetworkConnectorArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the network connector used for VPC access at runtime.</p>
+   * The Amazon Resource Name (ARN) of the network connector used for VPC access at runtime.
+   *
    * @public
    */
   ComputeNetworkConnectorArn?: string | undefined;
 }
 
 /**
- * <p>The Git source settings for an environment.</p>
+ * The Git source settings for an environment.
+ *
  * @public
  */
 export interface EnvironmentGitSource {
   /**
-   * <p>The branch name patterns that trigger a deployment.</p>
+   * The branch name patterns that trigger a deployment.
+   *
    * @public
    */
   BranchMatchPatterns: string[] | undefined;
 
   /**
-   * <p>The Git events that trigger a deployment.</p>
+   * The Git events that trigger a deployment.
+   *
    * @public
    */
   DeploymentTriggerEvents?: DeploymentTriggerEvent[] | undefined;
 }
 
 /**
- * <p>The source configuration for an environment.</p>
+ * The source configuration for an environment.
+ *
  * @public
  */
 export type EnvironmentSourceConfig =
@@ -2969,7 +3411,8 @@ export type EnvironmentSourceConfig =
  */
 export namespace EnvironmentSourceConfig {
   /**
-   * <p>The Git source information.</p>
+   * The Git source information.
+   *
    * @public
    */
   export interface GitSourceMember {
@@ -2996,102 +3439,119 @@ export namespace EnvironmentSourceConfig {
 }
 
 /**
- * <p>The Amazon CloudWatch Logs delivery settings for AWS WAF logs.</p>
+ * The Amazon CloudWatch Logs delivery settings for AWS WAF logs.
+ *
  * @public
  */
 export interface WafCloudWatchLogsDeliveryConfig {
   /**
-   * <p>The status of the resource.</p>
+   * The status of the resource.
+   *
    * @public
    */
   Status: WafCloudWatchLogsDeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of requests to log.</p>
+   * The percentage of requests to log.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 
   /**
-   * <p>The scope that the setting applies to.</p>
+   * The scope that the setting applies to.
+   *
    * @public
    */
   Scope?: WafLogScope | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon CloudWatch Logs log group.</p>
+   * The Amazon Resource Name (ARN) of the Amazon CloudWatch Logs log group.
+   *
    * @public
    */
   LogGroupArn?: string | undefined;
 }
 
 /**
- * <p>The Amazon S3 delivery settings for AWS WAF logs.</p>
+ * The Amazon S3 delivery settings for AWS WAF logs.
+ *
  * @public
  */
 export interface WafS3DeliveryConfig {
   /**
-   * <p>The status of the resource.</p>
+   * The status of the resource.
+   *
    * @public
    */
   Status: WafS3DeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of requests to log.</p>
+   * The percentage of requests to log.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 
   /**
-   * <p>The scope that the setting applies to.</p>
+   * The scope that the setting applies to.
+   *
    * @public
    */
   Scope?: WafLogScope | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket.</p>
+   * The Amazon Resource Name (ARN) of the Amazon S3 bucket.
+   *
    * @public
    */
   BucketArn?: string | undefined;
 }
 
 /**
- * <p>The AWS WAF log delivery settings for an environment.</p>
+ * The AWS WAF log delivery settings for an environment.
+ *
  * @public
  */
 export interface WafLogConfig {
   /**
-   * <p>The Amazon CloudWatch Logs delivery settings.</p>
+   * The Amazon CloudWatch Logs delivery settings.
+   *
    * @public
    */
   CloudWatchLogsConfig?: WafCloudWatchLogsDeliveryConfig | undefined;
 
   /**
-   * <p>The Amazon S3 delivery settings.</p>
+   * The Amazon S3 delivery settings.
+   *
    * @public
    */
   S3Config?: WafS3DeliveryConfig | undefined;
 }
 
 /**
- * <p>The web hosting settings for an environment.</p>
+ * The web hosting settings for an environment.
+ *
  * @public
  */
 export interface EnvironmentWebConfig {
   /**
-   * <p>The access log delivery settings.</p>
+   * The access log delivery settings.
+   *
    * @public
    */
   AccessLogConfig?: AccessLogConfig | undefined;
 
   /**
-   * <p>The alias routing settings for the environment.</p>
+   * The alias routing settings for the environment.
+   *
    * @public
    */
   EnvironmentAliasConfig?: EnvironmentAliasConfig | undefined;
 
   /**
-   * <p>The version skew protection settings.</p>
+   * The version skew protection settings.
+   *
    * @public
    */
   SkewProtectionConfig?: SkewProtectionConfig | undefined;
@@ -3102,85 +3562,99 @@ export interface EnvironmentWebConfig {
  */
 export interface GetEnvironmentResponse {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   EnvironmentArn: string | undefined;
 
   /**
-   * <p>The type of the environment.</p>
+   * The type of the environment.
+   *
    * @public
    */
   Type: EnvironmentType | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>
+   * The Amazon Resource Name (ARN) of the IAM role for the environment.
+   *
    * @public
    */
   EnvironmentRoleArn: string | undefined;
 
   /**
-   * <p>The permission mode for the environment's IAM role.</p>
+   * The permission mode for the environment's IAM role.
+   *
    * @public
    */
   EnvironmentRolePermissionMode?: EnvironmentRolePermissionMode | undefined;
 
   /**
-   * <p>The source configuration for the environment.</p>
+   * The source configuration for the environment.
+   *
    * @public
    */
   SourceConfig?: EnvironmentSourceConfig | undefined;
 
   /**
-   * <p>A list of the environment's AWS WAF log configurations. Omitted when the environment has no WAF log configuration.</p>
+   * A list of the environment's AWS WAF log configurations. Omitted when the environment has no WAF log configuration.
+   *
    * @public
    */
   WafLogConfigs?: WafLogConfig[] | undefined;
 
   /**
-   * <p>The gradual rollout settings.</p>
+   * The gradual rollout settings.
+   *
    * @public
    */
   GradualRolloutConfig?: GradualRolloutConfig | undefined;
 
   /**
-   * <p>The web hosting settings for the environment.</p>
+   * The web hosting settings for the environment.
+   *
    * @public
    */
   Web?: EnvironmentWebConfig | undefined;
 
   /**
-   * <p>The backend settings for the environment. Database is present only when the app has a backend. Auth is present whenever it is stored.</p>
+   * The backend settings for the environment. Database is present only when the app has a backend. Auth is present whenever it is stored.
+   *
    * @public
    */
   Backend?: EnvironmentBackend | undefined;
 
   /**
-   * <p>The VPC network configuration for the environment.</p>
+   * The VPC network configuration for the environment.
+   *
    * @public
    */
   NetworkConfig?: EnvironmentNetworkConfig | undefined;
 
   /**
-   * <p>The time at which the environment was created. The value is in ISO-8601 format.</p>
+   * The time at which the environment was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the environment was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the environment was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -3191,127 +3665,148 @@ export interface GetEnvironmentResponse {
  */
 export interface ListDeploymentsForEnvironmentRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information for a deployment.</p>
+ * Summary information for a deployment.
+ *
  * @public
  */
 export interface DeploymentSummary {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName?: string | undefined;
 
   /**
-   * <p>The ID of the deployment.</p>
+   * The ID of the deployment.
+   *
    * @public
    */
   DeploymentId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the deployment.</p>
+   * The Amazon Resource Name (ARN) of the deployment.
+   *
    * @public
    */
   DeploymentArn: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The status of the deployment.</p>
+   * The status of the deployment.
+   *
    * @public
    */
   Status: DeploymentStatus | undefined;
 
   /**
-   * <p>The source configuration for the deployment.</p>
+   * The source configuration for the deployment.
+   *
    * @public
    */
   SourceConfig?: DeploymentSourceConfig | undefined;
 
   /**
-   * <p>The description of the deployment.</p>
+   * The description of the deployment.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The fully qualified domain name.</p>
+   * The fully qualified domain name.
+   *
    * @public
    */
   DomainName?: string | undefined;
 
   /**
-   * <p>The time at which the deployment was created. The value is in ISO-8601 format.</p>
+   * The time at which the deployment was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which processing started. The value is in ISO-8601 format.</p>
+   * The time at which processing started. The value is in ISO-8601 format.
+   *
    * @public
    */
   StartedAt?: Date | undefined;
 
   /**
-   * <p>The time at which processing ended. The value is in ISO-8601 format.</p>
+   * The time at which processing ended. The value is in ISO-8601 format.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The time at which the deployment expired. The value is in ISO-8601 format.</p>
+   * The time at which the deployment expired. The value is in ISO-8601 format.
+   *
    * @public
    */
   ExpiredAt?: Date | undefined;
 
   /**
-   * <p>The reason for the status.</p>
+   * The reason for the status.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>A code that identifies the reason for the status.</p>
+   * A code that identifies the reason for the status.
+   *
    * @public
    */
   StatusReasonCode?: DeploymentStatusReasonCode | undefined;
 
   /**
-   * <p>The name of the branch that the deployment ran against.</p>
+   * The name of the branch that the deployment ran against.
+   *
    * @public
    */
   BranchName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the branch that the deployment ran against.</p>
+   * The Amazon Resource Name (ARN) of the branch that the deployment ran against.
+   *
    * @public
    */
   BranchArn?: string | undefined;
@@ -3322,13 +3817,15 @@ export interface DeploymentSummary {
  */
 export interface ListDeploymentsForEnvironmentResponse {
   /**
-   * <p>The deployments.</p>
+   * The deployments.
+   *
    * @public
    */
   Deployments: DeploymentSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3339,109 +3836,127 @@ export interface ListDeploymentsForEnvironmentResponse {
  */
 export interface ListEnvironmentsRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Summary information about the backend settings for an environment.</p>
+ * Summary information about the backend settings for an environment.
+ *
  * @public
  */
 export interface EnvironmentBackendSummary {
   /**
-   * <p>The delivery settings for the environment's database logs.</p>
+   * The delivery settings for the environment's database logs.
+   *
    * @public
    */
   DatabaseLogConfig?: DatabaseLogConfig | undefined;
 }
 
 /**
- * <p>Summary of the web hosting settings for an environment.</p>
+ * Summary of the web hosting settings for an environment.
+ *
  * @public
  */
 export interface EnvironmentWebConfigSummary {
   /**
-   * <p>The access log delivery settings.</p>
+   * The access log delivery settings.
+   *
    * @public
    */
   AccessLogConfig?: AccessLogConfig | undefined;
 }
 
 /**
- * <p>Summary information for an environment.</p>
+ * Summary information for an environment.
+ *
  * @public
  */
 export interface EnvironmentSummary {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   EnvironmentArn: string | undefined;
 
   /**
-   * <p>The type of the environment.</p>
+   * The type of the environment.
+   *
    * @public
    */
   Type: EnvironmentType | undefined;
 
   /**
-   * <p>The source configuration for the environment.</p>
+   * The source configuration for the environment.
+   *
    * @public
    */
   SourceConfig?: EnvironmentSourceConfig | undefined;
 
   /**
-   * <p>A list of the environment's AWS WAF log configurations. Omitted when the environment has no WAF log configuration.</p>
+   * A list of the environment's AWS WAF log configurations. Omitted when the environment has no WAF log configuration.
+   *
    * @public
    */
   WafLogConfigs?: WafLogConfig[] | undefined;
 
   /**
-   * <p>The web hosting settings for the environment.</p>
+   * The web hosting settings for the environment.
+   *
    * @public
    */
   Web?: EnvironmentWebConfigSummary | undefined;
 
   /**
-   * <p>The backend log settings for the environment. Present only when the app has a backend.</p>
+   * The backend log settings for the environment. Present only when the app has a backend.
+   *
    * @public
    */
   Backend?: EnvironmentBackendSummary | undefined;
 
   /**
-   * <p>The time at which the environment was created. The value is in ISO-8601 format.</p>
+   * The time at which the environment was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the environment was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the environment was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -3452,13 +3967,15 @@ export interface EnvironmentSummary {
  */
 export interface ListEnvironmentsResponse {
   /**
-   * <p>The environments.</p>
+   * The environments.
+   *
    * @public
    */
   Environments: EnvironmentSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3469,25 +3986,29 @@ export interface ListEnvironmentsResponse {
  */
 export interface ListEnvironmentVariablesRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3498,49 +4019,57 @@ export interface ListEnvironmentVariablesRequest {
  */
 export interface ListEnvironmentVariablesResponse {
   /**
-   * <p>The environment variables.</p>
+   * The environment variables.
+   *
    * @public
    */
   EnvironmentVariables: EnvironmentVariableOutput[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>An environment variable to set.</p>
+ * An environment variable to set.
+ *
  * @public
  */
 export interface EnvironmentVariableInput {
   /**
-   * <p>The key of the environment variable.</p>
+   * The key of the environment variable.
+   *
    * @public
    */
   Key: string | undefined;
 
   /**
-   * <p>The value of the environment variable.</p>
+   * The value of the environment variable.
+   *
    * @public
    */
   Value: string | undefined;
 
   /**
-   * <p>The type of the environment.</p>
+   * The type of the environment.
+   *
    * @public
    */
   Type: EnvironmentVariableType | undefined;
 
   /**
-   * <p>An optional comment describing the environment variable.</p>
+   * An optional comment describing the environment variable.
+   *
    * @public
    */
   Comment?: string | undefined;
 
   /**
-   * <p>The scope where the environment variable is available. Valid values are BUILD, RUNTIME, BACKEND, and ALL. The default is ALL.</p>
+   * The scope where the environment variable is available. Valid values are BUILD, RUNTIME, BACKEND, and ALL. The default is ALL.
+   *
    * @public
    */
   Scope?: EnvironmentVariableScope | undefined;
@@ -3551,19 +4080,22 @@ export interface EnvironmentVariableInput {
  */
 export interface PutEnvironmentVariablesRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The environment variables.</p>
+   * The environment variables.
+   *
    * @public
    */
   EnvironmentVariables: EnvironmentVariableInput[] | undefined;
@@ -3575,115 +4107,143 @@ export interface PutEnvironmentVariablesRequest {
 export interface PutEnvironmentVariablesResponse {}
 
 /**
- * <p>The Amazon CloudWatch Logs delivery settings to apply to database logs. Amplify delivers the logs to a log group that it creates in your account, named /aws/amplifygen3/app-name/environment-name/database-logs.</p>
+ * The Amazon CloudWatch Logs delivery settings to apply to database logs. Amplify delivers the logs to a log group that it creates in
+ * your account, named /aws/amplifygen3/app-name/environment-name/database-logs.
+ *
  * @public
  */
 export interface DatabaseCloudWatchLogsDeliveryConfigRequest {
   /**
-   * <p>Specifies whether to deliver database logs to CloudWatch Logs.</p>
+   * Specifies whether to deliver database logs to CloudWatch Logs.
+   *
    * @public
    */
   Status: DatabaseCloudWatchLogsDeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of database log lines to deliver to CloudWatch Logs. When Status is ENABLED, specify a value from 1 to 100. When Status is DISABLED, omit this or specify 0. If you omit this, the stored rate is used, or 100 if no rate is stored.</p>
+   * The percentage of database log lines to deliver to CloudWatch Logs. When Status is ENABLED, specify a value from 1 to 100. When Status
+   * is DISABLED, omit this or specify 0. If you omit this, the stored rate is used, or 100 if no rate is stored.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 }
 
 /**
- * <p>The Amazon S3 delivery settings to apply to database logs. Amplify delivers the logs to an S3 bucket in your account.</p>
+ * The Amazon S3 delivery settings to apply to database logs. Amplify delivers the logs to an S3 bucket in your account.
+ *
  * @public
  */
 export interface DatabaseS3DeliveryConfigRequest {
   /**
-   * <p>Specifies whether to deliver database logs to Amazon S3.</p>
+   * Specifies whether to deliver database logs to Amazon S3.
+   *
    * @public
    */
   Status: DatabaseS3DeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of database log lines to deliver to Amazon S3. When Status is ENABLED, specify a value from 1 to 100. When Status is DISABLED, omit this or specify 0. If you omit this, the stored rate is used, or 100 if no rate is stored.</p>
+   * The percentage of database log lines to deliver to Amazon S3. When Status is ENABLED, specify a value from 1 to 100. When Status is
+   * DISABLED, omit this or specify 0. If you omit this, the stored rate is used, or 100 if no rate is stored.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the S3 bucket to deliver the database logs to. Required when Status is ENABLED, unless a bucket is already stored. If you omit this, the stored bucket is used. If you specify a different bucket, delivery moves to that bucket.</p>
+   * The Amazon Resource Name (ARN) of the S3 bucket to deliver the database logs to. Required when Status is ENABLED, unless a bucket is
+   * already stored. If you omit this, the stored bucket is used. If you specify a different bucket, delivery moves to that bucket.
+   *
    * @public
    */
   BucketArn?: string | undefined;
 }
 
 /**
- * <p>The delivery settings to apply to an environment's database logs. If you omit a destination, its stored settings are unchanged. For an environment of an app with a backend, delivery to CloudWatch Logs is enabled at 100% by default, and delivery to Amazon S3 isn't set.</p>
+ * The delivery settings to apply to an environment's database logs. If you omit a destination, its stored settings are unchanged. For an
+ * environment of an app with a backend, delivery to CloudWatch Logs is enabled at 100% by default, and delivery to Amazon S3 isn't set.
+ *
  * @public
  */
 export interface DatabaseLogConfigRequest {
   /**
-   * <p>The Amazon CloudWatch Logs delivery settings.</p>
+   * The Amazon CloudWatch Logs delivery settings.
+   *
    * @public
    */
   CloudWatchLogsConfig?: DatabaseCloudWatchLogsDeliveryConfigRequest | undefined;
 
   /**
-   * <p>The Amazon S3 delivery settings.</p>
+   * The Amazon S3 delivery settings.
+   *
    * @public
    */
   S3Config?: DatabaseS3DeliveryConfigRequest | undefined;
 }
 
 /**
- * <p>The backend settings to update for an environment. If you omit a member, that setting is unchanged.</p>
+ * The backend settings to update for an environment. If you omit a member, that setting is unchanged.
+ *
  * @public
  */
 export interface EnvironmentUpdateBackendRequest {
   /**
-   * <p>The authentication settings for the environment's backend, as a JSON document. If you omit this, the stored settings are unchanged. Specify an empty JSON object (\{\}) to reset the settings to the defaults.</p>
+   * The authentication settings for the environment's backend, as a JSON document. If you omit this, the stored settings are unchanged.
+   * Specify an empty JSON object (\{\}) to reset the settings to the defaults.
+   *
    * @public
    */
   Auth?: string | undefined;
 
   /**
-   * <p>The database settings for the environment. If you omit this, the stored settings are unchanged. If you specify this, it replaces the stored settings, so a member that you omit uses the plan's default. A value above the limit of the account's plan causes the next deployment to fail, not this request, because the plan can change between the two.</p>
+   * The database settings for the environment. If you omit this, the stored settings are unchanged. If you specify this, it replaces the
+   * stored settings, so a member that you omit uses the plan's default. A value above the limit of the account's plan causes the next
+   * deployment to fail, not this request, because the plan can change between the two.
+   *
    * @public
    */
   Database?: DatabaseConfigRequest | undefined;
 
   /**
-   * <p>The delivery settings for the environment's database logs. If you omit this, the stored settings are unchanged. You can specify this only when the app has a backend, unless the request only turns off delivery destinations.</p>
+   * The delivery settings for the environment's database logs. If you omit this, the stored settings are unchanged. You can specify this
+   * only when the app has a backend, unless the request only turns off delivery destinations.
+   *
    * @public
    */
   DatabaseLogConfig?: DatabaseLogConfigRequest | undefined;
 }
 
 /**
- * <p>The VPC network configuration to update for an environment.</p>
+ * The VPC network configuration to update for an environment.
+ *
  * @public
  */
 export interface EnvironmentUpdateNetworkConfigRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the network connector used for VPC access during builds. Set an empty value to remove it.</p>
+   * The Amazon Resource Name (ARN) of the network connector used for VPC access during builds. Set an empty value to remove it.
+   *
    * @public
    */
   BuildNetworkConnectorArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the network connector used for VPC access at runtime. Set an empty value to remove it.</p>
+   * The Amazon Resource Name (ARN) of the network connector used for VPC access at runtime. Set an empty value to remove it.
+   *
    * @public
    */
   ComputeNetworkConnectorArn?: string | undefined;
 }
 
 /**
- * <p>Indicates that no source repository is configured.</p>
+ * Indicates that no source repository is configured.
+ *
  * @public
  */
 export interface NoSource {}
 
 /**
- * <p>The source configuration to update for an environment.</p>
+ * The source configuration to update for an environment.
+ *
  * @public
  */
 export type EnvironmentUpdateSourceConfigRequest =
@@ -3696,7 +4256,8 @@ export type EnvironmentUpdateSourceConfigRequest =
  */
 export namespace EnvironmentUpdateSourceConfigRequest {
   /**
-   * <p>The Git source information.</p>
+   * The Git source information.
+   *
    * @public
    */
   export interface GitSourceMember {
@@ -3706,7 +4267,8 @@ export namespace EnvironmentUpdateSourceConfigRequest {
   }
 
   /**
-   * <p>Removes the configured source repository.</p>
+   * Removes the configured source repository.
+   *
    * @public
    */
   export interface NoSourceMember {
@@ -3736,96 +4298,113 @@ export namespace EnvironmentUpdateSourceConfigRequest {
 }
 
 /**
- * <p>The Amazon CloudWatch Logs delivery settings to apply for AWS WAF logs.</p>
+ * The Amazon CloudWatch Logs delivery settings to apply for AWS WAF logs.
+ *
  * @public
  */
 export interface WafCloudWatchLogsDeliveryConfigRequest {
   /**
-   * <p>The status of the resource.</p>
+   * The status of the resource.
+   *
    * @public
    */
   Status: WafCloudWatchLogsDeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of requests to log.</p>
+   * The percentage of requests to log.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 
   /**
-   * <p>The scope that the setting applies to.</p>
+   * The scope that the setting applies to.
+   *
    * @public
    */
   Scope?: WafLogScope | undefined;
 }
 
 /**
- * <p>The Amazon S3 delivery settings to apply for AWS WAF logs.</p>
+ * The Amazon S3 delivery settings to apply for AWS WAF logs.
+ *
  * @public
  */
 export interface WafS3DeliveryConfigRequest {
   /**
-   * <p>The status of the resource.</p>
+   * The status of the resource.
+   *
    * @public
    */
   Status: WafS3DeliveryStatus | undefined;
 
   /**
-   * <p>The percentage of requests to log.</p>
+   * The percentage of requests to log.
+   *
    * @public
    */
   SamplingRate?: number | undefined;
 
   /**
-   * <p>The scope that the setting applies to.</p>
+   * The scope that the setting applies to.
+   *
    * @public
    */
   Scope?: WafLogScope | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket. If you specify a different bucket while S3 delivery is enabled, delivery moves to that bucket. Logs written during the move may be lost.</p>
+   * The Amazon Resource Name (ARN) of the Amazon S3 bucket. If you specify a different bucket while S3 delivery is enabled, delivery moves
+   * to that bucket. Logs written during the move may be lost.
+   *
    * @public
    */
   BucketArn?: string | undefined;
 }
 
 /**
- * <p>The AWS WAF log delivery settings to apply to an environment.</p>
+ * The AWS WAF log delivery settings to apply to an environment.
+ *
  * @public
  */
 export interface WafLogConfigRequest {
   /**
-   * <p>The Amazon CloudWatch Logs delivery settings.</p>
+   * The Amazon CloudWatch Logs delivery settings.
+   *
    * @public
    */
   CloudWatchLogsConfig?: WafCloudWatchLogsDeliveryConfigRequest | undefined;
 
   /**
-   * <p>The Amazon S3 delivery settings.</p>
+   * The Amazon S3 delivery settings.
+   *
    * @public
    */
   S3Config?: WafS3DeliveryConfigRequest | undefined;
 }
 
 /**
- * <p>The web hosting settings to update for an environment.</p>
+ * The web hosting settings to update for an environment.
+ *
  * @public
  */
 export interface EnvironmentUpdateWebConfigRequest {
   /**
-   * <p>The access log delivery settings.</p>
+   * The access log delivery settings.
+   *
    * @public
    */
   AccessLogConfig?: AccessLogConfigRequest | undefined;
 
   /**
-   * <p>The alias routing settings for the environment.</p>
+   * The alias routing settings for the environment.
+   *
    * @public
    */
   EnvironmentAliasConfig?: EnvironmentAliasConfig | undefined;
 
   /**
-   * <p>The version skew protection settings.</p>
+   * The version skew protection settings.
+   *
    * @public
    */
   SkewProtectionConfig?: SkewProtectionConfig | undefined;
@@ -3836,61 +4415,72 @@ export interface EnvironmentUpdateWebConfigRequest {
  */
 export interface UpdateEnvironmentRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role for the environment.</p>
+   * The Amazon Resource Name (ARN) of the IAM role for the environment.
+   *
    * @public
    */
   EnvironmentRoleArn?: string | undefined;
 
   /**
-   * <p>The permission mode for the environment's IAM role.</p>
+   * The permission mode for the environment's IAM role.
+   *
    * @public
    */
   EnvironmentRolePermissionMode?: EnvironmentRolePermissionMode | undefined;
 
   /**
-   * <p>The source configuration for the environment.</p>
+   * The source configuration for the environment.
+   *
    * @public
    */
   SourceConfig?: EnvironmentUpdateSourceConfigRequest | undefined;
 
   /**
-   * <p>A list of the environment's AWS WAF log configurations.</p>
+   * A list of the environment's AWS WAF log configurations.
+   *
    * @public
    */
   WafLogConfigs?: WafLogConfigRequest[] | undefined;
 
   /**
-   * <p>The gradual rollout settings.</p>
+   * The gradual rollout settings.
+   *
    * @public
    */
   GradualRolloutConfig?: GradualRolloutConfig | undefined;
 
   /**
-   * <p>The web hosting settings for the environment.</p>
+   * The web hosting settings for the environment.
+   *
    * @public
    */
   Web?: EnvironmentUpdateWebConfigRequest | undefined;
 
   /**
-   * <p>The backend settings for the environment. You can specify Auth and Database only when the app has a backend. An app without a backend can specify this only to turn off backend log delivery. If you omit a member, that setting is unchanged.</p>
+   * The backend settings for the environment. You can specify Auth and Database only when the app has a backend. An app without a backend
+   * can specify this only to turn off backend log delivery. If you omit a member, that setting is unchanged.
+   *
    * @public
    */
   Backend?: EnvironmentUpdateBackendRequest | undefined;
 
   /**
-   * <p>The VPC network configuration for the environment.</p>
+   * The VPC network configuration for the environment.
+   *
    * @public
    */
   NetworkConfig?: EnvironmentUpdateNetworkConfigRequest | undefined;
@@ -3906,86 +4496,104 @@ export interface UpdateEnvironmentResponse {}
  */
 export interface GetAppRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 }
 
 /**
- * <p>The usage across all of a backend's branch databases, including branches that were deleted.</p>
+ * The usage across all of a backend's branch databases, including branches that were deleted.
+ *
  * @public
  */
 export interface BackendDatabaseUsage {
   /**
-   * <p>The time at which any of the backend's databases was last used, either by a new connection or by load on an existing connection. An open idle connection doesn't count as use. The value lags by a few minutes and is in ISO-8601 format. Absent when it isn't reported.</p>
+   * The time at which any of the backend's databases was last used, either by a new connection or by load on an existing connection. An
+   * open idle connection doesn't count as use. The value lags by a few minutes and is in ISO-8601 format. Absent when it isn't reported.
+   *
    * @public
    */
   LastUsedAt?: Date | undefined;
 
   /**
-   * <p>The backend capacity unit hours (BCU-hours) that the backend's databases used in the current calendar month (UTC), across all branches. The value is 0 when the databases used none this month, resets to 0 at 00:00 UTC on the first day of each month, and lags actual use by about one hour. Only the Basic plan has a per-backend allowance that this value is compared with.</p>
+   * The backend capacity unit hours (BCU-hours) that the backend's databases used in the current calendar month (UTC), across all branches.
+   * The value is 0 when the databases used none this month, resets to 0 at 00:00 UTC on the first day of each month, and lags actual use by
+   * about one hour. Only the Basic plan has a per-backend allowance that this value is compared with.
+   *
    * @public
    */
   MonthlyBackendCapacityUnitHours?: number | undefined;
 }
 
 /**
- * <p>The backend settings for an app, with defaults applied.</p>
+ * The backend settings for an app, with defaults applied.
+ *
  * @public
  */
 export interface AppBackend {
   /**
-   * <p>The directory that contains the migration files, relative to the root of the source.</p>
+   * The directory that contains the migration files, relative to the root of the source.
+   *
    * @public
    */
   MigrationsDirectory?: string | undefined;
 
   /**
-   * <p>The status of the app's backend. The backend is created asynchronously, so wait until the status is READY before you deploy. Absent when the status can't be read. An absent status doesn't indicate a failure.</p>
+   * The status of the app's backend. The backend is created asynchronously, so wait until the status is READY before you deploy. Absent
+   * when the status can't be read. An absent status doesn't indicate a failure.
+   *
    * @public
    */
   Status?: BackendStatus | undefined;
 
   /**
-   * <p>The usage of the backend's databases. Absent when the usage can't be read.</p>
+   * The usage of the backend's databases. Absent when the usage can't be read.
+   *
    * @public
    */
   DatabaseUsage?: BackendDatabaseUsage | undefined;
 }
 
 /**
- * <p>The GitHub source repository settings for a Gen 3 app.</p>
+ * The GitHub source repository settings for a Gen 3 app.
+ *
  * @public
  */
 export interface AppGitHubSource {
   /**
-   * <p>The URL of the source repository.</p>
+   * The URL of the source repository.
+   *
    * @public
    */
   RepositoryUrl: string | undefined;
 }
 
 /**
- * <p>The GitLab source repository settings for a Gen 3 app.</p>
+ * The GitLab source repository settings for a Gen 3 app.
+ *
  * @public
  */
 export interface AppGitLabSource {
   /**
-   * <p>The URL of the source repository.</p>
+   * The URL of the source repository.
+   *
    * @public
    */
   RepositoryUrl: string | undefined;
 
   /**
-   * <p>The owner of the repository in the Git provider.</p>
+   * The owner of the repository in the Git provider.
+   *
    * @public
    */
   Owner: string | undefined;
 }
 
 /**
- * <p>The source repository configuration for a Gen 3 app.</p>
+ * The source repository configuration for a Gen 3 app.
+ *
  * @public
  */
 export type AppSourceConfig =
@@ -3998,7 +4606,8 @@ export type AppSourceConfig =
  */
 export namespace AppSourceConfig {
   /**
-   * <p>The GitHub source repository settings.</p>
+   * The GitHub source repository settings.
+   *
    * @public
    */
   export interface GitHubSourceMember {
@@ -4008,7 +4617,8 @@ export namespace AppSourceConfig {
   }
 
   /**
-   * <p>The GitLab source repository settings.</p>
+   * The GitLab source repository settings.
+   *
    * @public
    */
   export interface GitLabSourceMember {
@@ -4038,72 +4648,84 @@ export namespace AppSourceConfig {
 }
 
 /**
- * <p>The AWS WAF web ACL association settings for a Gen 3 app.</p>
+ * The AWS WAF web ACL association settings for a Gen 3 app.
+ *
  * @public
  */
 export interface WafConfig {
   /**
-   * <p>The Amazon Resource Name (ARN) of the AWS WAF web ACL.</p>
+   * The Amazon Resource Name (ARN) of the AWS WAF web ACL.
+   *
    * @public
    */
   WebAclArn?: string | undefined;
 
   /**
-   * <p>The status of the AWS WAF web ACL association.</p>
+   * The status of the AWS WAF web ACL association.
+   *
    * @public
    */
   WafStatus?: WafStatus | undefined;
 
   /**
-   * <p>A human-readable explanation of the status. Present when WafStatus is ASSOCIATION_FAILED or DISASSOCIATION_FAILED.</p>
+   * A human-readable explanation of the status. Present when WafStatus is ASSOCIATION_FAILED or DISASSOCIATION_FAILED.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>A code that identifies the reason for the status. Present when WafStatus is ASSOCIATION_FAILED or DISASSOCIATION_FAILED.</p>
+   * A code that identifies the reason for the status. Present when WafStatus is ASSOCIATION_FAILED or DISASSOCIATION_FAILED.
+   *
    * @public
    */
   StatusReasonCode?: WafStatusReasonCode | undefined;
 }
 
 /**
- * <p>The build settings for a Gen 3 app.</p>
+ * The build settings for a Gen 3 app.
+ *
  * @public
  */
 export interface AppBuildConfig {
   /**
-   * <p>The command that installs dependencies during the build.</p>
+   * The command that installs dependencies during the build.
+   *
    * @public
    */
   InstallCommand: string | undefined;
 
   /**
-   * <p>The command that builds the application.</p>
+   * The command that builds the application.
+   *
    * @public
    */
   BuildCommand: string | undefined;
 
   /**
-   * <p>The directory in the repository that contains the application source.</p>
+   * The directory in the repository that contains the application source.
+   *
    * @public
    */
   RootDirectory?: string | undefined;
 
   /**
-   * <p>The directory that contains the build output to deploy.</p>
+   * The directory that contains the build output to deploy.
+   *
    * @public
    */
   OutputDirectory: string | undefined;
 }
 
 /**
- * <p>The web hosting settings for a Gen 3 app.</p>
+ * The web hosting settings for a Gen 3 app.
+ *
  * @public
  */
 export interface AppWebConfig {
   /**
-   * <p>The build settings.</p>
+   * The build settings.
+   *
    * @public
    */
   BuildConfig: AppBuildConfig | undefined;
@@ -4114,49 +4736,57 @@ export interface AppWebConfig {
  */
 export interface GetAppResponse {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the app.</p>
+   * The Amazon Resource Name (ARN) of the app.
+   *
    * @public
    */
   AppArn: string | undefined;
 
   /**
-   * <p>The source configuration for the app.</p>
+   * The source configuration for the app.
+   *
    * @public
    */
   SourceConfig?: AppSourceConfig | undefined;
 
   /**
-   * <p>The web hosting settings for the app.</p>
+   * The web hosting settings for the app.
+   *
    * @public
    */
   Web?: AppWebConfig | undefined;
 
   /**
-   * <p>The backend settings for the app. Present only when the app has a backend.</p>
+   * The backend settings for the app. Present only when the app has a backend.
+   *
    * @public
    */
   Backend?: AppBackend | undefined;
 
   /**
-   * <p>A list of the app's AWS WAF configurations. Omitted when the app has no web ACL association.</p>
+   * A list of the app's AWS WAF configurations. Omitted when the app has no web ACL association.
+   *
    * @public
    */
   WafConfigs?: WafConfig[] | undefined;
 
   /**
-   * <p>The time at which the app was created. The value is in ISO-8601 format.</p>
+   * The time at which the app was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the app was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the app was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -4167,49 +4797,57 @@ export interface GetAppResponse {
  */
 export interface ListAppsRequest {
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information for a Gen 3 app.</p>
+ * Summary information for a Gen 3 app.
+ *
  * @public
  */
 export interface AppSummary {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the app.</p>
+   * The Amazon Resource Name (ARN) of the app.
+   *
    * @public
    */
   AppArn: string | undefined;
 
   /**
-   * <p>The source configuration for the app.</p>
+   * The source configuration for the app.
+   *
    * @public
    */
   SourceConfig?: AppSourceConfig | undefined;
 
   /**
-   * <p>The time at which the app was created. The value is in ISO-8601 format.</p>
+   * The time at which the app was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the app was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the app was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -4220,13 +4858,15 @@ export interface AppSummary {
  */
 export interface ListAppsResponse {
   /**
-   * <p>The Gen 3 apps.</p>
+   * The Gen 3 apps.
+   *
    * @public
    */
   Apps: AppSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4237,19 +4877,22 @@ export interface ListAppsResponse {
  */
 export interface ListDeploymentsForAppRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4260,13 +4903,15 @@ export interface ListDeploymentsForAppRequest {
  */
 export interface ListDeploymentsForAppResponse {
   /**
-   * <p>The deployments.</p>
+   * The deployments.
+   *
    * @public
    */
   Deployments: DeploymentSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4277,7 +4922,8 @@ export interface ListDeploymentsForAppResponse {
  */
 export interface ResumeBackendRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
@@ -4288,44 +4934,52 @@ export interface ResumeBackendRequest {
  */
 export interface ResumeBackendResponse {
   /**
-   * <p>The status of the backend after the request. The status is RESUMING, or PAUSING if a pause is still in progress. In that case, the resume starts after the pause finishes.</p>
+   * The status of the backend after the request. The status is RESUMING, or PAUSING if a pause is still in progress. In that case, the
+   * resume starts after the pause finishes.
+   *
    * @public
    */
   Status: BackendStatus | undefined;
 }
 
 /**
- * <p>The GitHub source repository settings to update for a Gen 3 app.</p>
+ * The GitHub source repository settings to update for a Gen 3 app.
+ *
  * @public
  */
 export interface AppUpdateGitHubSourceRequest {
   /**
-   * <p>The URL of the source repository.</p>
+   * The URL of the source repository.
+   *
    * @public
    */
   RepositoryUrl: string | undefined;
 }
 
 /**
- * <p>The GitLab source repository settings to update for a Gen 3 app.</p>
+ * The GitLab source repository settings to update for a Gen 3 app.
+ *
  * @public
  */
 export interface AppUpdateGitLabSourceRequest {
   /**
-   * <p>The URL of the source repository.</p>
+   * The URL of the source repository.
+   *
    * @public
    */
   RepositoryUrl: string | undefined;
 
   /**
-   * <p>The owner of the repository in the Git provider.</p>
+   * The owner of the repository in the Git provider.
+   *
    * @public
    */
   Owner: string | undefined;
 }
 
 /**
- * <p>The source repository configuration to update for a Gen 3 app.</p>
+ * The source repository configuration to update for a Gen 3 app.
+ *
  * @public
  */
 export type AppUpdateSourceConfigRequest =
@@ -4339,7 +4993,8 @@ export type AppUpdateSourceConfigRequest =
  */
 export namespace AppUpdateSourceConfigRequest {
   /**
-   * <p>The GitHub source repository settings.</p>
+   * The GitHub source repository settings.
+   *
    * @public
    */
   export interface GitHubSourceMember {
@@ -4350,7 +5005,8 @@ export namespace AppUpdateSourceConfigRequest {
   }
 
   /**
-   * <p>The GitLab source repository settings.</p>
+   * The GitLab source repository settings.
+   *
    * @public
    */
   export interface GitLabSourceMember {
@@ -4361,7 +5017,8 @@ export namespace AppUpdateSourceConfigRequest {
   }
 
   /**
-   * <p>Removes the configured source repository.</p>
+   * Removes the configured source repository.
+   *
    * @public
    */
   export interface NoSourceMember {
@@ -4394,42 +5051,49 @@ export namespace AppUpdateSourceConfigRequest {
 }
 
 /**
- * <p>The build settings to update for a Gen 3 app.</p>
+ * The build settings to update for a Gen 3 app.
+ *
  * @public
  */
 export interface AppUpdateBuildConfigRequest {
   /**
-   * <p>The command that installs dependencies during the build.</p>
+   * The command that installs dependencies during the build.
+   *
    * @public
    */
   InstallCommand?: string | undefined;
 
   /**
-   * <p>The command that builds the application.</p>
+   * The command that builds the application.
+   *
    * @public
    */
   BuildCommand?: string | undefined;
 
   /**
-   * <p>The directory in the repository that contains the application source.</p>
+   * The directory in the repository that contains the application source.
+   *
    * @public
    */
   RootDirectory?: string | undefined;
 
   /**
-   * <p>The directory that contains the build output to deploy.</p>
+   * The directory that contains the build output to deploy.
+   *
    * @public
    */
   OutputDirectory?: string | undefined;
 }
 
 /**
- * <p>The web hosting settings to update for a Gen 3 app.</p>
+ * The web hosting settings to update for a Gen 3 app.
+ *
  * @public
  */
 export interface AppUpdateWebConfigRequest {
   /**
-   * <p>The build settings.</p>
+   * The build settings.
+   *
    * @public
    */
   BuildConfig?: AppUpdateBuildConfigRequest | undefined;
@@ -4440,25 +5104,30 @@ export interface AppUpdateWebConfigRequest {
  */
 export interface UpdateAppRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The source configuration for the app.</p>
+   * The source configuration for the app.
+   *
    * @public
    */
   SourceConfig?: AppUpdateSourceConfigRequest | undefined;
 
   /**
-   * <p>The web hosting settings for the app.</p>
+   * The web hosting settings for the app.
+   *
    * @public
    */
   Web?: AppUpdateWebConfigRequest | undefined;
 
   /**
-   * <p>The backend settings for the app. Specify this to add a backend to an app that doesn't have one. For an app that already has a backend, you can change only the migrations directory. Omit this to leave the backend unchanged.</p>
+   * The backend settings for the app. Specify this to add a backend to an app that doesn't have one. For an app that already has a backend,
+   * you can change only the migrations directory. Omit this to leave the backend unchanged.
+   *
    * @public
    */
   Backend?: AppBackendRequest | undefined;
@@ -4470,163 +5139,190 @@ export interface UpdateAppRequest {
 export interface UpdateAppResponse {}
 
 /**
- * <p>An app whose usage of a per-app limit exceeds the target plan's limit.</p>
+ * An app whose usage of a per-app limit exceeds the target plan's limit.
+ *
  * @public
  */
 export interface AppLimit {
   /**
-   * <p>The Amazon Resource Name (ARN) of the app.</p>
+   * The Amazon Resource Name (ARN) of the app.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The AWS Region of the app.</p>
+   * The AWS Region of the app.
+   *
    * @public
    */
   Region: string | undefined;
 
   /**
-   * <p>The app's current usage.</p>
+   * The app's current usage.
+   *
    * @public
    */
   Current: number | undefined;
 
   /**
-   * <p>The target plan's limit for each app.</p>
+   * The target plan's limit for each app.
+   *
    * @public
    */
   TargetLimit: number | undefined;
 }
 
 /**
- * <p>The configuration for an Amazon Bedrock integration resource.</p>
+ * The configuration for an Amazon Bedrock integration resource.
+ *
  * @public
  */
 export interface BedrockConfiguration {
   /**
-   * <p>The AWS Region of the resource.</p>
+   * The AWS Region of the resource.
+   *
    * @public
    */
   RegionName: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Bedrock model.</p>
+   * The ID of the Amazon Bedrock model.
+   *
    * @public
    */
   ModelId?: string | undefined;
 }
 
 /**
- * <p>Summary information for an environment that uses a network connector.</p>
+ * Summary information for an environment that uses a network connector.
+ *
  * @public
  */
 export interface ConnectorReferenceSummary {
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   EnvironmentArn: string | undefined;
 
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the app.</p>
+   * The Amazon Resource Name (ARN) of the app.
+   *
    * @public
    */
   AppArn: string | undefined;
 
   /**
-   * <p>The connection types used by the environment.</p>
+   * The connection types used by the environment.
+   *
    * @public
    */
   ConnectionTypes: ConnectionType[] | undefined;
 }
 
 /**
- * <p>An environment variable to set for an integration.</p>
+ * An environment variable to set for an integration.
+ *
  * @public
  */
 export interface IntegrationEnvironmentVariableInput {
   /**
-   * <p>The key of the environment variable.</p>
+   * The key of the environment variable.
+   *
    * @public
    */
   Key: string | undefined;
 
   /**
-   * <p>An alternate key to expose the environment variable under in your environment.</p>
+   * An alternate key to expose the environment variable under in your environment.
+   *
    * @public
    */
   KeyOverride?: string | undefined;
 
   /**
-   * <p>The value of the environment variable.</p>
+   * The value of the environment variable.
+   *
    * @public
    */
   Value?: string | undefined;
 
   /**
-   * <p>The type of the environment variable.</p>
+   * The type of the environment variable.
+   *
    * @public
    */
   Type?: EnvironmentVariableType | undefined;
 }
 
 /**
- * <p>The configuration for a custom integration resource that you bring to the integration.</p>
+ * The configuration for a custom integration resource that you bring to the integration.
+ *
  * @public
  */
 export interface CustomConfiguration {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   * The Amazon Resource Name (ARN) of the resource.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 }
 
 /**
- * <p>The configuration for an Amazon Aurora DSQL integration resource.</p>
+ * The configuration for an Amazon Aurora DSQL integration resource.
+ *
  * @public
  */
 export interface DsqlConfiguration {
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Aurora DSQL cluster.</p>
+   * The Amazon Resource Name (ARN) of the Amazon Aurora DSQL cluster.
+   *
    * @public
    */
   ClusterArn: string | undefined;
 
   /**
-   * <p>The database user to connect as.</p>
+   * The database user to connect as.
+   *
    * @public
    */
   DatabaseUser: string | undefined;
 }
 
 /**
- * <p>The configuration for an Amazon S3 integration resource.</p>
+ * The configuration for an Amazon S3 integration resource.
+ *
  * @public
  */
 export interface S3Configuration {
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket.</p>
+   * The Amazon Resource Name (ARN) of the Amazon S3 bucket.
+   *
    * @public
    */
   BucketArn: string | undefined;
 }
 
 /**
- * <p>The resource configuration for an integration.</p>
+ * The resource configuration for an integration.
+ *
  * @public
  */
 export type ResourceConfiguration =
@@ -4641,7 +5337,8 @@ export type ResourceConfiguration =
  */
 export namespace ResourceConfiguration {
   /**
-   * <p>The Amazon S3 integration resource configuration.</p>
+   * The Amazon S3 integration resource configuration.
+   *
    * @public
    */
   export interface S3Member {
@@ -4653,7 +5350,8 @@ export namespace ResourceConfiguration {
   }
 
   /**
-   * <p>The Amazon Aurora DSQL integration resource configuration.</p>
+   * The Amazon Aurora DSQL integration resource configuration.
+   *
    * @public
    */
   export interface DsqlMember {
@@ -4665,7 +5363,8 @@ export namespace ResourceConfiguration {
   }
 
   /**
-   * <p>The Amazon Bedrock integration resource configuration.</p>
+   * The Amazon Bedrock integration resource configuration.
+   *
    * @public
    */
   export interface BedrockMember {
@@ -4677,7 +5376,8 @@ export namespace ResourceConfiguration {
   }
 
   /**
-   * <p>The custom integration resource configuration.</p>
+   * The custom integration resource configuration.
+   *
    * @public
    */
   export interface CustomMember {
@@ -4717,31 +5417,36 @@ export namespace ResourceConfiguration {
  */
 export interface CreateIntegrationConfigurationRequest {
   /**
-   * <p>The name of the integration.</p>
+   * The name of the integration.
+   *
    * @public
    */
   IntegrationName: string | undefined;
 
   /**
-   * <p>The ID of the integration type.</p>
+   * The ID of the integration type.
+   *
    * @public
    */
   IntegrationTypeId: string | undefined;
 
   /**
-   * <p>The resource configuration for the integration.</p>
+   * The resource configuration for the integration.
+   *
    * @public
    */
   ResourceConfiguration?: ResourceConfiguration | undefined;
 
   /**
-   * <p>The tags to apply to the resource.</p>
+   * The tags to apply to the resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The environment variables.</p>
+   * The environment variables.
+   *
    * @public
    */
   EnvironmentVariables?: IntegrationEnvironmentVariableInput[] | undefined;
@@ -4752,7 +5457,8 @@ export interface CreateIntegrationConfigurationRequest {
  */
 export interface CreateIntegrationConfigurationResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the integration configuration.</p>
+   * The Amazon Resource Name (ARN) of the integration configuration.
+   *
    * @public
    */
   IntegrationArn: string | undefined;
@@ -4763,13 +5469,15 @@ export interface CreateIntegrationConfigurationResponse {
  */
 export interface CreateIntegrationConnectionRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the integration configuration to connect.</p>
+   * The Amazon Resource Name (ARN) of the integration configuration to connect.
+   *
    * @public
    */
   IntegrationArn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment to connect the integration to.</p>
+   * The Amazon Resource Name (ARN) of the environment to connect the integration to.
+   *
    * @public
    */
   EnvironmentArn: string | undefined;
@@ -4780,13 +5488,15 @@ export interface CreateIntegrationConnectionRequest {
  */
 export interface CreateIntegrationConnectionResponse {
   /**
-   * <p>The ID of the integration connection.</p>
+   * The ID of the integration connection.
+   *
    * @public
    */
   ConnectionId: string | undefined;
 
   /**
-   * <p>The name of the integration.</p>
+   * The name of the integration.
+   *
    * @public
    */
   IntegrationName: string | undefined;
@@ -4797,31 +5507,37 @@ export interface CreateIntegrationConnectionResponse {
  */
 export interface CreateNetworkConnectorRequest {
   /**
-   * <p>The name of the network connector.</p>
+   * The name of the network connector.
+   *
    * @public
    */
   NetworkConnectorName: string | undefined;
 
   /**
-   * <p>The IDs of the subnets for the network connector. The network connector uses the virtual private cloud (VPC) that the subnets belong to.</p>
+   * The IDs of the subnets for the network connector. The network connector uses the virtual private cloud (VPC) that the subnets belong
+   * to.
+   *
    * @public
    */
   SubnetIds: string[] | undefined;
 
   /**
-   * <p>The IDs of the security groups for the network connector.</p>
+   * The IDs of the security groups for the network connector.
+   *
    * @public
    */
   SecurityGroupIds: string[] | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
+   * The Amazon Resource Name (ARN) of the IAM role for the network connector.
+   *
    * @public
    */
   NetworkConnectorRoleArn: string | undefined;
 
   /**
-   * <p>The tags to apply to the resource.</p>
+   * The tags to apply to the resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -4832,19 +5548,22 @@ export interface CreateNetworkConnectorRequest {
  */
 export interface CreateNetworkConnectorResponse {
   /**
-   * <p>The status of the network connector.</p>
+   * The status of the network connector.
+   *
    * @public
    */
   Status: NetworkConnectorStatus | undefined;
 }
 
 /**
- * <p>The .zip file upload information to use for a source upload.</p>
+ * The .zip file upload information to use for a source upload.
+ *
  * @public
  */
 export interface ZipUploadRequest {
   /**
-   * <p>The digest of the uploaded .zip file.</p>
+   * The digest of the uploaded .zip file.
+   *
    * @public
    */
   Digest: string | undefined;
@@ -4855,31 +5574,36 @@ export interface ZipUploadRequest {
  */
 export interface CreateSourceUploadRequest {
   /**
-   * <p>The .zip file to upload as the source.</p>
+   * The .zip file to upload as the source.
+   *
    * @public
    */
   ZipUpload: ZipUploadRequest | undefined;
 }
 
 /**
- * <p>The .zip file upload information for a source upload.</p>
+ * The .zip file upload information for a source upload.
+ *
  * @public
  */
 export interface ZipUpload {
   /**
-   * <p>The digest of the uploaded .zip file.</p>
+   * The digest of the uploaded .zip file.
+   *
    * @public
    */
   Digest: string | undefined;
 
   /**
-   * <p>The presigned URL to upload the .zip file to.</p>
+   * The presigned URL to upload the .zip file to.
+   *
    * @public
    */
   UploadUrl: string | undefined;
 
   /**
-   * <p>The time at which the URL expires. The value is in ISO-8601 format.</p>
+   * The time at which the URL expires. The value is in ISO-8601 format.
+   *
    * @public
    */
   UrlExpiresAt: Date | undefined;
@@ -4890,19 +5614,22 @@ export interface ZipUpload {
  */
 export interface CreateSourceUploadResponse {
   /**
-   * <p>The ID of the source upload.</p>
+   * The ID of the source upload.
+   *
    * @public
    */
   SourceUploadId: string | undefined;
 
   /**
-   * <p>The upload details, including the presigned URL for uploading the .zip file.</p>
+   * The upload details, including the presigned URL for uploading the .zip file.
+   *
    * @public
    */
   ZipUpload: ZipUpload | undefined;
 
   /**
-   * <p>The time at which the upload expires. The value is in ISO-8601 format.</p>
+   * The time at which the upload expires. The value is in ISO-8601 format.
+   *
    * @public
    */
   UploadExpiresAt: Date | undefined;
@@ -4913,13 +5640,20 @@ export interface CreateSourceUploadResponse {
  */
 export interface DeleteGitConnectionRequest {
   /**
-   * <p>The Git provider.</p>
+   * The Git provider.
+   *
    * @public
    */
   Provider: GitProvider | undefined;
 
   /**
-   * <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
+   * The account that the Git connection is for. The value depends on the provider:
+   *
+   * - For GitHub, specify the user or organization name.
+   * - For GitLab, specify the user name.
+   *
+   * To get this value, call ListGitConnections.
+   *
    * @public
    */
   Owner: string | undefined;
@@ -4930,7 +5664,8 @@ export interface DeleteGitConnectionRequest {
  */
 export interface DeleteIdentityProviderConfigRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
@@ -4946,7 +5681,8 @@ export interface DeleteIdentityProviderConfigResponse {}
  */
 export interface DeleteIntegrationConfigurationRequest {
   /**
-   * <p>The name of the integration.</p>
+   * The name of the integration.
+   *
    * @public
    */
   IntegrationName: string | undefined;
@@ -4962,7 +5698,8 @@ export interface DeleteIntegrationConfigurationResponse {}
  */
 export interface DeleteIntegrationConnectionRequest {
   /**
-   * <p>The ID of the integration connection.</p>
+   * The ID of the integration connection.
+   *
    * @public
    */
   ConnectionId: string | undefined;
@@ -4978,7 +5715,8 @@ export interface DeleteIntegrationConnectionResponse {}
  */
 export interface DeleteNetworkConnectorRequest {
   /**
-   * <p>The name of the network connector.</p>
+   * The name of the network connector.
+   *
    * @public
    */
   NetworkConnectorName: string | undefined;
@@ -4989,7 +5727,8 @@ export interface DeleteNetworkConnectorRequest {
  */
 export interface DeleteNetworkConnectorResponse {
   /**
-   * <p>The status of the network connector.</p>
+   * The status of the network connector.
+   *
    * @public
    */
   Status: NetworkConnectorStatus | undefined;
@@ -5000,7 +5739,8 @@ export interface DeleteNetworkConnectorResponse {
  */
 export interface DeleteSourceUploadRequest {
   /**
-   * <p>The ID of the source upload.</p>
+   * The ID of the source upload.
+   *
    * @public
    */
   SourceUploadId: string | undefined;
@@ -5011,13 +5751,15 @@ export interface DeleteSourceUploadRequest {
  */
 export interface DisableAccessControlRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
@@ -5029,30 +5771,35 @@ export interface DisableAccessControlRequest {
 export interface DisableAccessControlResponse {}
 
 /**
- * <p>Summary information for a domain association, including the app it belongs to.</p>
+ * Summary information for a domain association, including the app it belongs to.
+ *
  * @public
  */
 export interface DomainAssociationAccountSummary {
   /**
-   * <p>The fully qualified domain name.</p>
+   * The fully qualified domain name.
+   *
    * @public
    */
   DomainName: string | undefined;
 
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The status of the domain association.</p>
+   * The status of the domain association.
+   *
    * @public
    */
   DomainStatus: DomainAssociationStatus | undefined;
 
   /**
-   * <p>The routing configuration for the domain.</p>
+   * The routing configuration for the domain.
+   *
    * @public
    */
   Routing: Routing | undefined;
@@ -5063,31 +5810,36 @@ export interface DomainAssociationAccountSummary {
  */
 export interface EnableAccessControlRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The scope that the access control configuration applies to.</p>
+   * The scope that the access control configuration applies to.
+   *
    * @public
    */
   Scope?: AccessControlScope | undefined;
 
   /**
-   * <p>The rule that determines which users are granted access.</p>
+   * The rule that determines which users are granted access.
+   *
    * @public
    */
   Rule?: AccessControlRule | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -5098,49 +5850,57 @@ export interface EnableAccessControlRequest {
  */
 export interface EnableAccessControlResponse {
   /**
-   * <p>The status of the access control configuration.</p>
+   * The status of the access control configuration.
+   *
    * @public
    */
   Status: AccessControlStatus | undefined;
 
   /**
-   * <p>The reason for the status.</p>
+   * The reason for the status.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 }
 
 /**
- * <p>A file in a repository.</p>
+ * A file in a repository.
+ *
  * @public
  */
 export interface FileReference {
   /**
-   * <p>The path from the root of the repository, for example src/app/index.ts.</p>
+   * The path from the root of the repository, for example src/app/index.ts.
+   *
    * @public
    */
   AbsolutePath: string | undefined;
 
   /**
-   * <p>The name relative to the folder that was listed, for example index.ts.</p>
+   * The name relative to the folder that was listed, for example index.ts.
+   *
    * @public
    */
   RelativePath: string | undefined;
 }
 
 /**
- * <p>A folder in a repository.</p>
+ * A folder in a repository.
+ *
  * @public
  */
 export interface FolderReference {
   /**
-   * <p>The path from the root of the repository, for example src/app.</p>
+   * The path from the root of the repository, for example src/app.
+   *
    * @public
    */
   AbsolutePath: string | undefined;
 
   /**
-   * <p>The name relative to the folder that was listed, for example app.</p>
+   * The name relative to the folder that was listed, for example app.
+   *
    * @public
    */
   RelativePath: string | undefined;
@@ -5151,13 +5911,15 @@ export interface FolderReference {
  */
 export interface GetAccessControlRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
@@ -5168,55 +5930,64 @@ export interface GetAccessControlRequest {
  */
 export interface GetAccessControlResponse {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The type of identity provider.</p>
+   * The type of identity provider.
+   *
    * @public
    */
   ProviderType?: ProviderType | undefined;
 
   /**
-   * <p>The scope that the access control configuration applies to.</p>
+   * The scope that the access control configuration applies to.
+   *
    * @public
    */
   Scope?: AccessControlScope | undefined;
 
   /**
-   * <p>The rule that determines which users are granted access.</p>
+   * The rule that determines which users are granted access.
+   *
    * @public
    */
   Rule?: AccessControlRule | undefined;
 
   /**
-   * <p>The status of the access control configuration.</p>
+   * The status of the access control configuration.
+   *
    * @public
    */
   Status: AccessControlStatus | undefined;
 
   /**
-   * <p>The reason for the status.</p>
+   * The reason for the status.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>The time at which access control was enabled for the environment.</p>
+   * The time at which access control was enabled for the environment.
+   *
    * @public
    */
   EnabledAt?: Date | undefined;
 
   /**
-   * <p>The time at which the access control configuration was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the access control configuration was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -5227,13 +5998,15 @@ export interface GetAccessControlResponse {
  */
 export interface GetApiKeyRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the branch that the API key belongs to.</p>
+   * The Amazon Resource Name (ARN) of the branch that the API key belongs to.
+   *
    * @public
    */
   BranchArn: string | undefined;
 
   /**
-   * <p>The ID of the API key to return.</p>
+   * The ID of the API key to return.
+   *
    * @public
    */
   ApiKeyId: string | undefined;
@@ -5244,31 +6017,37 @@ export interface GetApiKeyRequest {
  */
 export interface GetApiKeyResponse {
   /**
-   * <p>The value of the API key. The key value is a credential. Store it securely and don't log it.</p>
+   * The value of the API key. The key value is a credential. Store it securely and don't log it.
+   *
    * @public
    */
   ApiKey: string | undefined;
 
   /**
-   * <p>The ID of the API key. Use the ID to identify the key when you list or revoke keys.</p>
+   * The ID of the API key. Use the ID to identify the key when you list or revoke keys.
+   *
    * @public
    */
   ApiKeyId: string | undefined;
 
   /**
-   * <p>The time at which the API key was created. The value is in ISO-8601 format.</p>
+   * The time at which the API key was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The status of the API key.</p>
+   * The status of the API key.
+   *
    * @public
    */
   Status: ApiKeyStatus | undefined;
 
   /**
-   * <p>The time at which the API key was last updated. The value is in ISO-8601 format. For a key that was never updated, this is the same as the creation time.</p>
+   * The time at which the API key was last updated. The value is in ISO-8601 format. For a key that was never updated, this is the same as
+   * the creation time.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -5279,19 +6058,22 @@ export interface GetApiKeyResponse {
  */
 export interface GetEnvironmentsForNetworkConnectorRequest {
   /**
-   * <p>The name of the network connector.</p>
+   * The name of the network connector.
+   *
    * @public
    */
   NetworkConnectorName: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5302,13 +6084,15 @@ export interface GetEnvironmentsForNetworkConnectorRequest {
  */
 export interface GetEnvironmentsForNetworkConnectorResponse {
   /**
-   * <p>The environments that use the network connector.</p>
+   * The environments that use the network connector.
+   *
    * @public
    */
   ConnectorReferences: ConnectorReferenceSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5319,37 +6103,49 @@ export interface GetEnvironmentsForNetworkConnectorResponse {
  */
 export interface GetFileRequest {
   /**
-   * <p>The Git provider.</p>
+   * The Git provider.
+   *
    * @public
    */
   Provider: GitProvider | undefined;
 
   /**
-   * <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
+   * The account that the Git connection is for. The value depends on the provider:
+   *
+   * - For GitHub, specify the user or organization name.
+   * - For GitLab, specify the user name.
+   *
+   * To get this value, call ListGitConnections.
+   *
    * @public
    */
   Owner: string | undefined;
 
   /**
-   * <p>The name of the repository, which is the last segment of RepositoryPath.</p>
+   * The name of the repository, which is the last segment of RepositoryPath.
+   *
    * @public
    */
   RepositoryName?: string | undefined;
 
   /**
-   * <p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>
+   * The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example
+   * my-group/subgroup/my-app. To get this value, call ListRepositories.
+   *
    * @public
    */
   RepositoryPath: string | undefined;
 
   /**
-   * <p>The path of the file, relative to the root of the repository, for example package.json.</p>
+   * The path of the file, relative to the root of the repository, for example package.json.
+   *
    * @public
    */
   FilePath: string | undefined;
 
   /**
-   * <p>The name of the branch to read from.</p>
+   * The name of the branch to read from.
+   *
    * @public
    */
   Branch: string | undefined;
@@ -5360,25 +6156,29 @@ export interface GetFileRequest {
  */
 export interface GetFileResponse {
   /**
-   * <p>The path of the file that was returned.</p>
+   * The path of the file that was returned.
+   *
    * @public
    */
   FilePath: string | undefined;
 
   /**
-   * <p>The contents of the file.</p>
+   * The contents of the file.
+   *
    * @public
    */
   Content: Uint8Array | undefined;
 
   /**
-   * <p>The Git object ID (blob SHA) of the file's contents. It changes whenever the file's contents change.</p>
+   * The Git object ID (blob SHA) of the file's contents. It changes whenever the file's contents change.
+   *
    * @public
    */
   Sha: string | undefined;
 
   /**
-   * <p>The size of the file, in bytes.</p>
+   * The size of the file, in bytes.
+   *
    * @public
    */
   Size: number | undefined;
@@ -5389,37 +6189,49 @@ export interface GetFileResponse {
  */
 export interface GetFolderRequest {
   /**
-   * <p>The Git provider.</p>
+   * The Git provider.
+   *
    * @public
    */
   Provider: GitProvider | undefined;
 
   /**
-   * <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
+   * The account that the Git connection is for. The value depends on the provider:
+   *
+   * - For GitHub, specify the user or organization name.
+   * - For GitLab, specify the user name.
+   *
+   * To get this value, call ListGitConnections.
+   *
    * @public
    */
   Owner: string | undefined;
 
   /**
-   * <p>The name of the repository, which is the last segment of RepositoryPath.</p>
+   * The name of the repository, which is the last segment of RepositoryPath.
+   *
    * @public
    */
   RepositoryName?: string | undefined;
 
   /**
-   * <p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>
+   * The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example
+   * my-group/subgroup/my-app. To get this value, call ListRepositories.
+   *
    * @public
    */
   RepositoryPath: string | undefined;
 
   /**
-   * <p>The path of the folder, relative to the root of the repository, for example src/app. To list the root of the repository, use /.</p>
+   * The path of the folder, relative to the root of the repository, for example src/app. To list the root of the repository, use /.
+   *
    * @public
    */
   FolderPath: string | undefined;
 
   /**
-   * <p>The name of the branch to read from.</p>
+   * The name of the branch to read from.
+   *
    * @public
    */
   Branch: string | undefined;
@@ -5430,19 +6242,22 @@ export interface GetFolderRequest {
  */
 export interface GetFolderResponse {
   /**
-   * <p>The path of the folder that was listed.</p>
+   * The path of the folder that was listed.
+   *
    * @public
    */
   FolderPath: string | undefined;
 
   /**
-   * <p>The folders directly inside the folder.</p>
+   * The folders directly inside the folder.
+   *
    * @public
    */
   SubFolders: FolderReference[] | undefined;
 
   /**
-   * <p>The files directly inside the folder.</p>
+   * The files directly inside the folder.
+   *
    * @public
    */
   Files: FileReference[] | undefined;
@@ -5453,98 +6268,114 @@ export interface GetFolderResponse {
  */
 export interface GetIdentityProviderConfigRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 }
 
 /**
- * <p>The IAM Identity Center settings for an identity provider.</p>
+ * The IAM Identity Center settings for an identity provider.
+ *
  * @public
  */
 export interface IamIdentityCenterConfig {
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM Identity Center instance.</p>
+   * The Amazon Resource Name (ARN) of the IAM Identity Center instance.
+   *
    * @public
    */
   InstanceArn?: string | undefined;
 
   /**
-   * <p>The ID of the IAM Identity Center group that is granted access.</p>
+   * The ID of the IAM Identity Center group that is granted access.
+   *
    * @public
    */
   GroupId?: string | undefined;
 }
 
 /**
- * <p>The OpenID Connect (OIDC) settings for an identity provider.</p>
+ * The OpenID Connect (OIDC) settings for an identity provider.
+ *
  * @public
  */
 export interface OidcConfigOutput {
   /**
-   * <p>The issuer URL for the OpenID Connect (OIDC) provider.</p>
+   * The issuer URL for the OpenID Connect (OIDC) provider.
+   *
    * @public
    */
   IssuerUrl?: string | undefined;
 
   /**
-   * <p>The client ID for the identity provider.</p>
+   * The client ID for the identity provider.
+   *
    * @public
    */
   ClientId?: string | undefined;
 
   /**
-   * <p>The type of token used to authorize requests.</p>
+   * The type of token used to authorize requests.
+   *
    * @public
    */
   TokenType?: AccessControlTokenType | undefined;
 
   /**
-   * <p>The validations applied to tokens.</p>
+   * The validations applied to tokens.
+   *
    * @public
    */
   TokenValidations?: string[] | undefined;
 
   /**
-   * <p>The authorization endpoint of the OpenID Connect (OIDC) provider.</p>
+   * The authorization endpoint of the OpenID Connect (OIDC) provider.
+   *
    * @public
    */
   AuthorizationEndpoint?: string | undefined;
 
   /**
-   * <p>The token endpoint of the OpenID Connect (OIDC) provider.</p>
+   * The token endpoint of the OpenID Connect (OIDC) provider.
+   *
    * @public
    */
   TokenEndpoint?: string | undefined;
 
   /**
-   * <p>The OAuth grant type used to obtain tokens.</p>
+   * The OAuth grant type used to obtain tokens.
+   *
    * @public
    */
   GrantType?: AccessControlGrantType | undefined;
 
   /**
-   * <p>The strategy used to obtain refresh tokens.</p>
+   * The strategy used to obtain refresh tokens.
+   *
    * @public
    */
   RefreshTokenStrategy?: RefreshTokenStrategy | undefined;
 
   /**
-   * <p>Additional parameters to include in the authorization request.</p>
+   * Additional parameters to include in the authorization request.
+   *
    * @public
    */
   AuthorizeRequestParams?: Record<string, string> | undefined;
 
   /**
-   * <p>Additional parameters to include in the token request.</p>
+   * Additional parameters to include in the token request.
+   *
    * @public
    */
   TokenRequestParams?: Record<string, string> | undefined;
 }
 
 /**
- * <p>The identity provider configuration for a Gen 3 app.</p>
+ * The identity provider configuration for a Gen 3 app.
+ *
  * @public
  */
 export type IdentityProviderConfig =
@@ -5557,7 +6388,8 @@ export type IdentityProviderConfig =
  */
 export namespace IdentityProviderConfig {
   /**
-   * <p>The OpenID Connect (OIDC) settings.</p>
+   * The OpenID Connect (OIDC) settings.
+   *
    * @public
    */
   export interface OidcMember {
@@ -5567,7 +6399,8 @@ export namespace IdentityProviderConfig {
   }
 
   /**
-   * <p>The IAM Identity Center settings.</p>
+   * The IAM Identity Center settings.
+   *
    * @public
    */
   export interface IamIdentityCenterMember {
@@ -5601,43 +6434,50 @@ export namespace IdentityProviderConfig {
  */
 export interface GetIdentityProviderConfigResponse {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the identity provider.</p>
+   * The name of the identity provider.
+   *
    * @public
    */
   IdentityProviderName: string | undefined;
 
   /**
-   * <p>The identity provider configuration.</p>
+   * The identity provider configuration.
+   *
    * @public
    */
   IdentityProviderConfig: IdentityProviderConfig | undefined;
 
   /**
-   * <p>The status of the identity provider configuration.</p>
+   * The status of the identity provider configuration.
+   *
    * @public
    */
   Status: IdentityProviderStatus | undefined;
 
   /**
-   * <p>The reason for the status.</p>
+   * The reason for the status.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>The time at which the identity provider configuration was created. The value is in ISO-8601 format.</p>
+   * The time at which the identity provider configuration was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the identity provider configuration was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the identity provider configuration was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -5648,37 +6488,43 @@ export interface GetIdentityProviderConfigResponse {
  */
 export interface GetIntegrationConfigurationRequest {
   /**
-   * <p>The name of the integration.</p>
+   * The name of the integration.
+   *
    * @public
    */
   IntegrationName: string | undefined;
 }
 
 /**
- * <p>An environment variable provided by an integration.</p>
+ * An environment variable provided by an integration.
+ *
  * @public
  */
 export interface IntegrationEnvironmentVariable {
   /**
-   * <p>The key of the environment variable.</p>
+   * The key of the environment variable.
+   *
    * @public
    */
   Key: string | undefined;
 
   /**
-   * <p>An alternate key to expose the environment variable under in your environment.</p>
+   * An alternate key to expose the environment variable under in your environment.
+   *
    * @public
    */
   KeyOverride?: string | undefined;
 
   /**
-   * <p>The value of the environment variable. Omitted for secrets.</p>
+   * The value of the environment variable. Omitted for secrets.
+   *
    * @public
    */
   Value?: string | undefined;
 
   /**
-   * <p>The type of the environment variable.</p>
+   * The type of the environment variable.
+   *
    * @public
    */
   Type?: EnvironmentVariableType | undefined;
@@ -5689,43 +6535,50 @@ export interface IntegrationEnvironmentVariable {
  */
 export interface GetIntegrationConfigurationResponse {
   /**
-   * <p>The name of the integration.</p>
+   * The name of the integration.
+   *
    * @public
    */
   IntegrationName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the integration.</p>
+   * The Amazon Resource Name (ARN) of the integration.
+   *
    * @public
    */
   IntegrationArn: string | undefined;
 
   /**
-   * <p>The ID of the integration type.</p>
+   * The ID of the integration type.
+   *
    * @public
    */
   IntegrationTypeId: string | undefined;
 
   /**
-   * <p>The resource configuration for the integration.</p>
+   * The resource configuration for the integration.
+   *
    * @public
    */
   ResourceConfiguration?: ResourceConfiguration | undefined;
 
   /**
-   * <p>The time at which the integration configuration was created. The value is in ISO-8601 format.</p>
+   * The time at which the integration configuration was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the integration configuration was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the integration configuration was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>The environment variables.</p>
+   * The environment variables.
+   *
    * @public
    */
   EnvironmentVariables: IntegrationEnvironmentVariable[] | undefined;
@@ -5736,7 +6589,8 @@ export interface GetIntegrationConfigurationResponse {
  */
 export interface GetIntegrationConnectionRequest {
   /**
-   * <p>The ID of the integration connection.</p>
+   * The ID of the integration connection.
+   *
    * @public
    */
   ConnectionId: string | undefined;
@@ -5747,37 +6601,43 @@ export interface GetIntegrationConnectionRequest {
  */
 export interface GetIntegrationConnectionResponse {
   /**
-   * <p>The ID of the integration connection.</p>
+   * The ID of the integration connection.
+   *
    * @public
    */
   ConnectionId: string | undefined;
 
   /**
-   * <p>The name of the integration.</p>
+   * The name of the integration.
+   *
    * @public
    */
   IntegrationName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the integration.</p>
+   * The Amazon Resource Name (ARN) of the integration.
+   *
    * @public
    */
   IntegrationArn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   EnvironmentArn: string | undefined;
 
   /**
-   * <p>The time at which the integration connection was created. The value is in ISO-8601 format.</p>
+   * The time at which the integration connection was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the integration connection was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the integration connection was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -5788,7 +6648,8 @@ export interface GetIntegrationConnectionResponse {
  */
 export interface GetNetworkConnectorRequest {
   /**
-   * <p>The name of the network connector.</p>
+   * The name of the network connector.
+   *
    * @public
    */
   NetworkConnectorName: string | undefined;
@@ -5799,55 +6660,64 @@ export interface GetNetworkConnectorRequest {
  */
 export interface GetNetworkConnectorResponse {
   /**
-   * <p>The name of the network connector.</p>
+   * The name of the network connector.
+   *
    * @public
    */
   NetworkConnectorName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the network connector.</p>
+   * The Amazon Resource Name (ARN) of the network connector.
+   *
    * @public
    */
   NetworkConnectorArn: string | undefined;
 
   /**
-   * <p>The IDs of the subnets.</p>
+   * The IDs of the subnets.
+   *
    * @public
    */
   SubnetIds: string[] | undefined;
 
   /**
-   * <p>The IDs of the security groups.</p>
+   * The IDs of the security groups.
+   *
    * @public
    */
   SecurityGroupIds: string[] | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
+   * The Amazon Resource Name (ARN) of the IAM role for the network connector.
+   *
    * @public
    */
   NetworkConnectorRoleArn: string | undefined;
 
   /**
-   * <p>The status of the network connector.</p>
+   * The status of the network connector.
+   *
    * @public
    */
   Status: NetworkConnectorStatus | undefined;
 
   /**
-   * <p>The reason for the status.</p>
+   * The reason for the status.
+   *
    * @public
    */
   StatusReason?: string | undefined;
 
   /**
-   * <p>The time at which the network connector was created. The value is in ISO-8601 format.</p>
+   * The time at which the network connector was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the network connector was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the network connector was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -5858,7 +6728,8 @@ export interface GetNetworkConnectorResponse {
  */
 export interface GetRestoreWindowRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the production branch of the Production environment. Other branches can't be restored.</p>
+   * The Amazon Resource Name (ARN) of the production branch of the Production environment. Other branches can't be restored.
+   *
    * @public
    */
   BranchArn: string | undefined;
@@ -5869,13 +6740,15 @@ export interface GetRestoreWindowRequest {
  */
 export interface GetRestoreWindowResponse {
   /**
-   * <p>The earliest time that you can restore the production branch to. Absent when no restore window is available yet.</p>
+   * The earliest time that you can restore the production branch to. Absent when no restore window is available yet.
+   *
    * @public
    */
   EarliestRestorableTime?: Date | undefined;
 
   /**
-   * <p>The latest time that you can restore the production branch to. Absent when no restore window is available yet.</p>
+   * The latest time that you can restore the production branch to. Absent when no restore window is available yet.
+   *
    * @public
    */
   LatestRestorableTime?: Date | undefined;
@@ -5886,7 +6759,8 @@ export interface GetRestoreWindowResponse {
  */
 export interface GetSourceUploadRequest {
   /**
-   * <p>The ID of the source upload.</p>
+   * The ID of the source upload.
+   *
    * @public
    */
   SourceUploadId: string | undefined;
@@ -5897,140 +6771,166 @@ export interface GetSourceUploadRequest {
  */
 export interface GetSourceUploadResponse {
   /**
-   * <p>The ID of the source upload.</p>
+   * The ID of the source upload.
+   *
    * @public
    */
   SourceUploadId: string | undefined;
 
   /**
-   * <p>The .zip file upload information.</p>
+   * The .zip file upload information.
+   *
    * @public
    */
   ZipUpload: ZipUpload | undefined;
 
   /**
-   * <p>The time at which the source upload was created. The value is in ISO-8601 format.</p>
+   * The time at which the source upload was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the upload expires. The value is in ISO-8601 format.</p>
+   * The time at which the upload expires. The value is in ISO-8601 format.
+   *
    * @public
    */
   UploadExpiresAt: Date | undefined;
 
   /**
-   * <p>The size of the source upload, in bytes.</p>
+   * The size of the source upload, in bytes.
+   *
    * @public
    */
   SizeInBytes: number | undefined;
 }
 
 /**
- * <p>A branch of a repository.</p>
+ * A branch of a repository.
+ *
  * @public
  */
 export interface GitBranchSummary {
   /**
-   * <p>The name of the branch.</p>
+   * The name of the branch.
+   *
    * @public
    */
   Name: string | undefined;
 }
 
 /**
- * <p>A Git provider account that is connected to your AWS account.</p>
+ * A Git provider account that is connected to your AWS account.
+ *
  * @public
  */
 export interface GitConnectionSummary {
   /**
-   * <p>The Git provider.</p>
+   * The Git provider.
+   *
    * @public
    */
   Provider: GitProvider | undefined;
 
   /**
-   * <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, this is the user or organization name.</p> </li> <li> <p>For GitLab, this is the user name.</p> </li> </ul>
+   * The account that the Git connection is for. The value depends on the provider:
+   *
+   * - For GitHub, this is the user or organization name.
+   * - For GitLab, this is the user name.
+   *
    * @public
    */
   Owner: string | undefined;
 }
 
 /**
- * <p>The OpenID Connect (OIDC) settings for an identity provider.</p>
+ * The OpenID Connect (OIDC) settings for an identity provider.
+ *
  * @public
  */
 export interface OidcConfig {
   /**
-   * <p>The issuer URL for the OpenID Connect (OIDC) provider.</p>
+   * The issuer URL for the OpenID Connect (OIDC) provider.
+   *
    * @public
    */
   IssuerUrl: string | undefined;
 
   /**
-   * <p>The client ID for the identity provider.</p>
+   * The client ID for the identity provider.
+   *
    * @public
    */
   ClientId: string | undefined;
 
   /**
-   * <p>The client secret for the identity provider.</p>
+   * The client secret for the identity provider.
+   *
    * @public
    */
   ClientSecret: string | undefined;
 
   /**
-   * <p>The type of token used to authorize requests.</p>
+   * The type of token used to authorize requests.
+   *
    * @public
    */
   TokenType?: AccessControlTokenType | undefined;
 
   /**
-   * <p>The validations applied to tokens.</p>
+   * The validations applied to tokens.
+   *
    * @public
    */
   TokenValidations?: string[] | undefined;
 
   /**
-   * <p>The authorization endpoint of the OpenID Connect (OIDC) provider.</p>
+   * The authorization endpoint of the OpenID Connect (OIDC) provider.
+   *
    * @public
    */
   AuthorizationEndpoint?: string | undefined;
 
   /**
-   * <p>The token endpoint of the OpenID Connect (OIDC) provider.</p>
+   * The token endpoint of the OpenID Connect (OIDC) provider.
+   *
    * @public
    */
   TokenEndpoint?: string | undefined;
 
   /**
-   * <p>The OAuth grant type used to obtain tokens.</p>
+   * The OAuth grant type used to obtain tokens.
+   *
    * @public
    */
   GrantType?: AccessControlGrantType | undefined;
 
   /**
-   * <p>The strategy used to obtain refresh tokens.</p>
+   * The strategy used to obtain refresh tokens.
+   *
    * @public
    */
   RefreshTokenStrategy?: RefreshTokenStrategy | undefined;
 
   /**
-   * <p>Additional parameters to include in the authorization request.</p>
+   * Additional parameters to include in the authorization request.
+   *
    * @public
    */
   AuthorizeRequestParams?: Record<string, string> | undefined;
 
   /**
-   * <p>Additional parameters to include in the token request.</p>
+   * Additional parameters to include in the token request.
+   *
    * @public
    */
   TokenRequestParams?: Record<string, string> | undefined;
 }
 
 /**
- * <p>The identity provider configuration to apply to a Gen 3 app.</p>
+ * The identity provider configuration to apply to a Gen 3 app.
+ *
  * @public
  */
 export type IdentityProviderConfigRequest =
@@ -6043,7 +6943,8 @@ export type IdentityProviderConfigRequest =
  */
 export namespace IdentityProviderConfigRequest {
   /**
-   * <p>The OpenID Connect (OIDC) settings.</p>
+   * The OpenID Connect (OIDC) settings.
+   *
    * @public
    */
   export interface OidcMember {
@@ -6053,7 +6954,8 @@ export namespace IdentityProviderConfigRequest {
   }
 
   /**
-   * <p>The IAM Identity Center settings.</p>
+   * The IAM Identity Center settings.
+   *
    * @public
    */
   export interface IamIdentityCenterMember {
@@ -6087,61 +6989,71 @@ export namespace IdentityProviderConfigRequest {
  */
 export interface ListIntegrationConfigurationsRequest {
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information for an integration configuration.</p>
+ * Summary information for an integration configuration.
+ *
  * @public
  */
 export interface IntegrationConfigurationSummary {
   /**
-   * <p>The name of the integration.</p>
+   * The name of the integration.
+   *
    * @public
    */
   IntegrationName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the integration.</p>
+   * The Amazon Resource Name (ARN) of the integration.
+   *
    * @public
    */
   IntegrationArn: string | undefined;
 
   /**
-   * <p>The ID of the integration type.</p>
+   * The ID of the integration type.
+   *
    * @public
    */
   IntegrationTypeId: string | undefined;
 
   /**
-   * <p>The resource configuration for the integration.</p>
+   * The resource configuration for the integration.
+   *
    * @public
    */
   ResourceConfiguration?: ResourceConfiguration | undefined;
 
   /**
-   * <p>The time at which the integration configuration was created. The value is in ISO-8601 format.</p>
+   * The time at which the integration configuration was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the integration configuration was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the integration configuration was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>The environment variables.</p>
+   * The environment variables.
+   *
    * @public
    */
   EnvironmentVariables: IntegrationEnvironmentVariable[] | undefined;
@@ -6152,13 +7064,15 @@ export interface IntegrationConfigurationSummary {
  */
 export interface ListIntegrationConfigurationsResponse {
   /**
-   * <p>The integration configurations.</p>
+   * The integration configurations.
+   *
    * @public
    */
   IntegrationConfigurations: IntegrationConfigurationSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6169,31 +7083,36 @@ export interface ListIntegrationConfigurationsResponse {
  */
 export interface UpdateIntegrationConfigurationRequest {
   /**
-   * <p>The name of the integration.</p>
+   * The name of the integration.
+   *
    * @public
    */
   IntegrationName: string | undefined;
 
   /**
-   * <p>The ID of the integration type.</p>
+   * The ID of the integration type.
+   *
    * @public
    */
   IntegrationTypeId?: string | undefined;
 
   /**
-   * <p>The resource configuration for the integration.</p>
+   * The resource configuration for the integration.
+   *
    * @public
    */
   ResourceConfiguration?: ResourceConfiguration | undefined;
 
   /**
-   * <p>The environment variables.</p>
+   * The environment variables.
+   *
    * @public
    */
   EnvironmentVariables?: IntegrationEnvironmentVariableInput[] | undefined;
 
   /**
-   * <p>The keys of the environment variables to remove.</p>
+   * The keys of the environment variables to remove.
+   *
    * @public
    */
   RemoveEnvironmentVariableKeys?: string[] | undefined;
@@ -6209,67 +7128,78 @@ export interface UpdateIntegrationConfigurationResponse {}
  */
 export interface ListIntegrationConnectionsRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the integration.</p>
+   * The Amazon Resource Name (ARN) of the integration.
+   *
    * @public
    */
   IntegrationArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   EnvironmentArn?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information for an integration connection.</p>
+ * Summary information for an integration connection.
+ *
  * @public
  */
 export interface IntegrationConnectionSummary {
   /**
-   * <p>The ID of the integration connection.</p>
+   * The ID of the integration connection.
+   *
    * @public
    */
   ConnectionId: string | undefined;
 
   /**
-   * <p>The name of the integration.</p>
+   * The name of the integration.
+   *
    * @public
    */
   IntegrationName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the integration.</p>
+   * The Amazon Resource Name (ARN) of the integration.
+   *
    * @public
    */
   IntegrationArn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the environment.</p>
+   * The Amazon Resource Name (ARN) of the environment.
+   *
    * @public
    */
   EnvironmentArn: string | undefined;
 
   /**
-   * <p>The time at which the integration connection was created. The value is in ISO-8601 format.</p>
+   * The time at which the integration connection was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the integration connection was last updated. The value is in ISO-8601 format.</p>
+   * The time at which the integration connection was last updated. The value is in ISO-8601 format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -6280,49 +7210,57 @@ export interface IntegrationConnectionSummary {
  */
 export interface ListIntegrationConnectionsResponse {
   /**
-   * <p>The integration connections.</p>
+   * The integration connections.
+   *
    * @public
    */
   IntegrationConnections: IntegrationConnectionSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>An environment variable declared by an integration type.</p>
+ * An environment variable declared by an integration type.
+ *
  * @public
  */
 export interface IntegrationEnvironmentVariableDescriptor {
   /**
-   * <p>The key of the environment variable.</p>
+   * The key of the environment variable.
+   *
    * @public
    */
   Key: string | undefined;
 }
 
 /**
- * <p>An available integration type.</p>
+ * An available integration type.
+ *
  * @public
  */
 export interface IntegrationType {
   /**
-   * <p>The ID of the integration.</p>
+   * The ID of the integration.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The environment variables.</p>
+   * The environment variables.
+   *
    * @public
    */
   EnvironmentVariables: IntegrationEnvironmentVariableDescriptor[] | undefined;
@@ -6333,19 +7271,22 @@ export interface IntegrationType {
  */
 export interface ListAccessControlsRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6356,13 +7297,15 @@ export interface ListAccessControlsRequest {
  */
 export interface ListAccessControlsResponse {
   /**
-   * <p>The access control configurations.</p>
+   * The access control configurations.
+   *
    * @public
    */
   AccessControls: AccessControlSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6373,25 +7316,30 @@ export interface ListAccessControlsResponse {
  */
 export interface ListApiKeysRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the branch to list the API keys for.</p>
+   * The Amazon Resource Name (ARN) of the branch to list the API keys for.
+   *
    * @public
    */
   BranchArn: string | undefined;
 
   /**
-   * <p>The status to filter by. If you specify a status, the response includes only the keys that have that status. If you omit this, the response includes keys in every status.</p>
+   * The status to filter by. If you specify a status, the response includes only the keys that have that status. If you omit this, the
+   * response includes keys in every status.
+   *
    * @public
    */
   Status?: ApiKeyStatus | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6402,13 +7350,15 @@ export interface ListApiKeysRequest {
  */
 export interface ListApiKeysResponse {
   /**
-   * <p>The API keys for the branch. Each item includes the key's metadata, not its value.</p>
+   * The API keys for the branch. Each item includes the key's metadata, not its value.
+   *
    * @public
    */
   ApiKeys: ApiKeySummary[] | undefined;
 
   /**
-   * <p>The pagination token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
+   * The pagination token to use to retrieve the next page of results. This value is null when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6419,13 +7369,15 @@ export interface ListApiKeysResponse {
  */
 export interface ListDomainAssociationsForAccountRequest {
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6436,13 +7388,15 @@ export interface ListDomainAssociationsForAccountRequest {
  */
 export interface ListDomainAssociationsForAccountResponse {
   /**
-   * <p>The domain associations.</p>
+   * The domain associations.
+   *
    * @public
    */
   DomainAssociations: DomainAssociationAccountSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6453,37 +7407,49 @@ export interface ListDomainAssociationsForAccountResponse {
  */
 export interface ListGitBranchesRequest {
   /**
-   * <p>The Git provider.</p>
+   * The Git provider.
+   *
    * @public
    */
   Provider: GitProvider | undefined;
 
   /**
-   * <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
+   * The account that the Git connection is for. The value depends on the provider:
+   *
+   * - For GitHub, specify the user or organization name.
+   * - For GitLab, specify the user name.
+   *
+   * To get this value, call ListGitConnections.
+   *
    * @public
    */
   Owner: string | undefined;
 
   /**
-   * <p>The name of the repository, which is the last segment of RepositoryPath.</p>
+   * The name of the repository, which is the last segment of RepositoryPath.
+   *
    * @public
    */
   RepositoryName?: string | undefined;
 
   /**
-   * <p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app. To get this value, call ListRepositories.</p>
+   * The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example
+   * my-group/subgroup/my-app. To get this value, call ListRepositories.
+   *
    * @public
    */
   RepositoryPath: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6494,13 +7460,15 @@ export interface ListGitBranchesRequest {
  */
 export interface ListGitBranchesResponse {
   /**
-   * <p>The branches of the repository.</p>
+   * The branches of the repository.
+   *
    * @public
    */
   Branches: GitBranchSummary[] | undefined;
 
   /**
-   * <p>The token to use in the next request to get the next page of results. This value is absent when there are no more results.</p>
+   * The token to use in the next request to get the next page of results. This value is absent when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6511,13 +7479,15 @@ export interface ListGitBranchesResponse {
  */
 export interface ListGitConnectionsRequest {
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6528,13 +7498,15 @@ export interface ListGitConnectionsRequest {
  */
 export interface ListGitConnectionsResponse {
   /**
-   * <p>The connected Git provider accounts.</p>
+   * The connected Git provider accounts.
+   *
    * @public
    */
   GitConnections: GitConnectionSummary[] | undefined;
 
   /**
-   * <p>The token to use in the next request to get the next page of results. This value is absent when there are no more results.</p>
+   * The token to use in the next request to get the next page of results. This value is absent when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6545,13 +7517,15 @@ export interface ListGitConnectionsResponse {
  */
 export interface ListIntegrationTypesRequest {
   /**
-   * <p>The maximum number of integration types to return in one page.</p>
+   * The maximum number of integration types to return in one page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A pagination token returned from a previous request.</p>
+   * A pagination token returned from a previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6562,13 +7536,15 @@ export interface ListIntegrationTypesRequest {
  */
 export interface ListIntegrationTypesResponse {
   /**
-   * <p>The available integration types.</p>
+   * The available integration types.
+   *
    * @public
    */
   IntegrationTypes: IntegrationType[] | undefined;
 
   /**
-   * <p>A pagination token to retrieve the next page of results. Absent on the last page.</p>
+   * A pagination token to retrieve the next page of results. Absent on the last page.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6579,49 +7555,57 @@ export interface ListIntegrationTypesResponse {
  */
 export interface ListNetworkConnectorsRequest {
   /**
-   * <p>Filters the results to network connectors with the specified status.</p>
+   * Filters the results to network connectors with the specified status.
+   *
    * @public
    */
   StatusFilter?: NetworkConnectorStatus | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information for a network connector.</p>
+ * Summary information for a network connector.
+ *
  * @public
  */
 export interface NetworkConnectorSummary {
   /**
-   * <p>The name of the network connector.</p>
+   * The name of the network connector.
+   *
    * @public
    */
   NetworkConnectorName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the network connector.</p>
+   * The Amazon Resource Name (ARN) of the network connector.
+   *
    * @public
    */
   NetworkConnectorArn: string | undefined;
 
   /**
-   * <p>The status of the network connector.</p>
+   * The status of the network connector.
+   *
    * @public
    */
   Status: NetworkConnectorStatus | undefined;
 
   /**
-   * <p>The reason for the status.</p>
+   * The reason for the status.
+   *
    * @public
    */
   StatusReason?: string | undefined;
@@ -6632,13 +7616,15 @@ export interface NetworkConnectorSummary {
  */
 export interface ListNetworkConnectorsResponse {
   /**
-   * <p>The network connectors.</p>
+   * The network connectors.
+   *
    * @public
    */
   NetworkConnectors: NetworkConnectorSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6649,91 +7635,106 @@ export interface ListNetworkConnectorsResponse {
  */
 export interface ListPlanViolationsRequest {
   /**
-   * <p>The plan to check the account's resources against.</p>
+   * The plan to check the account's resources against.
+   *
    * @public
    */
   TargetPlan: PlanTier | undefined;
 
   /**
-   * <p>The maximum number of violations to return in one page.</p>
+   * The maximum number of violations to return in one page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A pagination token returned from a previous request.</p>
+   * A pagination token returned from a previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>A Region where the account's usage of a limit exceeds the target plan's limit.</p>
+ * A Region where the account's usage of a limit exceeds the target plan's limit.
+ *
  * @public
  */
 export interface RegionLimit {
   /**
-   * <p>The AWS Region.</p>
+   * The AWS Region.
+   *
    * @public
    */
   Region: string | undefined;
 
   /**
-   * <p>The account's current usage in the Region.</p>
+   * The account's current usage in the Region.
+   *
    * @public
    */
   Current: number | undefined;
 
   /**
-   * <p>The target plan's limit for the Region.</p>
+   * The target plan's limit for the Region.
+   *
    * @public
    */
   TargetLimit: number | undefined;
 }
 
 /**
- * <p>A resource the target plan does not support.</p>
+ * A resource the target plan does not support.
+ *
  * @public
  */
 export interface ViolationResource {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   * The Amazon Resource Name (ARN) of the resource.
+   *
    * @public
    */
   Arn: string | undefined;
 }
 
 /**
- * <p>One reason an account's resources do not fit a target plan.</p>
+ * One reason an account's resources do not fit a target plan.
+ *
  * @public
  */
 export interface PlanViolation {
   /**
-   * <p>The code that identifies the type of violation.</p>
+   * The code that identifies the type of violation.
+   *
    * @public
    */
   Code: ViolationCode | undefined;
 
   /**
-   * <p>A human-readable description of the violation.</p>
+   * A human-readable description of the violation.
+   *
    * @public
    */
   Message?: string | undefined;
 
   /**
-   * <p>The per-Region breakdown for a limit that the account exceeds under the target plan.</p>
+   * The per-Region breakdown for a limit that the account exceeds under the target plan.
+   *
    * @public
    */
   RegionLimits?: RegionLimit[] | undefined;
 
   /**
-   * <p>The per-app breakdown for a per-app limit that apps exceed under the target plan.</p>
+   * The per-app breakdown for a per-app limit that apps exceed under the target plan.
+   *
    * @public
    */
   AppLimits?: AppLimit[] | undefined;
 
   /**
-   * <p>The resources the target plan does not support.</p>
+   * The resources the target plan does not support.
+   *
    * @public
    */
   Resources?: ViolationResource[] | undefined;
@@ -6744,13 +7745,15 @@ export interface PlanViolation {
  */
 export interface ListPlanViolationsResponse {
   /**
-   * <p>The reasons the account's resources do not fit the target plan. Empty when the account fits the target plan</p>
+   * The reasons the account's resources do not fit the target plan. Empty when the account fits the target plan
+   *
    * @public
    */
   Violations: PlanViolation[] | undefined;
 
   /**
-   * <p>A pagination token to retrieve the next page of results. Absent on the last page.</p>
+   * A pagination token to retrieve the next page of results. Absent on the last page.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6761,73 +7764,94 @@ export interface ListPlanViolationsResponse {
  */
 export interface ListRepositoriesRequest {
   /**
-   * <p>The Git provider.</p>
+   * The Git provider.
+   *
    * @public
    */
   Provider: GitProvider | undefined;
 
   /**
-   * <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, specify the user or organization name.</p> </li> <li> <p>For GitLab, specify the user name.</p> </li> </ul> <p>To get this value, call ListGitConnections.</p>
+   * The account that the Git connection is for. The value depends on the provider:
+   *
+   * - For GitHub, specify the user or organization name.
+   * - For GitLab, specify the user name.
+   *
+   * To get this value, call ListGitConnections.
+   *
    * @public
    */
   Owner: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>A repository that a Git connection can access.</p>
+ * A repository that a Git connection can access.
+ *
  * @public
  */
 export interface RepositorySummary {
   /**
-   * <p>The Git provider.</p>
+   * The Git provider.
+   *
    * @public
    */
   Provider: GitProvider | undefined;
 
   /**
-   * <p>The account that the Git connection is for. The value depends on the provider:</p> <ul> <li> <p>For GitHub, this is the user or organization name.</p> </li> <li> <p>For GitLab, this is the user name.</p> </li> </ul>
+   * The account that the Git connection is for. The value depends on the provider:
+   *
+   * - For GitHub, this is the user or organization name.
+   * - For GitLab, this is the user name.
+   *
    * @public
    */
   Owner: string | undefined;
 
   /**
-   * <p>The name of the repository.</p>
+   * The name of the repository.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The repository's default branch, such as main.</p>
+   * The repository's default branch, such as main.
+   *
    * @public
    */
   DefaultBranch: string | undefined;
 
   /**
-   * <p>The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example my-group/subgroup/my-app.</p>
+   * The full path of the repository in the Git provider, for example my-org/my-app. GitLab paths can include subgroups, for example
+   * my-group/subgroup/my-app.
+   *
    * @public
    */
   RepositoryPath: string | undefined;
 
   /**
-   * <p>The time when the repository last changed in the Git provider.</p>
+   * The time when the repository last changed in the Git provider.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>The HTTPS URL for cloning the repository with Git.</p>
+   * The HTTPS URL for cloning the repository with Git.
+   *
    * @public
    */
   CloneUrl?: string | undefined;
@@ -6838,13 +7862,15 @@ export interface RepositorySummary {
  */
 export interface ListRepositoriesResponse {
   /**
-   * <p>The repositories that the connection can access.</p>
+   * The repositories that the connection can access.
+   *
    * @public
    */
   Repositories: RepositorySummary[] | undefined;
 
   /**
-   * <p>The token to use in the next request to get the next page of results. This value is absent when there are no more results.</p>
+   * The token to use in the next request to get the next page of results. This value is absent when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6855,43 +7881,50 @@ export interface ListRepositoriesResponse {
  */
 export interface ListSourceUploadsRequest {
   /**
-   * <p>The maximum number of results to return in a single response.</p>
+   * The maximum number of results to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information for a source upload.</p>
+ * Summary information for a source upload.
+ *
  * @public
  */
 export interface SourceUploadSummary {
   /**
-   * <p>The ID of the source upload.</p>
+   * The ID of the source upload.
+   *
    * @public
    */
   SourceUploadId: string | undefined;
 
   /**
-   * <p>The time at which the source upload was created. The value is in ISO-8601 format.</p>
+   * The time at which the source upload was created. The value is in ISO-8601 format.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The time at which the upload expires. The value is in ISO-8601 format.</p>
+   * The time at which the upload expires. The value is in ISO-8601 format.
+   *
    * @public
    */
   UploadExpiresAt: Date | undefined;
 
   /**
-   * <p>The size of the source upload, in bytes.</p>
+   * The size of the source upload, in bytes.
+   *
    * @public
    */
   SizeInBytes: number | undefined;
@@ -6902,13 +7935,15 @@ export interface SourceUploadSummary {
  */
 export interface ListSourceUploadsResponse {
   /**
-   * <p>The source uploads.</p>
+   * The source uploads.
+   *
    * @public
    */
   SourceUploads: SourceUploadSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned in a previous response, used to retrieve the next page of results.</p>
+   * The pagination token returned in a previous response, used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6919,7 +7954,8 @@ export interface ListSourceUploadsResponse {
  */
 export interface ListTagsForResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource to list the tags for.</p>
+   * The Amazon Resource Name (ARN) of the resource to list the tags for.
+   *
    * @public
    */
   resourceArn: string | undefined;
@@ -6930,7 +7966,8 @@ export interface ListTagsForResourceRequest {
  */
 export interface ListTagsForResourceResponse {
   /**
-   * <p>The tags for the resource.</p>
+   * The tags for the resource.
+   *
    * @public
    */
   Tags: Record<string, string> | undefined;
@@ -6941,25 +7978,29 @@ export interface ListTagsForResourceResponse {
  */
 export interface UpdateNetworkConnectorRequest {
   /**
-   * <p>The name of the network connector.</p>
+   * The name of the network connector.
+   *
    * @public
    */
   NetworkConnectorName: string | undefined;
 
   /**
-   * <p>The IDs of the subnets.</p>
+   * The IDs of the subnets.
+   *
    * @public
    */
   SubnetIds?: string[] | undefined;
 
   /**
-   * <p>The IDs of the security groups.</p>
+   * The IDs of the security groups.
+   *
    * @public
    */
   SecurityGroupIds?: string[] | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role for the network connector.</p>
+   * The Amazon Resource Name (ARN) of the IAM role for the network connector.
+   *
    * @public
    */
   NetworkConnectorRoleArn?: string | undefined;
@@ -6970,7 +8011,8 @@ export interface UpdateNetworkConnectorRequest {
  */
 export interface UpdateNetworkConnectorResponse {
   /**
-   * <p>The status of the network connector.</p>
+   * The status of the network connector.
+   *
    * @public
    */
   Status: NetworkConnectorStatus | undefined;
@@ -6981,25 +8023,29 @@ export interface UpdateNetworkConnectorResponse {
  */
 export interface PutIdentityProviderConfigRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the identity provider.</p>
+   * The name of the identity provider.
+   *
    * @public
    */
   IdentityProviderName: string | undefined;
 
   /**
-   * <p>The identity provider configuration.</p>
+   * The identity provider configuration.
+   *
    * @public
    */
   IdentityProviderConfig: IdentityProviderConfigRequest | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -7010,13 +8056,15 @@ export interface PutIdentityProviderConfigRequest {
  */
 export interface PutIdentityProviderConfigResponse {
   /**
-   * <p>The status of the identity provider configuration.</p>
+   * The status of the identity provider configuration.
+   *
    * @public
    */
   Status: IdentityProviderStatus | undefined;
 
   /**
-   * <p>The reason for the status.</p>
+   * The reason for the status.
+   *
    * @public
    */
   StatusReason?: string | undefined;
@@ -7027,25 +8075,29 @@ export interface PutIdentityProviderConfigResponse {
  */
 export interface ResetCacheInput {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The ID of the deployment.</p>
+   * The ID of the deployment.
+   *
    * @public
    */
   DeploymentId: string | undefined;
 
   /**
-   * <p>The cache tags that identify the content to remove.</p>
+   * The cache tags that identify the content to remove.
+   *
    * @public
    */
   CacheTags: string[] | undefined;
@@ -7061,13 +8113,16 @@ export interface ResetCacheOutput {}
  */
 export interface RestoreBranchRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the production branch of the Production environment. Other branches can't be restored.</p>
+   * The Amazon Resource Name (ARN) of the production branch of the Production environment. Other branches can't be restored.
+   *
    * @public
    */
   BranchArn: string | undefined;
 
   /**
-   * <p>The point in time to restore the production branch to. The time must be within the window that GetRestoreWindow returns and can't be in the future. Fractions of a second are ignored.</p>
+   * The point in time to restore the production branch to. The time must be within the window that GetRestoreWindow returns and can't be in
+   * the future. Fractions of a second are ignored.
+   *
    * @public
    */
   RestoreToTime: Date | undefined;
@@ -7078,7 +8133,8 @@ export interface RestoreBranchRequest {
  */
 export interface RestoreBranchResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the new branch that contains the restored data.</p>
+   * The Amazon Resource Name (ARN) of the new branch that contains the restored data.
+   *
    * @public
    */
   BranchArn: string | undefined;
@@ -7089,13 +8145,15 @@ export interface RestoreBranchResponse {
  */
 export interface RevokeApiKeyRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the branch that the API key belongs to.</p>
+   * The Amazon Resource Name (ARN) of the branch that the API key belongs to.
+   *
    * @public
    */
   BranchArn: string | undefined;
 
   /**
-   * <p>The ID of the API key to revoke.</p>
+   * The ID of the API key to revoke.
+   *
    * @public
    */
   ApiKeyId: string | undefined;
@@ -7106,13 +8164,15 @@ export interface RevokeApiKeyRequest {
  */
 export interface RevokeApiKeyResponse {
   /**
-   * <p>The ID of the API key that was revoked.</p>
+   * The ID of the API key that was revoked.
+   *
    * @public
    */
   ApiKeyId: string | undefined;
 
   /**
-   * <p>The status of the API key after the request. The status is always INACTIVE.</p>
+   * The status of the API key after the request. The status is always INACTIVE.
+   *
    * @public
    */
   Status: ApiKeyStatus | undefined;
@@ -7123,13 +8183,15 @@ export interface RevokeApiKeyResponse {
  */
 export interface RotateIdentityProviderSecretRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The new client secret for the identity provider.</p>
+   * The new client secret for the identity provider.
+   *
    * @public
    */
   ClientSecret: string | undefined;
@@ -7145,13 +8207,15 @@ export interface RotateIdentityProviderSecretResponse {}
  */
 export interface StartAuthorizationFlowRequest {
   /**
-   * <p>The Git provider.</p>
+   * The Git provider.
+   *
    * @public
    */
   Provider: GitProvider | undefined;
 
   /**
-   * <p>The AWS Management Console page to return to after authorization completes.</p>
+   * The AWS Management Console page to return to after authorization completes.
+   *
    * @public
    */
   RedirectUrl: string | undefined;
@@ -7162,7 +8226,8 @@ export interface StartAuthorizationFlowRequest {
  */
 export interface StartAuthorizationFlowResponse {
   /**
-   * <p>The Git provider page where you sign in and grant access.</p>
+   * The Git provider page where you sign in and grant access.
+   *
    * @public
    */
   GitProviderAuthorizationUrl: string | undefined;
@@ -7173,31 +8238,36 @@ export interface StartAuthorizationFlowResponse {
  */
 export interface StartCacheRevalidationInput {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The ID of the deployment.</p>
+   * The ID of the deployment.
+   *
    * @public
    */
   DeploymentId: string | undefined;
 
   /**
-   * <p>The cache tags that identify the content to revalidate.</p>
+   * The cache tags that identify the content to revalidate.
+   *
    * @public
    */
   CacheTags: string[] | undefined;
 
   /**
-   * <p>The period, in seconds, after which the revalidated content expires.</p>
+   * The period, in seconds, after which the revalidated content expires.
+   *
    * @public
    */
   ExpirationPeriodSeconds?: number | undefined;
@@ -7213,13 +8283,15 @@ export interface StartCacheRevalidationOutput {}
  */
 export interface TagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+   * The Amazon Resource Name (ARN) of the resource to tag.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The tags to add to the resource.</p>
+   * The tags to add to the resource.
+   *
    * @public
    */
   Tags: Record<string, string> | undefined;
@@ -7235,13 +8307,15 @@ export interface TagResourceResponse {}
  */
 export interface UntagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+   * The Amazon Resource Name (ARN) of the resource to remove tags from.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The keys of the tags to remove from the resource.</p>
+   * The keys of the tags to remove from the resource.
+   *
    * @public
    */
   TagKeys: string[] | undefined;
@@ -7257,31 +8331,36 @@ export interface UntagResourceResponse {}
  */
 export interface UpdateAccessControlRequest {
   /**
-   * <p>The name of the app.</p>
+   * The name of the app.
+   *
    * @public
    */
   AppName: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   EnvironmentName: string | undefined;
 
   /**
-   * <p>The scope that the access control configuration applies to.</p>
+   * The scope that the access control configuration applies to.
+   *
    * @public
    */
   Scope?: AccessControlScope | undefined;
 
   /**
-   * <p>The rule that determines which users are granted access.</p>
+   * The rule that determines which users are granted access.
+   *
    * @public
    */
   Rule?: AccessControlRule | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -7292,13 +8371,15 @@ export interface UpdateAccessControlRequest {
  */
 export interface UpdateAccessControlResponse {
   /**
-   * <p>The status of the access control configuration.</p>
+   * The status of the access control configuration.
+   *
    * @public
    */
   Status: AccessControlStatus | undefined;
 
   /**
-   * <p>The reason for the status.</p>
+   * The reason for the status.
+   *
    * @public
    */
   StatusReason?: string | undefined;

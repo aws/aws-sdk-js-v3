@@ -1193,7 +1193,8 @@ export interface APIPortal {
 }
 
 /**
- * API Portal discovers the APIs running in your AWS accounts and organization, lets you manage them as Managed APIs, and publishes their documentation to developer portals.
+ * API Portal discovers the APIs running in your AWS accounts and organization, lets you manage them as Managed APIs, and publishes their
+ * documentation to developer portals.
  * @public
  */
 export class APIPortal extends APIPortalClient implements APIPortal {}

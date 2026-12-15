@@ -23,7 +23,9 @@ export interface CreateDataSubscriptionCommandInput extends CreateDataSubscripti
 export interface CreateDataSubscriptionCommandOutput extends CreateDataSubscriptionOutput, __MetadataBearer {}
 
 /**
- * Creates a data subscription that delivers a seller dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.
+ * Creates a data subscription that delivers a seller dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery
+ * destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal
+ * using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -57,10 +59,12 @@ export interface CreateDataSubscriptionCommandOutput extends CreateDataSubscript
  * @see {@link MarketplaceReportingClientResolvedConfig | config} for MarketplaceReportingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The request is malformed, or it contains an error such as an invalid parameter. Ensure the request has all required parameters.</p>
+ *
+ * The request is malformed, or it contains an error such as an invalid parameter. Ensure the request has all required parameters.
  *
  * @throws {@link ConflictException} (client fault)
  *  An active data subscription with the same dataset, delivery method, and destination already exists for the caller.
@@ -69,7 +73,8 @@ export interface CreateDataSubscriptionCommandOutput extends CreateDataSubscript
  *  The supplied clientToken was used on a prior successful request with different parameters.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The operation failed due to a server error.</p>
+ *
+ * The operation failed due to a server error.
  *
  * @throws {@link KmsKeyAccessException} (client fault)
  *  The KMS key is not usable by the delivery principal for the destination bucket. Check the key policy.
@@ -84,11 +89,12 @@ export interface CreateDataSubscriptionCommandOutput extends CreateDataSubscript
  *  The request was throttled. Retry with exponential backoff.
  *
  * @throws {@link UnauthorizedException} (client fault)
- *  <p>You do not have permission to perform this action.</p>
+ *
+ * You do not have permission to perform this action.
  *
  * @throws {@link MarketplaceReportingServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceReporting service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceReporting service.
  *
  * @example Creating a data subscription
  * ```javascript

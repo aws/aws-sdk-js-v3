@@ -23,7 +23,24 @@ export interface DisassociateTableReplicationCommandInput extends DisassociateTa
 export interface DisassociateTableReplicationCommandOutput extends DisassociateTableReplicationResponse, __MetadataBearer {}
 
 /**
- * <p>Disassociates a replica table from replication, making it a standalone writable table. Any in-progress replication to the table stops, and in-flight commits fail without being committed to the table. Disassociating a table from replication is permanent and can't be reversed.</p> <p>You can only disassociate a replica table. If you call this operation on a table that isn't a replica table, including a table that you have already disassociated, the request fails.</p> <p>After you disassociate a table from replication, you can write to the table as you do any other table. <code>GetTable</code> no longer returns <code>managedByService</code> and <code>managedTableInformation</code> for the table, and <code>ListTables</code> no longer returns <code>managedByService</code> for it. On the source table, <code>GetTableReplicationStatus</code> reports a failure for this destination the next time replication to it is attempted.</p> <p>Disassociating a table from replication doesn't change its maintenance configuration. Review the maintenance settings of the table, such as compaction, after you disassociate it.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:DisassociateTableReplication</code> permission to use this operation.</p> </dd> </dl>
+ * Disassociates a replica table from replication, making it a standalone writable table. Any in-progress replication to the table stops,
+ * and in-flight commits fail without being committed to the table. Disassociating a table from replication is permanent and can't be
+ * reversed.
+ *
+ * You can only disassociate a replica table. If you call this operation on a table that isn't a replica table, including a table that you
+ * have already disassociated, the request fails.
+ *
+ * After you disassociate a table from replication, you can write to the table as you do any other table. `GetTable` no longer returns
+ * `managedByService` and `managedTableInformation` for the table, and `ListTables` no longer returns `managedByService` for it. On the
+ * source table, `GetTableReplicationStatus` reports a failure for this destination the next time replication to it is attempted.
+ *
+ * Disassociating a table from replication doesn't change its maintenance configuration. Review the maintenance settings of the table,
+ * such as compaction, after you disassociate it.
+ *
+ * - **Permissions**
+ *
+ *   You must have the `s3tables:DisassociateTableReplication` permission to use this operation.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -48,29 +65,37 @@ export interface DisassociateTableReplicationCommandOutput extends DisassociateT
  * @see {@link S3TablesClientResolvedConfig | config} for S3TablesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The action cannot be performed because you do not have the required permission.</p>
+ *
+ * The action cannot be performed because you do not have the required permission.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The request is invalid or malformed.</p>
+ *
+ * The request is invalid or malformed.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.</p>
+ *
+ * The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress
+ * or already in the requested state. If the conflict is with a concurrent write, you can retry the request.
  *
  * @throws {@link ForbiddenException} (client fault)
- *  <p>The caller isn't authorized to make the request.</p>
+ *
+ * The caller isn't authorized to make the request.
  *
  * @throws {@link InternalServerErrorException} (server fault)
- *  <p>The request failed due to an internal server error.</p>
+ *
+ * The request failed due to an internal server error.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>The request was rejected because the specified resource could not be found.</p>
+ *
+ * The request was rejected because the specified resource could not be found.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>The limit on the number of requests per second was exceeded.</p>
+ *
+ * The limit on the number of requests per second was exceeded.
  *
  * @throws {@link S3TablesServiceException}
- * <p>Base exception class for all service exceptions from S3Tables service.</p>
  *
+ * Base exception class for all service exceptions from S3Tables service.
  *
  * @public
  */

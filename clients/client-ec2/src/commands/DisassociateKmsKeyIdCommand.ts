@@ -23,9 +23,9 @@ export interface DisassociateKmsKeyIdCommandInput extends DisassociateKmsKeyIdRe
 export interface DisassociateKmsKeyIdCommandOutput extends DisassociateKmsKeyIdResult, __MetadataBearer {}
 
 /**
- * <p>Removes an associated KMS key from an Amazon EBS snapshot. After you disassociate the
- *       key, it can no longer be used to access the snapshot's data. The snapshot's original
- *       encryption key is unaffected.</p>
+ * Removes an associated KMS key from an Amazon EBS snapshot. After you disassociate the key, it can no longer be used to access the
+ * snapshot's data. The snapshot's original encryption key is unaffected.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,8 +54,8 @@ export interface DisassociateKmsKeyIdCommandOutput extends DisassociateKmsKeyIdR
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

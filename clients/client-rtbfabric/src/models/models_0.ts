@@ -25,90 +25,105 @@ import type {
 } from "./enums";
 
 /**
- * <p>Describes the masking for HTTP error codes.</p>
+ * Describes the masking for HTTP error codes.
+ *
  * @public
  */
 export interface ResponderErrorMaskingForHttpCode {
   /**
-   * <p>The HTTP error code.</p>
+   * The HTTP error code.
+   *
    * @public
    */
   httpCode: string | undefined;
 
   /**
-   * <p>The action for the error..</p>
+   * The action for the error..
+   *
    * @public
    */
   action: ResponderErrorMaskingAction | undefined;
 
   /**
-   * <p>The error log type.</p>
+   * The error log type.
+   *
    * @public
    */
   loggingTypes: ResponderErrorMaskingLoggingType[] | undefined;
 
   /**
-   * <p>The percentage of response logging.</p>
+   * The percentage of response logging.
+   *
    * @public
    */
   responseLoggingPercentage?: number | undefined;
 }
 
 /**
- * <p>Describes the attributes of a link.</p>
+ * Describes the attributes of a link.
+ *
  * @public
  */
 export interface LinkAttributes {
   /**
-   * <p>Describes the masking for HTTP error codes.</p>
+   * Describes the masking for HTTP error codes.
+   *
    * @public
    */
   responderErrorMasking?: ResponderErrorMaskingForHttpCode[] | undefined;
 
   /**
-   * <p>The customer-provided unique identifier of the link.</p>
+   * The customer-provided unique identifier of the link.
+   *
    * @public
    */
   customerProvidedId?: string | undefined;
 }
 
 /**
- * <p>Describes a link application log sample.</p>
+ * Describes a link application log sample.
+ *
  * @public
  */
 export interface LinkApplicationLogSampling {
   /**
-   * <p>An error log entry.</p>
+   * An error log entry.
+   *
    * @public
    */
   errorLog: number | undefined;
 
   /**
-   * <p>A filter log entry.</p>
+   * A filter log entry.
+   *
    * @public
    */
   filterLog: number | undefined;
 }
 
 /**
- * <p>Describes the configuration of a link application log.</p>
+ * Describes the configuration of a link application log.
+ *
  * @public
  */
 export interface LinkApplicationLogConfiguration {
   /**
-   * <p>Describes a link application log sample.</p>
+   * Describes a link application log sample.
+   *
    * @public
    */
   sampling: LinkApplicationLogSampling | undefined;
 }
 
 /**
- * <p>Describes the settings for a link log.</p>
+ * Describes the settings for a link log.
+ *
  * @public
  */
 export interface LinkLogSettings {
   /**
-   * <p>Describes the configuration of a link application log.</p>
+   * Describes the configuration of a link application log.
+   *
    * @public
    */
   applicationLogs: LinkApplicationLogConfiguration | undefined;
@@ -119,116 +134,135 @@ export interface LinkLogSettings {
  */
 export interface AcceptLinkRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>Attributes of the link.</p>
+   * Attributes of the link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>Settings for the application logs.</p>
+   * Settings for the application logs.
+   *
    * @public
    */
   logSettings: LinkLogSettings | undefined;
 
   /**
-   * <p>The timeout value in milliseconds.</p>
+   * The timeout value in milliseconds.
+   *
    * @public
    */
   timeoutInMillis?: number | undefined;
 }
 
 /**
- * <p>Describes one cause of a failure of a resource or an update, with an error code, a description, and the IDs of the resources involved.</p>
+ * Describes one cause of a failure of a resource or an update, with an error code, a description, and the IDs of the resources involved.
+ *
  * @public
  */
 export interface ErrorDetail {
   /**
-   * <p>The error code for what failed.</p>
+   * The error code for what failed.
+   *
    * @public
    */
   code: ErrorCode | undefined;
 
   /**
-   * <p>A description of the failure.</p>
+   * A description of the failure.
+   *
    * @public
    */
   message: string | undefined;
 
   /**
-   * <p>The IDs of the resources involved, such as a subnet or security group.</p>
+   * The IDs of the resources involved, such as a subnet or security group.
+   *
    * @public
    */
   resourceIds?: string[] | undefined;
 }
 
 /**
- * <p>Describes the parameters of a no bid module.</p>
+ * Describes the parameters of a no bid module.
+ *
  * @public
  */
 export interface NoBidModuleParameters {
   /**
-   * <p>The reason description.</p>
+   * The reason description.
+   *
    * @public
    */
   reason?: string | undefined;
 
   /**
-   * <p>The reason code.</p>
+   * The reason code.
+   *
    * @public
    */
   reasonCode?: number | undefined;
 
   /**
-   * <p>The pass through percentage.</p>
+   * The pass through percentage.
+   *
    * @public
    */
   passThroughPercentage?: number | undefined;
 }
 
 /**
- * <p>Describes the header tag for a bid action.</p>
+ * Describes the header tag for a bid action.
+ *
  * @public
  */
 export interface HeaderTagAction {
   /**
-   * <p>The name of the bid action.</p>
+   * The name of the bid action.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The value of the bid action.</p>
+   * The value of the bid action.
+   *
    * @public
    */
   value: string | undefined;
 }
 
 /**
- * <p>Describes a no bid action.</p>
+ * Describes a no bid action.
+ *
  * @public
  */
 export interface NoBidAction {
   /**
-   * <p>The reason code for the no bid action.</p>
+   * The reason code for the no bid action.
+   *
    * @public
    */
   noBidReasonCode?: number | undefined;
 }
 
 /**
- * <p>Describes a bid action.</p>
+ * Describes a bid action.
+ *
  * @public
  */
 export type Action =
@@ -241,7 +275,8 @@ export type Action =
  */
 export namespace Action {
   /**
-   * <p>Describes a no bid action.</p>
+   * Describes a no bid action.
+   *
    * @public
    */
   export interface NoBidMember {
@@ -251,7 +286,8 @@ export namespace Action {
   }
 
   /**
-   * <p>Describes the header tag for a bid action.</p>
+   * Describes the header tag for a bid action.
+   *
    * @public
    */
   export interface HeaderTagMember {
@@ -281,79 +317,92 @@ export namespace Action {
 }
 
 /**
- * <p>Describes the criteria for a filter.</p>
+ * Describes the criteria for a filter.
+ *
  * @public
  */
 export interface FilterCriterion {
   /**
-   * <p>The path to filter.</p>
+   * The path to filter.
+   *
    * @public
    */
   path: string | undefined;
 
   /**
-   * <p>The value to filter.</p>
+   * The value to filter.
+   *
    * @public
    */
   values: string[] | undefined;
 }
 
 /**
- * <p>Describes the configuration of a filter.</p>
+ * Describes the configuration of a filter.
+ *
  * @public
  */
 export interface Filter {
   /**
-   * <p>Describes the criteria for a filter.</p>
+   * Describes the criteria for a filter.
+   *
    * @public
    */
   criteria: FilterCriterion[] | undefined;
 }
 
 /**
- * <p>Describes the parameters of an open RTB attribute module.</p>
+ * Describes the parameters of an open RTB attribute module.
+ *
  * @public
  */
 export interface OpenRtbAttributeModuleParameters {
   /**
-   * <p>The filter type.</p>
+   * The filter type.
+   *
    * @public
    */
   filterType: FilterType | undefined;
 
   /**
-   * <p>Describes the configuration of a filter.</p>
+   * Describes the configuration of a filter.
+   *
    * @public
    */
   filterConfiguration: Filter[] | undefined;
 
   /**
-   * <p>Describes a bid action.</p>
+   * Describes a bid action.
+   *
    * @public
    */
   action: Action | undefined;
 
   /**
-   * <p>The hold back percentage.</p>
+   * The hold back percentage.
+   *
    * @public
    */
   holdbackPercentage: number | undefined;
 }
 
 /**
- * <p>Describes the parameters of a rate limit.</p>
+ * Describes the parameters of a rate limit.
+ *
  * @public
  */
 export interface RateLimiterModuleParameters {
   /**
-   * <p>The transactions per second rate limit.</p>
+   * The transactions per second rate limit.
+   *
    * @public
    */
   tps?: number | undefined;
 }
 
 /**
- * <p>Describes the parameters of a module.</p>
+ * Describes the parameters of a module.
+ *
  * @public
  */
 export type ModuleParameters =
@@ -367,7 +416,8 @@ export type ModuleParameters =
  */
 export namespace ModuleParameters {
   /**
-   * <p>Describes the parameters of a no bid module.</p>
+   * Describes the parameters of a no bid module.
+   *
    * @public
    */
   export interface NoBidMember {
@@ -378,7 +428,8 @@ export namespace ModuleParameters {
   }
 
   /**
-   * <p>Describes the parameters of an open RTB attribute module.</p>
+   * Describes the parameters of an open RTB attribute module.
+   *
    * @public
    */
   export interface OpenRtbAttributeMember {
@@ -389,7 +440,8 @@ export namespace ModuleParameters {
   }
 
   /**
-   * <p>Describes the parameters of a rate limit.</p>
+   * Describes the parameters of a rate limit.
+   *
    * @public
    */
   export interface RateLimiterMember {
@@ -422,30 +474,35 @@ export namespace ModuleParameters {
 }
 
 /**
- * <p>Describes the configuration of a module.</p>
+ * Describes the configuration of a module.
+ *
  * @public
  */
 export interface ModuleConfiguration {
   /**
-   * <p>The version of the module.</p>
+   * The version of the module.
+   *
    * @public
    */
   version?: string | undefined;
 
   /**
-   * <p>The name of the module.</p>
+   * The name of the module.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The dependencies of the module.</p>
+   * The dependencies of the module.
+   *
    * @public
    */
   dependsOn?: string[] | undefined;
 
   /**
-   * <p>Describes the parameters of a module.</p>
+   * Describes the parameters of a module.
+   *
    * @public
    */
   moduleParameters?: ModuleParameters | undefined;
@@ -456,79 +513,92 @@ export interface ModuleConfiguration {
  */
 export interface AcceptLinkResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the peer gateway.</p>
+   * The unique identifier of the peer gateway.
+   *
    * @public
    */
   peerGatewayId: string | undefined;
 
   /**
-   * <p>The status of the link.</p>
+   * The status of the link.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The timestamp of when the link was created.</p>
+   * The timestamp of when the link was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp of when the link was updated.</p>
+   * The timestamp of when the link was updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The direction of the link.</p>
+   * The direction of the link.
+   *
    * @public
    */
   direction?: LinkDirection | undefined;
 
   /**
-   * <p>The configuration of flow modules.</p>
+   * The configuration of flow modules.
+   *
    * @public
    */
   flowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>The configuration of pending flow modules.</p>
+   * The configuration of pending flow modules.
+   *
    * @public
    */
   pendingFlowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>Attributes of the link.</p>
+   * Attributes of the link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>Describes the settings for a link log.</p>
+   * Describes the settings for a link log.
+   *
    * @public
    */
   logSettings?: LinkLogSettings | undefined;
 
   /**
-   * <p>The connectivity type of the link.</p>
+   * The connectivity type of the link.
+   *
    * @public
    */
   connectivityType?: ConnectivityType | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
@@ -539,19 +609,30 @@ export interface AcceptLinkResponse {
  */
 export interface AssociateCertificateRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the ACM certificate to associate.</p>
+   * The Amazon Resource Name (ARN) of the ACM certificate to associate.
+   *
    * @public
    */
   acmCertificateArn: string | undefined;
 
   /**
-   * <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+   * Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the
+   * request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation
+   * requires that you also pass the same value for all other parameters. We recommend that you use a [UUID type of
+   * value](https://wikipedia.org/wiki/Universally_unique_identifier).
+   *
+   * If you don't provide this value, then Amazon Web Services generates a random one for you.
+   *
+   * If you retry the operation with the same `clientToken`, but with different parameters, the retry fails with an
+   * `IdempotentParameterMismatch` error.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -562,199 +643,236 @@ export interface AssociateCertificateRequest {
  */
 export interface AssociateCertificateResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
+   * The Amazon Resource Name (ARN) of the ACM certificate.
+   *
    * @public
    */
   acmCertificateArn: string | undefined;
 
   /**
-   * <p>The status of the certificate association.</p>
+   * The status of the certificate association.
+   *
    * @public
    */
   status: CertificateAssociationStatus | undefined;
 }
 
 /**
- * <p>The health check configuration for a managed endpoint. Defines how the service probes instances in the Auto Scaling group to determine their health status.</p>
+ * The health check configuration for a managed endpoint. Defines how the service probes instances in the Auto Scaling group to determine
+ * their health status.
+ *
  * @public
  */
 export interface HealthCheckConfig {
   /**
-   * <p>The port to use for health check probes. Valid range is 80 to 65535.</p>
+   * The port to use for health check probes. Valid range is 80 to 65535.
+   *
    * @public
    */
   port: number | undefined;
 
   /**
-   * <p>The destination path for the health check request. Must start with <code>/</code>.</p>
+   * The destination path for the health check request. Must start with `/`.
+   *
    * @public
    */
   path: string | undefined;
 
   /**
-   * <p>The protocol to use for health check probes.</p>
+   * The protocol to use for health check probes.
+   *
    * @public
    */
   protocol?: Protocol | undefined;
 
   /**
-   * <p>The timeout for each health check probe, in milliseconds. Valid range is 100 to 5000.</p>
+   * The timeout for each health check probe, in milliseconds. Valid range is 100 to 5000.
+   *
    * @public
    */
   timeoutMs?: number | undefined;
 
   /**
-   * <p>The interval between health check probes, in seconds. Valid range is 5 to 60.</p>
+   * The interval between health check probes, in seconds. Valid range is 5 to 60.
+   *
    * @public
    */
   intervalSeconds?: number | undefined;
 
   /**
-   * <p>The expected HTTP status code or status code pattern from healthy instances. Supports a single code (for example, <code>200</code>), a range (for example, <code>200-299</code>), or a comma-separated list (for example, <code>200,204</code>).</p>
+   * The expected HTTP status code or status code pattern from healthy instances. Supports a single code (for example, `200`), a range (for
+   * example, `200-299`), or a comma-separated list (for example, `200,204`).
+   *
    * @public
    */
   statusCodeMatcher?: string | undefined;
 
   /**
-   * <p>The number of consecutive successful health checks required before an instance is considered healthy. Valid range is 2 to 10.</p>
+   * The number of consecutive successful health checks required before an instance is considered healthy. Valid range is 2 to 10.
+   *
    * @public
    */
   healthyThresholdCount?: number | undefined;
 
   /**
-   * <p>The number of consecutive failed health checks required before an instance is considered unhealthy. Valid range is 2 to 10.</p>
+   * The number of consecutive failed health checks required before an instance is considered unhealthy. Valid range is 2 to 10.
+   *
    * @public
    */
   unhealthyThresholdCount?: number | undefined;
 }
 
 /**
- * <p>Describes the configuration of an auto scaling group.</p>
+ * Describes the configuration of an auto scaling group.
+ *
  * @public
  */
 export interface AutoScalingGroupsConfiguration {
   /**
-   * <p>The names of the auto scaling group.</p>
+   * The names of the auto scaling group.
+   *
    * @public
    */
   autoScalingGroupNames: string[] | undefined;
 
   /**
-   * <p>The role ARN of the auto scaling group.</p>
+   * The role ARN of the auto scaling group.
+   *
    * @public
    */
   roleArn: string | undefined;
 
   /**
-   * <p>The health check configuration for the Auto Scaling group managed endpoint.</p>
+   * The health check configuration for the Auto Scaling group managed endpoint.
+   *
    * @public
    */
   healthCheckConfig?: HealthCheckConfig | undefined;
 }
 
 /**
- * <p>A module that you can attach, as ListAvailableModules returns it. ListAvailableModules and GetAvailableModule never return how a module is implemented.</p>
+ * A module that you can attach, as ListAvailableModules returns it. ListAvailableModules and GetAvailableModule never return how a module
+ * is implemented.
+ *
  * @public
  */
 export interface AvailableModuleSummary {
   /**
-   * <p>The module's ID.</p>
+   * The module's ID.
+   *
    * @public
    */
   moduleId: string | undefined;
 
   /**
-   * <p>The module's ARN.</p>
+   * The module's ARN.
+   *
    * @public
    */
   moduleArn: string | undefined;
 
   /**
-   * <p>A label, not unique: modules can share a name.</p>
+   * A label, not unique: modules can share a name.
+   *
    * @public
    */
   moduleName: string | undefined;
 
   /**
-   * <p>The type of access that you have to the module.</p>
+   * The type of access that you have to the module.
+   *
    * @public
    */
   subscriptionType: SubscriptionType | undefined;
 
   /**
-   * <p>Specifies whether your access to the module is current.</p>
+   * Specifies whether your access to the module is current.
+   *
    * @public
    */
   subscriptionStatus: SubscriptionStatus | undefined;
 
   /**
-   * <p>The Marketplace product the module is sold under. Present only when subscriptionType is MARKETPLACE.</p>
+   * The Marketplace product the module is sold under. Present only when subscriptionType is MARKETPLACE.
+   *
    * @public
    */
   marketplaceProductId?: string | undefined;
 }
 
 /**
- * <p>A version of a module that you can attach, as ListAvailableModuleVersions returns it. ListAvailableModuleVersions and GetAvailableModuleVersion never return how a version is implemented.</p>
+ * A version of a module that you can attach, as ListAvailableModuleVersions returns it. ListAvailableModuleVersions and
+ * GetAvailableModuleVersion never return how a version is implemented.
+ *
  * @public
  */
 export interface AvailableModuleVersionSummary {
   /**
-   * <p>The version.</p>
+   * The version.
+   *
    * @public
    */
   version: string | undefined;
 
   /**
-   * <p>The version's ARN.</p>
+   * The version's ARN.
+   *
    * @public
    */
   moduleVersionArn: string | undefined;
 
   /**
-   * <p>ACTIVE or DEPRECATED.</p>
+   * ACTIVE or DEPRECATED.
+   *
    * @public
    */
   status: ModuleVersionStatus | undefined;
 
   /**
-   * <p>The time when the version was created.</p>
+   * The time when the version was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 }
 
 /**
- * <p>Describes a summary of a certificate association.</p>
+ * Describes a summary of a certificate association.
+ *
  * @public
  */
 export interface CertificateAssociationSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
+   * The Amazon Resource Name (ARN) of the ACM certificate.
+   *
    * @public
    */
   acmCertificateArn: string | undefined;
 
   /**
-   * <p>The status of the certificate association.</p>
+   * The status of the certificate association.
+   *
    * @public
    */
   status: CertificateAssociationStatus | undefined;
 
   /**
-   * <p>The timestamp of when the certificate was associated.</p>
+   * The timestamp of when the certificate was associated.
+   *
    * @public
    */
   associatedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp of when the certificate association was last updated.</p>
+   * The timestamp of when the certificate association was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
@@ -765,31 +883,44 @@ export interface CertificateAssociationSummary {
  */
 export interface CreateInboundExternalLinkRequest {
   /**
-   * <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+   * Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the
+   * request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation
+   * requires that you also pass the same value for all other parameters. We recommend that you use a [UUID type of
+   * value](https://wikipedia.org/wiki/Universally_unique_identifier).
+   *
+   * If you don't provide this value, then Amazon Web Services generates a random one for you.
+   *
+   * If you retry the operation with the same `clientToken`, but with different parameters, the retry fails with an
+   * `IdempotentParameterMismatch` error.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>Attributes of the link.</p>
+   * Attributes of the link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>Settings for the application logs.</p>
+   * Settings for the application logs.
+   *
    * @public
    */
   logSettings: LinkLogSettings | undefined;
 
   /**
-   * <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+   * A map of the key-value pairs of the tag or tags to assign to the resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -800,25 +931,29 @@ export interface CreateInboundExternalLinkRequest {
  */
 export interface CreateInboundExternalLinkResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The domain name.</p>
+   * The domain name.
+   *
    * @public
    */
   domainName: string | undefined;
@@ -829,43 +964,52 @@ export interface CreateInboundExternalLinkResponse {
  */
 export interface CreateLinkRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the peer gateway.</p>
+   * The unique identifier of the peer gateway.
+   *
    * @public
    */
   peerGatewayId: string | undefined;
 
   /**
-   * <p>Attributes of the link.</p>
+   * Attributes of the link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>Boolean to specify if an HTTP responder is allowed.</p>
+   * Boolean to specify if an HTTP responder is allowed.
+   *
    * @public
    */
   httpResponderAllowed?: boolean | undefined;
 
   /**
-   * <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+   * A map of the key-value pairs of the tag or tags to assign to the resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Application log settings for the link. This value is required. Under <code>applicationLogs.sampling</code>, the <code>errorLog</code> and <code>filterLog</code> fields set the percentage of eligible events to log. Valid values range from <code>0</code> through <code>100</code>. To turn off application logs, set both fields to <code>0</code>, as in <code>\{"applicationLogs":\{"sampling":\{"errorLog":0,"filterLog":0\}\}\}</code>.</p>
+   * Application log settings for the link. This value is required. Under `applicationLogs.sampling`, the `errorLog` and `filterLog` fields
+   * set the percentage of eligible events to log. Valid values range from `0` through `100`. To turn off application logs, set both fields
+   * to `0`, as in `\{"applicationLogs":\{"sampling":\{"errorLog":0,"filterLog":0\}\}\}`.
+   *
    * @public
    */
   logSettings: LinkLogSettings | undefined;
 
   /**
-   * <p>The timeout value in milliseconds.</p>
+   * The timeout value in milliseconds.
+   *
    * @public
    */
   timeoutInMillis?: number | undefined;
@@ -876,145 +1020,170 @@ export interface CreateLinkRequest {
  */
 export interface CreateLinkResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the peer gateway.</p>
+   * The unique identifier of the peer gateway.
+   *
    * @public
    */
   peerGatewayId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The timestamp of when the link was created.</p>
+   * The timestamp of when the link was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp of when the link was updated.</p>
+   * The timestamp of when the link was updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The direction of the link.</p>
+   * The direction of the link.
+   *
    * @public
    */
   direction?: LinkDirection | undefined;
 
   /**
-   * <p>The configuration of flow modules.</p>
+   * The configuration of flow modules.
+   *
    * @public
    */
   flowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>The configuration of pending flow modules.</p>
+   * The configuration of pending flow modules.
+   *
    * @public
    */
   pendingFlowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>Attributes of the link.</p>
+   * Attributes of the link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>Describes the settings for a link log.</p>
+   * Describes the settings for a link log.
+   *
    * @public
    */
   logSettings?: LinkLogSettings | undefined;
 
   /**
-   * <p>The connectivity type of the link.</p>
+   * The connectivity type of the link.
+   *
    * @public
    */
   connectivityType?: ConnectivityType | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The customer-provided unique identifier of the link.</p>
+   * The customer-provided unique identifier of the link.
+   *
    * @public
    */
   customerProvidedId?: string | undefined;
 }
 
 /**
- * <p>A key-value pair for query string matching in a routing rule condition.</p>
+ * A key-value pair for query string matching in a routing rule condition.
+ *
  * @public
  */
 export interface QueryStringKeyValuePair {
   /**
-   * <p>The key of the query string parameter to match. Must contain only RFC 3986 unreserved characters.</p>
+   * The key of the query string parameter to match. Must contain only RFC 3986 unreserved characters.
+   *
    * @public
    */
   key: string | undefined;
 
   /**
-   * <p>The value of the query string parameter to match. Must contain only RFC 3986 unreserved characters.</p>
+   * The value of the query string parameter to match. Must contain only RFC 3986 unreserved characters.
+   *
    * @public
    */
   value: string | undefined;
 }
 
 /**
- * <p>The conditions for a routing rule. All specified fields must match for the rule to apply (AND logic). At least one condition field must be set.</p>
+ * The conditions for a routing rule. All specified fields must match for the rule to apply (AND logic). At least one condition field must
+ * be set.
+ *
  * @public
  */
 export interface RuleCondition {
   /**
-   * <p>The exact host header value to match.</p>
+   * The exact host header value to match.
+   *
    * @public
    */
   hostHeader?: string | undefined;
 
   /**
-   * <p>A wildcard pattern for host header matching (for example, <code>*.example.com</code>).</p>
+   * A wildcard pattern for host header matching (for example, `*.example.com`).
+   *
    * @public
    */
   hostHeaderWildcard?: string | undefined;
 
   /**
-   * <p>The path prefix to match. The request path must start with this value. Must start with <code>/</code>.</p>
+   * The path prefix to match. The request path must start with this value. Must start with `/`.
+   *
    * @public
    */
   pathPrefix?: string | undefined;
 
   /**
-   * <p>The exact path to match. Must start with <code>/</code>.</p>
+   * The exact path to match. Must start with `/`.
+   *
    * @public
    */
   pathExact?: string | undefined;
 
   /**
-   * <p>A query string key-value pair that must be present and match exactly.</p>
+   * A query string key-value pair that must be present and match exactly.
+   *
    * @public
    */
   queryStringEquals?: QueryStringKeyValuePair | undefined;
 
   /**
-   * <p>A query string key that must be present in the request (any value is accepted).</p>
+   * A query string key that must be present in the request (any value is accepted).
+   *
    * @public
    */
   queryStringExists?: string | undefined;
@@ -1025,37 +1194,52 @@ export interface RuleCondition {
  */
 export interface CreateLinkRoutingRuleRequest {
   /**
-   * <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+   * Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the
+   * request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation
+   * requires that you also pass the same value for all other parameters. We recommend that you use a [UUID type of
+   * value](https://wikipedia.org/wiki/Universally_unique_identifier).
+   *
+   * If you don't provide this value, then Amazon Web Services generates a random one for you.
+   *
+   * If you retry the operation with the same `clientToken`, but with different parameters, the retry fails with an
+   * `IdempotentParameterMismatch` error.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The priority of the routing rule. Lower numbers are evaluated first. Valid values are 1 to 1000. Priority must be unique among non-deleted rules within a link.</p>
+   * The priority of the routing rule. Lower numbers are evaluated first. Valid values are 1 to 1000. Priority must be unique among
+   * non-deleted rules within a link.
+   *
    * @public
    */
   priority: number | undefined;
 
   /**
-   * <p>The conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.</p>
+   * The conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.
+   *
    * @public
    */
   conditions: RuleCondition | undefined;
 
   /**
-   * <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+   * A map of the key-value pairs of the tag or tags to assign to the resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -1066,19 +1250,22 @@ export interface CreateLinkRoutingRuleRequest {
  */
 export interface CreateLinkRoutingRuleResponse {
   /**
-   * <p>The unique identifier of the routing rule.</p>
+   * The unique identifier of the routing rule.
+   *
    * @public
    */
   ruleId: string | undefined;
 
   /**
-   * <p>The status of the routing rule.</p>
+   * The status of the routing rule.
+   *
    * @public
    */
   status: RuleStatus | undefined;
 
   /**
-   * <p>The timestamp of when the routing rule was created.</p>
+   * The timestamp of when the routing rule was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -1089,37 +1276,51 @@ export interface CreateLinkRoutingRuleResponse {
  */
 export interface CreateOutboundExternalLinkRequest {
   /**
-   * <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+   * Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the
+   * request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation
+   * requires that you also pass the same value for all other parameters. We recommend that you use a [UUID type of
+   * value](https://wikipedia.org/wiki/Universally_unique_identifier).
+   *
+   * If you don't provide this value, then Amazon Web Services generates a random one for you.
+   *
+   * If you retry the operation with the same `clientToken`, but with different parameters, the retry fails with an
+   * `IdempotentParameterMismatch` error.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>Attributes of the link.</p>
+   * Attributes of the link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>The public endpoint of the link.</p>
+   * The public endpoint of the link.
+   *
    * @public
    */
   publicEndpoint: string | undefined;
 
   /**
-   * <p>Settings for the application logs.</p>
+   * Settings for the application logs.
+   *
    * @public
    */
   logSettings: LinkLogSettings | undefined;
 
   /**
-   * <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+   * A map of the key-value pairs of the tag or tags to assign to the resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -1130,19 +1331,22 @@ export interface CreateOutboundExternalLinkRequest {
  */
 export interface CreateOutboundExternalLinkResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: LinkStatus | undefined;
@@ -1153,37 +1357,51 @@ export interface CreateOutboundExternalLinkResponse {
  */
 export interface CreateRequesterGatewayRequest {
   /**
-   * <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
+   * The unique identifier of the Virtual Private Cloud (VPC).
+   *
    * @public
    */
   vpcId: string | undefined;
 
   /**
-   * <p>The unique identifiers of the subnets.</p>
+   * The unique identifiers of the subnets.
+   *
    * @public
    */
   subnetIds: string[] | undefined;
 
   /**
-   * <p>The unique identifiers of the security groups.</p>
+   * The unique identifiers of the security groups.
+   *
    * @public
    */
   securityGroupIds: string[] | undefined;
 
   /**
-   * <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+   * Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the
+   * request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation
+   * requires that you also pass the same value for all other parameters. We recommend that you use a [UUID type of
+   * value](https://wikipedia.org/wiki/Universally_unique_identifier).
+   *
+   * If you don't provide this value, then Amazon Web Services generates a random one for you.
+   *
+   * If you retry the operation with the same `clientToken`, but with different parameters, the retry fails with an
+   * `IdempotentParameterMismatch` error.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>An optional description for the requester gateway.</p>
+   * An optional description for the requester gateway.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+   * A map of the key-value pairs of the tag or tags to assign to the resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -1194,80 +1412,93 @@ export interface CreateRequesterGatewayRequest {
  */
 export interface CreateRequesterGatewayResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The domain name of the requester gateway.</p>
+   * The domain name of the requester gateway.
+   *
    * @public
    */
   domainName: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: RequesterGatewayStatus | undefined;
 }
 
 /**
- * <p>Listener configuration for the protocols (HTTP, HTTPS, or both) accepted by the gateway.</p>
+ * Listener configuration for the protocols (HTTP, HTTPS, or both) accepted by the gateway.
+ *
  * @public
  */
 export interface ListenerConfig {
   /**
-   * <p>The protocol for connections from clients to the gateway</p>
+   * The protocol for connections from clients to the gateway
+   *
    * @public
    */
   protocols: Protocol[] | undefined;
 }
 
 /**
- * <p>Describes the configuration of an Amazon Elastic Kubernetes Service endpoint.</p>
+ * Describes the configuration of an Amazon Elastic Kubernetes Service endpoint.
+ *
  * @public
  */
 export interface EksEndpointsConfiguration {
   /**
-   * <p>The name of the endpoint resource.</p>
+   * The name of the endpoint resource.
+   *
    * @public
    */
   endpointsResourceName: string | undefined;
 
   /**
-   * <p>The namespace of the endpoint resource.</p>
+   * The namespace of the endpoint resource.
+   *
    * @public
    */
   endpointsResourceNamespace: string | undefined;
 
   /**
-   * <p>The URI of the cluster API server endpoint.</p>
+   * The URI of the cluster API server endpoint.
+   *
    * @public
    */
   clusterApiServerEndpointUri: string | undefined;
 
   /**
-   * <p>The CA certificate chain of the cluster API server.</p>
+   * The CA certificate chain of the cluster API server.
+   *
    * @public
    */
   clusterApiServerCaCertificateChain: string | undefined;
 
   /**
-   * <p>The name of the cluster.</p>
+   * The name of the cluster.
+   *
    * @public
    */
   clusterName: string | undefined;
 
   /**
-   * <p>The role ARN for the cluster.</p>
+   * The role ARN for the cluster.
+   *
    * @public
    */
   roleArn: string | undefined;
 }
 
 /**
- * <p>Describes the configuration of a managed endpoint.</p>
+ * Describes the configuration of a managed endpoint.
+ *
  * @public
  */
 export type ManagedEndpointConfiguration =
@@ -1280,7 +1511,8 @@ export type ManagedEndpointConfiguration =
  */
 export namespace ManagedEndpointConfiguration {
   /**
-   * <p>Describes the configuration of an auto scaling group.</p>
+   * Describes the configuration of an auto scaling group.
+   *
    * @public
    */
   export interface AutoScalingGroupsMember {
@@ -1290,7 +1522,8 @@ export namespace ManagedEndpointConfiguration {
   }
 
   /**
-   * <p>Describes the configuration of an Amazon Elastic Kubernetes Service endpoint.</p>
+   * Describes the configuration of an Amazon Elastic Kubernetes Service endpoint.
+   *
    * @public
    */
   export interface EksEndpointsMember {
@@ -1320,12 +1553,14 @@ export namespace ManagedEndpointConfiguration {
 }
 
 /**
- * <p>Describes the configuration of a trust store.</p>
+ * Describes the configuration of a trust store.
+ *
  * @public
  */
 export interface TrustStoreConfiguration {
   /**
-   * <p>The certificate authority certificate.</p>
+   * The certificate authority certificate.
+   *
    * @public
    */
   certificateAuthorityCertificates: string[] | undefined;
@@ -1336,85 +1571,121 @@ export interface TrustStoreConfiguration {
  */
 export interface CreateResponderGatewayRequest {
   /**
-   * <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
+   * The unique identifier of the Virtual Private Cloud (VPC).
+   *
    * @public
    */
   vpcId: string | undefined;
 
   /**
-   * <p>Unique identifiers of the subnets. A service quota for your account sets the number of Availability Zones that your subnets can span. By default, this quota is one Availability Zone. To span more Availability Zones, request a quota increase.</p>
+   * Unique identifiers of the subnets. A service quota for your account sets the number of Availability Zones that your subnets can span.
+   * By default, this quota is one Availability Zone. To span more Availability Zones, request a quota increase.
+   *
    * @public
    */
   subnetIds: string[] | undefined;
 
   /**
-   * <p>The unique identifiers of the security groups.</p>
+   * The unique identifiers of the security groups.
+   *
    * @public
    */
   securityGroupIds: string[] | undefined;
 
   /**
-   * <p>The domain name for the responder gateway.</p>
+   * The domain name for the responder gateway.
+   *
    * @public
    */
   domainName?: string | undefined;
 
   /**
-   * <p>The networking port to use.</p>
+   * The networking port to use.
+   *
    * @public
    */
   port: number | undefined;
 
   /**
-   * <p>The networking protocol to use.</p>
+   * The networking protocol to use.
+   *
    * @public
    */
   protocol: Protocol | undefined;
 
   /**
-   * <p>Listener configuration for the protocols (HTTP, HTTPS, or both) accepted by the gateway.</p>
+   * Listener configuration for the protocols (HTTP, HTTPS, or both) accepted by the gateway.
+   *
    * @public
    */
   listenerConfig?: ListenerConfig | undefined;
 
   /**
-   * <p>The configuration of the trust store.</p>
+   * The configuration of the trust store.
+   *
    * @public
    */
   trustStoreConfiguration?: TrustStoreConfiguration | undefined;
 
   /**
-   * <p>The configuration for the managed endpoint.</p>
+   * The configuration for the managed endpoint.
+   *
    * @public
    */
   managedEndpointConfiguration?: ManagedEndpointConfiguration | undefined;
 
   /**
-   * <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+   * Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the
+   * request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation
+   * requires that you also pass the same value for all other parameters. We recommend that you use a [UUID type of
+   * value](https://wikipedia.org/wiki/Universally_unique_identifier).
+   *
+   * If you don't provide this value, then Amazon Web Services generates a random one for you.
+   *
+   * If you retry the operation with the same `clientToken`, but with different parameters, the retry fails with an
+   * `IdempotentParameterMismatch` error.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>An optional description for the responder gateway.</p>
+   * An optional description for the responder gateway.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+   * A map of the key-value pairs of the tag or tags to assign to the resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The type of gateway. Valid values are <code>EXTERNAL</code> or <code>INTERNAL</code>.</p>
+   * The type of gateway. Valid values are `EXTERNAL` or `INTERNAL`.
+   *
    * @public
    */
   gatewayType?: GatewayType | undefined;
 
   /**
-   * <p>The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the requester gateways that send traffic to it. Valid values are the following:</p> <ul> <li> <p> <code>AVAILABILITY_ZONE_AFFINITY</code>: RTB Fabric routes each requester's traffic to gateway capacity in the requester's own Availability Zone when the gateway has capacity available there. Otherwise, RTB Fabric routes the traffic to gateway capacity in the other Availability Zones of the gateway.</p> </li> <li> <p> <code>ANY_AVAILABILITY_ZONE</code>: RTB Fabric routes each requester's traffic to gateway capacity in every Availability Zone that the subnets of the gateway span. The Availability Zone that the requester is in does not change this.</p> </li> </ul> <p>If you don't specify a value, RTB Fabric uses <code>AVAILABILITY_ZONE_AFFINITY</code>. To get the behavior of <code>ANY_AVAILABILITY_ZONE</code>, create the gateway with subnets in more than one Availability Zone. RTB Fabric does not support partial Availability Zone affinity, so <code>PARTIAL_AVAILABILITY_ZONE_AFFINITY</code> is not a valid value. For more information, see <a href="https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity">Configuring Availability Zone affinity</a> in the <i>Amazon Web Services RTB Fabric User Guide</i>.</p>
+   * The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the
+   * requester gateways that send traffic to it. Valid values are the following:
+   *
+   * - `AVAILABILITY_ZONE_AFFINITY`: RTB Fabric routes each requester's traffic to gateway capacity in the requester's own Availability Zone
+   *   when the gateway has capacity available there. Otherwise, RTB Fabric routes the traffic to gateway capacity in the other Availability
+   *   Zones of the gateway.
+   * - `ANY_AVAILABILITY_ZONE`: RTB Fabric routes each requester's traffic to gateway capacity in every Availability Zone that the subnets
+   *   of the gateway span. The Availability Zone that the requester is in does not change this.
+   *
+   * If you don't specify a value, RTB Fabric uses `AVAILABILITY_ZONE_AFFINITY`. To get the behavior of `ANY_AVAILABILITY_ZONE`, create the
+   * gateway with subnets in more than one Availability Zone. RTB Fabric does not support partial Availability Zone affinity, so
+   * `PARTIAL_AVAILABILITY_ZONE_AFFINITY` is not a valid value. For more information, see [Configuring Availability Zone
+   * affinity](https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity)
+   * in the *Amazon Web Services RTB Fabric User Guide*.
+   *
    * @public
    */
   clientRoutingPolicy?: ClientRoutingPolicy | undefined;
@@ -1425,31 +1696,39 @@ export interface CreateResponderGatewayRequest {
  */
 export interface CreateResponderGatewayResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: ResponderGatewayStatus | undefined;
 
   /**
-   * <p>The listener configuration for the responder gateway.</p>
+   * The listener configuration for the responder gateway.
+   *
    * @public
    */
   listenerConfig?: ListenerConfig | undefined;
 
   /**
-   * <p>The external inbound endpoint for the responder gateway.</p>
+   * The external inbound endpoint for the responder gateway.
+   *
    * @public
    */
   externalInboundEndpoint?: string | undefined;
 
   /**
-   * <p>The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the requester gateways that send traffic to it. For more information, see <a href="https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity">Configuring Availability Zone affinity</a> in the <i>Amazon Web Services RTB Fabric User Guide</i>.</p>
+   * The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the
+   * requester gateways that send traffic to it. For more information, see [Configuring Availability Zone
+   * affinity](https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity)
+   * in the *Amazon Web Services RTB Fabric User Guide*.
+   *
    * @public
    */
   clientRoutingPolicy?: ClientRoutingPolicy | undefined;
@@ -1460,13 +1739,15 @@ export interface CreateResponderGatewayResponse {
  */
 export interface DeleteInboundExternalLinkRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
@@ -1477,13 +1758,15 @@ export interface DeleteInboundExternalLinkRequest {
  */
 export interface DeleteInboundExternalLinkResponse {
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: LinkStatus | undefined;
@@ -1494,13 +1777,15 @@ export interface DeleteInboundExternalLinkResponse {
  */
 export interface DeleteLinkRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
@@ -1511,13 +1796,15 @@ export interface DeleteLinkRequest {
  */
 export interface DeleteLinkResponse {
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The status of the link.</p>
+   * The status of the link.
+   *
    * @public
    */
   status: LinkStatus | undefined;
@@ -1528,19 +1815,22 @@ export interface DeleteLinkResponse {
  */
 export interface DeleteLinkRoutingRuleRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The unique identifier of the routing rule.</p>
+   * The unique identifier of the routing rule.
+   *
    * @public
    */
   ruleId: string | undefined;
@@ -1551,13 +1841,15 @@ export interface DeleteLinkRoutingRuleRequest {
  */
 export interface DeleteLinkRoutingRuleResponse {
   /**
-   * <p>The unique identifier of the routing rule.</p>
+   * The unique identifier of the routing rule.
+   *
    * @public
    */
   ruleId: string | undefined;
 
   /**
-   * <p>The status of the routing rule.</p>
+   * The status of the routing rule.
+   *
    * @public
    */
   status: RuleStatus | undefined;
@@ -1568,13 +1860,15 @@ export interface DeleteLinkRoutingRuleResponse {
  */
 export interface DeleteOutboundExternalLinkRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
@@ -1585,13 +1879,15 @@ export interface DeleteOutboundExternalLinkRequest {
  */
 export interface DeleteOutboundExternalLinkResponse {
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: LinkStatus | undefined;
@@ -1602,7 +1898,8 @@ export interface DeleteOutboundExternalLinkResponse {
  */
 export interface DeleteRequesterGatewayRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
@@ -1613,13 +1910,15 @@ export interface DeleteRequesterGatewayRequest {
  */
 export interface DeleteRequesterGatewayResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: RequesterGatewayStatus | undefined;
@@ -1630,7 +1929,8 @@ export interface DeleteRequesterGatewayResponse {
  */
 export interface DeleteResponderGatewayRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
@@ -1641,13 +1941,15 @@ export interface DeleteResponderGatewayRequest {
  */
 export interface DeleteResponderGatewayResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: ResponderGatewayStatus | undefined;
@@ -1658,13 +1960,15 @@ export interface DeleteResponderGatewayResponse {
  */
 export interface DisassociateCertificateRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the ACM certificate to disassociate.</p>
+   * The Amazon Resource Name (ARN) of the ACM certificate to disassociate.
+   *
    * @public
    */
   acmCertificateArn: string | undefined;
@@ -1675,104 +1979,127 @@ export interface DisassociateCertificateRequest {
  */
 export interface DisassociateCertificateResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
+   * The Amazon Resource Name (ARN) of the ACM certificate.
+   *
    * @public
    */
   acmCertificateArn: string | undefined;
 
   /**
-   * <p>The status of the certificate association.</p>
+   * The status of the certificate association.
+   *
    * @public
    */
   status: CertificateAssociationStatus | undefined;
 }
 
 /**
- * <p>A version attached to a flow, with its settings.</p>
+ * A version attached to a flow, with its settings.
+ *
  * @public
  */
 export interface FlowModule {
   /**
-   * <p>The module's name, unique within the flow.</p>
+   * The module's name, unique within the flow.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The version to attach. It must be ACTIVE and available to you (see ListAvailableModuleVersions). You can keep a version that's already in the link's flows after it's deprecated, but you can't give it a higher share of traffic.</p>
+   * The version to attach. It must be ACTIVE and available to you (see ListAvailableModuleVersions). You can keep a version that's already
+   * in the link's flows after it's deprecated, but you can't give it a higher share of traffic.
+   *
    * @public
    */
   moduleVersionArn: string | undefined;
 
   /**
-   * <p>The capabilities to turn on, chosen from the version's <code>configurableActions</code>. If the version exposes one, it's the default. If the version exposes more than one, this field is required. If it exposes none, omit this field.</p>
+   * The capabilities to turn on, chosen from the version's `configurableActions`. If the version exposes one, it's the default. If the
+   * version exposes more than one, this field is required. If it exposes none, omit this field.
+   *
    * @public
    */
   selectedActions?: ConfigurableAction[] | undefined;
 
   /**
-   * <p>Specifies what happens when the module fails – when its call fails or times out, or when an express module's dataset is stale. The default is OPEN.</p>
+   * Specifies what happens when the module fails – when its call fails or times out, or when an express module's dataset is stale. The
+   * default is OPEN.
+   *
    * @public
    */
   failureMode?: FailureMode | undefined;
 
   /**
-   * <p>The percentage of the flow's requests that the module runs on. The flow skips the module on the rest of the requests. The default is 100.</p>
+   * The percentage of the flow's requests that the module runs on. The flow skips the module on the rest of the requests. The default
+   * is 100.
+   *
    * @public
    */
   activationPercentage?: number | undefined;
 
   /**
-   * <p>RTB Fabric validates the value against the version's <code>configurationSchema</code> and rejects a value that fails with ValidationException. Omit it when the schema is empty or fully defaulted.</p>
+   * RTB Fabric validates the value against the version's `configurationSchema` and rejects a value that fails with ValidationException.
+   * Omit it when the schema is empty or fully defaulted.
+   *
    * @public
    */
   configurationValues?: string | undefined;
 }
 
 /**
- * <p>One phase of a phased pipeline. Its modules run concurrently on the previous phase's output.</p>
+ * One phase of a phased pipeline. Its modules run concurrently on the previous phase's output.
+ *
  * @public
  */
 export interface FlowPhase {
   /**
-   * <p>At most one MUTATE_REQUEST_BODY module.</p>
+   * At most one MUTATE_REQUEST_BODY module.
+   *
    * @public
    */
   modules: FlowModule[] | undefined;
 }
 
 /**
- * <p>Phases that run in order; each starts after the previous one completes.</p>
+ * Phases that run in order; each starts after the previous one completes.
+ *
  * @public
  */
 export interface PhasedPipeline {
   /**
-   * <p>At most 8 modules in total across the phases; more fails with ValidationException.</p>
+   * At most 8 modules in total across the phases; more fails with ValidationException.
+   *
    * @public
    */
   phases: FlowPhase[] | undefined;
 }
 
 /**
- * <p>Modules that run one after another, each on the previous module's output.</p>
+ * Modules that run one after another, each on the previous module's output.
+ *
  * @public
  */
 export interface SequentialPipeline {
   /**
-   * <p>In execution order.</p>
+   * In execution order.
+   *
    * @public
    */
   modules: FlowModule[] | undefined;
 }
 
 /**
- * <p>How a flow's modules run. In <code>sequential</code>, each module sees the previous module's output; in <code>phased</code>, a phase's modules see the prior phase's output, not each other's. Set exactly one. New members can be added, so handle an unknown one.</p>
+ * How a flow's modules run. In `sequential`, each module sees the previous module's output; in `phased`, a phase's modules see the prior
+ * phase's output, not each other's. Set exactly one. New members can be added, so handle an unknown one.
+ *
  * @public
  */
 export type FlowPipeline =
@@ -1785,7 +2112,8 @@ export type FlowPipeline =
  */
 export namespace FlowPipeline {
   /**
-   * <p>Modules run in list order. Use it when each module needs the previous module's output.</p>
+   * Modules run in list order. Use it when each module needs the previous module's output.
+   *
    * @public
    */
   export interface SequentialMember {
@@ -1795,7 +2123,8 @@ export namespace FlowPipeline {
   }
 
   /**
-   * <p>Phases run in order; a phase's modules run concurrently on the same input. Use it when a phase's modules don't depend on each other.</p>
+   * Phases run in order; a phase's modules run concurrently on the same input. Use it when a phase's modules don't depend on each other.
+   *
    * @public
    */
   export interface PhasedMember {
@@ -1825,18 +2154,22 @@ export namespace FlowPipeline {
 }
 
 /**
- * <p>One flow on a link: a set of modules that runs on the link's bid requests.</p>
+ * One flow on a link: a set of modules that runs on the link's bid requests.
+ *
  * @public
  */
 export interface Flow {
   /**
-   * <p>The flow's name, unique within the link.</p>
+   * The flow's name, unique within the link.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The pipeline that the flow's modules run in. In a sequential pipeline, each module sees the previous module's output. In a phased pipeline, a phase's modules see the prior phase's output, not each other's.</p>
+   * The pipeline that the flow's modules run in. In a sequential pipeline, each module sees the previous module's output. In a phased
+   * pipeline, a phase's modules see the prior phase's output, not each other's.
+   *
    * @public
    */
   pipeline: FlowPipeline | undefined;
@@ -1847,13 +2180,15 @@ export interface Flow {
  */
 export interface GetLinkRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
@@ -1864,109 +2199,128 @@ export interface GetLinkRequest {
  */
 export interface GetLinkResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the peer gateway.</p>
+   * The unique identifier of the peer gateway.
+   *
    * @public
    */
   peerGatewayId: string | undefined;
 
   /**
-   * <p>The status of the link.</p>
+   * The status of the link.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The timestamp of when the link was created.</p>
+   * The timestamp of when the link was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp of when the link was updated.</p>
+   * The timestamp of when the link was updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The direction of the link.</p>
+   * The direction of the link.
+   *
    * @public
    */
   direction?: LinkDirection | undefined;
 
   /**
-   * <p>The configuration of flow modules.</p>
+   * The configuration of flow modules.
+   *
    * @public
    */
   flowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>The configuration of pending flow modules.</p>
+   * The configuration of pending flow modules.
+   *
    * @public
    */
   pendingFlowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>Attributes of the link.</p>
+   * Attributes of the link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>Settings for the application logs.</p>
+   * Settings for the application logs.
+   *
    * @public
    */
   logSettings?: LinkLogSettings | undefined;
 
   /**
-   * <p>The connectivity type of the link.</p>
+   * The connectivity type of the link.
+   *
    * @public
    */
   connectivityType?: ConnectivityType | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>A map of the key-value pairs for the tag or tags assigned to the specified resource.</p>
+   * A map of the key-value pairs for the tag or tags assigned to the specified resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Boolean to specify if an HTTP responder is allowed.</p>
+   * Boolean to specify if an HTTP responder is allowed.
+   *
    * @public
    */
   httpResponderAllowed?: boolean | undefined;
 
   /**
-   * <p>The timeout value in milliseconds.</p>
+   * The timeout value in milliseconds.
+   *
    * @public
    */
   timeoutInMillis?: number | undefined;
 
   /**
-   * <p>The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes whenever the link does.</p>
+   * The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes whenever the link does.
+   *
    * @public
    */
   lockToken?: string | undefined;
 
   /**
-   * <p>The link's active flows, in the form PutLinkFlows takes. Empty when the link has no modules, and absent when its modules were set with UpdateLinkModuleFlow.</p>
+   * The link's active flows, in the form PutLinkFlows takes. Empty when the link has no modules, and absent when its modules were set with
+   * UpdateLinkModuleFlow.
+   *
    * @public
    */
   flows?: Flow[] | undefined;
@@ -1977,19 +2331,22 @@ export interface GetLinkResponse {
  */
 export interface GetLinkRoutingRuleRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The unique identifier of the routing rule.</p>
+   * The unique identifier of the routing rule.
+   *
    * @public
    */
   ruleId: string | undefined;
@@ -2000,61 +2357,71 @@ export interface GetLinkRoutingRuleRequest {
  */
 export interface GetLinkRoutingRuleResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The unique identifier of the routing rule.</p>
+   * The unique identifier of the routing rule.
+   *
    * @public
    */
   ruleId: string | undefined;
 
   /**
-   * <p>The priority of the routing rule.</p>
+   * The priority of the routing rule.
+   *
    * @public
    */
   priority: number | undefined;
 
   /**
-   * <p>The conditions for the routing rule.</p>
+   * The conditions for the routing rule.
+   *
    * @public
    */
   conditions: RuleCondition | undefined;
 
   /**
-   * <p>The status of the routing rule.</p>
+   * The status of the routing rule.
+   *
    * @public
    */
   status: RuleStatus | undefined;
 
   /**
-   * <p>The timestamp of when the routing rule was created.</p>
+   * The timestamp of when the routing rule was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp of when the routing rule was last updated.</p>
+   * The timestamp of when the routing rule was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>A map of the key-value pairs for the tag or tags assigned to the specified resource.</p>
+   * A map of the key-value pairs for the tag or tags assigned to the specified resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
@@ -2065,73 +2432,89 @@ export interface GetLinkRoutingRuleResponse {
  */
 export interface ListLinkRoutingRulesRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires
+   * after 24 hours. Using an expired pagination token will return an *HTTP 400 InvalidToken error*.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+   * The maximum number of results that are returned per call. You can use `nextToken` to obtain further pages of results.
+   *
+   * This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.
+   *
    * @public
    */
   maxResults?: number | undefined;
 }
 
 /**
- * <p>A summary of a link routing rule.</p>
+ * A summary of a link routing rule.
+ *
  * @public
  */
 export interface LinkRoutingRuleSummary {
   /**
-   * <p>The unique identifier of the routing rule.</p>
+   * The unique identifier of the routing rule.
+   *
    * @public
    */
   ruleId: string | undefined;
 
   /**
-   * <p>The priority of the routing rule.</p>
+   * The priority of the routing rule.
+   *
    * @public
    */
   priority: number | undefined;
 
   /**
-   * <p>The conditions for the routing rule.</p>
+   * The conditions for the routing rule.
+   *
    * @public
    */
   conditions: RuleCondition | undefined;
 
   /**
-   * <p>The status of the routing rule.</p>
+   * The status of the routing rule.
+   *
    * @public
    */
   status: RuleStatus | undefined;
 
   /**
-   * <p>The timestamp of when the routing rule was created.</p>
+   * The timestamp of when the routing rule was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp of when the routing rule was last updated.</p>
+   * The timestamp of when the routing rule was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
@@ -2142,13 +2525,17 @@ export interface LinkRoutingRuleSummary {
  */
 export interface ListLinkRoutingRulesResponse {
   /**
-   * <p>The list of routing rules for the link.</p>
+   * The list of routing rules for the link.
+   *
    * @public
    */
   rules?: LinkRoutingRuleSummary[] | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires
+   * after 24 hours. Using an expired pagination token will return an *HTTP 400 InvalidToken error*.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -2159,37 +2546,45 @@ export interface ListLinkRoutingRulesResponse {
  */
 export interface UpdateLinkRoutingRuleRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The unique identifier of the routing rule.</p>
+   * The unique identifier of the routing rule.
+   *
    * @public
    */
   ruleId: string | undefined;
 
   /**
-   * <p>The updated priority of the routing rule. Lower numbers are evaluated first. Valid values are 1 to 1000. Priority must be unique among non-deleted rules within a link.</p>
+   * The updated priority of the routing rule. Lower numbers are evaluated first. Valid values are 1 to 1000. Priority must be unique among
+   * non-deleted rules within a link.
+   *
    * @public
    */
   priority: number | undefined;
 
   /**
-   * <p>The updated conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.</p>
+   * The updated conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must
+   * be set.
+   *
    * @public
    */
   conditions: RuleCondition | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier for the request. The SDK generates one when you don't.</p>
+   * A unique, case-sensitive identifier for the request. The SDK generates one when you don't.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -2200,25 +2595,29 @@ export interface UpdateLinkRoutingRuleRequest {
  */
 export interface UpdateLinkRoutingRuleResponse {
   /**
-   * <p>The unique identifier of the routing rule.</p>
+   * The unique identifier of the routing rule.
+   *
    * @public
    */
   ruleId: string | undefined;
 
   /**
-   * <p>The status of the routing rule.</p>
+   * The status of the routing rule.
+   *
    * @public
    */
   status: RuleStatus | undefined;
 
   /**
-   * <p>The timestamp of when the routing rule was last updated.</p>
+   * The timestamp of when the routing rule was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The ID of the update this call started.</p>
+   * The ID of the update this call started.
+   *
    * @public
    */
   updateId: string | undefined;
@@ -2229,115 +2628,138 @@ export interface UpdateLinkRoutingRuleResponse {
  */
 export interface ListLinksRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires
+   * after 24 hours. Using an expired pagination token will return an *HTTP 400 InvalidToken error*.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+   * The maximum number of results that are returned per call. You can use `nextToken` to obtain further pages of results.
+   *
+   * This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.
+   *
    * @public
    */
   maxResults?: number | undefined;
 }
 
 /**
- * <p>Describes a link.</p>
+ * Describes a link.
+ *
  * @public
  */
 export interface ListLinksResponseStructure {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the peer gateway.</p>
+   * The unique identifier of the peer gateway.
+   *
    * @public
    */
   peerGatewayId: string | undefined;
 
   /**
-   * <p>The status of the link.</p>
+   * The status of the link.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The timestamp of when the link was created.</p>
+   * The timestamp of when the link was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp of when the link was updated.</p>
+   * The timestamp of when the link was updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The direction of the link.</p>
+   * The direction of the link.
+   *
    * @public
    */
   direction?: LinkDirection | undefined;
 
   /**
-   * <p>Describes the configuration of flow modules.</p>
+   * Describes the configuration of flow modules.
+   *
    * @public
    */
   flowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>Describes the configuration of pending flow modules.</p>
+   * Describes the configuration of pending flow modules.
+   *
    * @public
    */
   pendingFlowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>Describes attributes of a link.</p>
+   * Describes attributes of a link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>Describes the settings for a link log.</p>
+   * Describes the settings for a link log.
+   *
    * @public
    */
   logSettings?: LinkLogSettings | undefined;
 
   /**
-   * <p>The connectivity type of the link.</p>
+   * The connectivity type of the link.
+   *
    * @public
    */
   connectivityType?: ConnectivityType | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+   * A map of the key-value pairs of the tag or tags to assign to the resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The public endpoint of the outbound link.</p>
+   * The public endpoint of the outbound link.
+   *
    * @public
    */
   publicEndpoint?: string | undefined;
@@ -2348,13 +2770,17 @@ export interface ListLinksResponseStructure {
  */
 export interface ListLinksResponse {
   /**
-   * <p>Information about created links.</p>
+   * Information about created links.
+   *
    * @public
    */
   links?: ListLinksResponseStructure[] | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires
+   * after 24 hours. Using an expired pagination token will return an *HTTP 400 InvalidToken error*.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -2365,31 +2791,40 @@ export interface ListLinksResponse {
  */
 export interface PutLinkFlowsRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry with the same token and parameters, you get the original response without an error. If you retry with the same token but different parameters, the call fails with ValidationException. If you don't provide a token, the SDK generates one, and RTB Fabric remembers it for 8 hours. A retry returns the original <code>updateId</code> before <code>lockToken</code> is checked.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry with
+   * the same token and parameters, you get the original response without an error. If you retry with the same token but different
+   * parameters, the call fails with ValidationException. If you don't provide a token, the SDK generates one, and RTB Fabric remembers it
+   * for 8 hours. A retry returns the original `updateId` before `lockToken` is checked.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The concurrency token that you read from GetLink. If the link changed since that read, by any operation, the call fails with ConflictException.</p>
+   * The concurrency token that you read from GetLink. If the link changed since that read, by any operation, the call fails with
+   * ConflictException.
+   *
    * @public
    */
   lockToken: string | undefined;
 
   /**
-   * <p>The link's flows, replacing the current ones. An empty list removes every flow.</p>
+   * The link's flows, replacing the current ones. An empty list removes every flow.
+   *
    * @public
    */
   flows: Flow[] | undefined;
@@ -2400,25 +2835,29 @@ export interface PutLinkFlowsRequest {
  */
 export interface PutLinkFlowsResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The link's status. A successful call returns PENDING_UPDATE, and the link serves its prior flows until the change completes.</p>
+   * The link's status. A successful call returns PENDING_UPDATE, and the link serves its prior flows until the change completes.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The ID of the update this call started.</p>
+   * The ID of the update this call started.
+   *
    * @public
    */
   updateId: string | undefined;
@@ -2429,13 +2868,15 @@ export interface PutLinkFlowsResponse {
  */
 export interface RejectLinkRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
@@ -2446,79 +2887,92 @@ export interface RejectLinkRequest {
  */
 export interface RejectLinkResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the peer gateway.</p>
+   * The unique identifier of the peer gateway.
+   *
    * @public
    */
   peerGatewayId: string | undefined;
 
   /**
-   * <p>The status of the link.</p>
+   * The status of the link.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The timestamp of when the link was created.</p>
+   * The timestamp of when the link was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp of when the link was updated.</p>
+   * The timestamp of when the link was updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The direction of the link.</p>
+   * The direction of the link.
+   *
    * @public
    */
   direction?: LinkDirection | undefined;
 
   /**
-   * <p>The configuration of flow modules.</p>
+   * The configuration of flow modules.
+   *
    * @public
    */
   flowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>The configuration of pending flow modules.</p>
+   * The configuration of pending flow modules.
+   *
    * @public
    */
   pendingFlowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>Attributes of the link.</p>
+   * Attributes of the link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>Describes the settings for a link log.</p>
+   * Describes the settings for a link log.
+   *
    * @public
    */
   logSettings?: LinkLogSettings | undefined;
 
   /**
-   * <p>The connectivity type of the link.</p>
+   * The connectivity type of the link.
+   *
    * @public
    */
   connectivityType?: ConnectivityType | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
@@ -2529,31 +2983,36 @@ export interface RejectLinkResponse {
  */
 export interface UpdateLinkRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>Settings for the application logs.</p>
+   * Settings for the application logs.
+   *
    * @public
    */
   logSettings?: LinkLogSettings | undefined;
 
   /**
-   * <p>The timeout value in milliseconds.</p>
+   * The timeout value in milliseconds.
+   *
    * @public
    */
   timeoutInMillis?: number | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier for the request. The SDK generates one when you don't.</p>
+   * A unique, case-sensitive identifier for the request. The SDK generates one when you don't.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -2564,19 +3023,22 @@ export interface UpdateLinkRequest {
  */
 export interface UpdateLinkResponse {
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The ID of the update this call started.</p>
+   * The ID of the update this call started.
+   *
    * @public
    */
   updateId: string | undefined;
@@ -2587,25 +3049,37 @@ export interface UpdateLinkResponse {
  */
 export interface UpdateLinkModuleFlowRequest {
   /**
-   * <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+   * Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the
+   * request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation
+   * requires that you also pass the same value for all other parameters. We recommend that you use a [UUID type of
+   * value](https://wikipedia.org/wiki/Universally_unique_identifier).
+   *
+   * If you don't provide this value, then Amazon Web Services generates a random one for you.
+   *
+   * If you retry the operation with the same `clientToken`, but with different parameters, the retry fails with an
+   * `IdempotentParameterMismatch` error.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The configuration of a module.</p>
+   * The configuration of a module.
+   *
    * @public
    */
   modules: ModuleConfiguration[] | undefined;
@@ -2616,25 +3090,29 @@ export interface UpdateLinkModuleFlowRequest {
  */
 export interface UpdateLinkModuleFlowResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The ID of the update this call started.</p>
+   * The ID of the update this call started.
+   *
    * @public
    */
   updateId: string | undefined;
@@ -2645,38 +3123,44 @@ export interface UpdateLinkModuleFlowResponse {
  */
 export interface GetUpdateRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the update.</p>
+   * The unique identifier of the update.
+   *
    * @public
    */
   updateId: string | undefined;
 }
 
 /**
- * <p>A requested link configuration.</p>
+ * A requested link configuration.
+ *
  * @public
  */
 export interface LinkConfigParameters {
   /**
-   * <p>Describes the settings for a link log.</p>
+   * Describes the settings for a link log.
+   *
    * @public
    */
   logSettings?: LinkLogSettings | undefined;
 
   /**
-   * <p>The timeout value in milliseconds.</p>
+   * The timeout value in milliseconds.
+   *
    * @public
    */
   timeoutInMillis?: number | undefined;
 }
 
 /**
- * <p>A requested link flow.</p>
+ * A requested link flow.
+ *
  * @public
  */
 export type LinkFlowParameters =
@@ -2689,7 +3173,8 @@ export type LinkFlowParameters =
  */
 export namespace LinkFlowParameters {
   /**
-   * <p>The requested modules.</p>
+   * The requested modules.
+   *
    * @public
    */
   export interface ModulesMember {
@@ -2699,7 +3184,8 @@ export namespace LinkFlowParameters {
   }
 
   /**
-   * <p>A link's flows: at most one.</p>
+   * A link's flows: at most one.
+   *
    * @public
    */
   export interface FlowsMember {
@@ -2729,79 +3215,94 @@ export namespace LinkFlowParameters {
 }
 
 /**
- * <p>A requested responder gateway configuration.</p>
+ * A requested responder gateway configuration.
+ *
  * @public
  */
 export interface ResponderGatewayConfigParameters {
   /**
-   * <p>The gateway's description.</p>
+   * The gateway's description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The gateway's client routing policy.</p>
+   * The gateway's client routing policy.
+   *
    * @public
    */
   clientRoutingPolicy?: ClientRoutingPolicy | undefined;
 
   /**
-   * <p>The gateway's domain name.</p>
+   * The gateway's domain name.
+   *
    * @public
    */
   domainName?: string | undefined;
 
   /**
-   * <p>The networking port.</p>
+   * The networking port.
+   *
    * @public
    */
   port: number | undefined;
 
   /**
-   * <p>The networking protocol.</p>
+   * The networking protocol.
+   *
    * @public
    */
   protocol: Protocol | undefined;
 
   /**
-   * <p>Listener configuration for the protocols (HTTP, HTTPS, or both) accepted by the gateway.</p>
+   * Listener configuration for the protocols (HTTP, HTTPS, or both) accepted by the gateway.
+   *
    * @public
    */
   listenerConfig?: ListenerConfig | undefined;
 
   /**
-   * <p>Describes the configuration of a trust store.</p>
+   * Describes the configuration of a trust store.
+   *
    * @public
    */
   trustStoreConfiguration?: TrustStoreConfiguration | undefined;
 
   /**
-   * <p>Describes the configuration of a managed endpoint.</p>
+   * Describes the configuration of a managed endpoint.
+   *
    * @public
    */
   managedEndpointConfiguration?: ManagedEndpointConfiguration | undefined;
 }
 
 /**
- * <p>A requested routing rule.</p>
+ * A requested routing rule.
+ *
  * @public
  */
 export interface RoutingRuleParameters {
   /**
-   * <p>WAF-style evaluation priority. Lower number = evaluated first (priority 1 before 10). Gaps are allowed (1, 10, 20 is valid). Must be between 1 and 1000 inclusive. Uniqueness per link among non-deleted rules is enforced at the API layer (HTTP 409 on conflict).</p>
+   * WAF-style evaluation priority. Lower number = evaluated first (priority 1 before 10). Gaps are allowed (1, 10, 20 is valid). Must be
+   * between 1 and 1000 inclusive. Uniqueness per link among non-deleted rules is enforced at the API layer (HTTP 409 on conflict).
+   *
    * @public
    */
   priority: number | undefined;
 
   /**
-   * <p>The conditions for a routing rule. All specified fields must match for the rule to apply (AND logic). At least one condition field must be set.</p>
+   * The conditions for a routing rule. All specified fields must match for the rule to apply (AND logic). At least one condition field must
+   * be set.
+   *
    * @public
    */
   conditions: RuleCondition | undefined;
 }
 
 /**
- * <p>What an update requested.</p>
+ * What an update requested.
+ *
  * @public
  */
 export type UpdateParameters =
@@ -2816,7 +3317,8 @@ export type UpdateParameters =
  */
 export namespace UpdateParameters {
   /**
-   * <p>The requested responder gateway configuration.</p>
+   * The requested responder gateway configuration.
+   *
    * @public
    */
   export interface ResponderGatewayConfigMember {
@@ -2828,7 +3330,8 @@ export namespace UpdateParameters {
   }
 
   /**
-   * <p>The requested link configuration.</p>
+   * The requested link configuration.
+   *
    * @public
    */
   export interface LinkConfigMember {
@@ -2840,7 +3343,8 @@ export namespace UpdateParameters {
   }
 
   /**
-   * <p>The requested link flow.</p>
+   * The requested link flow.
+   *
    * @public
    */
   export interface LinkFlowMember {
@@ -2852,7 +3356,8 @@ export namespace UpdateParameters {
   }
 
   /**
-   * <p>The requested routing rule.</p>
+   * The requested routing rule.
+   *
    * @public
    */
   export interface RoutingRuleMember {
@@ -2893,37 +3398,43 @@ export namespace UpdateParameters {
 export interface Unit {}
 
 /**
- * <p>The link an update targeted.</p>
+ * The link an update targeted.
+ *
  * @public
  */
 export interface LinkTarget {
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 }
 
 /**
- * <p>The routing rule an update targeted.</p>
+ * The routing rule an update targeted.
+ *
  * @public
  */
 export interface RoutingRuleTarget {
   /**
-   * <p>The unique identifier of the rule's link.</p>
+   * The unique identifier of the rule's link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>Identifier for a routing rule</p>
+   * Identifier for a routing rule
+   *
    * @public
    */
   ruleId: string | undefined;
 }
 
 /**
- * <p>What an update targeted.</p>
+ * What an update targeted.
+ *
  * @public
  */
 export type UpdateTarget =
@@ -2937,7 +3448,8 @@ export type UpdateTarget =
  */
 export namespace UpdateTarget {
   /**
-   * <p>The gateway itself.</p>
+   * The gateway itself.
+   *
    * @public
    */
   export interface GatewayMember {
@@ -2948,7 +3460,8 @@ export namespace UpdateTarget {
   }
 
   /**
-   * <p>A link on the gateway.</p>
+   * A link on the gateway.
+   *
    * @public
    */
   export interface LinkMember {
@@ -2959,7 +3472,8 @@ export namespace UpdateTarget {
   }
 
   /**
-   * <p>A routing rule on one of the gateway's links.</p>
+   * A routing rule on one of the gateway's links.
+   *
    * @public
    */
   export interface RoutingRuleMember {
@@ -2992,48 +3506,56 @@ export namespace UpdateTarget {
 }
 
 /**
- * <p>An accepted configuration change and its status.</p>
+ * An accepted configuration change and its status.
+ *
  * @public
  */
 export interface Update {
   /**
-   * <p>The unique identifier of the update.</p>
+   * The unique identifier of the update.
+   *
    * @public
    */
   updateId: string | undefined;
 
   /**
-   * <p>The type of change.</p>
+   * The type of change.
+   *
    * @public
    */
   type: UpdateType | undefined;
 
   /**
-   * <p>The status of the update.</p>
+   * The status of the update.
+   *
    * @public
    */
   status: UpdateStatus | undefined;
 
   /**
-   * <p>The resource that the update targeted.</p>
+   * The resource that the update targeted.
+   *
    * @public
    */
   target: UpdateTarget | undefined;
 
   /**
-   * <p>The timestamp of when the update was created.</p>
+   * The timestamp of when the update was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The changes that the update requested.</p>
+   * The changes that the update requested.
+   *
    * @public
    */
   parameters?: UpdateParameters | undefined;
 
   /**
-   * <p>The causes of the failure. Present only when the update has failed.</p>
+   * The causes of the failure. Present only when the update has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
@@ -3044,7 +3566,8 @@ export interface Update {
  */
 export interface GetUpdateResponse {
   /**
-   * <p>The update.</p>
+   * The update.
+   *
    * @public
    */
   update: Update | undefined;
@@ -3055,73 +3578,87 @@ export interface GetUpdateResponse {
  */
 export interface ListUpdatesRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The ID of a link on this gateway, to list only that link's updates. Omit both <code>linkId</code> and <code>ruleId</code> to list the gateway's own updates.</p>
+   * The ID of a link on this gateway, to list only that link's updates. Omit both `linkId` and `ruleId` to list the gateway's own updates.
+   *
    * @public
    */
   linkId?: string | undefined;
 
   /**
-   * <p>The ID of a routing rule, to list only that rule's updates. Requires <code>linkId</code>, because you address a rule through its link. A <code>ruleId</code> without <code>linkId</code> fails with ValidationException.</p>
+   * The ID of a routing rule, to list only that rule's updates. Requires `linkId`, because you address a rule through its link. A `ruleId`
+   * without `linkId` fails with ValidationException.
+   *
    * @public
    */
   ruleId?: string | undefined;
 
   /**
-   * <p>Lists only updates of this type.</p>
+   * Lists only updates of this type.
+   *
    * @public
    */
   type?: UpdateType | undefined;
 
   /**
-   * <p>Lists only updates in this status.</p>
+   * Lists only updates in this status.
+   *
    * @public
    */
   status?: UpdateStatus | undefined;
 
   /**
-   * <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged.</p>
+   * If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+   * Keep all other arguments unchanged.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return for each call.</p>
+   * The maximum number of results to return for each call.
+   *
    * @public
    */
   maxResults?: number | undefined;
 }
 
 /**
- * <p>A summary of an update.</p>
+ * A summary of an update.
+ *
  * @public
  */
 export interface UpdateSummary {
   /**
-   * <p>The unique identifier of the update.</p>
+   * The unique identifier of the update.
+   *
    * @public
    */
   updateId: string | undefined;
 
   /**
-   * <p>The type of change.</p>
+   * The type of change.
+   *
    * @public
    */
   type: UpdateType | undefined;
 
   /**
-   * <p>The status of the update.</p>
+   * The status of the update.
+   *
    * @public
    */
   status: UpdateStatus | undefined;
 
   /**
-   * <p>The timestamp of when the update was created.</p>
+   * The timestamp of when the update was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -3132,13 +3669,15 @@ export interface UpdateSummary {
  */
 export interface ListUpdatesResponse {
   /**
-   * <p>The updates on this page.</p>
+   * The updates on this page.
+   *
    * @public
    */
   updates: UpdateSummary[] | undefined;
 
   /**
-   * <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.</p>
+   * If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3149,7 +3688,8 @@ export interface ListUpdatesResponse {
  */
 export interface GetAvailableModuleRequest {
   /**
-   * <p>The module's ID.</p>
+   * The module's ID.
+   *
    * @public
    */
   moduleId: string | undefined;
@@ -3160,49 +3700,57 @@ export interface GetAvailableModuleRequest {
  */
 export interface GetAvailableModuleResponse {
   /**
-   * <p>The module's ID.</p>
+   * The module's ID.
+   *
    * @public
    */
   moduleId: string | undefined;
 
   /**
-   * <p>The module's ARN.</p>
+   * The module's ARN.
+   *
    * @public
    */
   moduleArn: string | undefined;
 
   /**
-   * <p>A label, not unique: modules can share a name.</p>
+   * A label, not unique: modules can share a name.
+   *
    * @public
    */
   moduleName: string | undefined;
 
   /**
-   * <p>The module's description.</p>
+   * The module's description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The type of access that you have to the module.</p>
+   * The type of access that you have to the module.
+   *
    * @public
    */
   subscriptionType: SubscriptionType | undefined;
 
   /**
-   * <p>Specifies whether your access to the module is current.</p>
+   * Specifies whether your access to the module is current.
+   *
    * @public
    */
   subscriptionStatus: SubscriptionStatus | undefined;
 
   /**
-   * <p>The Marketplace product the module is sold under. Present only when subscriptionType is MARKETPLACE.</p>
+   * The Marketplace product the module is sold under. Present only when subscriptionType is MARKETPLACE.
+   *
    * @public
    */
   marketplaceProductId?: string | undefined;
 
   /**
-   * <p>The time when the module was created.</p>
+   * The time when the module was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -3213,13 +3761,15 @@ export interface GetAvailableModuleResponse {
  */
 export interface GetAvailableModuleVersionRequest {
   /**
-   * <p>The module's ID.</p>
+   * The module's ID.
+   *
    * @public
    */
   moduleId: string | undefined;
 
   /**
-   * <p>The version.</p>
+   * The version.
+   *
    * @public
    */
   version: string | undefined;
@@ -3230,61 +3780,71 @@ export interface GetAvailableModuleVersionRequest {
  */
 export interface GetAvailableModuleVersionResponse {
   /**
-   * <p>The module's ID.</p>
+   * The module's ID.
+   *
    * @public
    */
   moduleId: string | undefined;
 
   /**
-   * <p>The version.</p>
+   * The version.
+   *
    * @public
    */
   version: string | undefined;
 
   /**
-   * <p>The version's ARN.</p>
+   * The version's ARN.
+   *
    * @public
    */
   moduleVersionArn: string | undefined;
 
   /**
-   * <p>ACTIVE or DEPRECATED.</p>
+   * ACTIVE or DEPRECATED.
+   *
    * @public
    */
   status: ModuleVersionStatus | undefined;
 
   /**
-   * <p>The data-access grants the version holds.</p>
+   * The data-access grants the version holds.
+   *
    * @public
    */
   permissions: ModulePermission[] | undefined;
 
   /**
-   * <p>The capabilities that you can turn on when you attach the version.</p>
+   * The capabilities that you can turn on when you attach the version.
+   *
    * @public
    */
   configurableActions: ConfigurableAction[] | undefined;
 
   /**
-   * <p>The JSON Schema for the parameters that you can set in <code>configurationValues</code> when you attach the version.</p>
+   * The JSON Schema for the parameters that you can set in `configurationValues` when you attach the version.
+   *
    * @public
    */
   configurationSchema?: string | undefined;
 
   /**
-   * <p>The vendor's release notes.</p>
+   * The vendor's release notes.
+   *
    * @public
    */
   releaseNotes?: string | undefined;
 
   /**
-   * <p>The time when the version was created.</p>
+   * The time when the version was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time when the version last changed.</p>
+   * The time when the version last changed.
+   *
    * @public
    */
   updatedAt: Date | undefined;
@@ -3295,13 +3855,15 @@ export interface GetAvailableModuleVersionResponse {
  */
 export interface GetCertificateAssociationRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
+   * The Amazon Resource Name (ARN) of the ACM certificate.
+   *
    * @public
    */
   acmCertificateArn: string | undefined;
@@ -3312,37 +3874,43 @@ export interface GetCertificateAssociationRequest {
  */
 export interface GetCertificateAssociationResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the ACM certificate.</p>
+   * The Amazon Resource Name (ARN) of the ACM certificate.
+   *
    * @public
    */
   acmCertificateArn: string | undefined;
 
   /**
-   * <p>The status of the certificate association.</p>
+   * The status of the certificate association.
+   *
    * @public
    */
   status: CertificateAssociationStatus | undefined;
 
   /**
-   * <p>The timestamp of when the certificate was associated.</p>
+   * The timestamp of when the certificate was associated.
+   *
    * @public
    */
   associatedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp of when the certificate association was last updated.</p>
+   * The timestamp of when the certificate association was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
@@ -3353,13 +3921,15 @@ export interface GetCertificateAssociationResponse {
  */
 export interface GetInboundExternalLinkRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
@@ -3370,91 +3940,107 @@ export interface GetInboundExternalLinkRequest {
  */
 export interface GetInboundExternalLinkResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The domain name.</p>
+   * The domain name.
+   *
    * @public
    */
   domainName: string | undefined;
 
   /**
-   * <p>The configuration of flow modules.</p>
+   * The configuration of flow modules.
+   *
    * @public
    */
   flowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>The configuration of pending flow modules.</p>
+   * The configuration of pending flow modules.
+   *
    * @public
    */
   pendingFlowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>Attributes of the link.</p>
+   * Attributes of the link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>The timestamp of when the inbound external link was created.</p>
+   * The timestamp of when the inbound external link was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp of when the inbound external link was updated.</p>
+   * The timestamp of when the inbound external link was updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>A map of the key-value pairs for the tag or tags assigned to the specified resource.</p>
+   * A map of the key-value pairs for the tag or tags assigned to the specified resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Settings for the application logs.</p>
+   * Settings for the application logs.
+   *
    * @public
    */
   logSettings?: LinkLogSettings | undefined;
 
   /**
-   * <p>The connectivity type of the link.</p>
+   * The connectivity type of the link.
+   *
    * @public
    */
   connectivityType?: ConnectivityType | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
 
   /**
-   * <p>The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes whenever the link does.</p>
+   * The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes whenever the link does.
+   *
    * @public
    */
   lockToken?: string | undefined;
 
   /**
-   * <p>The link's active flows, in the form PutLinkFlows takes. Empty when the link has no modules, and absent when its modules were set with UpdateLinkModuleFlow.</p>
+   * The link's active flows, in the form PutLinkFlows takes. Empty when the link has no modules, and absent when its modules were set with
+   * UpdateLinkModuleFlow.
+   *
    * @public
    */
   flows?: Flow[] | undefined;
@@ -3465,13 +4051,15 @@ export interface GetInboundExternalLinkResponse {
  */
 export interface GetOutboundExternalLinkRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
@@ -3482,91 +4070,107 @@ export interface GetOutboundExternalLinkRequest {
  */
 export interface GetOutboundExternalLinkResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The unique identifier of the link.</p>
+   * The unique identifier of the link.
+   *
    * @public
    */
   linkId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: LinkStatus | undefined;
 
   /**
-   * <p>The public endpoint for the link.</p>
+   * The public endpoint for the link.
+   *
    * @public
    */
   publicEndpoint: string | undefined;
 
   /**
-   * <p>The configuration of flow modules.</p>
+   * The configuration of flow modules.
+   *
    * @public
    */
   flowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>The configuration of pending flow modules.</p>
+   * The configuration of pending flow modules.
+   *
    * @public
    */
   pendingFlowModules?: ModuleConfiguration[] | undefined;
 
   /**
-   * <p>Describes the attributes of a link.</p>
+   * Describes the attributes of a link.
+   *
    * @public
    */
   attributes?: LinkAttributes | undefined;
 
   /**
-   * <p>The timestamp of when the outbound external link was created.</p>
+   * The timestamp of when the outbound external link was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp of when the outbound external link was updated.</p>
+   * The timestamp of when the outbound external link was updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>A map of the key-value pairs for the tag or tags assigned to the specified resource.</p>
+   * A map of the key-value pairs for the tag or tags assigned to the specified resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Settings for the application logs.</p>
+   * Settings for the application logs.
+   *
    * @public
    */
   logSettings?: LinkLogSettings | undefined;
 
   /**
-   * <p>The connectivity type of the link.</p>
+   * The connectivity type of the link.
+   *
    * @public
    */
   connectivityType?: ConnectivityType | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
 
   /**
-   * <p>The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes whenever the link does.</p>
+   * The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes whenever the link does.
+   *
    * @public
    */
   lockToken?: string | undefined;
 
   /**
-   * <p>The link's active flows, in the form PutLinkFlows takes. Empty when the link has no modules, and absent when its modules were set with UpdateLinkModuleFlow.</p>
+   * The link's active flows, in the form PutLinkFlows takes. Empty when the link has no modules, and absent when its modules were set with
+   * UpdateLinkModuleFlow.
+   *
    * @public
    */
   flows?: Flow[] | undefined;
@@ -3577,7 +4181,8 @@ export interface GetOutboundExternalLinkResponse {
  */
 export interface GetRequesterGatewayRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
@@ -3588,79 +4193,92 @@ export interface GetRequesterGatewayRequest {
  */
 export interface GetRequesterGatewayResponse {
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: RequesterGatewayStatus | undefined;
 
   /**
-   * <p>The domain name of the requester gateway.</p>
+   * The domain name of the requester gateway.
+   *
    * @public
    */
   domainName: string | undefined;
 
   /**
-   * <p>The description of the requester gateway.</p>
+   * The description of the requester gateway.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The timestamp of when the requester gateway was created.</p>
+   * The timestamp of when the requester gateway was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp of when the requester gateway was updated.</p>
+   * The timestamp of when the requester gateway was updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
 
   /**
-   * <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
+   * The unique identifier of the Virtual Private Cloud (VPC).
+   *
    * @public
    */
   vpcId: string | undefined;
 
   /**
-   * <p>The unique identifiers of the subnets.</p>
+   * The unique identifiers of the subnets.
+   *
    * @public
    */
   subnetIds: string[] | undefined;
 
   /**
-   * <p>The unique identifiers of the security groups.</p>
+   * The unique identifiers of the security groups.
+   *
    * @public
    */
   securityGroupIds: string[] | undefined;
 
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>A map of the key-value pairs for the tag or tags assigned to the specified resource.</p>
+   * A map of the key-value pairs for the tag or tags assigned to the specified resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The count of active links for the requester gateway.</p>
+   * The count of active links for the requester gateway.
+   *
    * @public
    */
   activeLinksCount?: number | undefined;
 
   /**
-   * <p>The total count of links for the requester gateway.</p>
+   * The total count of links for the requester gateway.
+   *
    * @public
    */
   totalLinksCount?: number | undefined;
@@ -3671,7 +4289,8 @@ export interface GetRequesterGatewayResponse {
  */
 export interface GetResponderGatewayRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
@@ -3682,133 +4301,159 @@ export interface GetResponderGatewayRequest {
  */
 export interface GetResponderGatewayResponse {
   /**
-   * <p>The unique identifier of the Virtual Private Cloud (VPC).</p>
+   * The unique identifier of the Virtual Private Cloud (VPC).
+   *
    * @public
    */
   vpcId: string | undefined;
 
   /**
-   * <p>The unique identifiers of the subnets.</p>
+   * The unique identifiers of the subnets.
+   *
    * @public
    */
   subnetIds: string[] | undefined;
 
   /**
-   * <p>The unique identifiers of the security groups.</p>
+   * The unique identifiers of the security groups.
+   *
    * @public
    */
   securityGroupIds: string[] | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: ResponderGatewayStatus | undefined;
 
   /**
-   * <p>The description of the responder gateway.</p>
+   * The description of the responder gateway.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The timestamp of when the responder gateway was created.</p>
+   * The timestamp of when the responder gateway was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp of when the responder gateway was updated.</p>
+   * The timestamp of when the responder gateway was updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>The causes of the failure, such as a deleted subnet. Present only when the resource has failed.</p>
+   * The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+   *
    * @public
    */
   errorDetails?: ErrorDetail[] | undefined;
 
   /**
-   * <p>The domain name of the responder gateway.</p>
+   * The domain name of the responder gateway.
+   *
    * @public
    */
   domainName?: string | undefined;
 
   /**
-   * <p>The networking port.</p>
+   * The networking port.
+   *
    * @public
    */
   port: number | undefined;
 
   /**
-   * <p>The networking protocol.</p>
+   * The networking protocol.
+   *
    * @public
    */
   protocol: Protocol | undefined;
 
   /**
-   * <p>The listener configuration for the responder gateway.</p>
+   * The listener configuration for the responder gateway.
+   *
    * @public
    */
   listenerConfig?: ListenerConfig | undefined;
 
   /**
-   * <p>The configuration of the trust store.</p>
+   * The configuration of the trust store.
+   *
    * @public
    */
   trustStoreConfiguration?: TrustStoreConfiguration | undefined;
 
   /**
-   * <p>The configuration of the managed endpoint.</p>
+   * The configuration of the managed endpoint.
+   *
    * @public
    */
   managedEndpointConfiguration?: ManagedEndpointConfiguration | undefined;
 
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>A map of the key-value pairs for the tag or tags assigned to the specified resource.</p>
+   * A map of the key-value pairs for the tag or tags assigned to the specified resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The count of active links for the responder gateway.</p>
+   * The count of active links for the responder gateway.
+   *
    * @public
    */
   activeLinksCount?: number | undefined;
 
   /**
-   * <p>The total count of links for the responder gateway.</p>
+   * The total count of links for the responder gateway.
+   *
    * @public
    */
   totalLinksCount?: number | undefined;
 
   /**
-   * <p>The count of requested links waiting for the responder gateway to accept or reject.</p>
+   * The count of requested links waiting for the responder gateway to accept or reject.
+   *
    * @public
    */
   linksRequestedCount?: number | undefined;
 
   /**
-   * <p>The type of gateway. Valid values are <code>EXTERNAL</code> or <code>INTERNAL</code>.</p>
+   * The type of gateway. Valid values are `EXTERNAL` or `INTERNAL`.
+   *
    * @public
    */
   gatewayType?: GatewayType | undefined;
 
   /**
-   * <p>The external inbound endpoint for the responder gateway.</p>
+   * The external inbound endpoint for the responder gateway.
+   *
    * @public
    */
   externalInboundEndpoint?: string | undefined;
 
   /**
-   * <p>The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the requester gateways that send traffic to it. RTB Fabric omits this member if the gateway has never had a client routing policy. An omitted value means that the gateway uses <code>AVAILABILITY_ZONE_AFFINITY</code>. For more information, see <a href="https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity">Configuring Availability Zone affinity</a> in the <i>Amazon Web Services RTB Fabric User Guide</i>.</p>
+   * The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the
+   * requester gateways that send traffic to it. RTB Fabric omits this member if the gateway has never had a client routing policy. An
+   * omitted value means that the gateway uses `AVAILABILITY_ZONE_AFFINITY`. For more information, see [Configuring Availability Zone
+   * affinity](https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity)
+   * in the *Amazon Web Services RTB Fabric User Guide*.
+   *
    * @public
    */
   clientRoutingPolicy?: ClientRoutingPolicy | undefined;
@@ -3819,19 +4464,24 @@ export interface GetResponderGatewayResponse {
  */
 export interface ListAvailableModulesRequest {
   /**
-   * <p>Lists only modules that you have access to this way.</p>
+   * Lists only modules that you have access to this way.
+   *
    * @public
    */
   subscriptionType?: SubscriptionType | undefined;
 
   /**
-   * <p>The maximum number of results for each page, from 1 to 10. The default is 10.</p>
+   * The maximum number of results for each page, from 1 to 10. The default is 10.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.</p>
+   * If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+   * Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with
+   * ValidationException.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3842,13 +4492,17 @@ export interface ListAvailableModulesRequest {
  */
 export interface ListAvailableModulesResponse {
   /**
-   * <p>The modules on this page, newest first.</p>
+   * The modules on this page, newest first.
+   *
    * @public
    */
   modules: AvailableModuleSummary[] | undefined;
 
   /**
-   * <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.</p>
+   * If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+   * Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with
+   * ValidationException.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3859,25 +4513,31 @@ export interface ListAvailableModulesResponse {
  */
 export interface ListAvailableModuleVersionsRequest {
   /**
-   * <p>The module's ID.</p>
+   * The module's ID.
+   *
    * @public
    */
   moduleId: string | undefined;
 
   /**
-   * <p>Lists only versions in this status. Only ACTIVE and DEPRECATED versions are listed, so another value returns an empty list.</p>
+   * Lists only versions in this status. Only ACTIVE and DEPRECATED versions are listed, so another value returns an empty list.
+   *
    * @public
    */
   status?: ModuleVersionStatus | undefined;
 
   /**
-   * <p>The maximum number of results for each page, from 1 to 10. The default is 10.</p>
+   * The maximum number of results for each page, from 1 to 10. The default is 10.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.</p>
+   * If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+   * Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with
+   * ValidationException.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3888,19 +4548,24 @@ export interface ListAvailableModuleVersionsRequest {
  */
 export interface ListAvailableModuleVersionsResponse {
   /**
-   * <p>The module's ID.</p>
+   * The module's ID.
+   *
    * @public
    */
   moduleId: string | undefined;
 
   /**
-   * <p>The versions on this page, highest version first.</p>
+   * The versions on this page, highest version first.
+   *
    * @public
    */
   versions: AvailableModuleVersionSummary[] | undefined;
 
   /**
-   * <p>If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.</p>
+   * If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+   * Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with
+   * ValidationException.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3911,19 +4576,26 @@ export interface ListAvailableModuleVersionsResponse {
  */
 export interface ListCertificateAssociationsRequest {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires
+   * after 24 hours. Using an expired pagination token will return an *HTTP 400 InvalidToken error*.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+   * The maximum number of results that are returned per call. You can use `nextToken` to obtain further pages of results.
+   *
+   * This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.
+   *
    * @public
    */
   maxResults?: number | undefined;
@@ -3934,13 +4606,17 @@ export interface ListCertificateAssociationsRequest {
  */
 export interface ListCertificateAssociationsResponse {
   /**
-   * <p>The list of certificate associations for the gateway.</p>
+   * The list of certificate associations for the gateway.
+   *
    * @public
    */
   certificateAssociations: CertificateAssociationSummary[] | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires
+   * after 24 hours. Using an expired pagination token will return an *HTTP 400 InvalidToken error*.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3951,13 +4627,19 @@ export interface ListCertificateAssociationsResponse {
  */
 export interface ListRequesterGatewaysRequest {
   /**
-   * <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+   * The maximum number of results that are returned per call. You can use `nextToken` to obtain further pages of results.
+   *
+   * This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires
+   * after 24 hours. Using an expired pagination token will return an *HTTP 400 InvalidToken error*.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3968,13 +4650,17 @@ export interface ListRequesterGatewaysRequest {
  */
 export interface ListRequesterGatewaysResponse {
   /**
-   * <p>The unique identifier of the gateways.</p>
+   * The unique identifier of the gateways.
+   *
    * @public
    */
   gatewayIds?: string[] | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires
+   * after 24 hours. Using an expired pagination token will return an *HTTP 400 InvalidToken error*.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3985,13 +4671,19 @@ export interface ListRequesterGatewaysResponse {
  */
 export interface ListResponderGatewaysRequest {
   /**
-   * <p>The maximum number of results that are returned per call. You can use <code>nextToken</code> to obtain further pages of results.</p> <p>This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.</p>
+   * The maximum number of results that are returned per call. You can use `nextToken` to obtain further pages of results.
+   *
+   * This is only an upper limit. The actual number of results returned per call might be fewer than the specified maximum.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires
+   * after 24 hours. Using an expired pagination token will return an *HTTP 400 InvalidToken error*.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4002,13 +4694,17 @@ export interface ListResponderGatewaysRequest {
  */
 export interface ListResponderGatewaysResponse {
   /**
-   * <p>The unique identifier of the gateways.</p>
+   * The unique identifier of the gateways.
+   *
    * @public
    */
   gatewayIds?: string[] | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an expired pagination token will return an <i>HTTP 400 InvalidToken error</i>.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires
+   * after 24 hours. Using an expired pagination token will return an *HTTP 400 InvalidToken error*.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4019,7 +4715,8 @@ export interface ListResponderGatewaysResponse {
  */
 export interface ListTagsForResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource for which you want to retrieve tags.</p>
+   * The Amazon Resource Name (ARN) of the resource for which you want to retrieve tags.
+   *
    * @public
    */
   resourceArn: string | undefined;
@@ -4030,7 +4727,8 @@ export interface ListTagsForResourceRequest {
  */
 export interface ListTagsForResourceResponse {
   /**
-   * <p>A map of the key-value pairs for the tag or tags assigned to the specified resource.</p>
+   * A map of the key-value pairs for the tag or tags assigned to the specified resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -4041,19 +4739,30 @@ export interface ListTagsForResourceResponse {
  */
 export interface UpdateRequesterGatewayRequest {
   /**
-   * <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+   * Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the
+   * request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation
+   * requires that you also pass the same value for all other parameters. We recommend that you use a [UUID type of
+   * value](https://wikipedia.org/wiki/Universally_unique_identifier).
+   *
+   * If you don't provide this value, then Amazon Web Services generates a random one for you.
+   *
+   * If you retry the operation with the same `clientToken`, but with different parameters, the retry fails with an
+   * `IdempotentParameterMismatch` error.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>An optional description for the requester gateway.</p>
+   * An optional description for the requester gateway.
+   *
    * @public
    */
   description?: string | undefined;
@@ -4064,13 +4773,15 @@ export interface UpdateRequesterGatewayRequest {
  */
 export interface UpdateRequesterGatewayResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: RequesterGatewayStatus | undefined;
@@ -4081,61 +4792,95 @@ export interface UpdateRequesterGatewayResponse {
  */
 export interface UpdateResponderGatewayRequest {
   /**
-   * <p>Domain name for the responder gateway. This operation does not change the domain name of an existing gateway. To use a different domain name, delete the gateway and create a new one.</p>
+   * Domain name for the responder gateway. This operation does not change the domain name of an existing gateway. To use a different domain
+   * name, delete the gateway and create a new one.
+   *
    * @public
    */
   domainName?: string | undefined;
 
   /**
-   * <p>Networking port to use. This operation does not change the port of an existing gateway. To use a different port, delete the gateway and create a new one.</p>
+   * Networking port to use. This operation does not change the port of an existing gateway. To use a different port, delete the gateway and
+   * create a new one.
+   *
    * @public
    */
   port: number | undefined;
 
   /**
-   * <p>Networking protocol to use. This operation does not change the protocol of an existing gateway. To use a different protocol, delete the gateway and create a new one.</p>
+   * Networking protocol to use. This operation does not change the protocol of an existing gateway. To use a different protocol, delete the
+   * gateway and create a new one.
+   *
    * @public
    */
   protocol: Protocol | undefined;
 
   /**
-   * <p>The listener configuration for the responder gateway.</p>
+   * The listener configuration for the responder gateway.
+   *
    * @public
    */
   listenerConfig?: ListenerConfig | undefined;
 
   /**
-   * <p>The configuration of the trust store.</p>
+   * The configuration of the trust store.
+   *
    * @public
    */
   trustStoreConfiguration?: TrustStoreConfiguration | undefined;
 
   /**
-   * <p>The configuration for the managed endpoint.</p>
+   * The configuration for the managed endpoint.
+   *
    * @public
    */
   managedEndpointConfiguration?: ManagedEndpointConfiguration | undefined;
 
   /**
-   * <p>Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a <a href="https://wikipedia.org/wiki/Universally_unique_identifier">UUID type of value</a>.</p> <p>If you don't provide this value, then Amazon Web Services generates a random one for you.</p> <p>If you retry the operation with the same <code>clientToken</code>, but with different parameters, the retry fails with an <code>IdempotentParameterMismatch</code> error.</p>
+   * Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the
+   * request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation
+   * requires that you also pass the same value for all other parameters. We recommend that you use a [UUID type of
+   * value](https://wikipedia.org/wiki/Universally_unique_identifier).
+   *
+   * If you don't provide this value, then Amazon Web Services generates a random one for you.
+   *
+   * If you retry the operation with the same `clientToken`, but with different parameters, the retry fails with an
+   * `IdempotentParameterMismatch` error.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>An optional description for the responder gateway.</p>
+   * An optional description for the responder gateway.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the requester gateways that send traffic to it. Valid values are the following:</p> <ul> <li> <p> <code>AVAILABILITY_ZONE_AFFINITY</code>: RTB Fabric routes each requester's traffic to gateway capacity in the requester's own Availability Zone when the gateway has capacity available there. Otherwise, RTB Fabric routes the traffic to gateway capacity in the other Availability Zones of the gateway.</p> </li> <li> <p> <code>ANY_AVAILABILITY_ZONE</code>: RTB Fabric routes each requester's traffic to gateway capacity in every Availability Zone that the subnets of the gateway span. The Availability Zone that the requester is in does not change this.</p> </li> </ul> <p>If you don't specify a value, the gateway keeps its current client routing policy. Changing the policy sets the gateway status to <code>PENDING_UPDATE</code> until the change is complete. RTB Fabric does not support partial Availability Zone affinity, so <code>PARTIAL_AVAILABILITY_ZONE_AFFINITY</code> is not a valid value. For more information, see <a href="https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity">Configuring Availability Zone affinity</a> in the <i>Amazon Web Services RTB Fabric User Guide</i>.</p>
+   * The client routing policy of the gateway. This policy controls which Availability Zones RTB Fabric uses to reach the gateway for the
+   * requester gateways that send traffic to it. Valid values are the following:
+   *
+   * - `AVAILABILITY_ZONE_AFFINITY`: RTB Fabric routes each requester's traffic to gateway capacity in the requester's own Availability Zone
+   *   when the gateway has capacity available there. Otherwise, RTB Fabric routes the traffic to gateway capacity in the other Availability
+   *   Zones of the gateway.
+   * - `ANY_AVAILABILITY_ZONE`: RTB Fabric routes each requester's traffic to gateway capacity in every Availability Zone that the subnets
+   *   of the gateway span. The Availability Zone that the requester is in does not change this.
+   *
+   * If you don't specify a value, the gateway keeps its current client routing policy. Changing the policy sets the gateway status to
+   * `PENDING_UPDATE` until the change is complete. RTB Fabric does not support partial Availability Zone affinity, so
+   * `PARTIAL_AVAILABILITY_ZONE_AFFINITY` is not a valid value. For more information, see [Configuring Availability Zone
+   * affinity](https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity)
+   * in the *Amazon Web Services RTB Fabric User Guide*.
+   *
    * @public
    */
   clientRoutingPolicy?: ClientRoutingPolicy | undefined;
@@ -4146,25 +4891,32 @@ export interface UpdateResponderGatewayRequest {
  */
 export interface UpdateResponderGatewayResponse {
   /**
-   * <p>The unique identifier of the gateway.</p>
+   * The unique identifier of the gateway.
+   *
    * @public
    */
   gatewayId: string | undefined;
 
   /**
-   * <p>The status of the request.</p>
+   * The status of the request.
+   *
    * @public
    */
   status: ResponderGatewayStatus | undefined;
 
   /**
-   * <p>The client routing policy of the gateway. If the operation changed this policy, the gateway uses the new policy after its status returns to <code>ACTIVE</code>. For more information, see <a href="https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity">Configuring Availability Zone affinity</a> in the <i>Amazon Web Services RTB Fabric User Guide</i>.</p>
+   * The client routing policy of the gateway. If the operation changed this policy, the gateway uses the new policy after its status
+   * returns to `ACTIVE`. For more information, see [Configuring Availability Zone
+   * affinity](https://docs.aws.amazon.com/rtb-fabric/latest/userguide/working-with-responder-gateways.html#configuring-availability-zone-affinity)
+   * in the *Amazon Web Services RTB Fabric User Guide*.
+   *
    * @public
    */
   clientRoutingPolicy?: ClientRoutingPolicy | undefined;
 
   /**
-   * <p>The ID of the update this call started.</p>
+   * The ID of the update this call started.
+   *
    * @public
    */
   updateId: string | undefined;
@@ -4175,13 +4927,15 @@ export interface UpdateResponderGatewayResponse {
  */
 export interface TagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource that you want to tag.</p>
+   * The Amazon Resource Name (ARN) of the resource that you want to tag.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>A map of the key-value pairs of the tag or tags to assign to the resource.</p>
+   * A map of the key-value pairs of the tag or tags to assign to the resource.
+   *
    * @public
    */
   tags: Record<string, string> | undefined;
@@ -4197,13 +4951,15 @@ export interface TagResourceResponse {}
  */
 export interface UntagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource that you want to untag.</p>
+   * The Amazon Resource Name (ARN) of the resource that you want to untag.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The keys of the key-value pairs for the tag or tags you want to remove from the specified resource.</p>
+   * The keys of the key-value pairs for the tag or tags you want to remove from the specified resource.
+   *
    * @public
    */
   tagKeys: string[] | undefined;

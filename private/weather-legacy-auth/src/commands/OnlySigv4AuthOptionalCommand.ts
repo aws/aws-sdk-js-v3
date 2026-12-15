@@ -46,9 +46,8 @@ export interface OnlySigv4AuthOptionalCommandOutput extends __MetadataBearer {}
  * @see {@link WeatherClientResolvedConfig | config} for WeatherClient's `config` shape.
  *
  * @throws {@link WeatherServiceException}
- * <p>Base exception class for all service exceptions from Weather service.</p>
  *
- *
+ * Base exception class for all service exceptions from Weather service.
  */
 export class OnlySigv4AuthOptionalCommand extends command<OnlySigv4AuthOptionalCommandInput, OnlySigv4AuthOptionalCommandOutput>(
   _ep0,

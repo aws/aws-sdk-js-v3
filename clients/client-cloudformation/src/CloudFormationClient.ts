@@ -672,7 +672,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -712,23 +713,28 @@ export type CloudFormationClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of CloudFormationClient class. This is resolved and normalized from the {@link CloudFormationClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudFormationClient class. This is resolved and normalized from the
+ *  {@link CloudFormationClientConfig | constructor configuration interface}.
  */
 export interface CloudFormationClientResolvedConfig extends CloudFormationClientResolvedConfigType {}
 
 /**
- * <fullname>CloudFormation</fullname>
- *          <p>CloudFormation allows you to create and manage Amazon Web Services infrastructure deployments predictably and
- *       repeatedly. You can use CloudFormation to leverage Amazon Web Services products, such as Amazon Elastic Compute Cloud, Amazon Elastic Block Store,
- *       Amazon Simple Notification Service, Elastic Load Balancing, and Amazon EC2 Auto Scaling to build highly reliable, highly scalable, cost-effective
- *       applications without creating or configuring the underlying Amazon Web Services infrastructure.</p>
- *          <p>With CloudFormation, you declare all your resources and dependencies in a template file. The
- *       template defines a collection of resources as a single unit called a stack. CloudFormation creates
- *       and deletes all member resources of the stack together and manages all dependencies between
- *       the resources for you.</p>
- *          <p>For more information about CloudFormation, see the <a href="http://aws.amazon.com/cloudformation/">CloudFormation product page</a>.</p>
- *          <p>CloudFormation makes use of other Amazon Web Services products. If you need additional technical information
- *       about a specific Amazon Web Services product, you can find the product's technical documentation at <a href="https://docs.aws.amazon.com/">docs.aws.amazon.com</a>.</p>
+ * CloudFormation
+ *
+ * CloudFormation allows you to create and manage Amazon Web Services infrastructure deployments predictably and repeatedly. You can use
+ * CloudFormation to leverage Amazon Web Services products, such as Amazon Elastic Compute Cloud, Amazon Elastic Block Store, Amazon
+ * Simple Notification Service, Elastic Load Balancing, and Amazon EC2 Auto Scaling to build highly reliable, highly scalable,
+ * cost-effective applications without creating or configuring the underlying Amazon Web Services infrastructure.
+ *
+ * With CloudFormation, you declare all your resources and dependencies in a template file. The template defines a collection of resources
+ * as a single unit called a stack. CloudFormation creates and deletes all member resources of the stack together and manages all
+ * dependencies between the resources for you.
+ *
+ * For more information about CloudFormation, see the [CloudFormation product page](http://aws.amazon.com/cloudformation/).
+ *
+ * CloudFormation makes use of other Amazon Web Services products. If you need additional technical information about a specific Amazon
+ * Web Services product, you can find the product's technical documentation at [docs.aws.amazon.com](https://docs.aws.amazon.com/).
+ *
  * @public
  */
 export class CloudFormationClient extends __Client<
@@ -738,7 +744,8 @@ export class CloudFormationClient extends __Client<
   CloudFormationClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudFormationClient class. This is resolved and normalized from the {@link CloudFormationClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudFormationClient class. This is resolved and normalized from the
+   * {@link CloudFormationClientConfig | constructor configuration interface}.
    */
   readonly config: CloudFormationClientResolvedConfig;
 

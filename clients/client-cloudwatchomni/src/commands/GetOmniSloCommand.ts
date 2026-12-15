@@ -146,8 +146,8 @@ export interface GetOmniSloCommandOutput extends GetOmniSloOutput, __MetadataBea
  *  A parameter is specified incorrectly.
  *
  * @throws {@link CloudWatchOmniServiceException}
- * <p>Base exception class for all service exceptions from CloudWatchOmni service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatchOmni service.
  *
  * @example Retrieve an SLO
  * ```javascript

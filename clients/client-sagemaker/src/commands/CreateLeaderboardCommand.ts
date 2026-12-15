@@ -23,7 +23,12 @@ export interface CreateLeaderboardCommandInput extends CreateLeaderboardRequest 
 export interface CreateLeaderboardCommandOutput extends CreateLeaderboardResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the evaluation metrics that you add to it with <code>AddCandidate</code>.</p> <p>The leaderboard name must be unique in your account in the current Region. If a leaderboard with the same name already exists, <code>CreateLeaderboard</code> returns a <code>ResourceAlreadyExists</code> error.</p>
+ * Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the evaluation metrics that you add to it with
+ * `AddCandidate`.
+ *
+ * The leaderboard name must be unique in your account in the current Region. If a leaderboard with the same name already exists,
+ * `CreateLeaderboard` returns a `ResourceAlreadyExists` error.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -67,17 +72,21 @@ export interface CreateLeaderboardCommandOutput extends CreateLeaderboardRespons
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+ *
+ * There was a conflict when you attempted to modify a SageMaker entity such as an `Experiment` or `Artifact`.
  *
  * @throws {@link ResourceAlreadyExists} (client fault)
- *  <p>The resource that you are trying to create already exists. Use a different resource name, or delete the existing resource before retrying.</p>
+ *
+ * The resource that you are trying to create already exists. Use a different resource name, or delete the existing resource before
+ * retrying.
  *
  * @throws {@link ResourceLimitExceeded} (client fault)
- *  <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
+ *
+ * You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

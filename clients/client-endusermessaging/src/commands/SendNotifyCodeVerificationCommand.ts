@@ -23,7 +23,10 @@ export interface SendNotifyCodeVerificationCommandInput extends SendNotifyCodeVe
 export interface SendNotifyCodeVerificationCommandOutput extends SendNotifyCodeVerificationOutput, __MetadataBearer {}
 
 /**
- * <p>Generates a one-time passcode and delivers it to a recipient over the requested channel. The passcode policy is captured from the referenced notify code configuration at the time of the request, so later updates to the configuration do not affect verifications that are already in progress.</p>
+ * Generates a one-time passcode and delivers it to a recipient over the requested channel. The passcode policy is captured from the
+ * referenced notify code configuration at the time of the request, so later updates to the configuration do not affect verifications that
+ * are already in progress.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -87,29 +90,36 @@ export interface SendNotifyCodeVerificationCommandOutput extends SendNotifyCodeV
  * @see {@link EndUserMessagingClientResolvedConfig | config} for EndUserMessagingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource.</p>
+ *
+ * The request conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An unexpected error occurred during the processing of the request.</p>
+ *
+ * An unexpected error occurred during the processing of the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The request references a resource that does not exist. Verify that the resource identifier is correct and try your request again.</p>
+ *
+ * The request references a resource that does not exist. Verify that the resource identifier is correct and try your request again.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota for your account.</p>
+ *
+ * The request would exceed a service quota for your account.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because it exceeded the allowed request rate.</p>
+ *
+ * The request was denied because it exceeded the allowed request rate.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service. Check your request parameters and retry the request.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service. Check your request parameters and retry the request.
  *
  * @throws {@link EndUserMessagingServiceException}
- * <p>Base exception class for all service exceptions from EndUserMessaging service.</p>
  *
+ * Base exception class for all service exceptions from EndUserMessaging service.
  *
  * @example Send a one-time passcode over SMS
  * ```javascript

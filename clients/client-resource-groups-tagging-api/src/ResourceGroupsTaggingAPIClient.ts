@@ -258,7 +258,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -298,12 +299,14 @@ export type ResourceGroupsTaggingAPIClientResolvedConfigType = __SmithyResolvedC
 /**
  * @public
  *
- *  The resolved configuration interface of ResourceGroupsTaggingAPIClient class. This is resolved and normalized from the {@link ResourceGroupsTaggingAPIClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ResourceGroupsTaggingAPIClient class. This is resolved and normalized from the
+ *  {@link ResourceGroupsTaggingAPIClientConfig | constructor configuration interface}.
  */
 export interface ResourceGroupsTaggingAPIClientResolvedConfig extends ResourceGroupsTaggingAPIClientResolvedConfigType {}
 
 /**
- * <fullname>Resource Groups Tagging API</fullname>
+ * Resource Groups Tagging API
+ *
  * @public
  */
 export class ResourceGroupsTaggingAPIClient extends __Client<
@@ -313,7 +316,8 @@ export class ResourceGroupsTaggingAPIClient extends __Client<
   ResourceGroupsTaggingAPIClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ResourceGroupsTaggingAPIClient class. This is resolved and normalized from the {@link ResourceGroupsTaggingAPIClientConfig | constructor configuration interface}.
+   * The resolved configuration of ResourceGroupsTaggingAPIClient class. This is resolved and normalized from the
+   * {@link ResourceGroupsTaggingAPIClientConfig | constructor configuration interface}.
    */
   readonly config: ResourceGroupsTaggingAPIClientResolvedConfig;
 

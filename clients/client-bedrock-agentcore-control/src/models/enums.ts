@@ -59,31 +59,31 @@ export type ActorTokenContentType = (typeof ActorTokenContentType)[keyof typeof 
  */
 export const DatasetStatus = {
   /**
-   * <p> Dataset is stable. All operations are allowed per operation-specific guards. </p>
+   * Dataset is stable. All operations are allowed per operation-specific guards.
    */
   ACTIVE: "ACTIVE",
   /**
-   * <p> Initial ingestion failed. DRAFT record exists but contains no examples. </p>
+   * Initial ingestion failed. DRAFT record exists but contains no examples.
    */
   CREATE_FAILED: "CREATE_FAILED",
   /**
-   * <p> CreateDataset async ingestion in progress. All writes are blocked. </p>
+   * CreateDataset async ingestion in progress. All writes are blocked.
    */
   CREATING: "CREATING",
   /**
-   * <p> Delete failed after retries. Dataset record may be in an inconsistent state. </p>
+   * Delete failed after retries. Dataset record may be in an inconsistent state.
    */
   DELETE_FAILED: "DELETE_FAILED",
   /**
-   * <p> Full or version-specific delete is in progress. Read operations are still allowed. </p>
+   * Full or version-specific delete is in progress. Read operations are still allowed.
    */
   DELETING: "DELETING",
   /**
-   * <p> Last example mutation or CreateDatasetVersion failed. DRAFT may be partially modified. </p>
+   * Last example mutation or CreateDatasetVersion failed. DRAFT may be partially modified.
    */
   UPDATE_FAILED: "UPDATE_FAILED",
   /**
-   * <p> An async example mutation or CreateDatasetVersion is in progress. All writes are blocked. </p>
+   * An async example mutation or CreateDatasetVersion is in progress. All writes are blocked.
    */
   UPDATING: "UPDATING",
 } as const;
@@ -132,15 +132,15 @@ export type AgentRuntimeEndpointStatus = (typeof AgentRuntimeEndpointStatus)[key
  */
 export const AgentRuntimeQuarantineStatus = {
   /**
-   * <p>The resource is quarantined and can't be invoked.</p>
+   * The resource is quarantined and can't be invoked.
    */
   QUARANTINED: "QUARANTINED",
   /**
-   * <p>Quarantine is being applied.</p>
+   * Quarantine is being applied.
    */
   QUARANTINING: "QUARANTINING",
   /**
-   * <p>The quarantine is being lifted.</p>
+   * The quarantine is being lifted.
    */
   UNQUARANTINING: "UNQUARANTINING",
 } as const;
@@ -611,15 +611,17 @@ export type ConsentPortalStatus = (typeof ConsentPortalStatus)[keyof typeof Cons
  */
 export const DatasetSchemaType = {
   /**
-   * <p> AgentCore predefined evaluation schema, version 1. Dataset with pre-written inputs per conversation turn. </p>
+   * AgentCore predefined evaluation schema, version 1. Dataset with pre-written inputs per conversation turn.
    */
   AGENTCORE_EVALUATION_PREDEFINED_V1: "AGENTCORE_EVALUATION_PREDEFINED_V1",
   /**
-   * <p> AgentCore simulated evaluation schema, version 1. Dataset for synthetic data generation where each example is a scenario used to generate full conversations. </p>
+   * AgentCore simulated evaluation schema, version 1. Dataset for synthetic data generation where each example is a scenario used to
+   * generate full conversations.
    */
   AGENTCORE_EVALUATION_SIMULATED_V1: "AGENTCORE_EVALUATION_SIMULATED_V1",
   /**
-   * <p> Third-party evaluation schema, version 1. Supports single-turn (string input) and multi-turn (message list input) across third-party evaluation frameworks. </p>
+   * Third-party evaluation schema, version 1. Supports single-turn (string input) and multi-turn (message list input) across third-party
+   * evaluation frameworks.
    */
   THIRD_PARTY_EVALUATION_V1: "THIRD_PARTY_EVALUATION_V1",
 } as const;
@@ -634,11 +636,11 @@ export type DatasetSchemaType = (typeof DatasetSchemaType)[keyof typeof DatasetS
  */
 export const DraftStatus = {
   /**
-   * <p> DRAFT has changes not yet reflected in any published version, or no versions have been published yet. </p>
+   * DRAFT has changes not yet reflected in any published version, or no versions have been published yet.
    */
   MODIFIED: "MODIFIED",
   /**
-   * <p> DRAFT content matches the latest published version exactly. </p>
+   * DRAFT content matches the latest published version exactly.
    */
   UNMODIFIED: "UNMODIFIED",
 } as const;
@@ -653,15 +655,15 @@ export type DraftStatus = (typeof DraftStatus)[keyof typeof DraftStatus];
  */
 export const ExampleField = {
   /**
-   * <p> The example has <code>actor_profile</code>. </p>
+   * The example has `actor_profile`.
    */
   ACTOR_PROFILE: "ACTOR_PROFILE",
   /**
-   * <p> The example has <code>input</code>. </p>
+   * The example has `input`.
    */
   INPUT: "INPUT",
   /**
-   * <p> The example has <code>turns</code>. </p>
+   * The example has `turns`.
    */
   TURNS: "TURNS",
 } as const;
@@ -858,11 +860,13 @@ export type GatewayPolicyEngineMode = (typeof GatewayPolicyEngineMode)[keyof typ
  */
 export const ListingFailureMode = {
   /**
-   * <p>The gateway stops listing at the failed target and returns an error without a pagination cursor. Targets after the failed target aren't listed.</p>
+   * The gateway stops listing at the failed target and returns an error without a pagination cursor. Targets after the failed target aren't
+   * listed.
    */
   FAIL_FAST: "FAIL_FAST",
   /**
-   * <p>The gateway skips the failed target and continues listing the remaining targets. The response that skips a target returns no items for that target, includes a pagination cursor, and identifies the skipped target in <code>_meta.skippedTargets</code>.</p>
+   * The gateway skips the failed target and continues listing the remaining targets. The response that skips a target returns no items for
+   * that target, includes a pagination cursor, and identifies the skipped target in `_meta.skippedTargets`.
    */
   SKIP_FAILED: "SKIP_FAILED",
 } as const;
@@ -1193,11 +1197,11 @@ export type HarnessEndpointStatus = (typeof HarnessEndpointStatus)[keyof typeof 
  */
 export const HarnessHookFailureMode = {
   /**
-   * <p>Specifies that the current action continues when the hook target fails.</p>
+   * Specifies that the current action continues when the hook target fails.
    */
   ALLOW: "allow",
   /**
-   * <p>Specifies that the service denies the current action when the hook target fails.</p>
+   * Specifies that the service denies the current action when the hook target fails.
    */
   DENY: "deny",
 } as const;
@@ -1228,15 +1232,15 @@ export type HarnessManagedMemoryStrategyType =
  */
 export const HarnessBedrockApiFormat = {
   /**
-   * <p>Use the Chat Completions API format.</p>
+   * Use the Chat Completions API format.
    */
   CHAT_COMPLETIONS: "chat_completions",
   /**
-   * <p>Use the Bedrock Converse Stream API format.</p>
+   * Use the Bedrock Converse Stream API format.
    */
   CONVERSE_STREAM: "converse_stream",
   /**
-   * <p>Use the Responses API format.</p>
+   * Use the Responses API format.
    */
   RESPONSES: "responses",
 } as const;
@@ -1251,11 +1255,11 @@ export type HarnessBedrockApiFormat = (typeof HarnessBedrockApiFormat)[keyof typ
  */
 export const HarnessOpenAiApiFormat = {
   /**
-   * <p>Use the Chat Completions API format.</p>
+   * Use the Chat Completions API format.
    */
   CHAT_COMPLETIONS: "chat_completions",
   /**
-   * <p>Use the Responses API format.</p>
+   * Use the Responses API format.
    */
   RESPONSES: "responses",
 } as const;
@@ -1511,11 +1515,11 @@ export type ClientAuthenticationMethodType =
  */
 export const OnBehalfOfTokenExchangeGrantTypeType = {
   /**
-   * <p>RFC 7523 JWT authorization grant, adopted by Microsoft Entra ID.</p>
+   * RFC 7523 JWT authorization grant, adopted by Microsoft Entra ID.
    */
   JWT_AUTHORIZATION_GRANT: "JWT_AUTHORIZATION_GRANT",
   /**
-   * <p>RFC 8693 token exchange, adopted by the majority of identity providers supporting on-behalf-of flows.</p>
+   * RFC 8693 token exchange, adopted by the majority of identity providers supporting on-behalf-of flows.
    */
   TOKEN_EXCHANGE: "TOKEN_EXCHANGE",
 } as const;
@@ -1663,7 +1667,7 @@ export const PaymentCredentialProviderVendorType = {
    */
   AmazonPay: "AmazonPay",
   /**
-   * <p>Coinbase Developer Platform.</p>
+   * Coinbase Developer Platform.
    */
   CoinbaseCDP: "CoinbaseCDP",
   /**
@@ -1679,7 +1683,7 @@ export const PaymentCredentialProviderVendorType = {
    */
   Stripe: "Stripe",
   /**
-   * <p>Stripe and Privy.</p>
+   * Stripe and Privy.
    */
   StripePrivy: "StripePrivy",
 } as const;
@@ -1733,11 +1737,11 @@ export type AmazonPayEnvironmentType = (typeof AmazonPayEnvironmentType)[keyof t
  */
 export const PayPalEnvironmentType = {
   /**
-   * <p>The PayPal production environment.</p>
+   * The PayPal production environment.
    */
   LIVE: "LIVE",
   /**
-   * <p>The PayPal sandbox environment, for testing.</p>
+   * The PayPal sandbox environment, for testing.
    */
   SANDBOX: "SANDBOX",
 } as const;
@@ -1797,17 +1801,17 @@ export type PaymentConnectorProvisionMode =
  */
 export const PaymentConnectorType = {
   /**
-   * <p>An Amazon Pay payment connector.</p>
+   * An Amazon Pay payment connector.
    */
   AMAZON_PAY: "AmazonPay",
   AWS_BILLING: "AwsBilling",
   COINBASE_CDP: "CoinbaseCDP",
   /**
-   * <p>A PayPal payment connector.</p>
+   * A PayPal payment connector.
    */
   PAYPAL: "PayPal",
   /**
-   * <p>A Stripe payment connector.</p>
+   * A Stripe payment connector.
    */
   STRIPE: "Stripe",
   STRIPE_PRIVY: "StripePrivy",

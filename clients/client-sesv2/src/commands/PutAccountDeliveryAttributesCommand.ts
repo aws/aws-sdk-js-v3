@@ -23,11 +23,12 @@ export interface PutAccountDeliveryAttributesCommandInput extends PutAccountDeli
 export interface PutAccountDeliveryAttributesCommandOutput extends PutAccountDeliveryAttributesResponse, __MetadataBearer {}
 
 /**
- * <p>Set the shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region.
- *             The mode controls whether Amazon SES can deliver your email from shared IP addresses in other
- *             Amazon Web Services Regions within the same Amazon Web Services partition.</p>
- *          <p>A change may take a few minutes to take effect. Messages that are already queued for
- *             delivery keep the mode that they were sent with.</p>
+ * Set the shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. The mode controls whether
+ * Amazon SES can deliver your email from shared IP addresses in other Amazon Web Services Regions within the same Amazon Web Services
+ * partition.
+ *
+ * A change may take a few minutes to take effect. Messages that are already queued for delivery keep the mode that they were sent with.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,14 +53,16 @@ export interface PutAccountDeliveryAttributesCommandOutput extends PutAccountDel
  * @see {@link SESv2ClientResolvedConfig | config} for SESv2Client's `config` shape.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The input you provided is invalid.</p>
+ *
+ * The input you provided is invalid.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>Too many requests have been made to the operation.</p>
+ *
+ * Too many requests have been made to the operation.
  *
  * @throws {@link SESv2ServiceException}
- * <p>Base exception class for all service exceptions from SESv2 service.</p>
  *
+ * Base exception class for all service exceptions from SESv2 service.
  *
  * @public
  */

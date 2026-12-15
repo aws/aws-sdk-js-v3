@@ -429,7 +429,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -469,15 +470,17 @@ export type InspectorClientResolvedConfigType = __SmithyResolvedConfiguration<__
 /**
  * @public
  *
- *  The resolved configuration interface of InspectorClient class. This is resolved and normalized from the {@link InspectorClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of InspectorClient class. This is resolved and normalized from the
+ *  {@link InspectorClientConfig | constructor configuration interface}.
  */
 export interface InspectorClientResolvedConfig extends InspectorClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Inspector</fullname>
- *          <p>Amazon Inspector enables you to analyze the behavior of your AWS resources and to
- *          identify potential security issues. For more information, see <a href="https://docs.aws.amazon.com/inspector/latest/userguide/inspector_introduction.html"> Amazon Inspector User
- *             Guide</a>.</p>
+ * Amazon Inspector
+ *
+ * Amazon Inspector enables you to analyze the behavior of your AWS resources and to identify potential security issues. For more
+ * information, see [Amazon Inspector User Guide](https://docs.aws.amazon.com/inspector/latest/userguide/inspector_introduction.html).
+ *
  * @public
  */
 export class InspectorClient extends __Client<
@@ -487,7 +490,8 @@ export class InspectorClient extends __Client<
   InspectorClientResolvedConfig
 > {
   /**
-   * The resolved configuration of InspectorClient class. This is resolved and normalized from the {@link InspectorClientConfig | constructor configuration interface}.
+   * The resolved configuration of InspectorClient class. This is resolved and normalized from the
+   * {@link InspectorClientConfig | constructor configuration interface}.
    */
   readonly config: InspectorClientResolvedConfig;
 

@@ -339,7 +339,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -379,12 +380,14 @@ export type PartnerCentralChannelClientResolvedConfigType = __SmithyResolvedConf
 /**
  * @public
  *
- *  The resolved configuration interface of PartnerCentralChannelClient class. This is resolved and normalized from the {@link PartnerCentralChannelClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PartnerCentralChannelClient class. This is resolved and normalized from the
+ *  {@link PartnerCentralChannelClientConfig | constructor configuration interface}.
  */
 export interface PartnerCentralChannelClientResolvedConfig extends PartnerCentralChannelClientResolvedConfigType {}
 
 /**
- * <p>AWS Partner Central Channel service for managing partner relationships, handshakes, and program management accounts.</p>
+ * AWS Partner Central Channel service for managing partner relationships, handshakes, and program management accounts.
+ *
  * @public
  */
 export class PartnerCentralChannelClient extends __Client<
@@ -394,7 +397,8 @@ export class PartnerCentralChannelClient extends __Client<
   PartnerCentralChannelClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PartnerCentralChannelClient class. This is resolved and normalized from the {@link PartnerCentralChannelClientConfig | constructor configuration interface}.
+   * The resolved configuration of PartnerCentralChannelClient class. This is resolved and normalized from the
+   * {@link PartnerCentralChannelClientConfig | constructor configuration interface}.
    */
   readonly config: PartnerCentralChannelClientResolvedConfig;
 

@@ -357,7 +357,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -397,18 +398,19 @@ export type ServiceDiscoveryClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of ServiceDiscoveryClient class. This is resolved and normalized from the {@link ServiceDiscoveryClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ServiceDiscoveryClient class. This is resolved and normalized from the
+ *  {@link ServiceDiscoveryClientConfig | constructor configuration interface}.
  */
 export interface ServiceDiscoveryClientResolvedConfig extends ServiceDiscoveryClientResolvedConfigType {}
 
 /**
- * <fullname>Cloud Map</fullname>
- *          <p>With Cloud Map, you can configure public DNS, private DNS, or HTTP namespaces that your
- *    microservice applications run in. When an instance becomes available, you can call the Cloud Map
- *    API to register the instance with Cloud Map. For public or private DNS namespaces, Cloud Map
- *    automatically creates DNS records and an optional health check. Clients that submit public or
- *    private DNS queries, or HTTP requests, for the service receive an answer that contains up to
- *    eight healthy records. </p>
+ * Cloud Map
+ *
+ * With Cloud Map, you can configure public DNS, private DNS, or HTTP namespaces that your microservice applications run in. When an
+ * instance becomes available, you can call the Cloud Map API to register the instance with Cloud Map. For public or private DNS
+ * namespaces, Cloud Map automatically creates DNS records and an optional health check. Clients that submit public or private DNS
+ * queries, or HTTP requests, for the service receive an answer that contains up to eight healthy records.
+ *
  * @public
  */
 export class ServiceDiscoveryClient extends __Client<
@@ -418,7 +420,8 @@ export class ServiceDiscoveryClient extends __Client<
   ServiceDiscoveryClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ServiceDiscoveryClient class. This is resolved and normalized from the {@link ServiceDiscoveryClientConfig | constructor configuration interface}.
+   * The resolved configuration of ServiceDiscoveryClient class. This is resolved and normalized from the
+   * {@link ServiceDiscoveryClientConfig | constructor configuration interface}.
    */
   readonly config: ServiceDiscoveryClientResolvedConfig;
 

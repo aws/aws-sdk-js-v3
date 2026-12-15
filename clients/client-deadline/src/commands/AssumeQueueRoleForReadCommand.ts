@@ -23,7 +23,8 @@ export interface AssumeQueueRoleForReadCommandInput extends AssumeQueueRoleForRe
 export interface AssumeQueueRoleForReadCommandOutput extends AssumeQueueRoleForReadResponse, __MetadataBearer {}
 
 /**
- * Gets Amazon Web Services credentials from the queue role. The IAM permissions of the credentials are scoped down to have read-only access.
+ * Gets Amazon Web Services credentials from the queue role. The IAM permissions of the credentials are scoped down to have read-only
+ * access.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -71,8 +72,8 @@ export interface AssumeQueueRoleForReadCommandOutput extends AssumeQueueRoleForR
  *  The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters.
  *
  * @throws {@link DeadlineServiceException}
- * <p>Base exception class for all service exceptions from Deadline service.</p>
  *
+ * Base exception class for all service exceptions from Deadline service.
  *
  * @public
  */

@@ -474,7 +474,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -514,27 +515,30 @@ export type CloudTrailClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of CloudTrailClient class. This is resolved and normalized from the {@link CloudTrailClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudTrailClient class. This is resolved and normalized from the
+ *  {@link CloudTrailClientConfig | constructor configuration interface}.
  */
 export interface CloudTrailClientResolvedConfig extends CloudTrailClientResolvedConfigType {}
 
 /**
- * <fullname>CloudTrail</fullname>
- *          <p>This is the CloudTrail API Reference. It provides descriptions of actions, data
- *          types, common parameters, and common errors for CloudTrail.</p>
- *          <p>CloudTrail is a web service that records Amazon Web Services API calls for your
- *             Amazon Web Services account and delivers log files to an Amazon S3 bucket. The
- *          recorded information includes the identity of the user, the start time of the Amazon Web Services API call, the source IP address, the request parameters, and the response
- *          elements returned by the service.</p>
- *          <note>
- *             <p>As an alternative to the API, you can use one of the Amazon Web Services SDKs, which
- *             consist of libraries and sample code for various programming languages and platforms
- *             (Java, Ruby, .NET, iOS, Android, etc.). The SDKs provide programmatic access to CloudTrail. For example, the SDKs handle cryptographically signing requests,
- *             managing errors, and retrying requests automatically. For more information about the
- *                Amazon Web Services SDKs, including how to download and install them, see <a href="http://aws.amazon.com/tools/">Tools to Build on Amazon Web Services</a>.</p>
- *          </note>
- *          <p>See the <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html">CloudTrail
- *          User Guide</a> for information about the data that is included with each Amazon Web Services API call listed in the log files.</p>
+ * CloudTrail
+ *
+ * This is the CloudTrail API Reference. It provides descriptions of actions, data types, common parameters, and common errors for
+ * CloudTrail.
+ *
+ * CloudTrail is a web service that records Amazon Web Services API calls for your Amazon Web Services account and delivers log files to
+ * an Amazon S3 bucket. The recorded information includes the identity of the user, the start time of the Amazon Web Services API call,
+ * the source IP address, the request parameters, and the response elements returned by the service.
+ *
+ * > **Note:** As an alternative to the API, you can use one of the Amazon Web Services SDKs, which consist of libraries and sample code
+ * > for various programming languages and platforms (Java, Ruby, .NET, iOS, Android, etc.). The SDKs provide programmatic access to
+ * > CloudTrail. For example, the SDKs handle cryptographically signing requests, managing errors, and retrying requests automatically.
+ * > For more information about the Amazon Web Services SDKs, including how to download and install them, see [Tools to Build on Amazon
+ * > Web Services](http://aws.amazon.com/tools/).
+ *
+ * See the [CloudTrail User Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) for information
+ * about the data that is included with each Amazon Web Services API call listed in the log files.
+ *
  * @public
  */
 export class CloudTrailClient extends __Client<
@@ -544,7 +548,8 @@ export class CloudTrailClient extends __Client<
   CloudTrailClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudTrailClient class. This is resolved and normalized from the {@link CloudTrailClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudTrailClient class. This is resolved and normalized from the
+   * {@link CloudTrailClientConfig | constructor configuration interface}.
    */
   readonly config: CloudTrailClientResolvedConfig;
 

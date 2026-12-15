@@ -348,7 +348,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -388,45 +389,26 @@ export type AppIntegrationsClientResolvedConfigType = __SmithyResolvedConfigurat
 /**
  * @public
  *
- *  The resolved configuration interface of AppIntegrationsClient class. This is resolved and normalized from the {@link AppIntegrationsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AppIntegrationsClient class. This is resolved and normalized from the
+ *  {@link AppIntegrationsClientConfig | constructor configuration interface}.
  */
 export interface AppIntegrationsClientResolvedConfig extends AppIntegrationsClientResolvedConfigType {}
 
 /**
- * <ul>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_AppIntegrations_Service.html">Amazon AppIntegrations
- *             actions</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_AppIntegrations_Service.html">Amazon AppIntegrations
- *             data types</a>
- *                </p>
- *             </li>
- *          </ul>
- *          <p>The Amazon AppIntegrations service enables you to configure and reuse connections to external
- *       applications.</p>
- *          <p>For information about how you can use external applications with Connect Customer, see
- *       the following topics in the <i>Connect Customer Administrator
- *       Guide</i>:</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/connect/latest/adminguide/3p-apps.html">Third-party
- *             applications (3p apps) in the agent workspace</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/connect/latest/adminguide/amazon-q-connect.html">Use
- *             Amazon Q in Connect for generative AI–powered agent assistance in
- *           real-time</a>
- *                </p>
- *             </li>
- *          </ul>
+ * - [Amazon AppIntegrations
+ *   actions](https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_AppIntegrations_Service.html)
+ * - [Amazon AppIntegrations data
+ *   types](https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_AppIntegrations_Service.html)
+ *
+ * The Amazon AppIntegrations service enables you to configure and reuse connections to external applications.
+ *
+ * For information about how you can use external applications with Connect Customer, see the following topics in the *Connect Customer
+ * Administrator Guide*:
+ *
+ * - [Third-party applications (3p apps) in the agent workspace](https://docs.aws.amazon.com/connect/latest/adminguide/3p-apps.html)
+ * - [Use Amazon Q in Connect for generative AI–powered agent assistance in
+ *   real-time](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-q-connect.html)
+ *
  * @public
  */
 export class AppIntegrationsClient extends __Client<
@@ -436,7 +418,8 @@ export class AppIntegrationsClient extends __Client<
   AppIntegrationsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AppIntegrationsClient class. This is resolved and normalized from the {@link AppIntegrationsClientConfig | constructor configuration interface}.
+   * The resolved configuration of AppIntegrationsClient class. This is resolved and normalized from the
+   * {@link AppIntegrationsClientConfig | constructor configuration interface}.
    */
   readonly config: AppIntegrationsClientResolvedConfig;
 

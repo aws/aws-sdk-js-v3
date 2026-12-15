@@ -50,9 +50,8 @@ export interface HttpRequestWithGreedyLabelInPathCommandOutput extends __Metadat
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class HttpRequestWithGreedyLabelInPathCommand extends command<HttpRequestWithGreedyLabelInPathCommandInput, HttpRequestWithGreedyLabelInPathCommandOutput>(
   _ep0,

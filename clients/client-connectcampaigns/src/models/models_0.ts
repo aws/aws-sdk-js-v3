@@ -156,13 +156,16 @@ export interface OutboundCallConfig {
   connectContactFlowId: string | undefined;
 
   /**
-   * The phone number associated with the Amazon Connect instance, in E.164 format. If you do not specify a source phone number, you must specify a queue.
+   * The phone number associated with the Amazon Connect instance, in E.164 format. If you do not specify a source phone number, you must
+   * specify a queue.
    * @public
    */
   connectSourcePhoneNumber?: string | undefined;
 
   /**
-   * The queue for the call. If you specify a queue, the phone displayed for caller ID is the phone number specified in the queue. If you do not specify a queue, the queue defined in the contact flow is used. If you do not specify a queue, you must specify a source phone number.
+   * The queue for the call. If you specify a queue, the phone displayed for caller ID is the phone number specified in the queue. If you do
+   * not specify a queue, the queue defined in the contact flow is used. If you do not specify a queue, you must specify a source phone
+   * number.
    * @public
    */
   connectQueueId?: string | undefined;
@@ -720,7 +723,8 @@ export interface DialRequest {
   expirationTime: Date | undefined;
 
   /**
-   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact flows just like any other contact attributes.
+   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact
+   * flows just like any other contact attributes.
    * @public
    */
   attributes: Record<string, string> | undefined;
@@ -963,7 +967,8 @@ export interface UpdateCampaignOutboundCallConfigRequest {
   connectContactFlowId?: string | undefined;
 
   /**
-   * The phone number associated with the Amazon Connect instance, in E.164 format. If you do not specify a source phone number, you must specify a queue.
+   * The phone number associated with the Amazon Connect instance, in E.164 format. If you do not specify a source phone number, you must
+   * specify a queue.
    * @public
    */
   connectSourcePhoneNumber?: string | undefined;

@@ -101,8 +101,8 @@ export interface GetSpendSummaryCommandOutput extends GetSpendSummaryOutput, __M
  *  The request was throttled and should be retried.
  *
  * @throws {@link StartupsServiceException}
- * <p>Base exception class for all service exceptions from Startups service.</p>
  *
+ * Base exception class for all service exceptions from Startups service.
  *
  * @example Successful usage and output
  * ```javascript

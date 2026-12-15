@@ -285,7 +285,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -325,12 +326,15 @@ export type WorkspacesInstancesClientResolvedConfigType = __SmithyResolvedConfig
 /**
  * @public
  *
- *  The resolved configuration interface of WorkspacesInstancesClient class. This is resolved and normalized from the {@link WorkspacesInstancesClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of WorkspacesInstancesClient class. This is resolved and normalized from the
+ *  {@link WorkspacesInstancesClientConfig | constructor configuration interface}.
  */
 export interface WorkspacesInstancesClientResolvedConfig extends WorkspacesInstancesClientResolvedConfigType {}
 
 /**
- * <p>Amazon WorkSpaces Instances provides an API framework for managing virtual workspace environments across multiple AWS regions, enabling programmatic creation and configuration of desktop infrastructure.</p>
+ * Amazon WorkSpaces Instances provides an API framework for managing virtual workspace environments across multiple AWS regions, enabling
+ * programmatic creation and configuration of desktop infrastructure.
+ *
  * @public
  */
 export class WorkspacesInstancesClient extends __Client<
@@ -340,7 +344,8 @@ export class WorkspacesInstancesClient extends __Client<
   WorkspacesInstancesClientResolvedConfig
 > {
   /**
-   * The resolved configuration of WorkspacesInstancesClient class. This is resolved and normalized from the {@link WorkspacesInstancesClientConfig | constructor configuration interface}.
+   * The resolved configuration of WorkspacesInstancesClient class. This is resolved and normalized from the
+   * {@link WorkspacesInstancesClientConfig | constructor configuration interface}.
    */
   readonly config: WorkspacesInstancesClientResolvedConfig;
 

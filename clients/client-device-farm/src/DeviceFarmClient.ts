@@ -576,7 +576,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -616,26 +617,24 @@ export type DeviceFarmClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of DeviceFarmClient class. This is resolved and normalized from the {@link DeviceFarmClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DeviceFarmClient class. This is resolved and normalized from the
+ *  {@link DeviceFarmClientConfig | constructor configuration interface}.
  */
 export interface DeviceFarmClientResolvedConfig extends DeviceFarmClientResolvedConfigType {}
 
 /**
- * <p>Welcome to the AWS Device Farm API documentation, which contains APIs for:</p>
- *          <ul>
- *             <li>
- *                <p>Testing on desktop browsers</p>
- *                <p> Device Farm makes it possible for you to test your web applications on desktop browsers using
- *                     Selenium. The APIs for desktop browser testing contain <code>TestGrid</code> in their names. For
- *                     more information, see <a href="https://docs.aws.amazon.com/devicefarm/latest/testgrid/">Testing Web
- *                         Applications on Selenium with Device Farm</a>.</p>
- *             </li>
- *             <li>
- *                <p>Testing on real mobile devices</p>
- *                <p>Device Farm makes it possible for you to test apps on physical phones, tablets, and other
- *                     devices in the cloud. For more information, see the <a href="https://docs.aws.amazon.com/devicefarm/latest/developerguide/">Device Farm Developer Guide</a>.</p>
- *             </li>
- *          </ul>
+ * Welcome to the AWS Device Farm API documentation, which contains APIs for:
+ *
+ * - Testing on desktop browsers
+ *
+ *   Device Farm makes it possible for you to test your web applications on desktop browsers using Selenium. The APIs for desktop browser
+ *   testing contain `TestGrid` in their names. For more information, see [Testing Web Applications on Selenium with Device
+ *   Farm](https://docs.aws.amazon.com/devicefarm/latest/testgrid/).
+ * - Testing on real mobile devices
+ *
+ *   Device Farm makes it possible for you to test apps on physical phones, tablets, and other devices in the cloud. For more information,
+ *   see the [Device Farm Developer Guide](https://docs.aws.amazon.com/devicefarm/latest/developerguide/).
+ *
  * @public
  */
 export class DeviceFarmClient extends __Client<
@@ -645,7 +644,8 @@ export class DeviceFarmClient extends __Client<
   DeviceFarmClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DeviceFarmClient class. This is resolved and normalized from the {@link DeviceFarmClientConfig | constructor configuration interface}.
+   * The resolved configuration of DeviceFarmClient class. This is resolved and normalized from the
+   * {@link DeviceFarmClientConfig | constructor configuration interface}.
    */
   readonly config: DeviceFarmClientResolvedConfig;
 

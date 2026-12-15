@@ -23,7 +23,8 @@ export interface GetTimeOffCommandInput extends GetTimeOffRequest {}
 export interface GetTimeOffCommandOutput extends GetTimeOffResponse, __MetadataBearer {}
 
 /**
- * <p>Returns a time off request, including its current status and validation results.</p>
+ * Returns a time off request, including its current status and validation results.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,23 +75,28 @@ export interface GetTimeOffCommandOutput extends GetTimeOffResponse, __MetadataB
  * @see {@link ConnectSchedulingClientResolvedConfig | config} for ConnectSchedulingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this action.</p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing failed because of an error or failure with the service.</p>
+ *
+ * The request processing failed because of an error or failure with the service.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found.</p>
+ *
+ * The specified resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by an AWS service.</p>
+ *
+ * The input fails to satisfy the constraints specified by an AWS service.
  *
  * @throws {@link ConnectSchedulingServiceException}
- * <p>Base exception class for all service exceptions from ConnectScheduling service.</p>
  *
+ * Base exception class for all service exceptions from ConnectScheduling service.
  *
  * @example To get a time off request
  * ```javascript

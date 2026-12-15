@@ -243,7 +243,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -283,35 +284,23 @@ export type MigrationHubConfigClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of MigrationHubConfigClient class. This is resolved and normalized from the {@link MigrationHubConfigClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MigrationHubConfigClient class. This is resolved and normalized from the
+ *  {@link MigrationHubConfigClientConfig | constructor configuration interface}.
  */
 export interface MigrationHubConfigClientResolvedConfig extends MigrationHubConfigClientResolvedConfigType {}
 
 /**
- * <p>The AWS Migration Hub home region APIs are available specifically for working with your
- *       Migration Hub home region. You can use these APIs to determine a home region, as well as to
- *       create and work with controls that describe the home region.</p>
- *          <ul>
- *             <li>
- *                <p>You must make API calls for write actions (create, notify, associate, disassociate,
- *           import, or put) while in your home region, or a <code>HomeRegionNotSetException</code>
- *           error is returned.</p>
- *             </li>
- *             <li>
- *                <p>API calls for read actions (list, describe, stop, and delete) are permitted outside of
- *           your home region.</p>
- *             </li>
- *             <li>
- *                <p>If you call a write API outside the home region, an <code>InvalidInputException</code>
- *           is returned.</p>
- *             </li>
- *             <li>
- *                <p>You can call <code>GetHomeRegion</code> action to obtain the account's Migration Hub
- *           home region.</p>
- *             </li>
- *          </ul>
- *          <p>For specific API usage, see the sections that follow in this AWS Migration Hub Home Region
- *       API reference. </p>
+ * The AWS Migration Hub home region APIs are available specifically for working with your Migration Hub home region. You can use these
+ * APIs to determine a home region, as well as to create and work with controls that describe the home region.
+ *
+ * - You must make API calls for write actions (create, notify, associate, disassociate, import, or put) while in your home region, or a
+ *   `HomeRegionNotSetException` error is returned.
+ * - API calls for read actions (list, describe, stop, and delete) are permitted outside of your home region.
+ * - If you call a write API outside the home region, an `InvalidInputException` is returned.
+ * - You can call `GetHomeRegion` action to obtain the account's Migration Hub home region.
+ *
+ * For specific API usage, see the sections that follow in this AWS Migration Hub Home Region API reference.
+ *
  * @public
  */
 export class MigrationHubConfigClient extends __Client<
@@ -321,7 +310,8 @@ export class MigrationHubConfigClient extends __Client<
   MigrationHubConfigClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MigrationHubConfigClient class. This is resolved and normalized from the {@link MigrationHubConfigClientConfig | constructor configuration interface}.
+   * The resolved configuration of MigrationHubConfigClient class. This is resolved and normalized from the
+   * {@link MigrationHubConfigClientConfig | constructor configuration interface}.
    */
   readonly config: MigrationHubConfigClientResolvedConfig;
 

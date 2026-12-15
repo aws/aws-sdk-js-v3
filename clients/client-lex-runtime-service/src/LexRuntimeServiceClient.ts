@@ -238,7 +238,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -284,23 +285,19 @@ export type LexRuntimeServiceClientResolvedConfigType = __SmithyResolvedConfigur
 /**
  * @public
  *
- *  The resolved configuration interface of LexRuntimeServiceClient class. This is resolved and normalized from the {@link LexRuntimeServiceClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LexRuntimeServiceClient class. This is resolved and normalized from the
+ *  {@link LexRuntimeServiceClientConfig | constructor configuration interface}.
  */
 export interface LexRuntimeServiceClientResolvedConfig extends LexRuntimeServiceClientResolvedConfigType {}
 
 /**
- * <p>Amazon Lex provides both build and runtime endpoints. Each endpoint
- *       provides a set of operations (API). Your conversational bot uses the
- *       runtime API to understand user utterances (user input text or voice). For
- *       example, suppose a user says "I want pizza", your bot sends this input to
- *       Amazon Lex using the runtime API. Amazon Lex recognizes that the user
- *       request is for the OrderPizza intent (one of the intents defined in the
- *       bot). Then Amazon Lex engages in user conversation on behalf of the bot to
- *       elicit required information (slot values, such as pizza size and crust
- *       type), and then performs fulfillment activity (that you configured when
- *       you created the bot). You use the build-time API to create and manage your
- *       Amazon Lex bot. For a list of build-time operations, see the build-time
- *       API, . </p>
+ * Amazon Lex provides both build and runtime endpoints. Each endpoint provides a set of operations (API). Your conversational bot uses
+ * the runtime API to understand user utterances (user input text or voice). For example, suppose a user says "I want pizza", your bot
+ * sends this input to Amazon Lex using the runtime API. Amazon Lex recognizes that the user request is for the OrderPizza intent (one of
+ * the intents defined in the bot). Then Amazon Lex engages in user conversation on behalf of the bot to elicit required information (slot
+ * values, such as pizza size and crust type), and then performs fulfillment activity (that you configured when you created the bot). You
+ * use the build-time API to create and manage your Amazon Lex bot. For a list of build-time operations, see the build-time API, .
+ *
  * @public
  */
 export class LexRuntimeServiceClient extends __Client<
@@ -310,7 +307,8 @@ export class LexRuntimeServiceClient extends __Client<
   LexRuntimeServiceClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LexRuntimeServiceClient class. This is resolved and normalized from the {@link LexRuntimeServiceClientConfig | constructor configuration interface}.
+   * The resolved configuration of LexRuntimeServiceClient class. This is resolved and normalized from the
+   * {@link LexRuntimeServiceClientConfig | constructor configuration interface}.
    */
   readonly config: LexRuntimeServiceClientResolvedConfig;
 

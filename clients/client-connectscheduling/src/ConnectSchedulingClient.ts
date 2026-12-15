@@ -243,7 +243,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -283,12 +284,23 @@ export type ConnectSchedulingClientResolvedConfigType = __SmithyResolvedConfigur
 /**
  * @public
  *
- *  The resolved configuration interface of ConnectSchedulingClient class. This is resolved and normalized from the {@link ConnectSchedulingClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ConnectSchedulingClient class. This is resolved and normalized from the
+ *  {@link ConnectSchedulingClientConfig | constructor configuration interface}.
  */
 export interface ConnectSchedulingClientResolvedConfig extends ConnectSchedulingClientResolvedConfigType {}
 
 /**
- * <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Scheduling.html">Scheduling actions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Scheduling.html">Scheduling data types</a> </p> </li> </ul> <p>Use the Amazon Connect Scheduling API to work programmatically with Connect Customer forecasting, capacity planning, and scheduling, and to integrate these capabilities with your own systems. In the Connect Customer admin website, you use them to forecast contact volume, plan capacity, and create and manage agent schedules.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/forecasting-capacity-planning-scheduling.html">Forecasting &amp; agent scheduling</a> in the <i>Connect Customer Administrator Guide</i>.</p>
+ * - [Scheduling actions](https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Scheduling.html)
+ * - [Scheduling data types](https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Scheduling.html)
+ *
+ * Use the Amazon Connect Scheduling API to work programmatically with Connect Customer forecasting, capacity planning, and scheduling,
+ * and to integrate these capabilities with your own systems. In the Connect Customer admin website, you use them to forecast contact
+ * volume, plan capacity, and create and manage agent schedules.
+ *
+ * For more information, see [Forecasting &amp; agent
+ * scheduling](https://docs.aws.amazon.com/connect/latest/adminguide/forecasting-capacity-planning-scheduling.html) in the *Connect
+ * Customer Administrator Guide*.
+ *
  * @public
  */
 export class ConnectSchedulingClient extends __Client<
@@ -298,7 +310,8 @@ export class ConnectSchedulingClient extends __Client<
   ConnectSchedulingClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ConnectSchedulingClient class. This is resolved and normalized from the {@link ConnectSchedulingClientConfig | constructor configuration interface}.
+   * The resolved configuration of ConnectSchedulingClient class. This is resolved and normalized from the
+   * {@link ConnectSchedulingClientConfig | constructor configuration interface}.
    */
   readonly config: ConnectSchedulingClientResolvedConfig;
 

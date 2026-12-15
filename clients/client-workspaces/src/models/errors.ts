@@ -4,7 +4,8 @@ import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/
 import { WorkSpacesServiceException as __BaseException } from "./WorkSpacesServiceException";
 
 /**
- * <p>The user is not authorized to access a resource.</p>
+ * The user is not authorized to access a resource.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -25,7 +26,9 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+ * The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in
+ * use. Resolve the conflict, and then retry your request.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -33,7 +36,8 @@ export class ConflictException extends __BaseException {
   readonly name = "ConflictException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The identifier of the existing resource that the request conflicts with. This field is present only when known.</p>
+   * The identifier of the existing resource that the request conflicts with. This field is present only when known.
+   *
    * @public
    */
   ResourceId?: string | undefined;
@@ -53,7 +57,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>An unexpected server error occurred. Retry your request.</p>
+ * An unexpected server error occurred. Retry your request.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -74,7 +79,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The resource could not be found.</p>
+ * The resource could not be found.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -82,13 +88,15 @@ export class ResourceNotFoundException extends __BaseException {
   readonly name = "ResourceNotFoundException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The ID of the resource that could not be found.</p>
+   * The ID of the resource that could not be found.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that wasn't found. This field is present only when known.</p>
+   * The type of the resource that wasn't found. This field is present only when known.
+   *
    * @public
    */
   ResourceType?: string | undefined;
@@ -109,7 +117,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+ * Your request failed validation. Check the error message for the parameter that isn't valid.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -130,7 +139,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The specified application is not supported.</p>
+ * The specified application is not supported.
+ *
  * @public
  */
 export class ApplicationNotSupportedException extends __BaseException {
@@ -151,7 +161,8 @@ export class ApplicationNotSupportedException extends __BaseException {
 }
 
 /**
- * <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+ * The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -159,25 +170,29 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The identifier of the resource whose quota would be exceeded. This field is present only when known.</p>
+   * The identifier of the resource whose quota would be exceeded. This field is present only when known.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource whose quota would be exceeded. This field is present only when known.</p>
+   * The type of the resource whose quota would be exceeded. This field is present only when known.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The code of the service that owns the quota. This field is present only when known.</p>
+   * The code of the service that owns the quota. This field is present only when known.
+   *
    * @public
    */
   ServiceCode?: string | undefined;
 
   /**
-   * <p>The code of the quota that would be exceeded. This field is present only when known.</p>
+   * The code of the quota that would be exceeded. This field is present only when known.
+   *
    * @public
    */
   QuotaCode?: string | undefined;
@@ -200,7 +215,8 @@ export class ServiceQuotaExceededException extends __BaseException {
 }
 
 /**
- * <p>The request was throttled. Retry the request with exponential backoff.</p>
+ * The request was throttled. Retry the request with exponential backoff.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -221,7 +237,9 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The service associated the enforced policy, but it couldn't apply it: the WorkSpace or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't retry. Fix the policy and associate it again. To see why, call <code>GetAgenticWorkspaceConfiguration</code>.</p>
+ * The service associated the enforced policy, but it couldn't apply it: the WorkSpace or its agent rejected it, or the service couldn't
+ * deliver it to the WorkSpace. Don't retry. Fix the policy and associate it again. To see why, call `GetAgenticWorkspaceConfiguration`.
+ *
  * @public
  */
 export class PolicyApplyFailedException extends __BaseException {
@@ -242,7 +260,8 @@ export class PolicyApplyFailedException extends __BaseException {
 }
 
 /**
- * <p>One or more parameter values are not valid.</p>
+ * One or more parameter values are not valid.
+ *
  * @public
  */
 export class InvalidParameterValuesException extends __BaseException {
@@ -263,7 +282,8 @@ export class InvalidParameterValuesException extends __BaseException {
 }
 
 /**
- * <p>The state of the resource is not valid for this operation.</p>
+ * The state of the resource is not valid for this operation.
+ *
  * @public
  */
 export class InvalidResourceStateException extends __BaseException {
@@ -284,7 +304,8 @@ export class InvalidResourceStateException extends __BaseException {
 }
 
 /**
- * <p>This operation is not supported.</p>
+ * This operation is not supported.
+ *
  * @public
  */
 export class OperationNotSupportedException extends __BaseException {
@@ -292,7 +313,8 @@ export class OperationNotSupportedException extends __BaseException {
   readonly name = "OperationNotSupportedException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The exception error reason.</p>
+   * The exception error reason.
+   *
    * @public
    */
   reason?: string | undefined;
@@ -312,7 +334,8 @@ export class OperationNotSupportedException extends __BaseException {
 }
 
 /**
- * <p>The resource is associated with a directory.</p>
+ * The resource is associated with a directory.
+ *
  * @public
  */
 export class ResourceAssociatedException extends __BaseException {
@@ -333,7 +356,8 @@ export class ResourceAssociatedException extends __BaseException {
 }
 
 /**
- * <p>Your resource limits have been exceeded.</p>
+ * Your resource limits have been exceeded.
+ *
  * @public
  */
 export class ResourceLimitExceededException extends __BaseException {
@@ -354,7 +378,8 @@ export class ResourceLimitExceededException extends __BaseException {
 }
 
 /**
- * <p>The compute type of the WorkSpace is not compatible with the application.</p>
+ * The compute type of the WorkSpace is not compatible with the application.
+ *
  * @public
  */
 export class ComputeNotCompatibleException extends __BaseException {
@@ -375,7 +400,8 @@ export class ComputeNotCompatibleException extends __BaseException {
 }
 
 /**
- * <p>The specified application is not compatible with the resource.</p>
+ * The specified application is not compatible with the resource.
+ *
  * @public
  */
 export class IncompatibleApplicationsException extends __BaseException {
@@ -396,7 +422,8 @@ export class IncompatibleApplicationsException extends __BaseException {
 }
 
 /**
- * <p>The operating system of the WorkSpace is not compatible with the application.</p>
+ * The operating system of the WorkSpace is not compatible with the application.
+ *
  * @public
  */
 export class OperatingSystemNotCompatibleException extends __BaseException {
@@ -417,7 +444,8 @@ export class OperatingSystemNotCompatibleException extends __BaseException {
 }
 
 /**
- * <p>The specified resource already exists.</p>
+ * The specified resource already exists.
+ *
  * @public
  */
 export class ResourceAlreadyExistsException extends __BaseException {
@@ -438,7 +466,8 @@ export class ResourceAlreadyExistsException extends __BaseException {
 }
 
 /**
- * <p>The specified resource is currently in use.</p>
+ * The specified resource is currently in use.
+ *
  * @public
  */
 export class ResourceInUseException extends __BaseException {
@@ -446,7 +475,8 @@ export class ResourceInUseException extends __BaseException {
   readonly name = "ResourceInUseException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The ID of the resource that is in use.</p>
+   * The ID of the resource that is in use.
+   *
    * @public
    */
   ResourceId?: string | undefined;
@@ -466,7 +496,8 @@ export class ResourceInUseException extends __BaseException {
 }
 
 /**
- * <p>The specified resource is not available.</p>
+ * The specified resource is not available.
+ *
  * @public
  */
 export class ResourceUnavailableException extends __BaseException {
@@ -474,7 +505,8 @@ export class ResourceUnavailableException extends __BaseException {
   readonly name = "ResourceUnavailableException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The identifier of the resource that is not available.</p>
+   * The identifier of the resource that is not available.
+   *
    * @public
    */
   ResourceId?: string | undefined;
@@ -494,7 +526,8 @@ export class ResourceUnavailableException extends __BaseException {
 }
 
 /**
- * <p>The resource could not be created.</p>
+ * The resource could not be created.
+ *
  * @public
  */
 export class ResourceCreationFailedException extends __BaseException {
@@ -515,7 +548,8 @@ export class ResourceCreationFailedException extends __BaseException {
 }
 
 /**
- * <p>Two or more of the selected parameter values cannot be used together.</p>
+ * Two or more of the selected parameter values cannot be used together.
+ *
  * @public
  */
 export class InvalidParameterCombinationException extends __BaseException {
@@ -536,7 +570,8 @@ export class InvalidParameterCombinationException extends __BaseException {
 }
 
 /**
- * <p>The properties of this WorkSpace are currently being modified. Try again in a moment.</p>
+ * The properties of this WorkSpace are currently being modified. Try again in a moment.
+ *
  * @public
  */
 export class OperationInProgressException extends __BaseException {
@@ -557,9 +592,9 @@ export class OperationInProgressException extends __BaseException {
 }
 
 /**
- * <p>The configuration of this WorkSpace is not supported for this operation. For more information, see
- *          <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/required-service-components.html">Required
- *             Configuration and Service Components for WorkSpaces </a>.</p>
+ * The configuration of this WorkSpace is not supported for this operation. For more information, see [Required Configuration and Service
+ * Components for WorkSpaces](https://docs.aws.amazon.com/workspaces/latest/adminguide/required-service-components.html).
+ *
  * @public
  */
 export class UnsupportedWorkspaceConfigurationException extends __BaseException {
@@ -580,10 +615,10 @@ export class UnsupportedWorkspaceConfigurationException extends __BaseException 
 }
 
 /**
- * <p>The configuration of this network is not supported for this operation, or your network configuration
- *          conflicts with the Amazon WorkSpaces management network IP range. For more information, see
- *          <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces-vpc.html">
- *             Configure a VPC for Amazon WorkSpaces</a>.</p>
+ * The configuration of this network is not supported for this operation, or your network configuration conflicts with the Amazon
+ * WorkSpaces management network IP range. For more information, see [Configure a VPC for Amazon
+ * WorkSpaces](https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces-vpc.html).
+ *
  * @public
  */
 export class UnsupportedNetworkConfigurationException extends __BaseException {
@@ -604,8 +639,10 @@ export class UnsupportedNetworkConfigurationException extends __BaseException {
 }
 
 /**
- * <p>The workspaces_DefaultRole role could not be found. If this is the first time you are registering a directory, you
- *          will need to create the workspaces_DefaultRole role before you can register a directory. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html#create-default-role">Creating the workspaces_DefaultRole Role</a>.</p>
+ * The workspaces_DefaultRole role could not be found. If this is the first time you are registering a directory, you will need to create
+ * the workspaces_DefaultRole role before you can register a directory. For more information, see [Creating the workspaces_DefaultRole
+ * Role](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html#create-default-role).
+ *
  * @public
  */
 export class WorkspacesDefaultRoleNotFoundException extends __BaseException {

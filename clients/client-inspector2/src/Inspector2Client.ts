@@ -645,7 +645,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -685,12 +686,15 @@ export type Inspector2ClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of Inspector2Client class. This is resolved and normalized from the {@link Inspector2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of Inspector2Client class. This is resolved and normalized from the
+ *  {@link Inspector2ClientConfig | constructor configuration interface}.
  */
 export interface Inspector2ClientResolvedConfig extends Inspector2ClientResolvedConfigType {}
 
 /**
- * <p>Amazon Inspector is a vulnerability discovery service that automates continuous scanning for security vulnerabilities within your Amazon EC2, Amazon ECR, and Amazon Web Services Lambda environments.</p>
+ * Amazon Inspector is a vulnerability discovery service that automates continuous scanning for security vulnerabilities within your
+ * Amazon EC2, Amazon ECR, and Amazon Web Services Lambda environments.
+ *
  * @public
  */
 export class Inspector2Client extends __Client<
@@ -700,7 +704,8 @@ export class Inspector2Client extends __Client<
   Inspector2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of Inspector2Client class. This is resolved and normalized from the {@link Inspector2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of Inspector2Client class. This is resolved and normalized from the
+   * {@link Inspector2ClientConfig | constructor configuration interface}.
    */
   readonly config: Inspector2ClientResolvedConfig;
 

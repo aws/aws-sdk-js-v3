@@ -26,7 +26,8 @@ export interface DescribeDBClusterGroupAutomatedBackupsCommandInput extends Desc
 export interface DescribeDBClusterGroupAutomatedBackupsCommandOutput extends DescribeDBClusterGroupAutomatedBackupsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the automated backups of DB cluster groups, including retained automated backups of deleted DB cluster groups.</p>
+ * Returns the automated backups of DB cluster groups, including retained automated backups of deleted DB cluster groups.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -88,11 +89,13 @@ export interface DescribeDBClusterGroupAutomatedBackupsCommandOutput extends Des
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupAutomatedBackupNotFoundFault} (client fault)
- *  <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+ *
+ * The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is
+ * correct.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To describe the automated backups of a DB cluster group
  * ```javascript

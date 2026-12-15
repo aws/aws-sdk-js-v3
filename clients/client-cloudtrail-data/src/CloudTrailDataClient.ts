@@ -225,7 +225,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -265,17 +266,18 @@ export type CloudTrailDataClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of CloudTrailDataClient class. This is resolved and normalized from the {@link CloudTrailDataClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudTrailDataClient class. This is resolved and normalized from the
+ *  {@link CloudTrailDataClientConfig | constructor configuration interface}.
  */
 export interface CloudTrailDataClientResolvedConfig extends CloudTrailDataClientResolvedConfigType {}
 
 /**
- * <p>The CloudTrail Data Service lets you ingest events into CloudTrail from any source in your
- * hybrid environments, such as in-house or SaaS applications hosted on-premises or in the cloud,
- * virtual machines, or containers. You can store, access, analyze, troubleshoot and take action on
- * this data without maintaining multiple log aggregators and reporting tools. After you run
- * <code>PutAuditEvents</code> to ingest your application activity into CloudTrail, you can use CloudTrail Lake to search, query, and analyze the data that is logged
- * from your applications.</p>
+ * The CloudTrail Data Service lets you ingest events into CloudTrail from any source in your hybrid environments, such as in-house or
+ * SaaS applications hosted on-premises or in the cloud, virtual machines, or containers. You can store, access, analyze, troubleshoot and
+ * take action on this data without maintaining multiple log aggregators and reporting tools. After you run `PutAuditEvents` to ingest
+ * your application activity into CloudTrail, you can use CloudTrail Lake to search, query, and analyze the data that is logged from your
+ * applications.
+ *
  * @public
  */
 export class CloudTrailDataClient extends __Client<
@@ -285,7 +287,8 @@ export class CloudTrailDataClient extends __Client<
   CloudTrailDataClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudTrailDataClient class. This is resolved and normalized from the {@link CloudTrailDataClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudTrailDataClient class. This is resolved and normalized from the
+   * {@link CloudTrailDataClientConfig | constructor configuration interface}.
    */
   readonly config: CloudTrailDataClientResolvedConfig;
 

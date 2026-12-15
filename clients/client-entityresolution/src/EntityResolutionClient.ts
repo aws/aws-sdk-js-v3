@@ -411,7 +411,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -451,12 +452,25 @@ export type EntityResolutionClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of EntityResolutionClient class. This is resolved and normalized from the {@link EntityResolutionClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of EntityResolutionClient class. This is resolved and normalized from the
+ *  {@link EntityResolutionClientConfig | constructor configuration interface}.
  */
 export interface EntityResolutionClientResolvedConfig extends EntityResolutionClientResolvedConfigType {}
 
 /**
- * <p>Welcome to the <i>Entity Resolution API Reference</i>.</p> <p>Entity Resolution is an Amazon Web Services service that provides pre-configured entity resolution capabilities that enable developers and analysts at advertising and marketing companies to build an accurate and complete view of their consumers.</p> <p> With Entity Resolution, you can match source records containing consumer identifiers, such as name, email address, and phone number. This is true even when these records have incomplete or conflicting identifiers. For example, Entity Resolution can effectively match a source record from a customer relationship management (CRM) system with a source record from a marketing system containing campaign information.</p> <p>To learn more about Entity Resolution concepts, procedures, and best practices, see the <a href="https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html">Entity Resolution User Guide</a>.</p>
+ * Welcome to the *Entity Resolution API Reference*.
+ *
+ * Entity Resolution is an Amazon Web Services service that provides pre-configured entity resolution capabilities that enable developers
+ * and analysts at advertising and marketing companies to build an accurate and complete view of their consumers.
+ *
+ * With Entity Resolution, you can match source records containing consumer identifiers, such as name, email address, and phone number.
+ * This is true even when these records have incomplete or conflicting identifiers. For example, Entity Resolution can effectively match a
+ * source record from a customer relationship management (CRM) system with a source record from a marketing system containing campaign
+ * information.
+ *
+ * To learn more about Entity Resolution concepts, procedures, and best practices, see the [Entity Resolution User
+ * Guide](https://docs.aws.amazon.com/entityresolution/latest/userguide/what-is-service.html).
+ *
  * @public
  */
 export class EntityResolutionClient extends __Client<
@@ -466,7 +480,8 @@ export class EntityResolutionClient extends __Client<
   EntityResolutionClientResolvedConfig
 > {
   /**
-   * The resolved configuration of EntityResolutionClient class. This is resolved and normalized from the {@link EntityResolutionClientConfig | constructor configuration interface}.
+   * The resolved configuration of EntityResolutionClient class. This is resolved and normalized from the
+   * {@link EntityResolutionClientConfig | constructor configuration interface}.
    */
   readonly config: EntityResolutionClientResolvedConfig;
 

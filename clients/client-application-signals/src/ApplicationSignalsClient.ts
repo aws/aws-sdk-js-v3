@@ -384,7 +384,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -424,12 +425,28 @@ export type ApplicationSignalsClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of ApplicationSignalsClient class. This is resolved and normalized from the {@link ApplicationSignalsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ApplicationSignalsClient class. This is resolved and normalized from the
+ *  {@link ApplicationSignalsClientConfig | constructor configuration interface}.
  */
 export interface ApplicationSignalsClientResolvedConfig extends ApplicationSignalsClientResolvedConfigType {}
 
 /**
- * <p>Use CloudWatch Application Signals for comprehensive observability of your cloud-based applications. It enables real-time service health dashboards and helps you track long-term performance trends against your business goals. The application-centric view provides you with unified visibility across your applications, services, and dependencies, so you can proactively monitor and efficiently triage any issues that may arise, ensuring optimal customer experience.</p> <p>Application Signals provides the following benefits:</p> <ul> <li> <p>Automatically collect metrics and traces from your applications, and display key metrics such as call volume, availability, latency, faults, and errors. </p> </li> <li> <p>Create and monitor service level objectives (SLOs). </p> </li> <li> <p>See a map of your application topology that Application Signals automatically discovers, that gives you a visual representation of your applications, dependencies, and their connectivity.</p> </li> </ul> <p>Application Signals works with CloudWatch RUM, CloudWatch Synthetics canaries, and Amazon Web Services Service Catalog AppRegistry, to display your client pages, Synthetics canaries, and application names within dashboards and maps.</p>
+ * Use CloudWatch Application Signals for comprehensive observability of your cloud-based applications. It enables real-time service
+ * health dashboards and helps you track long-term performance trends against your business goals. The application-centric view provides
+ * you with unified visibility across your applications, services, and dependencies, so you can proactively monitor and efficiently triage
+ * any issues that may arise, ensuring optimal customer experience.
+ *
+ * Application Signals provides the following benefits:
+ *
+ * - Automatically collect metrics and traces from your applications, and display key metrics such as call volume, availability, latency,
+ *   faults, and errors.
+ * - Create and monitor service level objectives (SLOs).
+ * - See a map of your application topology that Application Signals automatically discovers, that gives you a visual representation of
+ *   your applications, dependencies, and their connectivity.
+ *
+ * Application Signals works with CloudWatch RUM, CloudWatch Synthetics canaries, and Amazon Web Services Service Catalog AppRegistry, to
+ * display your client pages, Synthetics canaries, and application names within dashboards and maps.
+ *
  * @public
  */
 export class ApplicationSignalsClient extends __Client<
@@ -439,7 +456,8 @@ export class ApplicationSignalsClient extends __Client<
   ApplicationSignalsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ApplicationSignalsClient class. This is resolved and normalized from the {@link ApplicationSignalsClientConfig | constructor configuration interface}.
+   * The resolved configuration of ApplicationSignalsClient class. This is resolved and normalized from the
+   * {@link ApplicationSignalsClientConfig | constructor configuration interface}.
    */
   readonly config: ApplicationSignalsClientResolvedConfig;
 

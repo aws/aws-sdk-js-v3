@@ -23,7 +23,9 @@ export interface BatchGetProductCommandInput extends BatchGetProductInput {}
 export interface BatchGetProductCommandOutput extends BatchGetProductOutput, __MetadataBearer {}
 
 /**
- * <p>Retrieves multiple products in one call. The operation returns partial results: the products that were found are in <code>products</code>, and failures for individual product IDs are in <code>errors</code>. An empty <code>errors</code> list means that every requested product was returned.</p>
+ * Retrieves multiple products in one call. The operation returns partial results: the products that were found are in `products`, and
+ * failures for individual product IDs are in `errors`. An empty `errors` list means that every requested product was returned.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -129,20 +131,26 @@ export interface BatchGetProductCommandOutput extends BatchGetProductOutput, __M
  * @see {@link MarketplaceDiscoveryClientResolvedConfig | config} for MarketplaceDiscoveryClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+ *
+ * You don't have sufficient access to perform this operation. For the permissions that each operation requires, see [Access control for
+ * the AWS Marketplace Discovery API](https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html) in
+ * the *AWS Marketplace Developer Guide*.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Unexpected error during processing of the request.</p>
+ *
+ * Unexpected error during processing of the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+ *
+ * The request was denied due to request throttling. Reduce the frequency of your requests and retry.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service. Check the `reason` field for the constraint that failed.
  *
  * @throws {@link MarketplaceDiscoveryServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceDiscovery service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceDiscovery service.
  *
  * @example Retrieve multiple products with partial success (one id not found)
  * ```javascript

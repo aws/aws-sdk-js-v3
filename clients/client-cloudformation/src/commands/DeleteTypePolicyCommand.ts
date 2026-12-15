@@ -23,18 +23,21 @@ export interface DeleteTypePolicyCommandInput extends DeleteTypePolicyInput {}
 export interface DeleteTypePolicyCommandOutput extends DeleteTypePolicyOutput, __MetadataBearer {}
 
 /**
- * <p>Deletes the type policy for a private resource type. The type must be in your current
- *       account and Region. After you delete the policy, other accounts can't use the type. Only the
- *       management account can call this action. The account must belong to an organization in Organizations.</p>
- *          <p>Deleting a type policy doesn't deregister or change the type. The type stays registered in
- *       your account. The type might have no type policy. In that case, the call still succeeds and
- *       changes nothing.</p>
- *          <p>Before you delete a type policy, check your member accounts. They might have stacks that
- *       use this type. After you delete the policy, those accounts can't use the type. Stack
- *       operations that rely on it might fail.</p>
- *          <p>CloudFormation records <code>DeleteTypePolicy</code> calls as events in CloudTrail.
- *       These events appear in the management account. We recommend that you watch them.</p>
- *          <p>For more about sharing resource types, see <a>PutTypePolicy</a>.</p>
+ * Deletes the type policy for a private resource type. The type must be in your current account and Region. After you delete the policy,
+ * other accounts can't use the type. Only the management account can call this action. The account must belong to an organization in
+ * Organizations.
+ *
+ * Deleting a type policy doesn't deregister or change the type. The type stays registered in your account. The type might have no type
+ * policy. In that case, the call still succeeds and changes nothing.
+ *
+ * Before you delete a type policy, check your member accounts. They might have stacks that use this type. After you delete the policy,
+ * those accounts can't use the type. Stack operations that rely on it might fail.
+ *
+ * CloudFormation records `DeleteTypePolicy` calls as events in CloudTrail. These events appear in the management account. We recommend
+ * that you watch them.
+ *
+ * For more about sharing resource types, see PutTypePolicy.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -60,14 +63,16 @@ export interface DeleteTypePolicyCommandOutput extends DeleteTypePolicyOutput, _
  * @see {@link CloudFormationClientResolvedConfig | config} for CloudFormationClient's `config` shape.
  *
  * @throws {@link CFNRegistryException} (client fault)
- *  <p>An error occurred during a CloudFormation registry operation.</p>
+ *
+ * An error occurred during a CloudFormation registry operation.
  *
  * @throws {@link TypeNotFoundException} (client fault)
- *  <p>The specified extension doesn't exist in the CloudFormation registry.</p>
+ *
+ * The specified extension doesn't exist in the CloudFormation registry.
  *
  * @throws {@link CloudFormationServiceException}
- * <p>Base exception class for all service exceptions from CloudFormation service.</p>
  *
+ * Base exception class for all service exceptions from CloudFormation service.
  *
  * @public
  */

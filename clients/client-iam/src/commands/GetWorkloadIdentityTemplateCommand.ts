@@ -23,10 +23,12 @@ export interface GetWorkloadIdentityTemplateCommandInput extends GetWorkloadIden
 export interface GetWorkloadIdentityTemplateCommandOutput extends GetWorkloadIdentityTemplateResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves a workload identity template, including its tags, addressed by its own ARN
- *             rather than by any name.</p>
- *          <p>The attestation policy is deliberately not returned here. It is read through <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html">GetWorkloadIdentityTemplateAttestationPolicy</a>, so a principal that is
- *             granted the template read does not thereby learn what the template will attest.</p>
+ * Retrieves a workload identity template, including its tags, addressed by its own ARN rather than by any name.
+ *
+ * The attestation policy is deliberately not returned here. It is read through
+ * [GetWorkloadIdentityTemplateAttestationPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html),
+ * so a principal that is granted the template read does not thereby learn what the template will attest.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -67,20 +69,20 @@ export interface GetWorkloadIdentityTemplateCommandOutput extends GetWorkloadIde
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link NoSuchEntityException} (client fault)
- *  <p>The request was rejected because it referenced a resource entity that does not exist. The
- *       error message describes the resource.</p>
+ *
+ * The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

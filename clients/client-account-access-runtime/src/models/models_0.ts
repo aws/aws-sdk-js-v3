@@ -2,24 +2,28 @@
 import type { AccessType } from "./enums";
 
 /**
- * <p>Describes a role that you can access, including the Amazon Web Services account that contains the role and the role's ARN.</p>
+ * Describes a role that you can access, including the Amazon Web Services account that contains the role and the role's ARN.
+ *
  * @public
  */
 export interface AccessDetails {
   /**
-   * <p>The 12-digit identifier of the Amazon Web Services account that contains the role.</p>
+   * The 12-digit identifier of the Amazon Web Services account that contains the role.
+   *
    * @public
    */
   accountId: string | undefined;
 
   /**
-   * <p>The display name of the Amazon Web Services account, if available. This value can be absent when the account name can't be resolved.</p>
+   * The display name of the Amazon Web Services account, if available. This value can be absent when the account name can't be resolved.
+   *
    * @public
    */
   accountName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the role that you can access.</p>
+   * The Amazon Resource Name (ARN) of the role that you can access.
+   *
    * @public
    */
   roleArn: string | undefined;
@@ -30,68 +34,85 @@ export interface AccessDetails {
  */
 export interface GetRoleCredentialsRequest {
   /**
-   * <p>The identifier of the tenant that the request applies to. A tenant ID begins with <code>aa-</code> and is 3 to 24 characters long. It can contain lowercase letters, numbers, and hyphens.</p>
+   * The identifier of the tenant that the request applies to. A tenant ID begins with `aa-` and is 3 to 24 characters long. It can contain
+   * lowercase letters, numbers, and hyphens.
+   *
    * @public
    */
   tenantId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the role to retrieve credentials for. You must be entitled to assume this role.</p>
+   * The Amazon Resource Name (ARN) of the role to retrieve credentials for. You must be entitled to assume this role.
+   *
    * @public
    */
   roleArn: string | undefined;
 
   /**
-   * <p>The type of access to request for the role. Specify <code>PROGRAMMATIC_ACCESS</code> to receive access key credentials for use with the CLI or an Amazon Web Services SDK.</p>
+   * The type of access to request for the role. Specify `PROGRAMMATIC_ACCESS` to receive access key credentials for use with the CLI or an
+   * Amazon Web Services SDK.
+   *
    * @public
    */
   accessType: AccessType | undefined;
 
   /**
-   * <p>An optional name for the role session. The name can be 2 to 64 characters and can contain alphanumeric characters and the following symbols: plus (+), equal (=), comma (,), period (.), at (@), and hyphen (-). The session name appears in CloudTrail logs for the assumed role session.</p>
+   * An optional name for the role session. The name can be 2 to 64 characters and can contain alphanumeric characters and the following
+   * symbols: plus (+), equal (=), comma (,), period (.), at (@), and hyphen (-). The session name appears in CloudTrail logs for the
+   * assumed role session.
+   *
    * @public
    */
   sessionName?: string | undefined;
 
   /**
-   * <p>The duration, in seconds, that the returned credentials remain valid. If you don't specify a value, the service uses the default session duration. The maximum value can't exceed the maximum session duration configured for the role.</p>
+   * The duration, in seconds, that the returned credentials remain valid. If you don't specify a value, the service uses the default
+   * session duration. The maximum value can't exceed the maximum session duration configured for the role.
+   *
    * @public
    */
   sessionDuration?: number | undefined;
 }
 
 /**
- * <p>A set of temporary Amazon Web Services credentials for programmatic access. Treat these values as sensitive.</p>
+ * A set of temporary Amazon Web Services credentials for programmatic access. Treat these values as sensitive.
+ *
  * @public
  */
 export interface ProgrammaticAccessDetails {
   /**
-   * <p>The access key ID for the temporary credentials.</p>
+   * The access key ID for the temporary credentials.
+   *
    * @public
    */
   accessKeyId: string | undefined;
 
   /**
-   * <p>The secret access key for the temporary credentials. Treat this value as a secret.</p>
+   * The secret access key for the temporary credentials. Treat this value as a secret.
+   *
    * @public
    */
   secretAccessKey: string | undefined;
 
   /**
-   * <p>The session token that you must include along with the access key ID and secret access key when you make requests with the temporary credentials.</p>
+   * The session token that you must include along with the access key ID and secret access key when you make requests with the temporary
+   * credentials.
+   *
    * @public
    */
   sessionToken: string | undefined;
 
   /**
-   * <p>The date and time when the temporary credentials expire, after which they can no longer be used.</p>
+   * The date and time when the temporary credentials expire, after which they can no longer be used.
+   *
    * @public
    */
   expiresAt: Date | undefined;
 }
 
 /**
- * <p>The temporary credentials returned for a role. Only one member is set, depending on the type of access that you requested.</p>
+ * The temporary credentials returned for a role. Only one member is set, depending on the type of access that you requested.
+ *
  * @public
  */
 export type CredentialsDetails =
@@ -103,7 +124,8 @@ export type CredentialsDetails =
  */
 export namespace CredentialsDetails {
   /**
-   * <p>The access key credentials returned for programmatic access with the CLI or an Amazon Web Services SDK.</p>
+   * The access key credentials returned for programmatic access with the CLI or an Amazon Web Services SDK.
+   *
    * @public
    */
   export interface ProgrammaticAccessMember {
@@ -134,7 +156,8 @@ export namespace CredentialsDetails {
  */
 export interface GetRoleCredentialsResponse {
   /**
-   * <p>The temporary credentials that the service returns for the requested role.</p>
+   * The temporary credentials that the service returns for the requested role.
+   *
    * @public
    */
   credentialsDetails?: CredentialsDetails | undefined;
@@ -145,19 +168,26 @@ export interface GetRoleCredentialsResponse {
  */
 export interface ListRolesRequest {
   /**
-   * <p>The identifier of the tenant whose roles you want to list. A tenant ID begins with <code>aa-</code> and is 3 to 24 characters long. It can contain lowercase letters, numbers, and hyphens.</p>
+   * The identifier of the tenant whose roles you want to list. A tenant ID begins with `aa-` and is 3 to 24 characters long. It can contain
+   * lowercase letters, numbers, and hyphens.
+   *
    * @public
    */
   tenantId: string | undefined;
 
   /**
-   * <p>The maximum number of roles to return in a single response. If more roles are available than the specified value, the response includes a <code>nextToken</code> value that you can use to retrieve the next page of results. If you don't specify a value, the service uses a default page size.</p>
+   * The maximum number of roles to return in a single response. If more roles are available than the specified value, the response includes
+   * a `nextToken` value that you can use to retrieve the next page of results. If you don't specify a value, the service uses a default
+   * page size.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token from a previous <code>ListRoles</code> response. Use it to retrieve the next page of results. Omit this parameter on the first call.</p>
+   * The pagination token from a previous `ListRoles` response. Use it to retrieve the next page of results. Omit this parameter on the
+   * first call.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -168,13 +198,16 @@ export interface ListRolesRequest {
  */
 export interface ListRolesResponse {
   /**
-   * <p>The list of roles that you can access in the tenant. Each entry describes an Amazon Web Services account and a role.</p>
+   * The list of roles that you can access in the tenant. Each entry describes an Amazon Web Services account and a role.
+   *
    * @public
    */
   roles: AccessDetails[] | undefined;
 
   /**
-   * <p>The pagination token to include in a subsequent <code>ListRoles</code> request to retrieve the next page of results. This value is absent when there are no more results to return.</p>
+   * The pagination token to include in a subsequent `ListRoles` request to retrieve the next page of results. This value is absent when
+   * there are no more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;

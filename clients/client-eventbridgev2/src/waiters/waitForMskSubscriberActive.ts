@@ -42,7 +42,9 @@ const checkState = async (client: EventBridgeV2Client, input: DescribeSubscriber
   return { state: WaiterState.RETRY, reason };
 };
 /**
- * Waits until an Amazon MSK subscriber's connectivity reports ACTIVE. Use after CreateSubscriber or UpdateSubscriber on a subscriber that targets an MSK cluster. Fails fast on PROVISION_FAILED, surfacing MskDetails.StateReason. PROVISIONING falls through to the implicit retry. Applies only to MSK subscribers; other subscribers return no MskDetails, so the waiter times out.
+ * Waits until an Amazon MSK subscriber's connectivity reports ACTIVE. Use after CreateSubscriber or UpdateSubscriber on a subscriber that
+ * targets an MSK cluster. Fails fast on PROVISION_FAILED, surfacing MskDetails.StateReason. PROVISIONING falls through to the implicit
+ * retry. Applies only to MSK subscribers; other subscribers return no MskDetails, so the waiter times out.
  *  @deprecated Use waitUntilMskSubscriberActive instead. waitForMskSubscriberActive does not throw error in non-success cases.
  */
 export const waitForMskSubscriberActive = async (
@@ -53,7 +55,9 @@ export const waitForMskSubscriberActive = async (
   return createWaiter({ ...serviceDefaults, ...params }, input, checkState);
 };
 /**
- * Waits until an Amazon MSK subscriber's connectivity reports ACTIVE. Use after CreateSubscriber or UpdateSubscriber on a subscriber that targets an MSK cluster. Fails fast on PROVISION_FAILED, surfacing MskDetails.StateReason. PROVISIONING falls through to the implicit retry. Applies only to MSK subscribers; other subscribers return no MskDetails, so the waiter times out.
+ * Waits until an Amazon MSK subscriber's connectivity reports ACTIVE. Use after CreateSubscriber or UpdateSubscriber on a subscriber that
+ * targets an MSK cluster. Fails fast on PROVISION_FAILED, surfacing MskDetails.StateReason. PROVISIONING falls through to the implicit
+ * retry. Applies only to MSK subscribers; other subscribers return no MskDetails, so the waiter times out.
  *  @param params - Waiter configuration options.
  *  @param input - The input to DescribeSubscriberCommand for polling.
  */

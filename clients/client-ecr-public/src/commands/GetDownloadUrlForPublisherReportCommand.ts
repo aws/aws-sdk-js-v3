@@ -26,9 +26,9 @@ export interface GetDownloadUrlForPublisherReportCommandInput extends GetDownloa
 export interface GetDownloadUrlForPublisherReportCommandOutput extends GetDownloadUrlForPublisherReportResponse, __MetadataBearer {}
 
 /**
- * <p>Returns a URL that you can use to download a publisher report as a compressed CSV file.
- *          You can download only reports for your own account. Use <code>ListPublisherReports</code>
- *          to get the report IDs.</p>
+ * Returns a URL that you can use to download a publisher report as a compressed CSV file. You can download only reports for your own
+ * account. Use `ListPublisherReports` to get the report IDs.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -56,29 +56,32 @@ export interface GetDownloadUrlForPublisherReportCommandOutput extends GetDownlo
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>The specified parameter is invalid. Review the available parameters for the API
- *          request.</p>
+ *
+ * The specified parameter is invalid. Review the available parameters for the API request.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The operation didn't succeed because it would have exceeded a service limit for your
- *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service
- *             quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
+ *
+ * The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see [Amazon ECR
+ * Public service quotas](https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html) in the Amazon Elastic Container
+ * Registry Public User Guide.
  *
  * @throws {@link PublisherReportNotFoundException} (client fault)
- *  <p>The specified publisher report can't be found. Check the report ID, and use
- *          <code>ListPublisherReports</code> to list the available reports.</p>
+ *
+ * The specified publisher report can't be found. Check the report ID, and use `ListPublisherReports` to list the available reports.
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ *
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region. Check that the action is available in the
- *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ *
+ * The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and
+ * try again in a supported Region.
  *
  * @throws {@link ECRPUBLICServiceException}
- * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
  *
+ * Base exception class for all service exceptions from ECRPUBLIC service.
  *
  * @example To get a download URL for a publisher report
  * ```javascript

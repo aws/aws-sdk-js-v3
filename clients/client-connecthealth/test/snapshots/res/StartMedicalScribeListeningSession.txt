@@ -59,9 +59,9 @@ x-amzn-medscribe-media-encoding: __mediaEncoding__
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 135 [header-size] 94 [prelude-crc] 3929526040
-:event-type: internalFailureException
-:message-type: event
+  [total-size] 143 [header-size] 102 [prelude-crc] 4064623687
+:message-type: exception
+:exception-type: internalFailureException
 :content-type: application/json
 
 [json]
@@ -69,13 +69,13 @@ x-amzn-medscribe-media-encoding: __mediaEncoding__
   "message": "__message__"
 }
 
-[message-crc] 3630795945
+[message-crc] 3305923566
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 130 [header-size] 89 [prelude-crc] 3165902283
-:event-type: validationException
-:message-type: event
+  [total-size] 138 [header-size] 97 [prelude-crc] 2764121748
+:message-type: exception
+:exception-type: validationException
 :content-type: application/json
 
 [json]
@@ -83,7 +83,7 @@ x-amzn-medscribe-media-encoding: __mediaEncoding__
   "message": "__message__"
 }
 
-[message-crc] 1820325195
+[message-crc] 2661892339
 ============================================================
 
 [chunk (event-stream object view)]
@@ -290,237 +290,13 @@ Cg==
 
 
 
---- [output object] ---
+[ExpectedCommandError]
 {
-  responseStream: async_it[
-    {
-      transcriptEvent: {
-        transcriptSegment: {
-          segmentId: "__segmentId__",
-          audioBeginOffset: (number) 0,
-          audioEndOffset: (number) 0,
-          isPartial: (boolean) false,
-          channelId: "__channelId__",
-          content: "__content__"
-        }
-      }
-    },
-    {
-      internalFailureException: {
-        $fault: "server",
-        $response: (undefined),
-        $retryable: {},
-        $metadata: (undefined),
-        name: "InternalServerException",
-        message: "__message__"
-      }
-    },
-    {
-      validationException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ValidationException",
-        message: "__message__"
-      }
-    },
-    {
-      periodontalChartEvent: {
-        snapshotVersion: (number) 0,
-        teeth: [
-          {
-            toothNumber: (number) 0,
-            missing: (boolean) false,
-            mobility: (number) 0,
-            furcation: (number) 0,
-            sites: [
-              {
-                site: "__site__",
-                probingDepth: (number) 0,
-                recession: (number) 0,
-                bleeding: (boolean) false,
-                suppuration: (boolean) false
-              },
-              {
-                site: "__site__",
-                probingDepth: (number) 0,
-                recession: (number) 0,
-                bleeding: (boolean) false,
-                suppuration: (boolean) false
-              },
-              {
-                site: "__site__",
-                probingDepth: (number) 0,
-                recession: (number) 0,
-                bleeding: (boolean) false,
-                suppuration: (boolean) false
-              }
-            ]
-          },
-          {
-            toothNumber: (number) 0,
-            missing: (boolean) false,
-            mobility: (number) 0,
-            furcation: (number) 0,
-            sites: [
-              {
-                site: "__site__",
-                probingDepth: (number) 0,
-                recession: (number) 0,
-                bleeding: (boolean) false,
-                suppuration: (boolean) false
-              },
-              {
-                site: "__site__",
-                probingDepth: (number) 0,
-                recession: (number) 0,
-                bleeding: (boolean) false,
-                suppuration: (boolean) false
-              },
-              {
-                site: "__site__",
-                probingDepth: (number) 0,
-                recession: (number) 0,
-                bleeding: (boolean) false,
-                suppuration: (boolean) false
-              }
-            ]
-          },
-          {
-            toothNumber: (number) 0,
-            missing: (boolean) false,
-            mobility: (number) 0,
-            furcation: (number) 0,
-            sites: [
-              {
-                site: "__site__",
-                probingDepth: (number) 0,
-                recession: (number) 0,
-                bleeding: (boolean) false,
-                suppuration: (boolean) false
-              },
-              {
-                site: "__site__",
-                probingDepth: (number) 0,
-                recession: (number) 0,
-                bleeding: (boolean) false,
-                suppuration: (boolean) false
-              },
-              {
-                site: "__site__",
-                probingDepth: (number) 0,
-                recession: (number) 0,
-                bleeding: (boolean) false,
-                suppuration: (boolean) false
-              }
-            ]
-          }
-        ],
-        reviewItems: [
-          {
-            reason: "__reason__",
-            toothNumber: (number) 0,
-            sites: [
-              "__member__",
-              "__member__",
-              "__member__"
-            ]
-          },
-          {
-            reason: "__reason__",
-            toothNumber: (number) 0,
-            sites: [
-              "__member__",
-              "__member__",
-              "__member__"
-            ]
-          },
-          {
-            reason: "__reason__",
-            toothNumber: (number) 0,
-            sites: [
-              "__member__",
-              "__member__",
-              "__member__"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      checklistEvent: {
-        snapshotVersion: (number) 0,
-        checklists: [
-          {
-            checklistId: "__checklistId__",
-            items: [
-              {
-                itemKey: "__itemKey__",
-                status: "__status__"
-              },
-              {
-                itemKey: "__itemKey__",
-                status: "__status__"
-              },
-              {
-                itemKey: "__itemKey__",
-                status: "__status__"
-              }
-            ]
-          },
-          {
-            checklistId: "__checklistId__",
-            items: [
-              {
-                itemKey: "__itemKey__",
-                status: "__status__"
-              },
-              {
-                itemKey: "__itemKey__",
-                status: "__status__"
-              },
-              {
-                itemKey: "__itemKey__",
-                status: "__status__"
-              }
-            ]
-          },
-          {
-            checklistId: "__checklistId__",
-            items: [
-              {
-                itemKey: "__itemKey__",
-                status: "__status__"
-              },
-              {
-                itemKey: "__itemKey__",
-                status: "__status__"
-              },
-              {
-                itemKey: "__itemKey__",
-                status: "__status__"
-              }
-            ]
-          }
-        ]
-      }
-    }
-  ],
-  sessionId: "__sessionId__",
-  domainId: "__domainId__",
-  subscriptionId: "__subscriptionId__",
-  requestId: "__requestId__",
-  languageCode: "__languageCode__",
-  mediaSampleRateHertz: (number) 0,
-  mediaEncoding: "__mediaEncoding__",
-  $metadata: {
-    httpStatusCode: (number) 200,
-    requestId: "1111amzn-requ-stid-uuid-000000001111",
-    extendedRequestId: (undefined),
-    cfId: (undefined),
-    attempts: (number) 1,
-    totalRetryDelay: (number) 0
-  }
+  $fault: "server",
+  $response: (undefined),
+  $retryable: {},
+  $metadata: (undefined),
+  name: "InternalServerException",
+  message: "__message__"
 }
 

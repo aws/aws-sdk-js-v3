@@ -348,7 +348,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -388,12 +389,18 @@ export type EvsClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of EvsClient class. This is resolved and normalized from the {@link EvsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of EvsClient class. This is resolved and normalized from the
+ *  {@link EvsClientConfig | constructor configuration interface}.
  */
 export interface EvsClientResolvedConfig extends EvsClientResolvedConfigType {}
 
 /**
- * <p>Amazon Elastic VMware Service (Amazon EVS) is a service that you can use to deploy a VMware Cloud Foundation (VCF) software environment directly on EC2 bare metal instances within an Amazon Virtual Private Cloud (VPC).</p> <p>Workloads running on Amazon EVS are fully compatible with workloads running on any standard VMware vSphere environment. This means that you can migrate any VMware-based workload to Amazon EVS without workload modification.</p>
+ * Amazon Elastic VMware Service (Amazon EVS) is a service that you can use to deploy a VMware Cloud Foundation (VCF) software environment
+ * directly on EC2 bare metal instances within an Amazon Virtual Private Cloud (VPC).
+ *
+ * Workloads running on Amazon EVS are fully compatible with workloads running on any standard VMware vSphere environment. This means that
+ * you can migrate any VMware-based workload to Amazon EVS without workload modification.
+ *
  * @public
  */
 export class EvsClient extends __Client<
@@ -403,7 +410,8 @@ export class EvsClient extends __Client<
   EvsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of EvsClient class. This is resolved and normalized from the {@link EvsClientConfig | constructor configuration interface}.
+   * The resolved configuration of EvsClient class. This is resolved and normalized from the
+   * {@link EvsClientConfig | constructor configuration interface}.
    */
   readonly config: EvsClientResolvedConfig;
 

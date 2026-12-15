@@ -23,7 +23,16 @@ export interface CreateGraphCommandInput extends CreateGraphInput {}
 export interface CreateGraphCommandOutput extends CreateGraphOutput, __MetadataBearer {}
 
 /**
- * <p>Creates a new Neptune Analytics graph.</p> <p>Neptune Analytics supports two types of graphs, selected using <code>computeConfiguration</code>:</p> <ul> <li> <p> <i>Provisioned graphs</i> use dedicated compute that is always available. Use provisioned graphs for workloads that require higher memory or predictable latency.</p> </li> <li> <p> <i>Graph sessions</i> use ephemeral compute that is bootstrapped when a query is sent to the graph. The compute is automatically stopped after a few minutes with no traffic. The next query sent to the graph bootstraps the compute again, so queries that bootstrap the compute are subject to cold start latency.</p> </li> </ul>
+ * Creates a new Neptune Analytics graph.
+ *
+ * Neptune Analytics supports two types of graphs, selected using `computeConfiguration`:
+ *
+ * - *Provisioned graphs* use dedicated compute that is always available. Use provisioned graphs for workloads that require higher memory
+ *   or predictable latency.
+ * - *Graph sessions* use ephemeral compute that is bootstrapped when a query is sent to the graph. The compute is automatically stopped
+ *   after a few minutes with no traffic. The next query sent to the graph bootstraps the compute again, so queries that bootstrap the
+ *   compute are subject to cold start latency.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -93,23 +102,28 @@ export interface CreateGraphCommandOutput extends CreateGraphOutput, __MetadataB
  * @see {@link NeptuneGraphClientResolvedConfig | config} for NeptuneGraphClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Raised when a conflict is encountered.</p>
+ *
+ * Raised when a conflict is encountered.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>A failure occurred on the server.</p>
+ *
+ * A failure occurred on the server.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>A service quota was exceeded.</p>
+ *
+ * A service quota was exceeded.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The exception was interrupted by throttling.</p>
+ *
+ * The exception was interrupted by throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>A resource could not be validated.</p>
+ *
+ * A resource could not be validated.
  *
  * @throws {@link NeptuneGraphServiceException}
- * <p>Base exception class for all service exceptions from NeptuneGraph service.</p>
  *
+ * Base exception class for all service exceptions from NeptuneGraph service.
  *
  * @public
  */

@@ -336,7 +336,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -376,17 +377,19 @@ export type SnowballClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of SnowballClient class. This is resolved and normalized from the {@link SnowballClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SnowballClient class. This is resolved and normalized from the
+ *  {@link SnowballClientConfig | constructor configuration interface}.
  */
 export interface SnowballClientResolvedConfig extends SnowballClientResolvedConfigType {}
 
 /**
- * <p>The Amazon Web Services Snow Family provides a petabyte-scale data transport solution that uses
- *       secure devices to transfer large amounts of data between your on-premises data centers and
- *       Amazon Simple Storage Service (Amazon S3). The Snow Family commands described here provide access to the same
- *       functionality that is available in the Amazon Web Services Snow Family Management Console, which enables you to create
- *       and manage jobs for a Snow Family device. To transfer data locally with a Snow Family device,
- *       you'll need to use the Snowball Edge client or the Amazon S3 API Interface for Snowball or OpsHub for Snow Family. For more information, see the <a href="https://docs.aws.amazon.com/AWSImportExport/latest/ug/api-reference.html">User Guide</a>.</p>
+ * The Amazon Web Services Snow Family provides a petabyte-scale data transport solution that uses secure devices to transfer large
+ * amounts of data between your on-premises data centers and Amazon Simple Storage Service (Amazon S3). The Snow Family commands described
+ * here provide access to the same functionality that is available in the Amazon Web Services Snow Family Management Console, which
+ * enables you to create and manage jobs for a Snow Family device. To transfer data locally with a Snow Family device, you'll need to use
+ * the Snowball Edge client or the Amazon S3 API Interface for Snowball or OpsHub for Snow Family. For more information, see the [User
+ * Guide](https://docs.aws.amazon.com/AWSImportExport/latest/ug/api-reference.html).
+ *
  * @public
  */
 export class SnowballClient extends __Client<
@@ -396,7 +399,8 @@ export class SnowballClient extends __Client<
   SnowballClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SnowballClient class. This is resolved and normalized from the {@link SnowballClientConfig | constructor configuration interface}.
+   * The resolved configuration of SnowballClient class. This is resolved and normalized from the
+   * {@link SnowballClientConfig | constructor configuration interface}.
    */
   readonly config: SnowballClientResolvedConfig;
 

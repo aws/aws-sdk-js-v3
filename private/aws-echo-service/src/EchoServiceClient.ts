@@ -205,7 +205,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -245,7 +246,8 @@ export type EchoServiceClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of EchoServiceClient class. This is resolved and normalized from the {@link EchoServiceClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of EchoServiceClient class. This is resolved and normalized from the
+ *  {@link EchoServiceClientConfig | constructor configuration interface}.
  */
 export interface EchoServiceClientResolvedConfig extends EchoServiceClientResolvedConfigType {}
 
@@ -259,7 +261,8 @@ export class EchoServiceClient extends __Client<
   EchoServiceClientResolvedConfig
 > {
   /**
-   * The resolved configuration of EchoServiceClient class. This is resolved and normalized from the {@link EchoServiceClientConfig | constructor configuration interface}.
+   * The resolved configuration of EchoServiceClient class. This is resolved and normalized from the
+   * {@link EchoServiceClientConfig | constructor configuration interface}.
    */
   readonly config: EchoServiceClientResolvedConfig;
 

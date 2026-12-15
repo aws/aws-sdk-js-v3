@@ -23,7 +23,21 @@ export interface CreateCredentialProviderPoolCommandInput extends CreateCredenti
 export interface CreateCredentialProviderPoolCommandOutput extends CreateCredentialProviderPoolResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a CredentialProviderPool. The customer provides the pool name; the service generates the pool id and ARN.</p> <p>Creation is asynchronous. The operation returns the pool with a transitional <code>status</code>, and the pool reaches <code>READY</code> or <code>FAILED</code> on its own; poll <code>GetCredentialProviderPool</code> to observe the transition.</p> <p>The encryption configuration you set here governs every credential provider in the pool: a provider encrypts the credentials it caches under the pool's configuration unless it overrides that with a customer managed key of its own. A provider that inherits follows the pool, so setting or changing the pool's key later moves those providers onto the new key, while a provider that set its own key is unaffected.</p> <p> <b>Required permissions:</b> this operation needs additional permissions depending on how you configure the pool. If you associate an IAM Identity Center instance, you also need <code>sso:CreateApplication</code>, <code>sso:PutApplicationAuthenticationMethod</code>, <code>sso:PutApplicationGrant</code>, and <code>sso:PutApplicationAssignmentConfiguration</code>. If you encrypt with a customer managed KMS key, you also need <code>kms:CreateGrant</code> and <code>kms:DescribeKey</code> on that key.</p>
+ * Creates a CredentialProviderPool. The customer provides the pool name; the service generates the pool id and ARN.
+ *
+ * Creation is asynchronous. The operation returns the pool with a transitional `status`, and the pool reaches `READY` or `FAILED` on its
+ * own; poll `GetCredentialProviderPool` to observe the transition.
+ *
+ * The encryption configuration you set here governs every credential provider in the pool: a provider encrypts the credentials it caches
+ * under the pool's configuration unless it overrides that with a customer managed key of its own. A provider that inherits follows the
+ * pool, so setting or changing the pool's key later moves those providers onto the new key, while a provider that set its own key is
+ * unaffected.
+ *
+ * **Required permissions:** this operation needs additional permissions depending on how you configure the pool. If you associate an IAM
+ * Identity Center instance, you also need `sso:CreateApplication`, `sso:PutApplicationAuthenticationMethod`, `sso:PutApplicationGrant`,
+ * and `sso:PutApplicationAssignmentConfiguration`. If you encrypt with a customer managed KMS key, you also need `kms:CreateGrant` and
+ * `kms:DescribeKey` on that key.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -78,26 +92,39 @@ export interface CreateCredentialProviderPoolCommandOutput extends CreateCredent
  * @see {@link CredentialBrokerControlClientResolvedConfig | config} for CredentialBrokerControlClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>
+ *
+ * The caller is not authorized to perform the request, or a resource the request depends on refused access. `reason` distinguishes a
+ * denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or
+ * external identity provider, which usually points at a permission or configuration fix outside this API.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Nothing was changed. Depending on <code>reason</code>, the request may succeed if retried once the resource reaches a settled state, or it may require different input (for example a name that is not already taken).</p>
+ *
+ * The request conflicts with the current state of the resource. Nothing was changed. Depending on `reason`, the request may succeed if
+ * retried once the resource reaches a settled state, or it may require different input (for example a name that is not already taken).
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or update, read the resource back before retrying. Retryable: the same request may succeed later.</p>
+ *
+ * The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or
+ * update, read the resource back before retrying. Retryable: the same request may succeed later.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota, so it was rejected and nothing was created or changed. Delete resources that are no longer needed, or request a quota increase in Service Quotas using <code>serviceCode</code> and <code>quotaCode</code>, then retry.</p>
+ *
+ * The request would exceed a service quota, so it was rejected and nothing was created or changed. Delete resources that are no longer
+ * needed, or request a quota increase in Service Quotas using `serviceCode` and `quotaCode`, then retry.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring <code>retryAfterSeconds</code> when it is present.</p>
+ *
+ * The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring
+ * `retryAfterSeconds` when it is present.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use <code>reason</code> to branch in code and <code>message</code> for the human-readable detail of which field or combination of fields was at fault.</p>
+ *
+ * The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use
+ * `reason` to branch in code and `message` for the human-readable detail of which field or combination of fields was at fault.
  *
  * @throws {@link CredentialBrokerControlServiceException}
- * <p>Base exception class for all service exceptions from CredentialBrokerControl service.</p>
  *
+ * Base exception class for all service exceptions from CredentialBrokerControl service.
  *
  * @public
  */

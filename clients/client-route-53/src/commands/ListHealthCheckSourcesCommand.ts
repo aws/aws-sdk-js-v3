@@ -23,8 +23,10 @@ export interface ListHealthCheckSourcesCommandInput extends ListHealthCheckSourc
 export interface ListHealthCheckSourcesCommandOutput extends ListHealthCheckSourcesResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves a list of the health check sources that are associated with the current Amazon Web Services account.</p>
- *          <p>Results are paginated. To get more results, specify the <code>NextToken</code> value from the previous response for <code>NextToken</code>.</p>
+ * Retrieves a list of the health check sources that are associated with the current Amazon Web Services account.
+ *
+ * Results are paginated. To get more results, specify the `NextToken` value from the previous response for `NextToken`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,11 +74,12 @@ export interface ListHealthCheckSourcesCommandOutput extends ListHealthCheckSour
  * @see {@link Route53ClientResolvedConfig | config} for Route53Client's `config` shape.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The input is not valid.</p>
+ *
+ * The input is not valid.
  *
  * @throws {@link Route53ServiceException}
- * <p>Base exception class for all service exceptions from Route53 service.</p>
  *
+ * Base exception class for all service exceptions from Route53 service.
  *
  * @public
  */

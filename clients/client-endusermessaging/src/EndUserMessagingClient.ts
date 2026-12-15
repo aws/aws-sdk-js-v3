@@ -405,7 +405,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -445,12 +446,15 @@ export type EndUserMessagingClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of EndUserMessagingClient class. This is resolved and normalized from the {@link EndUserMessagingClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of EndUserMessagingClient class. This is resolved and normalized from the
+ *  {@link EndUserMessagingClientConfig | constructor configuration interface}.
  */
 export interface EndUserMessagingClientResolvedConfig extends EndUserMessagingClientResolvedConfigType {}
 
 /**
- * <p>AWS End User Messaging provides a set of APIs to manage brand profiles, synchronize brand profile data with SMS and Rich Communication Services (RCS) registrations, and send and validate one-time passcodes across the SMS, voice, and WhatsApp channels.</p>
+ * AWS End User Messaging provides a set of APIs to manage brand profiles, synchronize brand profile data with SMS and Rich Communication
+ * Services (RCS) registrations, and send and validate one-time passcodes across the SMS, voice, and WhatsApp channels.
+ *
  * @public
  */
 export class EndUserMessagingClient extends __Client<
@@ -460,7 +464,8 @@ export class EndUserMessagingClient extends __Client<
   EndUserMessagingClientResolvedConfig
 > {
   /**
-   * The resolved configuration of EndUserMessagingClient class. This is resolved and normalized from the {@link EndUserMessagingClientConfig | constructor configuration interface}.
+   * The resolved configuration of EndUserMessagingClient class. This is resolved and normalized from the
+   * {@link EndUserMessagingClientConfig | constructor configuration interface}.
    */
   readonly config: EndUserMessagingClientResolvedConfig;
 

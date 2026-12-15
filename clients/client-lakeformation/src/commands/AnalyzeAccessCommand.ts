@@ -23,7 +23,9 @@ export interface AnalyzeAccessCommandInput extends AnalyzeAccessRequest {}
 export interface AnalyzeAccessCommandOutput extends AnalyzeAccessResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the effective access of a principal on a resource, and the Lake Formation permissions and row-level security policies that contributed to it.</p>
+ * Returns the effective access of a principal on a resource, and the Lake Formation permissions and row-level security policies that
+ * contributed to it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -332,32 +334,40 @@ export interface AnalyzeAccessCommandOutput extends AnalyzeAccessResponse, __Met
  * @see {@link LakeFormationClientResolvedConfig | config} for LakeFormationClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access to a resource was denied.</p>
+ *
+ * Access to a resource was denied.
  *
  * @throws {@link EntityNotFoundException} (client fault)
- *  <p>A specified entity does not exist.</p>
+ *
+ * A specified entity does not exist.
  *
  * @throws {@link FederationSourceException} (client fault)
- *  <p>A generic exception encapsulating exceptions from the federation source that are not actionable by query engines.</p>
+ *
+ * A generic exception encapsulating exceptions from the federation source that are not actionable by query engines.
  *
  * @throws {@link FederationSourceRetryableException} (client fault)
- *  <p>The federation source failed. This failure might be temporary. Retry the request.</p>
+ *
+ * The federation source failed. This failure might be temporary. Retry the request.
  *
  * @throws {@link GlueEncryptionException} (client fault)
- *  <p>An encryption operation failed.</p>
+ *
+ * An encryption operation failed.
  *
  * @throws {@link InternalServiceException} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The input provided was not valid.</p>
+ *
+ * The input provided was not valid.
  *
  * @throws {@link OperationTimeoutException} (client fault)
- *  <p>The operation timed out.</p>
+ *
+ * The operation timed out.
  *
  * @throws {@link LakeFormationServiceException}
- * <p>Base exception class for all service exceptions from LakeFormation service.</p>
  *
+ * Base exception class for all service exceptions from LakeFormation service.
  *
  * @public
  */

@@ -2529,7 +2529,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -2569,12 +2570,19 @@ export type SageMakerClientResolvedConfigType = __SmithyResolvedConfiguration<__
 /**
  * @public
  *
- *  The resolved configuration interface of SageMakerClient class. This is resolved and normalized from the {@link SageMakerClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SageMakerClient class. This is resolved and normalized from the
+ *  {@link SageMakerClientConfig | constructor configuration interface}.
  */
 export interface SageMakerClientResolvedConfig extends SageMakerClientResolvedConfigType {}
 
 /**
- * <p>Provides APIs for creating and managing SageMaker resources. </p> <p>Other Resources:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html#first-time-user">SageMaker Developer Guide</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/augmented-ai/2019-11-07/APIReference/Welcome.html">Amazon Augmented AI Runtime API Reference</a> </p> </li> </ul>
+ * Provides APIs for creating and managing SageMaker resources.
+ *
+ * Other Resources:
+ *
+ * - [SageMaker Developer Guide](https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html#first-time-user)
+ * - [Amazon Augmented AI Runtime API Reference](https://docs.aws.amazon.com/augmented-ai/2019-11-07/APIReference/Welcome.html)
+ *
  * @public
  */
 export class SageMakerClient extends __Client<
@@ -2584,7 +2592,8 @@ export class SageMakerClient extends __Client<
   SageMakerClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SageMakerClient class. This is resolved and normalized from the {@link SageMakerClientConfig | constructor configuration interface}.
+   * The resolved configuration of SageMakerClient class. This is resolved and normalized from the
+   * {@link SageMakerClientConfig | constructor configuration interface}.
    */
   readonly config: SageMakerClientResolvedConfig;
 

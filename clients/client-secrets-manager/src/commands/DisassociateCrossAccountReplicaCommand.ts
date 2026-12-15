@@ -26,25 +26,26 @@ export interface DisassociateCrossAccountReplicaCommandInput extends Disassociat
 export interface DisassociateCrossAccountReplicaCommandOutput extends DisassociateCrossAccountReplicaResponse, __MetadataBearer {}
 
 /**
- * <p>Removes the link between a primary secret in your account and a cross-account replica
- *             secret, and stops replication to the replica secret. Call this operation on the primary secret.
- *             This action removes the replica association created by <a>AssociateCrossAccountReplica</a>.</p>
- *          <p>Disassociating the replica from the primary does not delete the replica secret or
- *             convert the replica secret to a standalone secret. The replica secret remains in the other
- *             account and its replication status changes to <code>Detached</code>. Secrets Manager no longer sends updates
- *             from the primary secret to the replica secret after disassociation. To convert a detached
- *             replica into a standalone secret, call
- *                 <a>StopReplicationToReplica</a> on the replica secret.</p>
- *          <p>You must disassociate a cross-account replica before you call <a>DeleteSecret</a> for the primary secret. The <a>DeleteSecret</a>
- *             call fails if any replicas are still associated with the primary secret.</p>
- *          <p>Secrets Manager generates a CloudTrail log entry when you call this action. Do not include sensitive information in request parameters because it might be logged. For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html">Logging Secrets Manager events with CloudTrail</a>.</p>
- *          <p>
- *             <b>Required permissions:
- *                 </b>
- *             <code>secretsmanager:DisassociateCrossAccountReplica</code>.
- *             For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions">
- *       IAM policy actions for Secrets Manager</a> and <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html">Authentication
- *       and access control in Secrets Manager</a>. </p>
+ * Removes the link between a primary secret in your account and a cross-account replica secret, and stops replication to the replica
+ * secret. Call this operation on the primary secret. This action removes the replica association created by AssociateCrossAccountReplica.
+ *
+ * Disassociating the replica from the primary does not delete the replica secret or convert the replica secret to a standalone secret.
+ * The replica secret remains in the other account and its replication status changes to `Detached`. Secrets Manager no longer sends
+ * updates from the primary secret to the replica secret after disassociation. To convert a detached replica into a standalone secret,
+ * call StopReplicationToReplica on the replica secret.
+ *
+ * You must disassociate a cross-account replica before you call DeleteSecret for the primary secret. The DeleteSecret call fails if any
+ * replicas are still associated with the primary secret.
+ *
+ * Secrets Manager generates a CloudTrail log entry when you call this action. Do not include sensitive information in request parameters
+ * because it might be logged. For more information, see [Logging Secrets Manager events with
+ * CloudTrail](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieve-ct-entries.html).
+ *
+ * **Required permissions:** `secretsmanager:DisassociateCrossAccountReplica`. For more information, see [IAM policy actions for Secrets
+ * Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/reference_iam-permissions.html#reference_iam-permissions_actions)
+ * and [Authentication and access control in Secrets
+ * Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html).
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,35 +74,32 @@ export interface DisassociateCrossAccountReplicaCommandOutput extends Disassocia
  * @see {@link SecretsManagerClientResolvedConfig | config} for SecretsManagerClient's `config` shape.
  *
  * @throws {@link InternalServiceError} (server fault)
- *  <p>An error occurred on the server side.</p>
+ *
+ * An error occurred on the server side.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>The parameter name or value is invalid.</p>
+ *
+ * The parameter name or value is invalid.
  *
  * @throws {@link InvalidRequestException} (client fault)
- *  <p>A parameter value is not valid for the current state of the
- *       resource.</p>
- *          <p>Possible causes:</p>
- *          <ul>
- *             <li>
- *                <p>The secret is scheduled for deletion.</p>
- *             </li>
- *             <li>
- *                <p>You tried to enable rotation on a secret that doesn't already have a Lambda function
- *           ARN configured and you didn't include such an ARN as a parameter in this call. </p>
- *             </li>
- *             <li>
- *                <p>The secret is managed by another service, and you must use that service to update it.
- *           For more information, see <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/service-linked-secrets.html">Secrets managed by other Amazon Web Services services</a>.</p>
- *             </li>
- *          </ul>
+ *
+ * A parameter value is not valid for the current state of the resource.
+ *
+ * Possible causes:
+ *
+ * - The secret is scheduled for deletion.
+ * - You tried to enable rotation on a secret that doesn't already have a Lambda function ARN configured and you didn't include such an
+ *   ARN as a parameter in this call.
+ * - The secret is managed by another service, and you must use that service to update it. For more information, see [Secrets managed by
+ *   other Amazon Web Services services](https://docs.aws.amazon.com/secretsmanager/latest/userguide/service-linked-secrets.html).
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>Secrets Manager can't find the resource that you asked for.</p>
+ *
+ * Secrets Manager can't find the resource that you asked for.
  *
  * @throws {@link SecretsManagerServiceException}
- * <p>Base exception class for all service exceptions from SecretsManager service.</p>
  *
+ * Base exception class for all service exceptions from SecretsManager service.
  *
  * @example To stop replicating a secret to another account from the primary account
  * ```javascript

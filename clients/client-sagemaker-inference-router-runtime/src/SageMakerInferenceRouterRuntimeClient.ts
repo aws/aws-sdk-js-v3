@@ -234,7 +234,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -254,7 +255,8 @@ export type SageMakerInferenceRouterRuntimeClientConfigType = Partial<__SmithyCo
 /**
  * @public
  *
- *  The configuration interface of SageMakerInferenceRouterRuntimeClient class constructor that set the region, credentials and other options.
+ *  The configuration interface of SageMakerInferenceRouterRuntimeClient class constructor that set the region, credentials and other
+ *  options.
  */
 export interface SageMakerInferenceRouterRuntimeClientConfig extends SageMakerInferenceRouterRuntimeClientConfigType {}
 
@@ -274,12 +276,23 @@ export type SageMakerInferenceRouterRuntimeClientResolvedConfigType = __SmithyRe
 /**
  * @public
  *
- *  The resolved configuration interface of SageMakerInferenceRouterRuntimeClient class. This is resolved and normalized from the {@link SageMakerInferenceRouterRuntimeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SageMakerInferenceRouterRuntimeClient class. This is resolved and normalized from the
+ *  {@link SageMakerInferenceRouterRuntimeClientConfig | constructor configuration interface}.
  */
 export interface SageMakerInferenceRouterRuntimeClientResolvedConfig extends SageMakerInferenceRouterRuntimeClientResolvedConfigType {}
 
 /**
- * <p>Amazon SageMaker Inference Router Runtime is the runtime API for Amazon SageMaker AI inference routers. An inference router sends each request that you make to one of the destinations of a routing target. A destination is a SageMaker AI endpoint or inference component, in your account or in another account, in the router's Amazon Web Services Region or in another Region in the same Amazon Web Services partition. The router chooses a healthy destination with capacity, and prefers destinations in its own Region.</p> <p>Use <code>InvokeInferenceRouter</code> to get an inference in real time. Use <code>InvokeInferenceRouterAsync</code> to submit a request whose input and response are stored in Amazon S3.</p> <p>The inference router runtime endpoint supports HTTP/1.1 only. HTTP/2 isn't supported. If you use the Amazon Web Services SDKs or the Amazon Web Services CLI, you don't need to change anything.</p>
+ * Amazon SageMaker Inference Router Runtime is the runtime API for Amazon SageMaker AI inference routers. An inference router sends each
+ * request that you make to one of the destinations of a routing target. A destination is a SageMaker AI endpoint or inference component,
+ * in your account or in another account, in the router's Amazon Web Services Region or in another Region in the same Amazon Web Services
+ * partition. The router chooses a healthy destination with capacity, and prefers destinations in its own Region.
+ *
+ * Use `InvokeInferenceRouter` to get an inference in real time. Use `InvokeInferenceRouterAsync` to submit a request whose input and
+ * response are stored in Amazon S3.
+ *
+ * The inference router runtime endpoint supports HTTP/1.1 only. HTTP/2 isn't supported. If you use the Amazon Web Services SDKs or the
+ * Amazon Web Services CLI, you don't need to change anything.
+ *
  * @public
  */
 export class SageMakerInferenceRouterRuntimeClient extends __Client<
@@ -289,7 +302,8 @@ export class SageMakerInferenceRouterRuntimeClient extends __Client<
   SageMakerInferenceRouterRuntimeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SageMakerInferenceRouterRuntimeClient class. This is resolved and normalized from the {@link SageMakerInferenceRouterRuntimeClientConfig | constructor configuration interface}.
+   * The resolved configuration of SageMakerInferenceRouterRuntimeClient class. This is resolved and normalized from the
+   * {@link SageMakerInferenceRouterRuntimeClientConfig | constructor configuration interface}.
    */
   readonly config: SageMakerInferenceRouterRuntimeClientResolvedConfig;
 

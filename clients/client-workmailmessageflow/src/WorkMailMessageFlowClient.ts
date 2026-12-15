@@ -235,7 +235,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -281,16 +282,14 @@ export type WorkMailMessageFlowClientResolvedConfigType = __SmithyResolvedConfig
 /**
  * @public
  *
- *  The resolved configuration interface of WorkMailMessageFlowClient class. This is resolved and normalized from the {@link WorkMailMessageFlowClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of WorkMailMessageFlowClient class. This is resolved and normalized from the
+ *  {@link WorkMailMessageFlowClientConfig | constructor configuration interface}.
  */
 export interface WorkMailMessageFlowClientResolvedConfig extends WorkMailMessageFlowClientResolvedConfigType {}
 
 /**
- * <p>The WorkMail Message Flow API provides access to email messages as they are
- *       being
- *       sent and received by
- *       a
- *       WorkMail organization.</p>
+ * The WorkMail Message Flow API provides access to email messages as they are being sent and received by a WorkMail organization.
+ *
  * @public
  */
 export class WorkMailMessageFlowClient extends __Client<
@@ -300,7 +299,8 @@ export class WorkMailMessageFlowClient extends __Client<
   WorkMailMessageFlowClientResolvedConfig
 > {
   /**
-   * The resolved configuration of WorkMailMessageFlowClient class. This is resolved and normalized from the {@link WorkMailMessageFlowClientConfig | constructor configuration interface}.
+   * The resolved configuration of WorkMailMessageFlowClient class. This is resolved and normalized from the
+   * {@link WorkMailMessageFlowClientConfig | constructor configuration interface}.
    */
   readonly config: WorkMailMessageFlowClientResolvedConfig;
 

@@ -26,11 +26,15 @@ export interface AcknowledgeDeadLetterQueueRecordsCommandInput extends Acknowled
 export interface AcknowledgeDeadLetterQueueRecordsCommandOutput extends AcknowledgeDeadLetterQueueRecordsOutput, __MetadataBearer {}
 
 /**
- * <p>Acknowledges up to 10 dead-letter records in the specified queue, so the
- *             queue doesn't return them again. The result for each entry is reported individually
- *             in the response.</p>
- *          <p>Acknowledging a record does not affect the record in the data stream. That record remains available to stream consumers and to other queues on the same stream for the rest of its retention period.</p>
- *          <p>Because the request can result in a combination of successful and unsuccessful entries, check the <code>Failed</code> list even when the call returns an HTTP status code of <code>200</code>.</p>
+ * Acknowledges up to 10 dead-letter records in the specified queue, so the queue doesn't return them again. The result for each entry is
+ * reported individually in the response.
+ *
+ * Acknowledging a record does not affect the record in the data stream. That record remains available to stream consumers and to other
+ * queues on the same stream for the rest of its retention period.
+ *
+ * Because the request can result in a combination of successful and unsuccessful entries, check the `Failed` list even when the call
+ * returns an HTTP status code of `200`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,28 +77,29 @@ export interface AcknowledgeDeadLetterQueueRecordsCommandOutput extends Acknowle
  * @see {@link KinesisClientResolvedConfig | config} for KinesisClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Specifies that you do not have the permissions required to perform this
- *             operation.</p>
+ *
+ * Specifies that you do not have the permissions required to perform this operation.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>The processing of the request failed because of an unknown error, exception, or
- *             failure.</p>
+ *
+ * The processing of the request failed because of an unknown error, exception, or failure.
  *
  * @throws {@link InvalidArgumentException} (client fault)
- *  <p>A specified parameter exceeds its restrictions, is not supported, or can't be used.
- *             For more information, see the returned message.</p>
+ *
+ * A specified parameter exceeds its restrictions, is not supported, or can't be used. For more information, see the returned message.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource could not be found. The stream might not be specified
- *             correctly.</p>
+ *
+ * The requested resource could not be found. The stream might not be specified correctly.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the request rate is too high. Reduce the frequency of
- *             your requests, and retry them with exponential backoff.</p>
+ *
+ * The request was denied because the request rate is too high. Reduce the frequency of your requests, and retry them with exponential
+ * backoff.
  *
  * @throws {@link KinesisServiceException}
- * <p>Base exception class for all service exceptions from Kinesis service.</p>
  *
+ * Base exception class for all service exceptions from Kinesis service.
  *
  * @public
  */

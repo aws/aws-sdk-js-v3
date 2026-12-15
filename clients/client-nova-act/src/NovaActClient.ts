@@ -291,7 +291,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -331,12 +332,15 @@ export type NovaActClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of NovaActClient class. This is resolved and normalized from the {@link NovaActClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of NovaActClient class. This is resolved and normalized from the
+ *  {@link NovaActClientConfig | constructor configuration interface}.
  */
 export interface NovaActClientResolvedConfig extends NovaActClientResolvedConfigType {}
 
 /**
- * <p>The Nova Act service provides a REST API for managing AI-powered workflow automation. It enables users to create workflow definitions, execute workflow runs, manage sessions, and orchestrate acts (individual AI tasks) with tool integrations.</p>
+ * The Nova Act service provides a REST API for managing AI-powered workflow automation. It enables users to create workflow definitions,
+ * execute workflow runs, manage sessions, and orchestrate acts (individual AI tasks) with tool integrations.
+ *
  * @public
  */
 export class NovaActClient extends __Client<
@@ -346,7 +350,8 @@ export class NovaActClient extends __Client<
   NovaActClientResolvedConfig
 > {
   /**
-   * The resolved configuration of NovaActClient class. This is resolved and normalized from the {@link NovaActClientConfig | constructor configuration interface}.
+   * The resolved configuration of NovaActClient class. This is resolved and normalized from the
+   * {@link NovaActClientConfig | constructor configuration interface}.
    */
   readonly config: NovaActClientResolvedConfig;
 

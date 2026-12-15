@@ -26,7 +26,12 @@ export interface DescribeDBClusterGroupAutomatedBackupMembersCommandInput extend
 export interface DescribeDBClusterGroupAutomatedBackupMembersCommandOutput extends DescribeDBClusterGroupAutomatedBackupMembersResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the DB clusters that were members of a DB cluster group at a specified point in time, from the automated backups of the DB cluster group, and the time interval during which each DB cluster was a member. Use this operation to find the DB clusters that you can restore to that point in time.</p> <p>You must specify <code>RestoreToTime</code>, and either <code>DBClusterGroupIdentifier</code> or <code>DBClusterGroupResourceId</code>.</p>
+ * Returns the DB clusters that were members of a DB cluster group at a specified point in time, from the automated backups of the DB
+ * cluster group, and the time interval during which each DB cluster was a member. Use this operation to find the DB clusters that you can
+ * restore to that point in time.
+ *
+ * You must specify `RestoreToTime`, and either `DBClusterGroupIdentifier` or `DBClusterGroupResourceId`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,11 +77,13 @@ export interface DescribeDBClusterGroupAutomatedBackupMembersCommandOutput exten
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupAutomatedBackupNotFoundFault} (client fault)
- *  <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+ *
+ * The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is
+ * correct.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To list the member DB clusters of a DB cluster group at a point in time
  * ```javascript

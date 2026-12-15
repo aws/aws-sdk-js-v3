@@ -23,7 +23,11 @@ export interface CreateCertificateAuthorityAssociationCommandInput extends Creat
 export interface CreateCertificateAuthorityAssociationCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already associated with the private CA succeeds.</p>
+ * Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated
+ * Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and
+ * the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already
+ * associated with the private CA succeeds.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -49,23 +53,28 @@ export interface CreateCertificateAuthorityAssociationCommandOutput extends __Me
  * @see {@link ACMPCAClientResolvedConfig | config} for ACMPCAClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request was rejected because it conflicts with the current state of the specified resource.</p>
+ *
+ * The request was rejected because it conflicts with the current state of the specified resource.
  *
  * @throws {@link InvalidArgsException} (client fault)
- *  <p>One or more of the specified arguments was not valid.</p>
+ *
+ * One or more of the specified arguments was not valid.
  *
  * @throws {@link InvalidArnException} (client fault)
- *  <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+ *
+ * The requested Amazon Resource Name (ARN) does not refer to an existing resource.
  *
  * @throws {@link InvalidStateException} (client fault)
- *  <p>The state of the private CA does not allow this action to occur.</p>
+ *
+ * The state of the private CA does not allow this action to occur.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
+ *
+ * A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.
  *
  * @throws {@link ACMPCAServiceException}
- * <p>Base exception class for all service exceptions from ACMPCA service.</p>
  *
+ * Base exception class for all service exceptions from ACMPCA service.
  *
  * @public
  */

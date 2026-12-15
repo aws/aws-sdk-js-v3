@@ -23,7 +23,8 @@ export interface GetAgentPreferencesCommandInput extends GetAgentPreferencesRequ
 export interface GetAgentPreferencesCommandOutput extends GetAgentPreferencesResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the caller's complete set of Well-Architected Agent preferences with their current states.</p>
+ * Returns the caller's complete set of Well-Architected Agent preferences with their current states.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,20 +55,24 @@ export interface GetAgentPreferencesCommandOutput extends GetAgentPreferencesRes
  * @see {@link WellArchitectedClientResolvedConfig | config} for WellArchitectedClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>User does not have sufficient access to perform this action.</p>
+ *
+ * User does not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>There is a problem with the Well-Architected Tool API service.</p>
+ *
+ * There is a problem with the Well-Architected Tool API service.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Request was denied due to request throttling.</p>
+ *
+ * Request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The user input is not valid.</p>
+ *
+ * The user input is not valid.
  *
  * @throws {@link WellArchitectedServiceException}
- * <p>Base exception class for all service exceptions from WellArchitected service.</p>
  *
+ * Base exception class for all service exceptions from WellArchitected service.
  *
  * @public
  */

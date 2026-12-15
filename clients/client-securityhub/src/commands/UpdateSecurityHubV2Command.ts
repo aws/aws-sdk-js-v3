@@ -23,10 +23,21 @@ export interface UpdateSecurityHubV2CommandInput extends UpdateSecurityHubV2Requ
 export interface UpdateSecurityHubV2CommandOutput extends UpdateSecurityHubV2Response, __MetadataBearer {}
 
 /**
- * <p>Changes the Security Hub plan for your account in the current Amazon Web Services Region. To change the plan, you must first enable Security Hub by calling <code>EnableSecurityHubV2</code>.</p>
- *          <p>The operation is idempotent: if the account already uses the plan that you specify, no change is made. If another request changes the plan at the same time, the request fails with a <code>ConflictException</code>, and you can retry it. After a successful request, <code>DescribeSecurityHubV2</code> can take a short time to return the new plan.</p>
- *          <p>If an organization policy sets a plan for your account in the current Amazon Web Services Region, you must specify that same plan. To use a different plan, update the organization policy.</p>
- *          <p>Some opt-in features, such as <code>NETWORK_SCANNING</code>, are available only with the <code>SECURITYHUB_ESSENTIALS</code> plan. When you change the plan to <code>SECURITYHUB</code>, Security Hub disables these features first, which requires permission to call the <code>DisableSecurityHubFeatureV2</code> operation; if a feature can't be disabled, for example because an organization policy manages it, the request fails with a <code>ConflictException</code> and the plan doesn't change.</p>
+ * Changes the Security Hub plan for your account in the current Amazon Web Services Region. To change the plan, you must first enable
+ * Security Hub by calling `EnableSecurityHubV2`.
+ *
+ * The operation is idempotent: if the account already uses the plan that you specify, no change is made. If another request changes the
+ * plan at the same time, the request fails with a `ConflictException`, and you can retry it. After a successful request,
+ * `DescribeSecurityHubV2` can take a short time to return the new plan.
+ *
+ * If an organization policy sets a plan for your account in the current Amazon Web Services Region, you must specify that same plan. To
+ * use a different plan, update the organization policy.
+ *
+ * Some opt-in features, such as `NETWORK_SCANNING`, are available only with the `SECURITYHUB_ESSENTIALS` plan. When you change the plan
+ * to `SECURITYHUB`, Security Hub disables these features first, which requires permission to call the `DisableSecurityHubFeatureV2`
+ * operation; if a feature can't be disabled, for example because an organization policy manages it, the request fails with a
+ * `ConflictException` and the plan doesn't change.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -53,30 +64,32 @@ export interface UpdateSecurityHubV2CommandOutput extends UpdateSecurityHubV2Res
  * @see {@link SecurityHubClientResolvedConfig | config} for SecurityHubClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform the action specified in the request.</p>
+ *
+ * You don't have permission to perform the action specified in the request.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request causes conflict with the current state of the service resource.</p>
+ *
+ * The request causes conflict with the current state of the service resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>
- *          The request has failed due to an internal failure of the service.
- *       </p>
+ *
+ * The request has failed due to an internal failure of the service.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The request was rejected because we can't find the specified resource.</p>
+ *
+ * The request was rejected because we can't find the specified resource.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>
- *          The limit on the number of requests per second was exceeded.
- *       </p>
+ *
+ * The limit on the number of requests per second was exceeded.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request has failed validation because it's missing required fields or has invalid inputs.</p>
+ *
+ * The request has failed validation because it's missing required fields or has invalid inputs.
  *
  * @throws {@link SecurityHubServiceException}
- * <p>Base exception class for all service exceptions from SecurityHub service.</p>
  *
+ * Base exception class for all service exceptions from SecurityHub service.
  *
  * @public
  */

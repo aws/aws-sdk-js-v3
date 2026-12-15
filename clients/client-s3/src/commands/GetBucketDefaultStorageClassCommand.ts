@@ -23,34 +23,22 @@ export interface GetBucketDefaultStorageClassCommandInput extends GetBucketDefau
 export interface GetBucketDefaultStorageClassCommandOutput extends GetBucketDefaultStorageClassOutput, __MetadataBearer {}
 
 /**
- * <note>
- *             <p>This operation is not supported for directory buckets.</p>
- *          </note>
- *          <p>Returns the default storage class of the general purpose bucket. Amazon S3 uses the default storage class for new objects that you write to the bucket without the <code>x-amz-storage-class</code> request header. If you haven't set a default storage class for the bucket, Amazon S3 returns <code>STANDARD</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>.</p>
- *          <p>To use this operation, you must have the <code>s3:GetBucketDefaultStorageClass</code> permission.</p>
- *          <p>The following operations are related to <code>GetBucketDefaultStorageClass</code>:</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html">PutBucketDefaultStorageClass</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html">PutObject</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html">CopyObject</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html">CreateMultipartUpload</a>
- *                </p>
- *             </li>
- *          </ul>
+ * > **Note:** This operation is not supported for directory buckets.
+ *
+ * Returns the default storage class of the general purpose bucket. Amazon S3 uses the default storage class for new objects that you
+ * write to the bucket without the `x-amz-storage-class` request header. If you haven't set a default storage class for the bucket, Amazon
+ * S3 returns `STANDARD`. For more information, see [Setting the default storage class for a
+ * bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html) in the *Amazon S3 User Guide*.
+ *
+ * To use this operation, you must have the `s3:GetBucketDefaultStorageClass` permission.
+ *
+ * The following operations are related to `GetBucketDefaultStorageClass`:
+ *
+ * - [PutBucketDefaultStorageClass](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html)
+ * - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
+ * - [CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html)
+ * - [CreateMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html)
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -80,8 +68,8 @@ export interface GetBucketDefaultStorageClassCommandOutput extends GetBucketDefa
  * @see {@link S3ClientResolvedConfig | config} for S3Client's `config` shape.
  *
  * @throws {@link S3ServiceException}
- * <p>Base exception class for all service exceptions from S3 service.</p>
  *
+ * Base exception class for all service exceptions from S3 service.
  *
  * @public
  */

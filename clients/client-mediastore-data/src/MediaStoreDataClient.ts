@@ -238,7 +238,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -284,14 +285,15 @@ export type MediaStoreDataClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of MediaStoreDataClient class. This is resolved and normalized from the {@link MediaStoreDataClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MediaStoreDataClient class. This is resolved and normalized from the
+ *  {@link MediaStoreDataClientConfig | constructor configuration interface}.
  */
 export interface MediaStoreDataClientResolvedConfig extends MediaStoreDataClientResolvedConfigType {}
 
 /**
- * <p>An AWS Elemental MediaStore asset is an object, similar to an object in the Amazon S3
- *          service. Objects are the fundamental entities that are stored in AWS Elemental
- *          MediaStore.</p>
+ * An AWS Elemental MediaStore asset is an object, similar to an object in the Amazon S3 service. Objects are the fundamental entities
+ * that are stored in AWS Elemental MediaStore.
+ *
  * @public
  */
 export class MediaStoreDataClient extends __Client<
@@ -301,7 +303,8 @@ export class MediaStoreDataClient extends __Client<
   MediaStoreDataClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MediaStoreDataClient class. This is resolved and normalized from the {@link MediaStoreDataClientConfig | constructor configuration interface}.
+   * The resolved configuration of MediaStoreDataClient class. This is resolved and normalized from the
+   * {@link MediaStoreDataClientConfig | constructor configuration interface}.
    */
   readonly config: MediaStoreDataClientResolvedConfig;
 

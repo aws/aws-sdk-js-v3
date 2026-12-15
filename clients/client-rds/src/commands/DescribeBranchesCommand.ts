@@ -23,7 +23,12 @@ export interface DescribeBranchesCommandInput extends DescribeBranchesMessage {}
 export interface DescribeBranchesCommandOutput extends DescribeBranchesResponse, __MetadataBearer {}
 
 /**
- * <p>Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services Region.</p> <p>Results are paginated. If more results are available, the response includes a <code>Marker</code>. To get the next page, call <code>DescribeBranches</code> again with that <code>Marker</code>.</p>
+ * Describes branches. You can describe one branch, the branches of a DB cluster, or all of your branches in the Amazon Web Services
+ * Region.
+ *
+ * Results are paginated. If more results are available, the response includes a `Marker`. To get the next page, call `DescribeBranches`
+ * again with that `Marker`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -99,14 +104,16 @@ export interface DescribeBranchesCommandOutput extends DescribeBranchesResponse,
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link BranchNotFoundFault} (client fault)
- *  <p>The specified branch doesn't exist.</p>
+ *
+ * The specified branch doesn't exist.
  *
  * @throws {@link DBClusterNotFoundFault} (client fault)
- *  <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+ *
+ * `DBClusterIdentifier` doesn't refer to an existing DB cluster.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example Example&ndash;To describe a branch of a DB cluster
  * ```javascript

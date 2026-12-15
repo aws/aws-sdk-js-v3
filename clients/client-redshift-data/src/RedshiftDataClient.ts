@@ -270,7 +270,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -310,12 +311,18 @@ export type RedshiftDataClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of RedshiftDataClient class. This is resolved and normalized from the {@link RedshiftDataClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of RedshiftDataClient class. This is resolved and normalized from the
+ *  {@link RedshiftDataClientConfig | constructor configuration interface}.
  */
 export interface RedshiftDataClientResolvedConfig extends RedshiftDataClientResolvedConfigType {}
 
 /**
- * <p>You can use the Amazon Redshift Data API to run queries on Amazon Redshift tables. You can run SQL statements, which are committed if the statement succeeds. </p> <p>For more information about the Amazon Redshift Data API and CLI usage examples, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>. </p>
+ * You can use the Amazon Redshift Data API to run queries on Amazon Redshift tables. You can run SQL statements, which are committed if
+ * the statement succeeds.
+ *
+ * For more information about the Amazon Redshift Data API and CLI usage examples, see [Using the Amazon Redshift Data
+ * API](https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html) in the *Amazon Redshift Management Guide*.
+ *
  * @public
  */
 export class RedshiftDataClient extends __Client<
@@ -325,7 +332,8 @@ export class RedshiftDataClient extends __Client<
   RedshiftDataClientResolvedConfig
 > {
   /**
-   * The resolved configuration of RedshiftDataClient class. This is resolved and normalized from the {@link RedshiftDataClientConfig | constructor configuration interface}.
+   * The resolved configuration of RedshiftDataClient class. This is resolved and normalized from the
+   * {@link RedshiftDataClientConfig | constructor configuration interface}.
    */
   readonly config: RedshiftDataClientResolvedConfig;
 

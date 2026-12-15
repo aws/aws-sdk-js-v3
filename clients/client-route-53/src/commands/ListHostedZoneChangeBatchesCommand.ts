@@ -23,10 +23,20 @@ export interface ListHostedZoneChangeBatchesCommandInput extends ListHostedZoneC
 export interface ListHostedZoneChangeBatchesCommandOutput extends ListHostedZoneChangeBatchesResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the change batches in an Amazon Route 53 hosted zone. For each change batch, the response contains its change ID, the operation that submitted it, and when and by whom it was submitted. It also contains the request ID, the comment if there is one, and the number of changes. Use this list to review who changed the hosted zone and when.</p>
- *          <p>Each change batch records one <code>ChangeResourceRecordSets</code> or <code>CreateHostedZone</code> request. A <code>CreateHostedZone</code> change batch has a <code>ChangeCount</code> of 0.</p>
- *          <p>You can read a change batch for 365 days after it was submitted, but not from before the <code>RetentionStartsAt</code> time that <code>GetHostedZone</code> returns in <code>Features/ChangeHistory</code>. If Change History isn't turned on for the hosted zone, Route 53 returns a <code>FeatureNotEnabled</code> error.</p>
- *          <p>Results are paginated. To get the next page, use the <code>NextToken</code> value from the response. To get the changes in a change batch, use <code>GetHostedZoneChangeBatch</code>.</p>
+ * Lists the change batches in an Amazon Route 53 hosted zone. For each change batch, the response contains its change ID, the operation
+ * that submitted it, and when and by whom it was submitted. It also contains the request ID, the comment if there is one, and the number
+ * of changes. Use this list to review who changed the hosted zone and when.
+ *
+ * Each change batch records one `ChangeResourceRecordSets` or `CreateHostedZone` request. A `CreateHostedZone` change batch has a
+ * `ChangeCount` of 0.
+ *
+ * You can read a change batch for 365 days after it was submitted, but not from before the `RetentionStartsAt` time that `GetHostedZone`
+ * returns in `Features/ChangeHistory`. If Change History isn't turned on for the hosted zone, Route 53 returns a `FeatureNotEnabled`
+ * error.
+ *
+ * Results are paginated. To get the next page, use the `NextToken` value from the response. To get the changes in a change batch, use
+ * `GetHostedZoneChangeBatch`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -70,21 +80,25 @@ export interface ListHostedZoneChangeBatchesCommandOutput extends ListHostedZone
  * @see {@link Route53ClientResolvedConfig | config} for Route53Client's `config` shape.
  *
  * @throws {@link FeatureNotEnabled} (client fault)
- *  <p>This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.</p>
+ *
+ * This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted
+ * zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The input is not valid.</p>
+ *
+ * The input is not valid.
  *
  * @throws {@link InvalidPaginationToken} (client fault)
- *  <p>The value that you specified to get the second or subsequent page of results is
- * 			invalid.</p>
+ *
+ * The value that you specified to get the second or subsequent page of results is invalid.
  *
  * @throws {@link NoSuchHostedZone} (client fault)
- *  <p>No hosted zone exists with the ID that you specified.</p>
+ *
+ * No hosted zone exists with the ID that you specified.
  *
  * @throws {@link Route53ServiceException}
- * <p>Base exception class for all service exceptions from Route53 service.</p>
  *
+ * Base exception class for all service exceptions from Route53 service.
  *
  * @public
  */

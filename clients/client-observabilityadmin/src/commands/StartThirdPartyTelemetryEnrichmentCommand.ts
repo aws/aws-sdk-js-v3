@@ -26,7 +26,15 @@ export interface StartThirdPartyTelemetryEnrichmentCommandInput extends StartThi
 export interface StartThirdPartyTelemetryEnrichmentCommandOutput extends StartThirdPartyTelemetryEnrichmentOutput, __MetadataBearer {}
 
 /**
- * <p>Starts a third-party telemetry enrichment. An enrichment adds resource metadata, such as tags, from a third-party telemetry source to the telemetry that CloudWatch receives from the resources of that source.</p> <p>You specify an Amazon Web Services Config connector for your third-party environment, such as a Microsoft Azure tenant. You can use each connector for only one enrichment.</p> <p>To use this operation, you must have the <code>config:PutThirdPartyServiceLinkedConfigurationRecorder</code> permission. If the Amazon Web Services Config service-linked role does not exist in your account, you must also have the <code>iam:CreateServiceLinkedRole</code> permission.</p>
+ * Starts a third-party telemetry enrichment. An enrichment adds resource metadata, such as tags, from a third-party telemetry source to
+ * the telemetry that CloudWatch receives from the resources of that source.
+ *
+ * You specify an Amazon Web Services Config connector for your third-party environment, such as a Microsoft Azure tenant. You can use
+ * each connector for only one enrichment.
+ *
+ * To use this operation, you must have the `config:PutThirdPartyServiceLinkedConfigurationRecorder` permission. If the Amazon Web
+ * Services Config service-linked role does not exist in your account, you must also have the `iam:CreateServiceLinkedRole` permission.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,26 +81,34 @@ export interface StartThirdPartyTelemetryEnrichmentCommandOutput extends StartTh
  * @see {@link ObservabilityAdminClientResolvedConfig | config} for ObservabilityAdminClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p> Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html">Access management for Amazon Web Services resources</a> in the IAM user guide. </p>
+ *
+ * Indicates you don't have permissions to perform the requested operation. The user or role that is making the request must have at least
+ * one IAM permissions policy attached that grants the required permissions. For more information, see [Access management for Amazon Web
+ * Services resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/access.html) in the IAM user guide.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p> The requested operation conflicts with the current state of the specified resource or with another request. </p>
+ *
+ * The requested operation conflicts with the current state of the specified resource or with another request.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p> Indicates the request has failed to process because of an unknown server error, exception, or failure. </p>
+ *
+ * Indicates the request has failed to process because of an unknown server error, exception, or failure.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p> The requested operation would exceed the allowed quota for the specified resource type. </p>
+ *
+ * The requested operation would exceed the allowed quota for the specified resource type.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p> The request throughput limit was exceeded. </p>
+ *
+ * The request throughput limit was exceeded.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p> Indicates input validation failed. Check your request parameters and retry the request. </p>
+ *
+ * Indicates input validation failed. Check your request parameters and retry the request.
  *
  * @throws {@link ObservabilityAdminServiceException}
- * <p>Base exception class for all service exceptions from ObservabilityAdmin service.</p>
  *
+ * Base exception class for all service exceptions from ObservabilityAdmin service.
  *
  * @public
  */

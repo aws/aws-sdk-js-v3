@@ -259,7 +259,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -285,7 +286,8 @@ export type SageMakerTrainingSessionRuntimeClientConfigType = Partial<__SmithyCo
 /**
  * @public
  *
- *  The configuration interface of SageMakerTrainingSessionRuntimeClient class constructor that set the region, credentials and other options.
+ *  The configuration interface of SageMakerTrainingSessionRuntimeClient class constructor that set the region, credentials and other
+ *  options.
  */
 export interface SageMakerTrainingSessionRuntimeClientConfig extends SageMakerTrainingSessionRuntimeClientConfigType {}
 
@@ -305,12 +307,16 @@ export type SageMakerTrainingSessionRuntimeClientResolvedConfigType = __SmithyRe
 /**
  * @public
  *
- *  The resolved configuration interface of SageMakerTrainingSessionRuntimeClient class. This is resolved and normalized from the {@link SageMakerTrainingSessionRuntimeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SageMakerTrainingSessionRuntimeClient class. This is resolved and normalized from the
+ *  {@link SageMakerTrainingSessionRuntimeClientConfig | constructor configuration interface}.
  */
 export interface SageMakerTrainingSessionRuntimeClientResolvedConfig extends SageMakerTrainingSessionRuntimeClientResolvedConfigType {}
 
 /**
- * <p>Amazon SageMaker Training Session Runtime provides APIs for executing training operations and sampling operations against a running training session. Use these APIs to submit asynchronous training steps (such as forward-backward passes, optimizer steps, and checkpoint saves) and to generate text samples from the model being trained.</p>
+ * Amazon SageMaker Training Session Runtime provides APIs for executing training operations and sampling operations against a running
+ * training session. Use these APIs to submit asynchronous training steps (such as forward-backward passes, optimizer steps, and
+ * checkpoint saves) and to generate text samples from the model being trained.
+ *
  * @public
  */
 export class SageMakerTrainingSessionRuntimeClient extends __Client<
@@ -320,7 +326,8 @@ export class SageMakerTrainingSessionRuntimeClient extends __Client<
   SageMakerTrainingSessionRuntimeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SageMakerTrainingSessionRuntimeClient class. This is resolved and normalized from the {@link SageMakerTrainingSessionRuntimeClientConfig | constructor configuration interface}.
+   * The resolved configuration of SageMakerTrainingSessionRuntimeClient class. This is resolved and normalized from the
+   * {@link SageMakerTrainingSessionRuntimeClientConfig | constructor configuration interface}.
    */
   readonly config: SageMakerTrainingSessionRuntimeClientResolvedConfig;
 

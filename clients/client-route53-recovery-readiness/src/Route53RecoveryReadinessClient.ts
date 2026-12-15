@@ -381,7 +381,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -421,12 +422,14 @@ export type Route53RecoveryReadinessClientResolvedConfigType = __SmithyResolvedC
 /**
  * @public
  *
- *  The resolved configuration interface of Route53RecoveryReadinessClient class. This is resolved and normalized from the {@link Route53RecoveryReadinessClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of Route53RecoveryReadinessClient class. This is resolved and normalized from the
+ *  {@link Route53RecoveryReadinessClientConfig | constructor configuration interface}.
  */
 export interface Route53RecoveryReadinessClientResolvedConfig extends Route53RecoveryReadinessClientResolvedConfigType {}
 
 /**
- * <p>Recovery readiness</p>
+ * Recovery readiness
+ *
  * @public
  */
 export class Route53RecoveryReadinessClient extends __Client<
@@ -436,7 +439,8 @@ export class Route53RecoveryReadinessClient extends __Client<
   Route53RecoveryReadinessClientResolvedConfig
 > {
   /**
-   * The resolved configuration of Route53RecoveryReadinessClient class. This is resolved and normalized from the {@link Route53RecoveryReadinessClientConfig | constructor configuration interface}.
+   * The resolved configuration of Route53RecoveryReadinessClient class. This is resolved and normalized from the
+   * {@link Route53RecoveryReadinessClientConfig | constructor configuration interface}.
    */
   readonly config: Route53RecoveryReadinessClientResolvedConfig;
 

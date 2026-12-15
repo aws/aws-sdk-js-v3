@@ -23,22 +23,20 @@ export interface ReceiveDeadLetterQueueRecordsCommandInput extends ReceiveDeadLe
 export interface ReceiveDeadLetterQueueRecordsCommandOutput extends ReceiveDeadLetterQueueRecordsOutput, __MetadataBearer {}
 
 /**
- * <p>Receives up to 10 dead-letter records from the specified queue. Each queue has built-in
- *             dead-letter handling: when a record has been received <code>MaxReceiveCount</code> times
- *             without being acknowledged, it becomes a dead-letter record, which usually means your queue
- *             consumer could not process it. The dead-letter record stays in the same queue, and
- *             <a>ReceiveQueueRecords</a> no longer returns it.</p>
- *          <p>Dead-letter records carry the same data and partition key as when
- *             they were first delivered, and are returned with a receipt handle. Use the receipt
- *             handle to acknowledge the record with
- *             <a>AcknowledgeDeadLetterQueueRecords</a>, which discards it, to change its
- *             visibility with <a>UpdateDeadLetterQueueRecordsVisibility</a>, or to restore
- *             it with <a>RestoreDeadLetterQueueRecords</a>, which returns it to the normal
- *             receive path so that <a>ReceiveQueueRecords</a> can return it again.</p>
- *          <p>Use this operation to inspect the records your queue consumer could not process, so you
- *             can correct the cause and then either acknowledge or restore them.</p>
- *          <p>A queue delivers dead-letter records while it is in the <code>ACTIVE</code>
- *             state.</p>
+ * Receives up to 10 dead-letter records from the specified queue. Each queue has built-in dead-letter handling: when a record has been
+ * received `MaxReceiveCount` times without being acknowledged, it becomes a dead-letter record, which usually means your queue consumer
+ * could not process it. The dead-letter record stays in the same queue, and ReceiveQueueRecords no longer returns it.
+ *
+ * Dead-letter records carry the same data and partition key as when they were first delivered, and are returned with a receipt handle.
+ * Use the receipt handle to acknowledge the record with AcknowledgeDeadLetterQueueRecords, which discards it, to change its visibility
+ * with UpdateDeadLetterQueueRecordsVisibility, or to restore it with RestoreDeadLetterQueueRecords, which returns it to the normal
+ * receive path so that ReceiveQueueRecords can return it again.
+ *
+ * Use this operation to inspect the records your queue consumer could not process, so you can correct the cause and then either
+ * acknowledge or restore them.
+ *
+ * A queue delivers dead-letter records while it is in the `ACTIVE` state.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -78,55 +76,57 @@ export interface ReceiveDeadLetterQueueRecordsCommandOutput extends ReceiveDeadL
  * @see {@link KinesisClientResolvedConfig | config} for KinesisClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Specifies that you do not have the permissions required to perform this
- *             operation.</p>
+ *
+ * Specifies that you do not have the permissions required to perform this operation.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>The processing of the request failed because of an unknown error, exception, or
- *             failure.</p>
+ *
+ * The processing of the request failed because of an unknown error, exception, or failure.
  *
  * @throws {@link InvalidArgumentException} (client fault)
- *  <p>A specified parameter exceeds its restrictions, is not supported, or can't be used.
- *             For more information, see the returned message.</p>
+ *
+ * A specified parameter exceeds its restrictions, is not supported, or can't be used. For more information, see the returned message.
  *
  * @throws {@link KMSAccessDeniedException} (client fault)
- *  <p>The ciphertext references a key that doesn't exist or that you don't have access
- *             to.</p>
+ *
+ * The ciphertext references a key that doesn't exist or that you don't have access to.
  *
  * @throws {@link KMSDisabledException} (client fault)
- *  <p>The request was rejected because the specified KMS key isn't
- *             enabled.</p>
+ *
+ * The request was rejected because the specified KMS key isn't enabled.
  *
  * @throws {@link KMSInvalidStateException} (client fault)
- *  <p>The request was rejected because the state of the specified resource isn't valid for
- *             this request. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html">How Key State Affects Use of a
- *                 Customer Master Key</a> in the <i>Amazon Web Services Key Management
- *                 Service Developer Guide</i>.</p>
+ *
+ * The request was rejected because the state of the specified resource isn't valid for this request. For more information, see [How Key
+ * State Affects Use of a Customer Master Key](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html) in the *Amazon Web
+ * Services Key Management Service Developer Guide*.
  *
  * @throws {@link KMSNotFoundException} (client fault)
- *  <p>The request was rejected because the specified entity or resource can't be
- *             found.</p>
+ *
+ * The request was rejected because the specified entity or resource can't be found.
  *
  * @throws {@link KMSOptInRequired} (client fault)
- *  <p>The Amazon Web Services access key ID needs a subscription for the service.</p>
+ *
+ * The Amazon Web Services access key ID needs a subscription for the service.
  *
  * @throws {@link KMSThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. For more information about
- *             throttling, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/limits.html#requests-per-second">Limits</a> in
- *             the <i>Amazon Web Services Key Management Service Developer
- *             Guide</i>.</p>
+ *
+ * The request was denied due to request throttling. For more information about throttling, see
+ * [Limits](https://docs.aws.amazon.com/kms/latest/developerguide/limits.html#requests-per-second) in the *Amazon Web Services Key
+ * Management Service Developer Guide*.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource could not be found. The stream might not be specified
- *             correctly.</p>
+ *
+ * The requested resource could not be found. The stream might not be specified correctly.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the request rate is too high. Reduce the frequency of
- *             your requests, and retry them with exponential backoff.</p>
+ *
+ * The request was denied because the request rate is too high. Reduce the frequency of your requests, and retry them with exponential
+ * backoff.
  *
  * @throws {@link KinesisServiceException}
- * <p>Base exception class for all service exceptions from Kinesis service.</p>
  *
+ * Base exception class for all service exceptions from Kinesis service.
  *
  * @public
  */

@@ -320,7 +320,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -364,7 +365,8 @@ export type JSONRPC10ClientResolvedConfigType = __SmithyResolvedConfiguration<__
 /**
  * @public
  *
- *  The resolved configuration interface of JSONRPC10Client class. This is resolved and normalized from the {@link JSONRPC10ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of JSONRPC10Client class. This is resolved and normalized from the
+ *  {@link JSONRPC10ClientConfig | constructor configuration interface}.
  */
 export interface JSONRPC10ClientResolvedConfig extends JSONRPC10ClientResolvedConfigType {}
 
@@ -378,7 +380,8 @@ export class JSONRPC10Client extends __Client<
   JSONRPC10ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of JSONRPC10Client class. This is resolved and normalized from the {@link JSONRPC10ClientConfig | constructor configuration interface}.
+   * The resolved configuration of JSONRPC10Client class. This is resolved and normalized from the
+   * {@link JSONRPC10ClientConfig | constructor configuration interface}.
    */
   readonly config: JSONRPC10ClientResolvedConfig;
 

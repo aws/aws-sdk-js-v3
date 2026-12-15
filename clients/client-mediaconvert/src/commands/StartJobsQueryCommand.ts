@@ -23,7 +23,8 @@ export interface StartJobsQueryCommandInput extends StartJobsQueryRequest {}
 export interface StartJobsQueryCommandOutput extends StartJobsQueryResponse, __MetadataBearer {}
 
 /**
- * Start an asynchronous jobs query using the provided filters. To receive the list of jobs that match your query, call the GetJobsQueryResults API using the query ID returned by this API.
+ * Start an asynchronous jobs query using the provided filters. To receive the list of jobs that match your query, call the
+ * GetJobsQueryResults API using the query ID returned by this API.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -81,8 +82,8 @@ export interface StartJobsQueryCommandOutput extends StartJobsQueryResponse, __M
  *  Too many requests have been sent in too short of a time. The service limits the rate at which it will accept requests.
  *
  * @throws {@link MediaConvertServiceException}
- * <p>Base exception class for all service exceptions from MediaConvert service.</p>
  *
+ * Base exception class for all service exceptions from MediaConvert service.
  *
  * @public
  */

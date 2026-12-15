@@ -279,7 +279,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -319,12 +320,17 @@ export type MarketplaceDiscoveryClientResolvedConfigType = __SmithyResolvedConfi
 /**
  * @public
  *
- *  The resolved configuration interface of MarketplaceDiscoveryClient class. This is resolved and normalized from the {@link MarketplaceDiscoveryClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MarketplaceDiscoveryClient class. This is resolved and normalized from the
+ *  {@link MarketplaceDiscoveryClientConfig | constructor configuration interface}.
  */
 export interface MarketplaceDiscoveryClientResolvedConfig extends MarketplaceDiscoveryClientResolvedConfigType {}
 
 /**
- * <p>With the AWS Marketplace Discovery API (Discovery API), you have programmatic access to the AWS Marketplace catalog. You can search and browse listings, retrieve product details and fulfillment options, and access public and private offer pricing and terms. For more information, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-apis.html">Using the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+ * With the AWS Marketplace Discovery API (Discovery API), you have programmatic access to the AWS Marketplace catalog. You can search and
+ * browse listings, retrieve product details and fulfillment options, and access public and private offer pricing and terms. For more
+ * information, see [Using the AWS Marketplace Discovery
+ * API](https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-apis.html) in the *AWS Marketplace Developer Guide*.
+ *
  * @public
  */
 export class MarketplaceDiscoveryClient extends __Client<
@@ -334,7 +340,8 @@ export class MarketplaceDiscoveryClient extends __Client<
   MarketplaceDiscoveryClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MarketplaceDiscoveryClient class. This is resolved and normalized from the {@link MarketplaceDiscoveryClientConfig | constructor configuration interface}.
+   * The resolved configuration of MarketplaceDiscoveryClient class. This is resolved and normalized from the
+   * {@link MarketplaceDiscoveryClientConfig | constructor configuration interface}.
    */
   readonly config: MarketplaceDiscoveryClientResolvedConfig;
 

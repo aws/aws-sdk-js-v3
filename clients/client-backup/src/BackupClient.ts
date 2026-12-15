@@ -816,7 +816,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -856,16 +857,17 @@ export type BackupClientResolvedConfigType = __SmithyResolvedConfiguration<__Htt
 /**
  * @public
  *
- *  The resolved configuration interface of BackupClient class. This is resolved and normalized from the {@link BackupClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BackupClient class. This is resolved and normalized from the
+ *  {@link BackupClientConfig | constructor configuration interface}.
  */
 export interface BackupClientResolvedConfig extends BackupClientResolvedConfigType {}
 
 /**
- * <fullname>Backup</fullname>
- *          <p>Backup is a unified backup service designed to protect Amazon Web Services
- *          services and their associated data. Backup simplifies the creation, migration,
- *          restoration, and deletion of backups, while also providing reporting and
- *          auditing.</p>
+ * Backup
+ *
+ * Backup is a unified backup service designed to protect Amazon Web Services services and their associated data. Backup simplifies the
+ * creation, migration, restoration, and deletion of backups, while also providing reporting and auditing.
+ *
  * @public
  */
 export class BackupClient extends __Client<
@@ -875,7 +877,8 @@ export class BackupClient extends __Client<
   BackupClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BackupClient class. This is resolved and normalized from the {@link BackupClientConfig | constructor configuration interface}.
+   * The resolved configuration of BackupClient class. This is resolved and normalized from the
+   * {@link BackupClientConfig | constructor configuration interface}.
    */
   readonly config: BackupClientResolvedConfig;
 

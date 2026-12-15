@@ -26,17 +26,14 @@ export interface DescribeSnapmirrorRelationshipsCommandInput extends DescribeSna
 export interface DescribeSnapmirrorRelationshipsCommandOutput extends DescribeSnapmirrorRelationshipsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the description of specific Amazon FSx for NetApp ONTAP SnapMirror
- *             relationships, if a <code>SnapmirrorRelationshipIds</code> value is provided. Otherwise,
- *             this operation returns all SnapMirror relationships owned by your
- *             Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're
- *             calling.</p>
- *          <p>When retrieving all SnapMirror relationships, you can optionally specify the
- *             <code>MaxResults</code> parameter to limit the number of SnapMirror relationships in a
- *             response. If more SnapMirror relationships remain, Amazon FSx returns a
- *             <code>NextToken</code> value in the response. In this case, send a later request with the
- *             <code>NextToken</code> request parameter set to the value of <code>NextToken</code> from
- *             the last response.</p>
+ * Returns the description of specific Amazon FSx for NetApp ONTAP SnapMirror relationships, if a `SnapmirrorRelationshipIds` value is
+ * provided. Otherwise, this operation returns all SnapMirror relationships owned by your Amazon Web Services account in the Amazon Web
+ * Services Region of the endpoint that you're calling.
+ *
+ * When retrieving all SnapMirror relationships, you can optionally specify the `MaxResults` parameter to limit the number of SnapMirror
+ * relationships in a response. If more SnapMirror relationships remain, Amazon FSx returns a `NextToken` value in the response. In this
+ * case, send a later request with the `NextToken` request parameter set to the value of `NextToken` from the last response.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -125,21 +122,24 @@ export interface DescribeSnapmirrorRelationshipsCommandOutput extends DescribeSn
  * @see {@link FSxClientResolvedConfig | config} for FSxClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>A generic error indicating a failure with a client request.</p>
+ *
+ * A generic error indicating a failure with a client request.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>A generic error indicating a server-side failure.</p>
+ *
+ * A generic error indicating a server-side failure.
  *
  * @throws {@link SnapmirrorRelationshipNotFound} (client fault)
- *  <p>No Amazon FSx SnapMirror relationships were found based on the supplied
- *             parameters.</p>
+ *
+ * No Amazon FSx SnapMirror relationships were found based on the supplied parameters.
  *
  * @throws {@link VolumeNotFound} (client fault)
- *  <p>No Amazon FSx volumes were found based upon the supplied parameters.</p>
+ *
+ * No Amazon FSx volumes were found based upon the supplied parameters.
  *
  * @throws {@link FSxServiceException}
- * <p>Base exception class for all service exceptions from FSx service.</p>
  *
+ * Base exception class for all service exceptions from FSx service.
  *
  * @public
  */

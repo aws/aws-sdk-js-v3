@@ -22,7 +22,9 @@ export interface DisableTagsCommandInput {}
 export interface DisableTagsCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Disables the Health tags feature for your account. After disabling, Health events will no longer include resource tag information. Previously configured tag keys are discarded.</p>
+ * Disables the Health tags feature for your account. After disabling, Health events will no longer include resource tag information.
+ * Previously configured tag keys are discarded.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -45,8 +47,8 @@ export interface DisableTagsCommandOutput extends __MetadataBearer {}
  * @see {@link HealthClientResolvedConfig | config} for HealthClient's `config` shape.
  *
  * @throws {@link HealthServiceException}
- * <p>Base exception class for all service exceptions from Health service.</p>
  *
+ * Base exception class for all service exceptions from Health service.
  *
  * @public
  */

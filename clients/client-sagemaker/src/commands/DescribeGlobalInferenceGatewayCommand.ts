@@ -23,7 +23,10 @@ export interface DescribeGlobalInferenceGatewayCommandInput extends DescribeGlob
 export interface DescribeGlobalInferenceGatewayCommandOutput extends DescribeGlobalInferenceGatewayResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves information about a global inference gateway, including its status, endpoints, and routing configuration. To list the in-cluster inference gateways of the global inference gateway, use <code>ListInferenceGateways</code>. To read the tags of the global inference gateway, use <code>ListTags</code>.</p>
+ * Retrieves information about a global inference gateway, including its status, endpoints, and routing configuration. To list the
+ * in-cluster inference gateways of the global inference gateway, use `ListInferenceGateways`. To read the tags of the global inference
+ * gateway, use `ListTags`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,11 +69,12 @@ export interface DescribeGlobalInferenceGatewayCommandOutput extends DescribeGlo
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

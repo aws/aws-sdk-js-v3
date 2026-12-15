@@ -23,27 +23,25 @@ export interface PutPipelineDefinitionCommandInput extends PutPipelineDefinition
 export interface PutPipelineDefinitionCommandOutput extends PutPipelineDefinitionOutput, __MetadataBearer {}
 
 /**
- * <p>Adds tasks, schedules, and preconditions to the specified pipeline. You can use <code>PutPipelineDefinition</code> to populate a new pipeline.</p>
- *         <p>
- *             <code>PutPipelineDefinition</code> also validates the configuration as it adds it to the pipeline. Changes to the pipeline are saved unless one
- *             of the following three validation errors exists in the pipeline.
- *         </p>
- *         <ol>
- *             <li>An object is missing a name or identifier field.</li>
- *             <li>A string or reference field is empty.</li>
- *             <li>The number of objects in the pipeline exceeds the maximum allowed objects.</li>
- *             <li>The pipeline is in a FINISHED state.</li>
- *         </ol>
- *         <p>
- *             Pipeline object definitions are passed to the <code>PutPipelineDefinition</code> action and returned by the <a>GetPipelineDefinition</a> action.
- *         </p>
- *         <examples>
- *             <example>
- *                 <name>Example 1</name>
- *                 <description>
+ * Adds tasks, schedules, and preconditions to the specified pipeline. You can use `PutPipelineDefinition` to populate a new pipeline.
+ *
+ * `PutPipelineDefinition` also validates the configuration as it adds it to the pipeline. Changes to the pipeline are saved unless one of
+ * the following three validation errors exists in the pipeline.
+ *
+ * 1. An object is missing a name or identifier field.
+ * 2. A string or reference field is empty.
+ * 3. The number of objects in the pipeline exceeds the maximum allowed objects.
+ * 4. The pipeline is in a FINISHED state.
+ *
+ * Pipeline object definitions are passed to the `PutPipelineDefinition` action and returned by the GetPipelineDefinition action.
+ *
+ *         &lt;examples&gt;
+ *             &lt;example&gt;
+ *                 &lt;name&gt;Example 1&lt;/name&gt;
+ *                 &lt;description&gt;
  *                     This example sets an valid pipeline configuration and returns success.
- *                 </description>
- *             <request>
+ *                 &lt;/description&gt;
+ *             &lt;request&gt;
  *
  * POST / HTTP/1.1
  * Content-Type: application/x-amz-json-1.1
@@ -95,8 +93,8 @@ export interface PutPipelineDefinitionCommandOutput extends PutPipelineDefinitio
  *   ]
  * \}
  *
- *             </request>
- *             <response>
+ *             &lt;/request&gt;
+ *             &lt;response&gt;
  *
  * HTTP/1.1 200
  * x-amzn-RequestId: f74afc14-0754-11e2-af6f-6bc7a6be60d9
@@ -107,14 +105,14 @@ export interface PutPipelineDefinitionCommandOutput extends PutPipelineDefinitio
  * \{"errored": false\}
  *
  *
- *             </response>
- *             </example>
- *             <example>
- *                 <name>Example 2</name>
- *                 <description>
- *                     This example sets an invalid pipeline configuration (the value for <code>workerGroup</code> is an empty string) and returns an error message.
- *                 </description>
- *                 <request>
+ *             &lt;/response&gt;
+ *             &lt;/example&gt;
+ *             &lt;example&gt;
+ *                 &lt;name&gt;Example 2&lt;/name&gt;
+ *                 &lt;description&gt;
+ *                     This example sets an invalid pipeline configuration (the value for `workerGroup` is an empty string) and returns an error message.
+ *                 &lt;/description&gt;
+ *                 &lt;request&gt;
  *
  * POST / HTTP/1.1
  * Content-Type: application/x-amz-json-1.1
@@ -167,8 +165,8 @@ export interface PutPipelineDefinitionCommandOutput extends PutPipelineDefinitio
  *   ]
  * \}
  *
- *                 </request>
- *                 <response>
+ *                 &lt;/request&gt;
+ *                 &lt;response&gt;
  *
  * HTTP/1.1 200
  * x-amzn-RequestId: f74afc14-0754-11e2-af6f-6bc7a6be60d9
@@ -177,12 +175,13 @@ export interface PutPipelineDefinitionCommandOutput extends PutPipelineDefinitio
  * Date: Mon, 12 Nov 2012 17:50:53 GMT
  *
  * \{"__type": "com.amazon.setl.webservice#InvalidRequestException",
- *  "message": "Pipeline definition has errors: Could not save the pipeline definition due to FATAL errors: [com.amazon.setl.webservice.ValidationError@108d7ea9] Please call Validate to validate your pipeline"\}
+ *  "message": "Pipeline definition has errors: Could not save the pipeline definition due to FATAL errors:
+ *  [com.amazon.setl.webservice.ValidationError@108d7ea9] Please call Validate to validate your pipeline"\}
  *
  *
- *                 </response>
- *             </example>
- *         </examples>
+ *                 &lt;/response&gt;
+ *             &lt;/example&gt;
+ *         &lt;/examples&gt;
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -255,20 +254,25 @@ export interface PutPipelineDefinitionCommandOutput extends PutPipelineDefinitio
  * @see {@link DataPipelineClientResolvedConfig | config} for DataPipelineClient's `config` shape.
  *
  * @throws {@link InternalServiceError} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link InvalidRequestException} (client fault)
- *  <p>The request was not valid. Verify that your request was properly formatted, that the signature was generated with the correct credentials, and that you haven't exceeded any of the service limits for your account.</p>
+ *
+ * The request was not valid. Verify that your request was properly formatted, that the signature was generated with the correct
+ * credentials, and that you haven't exceeded any of the service limits for your account.
  *
  * @throws {@link PipelineDeletedException} (client fault)
- *  <p>The specified pipeline has been deleted.</p>
+ *
+ * The specified pipeline has been deleted.
  *
  * @throws {@link PipelineNotFoundException} (client fault)
- *  <p>The specified pipeline was not found. Verify that you used the correct user and account identifiers.</p>
+ *
+ * The specified pipeline was not found. Verify that you used the correct user and account identifiers.
  *
  * @throws {@link DataPipelineServiceException}
- * <p>Base exception class for all service exceptions from DataPipeline service.</p>
  *
+ * Base exception class for all service exceptions from DataPipeline service.
  *
  * @public
  */

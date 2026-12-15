@@ -23,8 +23,12 @@ export interface DescribeMetricCategoriesCommandInput extends DescribeMetricCate
 export interface DescribeMetricCategoriesCommandOutput extends DescribeMetricCategoriesResult, __MetadataBearer {}
 
 /**
- * <p>Describes the specified metric categories, or all of your metric categories.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html#detailed-monitoring-metric-categories">Use metric categories for additional metrics</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * Describes the specified metric categories, or all of your metric categories.
+ *
+ * For more information, see [Use metric categories for additional
+ * metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html#detailed-monitoring-metric-categories) in
+ * the *Amazon EC2 User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -78,8 +82,8 @@ export interface DescribeMetricCategoriesCommandOutput extends DescribeMetricCat
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

@@ -43,31 +43,30 @@ authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/polly/aws4_req
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 187 [header-size] 67 [prelude-crc] 3990943302
-    [total-size] 104 [header-size] 86 [prelude-crc] 1315444516
+  [total-size] 152 [header-size] 67 [prelude-crc] 1803658130
+    [total-size] 69 [header-size] 53 [prelude-crc] 2743258227
 :date: Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time (timestamp)
-:chunk-signature: 92,226,156,9,157,9,13,236,21,220,235,105,56,160,248,170,93,223,248,160,36,50,27,33,166,95,253,19,204,64,155,109 (binary)
+:chunk-signature: 25,72,227,36,101,25,22,241,93,49,162,42,12,205,49,83,137,183,10,42,176,23,17,151,232,22,112,140,134,77,76,102 (binary)
 
 :event-type: CloseStreamEvent
 :message-type: event
-:content-type: application/json
 
-[json]
-{}
+[empty]
 
-  [message-crc] 1520633560
-[message-crc] 2375512799
+
+  [message-crc] 3000329871
+[message-crc] 383503077
 ============================================================
 
 [chunk (event-stream object view)]
   [total-size] 83 [header-size] 67 [prelude-crc] 4114905688
 :date: Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time (timestamp)
-:chunk-signature: 223,213,138,208,194,99,148,79,156,240,187,173,132,25,166,145,202,203,241,21,172,165,154,201,254,126,198,166,53,3,185,184 (binary)
+:chunk-signature: 46,130,156,17,139,236,154,118,151,74,243,246,171,69,68,209,9,46,63,61,94,93,184,151,101,80,236,91,162,200,225,22 (binary)
 
 [empty]
 
 
-[message-crc] 18070686
+[message-crc] 3140077964
 ============================================================
 
 

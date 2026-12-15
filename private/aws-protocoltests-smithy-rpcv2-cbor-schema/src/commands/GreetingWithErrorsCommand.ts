@@ -61,8 +61,8 @@ export interface GreetingWithErrorsCommandOutput extends GreetingWithErrorsOutpu
  *  This error is thrown when a request is invalid.
  *
  * @throws {@link RpcV2ProtocolServiceException}
- * <p>Base exception class for all service exceptions from RpcV2Protocol service.</p>
  *
+ * Base exception class for all service exceptions from RpcV2Protocol service.
  *
  * @public
  */

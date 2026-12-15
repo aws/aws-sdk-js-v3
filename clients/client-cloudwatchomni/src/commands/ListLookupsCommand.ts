@@ -76,8 +76,8 @@ export interface ListLookupsCommandOutput extends ListLookupsResponse, __Metadat
  *  A parameter is specified incorrectly.
  *
  * @throws {@link CloudWatchOmniServiceException}
- * <p>Base exception class for all service exceptions from CloudWatchOmni service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatchOmni service.
  *
  * @example List the lookup tables in an account and Region
  * ```javascript

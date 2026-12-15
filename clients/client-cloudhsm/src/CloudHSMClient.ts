@@ -297,7 +297,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -337,22 +338,23 @@ export type CloudHSMClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of CloudHSMClient class. This is resolved and normalized from the {@link CloudHSMClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudHSMClient class. This is resolved and normalized from the
+ *  {@link CloudHSMClientConfig | constructor configuration interface}.
  */
 export interface CloudHSMClientResolvedConfig extends CloudHSMClientResolvedConfigType {}
 
 /**
- * <fullname>AWS CloudHSM Service</fullname>
- *          <p>This is documentation for <b>AWS CloudHSM Classic</b>. For
- *       more information, see <a href="http://aws.amazon.com/cloudhsm/faqs-classic/">AWS CloudHSM
- *       Classic FAQs</a>, the <a href="https://docs.aws.amazon.com/cloudhsm/classic/userguide/">AWS
- *       CloudHSM Classic User Guide</a>, and the <a href="https://docs.aws.amazon.com/cloudhsm/classic/APIReference/">AWS CloudHSM Classic API Reference</a>.</p>
- *          <p>
- *             <b>For information about the current version of AWS
- *       CloudHSM</b>, see <a href="http://aws.amazon.com/cloudhsm/">AWS CloudHSM</a>, the
- *       <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/">AWS CloudHSM User Guide</a>,
- *       and the <a href="https://docs.aws.amazon.com/cloudhsm/latest/APIReference/">AWS CloudHSM API
- *       Reference</a>.</p>
+ * AWS CloudHSM Service
+ *
+ * This is documentation for **AWS CloudHSM Classic**. For more information, see [AWS CloudHSM Classic
+ * FAQs](http://aws.amazon.com/cloudhsm/faqs-classic/), the [AWS CloudHSM Classic User
+ * Guide](https://docs.aws.amazon.com/cloudhsm/classic/userguide/), and the [AWS CloudHSM Classic API
+ * Reference](https://docs.aws.amazon.com/cloudhsm/classic/APIReference/).
+ *
+ * **For information about the current version of AWS CloudHSM**, see [AWS CloudHSM](http://aws.amazon.com/cloudhsm/), the [AWS CloudHSM
+ * User Guide](https://docs.aws.amazon.com/cloudhsm/latest/userguide/), and the [AWS CloudHSM API
+ * Reference](https://docs.aws.amazon.com/cloudhsm/latest/APIReference/).
+ *
  * @public
  */
 export class CloudHSMClient extends __Client<
@@ -362,7 +364,8 @@ export class CloudHSMClient extends __Client<
   CloudHSMClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudHSMClient class. This is resolved and normalized from the {@link CloudHSMClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudHSMClient class. This is resolved and normalized from the
+   * {@link CloudHSMClientConfig | constructor configuration interface}.
    */
   readonly config: CloudHSMClientResolvedConfig;
 

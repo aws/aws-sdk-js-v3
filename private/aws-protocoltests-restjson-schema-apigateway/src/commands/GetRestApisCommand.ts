@@ -88,9 +88,8 @@ export interface GetRestApisCommandOutput extends RestApis, __MetadataBearer {}
  * @throws {@link UnauthorizedException} (client fault)
  *
  * @throws {@link APIGatewayServiceException}
- * <p>Base exception class for all service exceptions from APIGateway service.</p>
  *
- *
+ * Base exception class for all service exceptions from APIGateway service.
  */
 export class GetRestApisCommand extends command<GetRestApisCommandInput, GetRestApisCommandOutput>(
   _ep0,

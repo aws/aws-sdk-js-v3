@@ -23,7 +23,26 @@ export interface MoveClusterNodesCommandInput extends MoveClusterNodesRequest {}
 export interface MoveClusterNodesCommandOutput extends MoveClusterNodesResponse, __MetadataBearer {}
 
 /**
- * <p>Moves running nodes from one instance group to another instance group. The target instance group can be in the same HyperPod cluster or in a different HyperPod cluster in the same account and Region. The underlying instances aren't terminated.</p> <p>Each node keeps its instance ID, its <code>NodeLogicalId</code>, its network interfaces and IP addresses, and its capacity. The node then joins the target instance group with the target's configuration and lifecycle scripts.</p> <important> <p>The move replaces the node's root Amazon Elastic Block Store (Amazon EBS) volume and secondary EBS volume, which deletes any data stored on them. Back up any data that you need before you move the node.</p> </important> <p>Specify the nodes to move with exactly one of <code>NodeIds</code>, <code>NodeLogicalIds</code>, or <code>InstanceCount</code>. The operation is asynchronous and returns after it accepts the nodes for the move. While a node moves, its status is <code>DetachInProgress</code> and then <code>AttachInProgress</code>. The node appears in the source cluster while it detaches. After HyperPod hands the node off to the target instance group, the node appears in the target cluster. To track the node, call <code>DescribeClusterNode</code> or <code>ListClusterNodes</code> on the source or target cluster.</p> <note> <p>Both clusters must be <code>InService</code>, use Amazon EKS orchestration, and use <code>Continuous</code> as the <code>NodeProvisioningMode</code>.</p> <p>The source and target instance groups must also use compatible configurations.</p> </note>
+ * Moves running nodes from one instance group to another instance group. The target instance group can be in the same HyperPod cluster or
+ * in a different HyperPod cluster in the same account and Region. The underlying instances aren't terminated.
+ *
+ * Each node keeps its instance ID, its `NodeLogicalId`, its network interfaces and IP addresses, and its capacity. The node then joins
+ * the target instance group with the target's configuration and lifecycle scripts.
+ *
+ * > **Important:** The move replaces the node's root Amazon Elastic Block Store (Amazon EBS) volume and secondary EBS volume, which
+ * > deletes any data stored on them. Back up any data that you need before you move the node.
+ *
+ * Specify the nodes to move with exactly one of `NodeIds`, `NodeLogicalIds`, or `InstanceCount`. The operation is asynchronous and
+ * returns after it accepts the nodes for the move. While a node moves, its status is `DetachInProgress` and then `AttachInProgress`. The
+ * node appears in the source cluster while it detaches. After HyperPod hands the node off to the target instance group, the node appears
+ * in the target cluster. To track the node, call `DescribeClusterNode` or `ListClusterNodes` on the source or target cluster.
+ *
+ * > **Note:**
+ * >
+ * > Both clusters must be `InService`, use Amazon EKS orchestration, and use `Continuous` as the `NodeProvisioningMode`.
+ * >
+ * > The source and target instance groups must also use compatible configurations.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -80,11 +99,12 @@ export interface MoveClusterNodesCommandOutput extends MoveClusterNodesResponse,
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

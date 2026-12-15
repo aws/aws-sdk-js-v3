@@ -23,18 +23,18 @@ export interface DeleteQueueCommandInput extends DeleteQueueInput {}
 export interface DeleteQueueCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Deletes the specified queue. Records that are in flight when you delete the queue are not
- *             delivered again, and receipt handles issued by the queue stop being valid.</p>
- *          <p>Deleting a queue does not delete the data stream the queue was created on, and does not
- *             delete any records in that stream. Those records remain available to stream consumers and
- *             to other queues on the same stream for the rest of their retention period.</p>
- *          <p>
- *             <code>DeleteQueue</code> is an asynchronous operation. Upon receiving a
- *             <code>DeleteQueue</code> request, Amazon Kinesis Data Streams sets the
- *             <code>QueueStatus</code> to <code>DELETING</code>. The queue is deleted when the operation
- *             completes. A queue in the <code>DELETING</code> state does not deliver records.</p>
- *          <p>You must delete every queue on a data stream before you can delete the stream, or switch
- *             it from on-demand to provisioned capacity mode.</p>
+ * Deletes the specified queue. Records that are in flight when you delete the queue are not delivered again, and receipt handles issued
+ * by the queue stop being valid.
+ *
+ * Deleting a queue does not delete the data stream the queue was created on, and does not delete any records in that stream. Those
+ * records remain available to stream consumers and to other queues on the same stream for the rest of their retention period.
+ *
+ * `DeleteQueue` is an asynchronous operation. Upon receiving a `DeleteQueue` request, Amazon Kinesis Data Streams sets the `QueueStatus`
+ * to `DELETING`. The queue is deleted when the operation completes. A queue in the `DELETING` state does not deliver records.
+ *
+ * You must delete every queue on a data stream before you can delete the stream, or switch it from on-demand to provisioned capacity
+ * mode.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,33 +59,34 @@ export interface DeleteQueueCommandOutput extends __MetadataBearer {}
  * @see {@link KinesisClientResolvedConfig | config} for KinesisClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Specifies that you do not have the permissions required to perform this
- *             operation.</p>
+ *
+ * Specifies that you do not have the permissions required to perform this operation.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>The processing of the request failed because of an unknown error, exception, or
- *             failure.</p>
+ *
+ * The processing of the request failed because of an unknown error, exception, or failure.
  *
  * @throws {@link InvalidArgumentException} (client fault)
- *  <p>A specified parameter exceeds its restrictions, is not supported, or can't be used.
- *             For more information, see the returned message.</p>
+ *
+ * A specified parameter exceeds its restrictions, is not supported, or can't be used. For more information, see the returned message.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The requested resource exceeds the maximum number allowed, or the number of concurrent
- *             stream requests exceeds the maximum number allowed. </p>
+ *
+ * The requested resource exceeds the maximum number allowed, or the number of concurrent stream requests exceeds the maximum number
+ * allowed.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource could not be found. The stream might not be specified
- *             correctly.</p>
+ *
+ * The requested resource could not be found. The stream might not be specified correctly.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation. For example, a parameter value is not valid, a
- *             combination of parameters is not supported, or the operation is not supported for the
- *             stream's capacity mode. The error message describes the specific reason.</p>
+ *
+ * The request failed validation. For example, a parameter value is not valid, a combination of parameters is not supported, or the
+ * operation is not supported for the stream's capacity mode. The error message describes the specific reason.
  *
  * @throws {@link KinesisServiceException}
- * <p>Base exception class for all service exceptions from Kinesis service.</p>
  *
+ * Base exception class for all service exceptions from Kinesis service.
  *
  * @public
  */

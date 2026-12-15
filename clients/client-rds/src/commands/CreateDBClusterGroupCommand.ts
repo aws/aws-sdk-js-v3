@@ -23,7 +23,9 @@ export interface CreateDBClusterGroupCommandInput extends CreateDBClusterGroupMe
 export interface CreateDBClusterGroupCommandOutput extends CreateDBClusterGroupResult, __MetadataBearer {}
 
 /**
- * <p>Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that Amazon RDS backs up, restores, and upgrades together. After you create a DB cluster group, use <code>AddDBClusterToDBClusterGroup</code> to add DB clusters to it.</p>
+ * Creates a DB cluster group. A DB cluster group is a set of Aurora DB clusters that Amazon RDS backs up, restores, and upgrades
+ * together. After you create a DB cluster group, use `AddDBClusterToDBClusterGroup` to add DB clusters to it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -137,20 +139,27 @@ export interface CreateDBClusterGroupCommandOutput extends CreateDBClusterGroupR
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupAlreadyExistsFault} (client fault)
- *  <p>The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.</p>
+ *
+ * The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services
+ * Region. Specify a different identifier.
  *
  * @throws {@link DBClusterGroupQuotaExceededFault} (client fault)
- *  <p>The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or request a quota increase.</p>
+ *
+ * The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or
+ * request a quota increase.
  *
  * @throws {@link InsufficientAvailableIPsInSubnetFault} (client fault)
- *  <p>The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.</p>
+ *
+ * The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR
+ * blocks to the VPC or remove IP address that aren't required from the subnets.
  *
  * @throws {@link InvalidSubnet} (client fault)
- *  <p>The requested subnet is invalid, or multiple subnets were requested that are not all in a common VPC.</p>
+ *
+ * The requested subnet is invalid, or multiple subnets were requested that are not all in a common VPC.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To create a DB cluster group with routing enabled
  * ```javascript

@@ -23,18 +23,20 @@ export interface CreateDomainReplicaDefinitionCommandInput extends CreateDomainR
 export interface CreateDomainReplicaDefinitionCommandOutput extends CreateDomainReplicaDefinitionResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a replica definition for a domain. The replica definition enables replication of
- *          the domain's Customer Profiles configuration to the specified replica Region.</p>
- *          <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect
- *          Global Resiliency, contact AWS Support.</p>
- *          <p>A domain can have only one replica definition. Replication is supported between US East
- *          (N. Virginia) and US West (Oregon), so the replica Region is the other Region of this pair.
- *          You can create a replica definition only for a domain that contains no profiles, and you
- *          cannot create one for a domain that was itself created by replication. After you create a
- *          replica definition, you cannot change its <code>KmsKey</code>.</p>
- *          <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer
- *          instance, and the caller must have permission to call
- *          <code>connect:DescribeInstanceAttribute</code> on it.</p>
+ * Creates a replica definition for a domain. The replica definition enables replication of the domain's Customer Profiles configuration
+ * to the specified replica Region.
+ *
+ * This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global
+ * Resiliency, contact AWS Support.
+ *
+ * A domain can have only one replica definition. Replication is supported between US East (N. Virginia) and US West (Oregon), so the
+ * replica Region is the other Region of this pair. You can create a replica definition only for a domain that contains no profiles, and
+ * you cannot create one for a domain that was itself created by replication. After you create a replica definition, you cannot change its
+ * `KmsKey`.
+ *
+ * If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have
+ * permission to call `connect:DescribeInstanceAttribute` on it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -70,26 +72,32 @@ export interface CreateDomainReplicaDefinitionCommandOutput extends CreateDomain
  * @see {@link CustomerProfilesClientResolvedConfig | config} for CustomerProfilesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The input you provided is invalid.</p>
+ *
+ * The input you provided is invalid.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource.</p>
+ *
+ * The request conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource does not exist, or access was denied.</p>
+ *
+ * The requested resource does not exist, or access was denied.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>You exceeded the maximum number of requests.</p>
+ *
+ * You exceeded the maximum number of requests.
  *
  * @throws {@link CustomerProfilesServiceException}
- * <p>Base exception class for all service exceptions from CustomerProfiles service.</p>
  *
+ * Base exception class for all service exceptions from CustomerProfiles service.
  *
  * @public
  */

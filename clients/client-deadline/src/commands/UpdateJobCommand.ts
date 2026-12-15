@@ -23,7 +23,12 @@ export interface UpdateJobCommandInput extends UpdateJobRequest {}
 export interface UpdateJobCommandOutput extends UpdateJobResponse, __MetadataBearer {}
 
 /**
- * <p>Updates a job. </p> <p>When you change the status of the job to <code>ARCHIVED</code>, the job can't be scheduled or archived.</p> <important> <p>An archived jobs and its steps and tasks are deleted after 120 days. The job can't be recovered.</p> </important>
+ * Updates a job.
+ *
+ * When you change the status of the job to `ARCHIVED`, the job can't be scheduled or archived.
+ *
+ * > **Important:** An archived jobs and its steps and tasks are deleted after 120 days. The job can't be recovered.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -62,7 +67,8 @@ export interface UpdateJobCommandOutput extends UpdateJobResponse, __MetadataBea
  *  You don't have permission to perform the action.
  *
  * @throws {@link ConflictException} (client fault)
- *  Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.
+ *  Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at
+ *  the same time.
  *
  * @throws {@link InternalServerErrorException} (server fault)
  *  Deadline Cloud can't process your request right now. Try again later.
@@ -77,8 +83,8 @@ export interface UpdateJobCommandOutput extends UpdateJobResponse, __MetadataBea
  *  The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters.
  *
  * @throws {@link DeadlineServiceException}
- * <p>Base exception class for all service exceptions from Deadline service.</p>
  *
+ * Base exception class for all service exceptions from Deadline service.
  *
  * @public
  */

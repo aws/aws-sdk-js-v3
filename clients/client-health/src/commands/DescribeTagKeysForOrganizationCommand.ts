@@ -23,7 +23,8 @@ export interface DescribeTagKeysForOrganizationCommandInput {}
 export interface DescribeTagKeysForOrganizationCommandOutput extends DescribeTagKeysForOrganizationResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the list of tag keys configured for Health event tracking across your organization.</p>
+ * Returns the list of tag keys configured for Health event tracking across your organization.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,8 +55,8 @@ export interface DescribeTagKeysForOrganizationCommandOutput extends DescribeTag
  * @see {@link HealthClientResolvedConfig | config} for HealthClient's `config` shape.
  *
  * @throws {@link HealthServiceException}
- * <p>Base exception class for all service exceptions from Health service.</p>
  *
+ * Base exception class for all service exceptions from Health service.
  *
  * @public
  */

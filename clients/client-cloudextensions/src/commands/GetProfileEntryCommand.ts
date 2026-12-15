@@ -145,8 +145,8 @@ export interface GetProfileEntryCommandOutput extends GetProfileEntryOutput, __M
  *  The request rate exceeded a limit. Retry with capped exponential backoff and jitter.
  *
  * @throws {@link CloudExtensionsServiceException}
- * <p>Base exception class for all service exceptions from CloudExtensions service.</p>
  *
+ * Base exception class for all service exceptions from CloudExtensions service.
  *
  * @public
  */

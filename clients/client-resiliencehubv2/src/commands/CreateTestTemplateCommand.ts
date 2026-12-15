@@ -23,7 +23,14 @@ export interface CreateTestTemplateCommandInput extends CreateTestTemplateReques
 export interface CreateTestTemplateCommandOutput extends CreateTestTemplateResponse, __MetadataBearer {}
 
 /**
- * <p>The <code>CreateTestTemplate</code> operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1.</p> <p>You don't specify a test duration. The maximum duration of a test run is the duration of the longest chain of actions in the template, up to 720 minutes. Each account has a quota of 100 test templates. If you exceed this quota, the operation fails with a <code>ServiceQuotaExceededException</code>.</p>
+ * The `CreateTestTemplate` operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault
+ * actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services
+ * from the template. The new template starts at version 1.
+ *
+ * You don't specify a test duration. The maximum duration of a test run is the duration of the longest chain of actions in the template,
+ * up to 720 minutes. Each account has a quota of 100 test templates. If you exceed this quota, the operation fails with a
+ * `ServiceQuotaExceededException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -111,26 +118,32 @@ export interface CreateTestTemplateCommandOutput extends CreateTestTemplateRespo
  * @see {@link Resiliencehubv2ClientResolvedConfig | config} for Resiliencehubv2Client's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access denied — caller lacks required permissions.</p>
+ *
+ * Access denied — caller lacks required permissions.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Conflict — resource already exists.</p>
+ *
+ * Conflict — resource already exists.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Internal service error.</p>
+ *
+ * Internal service error.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>Service quota exceeded.</p>
+ *
+ * Service quota exceeded.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Too many requests — rate limit exceeded.</p>
+ *
+ * Too many requests — rate limit exceeded.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Validation error — invalid input parameters.</p>
+ *
+ * Validation error — invalid input parameters.
  *
  * @throws {@link Resiliencehubv2ServiceException}
- * <p>Base exception class for all service exceptions from Resiliencehubv2 service.</p>
  *
+ * Base exception class for all service exceptions from Resiliencehubv2 service.
  *
  * @public
  */

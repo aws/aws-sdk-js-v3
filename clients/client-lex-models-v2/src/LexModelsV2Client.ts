@@ -696,7 +696,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -736,60 +737,40 @@ export type LexModelsV2ClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of LexModelsV2Client class. This is resolved and normalized from the {@link LexModelsV2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LexModelsV2Client class. This is resolved and normalized from the
+ *  {@link LexModelsV2ClientConfig | constructor configuration interface}.
  */
 export interface LexModelsV2ClientResolvedConfig extends LexModelsV2ClientResolvedConfigType {}
 
 /**
- * <p>This document provides detailed information about the Amazon Lex V2 API actions and their parameters.</p>
- *          <p>For information about the IAM access control permissions you need to use this API, see
- *         <a href="https://docs.aws.amazon.com/lexv2/latest/dg/security_iam_service-with-iam.html">Identity-based policies for Amazon Lex V2</a>.</p>
- *          <p>Amazon Lex V2 Model Building V2 operations let you build and manage bots.</p>
- *          <p>If you use a custom HTTP client to call Amazon Lex Model Building
- *         V2 operations, you must set the "Content-Type" HTTP header to
- *         "application/x-amz-json-1.1". Otherwise, you receive an HTTP 404 -
- *         UnknownOperationException in the response.</p>
- *          <p>Amazon Lex Model Building V2 operations return the responses with
- *         the "application/x-amz-json-1.1" content type.</p>
- *          <p>You can use <a href="http://aws.amazon.com/tools/#sdk">Amazon Web Services SDKs</a> to access Amazon Lex V2 APIs using your favorite programming language.
- *         The SDKs automatically perform useful tasks for you, such as:</p>
- *          <ul>
- *             <li>
- *                <p>Cryptographically sign your service requests</p>
- *             </li>
- *             <li>
- *                <p>Retry requests</p>
- *             </li>
- *             <li>
- *                <p>Handle error responses</p>
- *             </li>
- *          </ul>
- *          <p>The following resources provide additional information about the Amazon Lex V2 Model Building API.</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <i>Amazon Web Services General Reference</i>
- *                </p>
- *                <ul>
- *                   <li>
- *                      <p>
- *                         <a href="https://docs.aws.amazon.com/general/latest/gr/lex.html">Amazon Lex V2 Endpoints for each region</a>.</p>
- *                   </li>
- *                </ul>
- *             </li>
- *             <li>
- *                <p>
- *                   <i>Command Line Interface</i>
- *                </p>
- *                <ul>
- *                   <li>
- *                      <p>
- *                         <a href="https://docs.aws.amazon.com/cli/latest/reference/lexv2-models/index.html">
- *                     Amazon Lex Model Building V2 CLI commands</a>.</p>
- *                   </li>
- *                </ul>
- *             </li>
- *          </ul>
+ * This document provides detailed information about the Amazon Lex V2 API actions and their parameters.
+ *
+ * For information about the IAM access control permissions you need to use this API, see [Identity-based policies for Amazon Lex
+ * V2](https://docs.aws.amazon.com/lexv2/latest/dg/security_iam_service-with-iam.html).
+ *
+ * Amazon Lex V2 Model Building V2 operations let you build and manage bots.
+ *
+ * If you use a custom HTTP client to call Amazon Lex Model Building V2 operations, you must set the "Content-Type" HTTP header to
+ * "application/x-amz-json-1.1". Otherwise, you receive an HTTP 404 - UnknownOperationException in the response.
+ *
+ * Amazon Lex Model Building V2 operations return the responses with the "application/x-amz-json-1.1" content type.
+ *
+ * You can use [Amazon Web Services SDKs](http://aws.amazon.com/tools/#sdk) to access Amazon Lex V2 APIs using your favorite programming
+ * language. The SDKs automatically perform useful tasks for you, such as:
+ *
+ * - Cryptographically sign your service requests
+ * - Retry requests
+ * - Handle error responses
+ *
+ * The following resources provide additional information about the Amazon Lex V2 Model Building API.
+ *
+ * - *Amazon Web Services General Reference*
+ *
+ *   - [Amazon Lex V2 Endpoints for each region](https://docs.aws.amazon.com/general/latest/gr/lex.html).
+ * - *Command Line Interface*
+ *
+ *   - [Amazon Lex Model Building V2 CLI commands](https://docs.aws.amazon.com/cli/latest/reference/lexv2-models/index.html).
+ *
  * @public
  */
 export class LexModelsV2Client extends __Client<
@@ -799,7 +780,8 @@ export class LexModelsV2Client extends __Client<
   LexModelsV2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LexModelsV2Client class. This is resolved and normalized from the {@link LexModelsV2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of LexModelsV2Client class. This is resolved and normalized from the
+   * {@link LexModelsV2ClientConfig | constructor configuration interface}.
    */
   readonly config: LexModelsV2ClientResolvedConfig;
 

@@ -2300,7 +2300,10 @@ export interface Resiliencehubv2 {
 }
 
 /**
- * <p>The next generation of AWS Resilience Hub is the single location in AWS where you assess and improve the resilience of your critical applications. It helps Site Reliability Engineers (SREs) and development teams proactively reason about resilience at scale — identifying failure modes, discovering hidden dependencies, and report on progress across the enterprise. </p>
+ * The next generation of AWS Resilience Hub is the single location in AWS where you assess and improve the resilience of your critical
+ * applications. It helps Site Reliability Engineers (SREs) and development teams proactively reason about resilience at scale —
+ * identifying failure modes, discovering hidden dependencies, and report on progress across the enterprise.
+ *
  * @public
  */
 export class Resiliencehubv2 extends Resiliencehubv2Client implements Resiliencehubv2 {}

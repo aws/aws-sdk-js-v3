@@ -54,9 +54,8 @@ export interface LengthCommandOutput extends LengthOutput, __MetadataBearer {}
  *  For some reason, this service does not like palindromes!
  *
  * @throws {@link EchoServiceServiceException}
- * <p>Base exception class for all service exceptions from EchoService service.</p>
  *
- *
+ * Base exception class for all service exceptions from EchoService service.
  */
 export class LengthCommand extends command<LengthCommandInput, LengthCommandOutput>(
   _ep0,

@@ -26,13 +26,18 @@ export interface DisableAwsOrganizationsManagementCommandInput extends DisableAw
 export interface DisableAwsOrganizationsManagementCommandOutput extends DisableAwsOrganizationsManagementResult, __MetadataBearer {}
 
 /**
- * <p>Disables the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the
- *       specified Amazon Web Services Region. Call this operation from the management account. You must first
- *       disable every feature of the integration with <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisableAwsOrganizationsFeature.html">DisableAwsOrganizationsFeature</a>. While any feature is enabled, this operation
- *       returns <code>OperationNotPermitted</code>.</p>
- *          <p>After you turn off the integration, Amazon EC2 no longer reads your organization's structure
- *       in that Region. AMIs that already have an organization path keep it.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-disable">Turn off the integration</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * Disables the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the specified Amazon Web Services
+ * Region. Call this operation from the management account. You must first disable every feature of the integration with
+ * [DisableAwsOrganizationsFeature](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DisableAwsOrganizationsFeature.html). While
+ * any feature is enabled, this operation returns `OperationNotPermitted`.
+ *
+ * After you turn off the integration, Amazon EC2 no longer reads your organization's structure in that Region. AMIs that already have an
+ * organization path keep it.
+ *
+ * For more information, see [Turn off the
+ * integration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-disable) in
+ * the *Amazon EC2 User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,8 +64,8 @@ export interface DisableAwsOrganizationsManagementCommandOutput extends DisableA
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To turn off the EC2 integration with AWS Organizations
  * ```javascript

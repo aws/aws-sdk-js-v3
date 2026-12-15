@@ -558,7 +558,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -598,13 +599,14 @@ export type PersonalizeClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of PersonalizeClient class. This is resolved and normalized from the {@link PersonalizeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PersonalizeClient class. This is resolved and normalized from the
+ *  {@link PersonalizeClientConfig | constructor configuration interface}.
  */
 export interface PersonalizeClientResolvedConfig extends PersonalizeClientResolvedConfigType {}
 
 /**
- * <p>Amazon Personalize is a machine learning service that makes it easy to add individualized
- *       recommendations to customers.</p>
+ * Amazon Personalize is a machine learning service that makes it easy to add individualized recommendations to customers.
+ *
  * @public
  */
 export class PersonalizeClient extends __Client<
@@ -614,7 +616,8 @@ export class PersonalizeClient extends __Client<
   PersonalizeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PersonalizeClient class. This is resolved and normalized from the {@link PersonalizeClientConfig | constructor configuration interface}.
+   * The resolved configuration of PersonalizeClient class. This is resolved and normalized from the
+   * {@link PersonalizeClientConfig | constructor configuration interface}.
    */
   readonly config: PersonalizeClientResolvedConfig;
 
