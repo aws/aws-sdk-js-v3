@@ -2450,6 +2450,7 @@ import {
   ParentHyperParameterTuningJob$,
   PartnerAppAuthType,
   PartnerAppConfig$,
+  PartnerAppEventBridgeConfiguration$,
   PartnerAppMaintenanceConfig$,
   PartnerAppStatus,
   PartnerAppSummary$,
@@ -5449,6 +5450,7 @@ assert(typeof ParameterRanges$ === "object");
 assert(typeof Parent$ === "object");
 assert(typeof ParentHyperParameterTuningJob$ === "object");
 assert(typeof PartnerAppConfig$ === "object");
+assert(typeof PartnerAppEventBridgeConfiguration$ === "object");
 assert(typeof PartnerAppMaintenanceConfig$ === "object");
 assert(typeof PartnerAppSummary$ === "object");
 assert(typeof PendingDeploymentSummary$ === "object");

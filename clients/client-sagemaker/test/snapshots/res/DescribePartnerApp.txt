@@ -83,7 +83,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "__member__"
         ]
       }
-    ]
+    ],
+    "EventBridgeConfiguration": {
+      "EventBusName": "__EventBusName__"
+    }
   },
   "AuthType": "__AuthType__",
   "EnableIamSessionBasedIdentity": false,
@@ -165,7 +168,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "__member__"
         ]
       }
-    ]
+    ],
+    EventBridgeConfiguration: {
+      EventBusName: "__EventBusName__"
+    }
   },
   AuthType: "__AuthType__",
   EnableIamSessionBasedIdentity: (boolean) false,

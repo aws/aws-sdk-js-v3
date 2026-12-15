@@ -1517,6 +1517,8 @@ const _EAv = "EvaluatorArn";
 const _EAx = "ExperimentArn";
 const _EAxp = "ExportArtifacts";
 const _EAxt = "ExtendedAt";
+const _EBC = "EventBridgeConfiguration";
+const _EBN = "EventBusName";
 const _EC = "ErrorCode";
 const _ECA = "EndpointConfigArn";
 const _ECAv = "EvalCriteriaArn";
@@ -3015,6 +3017,7 @@ const _Out = "Outputs";
 const _P = "Parameters";
 const _PA = "ProbabilityAttribute";
 const _PAC = "PartnerAppConfig";
+const _PAEBC = "PartnerAppEventBridgeConfiguration";
 const _PAI = "ProvisioningArtifactId";
 const _PAMC = "PartnerAppMaintenanceConfig";
 const _PAPSU = "PostAnalyticsProcessorSourceUri";
@@ -10849,8 +10852,13 @@ export var ParentHyperParameterTuningJob$: StaticStructureSchema = [3, n0, _PHPT
 ];
 export var PartnerAppConfig$: StaticStructureSchema = [3, n0, _PAC,
   0,
-  [_AUd, _Arg, _AGP, _RGA],
-  [64 | 0, 128 | 0, 64 | 0, () => RoleGroupAssignmentsList]
+  [_AUd, _Arg, _AGP, _RGA, _EBC],
+  [64 | 0, 128 | 0, 64 | 0, () => RoleGroupAssignmentsList, () => PartnerAppEventBridgeConfiguration$]
+];
+export var PartnerAppEventBridgeConfiguration$: StaticStructureSchema = [3, n0, _PAEBC,
+  0,
+  [_EBN],
+  [0], 1
 ];
 export var PartnerAppMaintenanceConfig$: StaticStructureSchema = [3, n0, _PAMC,
   0,

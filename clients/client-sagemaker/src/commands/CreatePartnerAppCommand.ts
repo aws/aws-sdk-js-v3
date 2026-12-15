@@ -59,6 +59,9 @@ export interface CreatePartnerAppCommandOutput extends CreatePartnerAppResponse,
  *         ],
  *       },
  *     ],
+ *     EventBridgeConfiguration: { // PartnerAppEventBridgeConfiguration
+ *       EventBusName: "STRING_VALUE", // required
+ *     },
  *   },
  *   IdcConfig: { // IdcConfigInput
  *     InstanceArn: "STRING_VALUE", // required

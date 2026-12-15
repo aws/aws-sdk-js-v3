@@ -206,6 +206,7 @@ import type {
   SecondaryStatusTransition,
   SelectiveExecutionConfig,
   ServiceCatalogProvisionedProductDetails,
+  SubscribedWorkteam,
   TemplateProviderDetail,
   TrialComponentMetricSummary,
   TrialComponentSource,
@@ -224,6 +225,23 @@ import type {
   MonitoringAlertSummary,
   Parameter,
 } from "./models_4";
+
+/**
+ * @public
+ */
+export interface ListSubscribedWorkteamsResponse {
+  /**
+   * <p>An array of <code>Workteam</code> objects, each describing a work team.</p>
+   * @public
+   */
+  SubscribedWorkteams: SubscribedWorkteam[] | undefined;
+
+  /**
+   * <p>If the response is truncated, Amazon SageMaker returns this token. To retrieve the next set of work teams, use it in the subsequent request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
 
 /**
  * @public

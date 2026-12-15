@@ -2272,6 +2272,18 @@ export interface CreateOptimizationJobResponse {
 }
 
 /**
+ * <p>Specifies the Amazon EventBridge event bus that a SageMaker Partner AI App publishes alert events to.</p>
+ * @public
+ */
+export interface PartnerAppEventBridgeConfiguration {
+  /**
+   * <p>The name of an event bus in the same Amazon Web Services account and Region as the SageMaker Partner AI App. Specify the name, not the ARN. SageMaker doesn't check that the event bus exists, so create the event bus and allow the app's execution role to call <code>events:PutEvents</code> on it before you specify it.</p>
+   * @public
+   */
+  EventBusName: string | undefined;
+}
+
+/**
  * <p>Defines the mapping between an in-app role and the Amazon Web Services IAM Identity Center group patterns that should be assigned to that role within the SageMaker Partner AI App.</p>
  * @public
  */
@@ -2317,6 +2329,12 @@ export interface PartnerAppConfig {
    * @public
    */
   RoleGroupAssignments?: RoleGroupAssignment[] | undefined;
+
+  /**
+   * <p>The Amazon EventBridge event bus that the SageMaker Partner AI App publishes alert events to. Supported only for Comet apps. If you don't specify this parameter, the app publishes to the default event bus in your account.</p>
+   * @public
+   */
+  EventBridgeConfiguration?: PartnerAppEventBridgeConfiguration | undefined;
 }
 
 /**
@@ -6489,28 +6507,4 @@ export interface DeleteWorkteamResponse {
    * @public
    */
   Success: boolean | undefined;
-}
-
-/**
- * <p>Gets the Amazon EC2 Container Registry path of the docker image of the model that is hosted in this <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html">ProductionVariant</a>.</p> <p>If you used the <code>registry/repository[:tag]</code> form to specify the image path of the primary container when you created the model hosted in this <code>ProductionVariant</code>, the path resolves to a path of the form <code>registry/repository[@digest]</code>. A digest is a hash value that identifies a specific version of an image. For information about Amazon ECR paths, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-pull-ecr-image.html">Pulling an Image</a> in the <i>Amazon ECR User Guide</i>.</p>
- * @public
- */
-export interface DeployedImage {
-  /**
-   * <p>The image path you specified when you created the model.</p>
-   * @public
-   */
-  SpecifiedImage?: string | undefined;
-
-  /**
-   * <p>The specific digest path of the image hosted in this <code>ProductionVariant</code>.</p>
-   * @public
-   */
-  ResolvedImage?: string | undefined;
-
-  /**
-   * <p>The date and time when the image path for the model resolved to the <code>ResolvedImage</code> </p>
-   * @public
-   */
-  ResolutionTime?: Date | undefined;
 }

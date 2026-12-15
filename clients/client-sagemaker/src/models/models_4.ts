@@ -237,7 +237,6 @@ import type {
   ExtensionSummary,
   ExtensionVersionSummary,
   FailStepMetadata,
-  FeatureGroupSummary,
   FeatureParameter,
   HubContentDependency,
   HyperParameterTrainingJobSummary,
@@ -250,10 +249,46 @@ import type {
   ModelConfiguration,
   MonitoringExecutionSummary,
   ObjectiveStatusCounters,
+  OfflineStoreStatus,
   RecommendationMetrics,
-  SubscribedWorkteam,
   TrainingJobStatusCounters,
 } from "./models_3";
+
+/**
+ * <p>The name, ARN, <code>CreationTime</code>, <code>FeatureGroup</code> values, <code>LastUpdatedTime</code> and <code>EnableOnlineStorage</code> status of a <code>FeatureGroup</code>.</p>
+ * @public
+ */
+export interface FeatureGroupSummary {
+  /**
+   * <p>The name of <code>FeatureGroup</code>.</p>
+   * @public
+   */
+  FeatureGroupName: string | undefined;
+
+  /**
+   * <p>Unique identifier for the <code>FeatureGroup</code>.</p>
+   * @public
+   */
+  FeatureGroupArn: string | undefined;
+
+  /**
+   * <p>A timestamp indicating the time of creation time of the <code>FeatureGroup</code>.</p>
+   * @public
+   */
+  CreationTime: Date | undefined;
+
+  /**
+   * <p>The status of a FeatureGroup. The status can be any of the following: <code>Creating</code>, <code>Created</code>, <code>CreateFail</code>, <code>Deleting</code> or <code>DetailFail</code>. </p>
+   * @public
+   */
+  FeatureGroupStatus?: FeatureGroupStatus | undefined;
+
+  /**
+   * <p>Notifies you if replicating data into the <code>OfflineStore</code> has failed. Returns either: <code>Active</code> or <code>Blocked</code>.</p>
+   * @public
+   */
+  OfflineStoreStatus?: OfflineStoreStatus | undefined;
+}
 
 /**
  * <p>The metadata for a feature. It can either be metadata that you specify, or metadata that is updated automatically.</p>
@@ -10746,21 +10781,4 @@ export interface ListSubscribedWorkteamsRequest {
    * @public
    */
   MaxResults?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSubscribedWorkteamsResponse {
-  /**
-   * <p>An array of <code>Workteam</code> objects, each describing a work team.</p>
-   * @public
-   */
-  SubscribedWorkteams: SubscribedWorkteam[] | undefined;
-
-  /**
-   * <p>If the response is truncated, Amazon SageMaker returns this token. To retrieve the next set of work teams, use it in the subsequent request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
 }

@@ -3110,6 +3110,7 @@ export type {
   Parent,
   ParentHyperParameterTuningJob,
   PartnerAppConfig,
+  PartnerAppEventBridgeConfiguration,
   PartnerAppMaintenanceConfig,
   PartnerAppSummary,
   PendingDeploymentSummary,

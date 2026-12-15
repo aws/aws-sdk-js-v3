@@ -284,7 +284,6 @@ import type {
   DebugHookConfig,
   DebugRuleConfiguration,
   DebugRuleEvaluationStatus,
-  DeployedImage,
   DetailedObservabilityConfig,
   DriftCheckBaselines,
   ExperimentConfig,
@@ -347,6 +346,30 @@ import type {
   TrialComponentStatus,
   WorkerAccessConfiguration,
 } from "./models_2";
+
+/**
+ * <p>Gets the Amazon EC2 Container Registry path of the docker image of the model that is hosted in this <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariant.html">ProductionVariant</a>.</p> <p>If you used the <code>registry/repository[:tag]</code> form to specify the image path of the primary container when you created the model hosted in this <code>ProductionVariant</code>, the path resolves to a path of the form <code>registry/repository[@digest]</code>. A digest is a hash value that identifies a specific version of an image. For information about Amazon ECR paths, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-pull-ecr-image.html">Pulling an Image</a> in the <i>Amazon ECR User Guide</i>.</p>
+ * @public
+ */
+export interface DeployedImage {
+  /**
+   * <p>The image path you specified when you created the model.</p>
+   * @public
+   */
+  SpecifiedImage?: string | undefined;
+
+  /**
+   * <p>The specific digest path of the image hosted in this <code>ProductionVariant</code>.</p>
+   * @public
+   */
+  ResolvedImage?: string | undefined;
+
+  /**
+   * <p>The date and time when the image path for the model resolved to the <code>ResolvedImage</code> </p>
+   * @public
+   */
+  ResolutionTime?: Date | undefined;
+}
 
 /**
  * <p>The recommended configuration to use for Real-Time Inference.</p>
@@ -12238,40 +12261,4 @@ export interface FeatureGroup {
    * @public
    */
   Tags?: Tag[] | undefined;
-}
-
-/**
- * <p>The name, ARN, <code>CreationTime</code>, <code>FeatureGroup</code> values, <code>LastUpdatedTime</code> and <code>EnableOnlineStorage</code> status of a <code>FeatureGroup</code>.</p>
- * @public
- */
-export interface FeatureGroupSummary {
-  /**
-   * <p>The name of <code>FeatureGroup</code>.</p>
-   * @public
-   */
-  FeatureGroupName: string | undefined;
-
-  /**
-   * <p>Unique identifier for the <code>FeatureGroup</code>.</p>
-   * @public
-   */
-  FeatureGroupArn: string | undefined;
-
-  /**
-   * <p>A timestamp indicating the time of creation time of the <code>FeatureGroup</code>.</p>
-   * @public
-   */
-  CreationTime: Date | undefined;
-
-  /**
-   * <p>The status of a FeatureGroup. The status can be any of the following: <code>Creating</code>, <code>Created</code>, <code>CreateFail</code>, <code>Deleting</code> or <code>DetailFail</code>. </p>
-   * @public
-   */
-  FeatureGroupStatus?: FeatureGroupStatus | undefined;
-
-  /**
-   * <p>Notifies you if replicating data into the <code>OfflineStore</code> has failed. Returns either: <code>Active</code> or <code>Blocked</code>.</p>
-   * @public
-   */
-  OfflineStoreStatus?: OfflineStoreStatus | undefined;
 }

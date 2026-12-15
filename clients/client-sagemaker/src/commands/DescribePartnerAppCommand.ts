@@ -71,6 +71,9 @@ export interface DescribePartnerAppCommandOutput extends DescribePartnerAppRespo
  * //         ],
  * //       },
  * //     ],
+ * //     EventBridgeConfiguration: { // PartnerAppEventBridgeConfiguration
+ * //       EventBusName: "STRING_VALUE", // required
+ * //     },
  * //   },
  * //   AuthType: "IAM" || "IDC",
  * //   EnableIamSessionBasedIdentity: true || false,

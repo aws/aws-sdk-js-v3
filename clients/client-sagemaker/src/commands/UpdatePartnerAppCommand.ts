@@ -56,6 +56,9 @@ export interface UpdatePartnerAppCommandOutput extends UpdatePartnerAppResponse,
  *         ],
  *       },
  *     ],
+ *     EventBridgeConfiguration: { // PartnerAppEventBridgeConfiguration
+ *       EventBusName: "STRING_VALUE", // required
+ *     },
  *   },
  *   IdcConfig: { // IdcConfigInput
  *     InstanceArn: "STRING_VALUE", // required

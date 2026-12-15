@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ListSubscribedWorkteamsRequest, ListSubscribedWorkteamsResponse } from "../models/models_4";
+import type { ListSubscribedWorkteamsRequest } from "../models/models_4";
+import type { ListSubscribedWorkteamsResponse } from "../models/models_5";
 import { ListSubscribedWorkteams$ } from "../schemas/schemas_0";
 
 /**
