@@ -1,7 +1,6 @@
 // @ts-check
 
-// Updates versions for `@aws-sdk/*` local package interdependencies to `workspace:(actual version)`
-// or `workspace:^(actual version)` for free-range packages.
+// Updates versions for `@aws-sdk/*` local package interdependencies to `*`.
 
 import { basename } from "node:path";
 
