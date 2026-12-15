@@ -101,6 +101,7 @@ const _CCN = "ContactCompanyName";
 const _CE = "ConflictException";
 const _CI = "CallerIdentity";
 const _CS = "ChargeSummary";
+const _CT = "CommitmentTerm";
 const _CUPT = "ConfigurableUpfrontPricingTerm";
 const _CUPTC = "ConfigurableUpfrontPricingTermConfiguration";
 const _CURCI = "ConfigurableUpfrontRateCardItem";
@@ -111,9 +112,16 @@ const _D = "Dimension";
 const _DA = "DescribeAgreement";
 const _DAI = "DescribeAgreementInput";
 const _DAO = "DescribeAgreementOutput";
+const _DAT = "DiscountAppliesTo";
+const _DD = "DimensionDiscount";
+const _DDL = "DimensionDiscountList";
 const _DI = "DocumentItem";
 const _DL = "DimensionList";
 const _DLo = "DocumentList";
+const _DP = "DiscountProduct";
+const _DPT = "DiscountPricingTerm";
+const _DR = "DiscountRule";
+const _DRL = "DiscountRuleList";
 const _E = "Entitlement";
 const _EA = "EmailAddress";
 const _EAO = "EmailApproverOutcome";
@@ -194,6 +202,7 @@ const _NPT = "NetPaymentTerm";
 const _P = "Proposer";
 const _PCA = "PricingCurrencyAmount";
 const _PI = "PriceIncrease";
+const _PL = "ProductList";
 const _PN = "PersonName";
 const _PO = "PurchaseOrder";
 const _POu = "PurchaseOrders";
@@ -300,6 +309,7 @@ const _aT = "approvalType";
 const _aTc = "acceptanceTime";
 const _aTcc = "acceptedTerms";
 const _aTg = "agreementType";
+const _aTp = "appliesTo";
 const _aV = "agreementValue";
 const _aVS = "agreementViewSummaries";
 const _am = "amount";
@@ -333,6 +343,7 @@ const _cRh = "chargeReference";
 const _cRha = "chargeRevision";
 const _cS = "chargeSummary";
 const _cT = "clientToken";
+const _cTo = "commitmentTerm";
 const _cUPT = "configurableUpfrontPricingTerm";
 const _cUPTC = "configurableUpfrontPricingTermConfiguration";
 const _ca = "catalog";
@@ -340,12 +351,16 @@ const _co = "code";
 const _con = "configuration";
 const _cons = "constraints";
 const _d = "description";
+const _dD = "dimensionDiscounts";
 const _dK = "dimensionKey";
 const _dOA = "deployedOnAws";
 const _dOM = "dayOfMonth";
+const _dP = "discountPercentage";
+const _dPT = "discountPricingTerm";
 const _dV = "dimensionValue";
 const _dVe = "defaultValue";
 const _di = "dimensions";
+const _dis = "discounts";
 const _do = "documents";
 const _du = "duration";
 const _e = "error";
@@ -428,7 +443,9 @@ const _pI = "planInput";
 const _pIl = "planInputs";
 const _pIr = "priceIncrease";
 const _pO = "purchaseOrders";
+const _pOI = "principalOfferId";
 const _pOR = "purchaseOrderReference";
+const _pP = "priceProtection";
 const _pR = "planReference";
 const _pRAS = "paymentRequestApprovalStrategies";
 const _pRASa = "paymentRequestApprovalStrategy";
@@ -441,7 +458,8 @@ const _pSo = "policySource";
 const _pT = "partyType";
 const _pTA = "procurementToolApprover";
 const _pTAO = "procurementToolApproverOutcome";
-const _pr = "price";
+const _pr = "products";
+const _pri = "price";
 const _qC = "quotaCode";
 const _qCu = "quantityConfiguration";
 const _r = "reason";
@@ -862,6 +880,11 @@ export var ChargeSummary$: StaticStructureSchema = [3, n0, _CS,
   [_cC, _nAV, _nAVAT, _eC, _eTs, _iC, _iE],
   [0, 0, 0, () => ExpectedChargeList, () => EstimatedTaxes$, () => ItemizedChargeList, () => InvoicingEntity$]
 ];
+export var CommitmentTerm$: StaticStructureSchema = [3, n0, _CT,
+  0,
+  [_t, _i, _tA, _cC],
+  [0, 0, 0, 0], 1
+];
 export var ConfigurableUpfrontPricingTerm$: StaticStructureSchema = [3, n0, _CUPT,
   0,
   [_t, _i, _cC, _rCa, _con],
@@ -906,6 +929,31 @@ export var Dimension$: StaticStructureSchema = [3, n0, _D,
   0,
   [_dK, _dV],
   [0, 1], 2
+];
+export var DimensionDiscount$: StaticStructureSchema = [3, n0, _DD,
+  0,
+  [_dK, _dP],
+  [0, 0]
+];
+export var DiscountAppliesTo$: StaticStructureSchema = [3, n0, _DAT,
+  0,
+  [_pr],
+  [() => ProductList]
+];
+export var DiscountPricingTerm$: StaticStructureSchema = [3, n0, _DPT,
+  0,
+  [_t, _i, _dis],
+  [0, 0, () => DiscountRuleList], 1
+];
+export var DiscountProduct$: StaticStructureSchema = [3, n0, _DP,
+  0,
+  [_i],
+  [0]
+];
+export var DiscountRule$: StaticStructureSchema = [3, n0, _DR,
+  0,
+  [_aTp, _dD, _pP],
+  [() => DiscountAppliesTo$, () => DimensionDiscountList, 0], 3
 ];
 export var DocumentItem$: StaticStructureSchema = [3, n0, _DI,
   0,
@@ -959,7 +1007,7 @@ export var FixedPercentage$: StaticStructureSchema = [3, n0, _FP,
 ];
 export var FixedUpfrontPricingTerm$: StaticStructureSchema = [3, n0, _FUPT,
   0,
-  [_t, _i, _cC, _du, _pr, _gr],
+  [_t, _i, _cC, _du, _pri, _gr],
   [0, 0, 0, 0, 0, () => GrantList]
 ];
 export var FreeTrialPricingTerm$: StaticStructureSchema = [3, n0, _FTPT,
@@ -1214,8 +1262,8 @@ export var ProcurementToolApproverOutcome$: StaticStructureSchema = [3, n0, _PTA
 ];
 export var ProposalSummary$: StaticStructureSchema = [3, n0, _PS,
   0,
-  [_re, _oI, _oSI],
-  [() => Resources, 0, 0]
+  [_re, _oI, _oSI, _pOI],
+  [() => Resources, 0, 0, 0]
 ];
 export var Proposer$: StaticStructureSchema = [3, n0, _P,
   0,
@@ -1229,17 +1277,17 @@ export var PurchaseOrder$: StaticStructureSchema = [3, n0, _PO,
 ];
 export var RateCardItem$: StaticStructureSchema = [3, n0, _RCI,
   0,
-  [_dK, _pr, _rP],
+  [_dK, _pri, _rP],
   [0, 0, () => RegionalPriceList]
 ];
 export var RecurringPaymentTerm$: StaticStructureSchema = [3, n0, _RPT,
   0,
-  [_t, _i, _cC, _bP, _pr],
+  [_t, _i, _cC, _bP, _pri],
   [0, 0, 0, 0, 0]
 ];
 export var RegionalPrice$: StaticStructureSchema = [3, n0, _RP,
   0,
-  [_reg, _pr],
+  [_reg, _pri],
   [0, 0], 2
 ];
 export var RejectAgreementApprovalInput$: StaticStructureSchema = [3, n0, _RAAI,
@@ -1493,8 +1541,14 @@ var ConfigurableUpfrontRateCardList: StaticListSchema = [1, n0, _CURCL,
   0, () => ConfigurableUpfrontRateCardItem$
 ];
 var ContactTypeList = 64 | 0;
+var DimensionDiscountList: StaticListSchema = [1, n0, _DDL,
+  0, () => DimensionDiscount$
+];
 var DimensionList: StaticListSchema = [1, n0, _DL,
   0, () => Dimension$
+];
+var DiscountRuleList: StaticListSchema = [1, n0, _DRL,
+  0, () => DiscountRule$
 ];
 var DocumentList: StaticListSchema = [1, n0, _DLo,
   0, () => DocumentItem$
@@ -1521,6 +1575,9 @@ var PaymentRequestSummaryList: StaticListSchema = [1, n0, _PRSL,
 ];
 var PaymentScheduleEntryList: StaticListSchema = [1, n0, _PSEL,
   0, () => PaymentScheduleEntry$
+];
+var ProductList: StaticListSchema = [1, n0, _PL,
+  0, () => DiscountProduct$
 ];
 var PurchaseOrders: StaticListSchema = [1, n0, _POu,
   0, () => PurchaseOrder$
@@ -1554,8 +1611,8 @@ var ValidationExceptionFieldList: StaticListSchema = [1, n0, _VEFL,
 ];
 export var AcceptedTerm$: StaticUnionSchema = [4, n0, _AT,
   0,
-  [_lT, _sTu, _rTen, _uBPT, _cUPT, _bPT, _rPT, _vT, _pST, _fTPT, _fUPT, _vPT, _nPT],
-  [() => LegalTerm$, () => SupportTerm$, () => RenewalTerm$, () => UsageBasedPricingTerm$, () => ConfigurableUpfrontPricingTerm$, () => ByolPricingTerm$, () => RecurringPaymentTerm$, () => ValidityTerm$, () => PaymentScheduleTerm$, () => FreeTrialPricingTerm$, () => FixedUpfrontPricingTerm$, () => VariablePaymentTerm$, () => NetPaymentTerm$]
+  [_lT, _sTu, _rTen, _uBPT, _cUPT, _bPT, _rPT, _vT, _pST, _fTPT, _fUPT, _vPT, _nPT, _dPT, _cTo],
+  [() => LegalTerm$, () => SupportTerm$, () => RenewalTerm$, () => UsageBasedPricingTerm$, () => ConfigurableUpfrontPricingTerm$, () => ByolPricingTerm$, () => RecurringPaymentTerm$, () => ValidityTerm$, () => PaymentScheduleTerm$, () => FreeTrialPricingTerm$, () => FixedUpfrontPricingTerm$, () => VariablePaymentTerm$, () => NetPaymentTerm$, () => DiscountPricingTerm$, () => CommitmentTerm$]
 ];
 export var AgreementApprovalPlan$: StaticUnionSchema = [4, n0, _AAPgr,
   0,
@@ -1569,8 +1626,8 @@ export var AgreementApprovalPlanInput$: StaticUnionSchema = [4, n0, _AAPIg,
 ];
 export var AgreementRequestTerm$: StaticUnionSchema = [4, n0, _ART,
   0,
-  [_lT, _sTu, _rTen, _uBPT, _cUPT, _bPT, _rPT, _vT, _pST, _fTPT, _fUPT, _vPT, _nPT],
-  [() => LegalTerm$, () => SupportTerm$, () => RenewalTerm$, () => UsageBasedPricingTerm$, () => ConfigurableUpfrontPricingTerm$, () => ByolPricingTerm$, () => RecurringPaymentTerm$, () => ValidityTerm$, () => PaymentScheduleTerm$, () => FreeTrialPricingTerm$, () => FixedUpfrontPricingTerm$, () => VariablePaymentTerm$, () => NetPaymentTerm$]
+  [_lT, _sTu, _rTen, _uBPT, _cUPT, _bPT, _rPT, _vT, _pST, _fTPT, _fUPT, _vPT, _nPT, _dPT, _cTo],
+  [() => LegalTerm$, () => SupportTerm$, () => RenewalTerm$, () => UsageBasedPricingTerm$, () => ConfigurableUpfrontPricingTerm$, () => ByolPricingTerm$, () => RecurringPaymentTerm$, () => ValidityTerm$, () => PaymentScheduleTerm$, () => FreeTrialPricingTerm$, () => FixedUpfrontPricingTerm$, () => VariablePaymentTerm$, () => NetPaymentTerm$, () => DiscountPricingTerm$, () => CommitmentTerm$]
 ];
 export var Approver$: StaticUnionSchema = [4, n0, _Ap,
   0,

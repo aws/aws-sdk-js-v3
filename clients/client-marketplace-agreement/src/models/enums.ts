@@ -207,6 +207,19 @@ export type PaymentRequestStatus = (typeof PaymentRequestStatus)[keyof typeof Pa
  * @public
  * @enum
  */
+export const PriceProtection = {
+  DISABLED: "Disabled",
+  ENABLED: "Enabled",
+} as const;
+/**
+ * @public
+ */
+export type PriceProtection = (typeof PriceProtection)[keyof typeof PriceProtection];
+
+/**
+ * @public
+ * @enum
+ */
 export const PaymentRequestApprovalStrategy = {
   AUTO_APPROVE_ON_CREATION: "AUTO_APPROVE_ON_CREATION",
   AUTO_APPROVE_ON_EXPIRATION: "AUTO_APPROVE_ON_EXPIRATION",
@@ -296,6 +309,7 @@ export const AgreementEntitlementStatusReasonCode = {
   ACCOUNT_SUSPENDED: "ACCOUNT_SUSPENDED",
   AGREEMENT_ACTIVE: "AGREEMENT_ACTIVE",
   AGREEMENT_INACTIVE: "AGREEMENT_INACTIVE",
+  DEPROVISIONING_IN_PROGRESS: "DEPROVISIONING_IN_PROGRESS",
   FUTURE_START_DATE: "FUTURE_START_DATE",
   INCOMPATIBLE_CURRENCY: "INCOMPATIBLE_CURRENCY",
   INVALID_PAYMENT_INSTRUMENT: "INVALID_PAYMENT_INSTRUMENT",

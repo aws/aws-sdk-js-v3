@@ -221,6 +221,34 @@ export interface GetAgreementTermsCommandOutput extends GetAgreementTermsOutput,
  * //         id: "STRING_VALUE",
  * //         paymentDuePeriod: "STRING_VALUE",
  * //       },
+ * //       discountPricingTerm: { // DiscountPricingTerm
+ * //         type: "STRING_VALUE", // required
+ * //         id: "STRING_VALUE",
+ * //         discounts: [ // DiscountRuleList
+ * //           { // DiscountRule
+ * //             appliesTo: { // DiscountAppliesTo
+ * //               products: [ // ProductList
+ * //                 { // DiscountProduct
+ * //                   id: "STRING_VALUE",
+ * //                 },
+ * //               ],
+ * //             },
+ * //             dimensionDiscounts: [ // DimensionDiscountList // required
+ * //               { // DimensionDiscount
+ * //                 dimensionKey: "STRING_VALUE",
+ * //                 discountPercentage: "STRING_VALUE",
+ * //               },
+ * //             ],
+ * //             priceProtection: "Enabled" || "Disabled", // required
+ * //           },
+ * //         ],
+ * //       },
+ * //       commitmentTerm: { // CommitmentTerm
+ * //         type: "STRING_VALUE", // required
+ * //         id: "STRING_VALUE",
+ * //         totalAmount: "STRING_VALUE",
+ * //         currencyCode: "STRING_VALUE",
+ * //       },
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

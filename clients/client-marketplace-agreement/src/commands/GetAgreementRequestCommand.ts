@@ -105,6 +105,7 @@ export interface GetAgreementRequestCommandOutput extends GetAgreementRequestOut
  * //     ],
  * //     offerId: "STRING_VALUE",
  * //     offerSetId: "STRING_VALUE",
+ * //     principalOfferId: "STRING_VALUE",
  * //   },
  * // };
  *

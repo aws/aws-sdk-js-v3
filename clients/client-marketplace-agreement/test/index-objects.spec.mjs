@@ -93,6 +93,7 @@ import {
   CancelAgreementRequestOutput$,
   Charge$,
   ChargeSummary$,
+  CommitmentTerm$,
   ConfigurableUpfrontPricingTerm$,
   ConfigurableUpfrontPricingTermConfiguration$,
   ConfigurableUpfrontRateCardItem$,
@@ -109,6 +110,11 @@ import {
   DescribeAgreementInput$,
   DescribeAgreementOutput$,
   Dimension$,
+  DimensionDiscount$,
+  DiscountAppliesTo$,
+  DiscountPricingTerm$,
+  DiscountProduct$,
+  DiscountRule$,
   DocumentItem$,
   EmailApprover$,
   EmailApproverOutcome$,
@@ -227,6 +233,7 @@ import {
   PaymentScheduleTermTemplate$,
   PercentageRange$,
   PriceIncrease$,
+  PriceProtection,
   PricingCurrencyAmount$,
   ProcurementToolApprover$,
   ProcurementToolApproverOutcome$,
@@ -438,6 +445,7 @@ assert(typeof CancelAgreementRequestInput$ === "object");
 assert(typeof CancelAgreementRequestOutput$ === "object");
 assert(typeof Charge$ === "object");
 assert(typeof ChargeSummary$ === "object");
+assert(typeof CommitmentTerm$ === "object");
 assert(typeof ConfigurableUpfrontPricingTerm$ === "object");
 assert(typeof ConfigurableUpfrontPricingTermConfiguration$ === "object");
 assert(typeof ConfigurableUpfrontRateCardItem$ === "object");
@@ -447,6 +455,11 @@ assert(typeof CreateAgreementRequestOutput$ === "object");
 assert(typeof DescribeAgreementInput$ === "object");
 assert(typeof DescribeAgreementOutput$ === "object");
 assert(typeof Dimension$ === "object");
+assert(typeof DimensionDiscount$ === "object");
+assert(typeof DiscountAppliesTo$ === "object");
+assert(typeof DiscountPricingTerm$ === "object");
+assert(typeof DiscountProduct$ === "object");
+assert(typeof DiscountRule$ === "object");
 assert(typeof DocumentItem$ === "object");
 assert(typeof EmailApprover$ === "object");
 assert(typeof EmailApproverOutcome$ === "object");
@@ -575,6 +588,7 @@ assert(typeof LineItemGroupBy === "object");
 assert(typeof OfferVisibilityScope === "object");
 assert(typeof PaymentRequestApprovalStrategy === "object");
 assert(typeof PaymentRequestStatus === "object");
+assert(typeof PriceProtection === "object");
 assert(typeof ResourceType === "object");
 assert(typeof SortOrder === "object");
 assert(typeof TaxEstimation === "object");

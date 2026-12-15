@@ -75,6 +75,7 @@ export interface SearchAgreementsCommandOutput extends SearchAgreementsOutput, _
  * //         ],
  * //         offerId: "STRING_VALUE",
  * //         offerSetId: "STRING_VALUE",
+ * //         principalOfferId: "STRING_VALUE",
  * //       },
  * //       status: "ACTIVE" || "ARCHIVED" || "CANCELLED" || "EXPIRED" || "RENEWED" || "REPLACED" || "ROLLED_BACK" || "SUPERSEDED" || "TERMINATED",
  * //       entitlements: [ // EntitlementList

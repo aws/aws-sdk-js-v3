@@ -23,6 +23,7 @@ import type {
   OfferVisibilityScope,
   PaymentRequestApprovalStrategy,
   PaymentRequestStatus,
+  PriceProtection,
   SortOrder,
   TaxEstimation,
   Timing,
@@ -333,6 +334,36 @@ export interface ByolPricingTerm {
 }
 
 /**
+ * <p>Defines the total pre-tax amount that the acceptor commits to spend over the duration of the agreement. Charges under the other accepted terms count toward the commitment. If those charges' total is less than the commitment by the end of the agreement, the acceptor is billed for the difference.</p>
+ * @public
+ */
+export interface CommitmentTerm {
+  /**
+   * <p>Type of the term.</p>
+   * @public
+   */
+  type: string | undefined;
+
+  /**
+   * <p>The unique identifier for the term.</p>
+   * @public
+   */
+  id?: string | undefined;
+
+  /**
+   * <p>The total amount committed for the duration of the agreement, before tax, in the currency given by <code>currencyCode</code>.</p>
+   * @public
+   */
+  totalAmount?: string | undefined;
+
+  /**
+   * <p>The currency of the committed pre-tax amount.</p>
+   * @public
+   */
+  currencyCode?: string | undefined;
+}
+
+/**
  * <p>Defines the dimensions that the acceptor has purchased from the overall set of dimensions presented in the rate card.</p>
  * @public
  */
@@ -504,6 +535,96 @@ export interface ConfigurableUpfrontPricingTerm {
    * @public
    */
   configuration?: ConfigurableUpfrontPricingTermConfiguration | undefined;
+}
+
+/**
+ * <p>A product that a discount rule applies to.</p>
+ * @public
+ */
+export interface DiscountProduct {
+  /**
+   * <p>The unique identifier of the product.</p>
+   * @public
+   */
+  id?: string | undefined;
+}
+
+/**
+ * <p>The scope of a discount rule.</p>
+ * @public
+ */
+export interface DiscountAppliesTo {
+  /**
+   * <p>The products that the discount rule applies to.</p>
+   * @public
+   */
+  products?: DiscountProduct[] | undefined;
+}
+
+/**
+ * <p>The discount for one dimension.</p>
+ * @public
+ */
+export interface DimensionDiscount {
+  /**
+   * <p>The key of the dimension that the discount applies to.</p>
+   * @public
+   */
+  dimensionKey?: string | undefined;
+
+  /**
+   * <p>The discount percentage, from <code>0</code> to <code>100</code> with up to two decimal places (for example, <code>30.00</code>).</p>
+   * @public
+   */
+  discountPercentage?: string | undefined;
+}
+
+/**
+ * <p>A discount rule that applies per-dimension discounts to a set of products.</p>
+ * @public
+ */
+export interface DiscountRule {
+  /**
+   * <p>The products that the discount rule applies to.</p>
+   * @public
+   */
+  appliesTo: DiscountAppliesTo | undefined;
+
+  /**
+   * <p>The discount percentage for each dimension that the rule covers.</p>
+   * @public
+   */
+  dimensionDiscounts: DimensionDiscount[] | undefined;
+
+  /**
+   * <p>Whether price protection applies to the rule. Price protection covers whole products rather than only the discounted dimensions. When <code>Enabled</code>, the base-offer price at acceptance becomes the maximum price for every dimension that the base offer prices at acceptance, including dimensions that no rule discounts. A later price increase doesn't apply to those dimensions, and a later price decrease does.</p>
+   * @public
+   */
+  priceProtection: PriceProtection | undefined;
+}
+
+/**
+ * <p>The discounts of a <code>PrincipalPurchaseAgreement</code>. Each discount rule applies percentage discounts to dimensions of one or more products. The discount applies to the price of the offer that the buyer buys each product through (the base offer). If no rule covers a dimension, its price isn't discounted.</p>
+ * @public
+ */
+export interface DiscountPricingTerm {
+  /**
+   * <p>Type of the term.</p>
+   * @public
+   */
+  type: string | undefined;
+
+  /**
+   * <p>The unique identifier for the term.</p>
+   * @public
+   */
+  id?: string | undefined;
+
+  /**
+   * <p>The discount rules of the term. If more than one rule covers the same product and dimension pair, the largest discount percentage among them applies.</p>
+   * @public
+   */
+  discounts?: DiscountRule[] | undefined;
 }
 
 /**
@@ -1150,7 +1271,9 @@ export interface VariablePaymentTerm {
  */
 export type AcceptedTerm =
   | AcceptedTerm.ByolPricingTermMember
+  | AcceptedTerm.CommitmentTermMember
   | AcceptedTerm.ConfigurableUpfrontPricingTermMember
+  | AcceptedTerm.DiscountPricingTermMember
   | AcceptedTerm.FixedUpfrontPricingTermMember
   | AcceptedTerm.FreeTrialPricingTermMember
   | AcceptedTerm.LegalTermMember
@@ -1186,6 +1309,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1207,6 +1332,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1228,6 +1355,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1249,6 +1378,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1270,6 +1401,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1291,6 +1424,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1312,6 +1447,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1333,6 +1470,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1354,6 +1493,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1375,6 +1516,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1396,6 +1539,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm: FixedUpfrontPricingTerm;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1417,6 +1562,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm: VariablePaymentTerm;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -1438,6 +1585,54 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm: NetPaymentTerm;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The percentage discounts that a <code>PrincipalPurchaseAgreement</code> applies to the buyer's base-offer prices for the covered products and dimensions.</p>
+   * @public
+   */
+  export interface DiscountPricingTermMember {
+    legalTerm?: never;
+    supportTerm?: never;
+    renewalTerm?: never;
+    usageBasedPricingTerm?: never;
+    configurableUpfrontPricingTerm?: never;
+    byolPricingTerm?: never;
+    recurringPaymentTerm?: never;
+    validityTerm?: never;
+    paymentScheduleTerm?: never;
+    freeTrialPricingTerm?: never;
+    fixedUpfrontPricingTerm?: never;
+    variablePaymentTerm?: never;
+    netPaymentTerm?: never;
+    discountPricingTerm: DiscountPricingTerm;
+    commitmentTerm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Defines the total pre-tax amount that the acceptor commits to spend over the duration of the agreement. Charges under the other accepted terms count toward the commitment. If those charges' total is less than the commitment by the end of the agreement, the acceptor is billed for the difference.</p>
+   * @public
+   */
+  export interface CommitmentTermMember {
+    legalTerm?: never;
+    supportTerm?: never;
+    renewalTerm?: never;
+    usageBasedPricingTerm?: never;
+    configurableUpfrontPricingTerm?: never;
+    byolPricingTerm?: never;
+    recurringPaymentTerm?: never;
+    validityTerm?: never;
+    paymentScheduleTerm?: never;
+    freeTrialPricingTerm?: never;
+    fixedUpfrontPricingTerm?: never;
+    variablePaymentTerm?: never;
+    netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm: CommitmentTerm;
     $unknown?: never;
   }
 
@@ -1458,6 +1653,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown: [string, any];
   }
 
@@ -1479,6 +1676,8 @@ export namespace AcceptedTerm {
     fixedUpfrontPricingTerm: (value: FixedUpfrontPricingTerm) => T;
     variablePaymentTerm: (value: VariablePaymentTerm) => T;
     netPaymentTerm: (value: NetPaymentTerm) => T;
+    discountPricingTerm: (value: DiscountPricingTerm) => T;
+    commitmentTerm: (value: CommitmentTerm) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -2236,22 +2435,28 @@ export interface AgreementInvoiceLineItemGroupSummary {
  */
 export interface ProposalSummary {
   /**
-   * <p>The list of resources involved in the agreement.</p>
+   * <p>The list of resources involved in the agreement. The list is empty for a <code>PrincipalPurchaseAgreement</code>, which covers no resources.</p>
    * @public
    */
   resources?: Resource[] | undefined;
 
   /**
-   * <p>The unique identifier of the offer in AWS Marketplace.</p>
+   * <p>The unique identifier of the offer in AWS Marketplace. This field is present only for a <code>PurchaseAgreement</code>.</p>
    * @public
    */
   offerId?: string | undefined;
 
   /**
-   * <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p>
+   * <p>A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context. This field is present only for a <code>PurchaseAgreement</code>.</p>
    * @public
    */
   offerSetId?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the principal offer that the agreement comes from. This field is present only for a <code>PrincipalPurchaseAgreement</code>.</p>
+   * @public
+   */
+  principalOfferId?: string | undefined;
 }
 
 /**
@@ -2296,7 +2501,9 @@ export interface AgreementRequestSummary {
  */
 export type AgreementRequestTerm =
   | AgreementRequestTerm.ByolPricingTermMember
+  | AgreementRequestTerm.CommitmentTermMember
   | AgreementRequestTerm.ConfigurableUpfrontPricingTermMember
+  | AgreementRequestTerm.DiscountPricingTermMember
   | AgreementRequestTerm.FixedUpfrontPricingTermMember
   | AgreementRequestTerm.FreeTrialPricingTermMember
   | AgreementRequestTerm.LegalTermMember
@@ -2332,6 +2539,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2353,6 +2562,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2374,6 +2585,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2395,6 +2608,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2416,6 +2631,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2437,6 +2654,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2458,6 +2677,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2479,6 +2700,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2500,6 +2723,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2521,6 +2746,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2542,6 +2769,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm: FixedUpfrontPricingTerm;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2563,6 +2792,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm: VariablePaymentTerm;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2584,6 +2815,54 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm: NetPaymentTerm;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The percentage discounts that a <code>PrincipalPurchaseAgreement</code> applies to the buyer's base-offer prices for the covered products and dimensions.</p>
+   * @public
+   */
+  export interface DiscountPricingTermMember {
+    legalTerm?: never;
+    supportTerm?: never;
+    renewalTerm?: never;
+    usageBasedPricingTerm?: never;
+    configurableUpfrontPricingTerm?: never;
+    byolPricingTerm?: never;
+    recurringPaymentTerm?: never;
+    validityTerm?: never;
+    paymentScheduleTerm?: never;
+    freeTrialPricingTerm?: never;
+    fixedUpfrontPricingTerm?: never;
+    variablePaymentTerm?: never;
+    netPaymentTerm?: never;
+    discountPricingTerm: DiscountPricingTerm;
+    commitmentTerm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Defines the total pre-tax amount that the acceptor commits to spend over the duration of the agreement. Charges under the other accepted terms count toward the commitment. If those charges' total is less than the commitment by the end of the agreement, the acceptor is billed for the difference.</p>
+   * @public
+   */
+  export interface CommitmentTermMember {
+    legalTerm?: never;
+    supportTerm?: never;
+    renewalTerm?: never;
+    usageBasedPricingTerm?: never;
+    configurableUpfrontPricingTerm?: never;
+    byolPricingTerm?: never;
+    recurringPaymentTerm?: never;
+    validityTerm?: never;
+    paymentScheduleTerm?: never;
+    freeTrialPricingTerm?: never;
+    fixedUpfrontPricingTerm?: never;
+    variablePaymentTerm?: never;
+    netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm: CommitmentTerm;
     $unknown?: never;
   }
 
@@ -2604,6 +2883,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    discountPricingTerm?: never;
+    commitmentTerm?: never;
     $unknown: [string, any];
   }
 
@@ -2625,6 +2906,8 @@ export namespace AgreementRequestTerm {
     fixedUpfrontPricingTerm: (value: FixedUpfrontPricingTerm) => T;
     variablePaymentTerm: (value: VariablePaymentTerm) => T;
     netPaymentTerm: (value: NetPaymentTerm) => T;
+    discountPricingTerm: (value: DiscountPricingTerm) => T;
+    commitmentTerm: (value: CommitmentTerm) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -3696,7 +3979,7 @@ export interface EstimatedCharges {
   currencyCode?: string | undefined;
 
   /**
-   * <p>The total known amount customer has to pay across the lifecycle of the agreement.</p> <note> <p>This is the total contract value if accepted terms contain <code>ConfigurableUpfrontPricingTerm</code> or <code>FixedUpfrontPricingTerm</code>. In the case of pure contract pricing, this will be the total value of the contract. In the case of contracts with consumption pricing, this will only include the committed value and not include any overages that occur.</p> <p>If the accepted terms contain <code>PaymentScheduleTerm</code>, it will be the total payment schedule amount. This occurs when flexible payment schedule is used, and is the sum of all invoice charges in the payment schedule.</p> <p>In case a customer has amended an agreement, by purchasing more units of any dimension, this will include both the original cost as well as the added cost incurred due to addition of new units. </p> <p>This is <code>0</code> if the accepted terms contain <code>UsageBasedPricingTerm</code> without <code>ConfigurableUpfrontPricingTerm</code> or <code>RecurringPaymentTerm</code>. This occurs for usage-based pricing (such as SaaS metered or AMI/container hourly or monthly), because the exact usage is not known upfront.</p> </note>
+   * <p>The total known pre-tax amount the customer has to pay across the lifecycle of the agreement.</p> <note> <p>This is the sum of the upfront and scheduled charges across the agreement's revisions, such as those under <code>ConfigurableUpfrontPricingTerm</code>, <code>FixedUpfrontPricingTerm</code>, and <code>PaymentScheduleTerm</code>. If the accepted terms contain <code>VariablePaymentTerm</code>, this sum also includes that term's <code>maxTotalChargeAmount</code>, which is the maximum possible charge via payment requests, not an actual scheduled or upfront charge.</p> <p>If the accepted terms contain <code>CommitmentTerm</code>, the agreement value is the greater of that sum and the commitment's <code>totalAmount</code>.</p> <p>The agreement value doesn't include charges under <code>UsageBasedPricingTerm</code> or <code>RecurringPaymentTerm</code>, because their value isn't specified upfront.</p> </note>
    * @public
    */
   agreementValue?: string | undefined;
@@ -3755,7 +4038,7 @@ export interface DescribeAgreementOutput {
   acceptanceTime?: Date | undefined;
 
   /**
-   * <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>VendorInsightsAgreement</code>.</p>
+   * <p>The type of agreement. Values are <code>PurchaseAgreement</code> or <code>PrincipalPurchaseAgreement</code>.</p>
    * @public
    */
   agreementType?: string | undefined;
@@ -5346,7 +5629,7 @@ export interface SearchAgreementsInput {
   catalog?: string | undefined;
 
   /**
-   * <p>The filter name and value pair used to return a specific list of results.</p> <p>The following filters are supported:</p> <ul> <li> <p> <code>ResourceIdentifier</code> – The unique identifier of the resource.</p> </li> <li> <p> <code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>).</p> </li> <li> <p> <code>PartyType</code> – The party type of the caller. Use <code>Proposer</code> or <code>Acceptor</code>.</p> </li> <li> <p> <code>AcceptorAccountId</code> – The AWS account ID of the party accepting the agreement terms.</p> </li> <li> <p> <code>OfferId</code> – The unique identifier of the offer in which the terms are registered in the agreement token.</p> </li> <li> <p> <code>Status</code> – The current status of the agreement. Values include <code>ACTIVE</code>, <code>CANCELLED</code>, <code>EXPIRED</code>, <code>RENEWED</code>, <code>REPLACED</code>, and <code>TERMINATED</code>.</p> </li> <li> <p> <code>BeforeEndTime</code> – A date used to filter agreements with a date before the <code>endTime</code> of an agreement.</p> </li> <li> <p> <code>AfterEndTime</code> – A date used to filter agreements with a date after the <code>endTime</code> of an agreement.</p> </li> <li> <p> <code>BeforeStartTime</code> – A date used to filter agreements with a date before the <code>startTime</code> of an agreement.</p> </li> <li> <p> <code>AfterStartTime</code> – A date used to filter agreements with a date after the <code>startTime</code> of an agreement.</p> </li> <li> <p> <code>BeforeLastUpdateTime</code> – A date used to filter agreements with a date before the <code>lastUpdateTime</code> of an agreement.</p> </li> <li> <p> <code>AfterLastUpdateTime</code> – A date used to filter agreements with a date after the <code>lastUpdateTime</code> of an agreement.</p> </li> <li> <p> <code>AgreementType</code> – The type of agreement. Supported value includes <code>PurchaseAgreement</code>.</p> </li> <li> <p> <code>OfferSetId</code> – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p> </li> <li> <p> <code>EndTimeBehaviorType</code> – What happens to the agreement when it reaches its end date. Values include <code>RENEW</code>, <code>REPLACE</code>, and <code>EXPIRE</code>.</p> </li> <li> <p> <code>EndTimeBehaviorReasonCode</code> – The reason why the agreement doesn't renew at its end date. Values include <code>PROPOSER_RENEW_OPTED_OUT</code>, <code>ACCEPTOR_RENEW_OPTED_OUT</code>, <code>NO_RENEWAL_TERM</code>, and <code>RENEWAL_LIMIT_EXHAUSTED</code>.</p> </li> <li> <p> <code>InitialAgreementId</code> – The unique identifier of the very first agreement in a chain of related agreements. Use this filter to return every agreement in the same chain.</p> </li> <li> <p> <code>LicenseArn</code> – The Amazon Resource Name (ARN) of the AWS License Manager license associated with an entitlement granted by the agreement.</p> </li> <li> <p> <code>IncludesContactOfType</code> – The type of contact information on file for the agreement. Supported value includes <code>ACCEPTOR</code>.</p> </li> </ul> <p>A proposer can use any combination of the preceding filters along with <code>AgreementType</code>, which is required.</p> <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code>:</p> <ul> <li> <p> <code>AgreementType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> + <code>EndTime</code> </p> </li> </ul> <note> <p>To filter by <code>EndTime</code>, you can use <code>BeforeEndTime</code>, <code>AfterEndTime</code>, or both.</p> </note>
+   * <p>The filter name and value pair used to return a specific list of results.</p> <p>The following filters are supported:</p> <ul> <li> <p> <code>ResourceIdentifier</code> – The unique identifier of the resource. This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p> </li> <li> <p> <code>ResourceType</code> – Type of the resource, which is the product (<code>AmiProduct</code>, <code>ContainerProduct</code>, <code>SaaSProduct</code>, <code>ProfessionalServicesProduct</code>, or <code>MachineLearningProduct</code>). This filter is supported for a <code>PurchaseAgreement</code>, not for a <code>PrincipalPurchaseAgreement</code>.</p> </li> <li> <p> <code>PartyType</code> – The party type of the caller. Use <code>Proposer</code> or <code>Acceptor</code>.</p> </li> <li> <p> <code>AcceptorAccountId</code> – The AWS account ID of the party accepting the agreement terms.</p> </li> <li> <p> <code>OfferId</code> – The unique identifier of the offer in which the terms are registered in the agreement token.</p> </li> <li> <p> <code>Status</code> – The current status of the agreement. Values include <code>ACTIVE</code>, <code>CANCELLED</code>, <code>EXPIRED</code>, <code>RENEWED</code>, <code>REPLACED</code>, and <code>TERMINATED</code>.</p> </li> <li> <p> <code>BeforeEndTime</code> – A date used to filter agreements with a date before the <code>endTime</code> of an agreement.</p> </li> <li> <p> <code>AfterEndTime</code> – A date used to filter agreements with a date after the <code>endTime</code> of an agreement.</p> </li> <li> <p> <code>BeforeStartTime</code> – A date used to filter agreements with a date before the <code>startTime</code> of an agreement.</p> </li> <li> <p> <code>AfterStartTime</code> – A date used to filter agreements with a date after the <code>startTime</code> of an agreement.</p> </li> <li> <p> <code>BeforeLastUpdateTime</code> – A date used to filter agreements with a date before the <code>lastUpdateTime</code> of an agreement.</p> </li> <li> <p> <code>AfterLastUpdateTime</code> – A date used to filter agreements with a date after the <code>lastUpdateTime</code> of an agreement.</p> </li> <li> <p> <code>AgreementType</code> – The type of agreement. Supported values include <code>PurchaseAgreement</code> and <code>PrincipalPurchaseAgreement</code>.</p> </li> <li> <p> <code>OfferSetId</code> – A unique identifier for the offer set containing this offer. All agreements created from offers in this set include this identifier as context.</p> </li> <li> <p> <code>EndTimeBehaviorType</code> – What happens to the agreement when it reaches its end date. Values include <code>RENEW</code>, <code>REPLACE</code>, and <code>EXPIRE</code>.</p> </li> <li> <p> <code>EndTimeBehaviorReasonCode</code> – The reason why the agreement doesn't renew at its end date. Values include <code>PROPOSER_RENEW_OPTED_OUT</code>, <code>ACCEPTOR_RENEW_OPTED_OUT</code>, <code>NO_RENEWAL_TERM</code>, and <code>RENEWAL_LIMIT_EXHAUSTED</code>.</p> </li> <li> <p> <code>InitialAgreementId</code> – The unique identifier of the very first agreement in a chain of related agreements. Use this filter to return every agreement in the same chain.</p> </li> <li> <p> <code>LicenseArn</code> – The Amazon Resource Name (ARN) of the AWS License Manager license associated with an entitlement granted by the agreement.</p> </li> <li> <p> <code>IncludesContactOfType</code> – The type of contact information on file for the agreement. Supported value includes <code>ACCEPTOR</code>.</p> </li> </ul> <p>The <code>PartyType</code> filter is required. If you omit <code>AgreementType</code>, the search returns <code>PurchaseAgreement</code> agreements.</p> <p>When the <code>PartyType</code> is <code>Proposer</code>, you can use any combination of the preceding filters that the requested agreement type supports.</p> <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PurchaseAgreement</code>:</p> <ul> <li> <p> <code>AgreementType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceIdentifier</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>ResourceType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferId</code> + <code>Status</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>OfferSetId</code> + <code>Status</code> + <code>EndTime</code> </p> </li> </ul> <p>The following filter combinations are supported when the <code>PartyType</code> is <code>Acceptor</code> and the <code>AgreementType</code> is <code>PrincipalPurchaseAgreement</code>:</p> <ul> <li> <p> <code>AgreementType</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>EndTime</code> </p> </li> <li> <p> <code>AgreementType</code> + <code>Status</code> + <code>EndTime</code> </p> </li> </ul> <note> <p>To filter by <code>EndTime</code>, you can use <code>BeforeEndTime</code>, <code>AfterEndTime</code>, or both.</p> </note>
    * @public
    */
   filters?: Filter[] | undefined;

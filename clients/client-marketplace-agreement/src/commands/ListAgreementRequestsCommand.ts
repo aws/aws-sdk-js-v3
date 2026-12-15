@@ -57,6 +57,7 @@ export interface ListAgreementRequestsCommandOutput extends ListAgreementRequest
  * //         ],
  * //         offerId: "STRING_VALUE",
  * //         offerSetId: "STRING_VALUE",
+ * //         principalOfferId: "STRING_VALUE",
  * //       },
  * //     },
  * //   ],
