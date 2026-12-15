@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1191.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1190.0...v3.1191.0) (2026-12-15)
+
+
+### Features
+
+* **client-appstream:** Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications ([75e324e](https://github.com/aws/aws-sdk-js-v3/commit/75e324e1fd8e9368b37dbb2fa625898d7b2c1ba2))
+
+
+
+
+
 # [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
 
 **Note:** Version bump only for package @aws-sdk/client-appstream

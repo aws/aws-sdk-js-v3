@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1191.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1190.0...v3.1191.0) (2026-12-15)
+
+
+### Features
+
+* **client-bedrock-agentcore-control:** Adds listingFailureMode to gateway MCP configurations to skip targets that fail during list operations. Adds enableScopeDiscovery to discover the OAuth scopes that an MCP server target requires. ([7037bba](https://github.com/aws/aws-sdk-js-v3/commit/7037bba57ca92bc71a52d8ee338a7fc3d36d37db))
+
+
+
+
+
 # [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
 
 **Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore-control

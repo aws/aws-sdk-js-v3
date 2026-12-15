@@ -23,6 +23,13 @@
 
 
 
+
+# 0.2.0 (2026-12-15)
+### Features
+* **dynamic-client:** add paginators and waiters ([#8478](https://github.com/aws/aws-sdk-js-v3/issues/8478)) ([a09b445](https://github.com/aws/aws-sdk-js-v3/commit/a09b445e8675ed64725a88050a41d922710fdf37))
+
+
+
 # 0.1.21 (2026-12-14)
 ### Chores
 * **dynamic-client:** update dependencies.

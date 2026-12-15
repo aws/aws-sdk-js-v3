@@ -3,6 +3,35 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1191.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1190.0...v3.1191.0) (2026-12-15)
+
+
+### Features
+
+* **client-appstream:** Adds WNO (Workspace Network Optimizer) Stack Level Setting to Workspaces Applications ([75e324e](https://github.com/aws/aws-sdk-js-v3/commit/75e324e1fd8e9368b37dbb2fa625898d7b2c1ba2))
+* **client-bedrock-agentcore-control:** Adds listingFailureMode to gateway MCP configurations to skip targets that fail during list operations. Adds enableScopeDiscovery to discover the OAuth scopes that an MCP server target requires. ([7037bba](https://github.com/aws/aws-sdk-js-v3/commit/7037bba57ca92bc71a52d8ee338a7fc3d36d37db))
+* **client-bedrock-agentcore:** Adds enableScopeDiscovery to the shared OAuth credential provider configuration. Scope discovery isn't supported for outbound authentication from a harness to a gateway. ([dde1dcc](https://github.com/aws/aws-sdk-js-v3/commit/dde1dcceb22bff62f6ccac7f44f032f0c06590c8))
+* **client-coda-access:** Introducing AWS IAM CODA Access, which gives service providers scoped, short-term access to the customer accounts delegated to them, with CloudTrail audit visibility. ([44aeaea](https://github.com/aws/aws-sdk-js-v3/commit/44aeaeaa5bd82fc20cb0c9ce4a5d5b8d5ca6a98e))
+* **client-coda:** Introducing AWS IAM CODA, a multi-account access service that lets service providers operate across customer accounts and AWS Organizations through customer-approved delegations. ([496e56d](https://github.com/aws/aws-sdk-js-v3/commit/496e56dcd4f62fee61f1a9749bcf3d862c2908ec))
+* **client-connect:** This release adds ChannelsConfig to UpdateTrafficDistribution and GetTrafficDistribution, and CaseReferenceId, a unique identifier for a case, to the CaseEntry object in the Cases field of the Contact object returned by DescribeContact. ([798cc49](https://github.com/aws/aws-sdk-js-v3/commit/798cc492e44eca954e32be866e0c40ec3a40ccc9))
+* **client-devops-agent:** Adds notification policies. Set notificationPolicy on AssociateService or UpdateAssociation to turn off an integration's notifications or filter them by priority, triage outcome and source. ([fcbcc4c](https://github.com/aws/aws-sdk-js-v3/commit/fcbcc4c4f60741532a5a3a29cd9bcbaa06cdf0e1))
+* **client-glue:** Adds NullCount and TailCount to DistributionData in AWS Glue Data Quality results. NullCount reports the number of null values in the column, and TailCount reports the number of values outside the listed categories of a categorical distribution. ([c540ba5](https://github.com/aws/aws-sdk-js-v3/commit/c540ba5e3979a2ea01852d956c1e3e8d6836e5c1))
+* **client-marketplace-agreement:** Support for PrincipalPurchaseAgreement type and Commitment term ([0a0a860](https://github.com/aws/aws-sdk-js-v3/commit/0a0a86097a4fc4b013482649580c698c6368ec4b))
+* **client-marketplace-catalog:** This release enhances the ListEntities API to support  EntityId, Name, ReleaseDate, AvailabilityEndDate, BuyerAccounts, State, LastModifiedDate, TargetAgreementId, TargetAgreementIntent, AcceptanceStrategy  filters for the Principal Offer entity type. ([a2ae18c](https://github.com/aws/aws-sdk-js-v3/commit/a2ae18c7a442a5887fc09a93dce408429015bb31))
+* **client-marketplace-discovery:** Added GetPrincipalOffer and GetPrincipalOfferTerms APIs to retrieve principal offers and their terms, and BatchGetProduct and BatchGetOffer APIs for batch retrieval.ListPurchaseOptions now returns principal offers, GetOfferTerms added commitment terms, and ListFulfillmentOptions added access models. ([b553bcd](https://github.com/aws/aws-sdk-js-v3/commit/b553bcd6f604c2b82cd7665bd01108e2f072a7df))
+* **client-observabilityadmin:** Enablement for AWS Config Configuration Recorder via Observability Admin Telemetry Rule for account and organization level. ([0be598b](https://github.com/aws/aws-sdk-js-v3/commit/0be598b0b7cb3aab933c1b9e7f99b2ec6133aeb7))
+* **client-pinpoint-sms-voice-v2:** Added the PartiallyApproved value to RegistrationVersionStatus, which indicates that some, but not all, carriers approved the registration. Added the Archived value to RegistrationStatus, which is used to mark a registration which has not had any activity for a long period of time. ([5ab9366](https://github.com/aws/aws-sdk-js-v3/commit/5ab93664217249286a80541b5c4f4c5675c07181))
+* **client-rds:** Adds the KmsKeyId parameter to RestoreDbInstanceFromDbSnapshot and RestoreDbInstanceToPointInTime RDS APIs. This will allow for applicable source snapshot resources to specify a different encryption context onto the restoring target instance, independent of the original encryption context and key. ([fddd259](https://github.com/aws/aws-sdk-js-v3/commit/fddd259b74291e526ff86cd276945a594a442f85))
+* **client-sagemaker:** Adds EventBridgeConfiguration to the ApplicationConfig of SageMaker Partner AI Apps, so customers can choose the Amazon EventBridge event bus that a Comet app publishes alert events to. ([2ecd183](https://github.com/aws/aws-sdk-js-v3/commit/2ecd183f05ca51a2e8ff9169068e1f5ab438fe67))
+* **client-securityhub:** This release adds the UpdateSecurityHubV2 operation to change a  Security Hub plan, and adds the SecurityHubPlan parameter to the EnableSecurityHubV2 and DescribeSecurityHubV2 operations. ([0f42c27](https://github.com/aws/aws-sdk-js-v3/commit/0f42c27aaf9eeb7dac9a3fb15bb3d1b25236216c))
+* **client-ssm-sap:** Deprecated the AppRegistryArn field in the GetApplication request and in the Application object. Use ApplicationId or ApplicationArn in requests, and Id or Arn in responses. ([ed3bff4](https://github.com/aws/aws-sdk-js-v3/commit/ed3bff4a6ea59259157c2c67d2549d430e05231b))
+* **clients:** update client endpoints as of 2026-12-15 ([f372091](https://github.com/aws/aws-sdk-js-v3/commit/f372091a319ccb253683060e977a049ae47a175f))
+* **dynamic-client:** add paginators and waiters ([#8478](https://github.com/aws/aws-sdk-js-v3/issues/8478)) ([a09b445](https://github.com/aws/aws-sdk-js-v3/commit/a09b445e8675ed64725a88050a41d922710fdf37))
+
+
+
+
+
 # [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
 
 

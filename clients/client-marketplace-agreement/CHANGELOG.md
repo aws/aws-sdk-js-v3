@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1191.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1190.0...v3.1191.0) (2026-12-15)
+
+
+### Features
+
+* **client-marketplace-agreement:** Support for PrincipalPurchaseAgreement type and Commitment term ([0a0a860](https://github.com/aws/aws-sdk-js-v3/commit/0a0a86097a4fc4b013482649580c698c6368ec4b))
+
+
+
+
+
 # [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
 
 **Note:** Version bump only for package @aws-sdk/client-marketplace-agreement
