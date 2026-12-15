@@ -9,36 +9,32 @@ const CREDENTIAL_DAEMON_KEY = "credential_daemon";
 const getOwnSection = (data: ParsedIniData, name: string) => (Object.hasOwn(data, name) ? data[name] : undefined);
 
 /**
- * Merges the shared config and credentials files like parseKnownFiles, except that
- * credential_daemon is taken from the config file only.
+ * Merges the shared config and credentials files like parseKnownFiles, with the credentials file taking
+ * precedence, including for credential_daemon.
  *
- * An empty `credential_daemon =` line in the config file gives "", because the ini parser drops it.
+ * An empty `credential_daemon =` line gives "", because the ini parser drops it.
  * @internal
  */
 export const loadProfiles = async (init: SourceProfileInit = {}): Promise<ParsedIniData> => {
   const { configFile = {}, credentialsFile = {} } = (await loadSharedConfigFiles(init)) ?? {};
+  const [emptyInConfig, emptyInCredentials] = await Promise.all([
+    loadEmptyDaemonCredentialProfiles(init, "config"),
+    loadEmptyDaemonCredentialProfiles(init, "credentials"),
+  ]);
 
   const profiles: ParsedIniData = {};
-  for (const file of [configFile, credentialsFile]) {
+  for (const [file, empty] of [
+    [configFile, emptyInConfig],
+    [credentialsFile, emptyInCredentials],
+  ] as const) {
     for (const [name, section] of Object.entries(file)) {
       profiles[name] = { ...getOwnSection(profiles, name), ...section };
     }
-  }
-
-  for (const [name, section] of Object.entries(profiles)) {
-    const fromConfig = getOwnSection(configFile, name)?.[CREDENTIAL_DAEMON_KEY];
-    if (fromConfig === undefined) {
-      delete section[CREDENTIAL_DAEMON_KEY];
-    } else {
-      section[CREDENTIAL_DAEMON_KEY] = fromConfig;
+    for (const name of empty) {
+      if (getOwnSection(file, name)?.[CREDENTIAL_DAEMON_KEY] === undefined) {
+        profiles[name] = { ...getOwnSection(profiles, name), [CREDENTIAL_DAEMON_KEY]: "" };
+      }
     }
   }
-
-  for (const name of await loadEmptyDaemonCredentialProfiles(init)) {
-    if (getOwnSection(configFile, name)?.[CREDENTIAL_DAEMON_KEY] === undefined) {
-      profiles[name] = { ...getOwnSection(profiles, name), [CREDENTIAL_DAEMON_KEY]: "" };
-    }
-  }
-
   return profiles;
 };

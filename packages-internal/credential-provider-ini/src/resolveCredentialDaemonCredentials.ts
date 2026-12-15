@@ -11,7 +11,7 @@ export interface CredentialDaemonProfile extends Profile {
 }
 
 /**
- * The profile names a credential of the credential daemon. Its value comes from the config file only.
+ * The profile names a credential of the credential daemon.
  * @internal
  */
 export const isCredentialDaemonProfile = (arg: any): arg is CredentialDaemonProfile =>

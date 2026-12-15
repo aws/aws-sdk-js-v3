@@ -57,6 +57,16 @@ describe(findEmptyDaemonCredentialProfiles.name, () => {
     ).toEqual(new Set(["after-subsection", "indented-after-subsection"]));
   });
 
+  it("uses credentials file section names as they are", () => {
+    expect(
+      findEmptyDaemonCredentialProfiles(
+        "[dev]\ncredential_daemon =\n[default]\ncredential_daemon =\n[set]\ncredential_daemon = x\n" +
+          "[profile prefixed]\ncredential_daemon =\n[foo bar]\ncredential_daemon =\n",
+        "credentials"
+      )
+    ).toEqual(new Set(["dev", "default"]));
+  });
+
   it("finds nothing in a file the ini parser rejects", () => {
     expect(findEmptyDaemonCredentialProfiles("[profile a]\ncredential_daemon =\n[profile __proto__]\n")).toEqual(
       new Set()
@@ -71,6 +81,19 @@ describe(loadEmptyDaemonCredentialProfiles.name, () => {
       const configFilepath = join(dir, "config");
       writeFileSync(configFilepath, "[profile dev]\ncredential_daemon =\n");
       await expect(loadEmptyDaemonCredentialProfiles({ configFilepath, ignoreCache: true })).resolves.toEqual(
+        new Set(["dev"])
+      );
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("reads the credentials file", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "daemon-empty-"));
+    try {
+      const filepath = join(dir, "credentials");
+      writeFileSync(filepath, "[dev]\ncredential_daemon =\n");
+      await expect(loadEmptyDaemonCredentialProfiles({ filepath, ignoreCache: true }, "credentials")).resolves.toEqual(
         new Set(["dev"])
       );
     } finally {

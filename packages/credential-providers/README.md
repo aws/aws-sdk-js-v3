@@ -1074,10 +1074,14 @@ The provider connects to the first of these that applies, and never tries anothe
 An empty or relative `socketPath` or `AWS_CREDENTIAL_DAEMON_SOCKET` counts as unset. When none applies, it fails with
 `NOT_RUNNING` without connecting.
 
+The credentials are cached and refreshed before they expire. If a refresh fails, the provider keeps returning the
+cached credentials and tries again later, except for errors that need you to act, such as `REAUTH_REQUIRED` or
+`CREDENTIAL_NOT_FOUND` (sign in again), which it raises at once.
+
 ### Sample Files
 
-`credential_daemon` is read from the config file only. A profile that sets it doesn't use its other credential
-settings.
+`credential_daemon` is read from the profile like its other settings, in the config file or the credentials file. A
+profile that sets it doesn't use its other credential settings.
 
 #### `~/.aws/config`
 

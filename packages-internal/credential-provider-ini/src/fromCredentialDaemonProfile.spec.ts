@@ -64,6 +64,39 @@ describe(fromCredentialDaemonProfile.name, () => {
     );
   });
 
+  it("daemon-credential-in-credentials-file: reads credential_daemon from the credentials file", async () => {
+    await provider("", "[dev]\ncredential_daemon = dev\n", { profile: "dev" })();
+
+    expect(fromCredentialDaemon).toHaveBeenCalledWith(expect.objectContaining({ credential: "dev" }));
+  });
+
+  it("caches each profile's credentials, and refreshes them only when they near expiry", async () => {
+    daemonProvider.mockResolvedValue({ ...daemonCreds, expiration: new Date(Date.now() + 3600_000) });
+    writeFileSync(configFilepath, "[profile a]\ncredential_daemon = a\n[profile b]\ncredential_daemon = b\n");
+    writeFileSync(filepath, "");
+    const shared = fromCredentialDaemonProfile({ configFilepath, filepath, ignoreCache: true });
+
+    await shared({ callerClientConfig: { profile: "a" } as any });
+    await shared({ callerClientConfig: { profile: "a" } as any });
+    await shared({ callerClientConfig: { profile: "b" } as any });
+    expect(vi.mocked(fromCredentialDaemon).mock.calls.map(([init]) => init.credential)).toEqual(["a", "b"]);
+  });
+
+  it("after an invalidation, returns the cached credentials when the daemon replies with the same key", async () => {
+    daemonProvider.mockResolvedValue({ ...daemonCreds, expiration: new Date(Date.now() + 3600_000) });
+    const shared = provider("[profile dev]\ncredential_daemon = dev\n", "", { profile: "dev" }) as ReturnType<
+      typeof fromCredentialDaemonProfile
+    > & { invalidate(identity: { accessKeyId: string }): void };
+
+    await shared();
+    shared.invalidate({ accessKeyId: "DAEMON_AKID" });
+    await expect(shared()).resolves.toMatchObject({ accessKeyId: "DAEMON_AKID" });
+    expect(daemonProvider).toHaveBeenCalledTimes(2);
+    // The refresh backoff applies, so the next call doesn't call the daemon.
+    await shared();
+    expect(daemonProvider).toHaveBeenCalledTimes(2);
+  });
+
   it("uses the client's profile when none is given", async () => {
     await provider("[profile client-profile]\ncredential_daemon = from-client\n")({
       callerClientConfig: { profile: "client-profile" } as any,
@@ -74,7 +107,6 @@ describe(fromCredentialDaemonProfile.name, () => {
 
   it.each([
     ["has no credential_daemon", "[profile dev]\naws_access_key_id = AKID\naws_secret_access_key = SECRET\n", ""],
-    ["has credential_daemon only in the credentials file", "", "[dev]\ncredential_daemon = dev\n"],
     [
       "is an SSO profile with neither sso_account_id nor sso_role_name",
       "[profile dev]\nsso_session = corp\ncredential_daemon = corp\n[sso-session corp]\n" +

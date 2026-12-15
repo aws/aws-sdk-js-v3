@@ -5,6 +5,7 @@ import type { AwsCredentialIdentity, IniSection, ParsedIniData } from "@smithy/t
 import type { FromIniInit } from "./fromIni";
 import { isAssumeRoleProfile, resolveAssumeRoleCredentials } from "./resolveAssumeRoleCredentials";
 import {
+  type CredentialDaemonProfile,
   isCredentialDaemonProfile,
   isSsoProfileWithoutAccountOrRole,
   resolveCredentialDaemonCredentials,
@@ -25,7 +26,15 @@ export type ResolveProfileData = typeof resolveProfileData;
  *
  * @internal
  */
-export type ProfileCredentialSource = "assumeRole" | "static" | "webIdentity" | "process" | "sso" | "login" | "unknown";
+export type ProfileCredentialSource =
+  | "daemon"
+  | "assumeRole"
+  | "static"
+  | "webIdentity"
+  | "process"
+  | "sso"
+  | "login"
+  | "unknown";
 
 /**
  * Returns the kind of credentials a profile resolves to, in the order `resolveProfileData` tries them.
@@ -39,6 +48,11 @@ export const getProfileCredentialSource = (
 ): ProfileCredentialSource => {
   if (!data) {
     return "unknown";
+  }
+
+  // A profile with credential_daemon gets its credentials from the credential daemon only, so it comes first.
+  if (isCredentialDaemonProfile(data) && !isSsoProfileWithoutAccountOrRole(data)) {
+    return "daemon";
   }
 
   // Role assumption keys take precedence over static credentials in the first profile visited.
@@ -80,6 +94,7 @@ export const getProfileCredentialSource = (
  * @internal
  */
 export const CREDENTIAL_REFRESH_SOURCES: ReadonlySet<ProfileCredentialSource> = new Set([
+  "daemon",
   "assumeRole",
   "webIdentity",
   "sso",
@@ -178,6 +193,8 @@ const resolveCredentialsForSource = async ({
 }): Promise<AwsCredentialIdentity> => {
   const data = profiles[profileName];
   switch (source) {
+    case "daemon":
+      return resolveCredentialDaemonCredentials(profileName, data as CredentialDaemonProfile, options);
     case "assumeRole":
       return resolveAssumeRoleCredentials(
         profileName,

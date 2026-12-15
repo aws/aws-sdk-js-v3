@@ -442,18 +442,27 @@ describe("fromIni with the credential daemon", () => {
     expect(daemonRequests).toEqual([]);
   });
 
-  it("ignores credential_daemon in the credentials file", async () => {
+  it("daemon-credential-in-credentials-file: reads credential_daemon from the credentials file", async () => {
     await startDaemon();
     setIniProfileData({ dev: { region: "us-west-2" } });
     externalDataInterceptor.interceptFile(
       credentialsFilepath,
       "[dev]\ncredential_daemon = dev\naws_access_key_id = CREDS_FILE_KEY\naws_secret_access_key = CREDS_FILE_SECRET\n"
     );
-    expect(await fromIni()()).toMatchObject({
-      accessKeyId: "CREDS_FILE_KEY",
-      secretAccessKey: "CREDS_FILE_SECRET",
-    });
-    expect(daemonRequests).toEqual([]);
+    expect(await fromIni()()).toMatchObject({ accessKeyId: "DAEMON_ACCESS_KEY" });
+    expect(daemonRequests).toEqual([
+      `{"jsonrpc":"2.0","id":1,"method":"credential/get","params":{"credential":"dev"}}\n`,
+    ]);
+  });
+
+  it("daemon-credential-in-both-files: calls the daemon with the name both files set", async () => {
+    await startDaemon();
+    setIniProfileData({ dev: { credential_daemon: "dev" } });
+    externalDataInterceptor.interceptFile(credentialsFilepath, "[dev]\ncredential_daemon = dev\n");
+    expect(await fromIni()()).toMatchObject({ accessKeyId: "DAEMON_ACCESS_KEY" });
+    expect(daemonRequests).toEqual([
+      `{"jsonrpc":"2.0","id":1,"method":"credential/get","params":{"credential":"dev"}}\n`,
+    ]);
   });
 
   it("reauth-required-sso: sends account_id and role_name and exposes REAUTH_REQUIRED", async () => {

@@ -1,6 +1,8 @@
 import type { FromCredentialDaemonInit as CredentialDaemonInit } from "@aws-sdk/credential-provider-daemon";
-import type { AwsIdentityProperties, RuntimeConfigAwsCredentialIdentityProvider } from "@aws-sdk/types";
+import type { RuntimeConfigAwsCredentialIdentityProvider } from "@aws-sdk/types";
 import type { SourceProfileInit } from "@smithy/core/config";
+
+import { createCredentialRefreshProvider, memoizeFactory } from "@aws-sdk/core/client";
 
 /**
  * @public
@@ -41,18 +43,14 @@ export interface FromCredentialDaemonInit extends Omit<CredentialDaemonInit, "cr
  *
  * @public
  */
-export const fromCredentialDaemon = (
-  init: FromCredentialDaemonInit = {}
-): RuntimeConfigAwsCredentialIdentityProvider => {
-  return async (args?: AwsIdentityProperties) => {
+export const fromCredentialDaemon = (init: FromCredentialDaemonInit = {}): RuntimeConfigAwsCredentialIdentityProvider =>
+  // The credentials are cached and refreshed by the credential refresh lifecycle, as for fromIni.
+  memoizeFactory(async () => {
     const { credential, accountId, roleName, socketPath, connectTimeout, timeout, ...profileInit } = init;
     if (credential === undefined) {
       const { fromCredentialDaemonProfile } = await import("@aws-sdk/credential-provider-ini");
-      return fromCredentialDaemonProfile({ ...profileInit, credentialDaemon: { socketPath, connectTimeout, timeout } })(
-        args
-      );
+      return fromCredentialDaemonProfile({ ...profileInit, credentialDaemon: { socketPath, connectTimeout, timeout } });
     }
     const { fromCredentialDaemon: _fromCredentialDaemon } = await import("@aws-sdk/credential-provider-daemon");
-    return _fromCredentialDaemon({ ...init, credential })(args);
-  };
-};
+    return createCredentialRefreshProvider(_fromCredentialDaemon({ ...init, credential }), { logger: init.logger });
+  });

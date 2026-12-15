@@ -63,4 +63,20 @@ describe("fromCredentialDaemon", () => {
     await fromCredentialDaemon()();
     expect(mockFromCredentialDaemonProfile).toHaveBeenCalledWith({ credentialDaemon: {} });
   });
+
+  it("caches the credentials in the credential refresh lifecycle, which the client can invalidate", async () => {
+    innerProvider.mockResolvedValueOnce({ ...credentials, expiration: new Date(Date.now() + 3600_000) });
+    const provider = fromCredentialDaemon({ credential: "my-credential" }) as ReturnType<
+      typeof fromCredentialDaemon
+    > & {
+      memoized?: boolean;
+      invalidate?: unknown;
+    };
+
+    await provider();
+    await provider();
+    expect(innerProvider).toHaveBeenCalledTimes(1);
+    expect(provider.memoized).toBe(true);
+    expect(typeof provider.invalidate).toBe("function");
+  });
 });
