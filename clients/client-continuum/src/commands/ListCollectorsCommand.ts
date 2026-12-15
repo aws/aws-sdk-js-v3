@@ -23,7 +23,10 @@ export interface ListCollectorsCommandInput extends ListCollectorsInput {}
 export interface ListCollectorsCommandOutput extends ListCollectorsOutput, __MetadataBearer {}
 
 /**
- * <p>Lists the Collectors owned by the authenticated caller's account, including a Collector whose deletion is in progress. A Collector that is still being created is omitted. The account-scoped Collector quota currently permits at most one result, so no result ordering applies.</p>
+ * Lists the Collectors owned by the authenticated caller's account, including a Collector whose deletion is in progress. A Collector that
+ * is still being created is omitted. The account-scoped Collector quota currently permits at most one result, so no result ordering
+ * applies.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -56,20 +59,24 @@ export interface ListCollectorsCommandOutput extends ListCollectorsOutput, __Met
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+ *
+ * You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An unexpected error occurred on the server. Try the request again.</p>
+ *
+ * An unexpected error occurred on the server. Try the request again.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. Check the request parameters and try again.</p>
+ *
+ * The request isn't valid. Check the request parameters and try again.
  *
  * @throws {@link ContinuumServiceException}
- * <p>Base exception class for all service exceptions from Continuum service.</p>
  *
+ * Base exception class for all service exceptions from Continuum service.
  *
  * @public
  */

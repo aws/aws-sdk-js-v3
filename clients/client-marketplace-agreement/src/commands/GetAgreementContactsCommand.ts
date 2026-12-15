@@ -23,7 +23,12 @@ export interface GetAgreementContactsCommandInput extends GetAgreementContactsIn
 export interface GetAgreementContactsCommandOutput extends GetAgreementContactsOutput, __MetadataBearer {}
 
 /**
- * <p>Obtains details about the acceptor's contact information for an active agreement that you participate in as the proposer, acceptor, or manufacturer.</p> <note> <p>If the acceptor's contact information isn't available, the operation succeeds but doesn't return <code>acceptorContact</code>. This happens when the acceptor didn't provide it, the information was removed, or the agreement isn't active.</p> </note>
+ * Obtains details about the acceptor's contact information for an active agreement that you participate in as the proposer, acceptor, or
+ * manufacturer.
+ *
+ * > **Note:** If the acceptor's contact information isn't available, the operation succeeds but doesn't return `acceptorContact`. This
+ * > happens when the acceptor didn't provide it, the information was removed, or the agreement isn't active.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -56,23 +61,28 @@ export interface GetAgreementContactsCommandOutput extends GetAgreementContactsO
  * @see {@link MarketplaceAgreementClientResolvedConfig | config} for MarketplaceAgreementClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>User does not have sufficient access to perform this action.</p>
+ *
+ * User does not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Unexpected error during processing of request.</p>
+ *
+ * Unexpected error during processing of request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>Request references a resource which does not exist.</p>
+ *
+ * Request references a resource which does not exist.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Request was denied due to request throttling.</p>
+ *
+ * Request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link MarketplaceAgreementServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceAgreement service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceAgreement service.
  *
  * @example Get the contacts captured on an agreement
  * ```javascript

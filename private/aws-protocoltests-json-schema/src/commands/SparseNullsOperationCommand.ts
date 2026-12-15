@@ -61,9 +61,8 @@ export interface SparseNullsOperationCommandOutput extends SparseNullsOperationI
  * @see {@link JsonProtocolClientResolvedConfig | config} for JsonProtocolClient's `config` shape.
  *
  * @throws {@link JsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from JsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from JsonProtocol service.
  */
 export class SparseNullsOperationCommand extends command<SparseNullsOperationCommandInput, SparseNullsOperationCommandOutput>(
   _ep0,

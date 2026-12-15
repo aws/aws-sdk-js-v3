@@ -23,7 +23,8 @@ export interface DescribeEventSourceCommandInput extends DescribeEventSourceRequ
 export interface DescribeEventSourceCommandOutput extends DescribeEventSourceResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the full configuration and lifecycle state of an EventSource.</p>
+ * Returns the full configuration and lifecycle state of an EventSource.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -118,23 +119,29 @@ export interface DescribeEventSourceCommandOutput extends DescribeEventSourceRes
  * @see {@link EventBridgeV2ClientResolvedConfig | config} for EventBridgeV2Client's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource does not exist.</p>
+ *
+ * The resource does not exist.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
+ *
+ * The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use
+ * the AWS KMS key for the event bus.
  *
  * @throws {@link InternalException} (server fault)
- *  <p>The request failed because of an internal service error. Retry the request.</p>
+ *
+ * The request failed because of an internal service error. Retry the request.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>A request parameter is missing or not valid.</p>
+ *
+ * A request parameter is missing or not valid.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled because it exceeds a request rate limit. Retry the request with backoff.</p>
+ *
+ * The request was throttled because it exceeds a request rate limit. Retry the request with backoff.
  *
  * @throws {@link EventBridgeV2ServiceException}
- * <p>Base exception class for all service exceptions from EventBridgeV2 service.</p>
  *
+ * Base exception class for all service exceptions from EventBridgeV2 service.
  *
  * @public
  */

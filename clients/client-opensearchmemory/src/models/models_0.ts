@@ -18,68 +18,82 @@ import type {
  */
 export interface BatchGetEventInput {
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The actor that every requested event must belong to. Omit it to skip this check. The operation reports an event that doesn't match in <code>errors</code> as <code>RESOURCE_NOT_FOUND</code>.</p>
+   * The actor that every requested event must belong to. Omit it to skip this check. The operation reports an event that doesn't match in
+   * `errors` as `RESOURCE_NOT_FOUND`.
+   *
    * @public
    */
   actorId?: string | undefined;
 
   /**
-   * <p>The session that every requested event must belong to. Omit it to skip this check. The operation reports an event that doesn't match in <code>errors</code> as <code>RESOURCE_NOT_FOUND</code>.</p>
+   * The session that every requested event must belong to. Omit it to skip this check. The operation reports an event that doesn't match in
+   * `errors` as `RESOURCE_NOT_FOUND`.
+   *
    * @public
    */
   sessionId?: string | undefined;
 
   /**
-   * <p>The IDs of the events to get: 1 to 10, without duplicates.</p>
+   * The IDs of the events to get: 1 to 10, without duplicates.
+   *
    * @public
    */
   eventIds: string[] | undefined;
 }
 
 /**
- * <p>A requested event that the call didn't return, and the reason.</p>
+ * A requested event that the call didn't return, and the reason.
+ *
  * @public
  */
 export interface BatchGetEventError {
   /**
-   * <p>The ID of the requested event.</p>
+   * The ID of the requested event.
+   *
    * @public
    */
   eventId: string | undefined;
 
   /**
-   * <p>The reason that the call didn't return the event.</p>
+   * The reason that the call didn't return the event.
+   *
    * @public
    */
   errorCode: BatchGetEventErrorCode | undefined;
 
   /**
-   * <p>A human-readable description.</p>
+   * A human-readable description.
+   *
    * @public
    */
   message: string | undefined;
 }
 
 /**
- * <p>An object in Amazon S3.</p>
+ * An object in Amazon S3.
+ *
  * @public
  */
 export interface S3Location {
   /**
-   * <p>The object's S3 URI, for example <code>s3://bucket/key</code>. The bucket must be in the space's Region. You need <code>s3:GetObject</code> on the object, and <code>kms:Decrypt</code> on its key if the object uses SSE-KMS. The event doesn't store the object itself.</p>
+   * The object's S3 URI, for example `s3://bucket/key`. The bucket must be in the space's Region. You need `s3:GetObject` on the object,
+   * and `kms:Decrypt` on its key if the object uses SSE-KMS. The event doesn't store the object itself.
+   *
    * @public
    */
   uri: string | undefined;
 }
 
 /**
- * <p>The source of a blob's content. Set exactly one member. Currently, the only member is <code>s3Location</code>.</p>
+ * The source of a blob's content. Set exactly one member. Currently, the only member is `s3Location`.
+ *
  * @public
  */
 export type BlobSource =
@@ -91,7 +105,8 @@ export type BlobSource =
  */
 export namespace BlobSource {
   /**
-   * <p>The S3 object holding the document.</p>
+   * The S3 object holding the document.
+   *
    * @public
    */
   export interface S3LocationMember {
@@ -118,67 +133,78 @@ export namespace BlobSource {
 }
 
 /**
- * <p>A document stored in Amazon S3, such as a PDF, and its media type.</p>
+ * A document stored in Amazon S3, such as a PDF, and its media type.
+ *
  * @public
  */
 export interface BlobPayload {
   /**
-   * <p>The document's media type. Only <code>application/pdf</code> is supported. Any other value fails with <code>ValidationException</code>.</p>
+   * The document's media type. Only `application/pdf` is supported. Any other value fails with `ValidationException`.
+   *
    * @public
    */
   contentType: BlobContentType | undefined;
 
   /**
-   * <p>The location of the document.</p>
+   * The location of the document.
+   *
    * @public
    */
   source: BlobSource | undefined;
 }
 
 /**
- * <p>The content of a conversation turn.</p>
+ * The content of a conversation turn.
+ *
  * @public
  */
 export interface MessageContent {
   /**
-   * <p>The text of the turn.</p>
+   * The text of the turn.
+   *
    * @public
    */
   text: string | undefined;
 }
 
 /**
- * <p>A conversation turn.</p>
+ * A conversation turn.
+ *
  * @public
  */
 export interface Message {
   /**
-   * <p>The author of the turn.</p>
+   * The author of the turn.
+   *
    * @public
    */
   role: MessageRole | undefined;
 
   /**
-   * <p>The content of the turn.</p>
+   * The content of the turn.
+   *
    * @public
    */
   content: MessageContent | undefined;
 }
 
 /**
- * <p>Conversation turns.</p>
+ * Conversation turns.
+ *
  * @public
  */
 export interface UnifiedConversationalObject {
   /**
-   * <p>The conversation turns, in order. The order matters for extraction.</p>
+   * The conversation turns, in order. The order matters for extraction.
+   *
    * @public
    */
   messages: Message[] | undefined;
 }
 
 /**
- * <p>The source of a conversation. Set exactly one member. Currently, the only member is <code>object</code>.</p>
+ * The source of a conversation. Set exactly one member. Currently, the only member is `object`.
+ *
  * @public
  */
 export type UnifiedConversationalSource =
@@ -190,7 +216,8 @@ export type UnifiedConversationalSource =
  */
 export namespace UnifiedConversationalSource {
   /**
-   * <p>The conversation turns.</p>
+   * The conversation turns.
+   *
    * @public
    */
   export interface ObjectMember {
@@ -217,19 +244,22 @@ export namespace UnifiedConversationalSource {
 }
 
 /**
- * <p>Conversation turns in the service's own format.</p>
+ * Conversation turns in the service's own format.
+ *
  * @public
  */
 export interface UnifiedConversational {
   /**
-   * <p>The conversation.</p>
+   * The conversation.
+   *
    * @public
    */
   source: UnifiedConversationalSource | undefined;
 }
 
 /**
- * <p>Conversational content. Exactly one member is set.</p>
+ * Conversational content. Exactly one member is set.
+ *
  * @public
  */
 export type ConversationalPayload =
@@ -241,7 +271,8 @@ export type ConversationalPayload =
  */
 export namespace ConversationalPayload {
   /**
-   * <p>Conversation turns in the service's own format.</p>
+   * Conversation turns in the service's own format.
+   *
    * @public
    */
   export interface UnifiedMember {
@@ -268,7 +299,8 @@ export namespace ConversationalPayload {
 }
 
 /**
- * <p>The source of structured content. Set exactly one member. Currently, the only member is <code>json</code>.</p>
+ * The source of structured content. Set exactly one member. Currently, the only member is `json`.
+ *
  * @public
  */
 export type StructuredDataSource =
@@ -280,7 +312,8 @@ export type StructuredDataSource =
  */
 export namespace StructuredDataSource {
   /**
-   * <p>The structured content, as a JSON object of at most 1 MiB when serialized as UTF-8, nested at most 10 levels deep.</p>
+   * The structured content, as a JSON object of at most 1 MiB when serialized as UTF-8, nested at most 10 levels deep.
+   *
    * @public
    */
   export interface JsonMember {
@@ -307,19 +340,22 @@ export namespace StructuredDataSource {
 }
 
 /**
- * <p>Structured content, as a JSON object.</p>
+ * Structured content, as a JSON object.
+ *
  * @public
  */
 export interface StructuredDataPayload {
   /**
-   * <p>The structured content.</p>
+   * The structured content.
+   *
    * @public
    */
   source: StructuredDataSource | undefined;
 }
 
 /**
- * <p>The event content. Exactly one member must be set.</p>
+ * The event content. Exactly one member must be set.
+ *
  * @public
  */
 export type EventPayload =
@@ -333,7 +369,8 @@ export type EventPayload =
  */
 export namespace EventPayload {
   /**
-   * <p>Conversation turns.</p>
+   * Conversation turns.
+   *
    * @public
    */
   export interface ConversationalMember {
@@ -344,7 +381,8 @@ export namespace EventPayload {
   }
 
   /**
-   * <p>Structured (non-conversational) content, for example a deployment result that an agent should remember.</p>
+   * Structured (non-conversational) content, for example a deployment result that an agent should remember.
+   *
    * @public
    */
   export interface StructuredDataMember {
@@ -355,7 +393,8 @@ export namespace EventPayload {
   }
 
   /**
-   * <p>A document stored in Amazon S3, such as a PDF.</p>
+   * A document stored in Amazon S3, such as a PDF.
+   *
    * @public
    */
   export interface BlobMember {
@@ -388,48 +427,56 @@ export namespace EventPayload {
 }
 
 /**
- * <p>An event, including its payload.</p>
+ * An event, including its payload.
+ *
  * @public
  */
 export interface Event {
   /**
-   * <p>The event's ID.</p>
+   * The event's ID.
+   *
    * @public
    */
   eventId: string | undefined;
 
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The ID of the actor the event belongs to.</p>
+   * The ID of the actor the event belongs to.
+   *
    * @public
    */
   actorId: string | undefined;
 
   /**
-   * <p>The ID of the session the event belongs to.</p>
+   * The ID of the session the event belongs to.
+   *
    * @public
    */
   sessionId: string | undefined;
 
   /**
-   * <p>The event's content, as submitted to <code>CreateEvent</code>.</p>
+   * The event's content, as submitted to `CreateEvent`.
+   *
    * @public
    */
   payload: EventPayload | undefined;
 
   /**
-   * <p>The event's metadata tags, as supplied to <code>CreateEvent</code>. May be empty.</p>
+   * The event's metadata tags, as supplied to `CreateEvent`. May be empty.
+   *
    * @public
    */
   metadata?: Record<string, string> | undefined;
 
   /**
-   * <p>The time the event occurred.</p>
+   * The time the event occurred.
+   *
    * @public
    */
   eventTimestamp: Date | undefined;
@@ -440,31 +487,36 @@ export interface Event {
  */
 export interface BatchGetEventOutput {
   /**
-   * <p>The events found, in the order that you requested their IDs.</p>
+   * The events found, in the order that you requested their IDs.
+   *
    * @public
    */
   events: Event[] | undefined;
 
   /**
-   * <p>An entry for each requested event that the call didn't return. Empty when the call returned every event.</p>
+   * An entry for each requested event that the call didn't return. Empty when the call returned every event.
+   *
    * @public
    */
   errors: BatchGetEventError[] | undefined;
 }
 
 /**
- * <p>Information about a request field that failed validation.</p>
+ * Information about a request field that failed validation.
+ *
  * @public
  */
 export interface ValidationExceptionField {
   /**
-   * <p>The field name.</p>
+   * The field name.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>A message that describes why the field failed validation.</p>
+   * A message that describes why the field failed validation.
+   *
    * @public
    */
   message: string | undefined;
@@ -475,85 +527,110 @@ export interface ValidationExceptionField {
  */
 export interface CreateEventInput {
   /**
-   * <p>The ID of the space that owns the event, for example <code>sp-02864597b164</code>.</p>
+   * The ID of the space that owns the event, for example `sp-02864597b164`.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The ID of the actor (end user or agent) that the event belongs to.</p>
+   * The ID of the actor (end user or agent) that the event belongs to.
+   *
    * @public
    */
   actorId: string | undefined;
 
   /**
-   * <p>The session the event belongs to. Send every event of one conversation with the same session ID, so that <code>SUMMARY</code> strategies summarize the conversation as one session. If you omit it, the service generates a session ID and returns it.</p>
+   * The session the event belongs to. Send every event of one conversation with the same session ID, so that `SUMMARY` strategies summarize
+   * the conversation as one session. If you omit it, the service generates a session ID and returns it.
+   *
    * @public
    */
   sessionId?: string | undefined;
 
   /**
-   * <p>When the event occurred. The default is the time that the service receives the request.</p>
+   * When the event occurred. The default is the time that the service receives the request.
+   *
    * @public
    */
   eventTimestamp?: Date | undefined;
 
   /**
-   * <p>The event content. Set exactly one union member.</p>
+   * The event content. Set exactly one union member.
+   *
    * @public
    */
   payload: EventPayload | undefined;
 
   /**
-   * <p>Metadata tags to store with the event. Memories derived from the event carry the same tags. Keys that begin with <code>x-amz-</code>, the keys <code>documentS3Source</code> and <code>documentS3Url</code>, and other keys that the service uses internally are reserved: a request that sets one fails with <code>ValidationException</code>, and the message names the key.</p> <p>A space can use at most 50 distinct metadata keys across all of its events and memories. A request that would add a key beyond that fails with <code>ValidationException</code>. Reuse an existing key instead.</p>
+   * Metadata tags to store with the event. Memories derived from the event carry the same tags. Keys that begin with `x-amz-`, the keys
+   * `documentS3Source` and `documentS3Url`, and other keys that the service uses internally are reserved: a request that sets one fails
+   * with `ValidationException`, and the message names the key.
+   *
+   * A space can use at most 50 distinct metadata keys across all of its events and memories. A request that would add a key beyond that
+   * fails with `ValidationException`. Reuse an existing key instead.
+   *
    * @public
    */
   metadata?: Record<string, string> | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that makes the request idempotent. Within 2 hours of the first request, a retry with the same token and the same request, including the same <code>sessionId</code>, returns the same event. If you omit <code>sessionId</code>, the service generates a new one on each attempt, so a retry fails with <code>ConflictException</code>. Reusing the token with different request content also fails with <code>ConflictException</code>. <code>eventTimestamp</code> isn't compared. After 2 hours, the token starts a new event.</p>
+   * A unique, case-sensitive identifier that makes the request idempotent. Within 2 hours of the first request, a retry with the same token
+   * and the same request, including the same `sessionId`, returns the same event. If you omit `sessionId`, the service generates a new one
+   * on each attempt, so a retry fails with `ConflictException`. Reusing the token with different request content also fails with
+   * `ConflictException`. `eventTimestamp` isn't compared. After 2 hours, the token starts a new event.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>Specifies whether to extract memories from this event. The default is <code>true</code>. Set it to <code>false</code> to store the event without extraction: the service skips strategies that infer memories, and still indexes the event's turns for <code>SearchEvents</code>. A document submitted as a <code>blob</code> is still extracted.</p>
+   * Specifies whether to extract memories from this event. The default is `true`. Set it to `false` to store the event without extraction:
+   * the service skips strategies that infer memories, and still indexes the event's turns for `SearchEvents`. A document submitted as a
+   * `blob` is still extracted.
+   *
    * @public
    */
   infer?: boolean | undefined;
 }
 
 /**
- * <p>The stored event's identifiers. Call <code>GetEvent</code> for the payload.</p>
+ * The stored event's identifiers. Call `GetEvent` for the payload.
+ *
  * @public
  */
 export interface EventDetail {
   /**
-   * <p>The event's ID, assigned by the service. Use it with <code>GetEvent</code> and <code>DeleteEvent</code>.</p>
+   * The event's ID, assigned by the service. Use it with `GetEvent` and `DeleteEvent`.
+   *
    * @public
    */
   eventId: string | undefined;
 
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The ID of the actor the event belongs to.</p>
+   * The ID of the actor the event belongs to.
+   *
    * @public
    */
   actorId: string | undefined;
 
   /**
-   * <p>The ID of the session the event belongs to, including one the service generated.</p>
+   * The ID of the session the event belongs to, including one the service generated.
+   *
    * @public
    */
   sessionId: string | undefined;
 
   /**
-   * <p>When the event occurred: the value supplied, or the time the request was received.</p>
+   * When the event occurred: the value supplied, or the time the request was received.
+   *
    * @public
    */
   eventTimestamp: Date | undefined;
@@ -564,211 +641,283 @@ export interface EventDetail {
  */
 export interface CreateEventOutput {
   /**
-   * <p>The stored event's identifiers: its ID, session, and timestamp.</p>
+   * The stored event's identifiers: its ID, session, and timestamp.
+   *
    * @public
    */
   event: EventDetail | undefined;
 }
 
 /**
- * <p>The request for <code>CreateMemory</code>.</p>
+ * The request for `CreateMemory`.
+ *
  * @public
  */
 export interface CreateMemoryInput {
   /**
-   * <p>The ID of the space that owns the memory, for example <code>sp-02864597b164</code>.</p>
+   * The ID of the space that owns the memory, for example `sp-02864597b164`.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The name of the strategy that the memory belongs to. The space must already declare the strategy, and the memory's type comes from that strategy. The name must be 1 to 64 characters: letters, digits, periods, hyphens, and underscores, starting with a letter or digit.</p>
+   * The name of the strategy that the memory belongs to. The space must already declare the strategy, and the memory's type comes from that
+   * strategy. The name must be 1 to 64 characters: letters, digits, periods, hyphens, and underscores, starting with a letter or digit.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The memory text, stored and embedded as provided.</p>
+   * The memory text, stored and embedded as provided.
+   *
    * @public
    */
   content: string | undefined;
 
   /**
-   * <p>The actor (end user or agent) that owns the memory.</p>
+   * The actor (end user or agent) that owns the memory.
+   *
    * @public
    */
   actorId: string | undefined;
 
   /**
-   * <p>The session that the memory belongs to. If you omit it, the service generates a session ID and returns it.</p>
+   * The session that the memory belongs to. If you omit it, the service generates a session ID and returns it.
+   *
    * @public
    */
   sessionId?: string | undefined;
 
   /**
-   * <p>Metadata tags to store with the memory. Keys that begin with <code>x-amz-</code>, the key <code>documentS3Source</code>, and other keys that the service uses internally are reserved: a request that sets one fails with <code>ValidationException</code>, and the message names the key.</p> <p>A space can use at most 50 distinct metadata keys across all of its events and memories. A request that would add a key beyond that fails with <code>ValidationException</code>. Reuse an existing key instead.</p>
+   * Metadata tags to store with the memory. Keys that begin with `x-amz-`, the key `documentS3Source`, and other keys that the service uses
+   * internally are reserved: a request that sets one fails with `ValidationException`, and the message names the key.
+   *
+   * A space can use at most 50 distinct metadata keys across all of its events and memories. A request that would add a key beyond that
+   * fails with `ValidationException`. Reuse an existing key instead.
+   *
    * @public
    */
   metadata?: Record<string, string> | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that makes the request idempotent. Within 2 hours of the first request, a retry with the same token returns the same <code>memoryId</code> instead of creating a second memory. Reusing the token with a different <code>name</code>, <code>content</code>, <code>metadata</code>, <code>actorId</code>, or <code>sessionId</code> fails with <code>ConflictException</code>. If you omit <code>sessionId</code>, a retry with the same token gets the same session. If you omit the token, each call creates a new memory.</p>
+   * A unique, case-sensitive identifier that makes the request idempotent. Within 2 hours of the first request, a retry with the same token
+   * returns the same `memoryId` instead of creating a second memory. Reusing the token with a different `name`, `content`, `metadata`,
+   * `actorId`, or `sessionId` fails with `ConflictException`. If you omit `sessionId`, a retry with the same token gets the same session.
+   * If you omit the token, each call creates a new memory.
+   *
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * <p>The memory as <code>CreateMemory</code> acknowledges it: its identifiers. The memory isn't searchable yet when the call returns.</p>
+ * The memory as `CreateMemory` acknowledges it: its identifiers. The memory isn't searchable yet when the call returns.
+ *
  * @public
  */
 export interface CreateMemoryDetail {
   /**
-   * <p>The final ID of the memory. Until the memory is indexed, <code>GetMemory</code>, <code>UpdateMemory</code>, and <code>DeleteMemory</code> return <code>ResourceNotFoundException</code> for it.</p>
+   * The final ID of the memory. Until the memory is indexed, `GetMemory`, `UpdateMemory`, and `DeleteMemory` return
+   * `ResourceNotFoundException` for it.
+   *
    * @public
    */
   memoryId: string | undefined;
 
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The name of the strategy the memory belongs to.</p>
+   * The name of the strategy the memory belongs to.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The ID of the actor the memory belongs to.</p>
+   * The ID of the actor the memory belongs to.
+   *
    * @public
    */
   actorId: string | undefined;
 
   /**
-   * <p>The ID of the session the memory belongs to, including one the service generated.</p>
+   * The ID of the session the memory belongs to, including one the service generated.
+   *
    * @public
    */
   sessionId: string | undefined;
 }
 
 /**
- * <p>The acknowledged memory. It isn't searchable yet when the call returns.</p>
+ * The acknowledged memory. It isn't searchable yet when the call returns.
+ *
  * @public
  */
 export interface CreateMemoryOutput {
   /**
-   * <p>The memory, identified but not yet indexed.</p>
+   * The memory, identified but not yet indexed.
+   *
    * @public
    */
   memory: CreateMemoryDetail | undefined;
 }
 
 /**
- * <p>Encryption settings for a space.</p>
+ * Encryption settings for a space.
+ *
  * @public
  */
 export interface EncryptionConfiguration {
   /**
-   * <p>The ARN of a customer managed AWS KMS key that encrypts the space's data. The key must be an enabled symmetric encryption key in the space's Region, and you need permission to create grants on it (<code>kms:CreateGrant</code>). Otherwise, the request fails with <code>ValidationException</code> or <code>AccessDeniedException</code>.</p>
+   * The ARN of a customer managed AWS KMS key that encrypts the space's data. The key must be an enabled symmetric encryption key in the
+   * space's Region, and you need permission to create grants on it (`kms:CreateGrant`). Otherwise, the request fails with
+   * `ValidationException` or `AccessDeniedException`.
+   *
    * @public
    */
   kmsKeyArn?: string | undefined;
 }
 
 /**
- * <p>Settings for a memory strategy. The defaults described here apply when you create a strategy. In <code>UpdateSpace</code>, a member you omit for a kept strategy keeps its current value.</p>
+ * Settings for a memory strategy. The defaults described here apply when you create a strategy. In `UpdateSpace`, a member you omit for a
+ * kept strategy keeps its current value.
+ *
  * @public
  */
 export interface MemoryStrategyConfiguration {
   /**
-   * <p>Instructions that define what a <code>CUSTOM</code> strategy extracts, up to 30,720 characters. Required for a <code>CUSTOM</code> strategy: <code>CreateSpace</code> and <code>UpdateSpace</code> fail with <code>ValidationException</code> if a <code>CUSTOM</code> strategy has none.</p> <p>Only <code>CUSTOM</code> strategies use it. <code>SEMANTIC</code> and <code>SUMMARY</code> strategies always extract with the service's built-in instructions: the service accepts and stores a prompt on them, and <code>GetSpace</code> returns it, but extraction doesn't use it.</p>
+   * Instructions that define what a `CUSTOM` strategy extracts, up to 30,720 characters. Required for a `CUSTOM` strategy: `CreateSpace`
+   * and `UpdateSpace` fail with `ValidationException` if a `CUSTOM` strategy has none.
+   *
+   * Only `CUSTOM` strategies use it. `SEMANTIC` and `SUMMARY` strategies always extract with the service's built-in instructions: the
+   * service accepts and stores a prompt on them, and `GetSpace` returns it, but extraction doesn't use it.
+   *
    * @public
    */
   extractionPrompt?: string | undefined;
 
   /**
-   * <p>Extract once this many messages have accumulated, from 1 to 1000. Lower values extract more often, in smaller batches. The default is 12.</p> <p>Messages accumulate until the first of <code>extractEveryNMessages</code>, <code>extractEveryNTokens</code>, and <code>idleTimeoutSeconds</code> is reached. The service then extracts them together in one pass.</p>
+   * Extract once this many messages have accumulated, from 1 to 1000. Lower values extract more often, in smaller batches. The default
+   * is 12.
+   *
+   * Messages accumulate until the first of `extractEveryNMessages`, `extractEveryNTokens`, and `idleTimeoutSeconds` is reached. The service
+   * then extracts them together in one pass.
+   *
    * @public
    */
   extractEveryNMessages?: number | undefined;
 
   /**
-   * <p>Extract once this many tokens of conversation have accumulated, from 1 to 80,000, however few messages that takes. Use it to bound how much text one extraction call carries when message sizes vary widely. Omit it to bound a batch only by <code>extractEveryNMessages</code>, <code>idleTimeoutSeconds</code>, and the service's maximum batch size.</p>
+   * Extract once this many tokens of conversation have accumulated, from 1 to 80,000, however few messages that takes. Use it to bound how
+   * much text one extraction call carries when message sizes vary widely. Omit it to bound a batch only by `extractEveryNMessages`,
+   * `idleTimeoutSeconds`, and the service's maximum batch size.
+   *
    * @public
    */
   extractEveryNTokens?: number | undefined;
 
   /**
-   * <p>Extract what has accumulated once the conversation has been idle for this many seconds, from 1 to 86,400. The default is 60. This is what extracts the end of a conversation that stops. Raise it when the pauses in your conversations are longer than that, so that one exchange isn't split across several extraction passes.</p>
+   * Extract what has accumulated once the conversation has been idle for this many seconds, from 1 to 86,400. The default is 60. This is
+   * what extracts the end of a conversation that stops. Raise it when the pauses in your conversations are longer than that, so that one
+   * exchange isn't split across several extraction passes.
+   *
    * @public
    */
   idleTimeoutSeconds?: number | undefined;
 
   /**
-   * <p>How many of the strategy's stored memories that are most relevant to the conversation to include in the extraction prompt, from 0 to 20, to improve extraction and reduce duplicates. If you omit this or set it to 0, the service uses its default (see <code>extractionSeedRecentN</code>). When this and <code>extractionSeedRecentN</code> are both set, the two sets of memories are combined without duplicates.</p>
+   * How many of the strategy's stored memories that are most relevant to the conversation to include in the extraction prompt, from 0 to
+   * 20, to improve extraction and reduce duplicates. If you omit this or set it to 0, the service uses its default (see
+   * `extractionSeedRecentN`). When this and `extractionSeedRecentN` are both set, the two sets of memories are combined without duplicates.
+   *
    * @public
    */
   extractionSeedTopK?: number | undefined;
 
   /**
-   * <p>How many of the strategy's most recent stored memories to include in the extraction prompt, from 0 to 20. If you omit this or set it to 0, the service uses its default: no seeding for most strategy types, and the 10 most recent memories for a <code>SUMMARY</code> strategy when neither seed setting is given. When this and <code>extractionSeedTopK</code> are both set, the two sets of memories are combined without duplicates.</p>
+   * How many of the strategy's most recent stored memories to include in the extraction prompt, from 0 to 20. If you omit this or set it to
+   * 0, the service uses its default: no seeding for most strategy types, and the 10 most recent memories for a `SUMMARY` strategy when
+   * neither seed setting is given. When this and `extractionSeedTopK` are both set, the two sets of memories are combined without
+   * duplicates.
+   *
    * @public
    */
   extractionSeedRecentN?: number | undefined;
 
   /**
-   * <p>Specifies whether the strategy consolidates memories. With consolidation, each new memory is compared with similar stored memories, and the service adds it, updates a stored memory, or skips it, so duplicate or contradicting facts don't accumulate. Without it, every extracted memory is stored as a new memory, which costs less and keeps a full history.</p> <p>When omitted, the default depends on the strategy's type: on for <code>SEMANTIC</code> and <code>SUMMARY</code>, off for <code>CUSTOM</code>.</p>
+   * Specifies whether the strategy consolidates memories. With consolidation, each new memory is compared with similar stored memories, and
+   * the service adds it, updates a stored memory, or skips it, so duplicate or contradicting facts don't accumulate. Without it, every
+   * extracted memory is stored as a new memory, which costs less and keeps a full history.
+   *
+   * When omitted, the default depends on the strategy's type: on for `SEMANTIC` and `SUMMARY`, off for `CUSTOM`.
+   *
    * @public
    */
   consolidationEnabled?: boolean | undefined;
 }
 
 /**
- * <p>A memory strategy: how a space extracts one kind of memory from its events.</p>
+ * A memory strategy: how a space extracts one kind of memory from its events.
+ *
  * @public
  */
 export interface MemoryStrategy {
   /**
-   * <p>The type of memory the strategy extracts.</p>
+   * The type of memory the strategy extracts.
+   *
    * @public
    */
   type: MemoryStrategyType | undefined;
 
   /**
-   * <p>A name for the strategy, unique within the space. Omit it to have the service generate one from the type, for example <code>semantic_1</code>. The name must be 1 to 64 characters: letters, digits, periods, hyphens, and underscores, starting with a letter or digit. A strategy's name can't be changed, and the strategy's memories are stored under it: a strategy added under a new name starts with no memories.</p>
+   * A name for the strategy, unique within the space. Omit it to have the service generate one from the type, for example `semantic_1`. The
+   * name must be 1 to 64 characters: letters, digits, periods, hyphens, and underscores, starting with a letter or digit. A strategy's name
+   * can't be changed, and the strategy's memories are stored under it: a strategy added under a new name starts with no memories.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>A description of the strategy.</p>
+   * A description of the strategy.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>Settings for the strategy. When you create a strategy, omit it to use the defaults for the strategy's type.</p> <p>A <code>CUSTOM</code> strategy must set <code>extractionPrompt</code>.</p>
+   * Settings for the strategy. When you create a strategy, omit it to use the defaults for the strategy's type.
+   *
+   * A `CUSTOM` strategy must set `extractionPrompt`.
+   *
    * @public
    */
   configuration?: MemoryStrategyConfiguration | undefined;
 }
 
 /**
- * <p>A tag: a key-value pair that you attach to a space.</p>
+ * A tag: a key-value pair that you attach to a space.
+ *
  * @public
  */
 export interface Tag {
   /**
-   * <p>The key of the tag.</p>
+   * The key of the tag.
+   *
    * @public
    */
   key: string | undefined;
 
   /**
-   * <p>The value of the tag.</p>
+   * The value of the tag.
+   *
    * @public
    */
   value: string | undefined;
@@ -779,49 +928,74 @@ export interface Tag {
  */
 export interface CreateSpaceRequest {
   /**
-   * <p>A name for the space, unique within your account in the Region. If another space already has the name, the request fails with <code>ConflictException</code>.</p>
+   * A name for the space, unique within your account in the Region. If another space already has the name, the request fails with
+   * `ConflictException`.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The memory strategies that extract memories from the space's events: up to 10 strategies, each with a name that is unique within the space.</p> <p>Optional. Omit it, or send an empty list, to create a space with no memory strategies. Such a space stores the conversation events you send it and returns them through <code>SearchEvents</code> and <code>ListEvents</code>, but extracts no memories and has none to search. You can add strategies later with <code>UpdateSpace</code>.</p> <p>The serialized list can be at most 384 KiB.</p>
+   * The memory strategies that extract memories from the space's events: up to 10 strategies, each with a name that is unique within the
+   * space.
+   *
+   * Optional. Omit it, or send an empty list, to create a space with no memory strategies. Such a space stores the conversation events you
+   * send it and returns them through `SearchEvents` and `ListEvents`, but extracts no memories and has none to search. You can add
+   * strategies later with `UpdateSpace`.
+   *
+   * The serialized list can be at most 384 KiB.
+   *
    * @public
    */
   memoryStrategies?: MemoryStrategy[] | undefined;
 
   /**
-   * <p>How many days the space keeps each event, from 1 to 365. The default is 90.</p>
+   * How many days the space keeps each event, from 1 to 365. The default is 90.
+   *
    * @public
    */
   eventExpiryDays?: number | undefined;
 
   /**
-   * <p>How many days the space keeps each memory, from 0 to 3650, counted from when the service writes the memory. Updating a memory with <code>UpdateMemory</code> doesn't restart the count. 0 means memories never expire. If you omit it, memories never expire.</p> <p>Searches and lists leave out a memory past its expiry, and reading, updating, or deleting it returns <code>ResourceNotFoundException</code>.</p>
+   * How many days the space keeps each memory, from 0 to 3650, counted from when the service writes the memory. Updating a memory with
+   * `UpdateMemory` doesn't restart the count. 0 means memories never expire. If you omit it, memories never expire.
+   *
+   * Searches and lists leave out a memory past its expiry, and reading, updating, or deleting it returns `ResourceNotFoundException`.
+   *
    * @public
    */
   memoryExpiryDays?: number | undefined;
 
   /**
-   * <p>The model that extracts and consolidates memories for every strategy in the space, as an Amazon Bedrock model ID without an inference-profile prefix: <code>anthropic.claude-opus-5-5</code> or <code>anthropic.claude-haiku-5-5</code>. Another value fails with <code>ValidationException</code>, and the message lists the supported IDs. Omit it to use the service default, which can change over time and isn't returned by <code>GetSpace</code>. Setting a value pins the model.</p>
+   * The model that extracts and consolidates memories for every strategy in the space, as an Amazon Bedrock model ID without an
+   * inference-profile prefix: `anthropic.claude-opus-5-5` or `anthropic.claude-haiku-5-5`. Another value fails with `ValidationException`,
+   * and the message lists the supported IDs. Omit it to use the service default, which can change over time and isn't returned by
+   * `GetSpace`. Setting a value pins the model.
+   *
    * @public
    */
   extractionModelId?: string | undefined;
 
   /**
-   * <p>The AWS KMS key that encrypts the space's data. Omit it, or omit its <code>kmsKeyArn</code>, to use an AWS owned key. You can't change the key after you create the space.</p>
+   * The AWS KMS key that encrypts the space's data. Omit it, or omit its `kmsKeyArn`, to use an AWS owned key. You can't change the key
+   * after you create the space.
+   *
    * @public
    */
   encryptionConfiguration?: EncryptionConfiguration | undefined;
 
   /**
-   * <p>The tags to add to the space.</p>
+   * The tags to add to the space.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that makes the request idempotent. A retry with the same token and the same parameters within 2 hours returns the space that the first request created, instead of creating another. Reusing the token with different parameters, or while the first request is still in progress, fails with <code>ConflictException</code>.</p>
+   * A unique, case-sensitive identifier that makes the request idempotent. A retry with the same token and the same parameters within 2
+   * hours returns the space that the first request created, instead of creating another. Reusing the token with different parameters, or
+   * while the first request is still in progress, fails with `ConflictException`.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -832,31 +1006,36 @@ export interface CreateSpaceRequest {
  */
 export interface CreateSpaceResponse {
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the space.</p>
+   * The Amazon Resource Name (ARN) of the space.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The name of the space.</p>
+   * The name of the space.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The status of the space: <code>CREATING</code>.</p>
+   * The status of the space: `CREATING`.
+   *
    * @public
    */
   status: SpaceStatus | undefined;
 
   /**
-   * <p>When the space was created.</p>
+   * When the space was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -867,25 +1046,31 @@ export interface CreateSpaceResponse {
  */
 export interface DeleteEventInput {
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The ID of the event to delete.</p>
+   * The ID of the event to delete.
+   *
    * @public
    */
   eventId: string | undefined;
 
   /**
-   * <p>The actor that the event must belong to. Omit it to skip this check. If it doesn't match the stored event, the call fails with <code>ResourceNotFoundException</code>, as if the event did not exist.</p>
+   * The actor that the event must belong to. Omit it to skip this check. If it doesn't match the stored event, the call fails with
+   * `ResourceNotFoundException`, as if the event did not exist.
+   *
    * @public
    */
   actorId?: string | undefined;
 
   /**
-   * <p>The session that the event must belong to. Omit it to skip this check. If it doesn't match the stored event, the call fails with <code>ResourceNotFoundException</code>, as if the event did not exist.</p>
+   * The session that the event must belong to. Omit it to skip this check. If it doesn't match the stored event, the call fails with
+   * `ResourceNotFoundException`, as if the event did not exist.
+   *
    * @public
    */
   sessionId?: string | undefined;
@@ -896,7 +1081,8 @@ export interface DeleteEventInput {
  */
 export interface DeleteEventOutput {
   /**
-   * <p>The ID of the deleted event.</p>
+   * The ID of the deleted event.
+   *
    * @public
    */
   eventId: string | undefined;
@@ -907,25 +1093,31 @@ export interface DeleteEventOutput {
  */
 export interface DeleteMemoryInput {
   /**
-   * <p>The ID of the space that owns the memory.</p>
+   * The ID of the space that owns the memory.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The ID of the memory to delete.</p>
+   * The ID of the memory to delete.
+   *
    * @public
    */
   memoryId: string | undefined;
 
   /**
-   * <p>The ID of the actor that the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call fails with <code>ResourceNotFoundException</code>, as if the memory did not exist.</p>
+   * The ID of the actor that the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call fails
+   * with `ResourceNotFoundException`, as if the memory did not exist.
+   *
    * @public
    */
   actorId?: string | undefined;
 
   /**
-   * <p>The name of the strategy that the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call fails with <code>ResourceNotFoundException</code>, as if the memory did not exist.</p>
+   * The name of the strategy that the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call
+   * fails with `ResourceNotFoundException`, as if the memory did not exist.
+   *
    * @public
    */
   strategyName?: string | undefined;
@@ -936,7 +1128,8 @@ export interface DeleteMemoryInput {
  */
 export interface DeleteMemoryOutput {
   /**
-   * <p>The ID of the deleted memory.</p>
+   * The ID of the deleted memory.
+   *
    * @public
    */
   memoryId: string | undefined;
@@ -947,7 +1140,8 @@ export interface DeleteMemoryOutput {
  */
 export interface DeleteSpaceRequest {
   /**
-   * <p>The ID of the space to delete.</p>
+   * The ID of the space to delete.
+   *
    * @public
    */
   spaceId: string | undefined;
@@ -958,103 +1152,133 @@ export interface DeleteSpaceRequest {
  */
 export interface DeleteSpaceResponse {
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The status of the space: <code>DELETING</code>.</p>
+   * The status of the space: `DELETING`.
+   *
    * @public
    */
   status: SpaceStatus | undefined;
 }
 
 /**
- * <p>System-generated provenance for a memory or event: the owning actor and session, and the creation and last-update timestamps. <code>SearchMemories</code>, <code>SearchEvents</code>, <code>ListMemories</code>, and <code>GetMemory</code> return the same block.</p> <p> <code>ListMemories</code> and <code>GetMemory</code> always return <code>createdAt</code> and <code>updatedAt</code>. The search operations return what is recorded and omit the block when nothing is.</p> <p>In a query, the timestamps are <code>system_metadata.created_at</code> and <code>system_metadata.updated_at</code>. Scope by owner with the top-level parameters (<code>actorId</code> on the search operations, <code>actorIds</code> on <code>ListMemories</code>) and <code>sessionIds</code> (<code>SearchEvents</code> and <code>ListMemories</code>). The search operations reject actor and session fields inside the query or sort.</p>
+ * System-generated provenance for a memory or event: the owning actor and session, and the creation and last-update timestamps.
+ * `SearchMemories`, `SearchEvents`, `ListMemories`, and `GetMemory` return the same block.
+ *
+ * `ListMemories` and `GetMemory` always return `createdAt` and `updatedAt`. The search operations return what is recorded and omit the
+ * block when nothing is.
+ *
+ * In a query, the timestamps are `system_metadata.created_at` and `system_metadata.updated_at`. Scope by owner with the top-level
+ * parameters (`actorId` on the search operations, `actorIds` on `ListMemories`) and `sessionIds` (`SearchEvents` and `ListMemories`). The
+ * search operations reject actor and session fields inside the query or sort.
+ *
  * @public
  */
 export interface SystemMetadata {
   /**
-   * <p>The owning actor. Absent when none was recorded.</p>
+   * The owning actor. Absent when none was recorded.
+   *
    * @public
    */
   actorId?: string | undefined;
 
   /**
-   * <p>The owning session. Absent when none was recorded.</p>
+   * The owning session. Absent when none was recorded.
+   *
    * @public
    */
   sessionId?: string | undefined;
 
   /**
-   * <p>When the record was created. Always present on <code>ListMemories</code> and <code>GetMemory</code>. It can be absent from search results.</p>
+   * When the record was created. Always present on `ListMemories` and `GetMemory`. It can be absent from search results.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>When the record was last updated. Equals <code>createdAt</code> for a record that has never been updated, and always for a <code>SearchEvents</code> result.</p>
+   * When the record was last updated. Equals `createdAt` for a record that has never been updated, and always for a `SearchEvents` result.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 }
 
 /**
- * <p>A <code>SearchEvents</code> result: the matching chunk of an event and its provenance. Unlike <code>EventSummary</code> from <code>ListEvents</code>, it has a relevance score and the matched content, but not the full payload.</p>
+ * A `SearchEvents` result: the matching chunk of an event and its provenance. Unlike `EventSummary` from `ListEvents`, it has a relevance
+ * score and the matched content, but not the full payload.
+ *
  * @public
  */
 export interface EventSearchSummary {
   /**
-   * <p>The ID of the event that the chunk belongs to. Use it with <code>GetEvent</code> or <code>DeleteEvent</code>.</p>
+   * The ID of the event that the chunk belongs to. Use it with `GetEvent` or `DeleteEvent`.
+   *
    * @public
    */
   eventId: string | undefined;
 
   /**
-   * <p>The relevance score of the result. A higher score is more relevant. Scores aren't normalized to a fixed range and can be greater than 1, so use them only to order results.</p>
+   * The relevance score of the result. A higher score is more relevant. Scores aren't normalized to a fixed range and can be greater than
+   * 1, so use them only to order results.
+   *
    * @public
    */
   score?: number | undefined;
 
   /**
-   * <p>Provenance for the chunk: the owning actor and session, and when it was created and last updated. It is the same block that <code>ListMemories</code> and <code>SearchMemories</code> return. Event chunks are never modified, so <code>updatedAt</code> always equals <code>createdAt</code>.</p> <p>Absent when the service has no provenance for the chunk.</p>
+   * Provenance for the chunk: the owning actor and session, and when it was created and last updated. It is the same block that
+   * `ListMemories` and `SearchMemories` return. Event chunks are never modified, so `updatedAt` always equals `createdAt`.
+   *
+   * Absent when the service has no provenance for the chunk.
+   *
    * @public
    */
   systemMetadata?: SystemMetadata | undefined;
 
   /**
-   * <p>The event's metadata tags. All values are strings. In a query, filter on a tag as <code>metadata.&lt;key&gt;</code>.</p>
+   * The event's metadata tags. All values are strings. In a query, filter on a tag as `metadata.<key>`.
+   *
    * @public
    */
   metadata?: Record<string, string> | undefined;
 
   /**
-   * <p>The text of the matching chunk.</p>
+   * The text of the matching chunk.
+   *
    * @public
    */
   matchedContent?: string | undefined;
 }
 
 /**
- * <p>A summary of an event, as returned by <code>ListEvents</code>. It doesn't include the payload.</p>
+ * A summary of an event, as returned by `ListEvents`. It doesn't include the payload.
+ *
  * @public
  */
 export interface EventSummary {
   /**
-   * <p>The event's ID.</p>
+   * The event's ID.
+   *
    * @public
    */
   eventId: string | undefined;
 
   /**
-   * <p>The event's metadata tags, as supplied to <code>CreateEvent</code>. May be empty.</p>
+   * The event's metadata tags, as supplied to `CreateEvent`. May be empty.
+   *
    * @public
    */
   metadata?: Record<string, string> | undefined;
 
   /**
-   * <p>The time the event occurred.</p>
+   * The time the event occurred.
+   *
    * @public
    */
   eventTimestamp: Date | undefined;
@@ -1065,25 +1289,31 @@ export interface EventSummary {
  */
 export interface GetEventInput {
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The event's ID, as returned by <code>CreateEvent</code>, <code>ListEvents</code>, or <code>SearchEvents</code>.</p>
+   * The event's ID, as returned by `CreateEvent`, `ListEvents`, or `SearchEvents`.
+   *
    * @public
    */
   eventId: string | undefined;
 
   /**
-   * <p>The actor the event must belong to. Omit it to skip this check. If it doesn't match the stored event, the call fails with <code>ResourceNotFoundException</code>, as if the event did not exist.</p>
+   * The actor the event must belong to. Omit it to skip this check. If it doesn't match the stored event, the call fails with
+   * `ResourceNotFoundException`, as if the event did not exist.
+   *
    * @public
    */
   actorId?: string | undefined;
 
   /**
-   * <p>The session the event must belong to. Omit it to skip this check. If it doesn't match the stored event, the call fails with <code>ResourceNotFoundException</code>, as if the event did not exist.</p>
+   * The session the event must belong to. Omit it to skip this check. If it doesn't match the stored event, the call fails with
+   * `ResourceNotFoundException`, as if the event did not exist.
+   *
    * @public
    */
   sessionId?: string | undefined;
@@ -1094,7 +1324,8 @@ export interface GetEventInput {
  */
 export interface GetEventOutput {
   /**
-   * <p>The event, including its payload.</p>
+   * The event, including its payload.
+   *
    * @public
    */
   event: Event | undefined;
@@ -1105,67 +1336,84 @@ export interface GetEventOutput {
  */
 export interface GetMemoryInput {
   /**
-   * <p>The ID of the space that holds the memory.</p>
+   * The ID of the space that holds the memory.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The memory's ID, as returned by <code>SearchMemories</code> or <code>ListMemories</code>.</p>
+   * The memory's ID, as returned by `SearchMemories` or `ListMemories`.
+   *
    * @public
    */
   memoryId: string | undefined;
 
   /**
-   * <p>The ID of the actor the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call fails with <code>ResourceNotFoundException</code>, as if the memory did not exist.</p>
+   * The ID of the actor the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call fails with
+   * `ResourceNotFoundException`, as if the memory did not exist.
+   *
    * @public
    */
   actorId?: string | undefined;
 
   /**
-   * <p>The name of the strategy the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call fails with <code>ResourceNotFoundException</code>, as if the memory did not exist.</p>
+   * The name of the strategy the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call fails
+   * with `ResourceNotFoundException`, as if the memory did not exist.
+   *
    * @public
    */
   strategyName?: string | undefined;
 }
 
 /**
- * <p>A memory, as returned by <code>GetMemory</code> and <code>UpdateMemory</code>. Unlike <code>MemoryListSummary</code> it includes <code>content</code>, and unlike <code>MemorySearchSummary</code> it has no relevance score.</p>
+ * A memory, as returned by `GetMemory` and `UpdateMemory`. Unlike `MemoryListSummary` it includes `content`, and unlike
+ * `MemorySearchSummary` it has no relevance score.
+ *
  * @public
  */
 export interface Memory {
   /**
-   * <p>The memory's ID, assigned by the service.</p>
+   * The memory's ID, assigned by the service.
+   *
    * @public
    */
   memoryId: string | undefined;
 
   /**
-   * <p>The memory type.</p>
+   * The memory type.
+   *
    * @public
    */
   memoryType: MemoryType | undefined;
 
   /**
-   * <p>The name of the strategy the memory belongs to, for example <code>user-facts</code>. A space can hold several strategies of the same type, so this tells them apart. Absent when the memory's strategy is no longer declared on the space, for example right after the strategy is deleted.</p>
+   * The name of the strategy the memory belongs to, for example `user-facts`. A space can hold several strategies of the same type, so this
+   * tells them apart. Absent when the memory's strategy is no longer declared on the space, for example right after the strategy is
+   * deleted.
+   *
    * @public
    */
   strategyName?: string | undefined;
 
   /**
-   * <p>The memory text.</p>
+   * The memory text.
+   *
    * @public
    */
   content: string | undefined;
 
   /**
-   * <p>Provenance for the memory: the owning actor and session, and when it was created and last updated. Always present. <code>updatedAt</code> equals <code>createdAt</code> for a memory that has never been updated.</p>
+   * Provenance for the memory: the owning actor and session, and when it was created and last updated. Always present. `updatedAt` equals
+   * `createdAt` for a memory that has never been updated.
+   *
    * @public
    */
   systemMetadata: SystemMetadata | undefined;
 
   /**
-   * <p>The memory's metadata tags. All values are strings. May be empty.</p>
+   * The memory's metadata tags. All values are strings. May be empty.
+   *
    * @public
    */
   metadata?: Record<string, string> | undefined;
@@ -1176,7 +1424,8 @@ export interface Memory {
  */
 export interface GetMemoryOutput {
   /**
-   * <p>The memory. Always present: a memory that doesn't exist returns <code>ResourceNotFoundException</code>.</p>
+   * The memory. Always present: a memory that doesn't exist returns `ResourceNotFoundException`.
+   *
    * @public
    */
   memory: Memory | undefined;
@@ -1187,7 +1436,8 @@ export interface GetMemoryOutput {
  */
 export interface GetSpaceRequest {
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
@@ -1198,67 +1448,81 @@ export interface GetSpaceRequest {
  */
 export interface GetSpaceResponse {
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the space.</p>
+   * The Amazon Resource Name (ARN) of the space.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The name of the space.</p>
+   * The name of the space.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The status of the space.</p>
+   * The status of the space.
+   *
    * @public
    */
   status: SpaceStatus | undefined;
 
   /**
-   * <p>Details about why the space is <code>FAILED</code>. Read it only when <code>status</code> is <code>FAILED</code>: it can still hold the reason for an earlier failure.</p>
+   * Details about why the space is `FAILED`. Read it only when `status` is `FAILED`: it can still hold the reason for an earlier failure.
+   *
    * @public
    */
   statusReason?: string | undefined;
 
   /**
-   * <p>When the space was created.</p>
+   * When the space was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The space's memory strategies, including the names the service generated for strategies created without one. Empty for a space that has no memory strategies.</p>
+   * The space's memory strategies, including the names the service generated for strategies created without one. Empty for a space that has
+   * no memory strategies.
+   *
    * @public
    */
   memoryStrategies?: MemoryStrategy[] | undefined;
 
   /**
-   * <p>How many days the space keeps each event. Absent when it was never set, in which case the default of 90 days applies.</p>
+   * How many days the space keeps each event. Absent when it was never set, in which case the default of 90 days applies.
+   *
    * @public
    */
   eventExpiryDays?: number | undefined;
 
   /**
-   * <p>How many days the space keeps each memory. 0 means memories never expire. Absent when it was never set, in which case memories never expire.</p>
+   * How many days the space keeps each memory. 0 means memories never expire. Absent when it was never set, in which case memories never
+   * expire.
+   *
    * @public
    */
   memoryExpiryDays?: number | undefined;
 
   /**
-   * <p>The model that extracts and consolidates memories for the space. Absent when it was never set, in which case the service default applies.</p>
+   * The model that extracts and consolidates memories for the space. Absent when it was never set, in which case the service default
+   * applies.
+   *
    * @public
    */
   extractionModelId?: string | undefined;
 
   /**
-   * <p>The AWS KMS key the space was created with. Absent when the space uses an AWS owned key.</p>
+   * The AWS KMS key the space was created with. Absent when the space uses an AWS owned key.
+   *
    * @public
    */
   encryptionConfiguration?: EncryptionConfiguration | undefined;
@@ -1269,55 +1533,69 @@ export interface GetSpaceResponse {
  */
 export interface ListEventsInput {
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The actor whose events to list.</p>
+   * The actor whose events to list.
+   *
    * @public
    */
   actorId: string | undefined;
 
   /**
-   * <p>The session whose events to list. To find events across sessions, use <code>SearchEvents</code>.</p>
+   * The session whose events to list. To find events across sessions, use `SearchEvents`.
+   *
    * @public
    */
   sessionId: string | undefined;
 
   /**
-   * <p>Inclusive upper bound on <code>eventTimestamp</code>: only events at or before this time are returned. Omit for no upper bound.</p>
+   * Inclusive upper bound on `eventTimestamp`: only events at or before this time are returned. Omit for no upper bound.
+   *
    * @public
    */
   eventTimestampBefore?: Date | undefined;
 
   /**
-   * <p>Inclusive lower bound on <code>eventTimestamp</code>: only events at or after this time are returned. Omit for no lower bound.</p> <p>If it's later than <code>eventTimestampBefore</code>, the request fails with <code>ValidationException</code>.</p>
+   * Inclusive lower bound on `eventTimestamp`: only events at or after this time are returned. Omit for no lower bound.
+   *
+   * If it's later than `eventTimestampBefore`, the request fails with `ValidationException`.
+   *
    * @public
    */
   eventTimestampAfter?: Date | undefined;
 
   /**
-   * <p>The order of the results by <code>eventTimestamp</code>: <code>ASC</code> or <code>DESC</code>. The default is <code>DESC</code>, most recent first.</p>
+   * The order of the results by `eventTimestamp`: `ASC` or `DESC`. The default is `DESC`, most recent first.
+   *
    * @public
    */
   sortOrder?: SortOrder | undefined;
 
   /**
-   * <p>Returns only events whose metadata contains every one of these key-value pairs. Omit, or leave empty, for no metadata filter. The service applies the filter after it reads events, so a page can hold fewer than <code>maxResults</code> events, or none, and still return a <code>nextToken</code>. Keep paging until <code>nextToken</code> is absent.</p>
+   * Returns only events whose metadata contains every one of these key-value pairs. Omit, or leave empty, for no metadata filter. The
+   * service applies the filter after it reads events, so a page can hold fewer than `maxResults` events, or none, and still return a
+   * `nextToken`. Keep paging until `nextToken` is absent.
+   *
    * @public
    */
   metadataFilters?: Record<string, string> | undefined;
 
   /**
-   * <p>The maximum number of events to return, from 1 to 100. The default is 20.</p>
+   * The maximum number of events to return, from 1 to 100. The default is 20.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -1328,31 +1606,37 @@ export interface ListEventsInput {
  */
 export interface ListEventsOutput {
   /**
-   * <p>The events, without their payloads. Call <code>GetEvent</code> for an event's payload.</p>
+   * The events, without their payloads. Call `GetEvent` for an event's payload.
+   *
    * @public
    */
   events: EventSummary[] | undefined;
 
   /**
-   * <p>The token for the next set of results. Absent when there are no more results.</p>
+   * The token for the next set of results. Absent when there are no more results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A memory type and, optionally, specific strategy names of that type. A space can hold several strategies of the same type, so the type and its names are given together.</p>
+ * A memory type and, optionally, specific strategy names of that type. A space can hold several strategies of the same type, so the type
+ * and its names are given together.
+ *
  * @public
  */
 export interface StrategySelector {
   /**
-   * <p>The memory type to search or list.</p>
+   * The memory type to search or list.
+   *
    * @public
    */
   memoryType: MemoryType | undefined;
 
   /**
-   * <p>Specific strategy names of <code>memoryType</code>. Omit it to include every strategy of that type.</p>
+   * Specific strategy names of `memoryType`. Omit it to include every strategy of that type.
+   *
    * @public
    */
   memoryStrategyNames?: string[] | undefined;
@@ -1363,85 +1647,107 @@ export interface StrategySelector {
  */
 export interface ListMemoriesInput {
   /**
-   * <p>The space whose memories to list.</p>
+   * The space whose memories to list.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The strategies to list, as selectors. A selector without <code>memoryStrategyNames</code> lists every strategy of its type, and omitting <code>memoryStrategies</code> lists every strategy in the space. A name that is not a declared strategy of that type fails with <code>ValidationException</code>.</p>
+   * The strategies to list, as selectors. A selector without `memoryStrategyNames` lists every strategy of its type, and omitting
+   * `memoryStrategies` lists every strategy in the space. A name that is not a declared strategy of that type fails with
+   * `ValidationException`.
+   *
    * @public
    */
   memoryStrategies?: StrategySelector[] | undefined;
 
   /**
-   * <p>Lists only memories owned by one of these actors. Combined with <code>sessionIds</code> by AND: a memory must match both filters when both are given. Omit for no actor filter. An empty list fails validation. A memory stored without an actor never matches an actor filter.</p>
+   * Lists only memories owned by one of these actors. Combined with `sessionIds` by AND: a memory must match both filters when both are
+   * given. Omit for no actor filter. An empty list fails validation. A memory stored without an actor never matches an actor filter.
+   *
    * @public
    */
   actorIds?: string[] | undefined;
 
   /**
-   * <p>Lists only memories from one of these sessions. Combined with <code>actorIds</code> by AND. Omit for no session filter. An empty list fails validation. A memory stored without a session never matches a session filter.</p>
+   * Lists only memories from one of these sessions. Combined with `actorIds` by AND. Omit for no session filter. An empty list fails
+   * validation. A memory stored without a session never matches a session filter.
+   *
    * @public
    */
   sessionIds?: string[] | undefined;
 
   /**
-   * <p>The timestamp to sort by, as returned in <code>systemMetadata</code>: <code>CREATED_AT</code> (the default) or <code>UPDATED_AT</code>.</p>
+   * The timestamp to sort by, as returned in `systemMetadata`: `CREATED_AT` (the default) or `UPDATED_AT`.
+   *
    * @public
    */
   sortBy?: MemorySortField | undefined;
 
   /**
-   * <p>The sort order: <code>ASC</code> or <code>DESC</code>. The default is <code>DESC</code>, most recent first.</p>
+   * The sort order: `ASC` or `DESC`. The default is `DESC`, most recent first.
+   *
    * @public
    */
   sortOrder?: SortOrder | undefined;
 
   /**
-   * <p>The maximum number of memories to return, from 1 to 100. The default is 20.</p>
+   * The maximum number of memories to return, from 1 to 100. The default is 20.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A summary of a memory, as returned by <code>ListMemories</code>: its ID, type, provenance, and tags. It doesn't include <code>content</code>. Call <code>GetMemory</code> for the full memory.</p>
+ * A summary of a memory, as returned by `ListMemories`: its ID, type, provenance, and tags. It doesn't include `content`. Call
+ * `GetMemory` for the full memory.
+ *
  * @public
  */
 export interface MemoryListSummary {
   /**
-   * <p>The memory's ID, assigned by the service. IDs are opaque, can contain hyphens and underscores, and can be up to 512 characters long.</p>
+   * The memory's ID, assigned by the service. IDs are opaque, can contain hyphens and underscores, and can be up to 512 characters long.
+   *
    * @public
    */
   memoryId: string | undefined;
 
   /**
-   * <p>The memory type.</p>
+   * The memory type.
+   *
    * @public
    */
   memoryType: MemoryType | undefined;
 
   /**
-   * <p>The name of the strategy the memory belongs to, for example <code>user-facts</code>: the strategy <code>memoryStrategies</code> selects on in <code>ListMemories</code>. Absent when the memory's strategy is no longer declared on the space, for example right after the strategy is deleted.</p>
+   * The name of the strategy the memory belongs to, for example `user-facts`: the strategy `memoryStrategies` selects on in `ListMemories`.
+   * Absent when the memory's strategy is no longer declared on the space, for example right after the strategy is deleted.
+   *
    * @public
    */
   strategyName?: string | undefined;
 
   /**
-   * <p>Provenance for the memory: the owning actor and session, and when it was created and last updated. Always present, with both timestamps.</p>
+   * Provenance for the memory: the owning actor and session, and when it was created and last updated. Always present, with both
+   * timestamps.
+   *
    * @public
    */
   systemMetadata: SystemMetadata | undefined;
 
   /**
-   * <p>The memory's metadata tags. All values are strings.</p>
+   * The memory's metadata tags. All values are strings.
+   *
    * @public
    */
   metadata?: Record<string, string> | undefined;
@@ -1452,13 +1758,15 @@ export interface MemoryListSummary {
  */
 export interface ListMemoriesOutput {
   /**
-   * <p>The memories, in the requested order. Empty when there are none.</p>
+   * The memories, in the requested order. Empty when there are none.
+   *
    * @public
    */
   memories: MemoryListSummary[] | undefined;
 
   /**
-   * <p>The token for the next set of results. Absent when there are no more results.</p>
+   * The token for the next set of results. Absent when there are no more results.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -1469,49 +1777,58 @@ export interface ListMemoriesOutput {
  */
 export interface ListSpacesRequest {
   /**
-   * <p>The maximum number of spaces to return, from 1 to 100. The default is 100.</p>
+   * The maximum number of spaces to return, from 1 to 100. The default is 100.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A summary of a space, as returned by <code>ListSpaces</code>.</p>
+ * A summary of a space, as returned by `ListSpaces`.
+ *
  * @public
  */
 export interface SpaceSummary {
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the space.</p>
+   * The Amazon Resource Name (ARN) of the space.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The name of the space.</p>
+   * The name of the space.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The status of the space.</p>
+   * The status of the space.
+   *
    * @public
    */
   status: SpaceStatus | undefined;
 
   /**
-   * <p>When the space was created.</p>
+   * When the space was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -1522,13 +1839,15 @@ export interface SpaceSummary {
  */
 export interface ListSpacesResponse {
   /**
-   * <p>The spaces.</p>
+   * The spaces.
+   *
    * @public
    */
   spaces: SpaceSummary[] | undefined;
 
   /**
-   * <p>The token for the next set of results. Absent when there are no more results.</p>
+   * The token for the next set of results. Absent when there are no more results.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -1539,7 +1858,8 @@ export interface ListSpacesResponse {
  */
 export interface ListTagsForResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the space.</p>
+   * The Amazon Resource Name (ARN) of the space.
+   *
    * @public
    */
   resourceArn: string | undefined;
@@ -1550,61 +1870,82 @@ export interface ListTagsForResourceRequest {
  */
 export interface ListTagsForResourceResponse {
   /**
-   * <p>The tags for the space.</p>
+   * The tags for the space.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
 }
 
 /**
- * <p>A <code>SearchMemories</code> result: a matching memory and its relevance score.</p>
+ * A `SearchMemories` result: a matching memory and its relevance score.
+ *
  * @public
  */
 export interface MemorySearchSummary {
   /**
-   * <p>The memory's ID, assigned by the service. Always present.</p>
+   * The memory's ID, assigned by the service. Always present.
+   *
    * @public
    */
   memoryId: string | undefined;
 
   /**
-   * <p>The memory type of the result.</p>
+   * The memory type of the result.
+   *
    * @public
    */
   memoryType?: MemoryType | undefined;
 
   /**
-   * <p>The name of the strategy the memory belongs to, for example <code>user-facts</code>: the strategy <code>memoryStrategies</code> selects on in <code>SearchMemories</code>. Absent when the memory's strategy is no longer declared on the space, for example right after the strategy is deleted.</p>
+   * The name of the strategy the memory belongs to, for example `user-facts`: the strategy `memoryStrategies` selects on in
+   * `SearchMemories`. Absent when the memory's strategy is no longer declared on the space, for example right after the strategy is
+   * deleted.
+   *
    * @public
    */
   strategyName?: string | undefined;
 
   /**
-   * <p>The memory text.</p>
+   * The memory text.
+   *
    * @public
    */
   content?: string | undefined;
 
   /**
-   * <p>The relevance score of the result. A higher score is more relevant. Scores aren't normalized to a fixed range and can be greater than 1, so use them only to order results.</p>
+   * The relevance score of the result. A higher score is more relevant. Scores aren't normalized to a fixed range and can be greater than
+   * 1, so use them only to order results.
+   *
    * @public
    */
   score?: number | undefined;
 
   /**
-   * <p>Provenance for the memory: the actor and session that own it, and when it was created and last updated. It is the same block that <code>ListMemories</code>, <code>GetMemory</code>, and <code>SearchEvents</code> return.</p> <p>In a query, filter or sort on the timestamps as <code>system_metadata.created_at</code> and <code>system_metadata.updated_at</code>. Scope by owner with the top-level <code>actorId</code>, not in the query. Searching memories doesn't filter by session.</p> <p>Absent when the service has no provenance for the memory.</p>
+   * Provenance for the memory: the actor and session that own it, and when it was created and last updated. It is the same block that
+   * `ListMemories`, `GetMemory`, and `SearchEvents` return.
+   *
+   * In a query, filter or sort on the timestamps as `system_metadata.created_at` and `system_metadata.updated_at`. Scope by owner with the
+   * top-level `actorId`, not in the query. Searching memories doesn't filter by session.
+   *
+   * Absent when the service has no provenance for the memory.
+   *
    * @public
    */
   systemMetadata?: SystemMetadata | undefined;
 
   /**
-   * <p>The memory's metadata tags. All values are strings. In a query, filter on a tag as <code>metadata.&lt;key&gt;</code>.</p>
+   * The memory's metadata tags. All values are strings. In a query, filter on a tag as `metadata.<key>`.
+   *
    * @public
    */
   metadata?: Record<string, string> | undefined;
 
   /**
-   * <p>The IDs of the events the memory was derived from, without duplicates. Use them with <code>GetEvent</code> or <code>BatchGetEvent</code>, or to search those events' content with <code>SearchEvents</code> by filtering on <code>event_ids</code> in the query. Absent for a memory created directly with <code>CreateMemory</code>. A memory can be derived from several events. The service sets this value.</p>
+   * The IDs of the events the memory was derived from, without duplicates. Use them with `GetEvent` or `BatchGetEvent`, or to search those
+   * events' content with `SearchEvents` by filtering on `event_ids` in the query. Absent for a memory created directly with `CreateMemory`.
+   * A memory can be derived from several events. The service sets this value.
+   *
    * @public
    */
   sourceEventIds?: string[] | undefined;
@@ -1615,43 +1956,61 @@ export interface MemorySearchSummary {
  */
 export interface SearchEventsInput {
   /**
-   * <p>The space whose events to search. Use <code>actorId</code> and <code>sessionIds</code> to narrow the search within it.</p>
+   * The space whose events to search. Use `actorId` and `sessionIds` to narrow the search within it.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The actor whose events to search (exact match). Required: every search covers exactly one actor, and an event stored without an actor is never returned. Narrow the search further with <code>sessionIds</code>, combined by AND. This is the only way to filter by actor: a query that references <code>system_metadata.actor_id</code> fails with <code>ValidationException</code> (reason <code>nonFilterableField</code>).</p>
+   * The actor whose events to search (exact match). Required: every search covers exactly one actor, and an event stored without an actor
+   * is never returned. Narrow the search further with `sessionIds`, combined by AND. This is the only way to filter by actor: a query that
+   * references `system_metadata.actor_id` fails with `ValidationException` (reason `nonFilterableField`).
+   *
    * @public
    */
   actorId: string | undefined;
 
   /**
-   * <p>Returns only events from one of these sessions (exact match). Combined with <code>actorId</code> by AND. Omit for no session filter. An empty list fails validation. An event stored without a session never matches a session filter. This is the only way to filter by session: a query that references <code>system_metadata.session_id</code> fails with <code>ValidationException</code> (reason <code>nonFilterableField</code>).</p>
+   * Returns only events from one of these sessions (exact match). Combined with `actorId` by AND. Omit for no session filter. An empty list
+   * fails validation. An event stored without a session never matches a session filter. This is the only way to filter by session: a query
+   * that references `system_metadata.session_id` fails with `ValidationException` (reason `nonFilterableField`).
+   *
    * @public
    */
   sessionIds?: string[] | undefined;
 
   /**
-   * <p>The query: a subset of the OpenSearch Query DSL (see <code>SearchQuery</code>), validated by the same rules as on <code>SearchMemories</code>. Query event text as <code>text</code> and embeddings as <code>vector</code>. A search covers both conversation turns and chunks of documents submitted as a <code>blob</code>. You can't use actor and session fields here. Use the top-level <code>actorId</code> and <code>sessionIds</code>.</p> <p>To search only the content of particular events, filter on <code>event_ids</code> with <code>term</code> or <code>terms</code>, for example with the <code>sourceEventIds</code> that a <code>SearchMemories</code> result returns. A <code>terms</code> clause on <code>event_ids</code> can list up to 10 event IDs. More IDs fail with <code>ValidationException</code> (reason <code>queryBodyTooLarge</code>). You can use <code>event_ids</code> only in <code>term</code>, <code>terms</code>, and <code>exists</code> queries.</p>
+   * The query: a subset of the OpenSearch Query DSL (see `SearchQuery`), validated by the same rules as on `SearchMemories`. Query event
+   * text as `text` and embeddings as `vector`. A search covers both conversation turns and chunks of documents submitted as a `blob`. You
+   * can't use actor and session fields here. Use the top-level `actorId` and `sessionIds`.
+   *
+   * To search only the content of particular events, filter on `event_ids` with `term` or `terms`, for example with the `sourceEventIds`
+   * that a `SearchMemories` result returns. A `terms` clause on `event_ids` can list up to 10 event IDs. More IDs fail with
+   * `ValidationException` (reason `queryBodyTooLarge`). You can use `event_ids` only in `term`, `terms`, and `exists` queries.
+   *
    * @public
    */
   query: __DocumentType | undefined;
 
   /**
-   * <p>The sort order (see <code>SearchSort</code>). Omit to return the most relevant events first.</p>
+   * The sort order (see `SearchSort`). Omit to return the most relevant events first.
+   *
    * @public
    */
   sort?: __DocumentType | undefined;
 
   /**
-   * <p>The maximum number of events to return, from 1 to 100. The default is 20.</p>
+   * The maximum number of events to return, from 1 to 100. The default is 20.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -1662,13 +2021,16 @@ export interface SearchEventsInput {
  */
 export interface SearchEventsOutput {
   /**
-   * <p>The matching event chunks, in the order <code>sort</code> requests, or most relevant first when it has none. Empty when nothing matches. Each result is the matching chunk of an event. Call <code>GetEvent</code> for the whole event.</p>
+   * The matching event chunks, in the order `sort` requests, or most relevant first when it has none. Empty when nothing matches. Each
+   * result is the matching chunk of an event. Call `GetEvent` for the whole event.
+   *
    * @public
    */
   events: EventSearchSummary[] | undefined;
 
   /**
-   * <p>The token for the next set of results. Absent when there are no more results.</p>
+   * The token for the next set of results. Absent when there are no more results.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -1679,43 +2041,58 @@ export interface SearchEventsOutput {
  */
 export interface SearchMemoriesInput {
   /**
-   * <p>The space to search. Use <code>actorId</code> to narrow the search within it.</p>
+   * The space to search. Use `actorId` to narrow the search within it.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The strategies to search, as a list of selectors. Each selector names a memory type and, optionally, specific strategy names of that type. A space can hold several strategies of the same type. A selector without <code>memoryStrategyNames</code> searches every strategy of its type, and omitting <code>memoryStrategies</code> searches every strategy in the space. A name that is not a declared strategy of that type fails with <code>ValidationException</code>.</p>
+   * The strategies to search, as a list of selectors. Each selector names a memory type and, optionally, specific strategy names of that
+   * type. A space can hold several strategies of the same type. A selector without `memoryStrategyNames` searches every strategy of its
+   * type, and omitting `memoryStrategies` searches every strategy in the space. A name that is not a declared strategy of that type fails
+   * with `ValidationException`.
+   *
    * @public
    */
   memoryStrategies?: StrategySelector[] | undefined;
 
   /**
-   * <p>The actor whose memories to search (exact match). Required: every search covers exactly one actor, and a memory stored without an actor is never returned. This is the only way to filter by actor: a query that references <code>system_metadata.actor_id</code> fails with <code>ValidationException</code> (reason <code>nonFilterableField</code>).</p>
+   * The actor whose memories to search (exact match). Required: every search covers exactly one actor, and a memory stored without an actor
+   * is never returned. This is the only way to filter by actor: a query that references `system_metadata.actor_id` fails with
+   * `ValidationException` (reason `nonFilterableField`).
+   *
    * @public
    */
   actorId: string | undefined;
 
   /**
-   * <p>The query: a subset of the OpenSearch Query DSL (see <code>SearchQuery</code>). You can't use the actor and session fields <code>system_metadata.actor_id</code> and <code>system_metadata.session_id</code> here. Use the top-level <code>actorId</code> to filter by actor. Searching memories doesn't filter by session.</p>
+   * The query: a subset of the OpenSearch Query DSL (see `SearchQuery`). You can't use the actor and session fields
+   * `system_metadata.actor_id` and `system_metadata.session_id` here. Use the top-level `actorId` to filter by actor. Searching memories
+   * doesn't filter by session.
+   *
    * @public
    */
   query: __DocumentType | undefined;
 
   /**
-   * <p>The sort order (see <code>SearchSort</code>). Omit to return the most relevant memories first.</p>
+   * The sort order (see `SearchSort`). Omit to return the most relevant memories first.
+   *
    * @public
    */
   sort?: __DocumentType | undefined;
 
   /**
-   * <p>The maximum number of memories to return, from 1 to 100. The default is 20.</p>
+   * The maximum number of memories to return, from 1 to 100. The default is 20.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -1726,13 +2103,15 @@ export interface SearchMemoriesInput {
  */
 export interface SearchMemoriesOutput {
   /**
-   * <p>The matching memories, in the order <code>sort</code> requests, or most relevant first when it has none. Empty when nothing matches.</p>
+   * The matching memories, in the order `sort` requests, or most relevant first when it has none. Empty when nothing matches.
+   *
    * @public
    */
   memories: MemorySearchSummary[] | undefined;
 
   /**
-   * <p>The token for the next set of results. Absent when there are no more results.</p>
+   * The token for the next set of results. Absent when there are no more results.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -1743,43 +2122,57 @@ export interface SearchMemoriesOutput {
  */
 export interface UpdateMemoryInput {
   /**
-   * <p>The ID of the space that owns the memory, for example <code>sp-02864597b164</code>.</p>
+   * The ID of the space that owns the memory, for example `sp-02864597b164`.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The ID of the memory to update.</p>
+   * The ID of the memory to update.
+   *
    * @public
    */
   memoryId: string | undefined;
 
   /**
-   * <p>Replacement memory text. Supplying it re-embeds the memory. Omit to leave the text unchanged.</p>
+   * Replacement memory text. Supplying it re-embeds the memory. Omit to leave the text unchanged.
+   *
    * @public
    */
   content?: string | undefined;
 
   /**
-   * <p>The metadata tags to apply. By default this map replaces the stored metadata, and any key not present is removed. Set <code>metadataMode</code> to <code>MERGE</code> to keep the keys you don't supply. Limits apply to the resulting metadata, not to the request. Keys that begin with <code>x-amz-</code> and the key <code>documentS3Source</code> are reserved: a request that sets one fails with <code>ValidationException</code>.</p> <p>A space can use at most 50 distinct metadata keys across all of its events and memories. A request that would add a key beyond that fails with <code>ValidationException</code>. Reuse an existing key instead.</p>
+   * The metadata tags to apply. By default this map replaces the stored metadata, and any key not present is removed. Set `metadataMode` to
+   * `MERGE` to keep the keys you don't supply. Limits apply to the resulting metadata, not to the request. Keys that begin with `x-amz-`
+   * and the key `documentS3Source` are reserved: a request that sets one fails with `ValidationException`.
+   *
+   * A space can use at most 50 distinct metadata keys across all of its events and memories. A request that would add a key beyond that
+   * fails with `ValidationException`. Reuse an existing key instead.
+   *
    * @public
    */
   metadata?: Record<string, string> | undefined;
 
   /**
-   * <p>How <code>metadata</code> combines with what is stored. The default is <code>REPLACE</code>.</p>
+   * How `metadata` combines with what is stored. The default is `REPLACE`.
+   *
    * @public
    */
   metadataMode?: MetadataMode | undefined;
 
   /**
-   * <p>The ID of the actor that the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call fails with <code>ResourceNotFoundException</code>, as if the memory did not exist.</p>
+   * The ID of the actor that the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call fails
+   * with `ResourceNotFoundException`, as if the memory did not exist.
+   *
    * @public
    */
   actorId?: string | undefined;
 
   /**
-   * <p>The name of the strategy that the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call fails with <code>ResourceNotFoundException</code>, as if the memory did not exist.</p>
+   * The name of the strategy that the memory must belong to. Omit it to skip this check. If it doesn't match the stored memory, the call
+   * fails with `ResourceNotFoundException`, as if the memory did not exist.
+   *
    * @public
    */
   strategyName?: string | undefined;
@@ -1790,7 +2183,8 @@ export interface UpdateMemoryInput {
  */
 export interface UpdateMemoryOutput {
   /**
-   * <p>The updated memory, in the same shape that <code>GetMemory</code> returns.</p>
+   * The updated memory, in the same shape that `GetMemory` returns.
+   *
    * @public
    */
   memory: Memory | undefined;
@@ -1801,31 +2195,53 @@ export interface UpdateMemoryOutput {
  */
 export interface UpdateSpaceRequest {
   /**
-   * <p>The ID of the space to update.</p>
+   * The ID of the space to update.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The complete new list of memory strategies. The service removes strategies that aren't in the list from the space. Removing a strategy stops extraction for it but doesn't delete its memories: they're kept, until they expire if the space sets <code>memoryExpiryDays</code>, and they're available again if you later add a strategy with the same <code>type</code> and <code>name</code>. To delete them, use <code>DeleteMemory</code> before you remove the strategy, or delete the space.</p> <p>To keep a strategy, include it with the same <code>type</code> and <code>name</code> that <code>GetSpace</code> returns. For a kept strategy, any <code>configuration</code> member you omit keeps its current value. It doesn't return to the default, and you can't clear a member once it's set. Omit this field to leave the strategies unchanged. The list must name at least one strategy. You can't remove every strategy from a space with <code>UpdateSpace</code>.</p> <p>The serialized list can be at most 384 KiB.</p>
+   * The complete new list of memory strategies. The service removes strategies that aren't in the list from the space. Removing a strategy
+   * stops extraction for it but doesn't delete its memories: they're kept, until they expire if the space sets `memoryExpiryDays`, and
+   * they're available again if you later add a strategy with the same `type` and `name`. To delete them, use `DeleteMemory` before you
+   * remove the strategy, or delete the space.
+   *
+   * To keep a strategy, include it with the same `type` and `name` that `GetSpace` returns. For a kept strategy, any `configuration` member
+   * you omit keeps its current value. It doesn't return to the default, and you can't clear a member once it's set. Omit this field to
+   * leave the strategies unchanged. The list must name at least one strategy. You can't remove every strategy from a space with
+   * `UpdateSpace`.
+   *
+   * The serialized list can be at most 384 KiB.
+   *
    * @public
    */
   memoryStrategies?: MemoryStrategy[] | undefined;
 
   /**
-   * <p>How many days the space keeps each event, from 1 to 365. Omit it to leave the current value unchanged. Events already stored keep the expiry they were written with.</p>
+   * How many days the space keeps each event, from 1 to 365. Omit it to leave the current value unchanged. Events already stored keep the
+   * expiry they were written with.
+   *
    * @public
    */
   eventExpiryDays?: number | undefined;
 
   /**
-   * <p>How many days the space keeps each memory, from 0 to 3650. 0 means memories never expire. Omit it to leave the current value unchanged. You can't clear the setting. To make memories written from then on never expire, send 0. <code>GetSpace</code> then returns 0.</p> <p>A change applies to memories written after it. Memories already stored keep the expiry they were written with. A memory the service rewrites later, such as a summary it keeps up to date, takes the setting in force at that rewrite. A change moves the space to <code>UPDATING</code>. Sending the value that the space has stored doesn't.</p>
+   * How many days the space keeps each memory, from 0 to 3650. 0 means memories never expire. Omit it to leave the current value unchanged.
+   * You can't clear the setting. To make memories written from then on never expire, send 0. `GetSpace` then returns 0.
+   *
+   * A change applies to memories written after it. Memories already stored keep the expiry they were written with. A memory the service
+   * rewrites later, such as a summary it keeps up to date, takes the setting in force at that rewrite. A change moves the space to
+   * `UPDATING`. Sending the value that the space has stored doesn't.
+   *
    * @public
    */
   memoryExpiryDays?: number | undefined;
 
   /**
-   * <p>The model that extracts and consolidates memories for every strategy in the space: <code>anthropic.claude-opus-5-5</code> or <code>anthropic.claude-haiku-5-5</code>. Omit it to leave the current value unchanged. Once set, it can't be cleared back to the service default.</p>
+   * The model that extracts and consolidates memories for every strategy in the space: `anthropic.claude-opus-5-5` or
+   * `anthropic.claude-haiku-5-5`. Omit it to leave the current value unchanged. Once set, it can't be cleared back to the service default.
+   *
    * @public
    */
   extractionModelId?: string | undefined;
@@ -1836,13 +2252,16 @@ export interface UpdateSpaceRequest {
  */
 export interface UpdateSpaceResponse {
   /**
-   * <p>The ID of the space.</p>
+   * The ID of the space.
+   *
    * @public
    */
   spaceId: string | undefined;
 
   /**
-   * <p>The status of the space: <code>UPDATING</code> when the change has to be applied to the space's strategies, retention, or extraction model. Otherwise, the space's current status.</p>
+   * The status of the space: `UPDATING` when the change has to be applied to the space's strategies, retention, or extraction model.
+   * Otherwise, the space's current status.
+   *
    * @public
    */
   status: SpaceStatus | undefined;
@@ -1853,13 +2272,15 @@ export interface UpdateSpaceResponse {
  */
 export interface TagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the space.</p>
+   * The Amazon Resource Name (ARN) of the space.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The tags to add to the space.</p>
+   * The tags to add to the space.
+   *
    * @public
    */
   tags: Tag[] | undefined;
@@ -1875,13 +2296,15 @@ export interface TagResourceResponse {}
  */
 export interface UntagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the space.</p>
+   * The Amazon Resource Name (ARN) of the space.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The keys of the tags to remove from the space.</p>
+   * The keys of the tags to remove from the space.
+   *
    * @public
    */
   tagKeys: string[] | undefined;

@@ -4,7 +4,9 @@ import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/
 import { AssuranceServiceException as __BaseException } from "./AssuranceServiceException";
 
 /**
- * <p>You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.</p>
+ * You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated
+ * but lacks permission to invoke the operation.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -25,7 +27,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>A conflict occurred (for example, resource already exists).</p>
+ * A conflict occurred (for example, resource already exists).
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -46,7 +49,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>An internal server error occurred.</p>
+ * An internal server error occurred.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -67,7 +71,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The requested resource was not found.</p>
+ * The requested resource was not found.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -88,7 +93,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The request was throttled.</p>
+ * The request was throttled.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -109,7 +115,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request failed validation.</p>
+ * The request failed validation.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -130,7 +137,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The request would exceed a service quota.</p>
+ * The request would exceed a service quota.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -151,7 +159,9 @@ export class ServiceQuotaExceededException extends __BaseException {
 }
 
 /**
- * <p>The evidence item failed integrity verification. The evidence content might have been modified or the version might no longer be available. Verify the evidence item and try your request again.</p>
+ * The evidence item failed integrity verification. The evidence content might have been modified or the version might no longer be
+ * available. Verify the evidence item and try your request again.
+ *
  * @public
  */
 export class IntegrityException extends __BaseException {

@@ -23,7 +23,9 @@ export interface StopChannelCommandInput extends StopChannelRequest {}
 export interface StopChannelCommandOutput extends StopChannelResponse, __MetadataBearer {}
 
 /**
- * <p>Stops a channel. For information about MediaTailor channels, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html">Working with channels</a> in the <i>MediaTailor User Guide</i>.</p>
+ * Stops a channel. For information about MediaTailor channels, see [Working with
+ * channels](https://docs.aws.amazon.com/mediatailor/latest/ug/channel-assembly-channels.html) in the *MediaTailor User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -48,8 +50,8 @@ export interface StopChannelCommandOutput extends StopChannelResponse, __Metadat
  * @see {@link MediaTailorClientResolvedConfig | config} for MediaTailorClient's `config` shape.
  *
  * @throws {@link MediaTailorServiceException}
- * <p>Base exception class for all service exceptions from MediaTailor service.</p>
  *
+ * Base exception class for all service exceptions from MediaTailor service.
  *
  * @public
  */

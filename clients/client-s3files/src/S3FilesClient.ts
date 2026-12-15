@@ -324,7 +324,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -364,12 +365,16 @@ export type S3FilesClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of S3FilesClient class. This is resolved and normalized from the {@link S3FilesClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of S3FilesClient class. This is resolved and normalized from the
+ *  {@link S3FilesClientConfig | constructor configuration interface}.
  */
 export interface S3FilesClientResolvedConfig extends S3FilesClientResolvedConfigType {}
 
 /**
- * <p>S3 Files makes S3 buckets accessible as high-performance file systems powered by EFS. This service enables file system interface access to S3 data with sub-millisecond latencies through mount targets, supporting AI/ML workloads, media processing, and hybrid storage workflows that require both file system and object storage access to the same data.</p>
+ * S3 Files makes S3 buckets accessible as high-performance file systems powered by EFS. This service enables file system interface access
+ * to S3 data with sub-millisecond latencies through mount targets, supporting AI/ML workloads, media processing, and hybrid storage
+ * workflows that require both file system and object storage access to the same data.
+ *
  * @public
  */
 export class S3FilesClient extends __Client<
@@ -379,7 +384,8 @@ export class S3FilesClient extends __Client<
   S3FilesClientResolvedConfig
 > {
   /**
-   * The resolved configuration of S3FilesClient class. This is resolved and normalized from the {@link S3FilesClientConfig | constructor configuration interface}.
+   * The resolved configuration of S3FilesClient class. This is resolved and normalized from the
+   * {@link S3FilesClientConfig | constructor configuration interface}.
    */
   readonly config: S3FilesClientResolvedConfig;
 

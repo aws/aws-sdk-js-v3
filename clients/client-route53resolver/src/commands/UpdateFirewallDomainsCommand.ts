@@ -23,13 +23,21 @@ export interface UpdateFirewallDomainsCommandInput extends UpdateFirewallDomains
 export interface UpdateFirewallDomainsCommandOutput extends UpdateFirewallDomainsResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the firewall domain list from an array of domain specifications. </p>
- *          <p>For an AutoAllowlist rule's managed domain list, use <code>ADD</code> to approve observed domains, <code>REMOVE</code> to stop allowing domains, unless a wildcard entry that's still on the list matches them, and <code>DENY</code> to dismiss observed domains. <code>REPLACE</code> and <a>ImportFirewallDomains</a> aren't supported for these lists.</p>
- *          <p>DNS Firewall throttles <code>UpdateFirewallDomains</code> requests based on both the request rate and the total number of domains across your requests.</p>
- *          <p>
- *             <b>Best Practice for Updating Domain Lists</b>
- *          </p>
- *          <p>If you only need to modify a subset of domains, use the <code>ADD</code> or <code>REMOVE</code> operations instead of <code>REPLACE</code>. With <code>REPLACE</code>, you send the complete list you want to end up with, and throttling counts every domain in that request, including domains that aren't changing, which can use up your available throttling capacity.</p>
+ * Updates the firewall domain list from an array of domain specifications.
+ *
+ * For an AutoAllowlist rule's managed domain list, use `ADD` to approve observed domains, `REMOVE` to stop allowing domains, unless a
+ * wildcard entry that's still on the list matches them, and `DENY` to dismiss observed domains. `REPLACE` and ImportFirewallDomains
+ * aren't supported for these lists.
+ *
+ * DNS Firewall throttles `UpdateFirewallDomains` requests based on both the request rate and the total number of domains across your
+ * requests.
+ *
+ * **Best Practice for Updating Domain Lists**
+ *
+ * If you only need to modify a subset of domains, use the `ADD` or `REMOVE` operations instead of `REPLACE`. With `REPLACE`, you send the
+ * complete list you want to end up with, and throttling counts every domain in that request, including domains that aren't changing,
+ * which can use up your available throttling capacity.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -63,34 +71,40 @@ export interface UpdateFirewallDomainsCommandOutput extends UpdateFirewallDomain
  * @see {@link Route53ResolverClientResolvedConfig | config} for Route53ResolverClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The current account doesn't have the IAM permissions required to perform the specified Resolver operation.</p>
- *          <p>This error can also be thrown when a customer has reached the 5120 character limit for a
- * 			resource policy for CloudWatch Logs.</p>
+ *
+ * The current account doesn't have the IAM permissions required to perform the specified Resolver operation.
+ *
+ * This error can also be thrown when a customer has reached the 5120 character limit for a resource policy for CloudWatch Logs.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The requested state transition isn't valid. For example, you can't delete a firewall
- * 			domain list if it is in the process of being deleted, or you can't import domains into a
- * 			domain list that is in the process of being deleted.</p>
+ *
+ * The requested state transition isn't valid. For example, you can't delete a firewall domain list if it is in the process of being
+ * deleted, or you can't import domains into a domain list that is in the process of being deleted.
  *
  * @throws {@link InternalServiceErrorException} (client fault)
- *  <p>We encountered an unknown error. Try again in a few minutes.</p>
+ *
+ * We encountered an unknown error. Try again in a few minutes.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The request caused one or more limits to be exceeded.</p>
+ *
+ * The request caused one or more limits to be exceeded.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource doesn't exist.</p>
+ *
+ * The specified resource doesn't exist.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled. Try again in a few minutes.</p>
+ *
+ * The request was throttled. Try again in a few minutes.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>You have provided an invalid command. If you ran the <code>UpdateFirewallDomains</code> request. supported values are <code>ADD</code>,
- * 			<code>REMOVE</code>, or <code>REPLACE</code> a domain.</p>
+ *
+ * You have provided an invalid command. If you ran the `UpdateFirewallDomains` request. supported values are `ADD`, `REMOVE`, or
+ * `REPLACE` a domain.
  *
  * @throws {@link Route53ResolverServiceException}
- * <p>Base exception class for all service exceptions from Route53Resolver service.</p>
  *
+ * Base exception class for all service exceptions from Route53Resolver service.
  *
  * @public
  */

@@ -14,7 +14,8 @@ import {
 } from "./PartnerCentralRevenueMeasurementServiceException";
 
 /**
- * <p>The request was denied due to insufficient permissions.</p>
+ * The request was denied due to insufficient permissions.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -22,13 +23,15 @@ export class AccessDeniedException extends __BaseException {
   readonly name = "AccessDeniedException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A human-readable message describing the access denial reason.</p>
+   * A human-readable message describing the access denial reason.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The reason for the access denial.</p>
+   * The reason for the access denial.
+   *
    * @public
    */
   Reason: AccessDeniedExceptionReason | undefined;
@@ -48,7 +51,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request could not be completed due to a conflict with the current state of the resource.</p>
+ * The request could not be completed due to a conflict with the current state of the resource.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -56,13 +60,15 @@ export class ConflictException extends __BaseException {
   readonly name = "ConflictException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A human-readable message describing the conflict that occurred.</p>
+   * A human-readable message describing the conflict that occurred.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The reason for the conflict.</p>
+   * The reason for the conflict.
+   *
    * @public
    */
   Reason: ConflictExceptionReason | undefined;
@@ -82,7 +88,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>An internal server error occurred. Retry your request.</p>
+ * An internal server error occurred. Retry your request.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -91,7 +98,8 @@ export class InternalServerException extends __BaseException {
   readonly $fault = "server" as const;
   $retryable = {};
   /**
-   * <p>A human-readable message describing the internal server error.</p>
+   * A human-readable message describing the internal server error.
+   *
    * @public
    */
   Message: string | undefined;
@@ -110,7 +118,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The specified resource was not found.</p>
+ * The specified resource was not found.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -118,13 +127,15 @@ export class ResourceNotFoundException extends __BaseException {
   readonly name = "ResourceNotFoundException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A human-readable message describing which resource was not found.</p>
+   * A human-readable message describing which resource was not found.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The reason the resource was not found.</p>
+   * The reason the resource was not found.
+   *
    * @public
    */
   Reason: ResourceNotFoundExceptionReason | undefined;
@@ -144,7 +155,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The request would exceed a service quota limit.</p>
+ * The request would exceed a service quota limit.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -152,13 +164,15 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A human-readable message describing which service quota would be exceeded.</p>
+   * A human-readable message describing which service quota would be exceeded.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The reason the service quota was exceeded.</p>
+   * The reason the service quota was exceeded.
+   *
    * @public
    */
   Reason: ServiceQuotaExceededExceptionReason | undefined;
@@ -178,7 +192,8 @@ export class ServiceQuotaExceededException extends __BaseException {
 }
 
 /**
- * <p>The request was throttled due to too many requests. Retry your request.</p>
+ * The request was throttled due to too many requests. Retry your request.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -187,19 +202,22 @@ export class ThrottlingException extends __BaseException {
   readonly $fault = "client" as const;
   $retryable = {};
   /**
-   * <p>A human-readable message indicating that the request rate limit has been exceeded.</p>
+   * A human-readable message indicating that the request rate limit has been exceeded.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The service code associated with the throttling error.</p>
+   * The service code associated with the throttling error.
+   *
    * @public
    */
   ServiceCode?: string | undefined;
 
   /**
-   * <p>The quota code associated with the throttling error.</p>
+   * The quota code associated with the throttling error.
+   *
    * @public
    */
   QuotaCode?: string | undefined;
@@ -220,7 +238,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request failed validation due to invalid input parameters.</p>
+ * The request failed validation due to invalid input parameters.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -228,19 +247,22 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A human-readable message describing the validation failure.</p>
+   * A human-readable message describing the validation failure.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The reason for the validation failure.</p>
+   * The reason for the validation failure.
+   *
    * @public
    */
   Reason: ValidationExceptionReason | undefined;
 
   /**
-   * <p>A list of fields that failed validation.</p>
+   * A list of fields that failed validation.
+   *
    * @public
    */
   FieldList?: ValidationExceptionField[] | undefined;

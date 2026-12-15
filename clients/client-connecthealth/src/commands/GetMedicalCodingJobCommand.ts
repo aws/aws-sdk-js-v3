@@ -23,7 +23,10 @@ export interface GetMedicalCodingJobCommandInput extends GetMedicalCodingJobRequ
 export interface GetMedicalCodingJobCommandOutput extends GetMedicalCodingJobResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves information about a medical coding job, including its status and, when it succeeds, the location of its results.</p> <p>Medical coding jobs are in preview release and are subject to change.</p>
+ * Retrieves information about a medical coding job, including its status and, when it succeeds, the location of its results.
+ *
+ * Medical coding jobs are in preview release and are subject to change.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -77,23 +80,28 @@ export interface GetMedicalCodingJobCommandOutput extends GetMedicalCodingJobRes
  * @see {@link ConnectHealthClientResolvedConfig | config} for ConnectHealthClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>This error is thrown when the client does not supply proper credentials to the API.</p>
+ *
+ * This error is thrown when the client does not supply proper credentials to the API.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>This error is thrown when a transient error causes our API to fail.</p>
+ *
+ * This error is thrown when a transient error causes our API to fail.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>This error is thrown when the requested resource is not found.</p>
+ *
+ * This error is thrown when the requested resource is not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>This error is thrown when the client exceeds the allowed request rate.</p>
+ *
+ * This error is thrown when the client exceeds the allowed request rate.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>This error is thrown when the client supplies invalid input to the API.</p>
+ *
+ * This error is thrown when the client supplies invalid input to the API.
  *
  * @throws {@link ConnectHealthServiceException}
- * <p>Base exception class for all service exceptions from ConnectHealth service.</p>
  *
+ * Base exception class for all service exceptions from ConnectHealth service.
  *
  * @public
  */

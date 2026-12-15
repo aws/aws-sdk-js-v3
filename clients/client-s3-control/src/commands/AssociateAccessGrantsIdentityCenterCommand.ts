@@ -23,17 +23,21 @@ export interface AssociateAccessGrantsIdentityCenterCommandInput extends Associa
 export interface AssociateAccessGrantsIdentityCenterCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Associate your S3 Access Grants instance with an Amazon Web Services IAM Identity Center instance. IAM Identity Center instances, including new ones, use the legacy experience until you turn on the <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html">simplified experience for trusted identity propagation</a>. You need this association only if your instance uses the legacy experience. If your instance uses the simplified experience, or if your users sign in through IAM federation, you don't need an association.</p>
- *          <dl>
- *             <dt>Permissions</dt>
- *             <dd>
- *                <p>You must have the <code>s3:AssociateAccessGrantsIdentityCenter</code> permission to use this operation. </p>
- *             </dd>
- *             <dt>Additional Permissions</dt>
- *             <dd>
- *                <p>You must also have the following permissions: <code>sso:CreateApplication</code>, <code>sso:PutApplicationGrant</code>, and <code>sso:PutApplicationAuthenticationMethod</code>. </p>
- *             </dd>
- *          </dl>
+ * Associate your S3 Access Grants instance with an Amazon Web Services IAM Identity Center instance. IAM Identity Center instances,
+ * including new ones, use the legacy experience until you turn on the [simplified experience for trusted identity
+ * propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html). You need this association only if
+ * your instance uses the legacy experience. If your instance uses the simplified experience, or if your users sign in through IAM
+ * federation, you don't need an association.
+ *
+ * - **Permissions**
+ *
+ *   You must have the `s3:AssociateAccessGrantsIdentityCenter` permission to use this operation.
+ *
+ * - **Additional Permissions**
+ *
+ *   You must also have the following permissions: `sso:CreateApplication`, `sso:PutApplicationGrant`, and
+ *   `sso:PutApplicationAuthenticationMethod`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,8 +63,8 @@ export interface AssociateAccessGrantsIdentityCenterCommandOutput extends __Meta
  * @see {@link S3ControlClientResolvedConfig | config} for S3ControlClient's `config` shape.
  *
  * @throws {@link S3ControlServiceException}
- * <p>Base exception class for all service exceptions from S3Control service.</p>
  *
+ * Base exception class for all service exceptions from S3Control service.
  *
  * @public
  */

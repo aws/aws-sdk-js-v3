@@ -23,7 +23,12 @@ export interface ListPaymentInstrumentsCommandInput extends ListPaymentInstrumen
 export interface ListPaymentInstrumentsCommandOutput extends ListPaymentInstrumentsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the payment instruments on your account. This operation returns summaries. To get the details that are specific to an instrument's payment method, use <code>GetPaymentInstrument</code>. Results are paginated. Use <code>nextToken</code> to retrieve more results.</p> <p>To use this operation, you must have Amazon Web Services Identity and Access Management (IAM) permission for <code>payments:ListPaymentInstruments</code>.</p>
+ * Lists the payment instruments on your account. This operation returns summaries. To get the details that are specific to an
+ * instrument's payment method, use `GetPaymentInstrument`. Results are paginated. Use `nextToken` to retrieve more results.
+ *
+ * To use this operation, you must have Amazon Web Services Identity and Access Management (IAM) permission for
+ * `payments:ListPaymentInstruments`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,20 +66,26 @@ export interface ListPaymentInstrumentsCommandOutput extends ListPaymentInstrume
  * @see {@link PaymentsClientResolvedConfig | config} for PaymentsClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request is denied because you don't have sufficient access to perform this operation. Verify that you have the required permissions and try again. This error is also returned, instead of <code>ResourceNotFoundException</code>, when you aren't authorized for the resource, so the response doesn't reveal whether the resource exists.</p>
+ *
+ * The request is denied because you don't have sufficient access to perform this operation. Verify that you have the required permissions
+ * and try again. This error is also returned, instead of `ResourceNotFoundException`, when you aren't authorized for the resource, so the
+ * response doesn't reveal whether the resource exists.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing failed because of an unknown error, exception, or failure. Retry your request.</p>
+ *
+ * The request processing failed because of an unknown error, exception, or failure. Retry your request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+ *
+ * The request was denied due to request throttling. Reduce the frequency of your requests and try again.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. Check <code>reason</code> and <code>fieldList</code> for the cause, correct the request, and try again.</p>
+ *
+ * The request isn't valid. Check `reason` and `fieldList` for the cause, correct the request, and try again.
  *
  * @throws {@link PaymentsServiceException}
- * <p>Base exception class for all service exceptions from Payments service.</p>
  *
+ * Base exception class for all service exceptions from Payments service.
  *
  * @example Invoke ListPaymentInstruments
  * ```javascript

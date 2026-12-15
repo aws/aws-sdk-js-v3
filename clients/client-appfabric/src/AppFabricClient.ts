@@ -342,7 +342,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -382,22 +383,20 @@ export type AppFabricClientResolvedConfigType = __SmithyResolvedConfiguration<__
 /**
  * @public
  *
- *  The resolved configuration interface of AppFabricClient class. This is resolved and normalized from the {@link AppFabricClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AppFabricClient class. This is resolved and normalized from the
+ *  {@link AppFabricClientConfig | constructor configuration interface}.
  */
 export interface AppFabricClientResolvedConfig extends AppFabricClientResolvedConfigType {}
 
 /**
- * <p>
- *             Amazon Web Services AppFabric quickly connects software as a service (SaaS) applications across your
- *          organization. This allows IT and security teams to easily manage and secure applications
- *          using a standard schema, and employees can complete everyday tasks faster using generative
- *          artificial intelligence (AI). You can use these APIs to complete AppFabric tasks, such as
- *          setting up audit log ingestions or viewing user access. For more information about AppFabric,
- *          including the required permissions to use the service, see the <a href="https://docs.aws.amazon.com/appfabric/latest/adminguide/">
- *                Amazon Web Services AppFabric Administration Guide</a>. For more
- *          information about using the Command Line Interface (CLI) to manage your
- *          AppFabric resources, see the <a href="https://docs.aws.amazon.com/cli/latest/reference/appfabric/index.html">AppFabric section of the CLI
- *             Reference</a>.</p>
+ * Amazon Web Services AppFabric quickly connects software as a service (SaaS) applications across your organization. This allows IT and
+ * security teams to easily manage and secure applications using a standard schema, and employees can complete everyday tasks faster using
+ * generative artificial intelligence (AI). You can use these APIs to complete AppFabric tasks, such as setting up audit log ingestions or
+ * viewing user access. For more information about AppFabric, including the required permissions to use the service, see the [Amazon Web
+ * Services AppFabric Administration Guide](https://docs.aws.amazon.com/appfabric/latest/adminguide/). For more information about using
+ * the Command Line Interface (CLI) to manage your AppFabric resources, see the [AppFabric section of the CLI
+ * Reference](https://docs.aws.amazon.com/cli/latest/reference/appfabric/index.html).
+ *
  * @public
  */
 export class AppFabricClient extends __Client<
@@ -407,7 +406,8 @@ export class AppFabricClient extends __Client<
   AppFabricClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AppFabricClient class. This is resolved and normalized from the {@link AppFabricClientConfig | constructor configuration interface}.
+   * The resolved configuration of AppFabricClient class. This is resolved and normalized from the
+   * {@link AppFabricClientConfig | constructor configuration interface}.
    */
   readonly config: AppFabricClientResolvedConfig;
 

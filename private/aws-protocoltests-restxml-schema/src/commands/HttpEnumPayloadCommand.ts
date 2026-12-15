@@ -51,9 +51,8 @@ export interface HttpEnumPayloadCommandOutput extends EnumPayloadInput, __Metada
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class HttpEnumPayloadCommand extends command<HttpEnumPayloadCommandInput, HttpEnumPayloadCommandOutput>(
   _ep0,

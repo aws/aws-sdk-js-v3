@@ -23,7 +23,12 @@ export interface GetPartnerAvailabilitySearchCommandInput extends GetPartnerAvai
 export interface GetPartnerAvailabilitySearchCommandOutput extends GetPartnerAvailabilitySearchResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves the status and results of a partner availability search started with <a>StartPartnerAvailabilitySearch</a>.</p> <p>Partners add results as they respond. While the search is still running, the response contains the results received so far.</p> <p>The search and its results remain available for 24 hours after the search starts.</p>
+ * Retrieves the status and results of a partner availability search started with StartPartnerAvailabilitySearch.
+ *
+ * Partners add results as they respond. While the search is still running, the response contains the results received so far.
+ *
+ * The search and its results remain available for 24 hours after the search starts.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -92,32 +97,40 @@ export interface GetPartnerAvailabilitySearchCommandOutput extends GetPartnerAva
  * @see {@link InterconnectClientResolvedConfig | config} for InterconnectClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+ *
+ * The calling principal is not allowed to access the specified resource, or the resource does not exist.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request was denied due to a conflict.</p>
+ *
+ * The request was denied due to a conflict.
  *
  * @throws {@link InterconnectClientException} (client fault)
- *  <p>The request was denied due to incorrect client supplied parameters.</p>
+ *
+ * The request was denied due to incorrect client supplied parameters.
  *
  * @throws {@link InterconnectServerException} (server fault)
- *  <p>The request resulted in an exception internal to the service.</p>
+ *
+ * The request resulted in an exception internal to the service.
  *
  * @throws {@link InterconnectValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified.</p>
+ *
+ * The input fails to satisfy the constraints specified.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The request specifies a resource that does not exist on the server.</p>
+ *
+ * The request specifies a resource that does not exist on the server.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The requested operation would result in the calling principal exceeding their allotted quota.</p>
+ *
+ * The requested operation would result in the calling principal exceeding their allotted quota.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link InterconnectServiceException}
- * <p>Base exception class for all service exceptions from Interconnect service.</p>
  *
+ * Base exception class for all service exceptions from Interconnect service.
  *
  * @public
  */

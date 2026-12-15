@@ -26,7 +26,8 @@ export interface GetConfigurationSetEventDestinationsCommandInput extends GetCon
 export interface GetConfigurationSetEventDestinationsCommandOutput extends GetConfigurationSetEventDestinationsResponse, __MetadataBearer {}
 
 /**
- * Obtain information about an event destination, including the types of events it reports, the Amazon Resource Name (ARN) of the destination, and the name of the event destination.
+ * Obtain information about an event destination, including the types of events it reports, the Amazon Resource Name (ARN) of the
+ * destination, and the name of the event destination.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -75,7 +76,8 @@ export interface GetConfigurationSetEventDestinationsCommandOutput extends GetCo
  *  The input you provided is invalid.
  *
  * @throws {@link InternalServiceErrorException} (server fault)
- *  The API encountered an unexpected error and couldn't complete the request. You might be able to successfully issue the request again in the future.
+ *  The API encountered an unexpected error and couldn't complete the request. You might be able to successfully issue the request again
+ *  in the future.
  *
  * @throws {@link NotFoundException} (client fault)
  *  The resource you attempted to access doesn't exist.
@@ -84,8 +86,8 @@ export interface GetConfigurationSetEventDestinationsCommandOutput extends GetCo
  *  You've issued too many requests to the resource. Wait a few minutes, and then try again.
  *
  * @throws {@link PinpointSMSVoiceServiceException}
- * <p>Base exception class for all service exceptions from PinpointSMSVoice service.</p>
  *
+ * Base exception class for all service exceptions from PinpointSMSVoice service.
  *
  * @public
  */

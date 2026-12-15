@@ -26,8 +26,11 @@ export interface DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput exte
 export interface DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput extends DescribeVirtualEdgeNetworkGatewayRouteTableFibResult, __MetadataBearer {}
 
 /**
- * <p>Describes the forwarding information base (FIB) of a virtual edge network gateway route table.</p>
- *          <p>The FIB contains the routes that are applied to traffic. For more information about viewing all candidate routes, including routes that are filtered out of the FIB, see <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.</p>
+ * Describes the forwarding information base (FIB) of a virtual edge network gateway route table.
+ *
+ * The FIB contains the routes that are applied to traffic. For more information about viewing all candidate routes, including routes that
+ * are filtered out of the FIB, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -82,8 +85,8 @@ export interface DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput ext
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To describe the FIB of a route table
  * ```javascript

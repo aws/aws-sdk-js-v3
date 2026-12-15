@@ -23,7 +23,21 @@ export interface ListStorageLensConfigurationsCommandInput extends ListStorageLe
 export interface ListStorageLensConfigurationsCommandOutput extends ListStorageLensConfigurationsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the Amazon S3 Storage Lens for Tables configurations in your account whose home Region is the Region that you send the request to. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html">Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> <p>Results are paginated. To get the next page of results, pass the <code>nextToken</code> from a response in your next request. Continue until a response has no <code>nextToken</code>.</p> <dl> <dt>Permissions</dt> <dd> <p>You must have the <code>s3tables:ListStorageLensConfigurations</code> permission to use this operation. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html">Setting Amazon S3 Storage Lens for Tables permissions</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p> </dd> </dl>
+ * Lists the Amazon S3 Storage Lens for Tables configurations in your account whose home Region is the Region that you send the request
+ * to. For more information, see [Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for
+ * Tables](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens.html) in the *Amazon Simple Storage Service User
+ * Guide*.
+ *
+ * Results are paginated. To get the next page of results, pass the `nextToken` from a response in your next request. Continue until a
+ * response has no `nextToken`.
+ *
+ * - **Permissions**
+ *
+ *   You must have the `s3tables:ListStorageLensConfigurations` permission to use this operation. For more information, see [Setting
+ *   Amazon S3 Storage Lens for Tables
+ *   permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-storage-lens-permissions.html) in the *Amazon Simple
+ *   Storage Service User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -58,26 +72,32 @@ export interface ListStorageLensConfigurationsCommandOutput extends ListStorageL
  * @see {@link S3TablesClientResolvedConfig | config} for S3TablesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The action cannot be performed because you do not have the required permission.</p>
+ *
+ * The action cannot be performed because you do not have the required permission.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The request is invalid or malformed.</p>
+ *
+ * The request is invalid or malformed.
  *
  * @throws {@link ForbiddenException} (client fault)
- *  <p>The caller isn't authorized to make the request.</p>
+ *
+ * The caller isn't authorized to make the request.
  *
  * @throws {@link InternalServerErrorException} (server fault)
- *  <p>The request failed due to an internal server error.</p>
+ *
+ * The request failed due to an internal server error.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>The request was rejected because the specified resource could not be found.</p>
+ *
+ * The request was rejected because the specified resource could not be found.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>The limit on the number of requests per second was exceeded.</p>
+ *
+ * The limit on the number of requests per second was exceeded.
  *
  * @throws {@link S3TablesServiceException}
- * <p>Base exception class for all service exceptions from S3Tables service.</p>
  *
+ * Base exception class for all service exceptions from S3Tables service.
  *
  * @public
  */

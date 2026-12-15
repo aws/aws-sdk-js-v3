@@ -402,7 +402,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -442,13 +443,14 @@ export type Route53DomainsClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of Route53DomainsClient class. This is resolved and normalized from the {@link Route53DomainsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of Route53DomainsClient class. This is resolved and normalized from the
+ *  {@link Route53DomainsClientConfig | constructor configuration interface}.
  */
 export interface Route53DomainsClientResolvedConfig extends Route53DomainsClientResolvedConfigType {}
 
 /**
- * <p>Amazon Route 53 API actions let you register domain names and perform related
- * 			operations.</p>
+ * Amazon Route 53 API actions let you register domain names and perform related operations.
+ *
  * @public
  */
 export class Route53DomainsClient extends __Client<
@@ -458,7 +460,8 @@ export class Route53DomainsClient extends __Client<
   Route53DomainsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of Route53DomainsClient class. This is resolved and normalized from the {@link Route53DomainsClientConfig | constructor configuration interface}.
+   * The resolved configuration of Route53DomainsClient class. This is resolved and normalized from the
+   * {@link Route53DomainsClientConfig | constructor configuration interface}.
    */
   readonly config: Route53DomainsClientResolvedConfig;
 

@@ -23,7 +23,11 @@ export interface ListAgreementApprovalsCommandInput extends ListAgreementApprova
 export interface ListAgreementApprovalsCommandOutput extends ListAgreementApprovalsOutput, __MetadataBearer {}
 
 /**
- * <p>Lists agreement approvals available to you as a buyer. Use <code>REQUESTER</code> as the <code>partyType</code> to list the agreement approvals that your account started. Use <code>AWS_ORGANIZATION_ADMIN</code> to list the agreement approvals in your AWS organization, if your account is the management account or a delegated administrator of the organization. You can filter the results by agreement request, approval type, and status.</p>
+ * Lists agreement approvals available to you as a buyer. Use `REQUESTER` as the `partyType` to list the agreement approvals that your
+ * account started. Use `AWS_ORGANIZATION_ADMIN` to list the agreement approvals in your AWS organization, if your account is the
+ * management account or a delegated administrator of the organization. You can filter the results by agreement request, approval type,
+ * and status.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -70,20 +74,24 @@ export interface ListAgreementApprovalsCommandOutput extends ListAgreementApprov
  * @see {@link MarketplaceAgreementClientResolvedConfig | config} for MarketplaceAgreementClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>User does not have sufficient access to perform this action.</p>
+ *
+ * User does not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Unexpected error during processing of request.</p>
+ *
+ * Unexpected error during processing of request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Request was denied due to request throttling.</p>
+ *
+ * Request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link MarketplaceAgreementServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceAgreement service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceAgreement service.
  *
  * @example List agreement approvals
  * ```javascript

@@ -127,8 +127,8 @@ export interface CreateCampaignCommandOutput extends CreateCampaignResponse, __M
  *  The request was denied due to request throttling.
  *
  * @throws {@link PartnerCentralMarketingServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralMarketing service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralMarketing service.
  *
  * @example Create a campaign
  * ```javascript

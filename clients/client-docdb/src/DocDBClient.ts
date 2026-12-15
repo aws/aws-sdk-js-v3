@@ -528,7 +528,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -568,14 +569,16 @@ export type DocDBClientResolvedConfigType = __SmithyResolvedConfiguration<__Http
 /**
  * @public
  *
- *  The resolved configuration interface of DocDBClient class. This is resolved and normalized from the {@link DocDBClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DocDBClient class. This is resolved and normalized from the
+ *  {@link DocDBClientConfig | constructor configuration interface}.
  */
 export interface DocDBClientResolvedConfig extends DocDBClientResolvedConfigType {}
 
 /**
- * <p>Amazon DocumentDB is a fast, reliable, and fully managed database service.
- *          Amazon DocumentDB makes it easy to set up, operate, and scale MongoDB-compatible databases in the cloud.
- *          With Amazon DocumentDB, you can run the same application code and use the same drivers and tools that you use with MongoDB.</p>
+ * Amazon DocumentDB is a fast, reliable, and fully managed database service. Amazon DocumentDB makes it easy to set up, operate, and
+ * scale MongoDB-compatible databases in the cloud. With Amazon DocumentDB, you can run the same application code and use the same drivers
+ * and tools that you use with MongoDB.
+ *
  * @public
  */
 export class DocDBClient extends __Client<
@@ -585,7 +588,8 @@ export class DocDBClient extends __Client<
   DocDBClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DocDBClient class. This is resolved and normalized from the {@link DocDBClientConfig | constructor configuration interface}.
+   * The resolved configuration of DocDBClient class. This is resolved and normalized from the
+   * {@link DocDBClientConfig | constructor configuration interface}.
    */
   readonly config: DocDBClientResolvedConfig;
 

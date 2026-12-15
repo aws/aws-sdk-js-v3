@@ -345,7 +345,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -385,12 +386,16 @@ export type ServiceCatalogAppRegistryClientResolvedConfigType = __SmithyResolved
 /**
  * @public
  *
- *  The resolved configuration interface of ServiceCatalogAppRegistryClient class. This is resolved and normalized from the {@link ServiceCatalogAppRegistryClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ServiceCatalogAppRegistryClient class. This is resolved and normalized from the
+ *  {@link ServiceCatalogAppRegistryClientConfig | constructor configuration interface}.
  */
 export interface ServiceCatalogAppRegistryClientResolvedConfig extends ServiceCatalogAppRegistryClientResolvedConfigType {}
 
 /**
- * <p> Amazon Web Services Service Catalog AppRegistry enables organizations to understand the application context of their Amazon Web Services resources. AppRegistry provides a repository of your applications, their resources, and the application metadata that you use within your enterprise.</p>
+ * Amazon Web Services Service Catalog AppRegistry enables organizations to understand the application context of their Amazon Web
+ * Services resources. AppRegistry provides a repository of your applications, their resources, and the application metadata that you use
+ * within your enterprise.
+ *
  * @public
  */
 export class ServiceCatalogAppRegistryClient extends __Client<
@@ -400,7 +405,8 @@ export class ServiceCatalogAppRegistryClient extends __Client<
   ServiceCatalogAppRegistryClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ServiceCatalogAppRegistryClient class. This is resolved and normalized from the {@link ServiceCatalogAppRegistryClientConfig | constructor configuration interface}.
+   * The resolved configuration of ServiceCatalogAppRegistryClient class. This is resolved and normalized from the
+   * {@link ServiceCatalogAppRegistryClientConfig | constructor configuration interface}.
    */
   readonly config: ServiceCatalogAppRegistryClientResolvedConfig;
 

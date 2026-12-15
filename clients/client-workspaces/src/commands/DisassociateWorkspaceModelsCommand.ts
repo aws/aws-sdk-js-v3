@@ -23,7 +23,10 @@ export interface DisassociateWorkspaceModelsCommandInput extends DisassociateWor
 export interface DisassociateWorkspaceModelsCommandOutput extends DisassociateWorkspaceModelsResult, __MetadataBearer {}
 
 /**
- * <p>Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace must keep at least one model. If the request would remove the last model, the operation returns <code>ValidationException</code>. If the WorkSpace is in a state that doesn't allow the change, the operation returns <code>ConflictException</code>.</p>
+ * Disassociates models from the specified WorkSpace. The operation ignores models that aren't associated with the WorkSpace. A WorkSpace
+ * must keep at least one model. If the request would remove the last model, the operation returns `ValidationException`. If the WorkSpace
+ * is in a state that doesn't allow the change, the operation returns `ConflictException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -51,23 +54,29 @@ export interface DisassociateWorkspaceModelsCommandOutput extends DisassociateWo
  * @see {@link WorkSpacesClientResolvedConfig | config} for WorkSpacesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The user is not authorized to access a resource.</p>
+ *
+ * The user is not authorized to access a resource.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
+ *
+ * The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in
+ * use. Resolve the conflict, and then retry your request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource could not be found.</p>
+ *
+ * The resource could not be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled. Retry the request with exponential backoff.</p>
+ *
+ * The request was throttled. Retry the request with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+ *
+ * Your request failed validation. Check the error message for the parameter that isn't valid.
  *
  * @throws {@link WorkSpacesServiceException}
- * <p>Base exception class for all service exceptions from WorkSpaces service.</p>
  *
+ * Base exception class for all service exceptions from WorkSpaces service.
  *
  * @example Example – Removing a model from a WorkSpace
  * ```javascript

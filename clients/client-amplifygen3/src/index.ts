@@ -1,7 +1,8 @@
 // smithy-typescript generated code
 /* eslint-disable */
 /**
- * <p>Provides API operations to create and manage Amplify Gen 3 apps, environments, deployments, custom domains, integrations, and related resources.</p>
+ * Provides API operations to create and manage Amplify Gen 3 apps, environments, deployments, custom domains, integrations, and related
+ * resources.
  *
  * @packageDocumentation
  */

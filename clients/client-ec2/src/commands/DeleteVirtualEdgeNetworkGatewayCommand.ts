@@ -23,7 +23,9 @@ export interface DeleteVirtualEdgeNetworkGatewayCommandInput extends DeleteVirtu
 export interface DeleteVirtualEdgeNetworkGatewayCommandOutput extends DeleteVirtualEdgeNetworkGatewayResult, __MetadataBearer {}
 
 /**
- * <p>Deletes a virtual edge network gateway. A virtual edge network gateway must not have any route tables or allowed advertisements prior to deletion.</p>
+ * Deletes a virtual edge network gateway. A virtual edge network gateway must not have any route tables or allowed advertisements prior
+ * to deletion.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -68,8 +70,8 @@ export interface DeleteVirtualEdgeNetworkGatewayCommandOutput extends DeleteVirt
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To delete a virtual edge network gateway
  * ```javascript

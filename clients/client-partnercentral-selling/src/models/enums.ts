@@ -369,47 +369,47 @@ export type ContactWindow = (typeof ContactWindow)[keyof typeof ContactWindow];
  */
 export const AggregatableField = {
   /**
-   * <p>Group by whether the customer qualifies for account planning.</p>
+   * Group by whether the customer qualifies for account planning.
    */
   ACCOUNT_PLANNING_QUALIFICATION: "ACCOUNT_PLANNING_QUALIFICATION",
   /**
-   * <p>Group by the industry of the customer, as classified by AWS.</p>
+   * Group by the industry of the customer, as classified by AWS.
    */
   AWS_INDUSTRY: "AWS_INDUSTRY",
   /**
-   * <p>Group by the country of the customer.</p>
+   * Group by the country of the customer.
    */
   COUNTRY: "COUNTRY",
   /**
-   * <p>Group by the enrichment status of the customer account.</p>
+   * Group by the enrichment status of the customer account.
    */
   ENRICHMENT_STATUS: "ENRICHMENT_STATUS",
   /**
-   * <p>Group by the geographic area of the customer.</p>
+   * Group by the geographic area of the customer.
    */
   GEO: "GEO",
   /**
-   * <p>Group by the AWS Marketplace engagement score of the customer.</p>
+   * Group by the AWS Marketplace engagement score of the customer.
    */
   MARKETPLACE_ENGAGEMENT_SCORE: "MARKETPLACE_ENGAGEMENT_SCORE",
   /**
-   * <p>Group by the AWS programs that the customer is eligible for.</p>
+   * Group by the AWS programs that the customer is eligible for.
    */
   PROGRAM_ELIGIBILITY: "PROGRAM_ELIGIBILITY",
   /**
-   * <p>Group by the region of the customer.</p>
+   * Group by the region of the customer.
    */
   REGION: "REGION",
   /**
-   * <p>Group by the market segment of the customer.</p>
+   * Group by the market segment of the customer.
    */
   SEGMENT: "SEGMENT",
   /**
-   * <p>Group by the category of the recommended solution.</p>
+   * Group by the category of the recommended solution.
    */
   SOLUTION_CATEGORY: "SOLUTION_CATEGORY",
   /**
-   * <p>Group by the score of the recommended solution.</p>
+   * Group by the score of the recommended solution.
    */
   SOLUTION_SCORE: "SOLUTION_SCORE",
 } as const;
@@ -839,31 +839,31 @@ export type Visibility = (typeof Visibility)[keyof typeof Visibility];
  */
 export const DayOfWeek = {
   /**
-   * <p>The day is Friday.</p>
+   * The day is Friday.
    */
   FRIDAY: "FRIDAY",
   /**
-   * <p>The day is Monday.</p>
+   * The day is Monday.
    */
   MONDAY: "MONDAY",
   /**
-   * <p>The day is Saturday.</p>
+   * The day is Saturday.
    */
   SATURDAY: "SATURDAY",
   /**
-   * <p>The day is Sunday.</p>
+   * The day is Sunday.
    */
   SUNDAY: "SUNDAY",
   /**
-   * <p>The day is Thursday.</p>
+   * The day is Thursday.
    */
   THURSDAY: "THURSDAY",
   /**
-   * <p>The day is Tuesday.</p>
+   * The day is Tuesday.
    */
   TUESDAY: "TUESDAY",
   /**
-   * <p>The day is Wednesday.</p>
+   * The day is Wednesday.
    */
   WEDNESDAY: "WEDNESDAY",
 } as const;
@@ -893,19 +893,19 @@ export type EngagementContextType = (typeof EngagementContextType)[keyof typeof 
  */
 export const EnrichmentStatus = {
   /**
-   * <p>The customer account needs your action. See <code>ReasonCode</code> and <code>Message</code> for details.</p>
+   * The customer account needs your action. See `ReasonCode` and `Message` for details.
    */
   ACTION_REQUIRED: "ACTION_REQUIRED",
   /**
-   * <p>AWS matched the customer account to a customer and added enrichment information.</p>
+   * AWS matched the customer account to a customer and added enrichment information.
    */
   ENRICHED: "ENRICHED",
   /**
-   * <p>AWS couldn't match the customer account to a customer.</p>
+   * AWS couldn't match the customer account to a customer.
    */
   NO_MATCH_FOUND: "NO_MATCH_FOUND",
   /**
-   * <p>AWS is matching the customer account to a customer.</p>
+   * AWS is matching the customer account to a customer.
    */
   PENDING: "PENDING",
 } as const;
@@ -920,11 +920,11 @@ export type EnrichmentStatus = (typeof EnrichmentStatus)[keyof typeof Enrichment
  */
 export const CustomerAccountFailureReason = {
   /**
-   * <p>The customer is already mapped by another customer account. <code>ExistingCustomerAccountArn</code> identifies that account.</p>
+   * The customer is already mapped by another customer account. `ExistingCustomerAccountArn` identifies that account.
    */
   DUPLICATE_CUSTOMER_MATCH: "DUPLICATE_CUSTOMER_MATCH",
   /**
-   * <p>An error occurred while processing the customer account.</p>
+   * An error occurred while processing the customer account.
    */
   PROCESSING_ERROR: "PROCESSING_ERROR",
 } as const;
@@ -940,59 +940,59 @@ export type CustomerAccountFailureReason =
  */
 export const FilterableField = {
   /**
-   * <p>Filter by whether the customer qualifies for account planning.</p>
+   * Filter by whether the customer qualifies for account planning.
    */
   ACCOUNT_PLANNING_QUALIFICATION: "ACCOUNT_PLANNING_QUALIFICATION",
   /**
-   * <p>Filter by the industry of the customer, as classified by AWS.</p>
+   * Filter by the industry of the customer, as classified by AWS.
    */
   AWS_INDUSTRY: "AWS_INDUSTRY",
   /**
-   * <p>Filter by the customer company name.</p>
+   * Filter by the customer company name.
    */
   COMPANY_NAME: "COMPANY_NAME",
   /**
-   * <p>Filter by the country of the customer.</p>
+   * Filter by the country of the customer.
    */
   COUNTRY: "COUNTRY",
   /**
-   * <p>Filter by the date when the customer account was created.</p>
+   * Filter by the date when the customer account was created.
    */
   CREATED_DATE: "CREATED_DATE",
   /**
-   * <p>Filter by the enrichment status of the customer account.</p>
+   * Filter by the enrichment status of the customer account.
    */
   ENRICHMENT_STATUS: "ENRICHMENT_STATUS",
   /**
-   * <p>Filter by the geographic area of the customer.</p>
+   * Filter by the geographic area of the customer.
    */
   GEO: "GEO",
   /**
-   * <p>Filter by the import that created the customer account.</p>
+   * Filter by the import that created the customer account.
    */
   IMPORT_ID: "IMPORT_ID",
   /**
-   * <p>Filter by the date when the customer account was last modified.</p>
+   * Filter by the date when the customer account was last modified.
    */
   LAST_MODIFIED_DATE: "LAST_MODIFIED_DATE",
   /**
-   * <p>Filter by the AWS Marketplace engagement score of the customer.</p>
+   * Filter by the AWS Marketplace engagement score of the customer.
    */
   MARKETPLACE_ENGAGEMENT_SCORE: "MARKETPLACE_ENGAGEMENT_SCORE",
   /**
-   * <p>Filter by the AWS programs that the customer is eligible for.</p>
+   * Filter by the AWS programs that the customer is eligible for.
    */
   PROGRAM_ELIGIBILITY: "PROGRAM_ELIGIBILITY",
   /**
-   * <p>Filter by the market segment of the customer.</p>
+   * Filter by the market segment of the customer.
    */
   SEGMENT: "SEGMENT",
   /**
-   * <p>Filter by the category of the recommended solution.</p>
+   * Filter by the category of the recommended solution.
    */
   SOLUTION_CATEGORY: "SOLUTION_CATEGORY",
   /**
-   * <p>Filter by the score of the recommended solution.</p>
+   * Filter by the score of the recommended solution.
    */
   SOLUTION_SCORE: "SOLUTION_SCORE",
 } as const;
@@ -1007,23 +1007,23 @@ export type FilterableField = (typeof FilterableField)[keyof typeof FilterableFi
  */
 export const SortableField = {
   /**
-   * <p>Sort by the customer company name.</p>
+   * Sort by the customer company name.
    */
   COMPANY_NAME: "COMPANY_NAME",
   /**
-   * <p>Sort by the date when the customer account was created.</p>
+   * Sort by the date when the customer account was created.
    */
   CREATED_DATE: "CREATED_DATE",
   /**
-   * <p>Sort by the date when the customer account was last modified.</p>
+   * Sort by the date when the customer account was last modified.
    */
   LAST_MODIFIED_DATE: "LAST_MODIFIED_DATE",
   /**
-   * <p>Sort by the AWS Marketplace engagement score. Scores sort in the order <code>High</code>, <code>Medium</code>, <code>Low</code>, with accounts that have no score last.</p>
+   * Sort by the AWS Marketplace engagement score. Scores sort in the order `High`, `Medium`, `Low`, with accounts that have no score last.
    */
   MARKETPLACE_ENGAGEMENT_SCORE: "MARKETPLACE_ENGAGEMENT_SCORE",
   /**
-   * <p>Sort by the score of the recommended solution. Scores sort in the order <code>High</code>, <code>Medium</code>, <code>Low</code>, with accounts that have no score last.</p>
+   * Sort by the score of the recommended solution. Scores sort in the order `High`, `Medium`, `Low`, with accounts that have no score last.
    */
   SOLUTION_SCORE: "SOLUTION_SCORE",
 } as const;
@@ -1051,19 +1051,19 @@ export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder];
  */
 export const BulkJobStatus = {
   /**
-   * <p>The job finished processing all records. Some records might have failed.</p>
+   * The job finished processing all records. Some records might have failed.
    */
   COMPLETED: "COMPLETED",
   /**
-   * <p>The job failed. See <code>FailureReason</code> for details.</p>
+   * The job failed. See `FailureReason` for details.
    */
   FAILED: "FAILED",
   /**
-   * <p>The job is processing records.</p>
+   * The job is processing records.
    */
   IN_PROGRESS: "IN_PROGRESS",
   /**
-   * <p>The job was created and is waiting to start.</p>
+   * The job was created and is waiting to start.
    */
   SUBMITTED: "SUBMITTED",
 } as const;
@@ -1078,11 +1078,11 @@ export type BulkJobStatus = (typeof BulkJobStatus)[keyof typeof BulkJobStatus];
  */
 export const BulkReportType = {
   /**
-   * <p>Reserved for future use.</p>
+   * Reserved for future use.
    */
   ALL_RECORDS: "ALL_RECORDS",
   /**
-   * <p>The report covers only the records that failed.</p>
+   * The report covers only the records that failed.
    */
   FAILED_RECORDS: "FAILED_RECORDS",
 } as const;
@@ -1097,7 +1097,7 @@ export type BulkReportType = (typeof BulkReportType)[keyof typeof BulkReportType
  */
 export const BulkReportStatus = {
   /**
-   * <p>The report is ready to download.</p>
+   * The report is ready to download.
    */
   AVAILABLE: "AVAILABLE",
   /**
@@ -1106,15 +1106,15 @@ export const BulkReportStatus = {
    */
   EXPIRED: "EXPIRED",
   /**
-   * <p>The report couldn't be generated. See <code>FailureReason</code> for details.</p>
+   * The report couldn't be generated. See `FailureReason` for details.
    */
   FAILED: "FAILED",
   /**
-   * <p>The report is being generated.</p>
+   * The report is being generated.
    */
   IN_PROGRESS: "IN_PROGRESS",
   /**
-   * <p>The report hasn't been generated yet.</p>
+   * The report hasn't been generated yet.
    */
   NOT_STARTED: "NOT_STARTED",
 } as const;
@@ -1129,11 +1129,11 @@ export type BulkReportStatus = (typeof BulkReportStatus)[keyof typeof BulkReport
  */
 export const BulkRecordStatus = {
   /**
-   * <p>The record failed.</p>
+   * The record failed.
    */
   FAILED: "FAILED",
   /**
-   * <p>The record was processed successfully.</p>
+   * The record was processed successfully.
    */
   SUCCEEDED: "SUCCEEDED",
 } as const;
@@ -1160,119 +1160,119 @@ export type EngagementSortName = (typeof EngagementSortName)[keyof typeof Engage
  */
 export const EngagementSearchFilterName = {
   /**
-   * <p>Filter on the context type field.</p>
+   * Filter on the context type field.
    */
   CONTEXT_TYPE: "ContextType",
   /**
-   * <p>Filter on the created at field.</p>
+   * Filter on the created at field.
    */
   CREATED_AT: "CreatedAt",
   /**
-   * <p>Filter on the engagement id field.</p>
+   * Filter on the engagement id field.
    */
   ENGAGEMENT_ID: "EngagementId",
   /**
-   * <p>Filter on the last modified at field.</p>
+   * Filter on the last modified at field.
    */
   LAST_MODIFIED_AT: "LastModifiedAt",
   /**
-   * <p>Filter on the lead customer aws maturity field.</p>
+   * Filter on the lead customer aws maturity field.
    */
   LEAD_CUSTOMER_AWS_MATURITY: "LeadCustomerAwsMaturity",
   /**
-   * <p>Filter on the lead customer company name field.</p>
+   * Filter on the lead customer company name field.
    */
   LEAD_CUSTOMER_COMPANY_NAME: "LeadCustomerCompanyName",
   /**
-   * <p>Filter on the lead customer country code field.</p>
+   * Filter on the lead customer country code field.
    */
   LEAD_CUSTOMER_COUNTRY_CODE: "LeadCustomerCountryCode",
   /**
-   * <p>Filter on the lead customer industry field.</p>
+   * Filter on the lead customer industry field.
    */
   LEAD_CUSTOMER_INDUSTRY: "LeadCustomerIndustry",
   /**
-   * <p>Filter on the lead customer market segment field.</p>
+   * Filter on the lead customer market segment field.
    */
   LEAD_CUSTOMER_MARKET_SEGMENT: "LeadCustomerMarketSegment",
   /**
-   * <p>Filter on the lead interactions contact business title field.</p>
+   * Filter on the lead interactions contact business title field.
    */
   LEAD_INTERACTIONS_CONTACT_BUSINESS_TITLE: "LeadInteractionsContactBusinessTitle",
   /**
-   * <p>Filter on the lead interactions contact first name field.</p>
+   * Filter on the lead interactions contact first name field.
    */
   LEAD_INTERACTIONS_CONTACT_FIRST_NAME: "LeadInteractionsContactFirstName",
   /**
-   * <p>Filter on the lead interactions contact last name field.</p>
+   * Filter on the lead interactions contact last name field.
    */
   LEAD_INTERACTIONS_CONTACT_LAST_NAME: "LeadInteractionsContactLastName",
   /**
-   * <p>Filter on the lead interactions source name field.</p>
+   * Filter on the lead interactions source name field.
    */
   LEAD_INTERACTIONS_SOURCE_NAME: "LeadInteractionsSourceName",
   /**
-   * <p>Filter on the lead interactions source type field.</p>
+   * Filter on the lead interactions source type field.
    */
   LEAD_INTERACTIONS_SOURCE_TYPE: "LeadInteractionsSourceType",
   /**
-   * <p>Filter on the lead interactions usecase field.</p>
+   * Filter on the lead interactions usecase field.
    */
   LEAD_INTERACTIONS_USECASE: "LeadInteractionsUsecase",
   /**
-   * <p>Filter on the lead qualification status field.</p>
+   * Filter on the lead qualification status field.
    */
   LEAD_QUALIFICATION_STATUS: "LeadQualificationStatus",
   /**
-   * <p>Filter on the lead readiness score field.</p>
+   * Filter on the lead readiness score field.
    */
   LEAD_READINESS_SCORE: "LeadReadinessScore",
   /**
-   * <p>Filter on the member count field.</p>
+   * Filter on the member count field.
    */
   MEMBER_COUNT: "MemberCount",
   /**
-   * <p>Filter on the partner id field.</p>
+   * Filter on the partner id field.
    */
   PARTNER_ID: "PartnerId",
   /**
-   * <p>Filter on the prospecting customer company size field.</p>
+   * Filter on the prospecting customer company size field.
    */
   PROSPECTING_CUSTOMER_COMPANY_SIZE: "ProspectingCustomerCompanySize",
   /**
-   * <p>Filter on the prospecting customer country field.</p>
+   * Filter on the prospecting customer country field.
    */
   PROSPECTING_CUSTOMER_COUNTRY: "ProspectingCustomerCountry",
   /**
-   * <p>Filter on the prospecting customer geo field.</p>
+   * Filter on the prospecting customer geo field.
    */
   PROSPECTING_CUSTOMER_GEO: "ProspectingCustomerGeo",
   /**
-   * <p>Filter on the prospecting customer industry field.</p>
+   * Filter on the prospecting customer industry field.
    */
   PROSPECTING_CUSTOMER_INDUSTRY: "ProspectingCustomerIndustry",
   /**
-   * <p>Filter on the prospecting customer region field.</p>
+   * Filter on the prospecting customer region field.
    */
   PROSPECTING_CUSTOMER_REGION: "ProspectingCustomerRegion",
   /**
-   * <p>Filter on the prospecting customer segment field.</p>
+   * Filter on the prospecting customer segment field.
    */
   PROSPECTING_CUSTOMER_SEGMENT: "ProspectingCustomerSegment",
   /**
-   * <p>Filter on the prospecting insights marketplace engagement score field.</p>
+   * Filter on the prospecting insights marketplace engagement score field.
    */
   PROSPECTING_INSIGHTS_MARKETPLACE_ENGAGEMENT_SCORE: "ProspectingInsightsMarketplaceEngagementScore",
   /**
-   * <p>Filter on the prospecting insights solution category field.</p>
+   * Filter on the prospecting insights solution category field.
    */
   PROSPECTING_INSIGHTS_SOLUTION_CATEGORY: "ProspectingInsightsSolutionCategory",
   /**
-   * <p>Filter on the prospecting insights solution sub category field.</p>
+   * Filter on the prospecting insights solution sub category field.
    */
   PROSPECTING_INSIGHTS_SOLUTION_SUB_CATEGORY: "ProspectingInsightsSolutionSubCategory",
   /**
-   * <p>Filter on the title field.</p>
+   * Filter on the title field.
    */
   TITLE: "Title",
 } as const;
@@ -1287,107 +1287,107 @@ export type EngagementSearchFilterName = (typeof EngagementSearchFilterName)[key
  */
 export const EngagementSearchSortName = {
   /**
-   * <p>Sort by the created at field.</p>
+   * Sort by the created at field.
    */
   CREATED_AT: "CreatedAt",
   /**
-   * <p>Sort by the engagement id field.</p>
+   * Sort by the engagement id field.
    */
   ENGAGEMENT_ID: "EngagementId",
   /**
-   * <p>Sort by the last modified at field.</p>
+   * Sort by the last modified at field.
    */
   LAST_MODIFIED_AT: "LastModifiedAt",
   /**
-   * <p>Sort by the lead customer aws maturity field.</p>
+   * Sort by the lead customer aws maturity field.
    */
   LEAD_CUSTOMER_AWS_MATURITY: "LeadCustomerAwsMaturity",
   /**
-   * <p>Sort by the lead customer company name field.</p>
+   * Sort by the lead customer company name field.
    */
   LEAD_CUSTOMER_COMPANY_NAME: "LeadCustomerCompanyName",
   /**
-   * <p>Sort by the lead customer country code field.</p>
+   * Sort by the lead customer country code field.
    */
   LEAD_CUSTOMER_COUNTRY_CODE: "LeadCustomerCountryCode",
   /**
-   * <p>Sort by the lead customer industry field.</p>
+   * Sort by the lead customer industry field.
    */
   LEAD_CUSTOMER_INDUSTRY: "LeadCustomerIndustry",
   /**
-   * <p>Sort by the lead customer market segment field.</p>
+   * Sort by the lead customer market segment field.
    */
   LEAD_CUSTOMER_MARKET_SEGMENT: "LeadCustomerMarketSegment",
   /**
-   * <p>Sort by the lead interactions contact business title field.</p>
+   * Sort by the lead interactions contact business title field.
    */
   LEAD_INTERACTIONS_CONTACT_BUSINESS_TITLE: "LeadInteractionsContactBusinessTitle",
   /**
-   * <p>Sort by the lead interactions contact first name field.</p>
+   * Sort by the lead interactions contact first name field.
    */
   LEAD_INTERACTIONS_CONTACT_FIRST_NAME: "LeadInteractionsContactFirstName",
   /**
-   * <p>Sort by the lead interactions contact last name field.</p>
+   * Sort by the lead interactions contact last name field.
    */
   LEAD_INTERACTIONS_CONTACT_LAST_NAME: "LeadInteractionsContactLastName",
   /**
-   * <p>Sort by the lead interactions usecase field.</p>
+   * Sort by the lead interactions usecase field.
    */
   LEAD_INTERACTIONS_USECASE: "LeadInteractionsUsecase",
   /**
-   * <p>Sort by the lead qualification status field.</p>
+   * Sort by the lead qualification status field.
    */
   LEAD_QUALIFICATION_STATUS: "LeadQualificationStatus",
   /**
-   * <p>Sort by the lead readiness score field.</p>
+   * Sort by the lead readiness score field.
    */
   LEAD_READINESS_SCORE: "LeadReadinessScore",
   /**
-   * <p>Sort by the member count field.</p>
+   * Sort by the member count field.
    */
   MEMBER_COUNT: "MemberCount",
   /**
-   * <p>Sort by the partner id field.</p>
+   * Sort by the partner id field.
    */
   PARTNER_ID: "PartnerId",
   /**
-   * <p>Sort by the prospecting customer company size field.</p>
+   * Sort by the prospecting customer company size field.
    */
   PROSPECTING_CUSTOMER_COMPANY_SIZE: "ProspectingCustomerCompanySize",
   /**
-   * <p>Sort by the prospecting customer country field.</p>
+   * Sort by the prospecting customer country field.
    */
   PROSPECTING_CUSTOMER_COUNTRY: "ProspectingCustomerCountry",
   /**
-   * <p>Sort by the prospecting customer geo field.</p>
+   * Sort by the prospecting customer geo field.
    */
   PROSPECTING_CUSTOMER_GEO: "ProspectingCustomerGeo",
   /**
-   * <p>Sort by the prospecting customer industry field.</p>
+   * Sort by the prospecting customer industry field.
    */
   PROSPECTING_CUSTOMER_INDUSTRY: "ProspectingCustomerIndustry",
   /**
-   * <p>Sort by the prospecting customer region field.</p>
+   * Sort by the prospecting customer region field.
    */
   PROSPECTING_CUSTOMER_REGION: "ProspectingCustomerRegion",
   /**
-   * <p>Sort by the prospecting customer segment field.</p>
+   * Sort by the prospecting customer segment field.
    */
   PROSPECTING_CUSTOMER_SEGMENT: "ProspectingCustomerSegment",
   /**
-   * <p>Sort by the prospecting insights marketplace engagement score field.</p>
+   * Sort by the prospecting insights marketplace engagement score field.
    */
   PROSPECTING_INSIGHTS_MARKETPLACE_ENGAGEMENT_SCORE: "ProspectingInsightsMarketplaceEngagementScore",
   /**
-   * <p>Sort by the prospecting insights solution category field.</p>
+   * Sort by the prospecting insights solution category field.
    */
   PROSPECTING_INSIGHTS_SOLUTION_CATEGORY: "ProspectingInsightsSolutionCategory",
   /**
-   * <p>Sort by the prospecting insights solution sub category field.</p>
+   * Sort by the prospecting insights solution sub category field.
    */
   PROSPECTING_INSIGHTS_SOLUTION_SUB_CATEGORY: "ProspectingInsightsSolutionSubCategory",
   /**
-   * <p>Sort by the title field.</p>
+   * Sort by the title field.
    */
   TITLE: "Title",
 } as const;
@@ -1461,15 +1461,15 @@ export type ReasonCode = (typeof ReasonCode)[keyof typeof ReasonCode];
  */
 export const ReadinessLevel = {
   /**
-   * <p>Leads with low potential that are suited to a nurture campaign.</p>
+   * Leads with low potential that are suited to a nurture campaign.
    */
   LOW_POTENTIAL: "LowPotential",
   /**
-   * <p>Leads that are suited to a marketing campaign rather than direct outreach.</p>
+   * Leads that are suited to a marketing campaign rather than direct outreach.
    */
   MARKETING_READY: "MarketingReady",
   /**
-   * <p>Leads that are ready for direct sales outreach.</p>
+   * Leads that are ready for direct sales outreach.
    */
   SALES_READY: "SalesReady",
 } as const;
@@ -1484,11 +1484,11 @@ export type ReadinessLevel = (typeof ReadinessLevel)[keyof typeof ReadinessLevel
  */
 export const EngagementGroupSortName = {
   /**
-   * <p>Sort by the number of engagements in the group.</p>
+   * Sort by the number of engagements in the group.
    */
   COUNT: "Count",
   /**
-   * <p>Sort by the date and time when the group was last updated.</p>
+   * Sort by the date and time when the group was last updated.
    */
   UPDATED_AT: "UpdatedAt",
 } as const;
@@ -1924,11 +1924,11 @@ export type BulkFileFormat = (typeof BulkFileFormat)[keyof typeof BulkFileFormat
  */
 export const BulkOperationType = {
   /**
-   * <p>The job creates new opportunities.</p>
+   * The job creates new opportunities.
    */
   BULK_CREATE: "BULK_CREATE",
   /**
-   * <p>The job updates existing opportunities.</p>
+   * The job updates existing opportunities.
    */
   BULK_UPDATE: "BULK_UPDATE",
 } as const;

@@ -383,7 +383,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -425,12 +426,15 @@ export type HealthLakeClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of HealthLakeClient class. This is resolved and normalized from the {@link HealthLakeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of HealthLakeClient class. This is resolved and normalized from the
+ *  {@link HealthLakeClientConfig | constructor configuration interface}.
  */
 export interface HealthLakeClientResolvedConfig extends HealthLakeClientResolvedConfigType {}
 
 /**
- * <p>This is the <i>HealthLake API Reference</i>. For an introduction to the service, see <a href="https://docs.aws.amazon.com/healthlake/latest/devguide/what-is.html">What is HealthLake?</a> in the <i>HealthLake Developer Guide</i>.</p>
+ * This is the *HealthLake API Reference*. For an introduction to the service, see [What is
+ * HealthLake?](https://docs.aws.amazon.com/healthlake/latest/devguide/what-is.html) in the *HealthLake Developer Guide*.
+ *
  * @public
  */
 export class HealthLakeClient extends __Client<
@@ -440,7 +444,8 @@ export class HealthLakeClient extends __Client<
   HealthLakeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of HealthLakeClient class. This is resolved and normalized from the {@link HealthLakeClientConfig | constructor configuration interface}.
+   * The resolved configuration of HealthLakeClient class. This is resolved and normalized from the
+   * {@link HealthLakeClientConfig | constructor configuration interface}.
    */
   readonly config: HealthLakeClientResolvedConfig;
 

@@ -234,7 +234,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -274,12 +275,14 @@ export type SagemakerEdgeClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of SagemakerEdgeClient class. This is resolved and normalized from the {@link SagemakerEdgeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SagemakerEdgeClient class. This is resolved and normalized from the
+ *  {@link SagemakerEdgeClientConfig | constructor configuration interface}.
  */
 export interface SagemakerEdgeClientResolvedConfig extends SagemakerEdgeClientResolvedConfigType {}
 
 /**
- * <p>SageMaker Edge Manager dataplane service for communicating with active agents.</p>
+ * SageMaker Edge Manager dataplane service for communicating with active agents.
+ *
  * @public
  */
 export class SagemakerEdgeClient extends __Client<
@@ -289,7 +292,8 @@ export class SagemakerEdgeClient extends __Client<
   SagemakerEdgeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SagemakerEdgeClient class. This is resolved and normalized from the {@link SagemakerEdgeClientConfig | constructor configuration interface}.
+   * The resolved configuration of SagemakerEdgeClient class. This is resolved and normalized from the
+   * {@link SagemakerEdgeClientConfig | constructor configuration interface}.
    */
   readonly config: SagemakerEdgeClientResolvedConfig;
 

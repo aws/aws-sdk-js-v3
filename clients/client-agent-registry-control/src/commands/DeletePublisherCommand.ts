@@ -23,7 +23,12 @@ export interface DeletePublisherCommandInput extends DeletePublisherRequest {}
 export interface DeletePublisherCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Deletes a publisher. You can't delete a publisher that has registry record associations. Call <code>DisassociatePublisher</code> for each associated registry record first. The request fails with <code>ConflictException</code> while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with <code>ConflictException</code>. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
+ * Deletes a publisher. You can't delete a publisher that has registry record associations. Call `DisassociatePublisher` for each
+ * associated registry record first. The request fails with `ConflictException` while the publisher has associations or while another
+ * delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a
+ * disassociation can briefly fail with `ConflictException`. Retry after a short wait. If the publisher ARN is in your account and the
+ * publisher doesn't exist, the request fails with `ResourceNotFoundException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -48,26 +53,32 @@ export interface DeletePublisherCommandOutput extends __MetadataBearer {}
  * @see {@link AgentRegistryControlClientResolvedConfig | config} for AgentRegistryControlClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller is not authorized to perform the requested action.</p>
+ *
+ * The caller is not authorized to perform the requested action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource.</p>
+ *
+ * The request conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+ *
+ * The request failed due to an unexpected internal error; the caller may retry.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+ *
+ * The request was denied due to request throttling; the caller may retry after a delay.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation of one or more input fields.</p>
+ *
+ * The request failed validation of one or more input fields.
  *
  * @throws {@link AgentRegistryControlServiceException}
- * <p>Base exception class for all service exceptions from AgentRegistryControl service.</p>
  *
+ * Base exception class for all service exceptions from AgentRegistryControl service.
  *
  * @public
  */

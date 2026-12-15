@@ -234,7 +234,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -274,14 +275,14 @@ export type KinesisVideoWebRTCStorageClientResolvedConfigType = __SmithyResolved
 /**
  * @public
  *
- *  The resolved configuration interface of KinesisVideoWebRTCStorageClient class. This is resolved and normalized from the {@link KinesisVideoWebRTCStorageClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KinesisVideoWebRTCStorageClient class. This is resolved and normalized from the
+ *  {@link KinesisVideoWebRTCStorageClientConfig | constructor configuration interface}.
  */
 export interface KinesisVideoWebRTCStorageClientResolvedConfig extends KinesisVideoWebRTCStorageClientResolvedConfigType {}
 
 /**
- * <fullname>webrtc</fullname>
- *          <p>
- *     </p>
+ * webrtc
+ *
  * @public
  */
 export class KinesisVideoWebRTCStorageClient extends __Client<
@@ -291,7 +292,8 @@ export class KinesisVideoWebRTCStorageClient extends __Client<
   KinesisVideoWebRTCStorageClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KinesisVideoWebRTCStorageClient class. This is resolved and normalized from the {@link KinesisVideoWebRTCStorageClientConfig | constructor configuration interface}.
+   * The resolved configuration of KinesisVideoWebRTCStorageClient class. This is resolved and normalized from the
+   * {@link KinesisVideoWebRTCStorageClientConfig | constructor configuration interface}.
    */
   readonly config: KinesisVideoWebRTCStorageClientResolvedConfig;
 

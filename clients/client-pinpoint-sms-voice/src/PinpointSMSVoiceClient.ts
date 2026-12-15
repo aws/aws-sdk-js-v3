@@ -267,7 +267,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -307,7 +308,8 @@ export type PinpointSMSVoiceClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of PinpointSMSVoiceClient class. This is resolved and normalized from the {@link PinpointSMSVoiceClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PinpointSMSVoiceClient class. This is resolved and normalized from the
+ *  {@link PinpointSMSVoiceClientConfig | constructor configuration interface}.
  */
 export interface PinpointSMSVoiceClientResolvedConfig extends PinpointSMSVoiceClientResolvedConfigType {}
 
@@ -322,7 +324,8 @@ export class PinpointSMSVoiceClient extends __Client<
   PinpointSMSVoiceClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PinpointSMSVoiceClient class. This is resolved and normalized from the {@link PinpointSMSVoiceClientConfig | constructor configuration interface}.
+   * The resolved configuration of PinpointSMSVoiceClient class. This is resolved and normalized from the
+   * {@link PinpointSMSVoiceClientConfig | constructor configuration interface}.
    */
   readonly config: PinpointSMSVoiceClientResolvedConfig;
 

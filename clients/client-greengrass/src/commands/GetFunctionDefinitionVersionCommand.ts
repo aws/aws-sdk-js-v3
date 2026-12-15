@@ -23,7 +23,8 @@ export interface GetFunctionDefinitionVersionCommandInput extends GetFunctionDef
 export interface GetFunctionDefinitionVersionCommandOutput extends GetFunctionDefinitionVersionResponse, __MetadataBearer {}
 
 /**
- * Retrieves information about a Lambda function definition version, including which Lambda functions are included in the version and their configurations.
+ * Retrieves information about a Lambda function definition version, including which Lambda functions are included in the version and
+ * their configurations.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -104,8 +105,8 @@ export interface GetFunctionDefinitionVersionCommandOutput extends GetFunctionDe
  *  General error information.
  *
  * @throws {@link GreengrassServiceException}
- * <p>Base exception class for all service exceptions from Greengrass service.</p>
  *
+ * Base exception class for all service exceptions from Greengrass service.
  *
  * @public
  */

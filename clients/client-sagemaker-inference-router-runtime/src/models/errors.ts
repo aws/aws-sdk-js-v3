@@ -6,7 +6,9 @@ import {
 } from "./SageMakerInferenceRouterRuntimeServiceException";
 
 /**
- * <p>You don't have permission to perform this action. Check that the caller is allowed to invoke the inference router and every destination of the routing target.</p>
+ * You don't have permission to perform this action. Check that the caller is allowed to invoke the inference router and every destination
+ * of the routing target.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -14,7 +16,8 @@ export class AccessDeniedException extends __BaseException {
   readonly name = "AccessDeniedException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A message that describes the error.</p>
+   * A message that describes the error.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -33,7 +36,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request failed because of an error in an internal dependency. Retry the request with exponential backoff.</p>
+ * The request failed because of an error in an internal dependency. Retry the request with exponential backoff.
+ *
  * @public
  */
 export class InternalDependencyException extends __BaseException {
@@ -41,7 +45,8 @@ export class InternalDependencyException extends __BaseException {
   readonly name = "InternalDependencyException" as const;
   readonly $fault = "server" as const;
   /**
-   * <p>A message that describes the error.</p>
+   * A message that describes the error.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -60,7 +65,9 @@ export class InternalDependencyException extends __BaseException {
 }
 
 /**
- * <p>An internal error occurred. Retry the request with exponential backoff. The Amazon Web Services SDKs and the Amazon Web Services CLI do this by default.</p>
+ * An internal error occurred. Retry the request with exponential backoff. The Amazon Web Services SDKs and the Amazon Web Services CLI do
+ * this by default.
+ *
  * @public
  */
 export class InternalFailure extends __BaseException {
@@ -68,7 +75,8 @@ export class InternalFailure extends __BaseException {
   readonly name = "InternalFailure" as const;
   readonly $fault = "server" as const;
   /**
-   * <p>A message that describes the error.</p>
+   * A message that describes the error.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -87,7 +95,9 @@ export class InternalFailure extends __BaseException {
 }
 
 /**
- * <p>The model in the destination that served the request returned an error. Check <code>OriginalStatusCode</code>, <code>OriginalMessage</code>, and the destination's logs in Amazon CloudWatch.</p>
+ * The model in the destination that served the request returned an error. Check `OriginalStatusCode`, `OriginalMessage`, and the
+ * destination's logs in Amazon CloudWatch.
+ *
  * @public
  */
 export class ModelError extends __BaseException {
@@ -95,25 +105,29 @@ export class ModelError extends __BaseException {
   readonly name = "ModelError" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A message that describes the error.</p>
+   * A message that describes the error.
+   *
    * @public
    */
   Message?: string | undefined;
 
   /**
-   * <p>The HTTP status code that the model container returned.</p>
+   * The HTTP status code that the model container returned.
+   *
    * @public
    */
   OriginalStatusCode?: number | undefined;
 
   /**
-   * <p>The error message that the model container returned.</p>
+   * The error message that the model container returned.
+   *
    * @public
    */
   OriginalMessage?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon CloudWatch log stream for the destination that served the request.</p>
+   * The Amazon Resource Name (ARN) of the Amazon CloudWatch log stream for the destination that served the request.
+   *
    * @public
    */
   LogStreamArn?: string | undefined;
@@ -135,7 +149,8 @@ export class ModelError extends __BaseException {
 }
 
 /**
- * <p>The destination isn't ready to serve the model, for example because an inference component has no copies. Retry the request later.</p>
+ * The destination isn't ready to serve the model, for example because an inference component has no copies. Retry the request later.
+ *
  * @public
  */
 export class ModelNotReadyException extends __BaseException {
@@ -146,7 +161,8 @@ export class ModelNotReadyException extends __BaseException {
     throttling: true,
   };
   /**
-   * <p>A message that describes the error.</p>
+   * A message that describes the error.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -165,7 +181,9 @@ export class ModelNotReadyException extends __BaseException {
 }
 
 /**
- * <p>The inference router didn't receive the complete request within 300 seconds of accepting it, for example because of a very slow upload. Retry the request.</p>
+ * The inference router didn't receive the complete request within 300 seconds of accepting it, for example because of a very slow upload.
+ * Retry the request.
+ *
  * @public
  */
 export class RequestTimeoutException extends __BaseException {
@@ -174,7 +192,8 @@ export class RequestTimeoutException extends __BaseException {
   readonly $fault = "client" as const;
   $retryable = {};
   /**
-   * <p>A message that describes the error.</p>
+   * A message that describes the error.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -193,7 +212,10 @@ export class RequestTimeoutException extends __BaseException {
 }
 
 /**
- * <p>The service is temporarily unavailable. For example, no destination of the routing target could serve the request, or a destination didn't respond. Retry the request with exponential backoff. The Amazon Web Services SDKs and the Amazon Web Services CLI do this by default.</p>
+ * The service is temporarily unavailable. For example, no destination of the routing target could serve the request, or a destination
+ * didn't respond. Retry the request with exponential backoff. The Amazon Web Services SDKs and the Amazon Web Services CLI do this by
+ * default.
+ *
  * @public
  */
 export class ServiceUnavailableException extends __BaseException {
@@ -201,7 +223,8 @@ export class ServiceUnavailableException extends __BaseException {
   readonly name = "ServiceUnavailableException" as const;
   readonly $fault = "server" as const;
   /**
-   * <p>A message that describes the error.</p>
+   * A message that describes the error.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -220,7 +243,9 @@ export class ServiceUnavailableException extends __BaseException {
 }
 
 /**
- * <p>The request was denied because you exceeded the request rate for the inference router, or because a destination throttled the request. Retry the request with exponential backoff.</p>
+ * The request was denied because you exceeded the request rate for the inference router, or because a destination throttled the request.
+ * Retry the request with exponential backoff.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -231,7 +256,8 @@ export class ThrottlingException extends __BaseException {
     throttling: true,
   };
   /**
-   * <p>A message that describes the error.</p>
+   * A message that describes the error.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -250,7 +276,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request isn't valid. Check the inference router name, the routing target name, and the request parameters, and then try again.</p>
+ * The request isn't valid. Check the inference router name, the routing target name, and the request parameters, and then try again.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -258,7 +285,8 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A message that describes the error.</p>
+   * A message that describes the error.
+   *
    * @public
    */
   Message?: string | undefined;

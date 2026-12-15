@@ -69,9 +69,8 @@ export interface UploadMultipartPartCommandOutput extends UploadMultipartPartOut
  * @throws {@link ServiceUnavailableException} (server fault)
  *
  * @throws {@link GlacierServiceException}
- * <p>Base exception class for all service exceptions from Glacier service.</p>
  *
- *
+ * Base exception class for all service exceptions from Glacier service.
  */
 export class UploadMultipartPartCommand extends command<UploadMultipartPartCommandInput, UploadMultipartPartCommandOutput>(
   _ep0,

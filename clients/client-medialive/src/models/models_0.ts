@@ -363,13 +363,15 @@ export interface AudioNormalizationSettings {
   Algorithm?: AudioNormalizationAlgorithm | undefined;
 
   /**
-   * When set to correctAudio the output audio is corrected using the chosen algorithm. If set to measureOnly, the audio will be measured but not adjusted.
+   * When set to correctAudio the output audio is corrected using the chosen algorithm. If set to measureOnly, the audio will be measured
+   * but not adjusted.
    * @public
    */
   AlgorithmControl?: AudioNormalizationAlgorithmControl | undefined;
 
   /**
-   * Target LKFS(loudness) to adjust volume to. If no value is entered, a default value will be used according to the chosen algorithm.  The CALM Act recommends a target of -24 LKFS. The EBU R-128 specification recommends a target of -23 LKFS.
+   * Target LKFS(loudness) to adjust volume to. If no value is entered, a default value will be used according to the chosen algorithm.  The
+   * CALM Act recommends a target of -24 LKFS. The EBU R-128 specification recommends a target of -23 LKFS.
    * @public
    */
   TargetLkfs?: number | undefined;
@@ -521,13 +523,18 @@ export interface AacSettings {
   Bitrate?: number | undefined;
 
   /**
-   * Mono, Stereo, or 5.1 channel layout. Valid values depend on rate control mode and profile. The adReceiverMix setting receives a stereo description plus control track and emits a mono AAC encode of the description track, with control data emitted in the PES header as per ETSI TS 101 154 Annex E.
+   * Mono, Stereo, or 5.1 channel layout. Valid values depend on rate control mode and profile. The adReceiverMix setting receives a stereo
+   * description plus control track and emits a mono AAC encode of the description track, with control data emitted in the PES header as per
+   * ETSI TS 101 154 Annex E.
    * @public
    */
   CodingMode?: AacCodingMode | undefined;
 
   /**
-   * Set to "broadcasterMixedAd" when input contains pre-mixed main audio + AD (narration) as a stereo pair.  The Audio Type field (audioType) will be set to 3, which signals to downstream systems that this stream contains "broadcaster mixed AD". Note that the input received by the encoder must contain pre-mixed audio; the encoder does not perform the mixing. The values in audioTypeControl and audioType (in AudioDescription) are ignored when set to broadcasterMixedAd.
+   * Set to "broadcasterMixedAd" when input contains pre-mixed main audio + AD (narration) as a stereo pair.  The Audio Type field
+   * (audioType) will be set to 3, which signals to downstream systems that this stream contains "broadcaster mixed AD". Note that the input
+   * received by the encoder must contain pre-mixed audio; the encoder does not perform the mixing. The values in audioTypeControl and
+   * audioType (in AudioDescription) are ignored when set to broadcasterMixedAd.
    *
    * Leave set to "normal" when input does not contain pre-mixed audio + AD.
    * @public
@@ -613,7 +620,8 @@ export interface Ac3Settings {
   LfeFilter?: Ac3LfeFilter | undefined;
 
   /**
-   * When set to "followInput", encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.
+   * When set to "followInput", encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio
+   * was not supplied from one of these streams, then the static metadata settings will be used.
    * @public
    */
   MetadataControl?: Ac3MetadataControl | undefined;
@@ -661,13 +669,15 @@ export interface Eac3AtmosSettings {
   DrcRf?: Eac3AtmosDrcRf | undefined;
 
   /**
-   * Height dimensional trim. Sets the maximum amount to attenuate the height channels when the downstream player isn??t configured to handle Dolby Digital Plus with Dolby Atmos and must remix the channels.
+   * Height dimensional trim. Sets the maximum amount to attenuate the height channels when the downstream player isn??t configured to
+   * handle Dolby Digital Plus with Dolby Atmos and must remix the channels.
    * @public
    */
   HeightTrim?: number | undefined;
 
   /**
-   * Surround dimensional trim. Sets the maximum amount to attenuate the surround channels when the downstream player isn't configured to handle Dolby Digital Plus with Dolby Atmos and must remix the channels.
+   * Surround dimensional trim. Sets the maximum amount to attenuate the surround channels when the downstream player isn't configured to
+   * handle Dolby Digital Plus with Dolby Atmos and must remix the channels.
    * @public
    */
   SurroundTrim?: number | undefined;
@@ -763,13 +773,16 @@ export interface Eac3Settings {
   LtRtSurroundMixLevel?: number | undefined;
 
   /**
-   * When set to followInput, encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.
+   * When set to followInput, encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio
+   * was not supplied from one of these streams, then the static metadata settings will be used.
    * @public
    */
   MetadataControl?: Eac3MetadataControl | undefined;
 
   /**
-   * When set to whenPossible, input DD+ audio will be passed through if it is present on the input. This detection is dynamic over the life of the transcode. Inputs that alternate between DD+ and non-DD+ content will have a consistent DD+ output as the system alternates between passthrough and encoding.
+   * When set to whenPossible, input DD+ audio will be passed through if it is present on the input. This detection is dynamic over the life
+   * of the transcode. Inputs that alternate between DD+ and non-DD+ content will have a consistent DD+ output as the system alternates
+   * between passthrough and encoding.
    * @public
    */
   PassthroughControl?: Eac3PassthroughControl | undefined;
@@ -787,7 +800,8 @@ export interface Eac3Settings {
   StereoDownmix?: Eac3StereoDownmix | undefined;
 
   /**
-   * When encoding 3/2 audio, sets whether an extra center back surround channel is matrix encoded into the left and right surround channels.
+   * When encoding 3/2 audio, sets whether an extra center back surround channel is matrix encoded into the left and right surround
+   * channels.
    * @public
    */
   SurroundExMode?: Eac3SurroundExMode | undefined;
@@ -951,7 +965,8 @@ export interface AudioDescription {
 
   /**
    * Determines how audio type is determined.
-   *   followInput: If the input contains an ISO 639 audioType, then that value is passed through to the output. If the input contains no ISO 639 audioType, the value in Audio Type is included in the output.
+   *   followInput: If the input contains an ISO 639 audioType, then that value is passed through to the output. If the input contains no
+   *   ISO 639 audioType, the value in Audio Type is included in the output.
    *   useConfigured: The value in Audio Type is included in the output.
    * Note that this field and audioType are both ignored if inputType is broadcasterMixedAd.
    * @public
@@ -971,19 +986,23 @@ export interface AudioDescription {
   CodecSettings?: AudioCodecSettings | undefined;
 
   /**
-   * RFC 5646 language code representing the language of the audio output track. Only used if languageControlMode is useConfigured, or there is no ISO 639 language code specified in the input.
+   * RFC 5646 language code representing the language of the audio output track. Only used if languageControlMode is useConfigured, or there
+   * is no ISO 639 language code specified in the input.
    * @public
    */
   LanguageCode?: string | undefined;
 
   /**
-   * Choosing followInput will cause the ISO 639 language code of the output to follow the ISO 639 language code of the input. The languageCode will be used when useConfigured is set, or when followInput is selected but there is no ISO 639 language code specified by the input.
+   * Choosing followInput will cause the ISO 639 language code of the output to follow the ISO 639 language code of the input. The
+   * languageCode will be used when useConfigured is set, or when followInput is selected but there is no ISO 639 language code specified by
+   * the input.
    * @public
    */
   LanguageCodeControl?: AudioDescriptionLanguageCodeControl | undefined;
 
   /**
-   * The name of this AudioDescription. Outputs will use this name to uniquely identify this AudioDescription.  Description names should be unique within this Live Event.
+   * The name of this AudioDescription. Outputs will use this name to uniquely identify this AudioDescription.  Description names should be
+   * unique within this Live Event.
    * @public
    */
   Name: string | undefined;
@@ -1001,13 +1020,15 @@ export interface AudioDescription {
   StreamName?: string | undefined;
 
   /**
-   * Identifies the DASH roles to assign to this audio output. Applies only when the audio output is configured for DVB DASH accessibility signaling.
+   * Identifies the DASH roles to assign to this audio output. Applies only when the audio output is configured for DVB DASH accessibility
+   * signaling.
    * @public
    */
   AudioDashRoles?: DashRoleAudio[] | undefined;
 
   /**
-   * Identifies DVB DASH accessibility signaling in this audio output. Used in Microsoft Smooth Streaming outputs to signal accessibility information to packagers.
+   * Identifies DVB DASH accessibility signaling in this audio output. Used in Microsoft Smooth Streaming outputs to signal accessibility
+   * information to packagers.
    * @public
    */
   DvbDashAccessibility?: DvbDashAccessibility | undefined;
@@ -1037,7 +1058,10 @@ export interface AudioFeedInput {
  */
 export interface AudioDolbyEDecode {
   /**
-   * Applies only to Dolby E. Enter the program ID (according to the metadata in the audio) of the Dolby E program to extract from the specified track. One program extracted per audio selector. To select multiple programs, create multiple selectors with the same Track and different Program numbers. “All channels” means to ignore the program IDs and include all the channels in this selector; useful if metadata is known to be incorrect.
+   * Applies only to Dolby E. Enter the program ID (according to the metadata in the audio) of the Dolby E program to extract from the
+   * specified track. One program extracted per audio selector. To select multiple programs, create multiple selectors with the same Track
+   * and different Program numbers. “All channels” means to ignore the program IDs and include all the channels in this selector; useful if
+   * metadata is known to be incorrect.
    * @public
    */
   ProgramSelection: DolbyEProgramSelection | undefined;
@@ -1139,7 +1163,10 @@ export interface AudioLanguageSelection {
   LanguageCode: string | undefined;
 
   /**
-   * When set to "strict", the transport stream demux strictly identifies audio streams by their language descriptor. If a PMT update occurs such that an audio stream matching the initially selected language is no longer present then mute will be encoded until the language returns. If "loose", then on a PMT update the demux will choose another audio stream in the program with the same stream type if it can't find one with the same language.
+   * When set to "strict", the transport stream demux strictly identifies audio streams by their language descriptor. If a PMT update occurs
+   * such that an audio stream matching the initially selected language is no longer present then mute will be encoded until the language
+   * returns. If "loose", then on a PMT update the demux will choose another audio stream in the program with the same stream type if it
+   * can't find one with the same language.
    * @public
    */
   LanguageSelectionPolicy?: AudioLanguageSelectionPolicy | undefined;
@@ -1238,7 +1265,8 @@ export interface AudioSelectorSettings {
  */
 export interface AudioSelector {
   /**
-   * The name of this AudioSelector. AudioDescriptions will use this name to uniquely identify this Selector.  Selector names should be unique per input.
+   * The name of this AudioSelector. AudioDescriptions will use this name to uniquely identify this Selector.  Selector names should be
+   * unique per input.
    * @public
    */
   Name: string | undefined;
@@ -1322,7 +1350,8 @@ export interface InputLocation {
   PasswordParam?: string | undefined;
 
   /**
-   * Uniform Resource Identifier - This should be a path to a file accessible to the Live system (eg. a http:// URI) depending on the output type. For example, a RTMP destination should have a uri simliar to: "rtmp://fmsserver/live".
+   * Uniform Resource Identifier - This should be a path to a file accessible to the Live system (eg. a http:// URI) depending on the output
+   * type. For example, a RTMP destination should have a uri simliar to: "rtmp://fmsserver/live".
    * @public
    */
   Uri: string | undefined;
@@ -1340,7 +1369,11 @@ export interface InputLocation {
  */
 export interface BurnInDestinationSettings {
   /**
-   * If no explicit xPosition or yPosition is provided, setting alignment to centered will place the captions at the bottom center of the output. Similarly, setting a left alignment will align captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Selecting "smart" justification will left-justify live subtitles and center-justify pre-recorded subtitles.  All burn-in and DVB-Sub font settings must match.
+   * If no explicit xPosition or yPosition is provided, setting alignment to centered will place the captions at the bottom center of the
+   * output. Similarly, setting a left alignment will align captions to the bottom left of the output. If x and y positions are given in
+   * conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Selecting
+   * "smart" justification will left-justify live subtitles and center-justify pre-recorded subtitles.  All burn-in and DVB-Sub font
+   * settings must match.
    * @public
    */
   Alignment?: BurnInAlignment | undefined;
@@ -1352,19 +1385,23 @@ export interface BurnInDestinationSettings {
   BackgroundColor?: BurnInBackgroundColor | undefined;
 
   /**
-   * Specifies the opacity of the background rectangle. 255 is opaque; 0 is transparent. Leaving this parameter out is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+   * Specifies the opacity of the background rectangle. 255 is opaque; 0 is transparent. Leaving this parameter out is equivalent to setting
+   * it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   BackgroundOpacity?: number | undefined;
 
   /**
-   * External font file used for caption burn-in. File extension must be 'ttf' or 'tte'.  Although the user can select output fonts for many different types of input captions,  embedded, STL and teletext sources use a strict grid system. Using external fonts with these caption sources could cause unexpected display of proportional fonts.  All burn-in and DVB-Sub font settings must match.
+   * External font file used for caption burn-in. File extension must be 'ttf' or 'tte'.  Although the user can select output fonts for many
+   * different types of input captions,  embedded, STL and teletext sources use a strict grid system. Using external fonts with these
+   * caption sources could cause unexpected display of proportional fonts.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   Font?: InputLocation | undefined;
 
   /**
-   * Specifies the color of the burned-in captions.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+   * Specifies the color of the burned-in captions.  This option is not valid for source captions that are STL, 608/embedded or
+   * teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   FontColor?: BurnInFontColor | undefined;
@@ -1382,19 +1419,22 @@ export interface BurnInDestinationSettings {
   FontResolution?: number | undefined;
 
   /**
-   * When set to 'auto' fontSize will scale depending on the size of the output.  Giving a positive integer will specify the exact font size in points.  All burn-in and DVB-Sub font settings must match.
+   * When set to 'auto' fontSize will scale depending on the size of the output.  Giving a positive integer will specify the exact font size
+   * in points.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   FontSize?: string | undefined;
 
   /**
-   * Specifies font outline color. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+   * Specifies font outline color. This option is not valid for source captions that are either 608/embedded or teletext. These source
+   * settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
    * @public
    */
   OutlineColor?: BurnInOutlineColor | undefined;
 
   /**
-   * Specifies font outline size in pixels. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+   * Specifies font outline size in pixels. This option is not valid for source captions that are either 608/embedded or teletext. These
+   * source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
    * @public
    */
   OutlineSize?: number | undefined;
@@ -1406,43 +1446,54 @@ export interface BurnInDestinationSettings {
   ShadowColor?: BurnInShadowColor | undefined;
 
   /**
-   * Specifies the opacity of the shadow. 255 is opaque; 0 is transparent. Leaving this parameter out is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+   * Specifies the opacity of the shadow. 255 is opaque; 0 is transparent. Leaving this parameter out is equivalent to setting it to 0
+   * (transparent).  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   ShadowOpacity?: number | undefined;
 
   /**
-   * Specifies the horizontal offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels to the left.  All burn-in and DVB-Sub font settings must match.
+   * Specifies the horizontal offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2
+   * pixels to the left.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   ShadowXOffset?: number | undefined;
 
   /**
-   * Specifies the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels above the text.  All burn-in and DVB-Sub font settings must match.
+   * Specifies the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels
+   * above the text.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   ShadowYOffset?: number | undefined;
 
   /**
-   * Controls whether a fixed grid size will be used to generate the output subtitles bitmap. Only applicable for Teletext inputs and DVB-Sub/Burn-in outputs.
+   * Controls whether a fixed grid size will be used to generate the output subtitles bitmap. Only applicable for Teletext inputs and
+   * DVB-Sub/Burn-in outputs.
    * @public
    */
   TeletextGridControl?: BurnInTeletextGridControl | undefined;
 
   /**
-   * Specifies the horizontal position of the caption relative to the left side of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the left of the output. If no explicit xPosition is provided, the horizontal caption position will be determined by the alignment parameter.  All burn-in and DVB-Sub font settings must match.
+   * Specifies the horizontal position of the caption relative to the left side of the output in pixels. A value of 10 would result in the
+   * captions starting 10 pixels from the left of the output. If no explicit xPosition is provided, the horizontal caption position will be
+   * determined by the alignment parameter.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   XPosition?: number | undefined;
 
   /**
-   * Specifies the vertical position of the caption relative to the top of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the top of the output. If no explicit yPosition is provided, the caption will be positioned towards the bottom of the output.  All burn-in and DVB-Sub font settings must match.
+   * Specifies the vertical position of the caption relative to the top of the output in pixels. A value of 10 would result in the captions
+   * starting 10 pixels from the top of the output. If no explicit yPosition is provided, the caption will be positioned towards the bottom
+   * of the output.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   YPosition?: number | undefined;
 
   /**
-   * Applies only when the input captions are Teletext and the output captions are DVB-Sub or Burn-In. Choose the number of lines for the captions bitmap. The captions bitmap is 700 wide × 576 high and will be laid over the video. For example, a value of 16 divides the bitmap into 16 lines, with each line 36 pixels high (16 × 36 = 576). The default is 24 (24 pixels high). Enter the same number in every encode in every output that converts the same Teletext source to DVB-Sub or Burn-in.
+   * Applies only when the input captions are Teletext and the output captions are DVB-Sub or Burn-In. Choose the number of lines for the
+   * captions bitmap. The captions bitmap is 700 wide × 576 high and will be laid over the video. For example, a value of 16 divides the
+   * bitmap into 16 lines, with each line 36 pixels high (16 × 36 = 576). The default is 24 (24 pixels high). Enter the same number in every
+   * encode in every output that converts the same Teletext source to DVB-Sub or Burn-in.
    * @public
    */
   SubtitleRows?: BurnInDestinationSubtitleRows | undefined;
@@ -1454,7 +1505,12 @@ export interface BurnInDestinationSettings {
  */
 export interface DvbSubDestinationSettings {
   /**
-   * If no explicit xPosition or yPosition is provided, setting alignment to centered will place the captions at the bottom center of the output. Similarly, setting a left alignment will align captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Selecting "smart" justification will left-justify live subtitles and center-justify pre-recorded subtitles.  This option is not valid for source captions that are STL or 608/embedded.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+   * If no explicit xPosition or yPosition is provided, setting alignment to centered will place the captions at the bottom center of the
+   * output. Similarly, setting a left alignment will align captions to the bottom left of the output. If x and y positions are given in
+   * conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Selecting
+   * "smart" justification will left-justify live subtitles and center-justify pre-recorded subtitles.  This option is not valid for source
+   * captions that are STL or 608/embedded.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub
+   * font settings must match.
    * @public
    */
   Alignment?: DvbSubDestinationAlignment | undefined;
@@ -1466,19 +1522,23 @@ export interface DvbSubDestinationSettings {
   BackgroundColor?: DvbSubDestinationBackgroundColor | undefined;
 
   /**
-   * Specifies the opacity of the background rectangle. 255 is opaque; 0 is transparent. Leaving this parameter blank is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+   * Specifies the opacity of the background rectangle. 255 is opaque; 0 is transparent. Leaving this parameter blank is equivalent to
+   * setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   BackgroundOpacity?: number | undefined;
 
   /**
-   * External font file used for caption burn-in. File extension must be 'ttf' or 'tte'.  Although the user can select output fonts for many different types of input captions, embedded, STL and teletext sources use a strict grid system. Using external fonts with these caption sources could cause unexpected display of proportional fonts.  All burn-in and DVB-Sub font settings must match.
+   * External font file used for caption burn-in. File extension must be 'ttf' or 'tte'.  Although the user can select output fonts for many
+   * different types of input captions, embedded, STL and teletext sources use a strict grid system. Using external fonts with these caption
+   * sources could cause unexpected display of proportional fonts.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   Font?: InputLocation | undefined;
 
   /**
-   * Specifies the color of the burned-in captions.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+   * Specifies the color of the burned-in captions.  This option is not valid for source captions that are STL, 608/embedded or
+   * teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   FontColor?: DvbSubDestinationFontColor | undefined;
@@ -1496,19 +1556,22 @@ export interface DvbSubDestinationSettings {
   FontResolution?: number | undefined;
 
   /**
-   * When set to auto fontSize will scale depending on the size of the output.  Giving a positive integer will specify the exact font size in points.  All burn-in and DVB-Sub font settings must match.
+   * When set to auto fontSize will scale depending on the size of the output.  Giving a positive integer will specify the exact font size
+   * in points.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   FontSize?: string | undefined;
 
   /**
-   * Specifies font outline color. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+   * Specifies font outline color. This option is not valid for source captions that are either 608/embedded or teletext. These source
+   * settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
    * @public
    */
   OutlineColor?: DvbSubDestinationOutlineColor | undefined;
 
   /**
-   * Specifies font outline size in pixels. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+   * Specifies font outline size in pixels. This option is not valid for source captions that are either 608/embedded or teletext. These
+   * source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
    * @public
    */
   OutlineSize?: number | undefined;
@@ -1520,43 +1583,56 @@ export interface DvbSubDestinationSettings {
   ShadowColor?: DvbSubDestinationShadowColor | undefined;
 
   /**
-   * Specifies the opacity of the shadow. 255 is opaque; 0 is transparent. Leaving this parameter blank is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+   * Specifies the opacity of the shadow. 255 is opaque; 0 is transparent. Leaving this parameter blank is equivalent to setting it to 0
+   * (transparent).  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   ShadowOpacity?: number | undefined;
 
   /**
-   * Specifies the horizontal offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels to the left.  All burn-in and DVB-Sub font settings must match.
+   * Specifies the horizontal offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2
+   * pixels to the left.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   ShadowXOffset?: number | undefined;
 
   /**
-   * Specifies the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels above the text.  All burn-in and DVB-Sub font settings must match.
+   * Specifies the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels
+   * above the text.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   ShadowYOffset?: number | undefined;
 
   /**
-   * Controls whether a fixed grid size will be used to generate the output subtitles bitmap. Only applicable for Teletext inputs and DVB-Sub/Burn-in outputs.
+   * Controls whether a fixed grid size will be used to generate the output subtitles bitmap. Only applicable for Teletext inputs and
+   * DVB-Sub/Burn-in outputs.
    * @public
    */
   TeletextGridControl?: DvbSubDestinationTeletextGridControl | undefined;
 
   /**
-   * Specifies the horizontal position of the caption relative to the left side of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the left of the output. If no explicit xPosition is provided, the horizontal caption position will be determined by the alignment parameter.  This option is not valid for source captions that are STL, 608/embedded or teletext. These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+   * Specifies the horizontal position of the caption relative to the left side of the output in pixels. A value of 10 would result in the
+   * captions starting 10 pixels from the left of the output. If no explicit xPosition is provided, the horizontal caption position will be
+   * determined by the alignment parameter.  This option is not valid for source captions that are STL, 608/embedded or teletext. These
+   * source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   XPosition?: number | undefined;
 
   /**
-   * Specifies the vertical position of the caption relative to the top of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the top of the output. If no explicit yPosition is provided, the caption will be positioned towards the bottom of the output.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+   * Specifies the vertical position of the caption relative to the top of the output in pixels. A value of 10 would result in the captions
+   * starting 10 pixels from the top of the output. If no explicit yPosition is provided, the caption will be positioned towards the bottom
+   * of the output.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already
+   * pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
    * @public
    */
   YPosition?: number | undefined;
 
   /**
-   * Applies only when the input captions are Teletext and the output captions are DVB-Sub or Burn-In. Choose the number of lines for the captions bitmap. The captions bitmap is 700 wide × 576 high and will be laid over the video. For example, a value of 16 divides the bitmap into 16 lines, with each line 36 pixels high (16 × 36 = 576). The default is 24 (24 pixels high). Enter the same number in every encode in every output that converts the same Teletext source to DVB-Sub or Burn-in.
+   * Applies only when the input captions are Teletext and the output captions are DVB-Sub or Burn-In. Choose the number of lines for the
+   * captions bitmap. The captions bitmap is 700 wide × 576 high and will be laid over the video. For example, a value of 16 divides the
+   * bitmap into 16 lines, with each line 36 pixels high (16 × 36 = 576). The default is 24 (24 pixels high). Enter the same number in every
+   * encode in every output that converts the same Teletext source to DVB-Sub or Burn-in.
    * @public
    */
   SubtitleRows?: DvbSubDestinationSubtitleRows | undefined;
@@ -1574,25 +1650,35 @@ export interface EbuTtDDestinationSettings {
   CopyrightHolder?: string | undefined;
 
   /**
-   * Specifies how to handle the gap between the lines (in multi-line captions). ENABLED: Fill with the captions background color (as specified in the input captions). DISABLED: Leave the gap unfilled
+   * Specifies how to handle the gap between the lines (in multi-line captions). ENABLED: Fill with the captions background color (as
+   * specified in the input captions). DISABLED: Leave the gap unfilled
    * @public
    */
   FillLineGap?: EbuTtDFillLineGapControl | undefined;
 
   /**
-   * Specifies the font family to include in the font data attached to the EBU-TT captions. Valid only if style_control is set to include. (If style_control is set to exclude, the font family is always set to monospaced.) Enter a list of font families, as a comma-separated list of font names, in order of preference. The name can be a font family (such as Arial), or a generic font family (such as serif), or default (to let the downstream player choose the font). Or leave blank to set the family to monospace. Note that you can specify only the font family. All other style information (color, bold, position and so on) is copied from the input captions. The size is always set to 100% to allow the downstream player to choose the size.
+   * Specifies the font family to include in the font data attached to the EBU-TT captions. Valid only if style_control is set to include.
+   * (If style_control is set to exclude, the font family is always set to monospaced.) Enter a list of font families, as a comma-separated
+   * list of font names, in order of preference. The name can be a font family (such as Arial), or a generic font family (such as serif), or
+   * default (to let the downstream player choose the font). Or leave blank to set the family to monospace. Note that you can specify only
+   * the font family. All other style information (color, bold, position and so on) is copied from the input captions. The size is always
+   * set to 100% to allow the downstream player to choose the size.
    * @public
    */
   FontFamily?: string | undefined;
 
   /**
-   * Specifies the style information to include in the font data that is attached to the EBU-TT captions. INCLUDE: Take the style information from the source captions and include that information in the font data attached to the EBU-TT captions. This option is valid only if the source captions are Embedded or Teletext. EXCLUDE: Set the font family to monospaced. Do not include any other style information.
+   * Specifies the style information to include in the font data that is attached to the EBU-TT captions. INCLUDE: Take the style
+   * information from the source captions and include that information in the font data attached to the EBU-TT captions. This option is
+   * valid only if the source captions are Embedded or Teletext. EXCLUDE: Set the font family to monospaced. Do not include any other style
+   * information.
    * @public
    */
   StyleControl?: EbuTtDDestinationStyleControl | undefined;
 
   /**
-   * Specifies the default font size as a percentage of the computed cell size. Valid only if the defaultLineHeight is also set. If you leave this field empty, the default font size is 80% of the cell size.
+   * Specifies the default font size as a percentage of the computed cell size. Valid only if the defaultLineHeight is also set. If you
+   * leave this field empty, the default font size is 80% of the cell size.
    * @public
    */
   DefaultFontSize?: number | undefined;
@@ -1610,7 +1696,8 @@ export interface EbuTtDDestinationSettings {
  */
 export interface EmbeddedCaptionPositionSettings {
   /**
-   * Specifies the vertical position of the caption as a row counted from the top of the output. Row 1 is the topmost row. Acceptable values are 1 through 15.
+   * Specifies the vertical position of the caption as a row counted from the top of the output. Row 1 is the topmost row. Acceptable values
+   * are 1 through 15.
    * @public
    */
   YPositionLine?: number | undefined;
@@ -1630,7 +1717,9 @@ export interface EmbeddedDestinationSettings {
   /**
    * Controls the source of position and style information for the output captions.
    *
-   * - "passthrough": Carry the caption position and style from the source captions. When the source captions are embedded, SCTE-20, or ancillary, the position and style are preserved exactly. When the source captions are another format, the position and any supported style are carried over.
+   * - "passthrough": Carry the caption position and style from the source captions. When the source captions are embedded, SCTE-20, or
+   *   ancillary, the position and style are preserved exactly. When the source captions are another format, the position and any supported
+   *   style are carried over.
    * - "manual": Applies the specified styling and positioning. All other styling and positioning is given default values.
    * @public
    */
@@ -1701,7 +1790,8 @@ export interface TeletextDestinationSettings {}
  */
 export interface TextCaptionPositionSettings {
   /**
-   * Specifies the vertical position of the top edge of the caption relative to the top of the output as a percentage. A value of 0 places the caption at the top of the output and 100 at the bottom.
+   * Specifies the vertical position of the top edge of the caption relative to the top of the output as a percentage. A value of 0 places
+   * the caption at the top of the output and 100 at the bottom.
    * @public
    */
   YPositionPercentage?: number | undefined;
@@ -1713,7 +1803,9 @@ export interface TextCaptionPositionSettings {
  */
 export interface TtmlDestinationSettings {
   /**
-   * Controls the source of style and position information for the output captions.  PASSTHROUGH - Preserve the style and position from the source captions.  USE_CONFIGURED - Don't pass through the style. The output captions will use the default styling.  MANUAL - Applies the specified styling and positioning. All other styling and positioning is given default values.
+   * Controls the source of style and position information for the output captions.  PASSTHROUGH - Preserve the style and position from the
+   * source captions.  USE_CONFIGURED - Don't pass through the style. The output captions will use the default styling.  MANUAL - Applies
+   * the specified styling and positioning. All other styling and positioning is given default values.
    * @public
    */
   StyleControl?: TtmlDestinationStyleControl | undefined;
@@ -1731,7 +1823,10 @@ export interface TtmlDestinationSettings {
  */
 export interface WebvttDestinationSettings {
   /**
-   * Controls whether the color and position of the source captions is passed through to the WebVTT output captions.  PASSTHROUGH - Valid only if the source captions are EMBEDDED, TELETEXT, SMART SUBTITLES, or WEBVTT.  NO_STYLE_DATA - Don't pass through the style. The output captions will not contain any font styling information. MANUAL - Applies the specified styling and positioning. All other styling and positioning is given default values.
+   * Controls whether the color and position of the source captions is passed through to the WebVTT output captions.  PASSTHROUGH - Valid
+   * only if the source captions are EMBEDDED, TELETEXT, SMART SUBTITLES, or WEBVTT.  NO_STYLE_DATA - Don't pass through the style. The
+   * output captions will not contain any font styling information. MANUAL - Applies the specified styling and positioning. All other
+   * styling and positioning is given default values.
    * @public
    */
   StyleControl?: WebvttDestinationStyleControl | undefined;
@@ -1833,13 +1928,15 @@ export interface CaptionDestinationSettings {
  */
 export interface CaptionDescription {
   /**
-   * Indicates whether the caption track implements accessibility features such as written descriptions of spoken dialog, music, and sounds. This signaling is added to HLS output group and MediaPackage output group.
+   * Indicates whether the caption track implements accessibility features such as written descriptions of spoken dialog, music, and sounds.
+   * This signaling is added to HLS output group and MediaPackage output group.
    * @public
    */
   Accessibility?: AccessibilityType | undefined;
 
   /**
-   * Specifies which input caption selector to use as a caption source when generating output captions. This field should match a captionSelector name.
+   * Specifies which input caption selector to use as a caption source when generating output captions. This field should match a
+   * captionSelector name.
    * @public
    */
   CaptionSelectorName: string | undefined;
@@ -1869,13 +1966,15 @@ export interface CaptionDescription {
   Name: string | undefined;
 
   /**
-   * Identifies the DASH roles to assign to this captions output. Applies only when the captions output is configured for DVB DASH accessibility signaling.
+   * Identifies the DASH roles to assign to this captions output. Applies only when the captions output is configured for DVB DASH
+   * accessibility signaling.
    * @public
    */
   CaptionDashRoles?: DashRoleCaption[] | undefined;
 
   /**
-   * Identifies DVB DASH accessibility signaling in this captions output. Used in Microsoft Smooth Streaming outputs to signal accessibility information to packagers.
+   * Identifies DVB DASH accessibility signaling in this captions output. Used in Microsoft Smooth Streaming outputs to signal accessibility
+   * information to packagers.
    * @public
    */
   DvbDashAccessibility?: DvbDashAccessibility | undefined;
@@ -1887,7 +1986,8 @@ export interface CaptionDescription {
  */
 export interface CaptionLanguageMapping {
   /**
-   * The closed caption channel being described by this CaptionLanguageMapping.  Each channel mapping must have a unique channel number (maximum of 4)
+   * The closed caption channel being described by this CaptionLanguageMapping.  Each channel mapping must have a unique channel number
+   * (maximum of 4)
    * @public
    */
   CaptionChannel: number | undefined;
@@ -1911,7 +2011,9 @@ export interface CaptionLanguageMapping {
  */
 export interface AncillarySourceSettings {
   /**
-   * Specifies the number (1 to 4) of the captions channel you want to extract from the ancillary captions. If you plan to convert the ancillary captions to another format, complete this field. If you plan to choose Embedded as the captions destination in the output (to pass through all the channels in the ancillary captions), leave this field blank because MediaLive ignores the field.
+   * Specifies the number (1 to 4) of the captions channel you want to extract from the ancillary captions. If you plan to convert the
+   * ancillary captions to another format, complete this field. If you plan to choose Embedded as the captions destination in the output (to
+   * pass through all the channels in the ancillary captions), leave this field blank because MediaLive ignores the field.
    * @public
    */
   SourceAncillaryChannelNumber?: number | undefined;
@@ -1936,7 +2038,8 @@ export interface DvbSubSourceSettings {
   OcrLanguage?: DvbSubOcrLanguage | undefined;
 
   /**
-   * When using DVB-Sub with Burn-In or SMPTE-TT, use this PID for the source content. Unused for DVB-Sub passthrough. All DVB-Sub content is passed through, regardless of selectors.
+   * When using DVB-Sub with Burn-In or SMPTE-TT, use this PID for the source content. Unused for DVB-Sub passthrough. All DVB-Sub content
+   * is passed through, regardless of selectors.
    * @public
    */
   Pid?: number | undefined;
@@ -1948,7 +2051,8 @@ export interface DvbSubSourceSettings {
  */
 export interface EmbeddedSourceSettings {
   /**
-   * If upconvert, 608 data is both passed through via the "608 compatibility bytes" fields of the 708 wrapper as well as translated into 708. 708 data present in the source content will be discarded.
+   * If upconvert, 608 data is both passed through via the "608 compatibility bytes" fields of the 708 wrapper as well as translated
+   * into 708. 708 data present in the source content will be discarded.
    * @public
    */
   Convert608To708?: EmbeddedConvert608To708 | undefined;
@@ -1978,7 +2082,8 @@ export interface EmbeddedSourceSettings {
  */
 export interface Scte20SourceSettings {
   /**
-   * If upconvert, 608 data is both passed through via the "608 compatibility bytes" fields of the 708 wrapper as well as translated into 708. 708 data present in the source content will be discarded.
+   * If upconvert, 608 data is both passed through via the "608 compatibility bytes" fields of the 708 wrapper as well as translated
+   * into 708. 708 data present in the source content will be discarded.
    * @public
    */
   Convert608To708?: Scte20Convert608To708 | undefined;
@@ -2038,16 +2143,22 @@ export interface SmartSubtitleSourceSettings {
 export interface CaptionRectangle {
   /**
    * See the description in leftOffset.
-   * For height, specify the entire height of the rectangle as a percentage of the underlying frame height. For example, \"80\" means the rectangle height is 80% of the underlying frame height. The topOffset and rectangleHeight must add up to 100% or less.
+   * For height, specify the entire height of the rectangle as a percentage of the underlying frame height. For example, \"80\" means the
+   * rectangle height is 80% of the underlying frame height. The topOffset and rectangleHeight must add up to 100% or less.
    * This field corresponds to tts:extent - Y in the TTML standard.
    * @public
    */
   Height: number | undefined;
 
   /**
-   * Applies only if you plan to convert these source captions to EBU-TT-D or TTML in an output. (Make sure to leave the default if you don't have either of these formats in the output.) You can define a display rectangle for the captions that is smaller than the underlying video frame. You define the rectangle by specifying the position of the left edge, top edge, bottom edge, and right edge of the rectangle, all within the underlying video frame. The units for the measurements are percentages.
+   * Applies only if you plan to convert these source captions to EBU-TT-D or TTML in an output. (Make sure to leave the default if you
+   * don't have either of these formats in the output.) You can define a display rectangle for the captions that is smaller than the
+   * underlying video frame. You define the rectangle by specifying the position of the left edge, top edge, bottom edge, and right edge of
+   * the rectangle, all within the underlying video frame. The units for the measurements are percentages.
    * If you specify a value for one of these fields, you must specify a value for all of them.
-   * For leftOffset, specify the position of the left edge of the rectangle, as a percentage of the underlying frame width, and relative to the left edge of the frame. For example, \"10\" means the measurement is 10% of the underlying frame width. The rectangle left edge starts at that position from the left edge of the frame.
+   * For leftOffset, specify the position of the left edge of the rectangle, as a percentage of the underlying frame width, and relative to
+   * the left edge of the frame. For example, \"10\" means the measurement is 10% of the underlying frame width. The rectangle left edge
+   * starts at that position from the left edge of the frame.
    * This field corresponds to tts:origin - X in the TTML standard.
    * @public
    */
@@ -2055,7 +2166,9 @@ export interface CaptionRectangle {
 
   /**
    * See the description in leftOffset.
-   * For topOffset, specify the position of the top edge of the rectangle, as a percentage of the underlying frame height, and relative to the top edge of the frame. For example, \"10\" means the measurement is 10% of the underlying frame height. The rectangle top edge starts at that position from the top edge of the frame.
+   * For topOffset, specify the position of the top edge of the rectangle, as a percentage of the underlying frame height, and relative to
+   * the top edge of the frame. For example, \"10\" means the measurement is 10% of the underlying frame height. The rectangle top edge
+   * starts at that position from the top edge of the frame.
    * This field corresponds to tts:origin - Y in the TTML standard.
    * @public
    */
@@ -2063,7 +2176,8 @@ export interface CaptionRectangle {
 
   /**
    * See the description in leftOffset.
-   * For width, specify the entire width of the rectangle as a percentage of the underlying frame width. For example, \"80\" means the rectangle width is 80% of the underlying frame width. The leftOffset and rectangleWidth must add up to 100% or less.
+   * For width, specify the entire width of the rectangle as a percentage of the underlying frame width. For example, \"80\" means the
+   * rectangle width is 80% of the underlying frame width. The leftOffset and rectangleWidth must add up to 100% or less.
    * This field corresponds to tts:extent - X in the TTML standard.
    * @public
    */
@@ -2082,7 +2196,8 @@ export interface TeletextSourceSettings {
   OutputRectangle?: CaptionRectangle | undefined;
 
   /**
-   * Specifies the teletext page number within the data stream from which to extract captions. Range of 0x100 (256) to 0x8FF (2303). Unused for passthrough. Should be specified as a hexadecimal string with no "0x" prefix.
+   * Specifies the teletext page number within the data stream from which to extract captions. Range of 0x100 (256) to 0x8FF (2303). Unused
+   * for passthrough. Should be specified as a hexadecimal string with no "0x" prefix.
    * @public
    */
   PageNumber?: string | undefined;
@@ -2186,7 +2301,8 @@ export interface CaptionSelector {
   LanguageCode?: string | undefined;
 
   /**
-   * Name identifier for a caption selector.  This name is used to associate this caption selector with one or more caption descriptions.  Names must be unique within an event.
+   * Name identifier for a caption selector.  This name is used to associate this caption selector with one or more caption
+   * descriptions.  Names must be unique within an event.
    * @public
    */
   Name: string | undefined;
@@ -2312,7 +2428,8 @@ export interface CdiInputSpecification {
  */
 export interface MediaConnectRouterOutputDestinationSettings {
   /**
-   * Encryption configuration for MediaConnect router. When using SECRETS_MANAGER encryption, you must provide the ARN of the secret used to encrypt data in transit. When using AUTOMATIC encryption, a service-managed secret will be used instead.
+   * Encryption configuration for MediaConnect router. When using SECRETS_MANAGER encryption, you must provide the ARN of the secret used to
+   * encrypt data in transit. When using AUTOMATIC encryption, a service-managed secret will be used instead.
    * @public
    */
   EncryptionType?: MediaConnectRouterOutputEncryptionType | undefined;
@@ -2330,31 +2447,37 @@ export interface MediaConnectRouterOutputDestinationSettings {
  */
 export interface MediaPackageOutputDestinationSettings {
   /**
-   * ID of the channel in MediaPackage that is the destination for this output group. You do not need to specify the individual inputs in MediaPackage; MediaLive will handle the connection of the two MediaLive pipelines to the two MediaPackage inputs. The MediaPackage channel and MediaLive channel must be in the same region.
+   * ID of the channel in MediaPackage that is the destination for this output group. You do not need to specify the individual inputs in
+   * MediaPackage; MediaLive will handle the connection of the two MediaLive pipelines to the two MediaPackage inputs. The MediaPackage
+   * channel and MediaLive channel must be in the same region.
    * @public
    */
   ChannelId?: string | undefined;
 
   /**
-   * Name of the channel group in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+   * Name of the channel group in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage
+   * channel that uses MediaPackage v2.
    * @public
    */
   ChannelGroup?: string | undefined;
 
   /**
-   * Name of the channel in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+   * Name of the channel in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage
+   * channel that uses MediaPackage v2.
    * @public
    */
   ChannelName?: string | undefined;
 
   /**
-   * Endpoint 1 or 2 of the channel in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+   * Endpoint 1 or 2 of the channel in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a
+   * MediaPackage channel that uses MediaPackage v2.
    * @public
    */
   ChannelEndpointId?: string | undefined;
 
   /**
-   * Region the channel group and channel are located in for MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+   * Region the channel group and channel are located in for MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest
+   * endpoint on a MediaPackage channel that uses MediaPackage v2.
    * @public
    */
   MediaPackageRegionName?: string | undefined;
@@ -2366,7 +2489,8 @@ export interface MediaPackageOutputDestinationSettings {
  */
 export interface MultiplexProgramChannelDestinationSettings {
   /**
-   * The ID of the Multiplex that the encoder is providing output to. You do not need to specify the individual inputs to the Multiplex; MediaLive will handle the connection of the two MediaLive pipelines to the two Multiplex instances.
+   * The ID of the Multiplex that the encoder is providing output to. You do not need to specify the individual inputs to the Multiplex;
+   * MediaLive will handle the connection of the two MediaLive pipelines to the two Multiplex instances.
    * The Multiplex must be in the same region as the Channel.
    * @public
    */
@@ -2445,7 +2569,8 @@ export interface SrtOutputDestinationSettings {
   ConnectionMode?: ConnectionMode | undefined;
 
   /**
-   * Port number for listener mode connections (required when connectionMode is LISTENER, must not be provided when connectionMode is CALLER).
+   * Port number for listener mode connections (required when connectionMode is LISTENER, must not be provided when connectionMode is
+   * CALLER).
    * @public
    */
   ListenerPort?: number | undefined;
@@ -2517,7 +2642,8 @@ export interface DescribeInferenceSettings {
   AudioFeedInputs?: AudioFeedInput[] | undefined;
 
   /**
-   * The set of Contextual Metadata Enrichment methods enabled for this channel. Each method represents a specific way the channel uses the inference feed to augment its output with contextual metadata.
+   * The set of Contextual Metadata Enrichment methods enabled for this channel. Each method represents a specific way the channel uses the
+   * inference feed to augment its output with contextual metadata.
    * @public
    */
   EnrichmentMethods?: EnrichmentMethod[] | undefined;
@@ -2529,13 +2655,15 @@ export interface DescribeInferenceSettings {
  */
 export interface AudioSilenceFailoverSettings {
   /**
-   * The name of the audio selector in the input that MediaLive should monitor to detect silence. Select your most important rendition. If you didn't create an audio selector in this input, leave blank.
+   * The name of the audio selector in the input that MediaLive should monitor to detect silence. Select your most important rendition. If
+   * you didn't create an audio selector in this input, leave blank.
    * @public
    */
   AudioSelectorName: string | undefined;
 
   /**
-   * The amount of time (in milliseconds) that the active input must be silent before automatic input failover occurs. Silence is defined as audio loss or audio quieter than -50 dBFS.
+   * The amount of time (in milliseconds) that the active input must be silent before automatic input failover occurs. Silence is defined as
+   * audio loss or audio quieter than -50 dBFS.
    * @public
    */
   AudioSilenceThresholdMsec?: number | undefined;
@@ -2559,7 +2687,12 @@ export interface InputLossFailoverSettings {
  */
 export interface VideoBlackFailoverSettings {
   /**
-   * A value used in calculating the threshold below which MediaLive considers a pixel to be 'black'. For the input to be considered black, every pixel in a frame must be below this threshold. The threshold is calculated as a percentage (expressed as a decimal) of white. Therefore .1 means 10% white (or 90% black). Note how the formula works for any color depth. For example, if you set this field to 0.1 in 10-bit color depth: (1023*0.1=102.3), which means a pixel value of 102 or less is 'black'. If you set this field to .1 in an 8-bit color depth: (255*0.1=25.5), which means a pixel value of 25 or less is 'black'. The range is 0.0 to 1.0, with any number of decimal places.
+   * A value used in calculating the threshold below which MediaLive considers a pixel to be 'black'. For the input to be considered black,
+   * every pixel in a frame must be below this threshold. The threshold is calculated as a percentage (expressed as a decimal) of white.
+   * Therefore .1 means 10% white (or 90% black). Note how the formula works for any color depth. For example, if you set this field to 0.1
+   * in 10-bit color depth: (1023*0.1=102.3), which means a pixel value of 102 or less is 'black'. If you set this field to .1 in an 8-bit
+   * color depth: (255*0.1=25.5), which means a pixel value of 25 or less is 'black'. The range is 0.0 to 1.0, with any number of decimal
+   * places.
    * @public
    */
   BlackDetectThreshold?: number | undefined;
@@ -2613,7 +2746,9 @@ export interface FailoverCondition {
  */
 export interface AutomaticInputFailoverSettings {
   /**
-   * This clear time defines the requirement a recovered input must meet to be considered healthy. The input must have no failover conditions for this length of time. Enter a time in milliseconds. This value is particularly important if the input_preference for the failover pair is set to PRIMARY_INPUT_PREFERRED, because after this time, MediaLive will switch back to the primary input.
+   * This clear time defines the requirement a recovered input must meet to be considered healthy. The input must have no failover
+   * conditions for this length of time. Enter a time in milliseconds. This value is particularly important if the input_preference for the
+   * failover pair is set to PRIMARY_INPUT_PREFERRED, because after this time, MediaLive will switch back to the primary input.
    * @public
    */
   ErrorClearTimeMsec?: number | undefined;
@@ -2643,13 +2778,15 @@ export interface AutomaticInputFailoverSettings {
  */
 export interface HlsInputSettings {
   /**
-   * When specified the HLS stream with the m3u8 BANDWIDTH that most closely matches this value will be chosen, otherwise the highest bandwidth stream in the m3u8 will be chosen.  The bitrate is specified in bits per second, as in an HLS manifest.
+   * When specified the HLS stream with the m3u8 BANDWIDTH that most closely matches this value will be chosen, otherwise the highest
+   * bandwidth stream in the m3u8 will be chosen.  The bitrate is specified in bits per second, as in an HLS manifest.
    * @public
    */
   Bandwidth?: number | undefined;
 
   /**
-   * When specified, reading of the HLS input will begin this many buffer segments from the end (most recently written segment).  When not specified, the HLS input will begin with the first segment specified in the m3u8.
+   * When specified, reading of the HLS input will begin this many buffer segments from the end (most recently written segment).  When not
+   * specified, the HLS input will begin with the first segment specified in the m3u8.
    * @public
    */
   BufferSegments?: number | undefined;
@@ -2667,7 +2804,8 @@ export interface HlsInputSettings {
   RetryInterval?: number | undefined;
 
   /**
-   * Identifies the source for the SCTE-35 messages that MediaLive will ingest. Messages can be ingested from the content segments (in the stream) or from tags in the playlist (the HLS manifest). MediaLive ignores SCTE-35 information in the source that is not selected.
+   * Identifies the source for the SCTE-35 messages that MediaLive will ingest. Messages can be ingested from the content segments (in the
+   * stream) or from tags in the playlist (the HLS manifest). MediaLive ignores SCTE-35 information in the source that is not selected.
    * @public
    */
   Scte35Source?: HlsScte35SourceType | undefined;
@@ -2697,7 +2835,10 @@ export interface NetworkInputSettings {
   HlsInputSettings?: HlsInputSettings | undefined;
 
   /**
-   * Check HTTPS server certificates. When set to checkCryptographyOnly, cryptography in the certificate will be checked, but not the server's name. Certain subdomains (notably S3 buckets that use dots in the bucket name) do not strictly match the corresponding certificate's wildcard pattern and would otherwise cause the event to error. This setting is ignored for protocols that do not use https.
+   * Check HTTPS server certificates. When set to checkCryptographyOnly, cryptography in the certificate will be checked, but not the
+   * server's name. Certain subdomains (notably S3 buckets that use dots in the bucket name) do not strictly match the corresponding
+   * certificate's wildcard pattern and would otherwise cause the event to error. This setting is ignored for protocols that do not use
+   * https.
    * @public
    */
   ServerValidation?: NetworkInputServerValidation | undefined;
@@ -2761,7 +2902,8 @@ export interface VideoSelectorPid {
  */
 export interface VideoSelectorProgramId {
   /**
-   * Selects a specific program from within a multi-program transport stream. If the program doesn't exist, the first program within the transport stream will be selected by default.
+   * Selects a specific program from within a multi-program transport stream. If the program doesn't exist, the first program within the
+   * transport stream will be selected by default.
    * @public
    */
   ProgramId?: number | undefined;
@@ -2791,19 +2933,27 @@ export interface VideoSelectorSettings {
  */
 export interface VideoSelector {
   /**
-   * Controls how MediaLive will use the color space metadata from the source. Typically, choose FOLLOW, which means to use the color space metadata without changing it. Or choose another value (a standard). In this case, the handling is controlled by the colorspaceUsage property.
+   * Controls how MediaLive will use the color space metadata from the source. Typically, choose FOLLOW, which means to use the color space
+   * metadata without changing it. Or choose another value (a standard). In this case, the handling is controlled by the colorspaceUsage
+   * property.
    * @public
    */
   ColorSpace?: VideoSelectorColorSpace | undefined;
 
   /**
-   * Choose HDR10 only if the following situation applies. Firstly, you specified HDR10 in ColorSpace. Secondly, the attached input is for AWS Elemental Link. Thirdly, you plan to convert the content to another color space. You need to specify the color space metadata that is missing from the source sent from AWS Elemental Link.
+   * Choose HDR10 only if the following situation applies. Firstly, you specified HDR10 in ColorSpace. Secondly, the attached input is for
+   * AWS Elemental Link. Thirdly, you plan to convert the content to another color space. You need to specify the color space metadata that
+   * is missing from the source sent from AWS Elemental Link.
    * @public
    */
   ColorSpaceSettings?: VideoSelectorColorSpaceSettings | undefined;
 
   /**
-   * Applies only if colorSpace is a value other than follow. This field controls how the value in the colorSpace field will be used. fallback means that when the input does include color space data, that data will be used, but when the input has no color space data, the value in colorSpace will be used. Choose fallback if your input is sometimes missing color space data, but when it does have color space data, that data is correct. force means to always use the value in colorSpace. Choose force if your input usually has no color space data or might have unreliable color space data.
+   * Applies only if colorSpace is a value other than follow. This field controls how the value in the colorSpace field will be used.
+   * fallback means that when the input does include color space data, that data will be used, but when the input has no color space data,
+   * the value in colorSpace will be used. Choose fallback if your input is sometimes missing color space data, but when it does have color
+   * space data, that data is correct. force means to always use the value in colorSpace. Choose force if your input usually has no color
+   * space data or might have unreliable color space data.
    * @public
    */
   ColorSpaceUsage?: VideoSelectorColorSpaceUsage | undefined;
@@ -2872,7 +3022,8 @@ export interface InputSettings {
   Scte35Pid?: number | undefined;
 
   /**
-   * Specifies whether to extract applicable ancillary data from a SMPTE-2038 source in this input. Applicable data types are captions, timecode, AFD, and SCTE-104 messages.
+   * Specifies whether to extract applicable ancillary data from a SMPTE-2038 source in this input. Applicable data types are captions,
+   * timecode, AFD, and SCTE-104 messages.
    * - PREFER: Extract from SMPTE-2038 if present in this input, otherwise extract from another source (if any).
    * - IGNORE: Never extract any ancillary data from SMPTE-2038.
    * @public
@@ -2953,7 +3104,9 @@ export interface InputSpecification {
 }
 
 /**
- * Specification of the JPEG XS (TR-07) input for a channel. Use this specification instead of InputSpecification for a channel that ingests JPEG XS video in an MPEG-2 transport stream from MEDIACONNECT or MEDIACONNECT_ROUTER inputs. All three fields are required, and each field has one valid value.
+ * Specification of the JPEG XS (TR-07) input for a channel. Use this specification instead of InputSpecification for a channel that
+ * ingests JPEG XS video in an MPEG-2 transport stream from MEDIACONNECT or MEDIACONNECT_ROUTER inputs. All three fields are required, and
+ * each field has one valid value.
  * @public
  */
 export interface JpegXsInputSpecification {
@@ -3233,7 +3386,8 @@ export interface ChannelSummary {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video. Such a channel uses this specification instead of inputSpecification.
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video. Such a
+   * channel uses this specification instead of inputSpecification.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -3456,7 +3610,9 @@ export interface ClusterAlert {
 }
 
 /**
- * Add an array item for each language. Follow the order of the caption descriptions. For example, if the first caption description is for German, then the first array item must be for German, and its caption channel must be set to 1. The second array item must be 2, and so on.
+ * Add an array item for each language. Follow the order of the caption descriptions. For example, if the first caption description is for
+ * German, then the first array item must be for German, and its caption channel must be set to 1. The second array item must be 2, and so
+ * on.
  * @public
  */
 export interface CmafIngestCaptionLanguageMapping {
@@ -3474,7 +3630,8 @@ export interface CmafIngestCaptionLanguageMapping {
 }
 
 /**
- * Property of ColorCorrectionSettings. Used for custom color space conversion. The object identifies one 3D LUT file and specifies the input/output color space combination that the file will be used for.
+ * Property of ColorCorrectionSettings. Used for custom color space conversion. The object identifies one 3D LUT file and specifies the
+ * input/output color space combination that the file will be used for.
  * @public
  */
 export interface ColorCorrection {
@@ -3551,7 +3708,9 @@ export interface DescribeChannelPlacementGroupSummary {
  */
 export interface InterfaceMapping {
   /**
-   * The logical name for one interface (on every Node) that handles a specific type of traffic. We recommend that the name hints at the physical interface it applies to. For example, it could refer to the traffic that the physical interface handles. For example, my-Inputs-Interface.
+   * The logical name for one interface (on every Node) that handles a specific type of traffic. We recommend that the name hints at the
+   * physical interface it applies to. For example, it could refer to the traffic that the physical interface handles. For example,
+   * my-Inputs-Interface.
    * @public
    */
   LogicalInterfaceName?: string | undefined;
@@ -3569,13 +3728,16 @@ export interface InterfaceMapping {
  */
 export interface ClusterNetworkSettings {
   /**
-   * The network interface that is the default route for traffic to and from the node. MediaLive Anywhere uses this default when the destination for the traffic isn't covered by the route table for any of the networks. Specify the value of the appropriate logicalInterfaceName parameter that you create in the interfaceMappings.
+   * The network interface that is the default route for traffic to and from the node. MediaLive Anywhere uses this default when the
+   * destination for the traffic isn't covered by the route table for any of the networks. Specify the value of the appropriate
+   * logicalInterfaceName parameter that you create in the interfaceMappings.
    * @public
    */
   DefaultRoute?: string | undefined;
 
   /**
-   * An array of interfaceMapping objects for this Cluster. Each mapping logically connects one interface on the nodes with one Network. You need only one mapping for each interface because all the Nodes share the mapping.
+   * An array of interfaceMapping objects for this Cluster. Each mapping logically connects one interface on the nodes with one Network. You
+   * need only one mapping for each interface because all the Nodes share the mapping.
    * @public
    */
   InterfaceMappings?: InterfaceMapping[] | undefined;
@@ -3593,7 +3755,8 @@ export interface DescribeClusterSummary {
   Arn?: string | undefined;
 
   /**
-   * An array of the IDs of the Channels that are associated with this Cluster. One Channel is associated with the Cluster as follows: A Channel belongs to a ChannelPlacementGroup. A ChannelPlacementGroup is attached to a Node. A Node belongs to a Cluster.
+   * An array of the IDs of the Channels that are associated with this Cluster. One Channel is associated with the Cluster as follows: A
+   * Channel belongs to a ChannelPlacementGroup. A ChannelPlacementGroup is attached to a Node. A Node belongs to a Cluster.
    * @public
    */
   ChannelIds?: string[] | undefined;
@@ -3611,7 +3774,8 @@ export interface DescribeClusterSummary {
   Id?: string | undefined;
 
   /**
-   * The ARN of the IAM role for the Node in this Cluster. Any Nodes that are associated with this Cluster assume this role. The role gives permissions to the operations that you expect these Node to perform.
+   * The ARN of the IAM role for the Node in this Cluster. Any Nodes that are associated with this Cluster assume this role. The role gives
+   * permissions to the operations that you expect these Node to perform.
    * @public
    */
   InstanceRoleArn?: string | undefined;
@@ -3689,7 +3853,9 @@ export interface DescribeNetworkSummary {
   Id?: string | undefined;
 
   /**
-   * An array of IpPools in your organization's network that identify a collection of IP addresses in your organization's network that are reserved for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
+   * An array of IpPools in your organization's network that identify a collection of IP addresses in your organization's network that are
+   * reserved for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks)
+   * and for output destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
    * @public
    */
   IpPools?: IpPool[] | undefined;
@@ -3714,7 +3880,8 @@ export interface DescribeNetworkSummary {
 }
 
 /**
- * A mapping that's used to pair a logical network interface name on a Node with the physical interface name exposed in the operating system.
+ * A mapping that's used to pair a logical network interface name on a Node with the physical interface name exposed in the operating
+ * system.
  * @public
  */
 export interface NodeInterfaceMapping {
@@ -3779,7 +3946,8 @@ export interface DescribeNodeSummary {
   Arn?: string | undefined;
 
   /**
-   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with any groups.
+   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with
+   * any groups.
    * @public
    */
   ChannelPlacementGroups?: string[] | undefined;
@@ -3827,7 +3995,8 @@ export interface DescribeNodeSummary {
   NodeInterfaceMappings?: NodeInterfaceMapping[] | undefined;
 
   /**
-   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a
+   * redundant Node and might get used if an ACTIVE Node fails.
    * @public
    */
   Role?: NodeRole | undefined;
@@ -3839,7 +4008,8 @@ export interface DescribeNodeSummary {
   State?: NodeState | undefined;
 
   /**
-   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses.
+   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI
+   * source uses.
    * @public
    */
   SdiSourceMappings?: SdiSourceMapping[] | undefined;
@@ -4154,7 +4324,8 @@ export interface RouterInputSettings {
   Destinations?: RouterDestination[] | undefined;
 
   /**
-   * Encryption configuration for MediaConnect router. When using SECRETS_MANAGER encryption, you must provide the ARN of the secret used to encrypt data in transit. When using AUTOMATIC encryption, a service-managed secret will be used instead.
+   * Encryption configuration for MediaConnect router. When using SECRETS_MANAGER encryption, you must provide the ARN of the secret used to
+   * encrypt data in transit. When using AUTOMATIC encryption, a service-managed secret will be used instead.
    * @public
    */
   EncryptionType?: RouterEncryptionType | undefined;
@@ -4270,14 +4441,17 @@ export interface SrtCallerDecryption {
   Algorithm?: Algorithm | undefined;
 
   /**
-   * The ARN for the secret in Secrets Manager. Someone in your organization must create a secret and provide you with its ARN. The secret holds the passphrase that MediaLive uses to decrypt the source content.
+   * The ARN for the secret in Secrets Manager. Someone in your organization must create a secret and provide you with its ARN. The secret
+   * holds the passphrase that MediaLive uses to decrypt the source content.
    * @public
    */
   PassphraseSecretArn?: string | undefined;
 }
 
 /**
- * The configuration for a source that uses SRT as the connection protocol. In terms of establishing the connection, MediaLive is always caller and the upstream system is always the listener. In terms of transmission of the source content, MediaLive is always the receiver and the upstream system is always the sender.
+ * The configuration for a source that uses SRT as the connection protocol. In terms of establishing the connection, MediaLive is always
+ * caller and the upstream system is always the listener. In terms of transmission of the source content, MediaLive is always the receiver
+ * and the upstream system is always the sender.
  * @public
  */
 export interface SrtCallerSource {
@@ -4402,8 +4576,11 @@ export interface Input {
   Id?: string | undefined;
 
   /**
-   * STANDARD - MediaLive expects two sources to be connected to this input. If the channel is also STANDARD, both sources will be ingested. If the channel is SINGLE_PIPELINE, only the first source will be ingested; the second source will always be ignored, even if the first source fails.
-   * SINGLE_PIPELINE - You can connect only one source to this input. If the ChannelClass is also SINGLE_PIPELINE, this value is valid. If the ChannelClass is STANDARD, this value is not valid because the channel requires two sources in the input.
+   * STANDARD - MediaLive expects two sources to be connected to this input. If the channel is also STANDARD, both sources will be ingested.
+   * If the channel is SINGLE_PIPELINE, only the first source will be ingested; the second source will always be ignored, even if the first
+   * source fails.
+   * SINGLE_PIPELINE - You can connect only one source to this input. If the ChannelClass is also SINGLE_PIPELINE, this value is valid. If
+   * the ChannelClass is STANDARD, this value is not valid because the channel requires two sources in the input.
    * @public
    */
   InputClass?: InputClass | undefined;
@@ -4576,7 +4753,9 @@ export interface InputDeviceConfigurableAudioChannelPairConfig {
   Id?: number | undefined;
 
   /**
-   * The profile to set for one audio pair configuration. Choose an enumeration value. Each value describes one audio configuration using the format (rate control algorithm)-(codec)_(quality)-(bitrate in bytes). For example, CBR-AAC_HQ-192000. Or choose DISABLED, in which case the device won't produce audio for this pair.
+   * The profile to set for one audio pair configuration. Choose an enumeration value. Each value describes one audio configuration using
+   * the format (rate control algorithm)-(codec)_(quality)-(bitrate in bytes). For example, CBR-AAC_HQ-192000. Or choose DISABLED, in which
+   * case the device won't produce audio for this pair.
    * @public
    */
   Profile?: InputDeviceConfigurableAudioChannelPairProfile | undefined;
@@ -4678,7 +4857,8 @@ export interface InputDeviceNetworkSettings {
   IpAddress?: string | undefined;
 
   /**
-   * Specifies whether the input device has been configured (outside of MediaLive) to use a dynamic IP address assignment (DHCP) or a static IP address.
+   * Specifies whether the input device has been configured (outside of MediaLive) to use a dynamic IP address assignment (DHCP) or a static
+   * IP address.
    * @public
    */
   IpScheme?: InputDeviceIpScheme | undefined;
@@ -4702,7 +4882,9 @@ export interface InputDeviceUhdAudioChannelPairConfig {
   Id?: number | undefined;
 
   /**
-   * The profile for one audio pair configuration. This property describes one audio configuration in the format (rate control algorithm)-(codec)_(quality)-(bitrate in bytes). For example, CBR-AAC_HQ-192000. Or DISABLED, in which case the device won't produce audio for this pair.
+   * The profile for one audio pair configuration. This property describes one audio configuration in the format (rate control
+   * algorithm)-(codec)_(quality)-(bitrate in bytes). For example, CBR-AAC_HQ-192000. Or DISABLED, in which case the device won't produce
+   * audio for this pair.
    * @public
    */
   Profile?: InputDeviceUhdAudioChannelPairProfile | undefined;
@@ -4810,7 +4992,9 @@ export interface InputDeviceUhdSettings {
   MediaconnectSettings?: InputDeviceMediaConnectSettings | undefined;
 
   /**
-   * An array of eight audio configurations, one for each audio pair in the source. Each audio configuration specifies either to exclude the pair, or to format it and include it in the output from the UHD device. Applies only when the device is configured as the source for a MediaConnect flow.
+   * An array of eight audio configurations, one for each audio pair in the source. Each audio configuration specifies either to exclude the
+   * pair, or to format it and include it in the output from the UHD device. Applies only when the device is configured as the source for a
+   * MediaConnect flow.
    * @public
    */
   AudioChannelPairs?: InputDeviceUhdAudioChannelPairConfig[] | undefined;
@@ -4840,7 +5024,9 @@ export interface InputDeviceSummary {
   ConnectionState?: InputDeviceConnectionState | undefined;
 
   /**
-   * The status of the action to synchronize the device configuration. If you change the configuration of the input device (for example, the maximum bitrate), MediaLive sends the new data to the device. The device might not update itself immediately. SYNCED means the device has updated its configuration. SYNCING means that it has not updated its configuration.
+   * The status of the action to synchronize the device configuration. If you change the configuration of the input device (for example, the
+   * maximum bitrate), MediaLive sends the new data to the device. The device might not update itself immediately. SYNCED means the device
+   * has updated its configuration. SYNCING means that it has not updated its configuration.
    * @public
    */
   DeviceSettingsSyncState?: DeviceSettingsSyncState | undefined;
@@ -4918,7 +5104,8 @@ export interface InputDeviceSummary {
   MedialiveInputArns?: string[] | undefined;
 
   /**
-   * The output attachment type of the input device. Specifies MEDIACONNECT_FLOW if this device is the source for a MediaConnect flow. Specifies MEDIALIVE_INPUT if this device is the source for a MediaLive input.
+   * The output attachment type of the input device. Specifies MEDIACONNECT_FLOW if this device is the source for a MediaConnect flow.
+   * Specifies MEDIALIVE_INPUT if this device is the source for a MediaLive input.
    * @public
    */
   OutputType?: InputDeviceOutputType | undefined;
@@ -5027,7 +5214,9 @@ export interface InputWhitelistRuleCidr {
  */
 export interface InterfaceMappingCreateRequest {
   /**
-   * The logical name for one interface (on every Node) that handles a specific type of traffic. We recommend that the name hints at the physical interface it applies to. For example, it could refer to the traffic that the physical interface handles. For example, my-Inputs-Interface.
+   * The logical name for one interface (on every Node) that handles a specific type of traffic. We recommend that the name hints at the
+   * physical interface it applies to. For example, it could refer to the traffic that the physical interface handles. For example,
+   * my-Inputs-Interface.
    * @public
    */
   LogicalInterfaceName?: string | undefined;
@@ -5045,13 +5234,16 @@ export interface InterfaceMappingCreateRequest {
  */
 export interface InterfaceMappingUpdateRequest {
   /**
-   * The logical name for one interface (on every Node) that handles a specific type of traffic. We recommend that the name hints at the physical interface it applies to. For example, it could refer to the traffic that the physical interface handles. For example, my-Inputs-Interface.
+   * The logical name for one interface (on every Node) that handles a specific type of traffic. We recommend that the name hints at the
+   * physical interface it applies to. For example, it could refer to the traffic that the physical interface handles. For example,
+   * my-Inputs-Interface.
    * @public
    */
   LogicalInterfaceName?: string | undefined;
 
   /**
-   * The ID of the network that you want to connect to the specified logicalInterfaceName. You can use the ListNetworks operation to discover all the IDs.
+   * The ID of the network that you want to connect to the specified logicalInterfaceName. You can use the ListNetworks operation to
+   * discover all the IDs.
    * @public
    */
   NetworkId?: string | undefined;
@@ -5149,7 +5341,8 @@ export interface MotionGraphicsOverlay {
  */
 export interface MotionGraphicsOverlayActivateSettings {
   /**
-   * The name of a motion graphics overlay configured in encoderSettings.motionGraphicsConfiguration.motionGraphicsOverlays[].name on the channel.
+   * The name of a motion graphics overlay configured in encoderSettings.motionGraphicsConfiguration.motionGraphicsOverlays[].name on the
+   * channel.
    * @public
    */
   Name: string | undefined;
@@ -5431,7 +5624,8 @@ export interface NodeInterfaceMappingCreateRequest {
   NetworkInterfaceMode?: NetworkInterfaceMode | undefined;
 
   /**
-   * Specify the physical name that corresponds to the logicalInterfaceName that you specified in this interface mapping. For example, Eth1 or ENO1234EXAMPLE.
+   * Specify the physical name that corresponds to the logicalInterfaceName that you specified in this interface mapping. For example, Eth1
+   * or ENO1234EXAMPLE.
    * @public
    */
   PhysicalInterfaceName?: string | undefined;
@@ -5593,7 +5787,10 @@ export interface DvbNitSettings {
  */
 export interface DvbSdtSettings {
   /**
-   * Selects method of inserting SDT information into output stream. The sdtFollow setting copies SDT information from input stream to output stream. The sdtFollowIfPresent setting copies SDT information from input stream to output stream if SDT information is present in the input, otherwise it will fall back on the user-defined values. The sdtManual setting means user will enter the SDT information. The sdtNone setting means output stream will not contain SDT information.
+   * Selects method of inserting SDT information into output stream. The sdtFollow setting copies SDT information from input stream to
+   * output stream. The sdtFollowIfPresent setting copies SDT information from input stream to output stream if SDT information is present
+   * in the input, otherwise it will fall back on the user-defined values. The sdtManual setting means user will enter the SDT information.
+   * The sdtNone setting means output stream will not contain SDT information.
    * @public
    */
   OutputSdt?: DvbSdtOutputSdt | undefined;
@@ -5635,7 +5832,9 @@ export interface DvbTdtSettings {
  */
 export interface M2tsSettings {
   /**
-   * When set to drop, output audio streams will be removed from the program if the selected input audio stream is removed from the input. This allows the output audio configuration to dynamically change based on input configuration. If this is set to encodeSilence, all output audio streams will output encoded silence when not connected to an active input stream.
+   * When set to drop, output audio streams will be removed from the program if the selected input audio stream is removed from the input.
+   * This allows the output audio configuration to dynamically change based on input configuration. If this is set to encodeSilence, all
+   * output audio streams will output encoded silence when not connected to an active input stream.
    * @public
    */
   AbsentInputAudioBehavior?: M2tsAbsentInputAudioBehavior | undefined;
@@ -5647,13 +5846,15 @@ export interface M2tsSettings {
   Arib?: M2tsArib | undefined;
 
   /**
-   * Packet Identifier (PID) for ARIB Captions in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) for ARIB Captions in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are
+   * 32 (or 0x20)..8182 (or 0x1ff6).
    * @public
    */
   AribCaptionsPid?: string | undefined;
 
   /**
-   * If set to auto, pid number used for ARIB Captions will be auto-selected from unused pids.  If set to useConfigured, ARIB Captions will be on the configured pid number.
+   * If set to auto, pid number used for ARIB Captions will be auto-selected from unused pids.  If set to useConfigured, ARIB Captions will
+   * be on the configured pid number.
    * @public
    */
   AribCaptionsPidControl?: M2tsAribCaptionsPidControl | undefined;
@@ -5671,7 +5872,9 @@ export interface M2tsSettings {
   AudioFramesPerPes?: number | undefined;
 
   /**
-   * Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values. Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in
+   * ranges and/or by comma separation. Can be entered as decimal or hexadecimal values. Each PID specified must be in the range of 32 (or
+   * 0x20)..8182 (or 0x1ff6).
    * @public
    */
   AudioPids?: string | undefined;
@@ -5683,13 +5886,16 @@ export interface M2tsSettings {
   AudioStreamType?: M2tsAudioStreamType | undefined;
 
   /**
-   * The output bitrate of the transport stream in bits per second. Setting to 0 lets the muxer automatically determine the appropriate bitrate.
+   * The output bitrate of the transport stream in bits per second. Setting to 0 lets the muxer automatically determine the appropriate
+   * bitrate.
    * @public
    */
   Bitrate?: number | undefined;
 
   /**
-   * Controls the timing accuracy for output network traffic. Leave as MULTIPLEX to ensure accurate network packet timing. Or set to NONE, which might result in lower latency but will result in more variability in output network packet timing. This variability might cause interruptions, jitter, or bursty behavior in your playback or receiving devices.
+   * Controls the timing accuracy for output network traffic. Leave as MULTIPLEX to ensure accurate network packet timing. Or set to NONE,
+   * which might result in lower latency but will result in more variability in output network packet timing. This variability might cause
+   * interruptions, jitter, or bursty behavior in your playback or receiving devices.
    * @public
    */
   BufferModel?: M2tsBufferModel | undefined;
@@ -5713,7 +5919,9 @@ export interface M2tsSettings {
   DvbSdtSettings?: DvbSdtSettings | undefined;
 
   /**
-   * Packet Identifier (PID) for input source DVB Subtitle data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) for input source DVB Subtitle data to this output. Multiple values are accepted, and can be entered in ranges
+   * and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or
+   * 0x20)..8182 (or 0x1ff6).
    * @public
    */
   DvbSubPids?: string | undefined;
@@ -5725,7 +5933,8 @@ export interface M2tsSettings {
   DvbTdtSettings?: DvbTdtSettings | undefined;
 
   /**
-   * Packet Identifier (PID) for input source DVB Teletext data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) for input source DVB Teletext data to this output. Can be entered as a decimal or hexadecimal value.  Valid
+   * values are 32 (or 0x20)..8182 (or 0x1ff6).
    * @public
    */
   DvbTeletextPid?: string | undefined;
@@ -5737,19 +5946,25 @@ export interface M2tsSettings {
   Ebif?: M2tsEbifControl | undefined;
 
   /**
-   * When videoAndFixedIntervals is selected, audio EBP markers will be added to partitions 3 and 4. The interval between these additional markers will be fixed, and will be slightly shorter than the video EBP marker interval. Only available when EBP Cablelabs segmentation markers are selected.  Partitions 1 and 2 will always follow the video interval.
+   * When videoAndFixedIntervals is selected, audio EBP markers will be added to partitions 3 and 4. The interval between these additional
+   * markers will be fixed, and will be slightly shorter than the video EBP marker interval. Only available when EBP Cablelabs segmentation
+   * markers are selected.  Partitions 1 and 2 will always follow the video interval.
    * @public
    */
   EbpAudioInterval?: M2tsAudioInterval | undefined;
 
   /**
-   * When set, enforces that Encoder Boundary Points do not come within the specified time interval of each other by looking ahead at input video. If another EBP is going to come in within the specified time interval, the current EBP is not emitted, and the segment is "stretched" to the next marker.  The lookahead value does not add latency to the system. The Live Event must be configured elsewhere to create sufficient latency to make the lookahead accurate.
+   * When set, enforces that Encoder Boundary Points do not come within the specified time interval of each other by looking ahead at input
+   * video. If another EBP is going to come in within the specified time interval, the current EBP is not emitted, and the segment is
+   * "stretched" to the next marker.  The lookahead value does not add latency to the system. The Live Event must be configured elsewhere to
+   * create sufficient latency to make the lookahead accurate.
    * @public
    */
   EbpLookaheadMs?: number | undefined;
 
   /**
-   * Controls placement of EBP on Audio PIDs. If set to videoAndAudioPids, EBP markers will be placed on the video PID and all audio PIDs.  If set to videoPid, EBP markers will be placed on only the video PID.
+   * Controls placement of EBP on Audio PIDs. If set to videoAndAudioPids, EBP markers will be placed on the video PID and all audio
+   * PIDs.  If set to videoPid, EBP markers will be placed on only the video PID.
    * @public
    */
   EbpPlacement?: M2tsEbpPlacement | undefined;
@@ -5767,13 +5982,15 @@ export interface M2tsSettings {
   EsRateInPes?: M2tsEsRateInPes | undefined;
 
   /**
-   * Packet Identifier (PID) for input source ETV Platform data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) for input source ETV Platform data to this output. Can be entered as a decimal or hexadecimal value.  Valid
+   * values are 32 (or 0x20)..8182 (or 0x1ff6).
    * @public
    */
   EtvPlatformPid?: string | undefined;
 
   /**
-   * Packet Identifier (PID) for input source ETV Signal data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) for input source ETV Signal data to this output. Can be entered as a decimal or hexadecimal value.  Valid
+   * values are 32 (or 0x20)..8182 (or 0x1ff6).
    * @public
    */
   EtvSignalPid?: string | undefined;
@@ -5791,19 +6008,23 @@ export interface M2tsSettings {
   Klv?: M2tsKlv | undefined;
 
   /**
-   * Packet Identifier (PID) for input source KLV data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) for input source KLV data to this output. Multiple values are accepted, and can be entered in ranges and/or by
+   * comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or
+   * 0x1ff6).
    * @public
    */
   KlvDataPids?: string | undefined;
 
   /**
-   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be
+   * inserted in the output.
    * @public
    */
   NielsenId3Behavior?: M2tsNielsenId3Behavior | undefined;
 
   /**
-   * Value in bits per second of extra null packets to insert into the transport stream. This can be used if a downstream encryption system requires periodic null packets.
+   * Value in bits per second of extra null packets to insert into the transport stream. This can be used if a downstream encryption system
+   * requires periodic null packets.
    * @public
    */
   NullPacketBitrate?: number | undefined;
@@ -5815,7 +6036,8 @@ export interface M2tsSettings {
   PatInterval?: number | undefined;
 
   /**
-   * When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+   * When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This
+   * parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
    * @public
    */
   PcrControl?: M2tsPcrControl | undefined;
@@ -5827,7 +6049,8 @@ export interface M2tsSettings {
   PcrPeriod?: number | undefined;
 
   /**
-   * Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign the same value as the Video PID. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign
+   * the same value as the Video PID. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
    * @public
    */
   PcrPid?: string | undefined;
@@ -5839,7 +6062,8 @@ export interface M2tsSettings {
   PmtInterval?: number | undefined;
 
   /**
-   * Packet Identifier (PID) for the Program Map Table (PMT) in the transport stream. Can be entered as a decimal or hexadecimal value. Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) for the Program Map Table (PMT) in the transport stream. Can be entered as a decimal or hexadecimal value.
+   * Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
    * @public
    */
   PmtPid?: string | undefined;
@@ -5851,41 +6075,57 @@ export interface M2tsSettings {
   ProgramNum?: number | undefined;
 
   /**
-   * When vbr, does not insert null packets into transport stream to fill specified bitrate. The bitrate setting acts as the maximum bitrate when vbr is set.
+   * When vbr, does not insert null packets into transport stream to fill specified bitrate. The bitrate setting acts as the maximum bitrate
+   * when vbr is set.
    * @public
    */
   RateMode?: M2tsRateMode | undefined;
 
   /**
-   * Packet Identifier (PID) for input source SCTE-27 data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) for input source SCTE-27 data to this output. Multiple values are accepted, and can be entered in ranges and/or
+   * by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182
+   * (or 0x1ff6).
    * @public
    */
   Scte27Pids?: string | undefined;
 
   /**
-   * SCTE-35 control. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35 cue point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate the cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't already going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option "passthrough" indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on that frame, and MediaLive itself will introduce a new segment boundary there.
+   * SCTE-35 control. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35 cue
+   * point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate the
+   * cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't already
+   * going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option "passthrough"
+   * indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on that frame, and MediaLive
+   * itself will introduce a new segment boundary there.
    * @public
    */
   Scte35Control?: M2tsScte35Control | undefined;
 
   /**
-   * Packet Identifier (PID) of the SCTE-35 stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) of the SCTE-35 stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values
+   * are 32 (or 0x20)..8182 (or 0x1ff6).
    * @public
    */
   Scte35Pid?: string | undefined;
 
   /**
-   * Inserts segmentation markers at each segmentationTime period. raiSegstart sets the Random Access Indicator bit in the adaptation field. raiAdapt sets the RAI bit and adds the current timecode in the private data bytes. psiSegstart inserts PAT and PMT tables at the start of segments. ebp adds Encoder Boundary Point information to the adaptation field as per OpenCable specification OC-SP-EBP-I01-130118. ebpLegacy adds Encoder Boundary Point information to the adaptation field using a legacy proprietary format.
+   * Inserts segmentation markers at each segmentationTime period. raiSegstart sets the Random Access Indicator bit in the adaptation field.
+   * raiAdapt sets the RAI bit and adds the current timecode in the private data bytes. psiSegstart inserts PAT and PMT tables at the start
+   * of segments. ebp adds Encoder Boundary Point information to the adaptation field as per OpenCable specification OC-SP-EBP-I01-130118.
+   * ebpLegacy adds Encoder Boundary Point information to the adaptation field using a legacy proprietary format.
    * @public
    */
   SegmentationMarkers?: M2tsSegmentationMarkers | undefined;
 
   /**
-   * The segmentation style parameter controls how segmentation markers are inserted into the transport stream. With avails, it is possible that segments may be truncated, which can influence where future segmentation markers are inserted.
+   * The segmentation style parameter controls how segmentation markers are inserted into the transport stream. With avails, it is possible
+   * that segments may be truncated, which can influence where future segmentation markers are inserted.
    *
-   * When a segmentation style of "resetCadence" is selected and a segment is truncated due to an avail, we will reset the segmentation cadence. This means the subsequent segment will have a duration of $segmentationTime seconds.
+   * When a segmentation style of "resetCadence" is selected and a segment is truncated due to an avail, we will reset the segmentation
+   * cadence. This means the subsequent segment will have a duration of $segmentationTime seconds.
    *
-   * When a segmentation style of "maintainCadence" is selected and a segment is truncated due to an avail, we will not reset the segmentation cadence. This means the subsequent segment will likely be truncated as well. However, all segments after that will have a duration of $segmentationTime seconds. Note that EBP lookahead is a slight exception to this rule.
+   * When a segmentation style of "maintainCadence" is selected and a segment is truncated due to an avail, we will not reset the
+   * segmentation cadence. This means the subsequent segment will likely be truncated as well. However, all segments after that will have a
+   * duration of $segmentationTime seconds. Note that EBP lookahead is a slight exception to this rule.
    * @public
    */
   SegmentationStyle?: M2tsSegmentationStyle | undefined;
@@ -5903,7 +6143,8 @@ export interface M2tsSettings {
   TimedMetadataBehavior?: M2tsTimedMetadataBehavior | undefined;
 
   /**
-   * Packet Identifier (PID) of the timed metadata stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) of the timed metadata stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid
+   * values are 32 (or 0x20)..8182 (or 0x1ff6).
    * @public
    */
   TimedMetadataPid?: string | undefined;
@@ -5915,13 +6156,17 @@ export interface M2tsSettings {
   TransportStreamId?: number | undefined;
 
   /**
-   * Packet Identifier (PID) of the elementary video stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) of the elementary video stream in the transport stream. Can be entered as a decimal or hexadecimal
+   * value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
    * @public
    */
   VideoPid?: string | undefined;
 
   /**
-   * Defines the amount SCTE-35 preroll will be increased (in milliseconds) on the output. Preroll is the amount of time between the presence of a SCTE-35 indication in a transport stream and the PTS of the video frame it references. Zero means don't add pullup (it doesn't mean set the preroll to zero). Negative pullup is not supported, which means that you can't make the preroll shorter. Be aware that latency in the output will increase by the pullup amount.
+   * Defines the amount SCTE-35 preroll will be increased (in milliseconds) on the output. Preroll is the amount of time between the
+   * presence of a SCTE-35 indication in a transport stream and the PTS of the video frame it references. Zero means don't add pullup (it
+   * doesn't mean set the preroll to zero). Negative pullup is not supported, which means that you can't make the preroll shorter. Be aware
+   * that latency in the output will increase by the pullup amount.
    * @public
    */
   Scte35PrerollPullupMilliseconds?: number | undefined;
@@ -6011,9 +6256,11 @@ export interface AudioOnlyHlsSettings {
   AudioGroupId?: string | undefined;
 
   /**
-   * Optional. Specifies the .jpg or .png image to use as the cover art for an audio-only output. We recommend a low bit-size file because the image increases the output audio bandwidth.
+   * Optional. Specifies the .jpg or .png image to use as the cover art for an audio-only output. We recommend a low bit-size file because
+   * the image increases the output audio bandwidth.
    *
-   * The image is attached to the audio as an ID3 tag, frame type APIC, picture type 0x10, as per the "ID3 tag version 2.4.0 - Native Frames" standard.
+   * The image is attached to the audio as an ID3 tag, frame type APIC, picture type 0x10, as per the "ID3 tag version 2.4.0 - Native
+   * Frames" standard.
    * @public
    */
   AudioOnlyImage?: InputLocation | undefined;
@@ -6022,16 +6269,20 @@ export interface AudioOnlyHlsSettings {
    * Four types of audio-only tracks are supported:
    *
    * Audio-Only Variant Stream
-   * The client can play back this audio-only stream instead of video in low-bandwidth scenarios. Represented as an EXT-X-STREAM-INF in the HLS manifest.
+   * The client can play back this audio-only stream instead of video in low-bandwidth scenarios. Represented as an EXT-X-STREAM-INF in the
+   * HLS manifest.
    *
    * Alternate Audio, Auto Select, Default
-   * Alternate rendition that the client should try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=YES, AUTOSELECT=YES
+   * Alternate rendition that the client should try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with
+   * DEFAULT=YES, AUTOSELECT=YES
    *
    * Alternate Audio, Auto Select, Not Default
-   * Alternate rendition that the client may try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=YES
+   * Alternate rendition that the client may try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO,
+   * AUTOSELECT=YES
    *
    * Alternate Audio, not Auto Select
-   * Alternate rendition that the client will not try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=NO
+   * Alternate rendition that the client will not try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with
+   * DEFAULT=NO, AUTOSELECT=NO
    * @public
    */
   AudioTrackType?: AudioOnlyHlsTrackType | undefined;
@@ -6049,19 +6300,22 @@ export interface AudioOnlyHlsSettings {
  */
 export interface Fmp4HlsSettings {
   /**
-   * List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video, separate by ','.
+   * List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video,
+   * separate by ','.
    * @public
    */
   AudioRenditionSets?: string | undefined;
 
   /**
-   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be
+   * inserted in the output.
    * @public
    */
   NielsenId3Behavior?: Fmp4NielsenId3Behavior | undefined;
 
   /**
-   * Set to PASSTHROUGH to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group or individual outputs, or you add an ID3 action to the channel schedule.
+   * Set to PASSTHROUGH to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group or
+   * individual outputs, or you add an ID3 action to the channel schedule.
    * @public
    */
   TimedMetadataBehavior?: Fmp4TimedMetadataBehavior | undefined;
@@ -6085,7 +6339,8 @@ export interface M3u8Settings {
   AudioFramesPerPes?: number | undefined;
 
   /**
-   * Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.
+   * Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in
+   * ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.
    * @public
    */
   AudioPids?: string | undefined;
@@ -6097,19 +6352,22 @@ export interface M3u8Settings {
   EcmPid?: string | undefined;
 
   /**
-   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be
+   * inserted in the output.
    * @public
    */
   NielsenId3Behavior?: M3u8NielsenId3Behavior | undefined;
 
   /**
-   * The number of milliseconds between instances of this table in the output transport stream. A value of \"0\" writes out the PMT once per segment file.
+   * The number of milliseconds between instances of this table in the output transport stream. A value of \"0\" writes out the PMT once per
+   * segment file.
    * @public
    */
   PatInterval?: number | undefined;
 
   /**
-   * When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+   * When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This
+   * parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
    * @public
    */
   PcrControl?: M3u8PcrControl | undefined;
@@ -6121,13 +6379,15 @@ export interface M3u8Settings {
   PcrPeriod?: number | undefined;
 
   /**
-   * Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign the same value as the Video PID. Can be entered as a decimal or hexadecimal value.
+   * Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign
+   * the same value as the Video PID. Can be entered as a decimal or hexadecimal value.
    * @public
    */
   PcrPid?: string | undefined;
 
   /**
-   * The number of milliseconds between instances of this table in the output transport stream. A value of \"0\" writes out the PMT once per segment file.
+   * The number of milliseconds between instances of this table in the output transport stream. A value of \"0\" writes out the PMT once per
+   * segment file.
    * @public
    */
   PmtInterval?: number | undefined;
@@ -6157,13 +6417,15 @@ export interface M3u8Settings {
   Scte35Pid?: string | undefined;
 
   /**
-   * Set to PASSTHROUGH to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group or individual outputs, or you add an ID3 action to the channel schedule.
+   * Set to PASSTHROUGH to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group or
+   * individual outputs, or you add an ID3 action to the channel schedule.
    * @public
    */
   TimedMetadataBehavior?: M3u8TimedMetadataBehavior | undefined;
 
   /**
-   * Packet Identifier (PID) of the timed metadata stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) of the timed metadata stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid
+   * values are 32 (or 0x20)..8182 (or 0x1ff6).
    * @public
    */
   TimedMetadataPid?: string | undefined;
@@ -6187,7 +6449,9 @@ export interface M3u8Settings {
   KlvBehavior?: M3u8KlvBehavior | undefined;
 
   /**
-   * Packet Identifier (PID) for input source KLV data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+   * Packet Identifier (PID) for input source KLV data to this output. Multiple values are accepted, and can be entered in ranges and/or by
+   * comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or
+   * 0x1ff6).
    * @public
    */
   KlvDataPids?: string | undefined;
@@ -6199,7 +6463,8 @@ export interface M3u8Settings {
  */
 export interface StandardHlsSettings {
   /**
-   * List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video, separate by ','.
+   * List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video,
+   * separate by ','.
    * @public
    */
   AudioRenditionSets?: string | undefined;
@@ -6332,33 +6597,47 @@ export interface MediaConnectRouterOutputSettings {
  */
 export interface MediaPackageV2DestinationSettings {
   /**
-   * Applies only to an output that contains audio. If you want to put several audio encodes into one audio rendition group, decide on a name (ID) for the group. Then in every audio output that you want to belong to that group, enter that ID in this field. Note that this information is part of the HLS specification (not the CMAF specification), but if you include it then MediaPackage will include it in the manifest it creates for the video player.
+   * Applies only to an output that contains audio. If you want to put several audio encodes into one audio rendition group, decide on a
+   * name (ID) for the group. Then in every audio output that you want to belong to that group, enter that ID in this field. Note that this
+   * information is part of the HLS specification (not the CMAF specification), but if you include it then MediaPackage will include it in
+   * the manifest it creates for the video player.
    * @public
    */
   AudioGroupId?: string | undefined;
 
   /**
-   * Applies only to an output that contains video, and only if you want to associate one or more audio groups to this video. In this field you assign the groups that you create (in the Group ID fields in the various audio outputs). Enter one group ID, or enter a comma-separated list of group IDs. Note that this information is part of the HLS specification (not the CMAF specification), but if you include it then MediaPackage will include it in the manifest it creates for the video player.
+   * Applies only to an output that contains video, and only if you want to associate one or more audio groups to this video. In this field
+   * you assign the groups that you create (in the Group ID fields in the various audio outputs). Enter one group ID, or enter a
+   * comma-separated list of group IDs. Note that this information is part of the HLS specification (not the CMAF specification), but if you
+   * include it then MediaPackage will include it in the manifest it creates for the video player.
    * @public
    */
   AudioRenditionSets?: string | undefined;
 
   /**
-   * Specifies whether MediaPackage should set this output as the auto-select rendition in the HLS manifest. YES means this must be the auto-select. NO means this should never be the auto-select. OMIT means MediaPackage decides what to set on this rendition.
-   * When you consider all the renditions, follow these guidelines. You can set zero or one renditions to YES. You can set zero or more renditions to NO, but you can't set all renditions to NO. You can set zero, some, or all to OMIT.
+   * Specifies whether MediaPackage should set this output as the auto-select rendition in the HLS manifest. YES means this must be the
+   * auto-select. NO means this should never be the auto-select. OMIT means MediaPackage decides what to set on this rendition.
+   * When you consider all the renditions, follow these guidelines. You can set zero or one renditions to YES. You can set zero or more
+   * renditions to NO, but you can't set all renditions to NO. You can set zero, some, or all to OMIT.
    * @public
    */
   HlsAutoSelect?: HlsAutoSelect | undefined;
 
   /**
-   * Specifies whether MediaPackage should set this output as the default rendition in the HLS manifest. YES means this must be the default. NO means this should never be the default. OMIT means MediaPackage decides what to set on this rendition.
-   * When you consider all the renditions, follow these guidelines. You can set zero or one renditions to YES. You can set zero or more renditions to NO, but you can't set all renditions to NO. You can set zero, some, or all to OMIT.
+   * Specifies whether MediaPackage should set this output as the default rendition in the HLS manifest. YES means this must be the default.
+   * NO means this should never be the default. OMIT means MediaPackage decides what to set on this rendition.
+   * When you consider all the renditions, follow these guidelines. You can set zero or one renditions to YES. You can set zero or more
+   * renditions to NO, but you can't set all renditions to NO. You can set zero, some, or all to OMIT.
    * @public
    */
   HlsDefault?: HlsDefault | undefined;
 
   /**
-   * List of usage tags declaring how this MediaPackage V2 output is used. Currently these are all multiview-related (multiviewPrimaryView, multiviewSecondaryView, multiviewEqualSizeView) and enable multiview validations and augmentations to help ensure proper multiview configuration and compatibility with MediaPackage. Leave empty (the default) if this output has no multiview role. If any video-carrying MediaPackage V2 output in an output group specifies a multiview value, every video-carrying MediaPackage V2 output in the group must also specify a multiview value; place standalone video outputs in a separate output group.
+   * List of usage tags declaring how this MediaPackage V2 output is used. Currently these are all multiview-related (multiviewPrimaryView,
+   * multiviewSecondaryView, multiviewEqualSizeView) and enable multiview validations and augmentations to help ensure proper multiview
+   * configuration and compatibility with MediaPackage. Leave empty (the default) if this output has no multiview role. If any
+   * video-carrying MediaPackage V2 output in an output group specifies a multiview value, every video-carrying MediaPackage V2 output in
+   * the group must also specify a multiview value; place standalone video outputs in a separate output group.
    * @public
    */
   OutputUsage?: OutputUsage[] | undefined;
@@ -6401,7 +6680,9 @@ export interface MsSmoothOutputSettings {
  */
 export interface MultiplexM2tsSettings {
   /**
-   * When set to drop, output audio streams will be removed from the program if the selected input audio stream is removed from the input. This allows the output audio configuration to dynamically change based on input configuration. If this is set to encodeSilence, all output audio streams will output encoded silence when not connected to an active input stream.
+   * When set to drop, output audio streams will be removed from the program if the selected input audio stream is removed from the input.
+   * This allows the output audio configuration to dynamically change based on input configuration. If this is set to encodeSilence, all
+   * output audio streams will output encoded silence when not connected to an active input stream.
    * @public
    */
   AbsentInputAudioBehavior?: M2tsAbsentInputAudioBehavior | undefined;
@@ -6455,13 +6736,15 @@ export interface MultiplexM2tsSettings {
   Klv?: M2tsKlv | undefined;
 
   /**
-   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be
+   * inserted in the output.
    * @public
    */
   NielsenId3Behavior?: M2tsNielsenId3Behavior | undefined;
 
   /**
-   * When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+   * When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This
+   * parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
    * @public
    */
   PcrControl?: M2tsPcrControl | undefined;
@@ -6473,13 +6756,21 @@ export interface MultiplexM2tsSettings {
   PcrPeriod?: number | undefined;
 
   /**
-   * SCTE-35 control. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35 cue point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate the cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't already going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option "passthrough" indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on that frame, and MediaLive itself will introduce a new segment boundary there.
+   * SCTE-35 control. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35 cue
+   * point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate the
+   * cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't already
+   * going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option "passthrough"
+   * indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on that frame, and MediaLive
+   * itself will introduce a new segment boundary there.
    * @public
    */
   Scte35Control?: M2tsScte35Control | undefined;
 
   /**
-   * Defines the amount SCTE-35 preroll will be increased (in milliseconds) on the output. Preroll is the amount of time between the presence of a SCTE-35 indication in a transport stream and the PTS of the video frame it references. Zero means don't add pullup (it doesn't mean set the preroll to zero). Negative pullup is not supported, which means that you can't make the preroll shorter. Be aware that latency in the output will increase by the pullup amount.
+   * Defines the amount SCTE-35 preroll will be increased (in milliseconds) on the output. Preroll is the amount of time between the
+   * presence of a SCTE-35 indication in a transport stream and the PTS of the video frame it references. Zero means don't add pullup (it
+   * doesn't mean set the preroll to zero). Negative pullup is not supported, which means that you can't make the preroll shorter. Be aware
+   * that latency in the output will increase by the pullup amount.
    * @public
    */
   Scte35PrerollPullupMilliseconds?: number | undefined;
@@ -6521,7 +6812,8 @@ export interface MultiplexOutputSettings {
  */
 export interface RtmpOutputSettings {
   /**
-   * If set to verifyAuthenticity, verify the tls certificate chain to a trusted Certificate Authority (CA).  This will cause rtmps outputs with self-signed certificates to fail.
+   * If set to verifyAuthenticity, verify the tls certificate chain to a trusted Certificate Authority (CA).  This will cause rtmps outputs
+   * with self-signed certificates to fail.
    * @public
    */
   CertificateMode?: RtmpOutputCertificateMode | undefined;
@@ -6533,7 +6825,8 @@ export interface RtmpOutputSettings {
   ConnectionRetryInterval?: number | undefined;
 
   /**
-   * The RTMP endpoint excluding the stream name (eg. rtmp://host/appname). For connection to Akamai, a username and password must be supplied. URI fields accept format identifiers.
+   * The RTMP endpoint excluding the stream name (eg. rtmp://host/appname). For connection to Akamai, a username and password must be
+   * supplied. URI fields accept format identifiers.
    * @public
    */
   Destination: OutputLocationRef | undefined;
@@ -6563,7 +6856,9 @@ export interface UdpContainerSettings {
  */
 export interface SrtOutputSettings {
   /**
-   * SRT output buffering in milliseconds. A higher value increases latency through the encoder. But the benefits are that it helps to maintain a constant, low-jitter SRT output, and it accommodates clock recovery, input switching, input disruptions, picture reordering, and so on. Range: 0-10000 milliseconds.
+   * SRT output buffering in milliseconds. A higher value increases latency through the encoder. But the benefits are that it helps to
+   * maintain a constant, low-jitter SRT output, and it accommodates clock recovery, input switching, input disruptions, picture reordering,
+   * and so on. Range: 0-10000 milliseconds.
    * @public
    */
   BufferMsec?: number | undefined;
@@ -6581,13 +6876,17 @@ export interface SrtOutputSettings {
   Destination: OutputLocationRef | undefined;
 
   /**
-   * The encryption level for the content. Valid values are AES128, AES192, AES256. You and the downstream system should plan how to set this field because the values must not conflict with each other.
+   * The encryption level for the content. Valid values are AES128, AES192, AES256. You and the downstream system should plan how to set
+   * this field because the values must not conflict with each other.
    * @public
    */
   EncryptionType?: SrtEncryptionType | undefined;
 
   /**
-   * The latency value, in milliseconds, that is proposed during the SRT connection handshake. SRT will choose the maximum of the values proposed by the sender and receiver. On the sender side, latency is the amount of time a packet is held to give it a chance to be delivered successfully. On the receiver side, latency is the amount of time the packet is held before delivering to the application, aiding in packet recovery and matching as closely as possible the packet timing of the sender. Range: 40-16000 milliseconds.
+   * The latency value, in milliseconds, that is proposed during the SRT connection handshake. SRT will choose the maximum of the values
+   * proposed by the sender and receiver. On the sender side, latency is the amount of time a packet is held to give it a chance to be
+   * delivered successfully. On the receiver side, latency is the amount of time the packet is held before delivering to the application,
+   * aiding in packet recovery and matching as closely as possible the packet timing of the sender. Range: 40-16000 milliseconds.
    * @public
    */
   Latency?: number | undefined;
@@ -6599,7 +6898,8 @@ export interface SrtOutputSettings {
  */
 export interface FecOutputSettings {
   /**
-   * Parameter D from SMPTE 2022-1. The height of the FEC protection matrix.  The number of transport stream packets per column error correction packet. Must be between 4 and 20, inclusive.
+   * Parameter D from SMPTE 2022-1. The height of the FEC protection matrix.  The number of transport stream packets per column error
+   * correction packet. Must be between 4 and 20, inclusive.
    * @public
    */
   ColumnDepth?: number | undefined;
@@ -6611,7 +6911,10 @@ export interface FecOutputSettings {
   IncludeFec?: FecOutputIncludeFec | undefined;
 
   /**
-   * Parameter L from SMPTE 2022-1. The width of the FEC protection matrix.  Must be between 1 and 20, inclusive. If only Column FEC is used, then larger values increase robustness.  If Row FEC is used, then this is the number of transport stream packets per row error correction packet, and the value must be between 4 and 20, inclusive, if includeFec is columnAndRow. If includeFec is column, this value must be 1 to 20, inclusive.
+   * Parameter L from SMPTE 2022-1. The width of the FEC protection matrix.  Must be between 1 and 20, inclusive. If only Column FEC is
+   * used, then larger values increase robustness.  If Row FEC is used, then this is the number of transport stream packets per row error
+   * correction packet, and the value must be between 4 and 20, inclusive, if includeFec is columnAndRow. If includeFec is column, this
+   * value must be 1 to 20, inclusive.
    * @public
    */
   RowLength?: number | undefined;
@@ -6623,7 +6926,9 @@ export interface FecOutputSettings {
  */
 export interface UdpOutputSettings {
   /**
-   * UDP output buffering in milliseconds. Larger values increase latency through the transcoder but simultaneously assist the transcoder in maintaining a constant, low-jitter UDP/RTP output while accommodating clock recovery, input switching, input disruptions, picture reordering, etc.
+   * UDP output buffering in milliseconds. Larger values increase latency through the transcoder but simultaneously assist the transcoder in
+   * maintaining a constant, low-jitter UDP/RTP output while accommodating clock recovery, input switching, input disruptions, picture
+   * reordering, etc.
    * @public
    */
   BufferMsec?: number | undefined;
@@ -6635,7 +6940,8 @@ export interface UdpOutputSettings {
   ContainerSettings: UdpContainerSettings | undefined;
 
   /**
-   * Destination address and port number for RTP or UDP packets. Can be unicast or multicast RTP or UDP (eg. rtp://239.10.10.10:5001 or udp://10.100.100.100:5002).
+   * Destination address and port number for RTP or UDP packets. Can be unicast or multicast RTP or UDP (eg. rtp://239.10.10.10:5001 or
+   * udp://10.100.100.100:5002).
    * @public
    */
   Destination: OutputLocationRef | undefined;
@@ -6804,7 +7110,8 @@ export interface ArchiveGroupSettings {
 }
 
 /**
- * Choose this profile when watermark robustness and detectability are your top priority. Provides direct control over embedding strength (PSNR) and frequency.
+ * Choose this profile when watermark robustness and detectability are your top priority. Provides direct control over embedding strength
+ * (PSNR) and frequency.
  * @public
  */
 export interface AbWatermarkingCustomProfile {
@@ -6835,9 +7142,12 @@ export interface AbWatermarkingCustomProfile {
   /**
    * The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds.
    * 'none' - Periodic watermarking is disabled
-   * 'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked
-   * 'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period.
-   * 'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period.
+   * 'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees
+   * that each Nth frame is watermarked
+   * 'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame
+   * will be watermarked during the specified period.
+   * 'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least
+   * one frame will be watermarked during the specified period.
    * @public
    */
   FrequencyMode?: AbWatermarkingFrequencyMode | undefined;
@@ -6853,7 +7163,8 @@ export interface AbWatermarkingCustomProfile {
 }
 
 /**
- * Choose this profile when preserving video fidelity is your top priority. Offers content-aware watermark placement with fine-grained control over visibility.
+ * Choose this profile when preserving video fidelity is your top priority. Offers content-aware watermark placement with fine-grained
+ * control over visibility.
  * @public
  */
 export interface AbWatermarkingVmaskProfile {
@@ -6871,9 +7182,12 @@ export interface AbWatermarkingVmaskProfile {
   /**
    * The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds.
    * 'none' - Periodic watermarking is disabled
-   * 'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked
-   * 'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period.
-   * 'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period.
+   * 'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees
+   * that each Nth frame is watermarked
+   * 'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame
+   * will be watermarked during the specified period.
+   * 'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least
+   * one frame will be watermarked during the specified period.
    * @public
    */
   FrequencyMode?: AbWatermarkingFrequencyMode | undefined;
@@ -7013,19 +7327,27 @@ export interface CmafIngestGroupSettings {
   Destination: OutputLocationRef | undefined;
 
   /**
-   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be
+   * inserted in the output.
    * @public
    */
   NielsenId3Behavior?: CmafNielsenId3Behavior | undefined;
 
   /**
-   * SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35 cue point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate the cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't already going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option "scte35WithoutSegmentation" indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on that frame so that a downstream re-packager might split the segment there, but MediaLive itself will not introduce a new segment boundary there.
+   * SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35
+   * cue point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate
+   * the cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't
+   * already going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option
+   * "scte35WithoutSegmentation" indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on
+   * that frame so that a downstream re-packager might split the segment there, but MediaLive itself will not introduce a new segment
+   * boundary there.
    * @public
    */
   Scte35Type?: Scte35Type | undefined;
 
   /**
-   * The nominal duration of segments. The units are specified in SegmentLengthUnits. The segments will end on the next keyframe after the specified duration, so the actual segment length might be longer, and it might be a fraction of the units.
+   * The nominal duration of segments. The units are specified in SegmentLengthUnits. The segments will end on the next keyframe after the
+   * specified duration, so the actual segment length might be longer, and it might be a fraction of the units.
    * @public
    */
   SegmentLength?: number | undefined;
@@ -7049,31 +7371,40 @@ export interface CmafIngestGroupSettings {
   KlvBehavior?: CmafKLVBehavior | undefined;
 
   /**
-   * Change the modifier that MediaLive automatically adds to the Streams() name that identifies a KLV track. The default is "klv", which means the default name will be Streams(klv.cmfm). Any string you enter here will replace the "klv" string.\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+   * Change the modifier that MediaLive automatically adds to the Streams() name that identifies a KLV track. The default is "klv", which
+   * means the default name will be Streams(klv.cmfm). Any string you enter here will replace the "klv" string.\nThe modifier can only
+   * contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
    * @public
    */
   KlvNameModifier?: string | undefined;
 
   /**
-   * Change the modifier that MediaLive automatically adds to the Streams() name that identifies a Nielsen ID3 track. The default is "nid3", which means the default name will be Streams(nid3.cmfm). Any string you enter here will replace the "nid3" string.\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+   * Change the modifier that MediaLive automatically adds to the Streams() name that identifies a Nielsen ID3 track. The default is "nid3",
+   * which means the default name will be Streams(nid3.cmfm). Any string you enter here will replace the "nid3" string.\nThe modifier can
+   * only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
    * @public
    */
   NielsenId3NameModifier?: string | undefined;
 
   /**
-   * Change the modifier that MediaLive automatically adds to the Streams() name for a SCTE 35 track. The default is "scte", which means the default name will be Streams(scte.cmfm). Any string you enter here will replace the "scte" string.\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+   * Change the modifier that MediaLive automatically adds to the Streams() name for a SCTE 35 track. The default is "scte", which means the
+   * default name will be Streams(scte.cmfm). Any string you enter here will replace the "scte" string.\nThe modifier can only contain:
+   * numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
    * @public
    */
   Scte35NameModifier?: string | undefined;
 
   /**
-   * Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an ID3 action to the channel schedule.
+   * Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an
+   * ID3 action to the channel schedule.
    * @public
    */
   Id3Behavior?: CmafId3Behavior | undefined;
 
   /**
-   * Change the modifier that MediaLive automatically adds to the Streams() name that identifies an ID3 track. The default is "id3", which means the default name will be Streams(id3.cmfm). Any string you enter here will replace the "id3" string.\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+   * Change the modifier that MediaLive automatically adds to the Streams() name that identifies an ID3 track. The default is "id3", which
+   * means the default name will be Streams(id3.cmfm). Any string you enter here will replace the "id3" string.\nThe modifier can only
+   * contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
    * @public
    */
   Id3NameModifier?: string | undefined;
@@ -7145,7 +7476,11 @@ export interface FrameCaptureCdnSettings {
  */
 export interface FrameCaptureGroupSettings {
   /**
-   * The destination for the frame capture files. Either the URI for an Amazon S3 bucket and object, plus a file name prefix (for example, s3ssl://sportsDelivery/highlights/20180820/curling-) or the URI for a MediaStore container, plus a file name prefix (for example, mediastoressl://sportsDelivery/20180820/curling-). The final file names consist of the prefix from the destination field (for example, "curling-") + name modifier + the counter (5 digits, starting from 00001) + extension (which is always .jpg).  For example, curling-low.00001.jpg
+   * The destination for the frame capture files. Either the URI for an Amazon S3 bucket and object, plus a file name prefix (for example,
+   * s3ssl://sportsDelivery/highlights/20180820/curling-) or the URI for a MediaStore container, plus a file name prefix (for example,
+   * mediastoressl://sportsDelivery/20180820/curling-). The final file names consist of the prefix from the destination field (for example,
+   * "curling-") + name modifier + the counter (5 digits, starting from 00001) + extension (which is always .jpg).  For example,
+   * curling-low.00001.jpg
    * @public
    */
   Destination: OutputLocationRef | undefined;
@@ -7181,7 +7516,8 @@ export interface HlsAkamaiSettings {
   HttpTransferMode?: HlsAkamaiHttpTransferMode | undefined;
 
   /**
-   * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+   * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI
+   * begins with "s3" or "mediastore". For other URIs, the value is always 3.
    * @public
    */
   NumRetries?: number | undefined;
@@ -7223,7 +7559,8 @@ export interface HlsBasicPutSettings {
   FilecacheDuration?: number | undefined;
 
   /**
-   * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+   * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI
+   * begins with "s3" or "mediastore". For other URIs, the value is always 3.
    * @public
    */
   NumRetries?: number | undefined;
@@ -7259,7 +7596,8 @@ export interface HlsMediaStoreSettings {
   MediaStoreStorageClass?: HlsMediaStoreStorageClass | undefined;
 
   /**
-   * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+   * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI
+   * begins with "s3" or "mediastore". For other URIs, the value is always 3.
    * @public
    */
   NumRetries?: number | undefined;
@@ -7307,7 +7645,8 @@ export interface HlsWebdavSettings {
   HttpTransferMode?: HlsWebdavHttpTransferMode | undefined;
 
   /**
-   * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+   * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI
+   * begins with "s3" or "mediastore". For other URIs, the value is always 3.
    * @public
    */
   NumRetries?: number | undefined;
@@ -7397,7 +7736,8 @@ export interface HlsGroupSettings {
   AdMarkers?: HlsAdMarkers[] | undefined;
 
   /**
-   * A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a different URL than the main .m3u8 file.
+   * A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a
+   * different URL than the main .m3u8 file.
    * @public
    */
   BaseUrlContent?: string | undefined;
@@ -7405,13 +7745,15 @@ export interface HlsGroupSettings {
   /**
    * Optional. One value per output group.
    *
-   * This field is required only if you are completing Base URL content A, and the downstream system has notified you that the media files for pipeline 1 of all outputs are in a location different from the media files for pipeline 0.
+   * This field is required only if you are completing Base URL content A, and the downstream system has notified you that the media files
+   * for pipeline 1 of all outputs are in a location different from the media files for pipeline 0.
    * @public
    */
   BaseUrlContent1?: string | undefined;
 
   /**
-   * A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a different URL than the main .m3u8 file.
+   * A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a
+   * different URL than the main .m3u8 file.
    * @public
    */
   BaseUrlManifest?: string | undefined;
@@ -7419,7 +7761,8 @@ export interface HlsGroupSettings {
   /**
    * Optional. One value per output group.
    *
-   * Complete this field only if you are completing Base URL manifest A, and the downstream system has notified you that the child manifest files for pipeline 1 of all outputs are in a location different from the child manifest files for pipeline 0.
+   * Complete this field only if you are completing Base URL manifest A, and the downstream system has notified you that the child manifest
+   * files for pipeline 1 of all outputs are in a location different from the child manifest files for pipeline 0.
    * @public
    */
   BaseUrlManifest1?: string | undefined;
@@ -7432,7 +7775,10 @@ export interface HlsGroupSettings {
 
   /**
    * Applies only to 608 Embedded output captions.
-   * insert: Include CLOSED-CAPTIONS lines in the manifest. Specify at least one language in the CC1 Language Code field. One CLOSED-CAPTION line is added for each Language Code you specify. Make sure to specify the languages in the order in which they appear in the original source (if the source is embedded format) or the order of the caption selectors (if the source is other than embedded). Otherwise, languages in the manifest will not match up properly with the output captions.
+   * insert: Include CLOSED-CAPTIONS lines in the manifest. Specify at least one language in the CC1 Language Code field. One CLOSED-CAPTION
+   * line is added for each Language Code you specify. Make sure to specify the languages in the order in which they appear in the original
+   * source (if the source is embedded format) or the order of the caption selectors (if the source is other than embedded). Otherwise,
+   * languages in the manifest will not match up properly with the output captions.
    * none: Include CLOSED-CAPTIONS=NONE line in the manifest.
    * omit: Omit any CLOSED-CAPTIONS line from the manifest.
    * @public
@@ -7440,7 +7786,8 @@ export interface HlsGroupSettings {
   CaptionLanguageSetting?: HlsCaptionLanguageSetting | undefined;
 
   /**
-   * When set to "disabled", sets the #EXT-X-ALLOW-CACHE:no tag in the manifest, which prevents clients from saving media segments for later replay.
+   * When set to "disabled", sets the #EXT-X-ALLOW-CACHE:no tag in the manifest, which prevents clients from saving media segments for later
+   * replay.
    * @public
    */
   ClientCache?: HlsClientCache | undefined;
@@ -7452,7 +7799,8 @@ export interface HlsGroupSettings {
   CodecSpecification?: HlsCodecSpecification | undefined;
 
   /**
-   * For use with encryptionType. This is a 128-bit, 16-byte hex value represented by a 32-character text string. If ivSource is set to "explicit" then this parameter is required and is used as the IV for encryption.
+   * For use with encryptionType. This is a 128-bit, 16-byte hex value represented by a 32-character text string. If ivSource is set to
+   * "explicit" then this parameter is required and is used as the IV for encryption.
    * @public
    */
   ConstantIv?: string | undefined;
@@ -7471,8 +7819,10 @@ export interface HlsGroupSettings {
 
   /**
    * Specifies whether to insert EXT-X-DISCONTINUITY tags in the HLS child manifests for this output group.
-   * Typically, choose Insert because these tags are required in the manifest (according to the HLS specification) and serve an important purpose.
-   * Choose Never Insert only if the downstream system is doing real-time failover (without using the MediaLive automatic failover feature) and only if that downstream system has advised you to exclude the tags.
+   * Typically, choose Insert because these tags are required in the manifest (according to the HLS specification) and serve an important
+   * purpose.
+   * Choose Never Insert only if the downstream system is doing real-time failover (without using the MediaLive automatic failover feature)
+   * and only if that downstream system has advised you to exclude the tags.
    * @public
    */
   DiscontinuityTags?: HlsDiscontinuityTags | undefined;
@@ -7496,15 +7846,19 @@ export interface HlsGroupSettings {
   HlsId3SegmentTagging?: HlsId3SegmentTaggingState | undefined;
 
   /**
-   * DISABLED: Do not create an I-frame-only manifest, but do create the master and media manifests (according to the Output Selection field).
+   * DISABLED: Do not create an I-frame-only manifest, but do create the master and media manifests (according to the Output Selection
+   * field).
    *
-   * STANDARD: Create an I-frame-only manifest for each output that contains video, as well as the other manifests (according to the Output Selection field). The I-frame manifest contains a #EXT-X-I-FRAMES-ONLY tag to indicate it is I-frame only, and one or more #EXT-X-BYTERANGE entries identifying the I-frame position. For example, #EXT-X-BYTERANGE:160364@1461888"
+   * STANDARD: Create an I-frame-only manifest for each output that contains video, as well as the other manifests (according to the Output
+   * Selection field). The I-frame manifest contains a #EXT-X-I-FRAMES-ONLY tag to indicate it is I-frame only, and one or more
+   * #EXT-X-BYTERANGE entries identifying the I-frame position. For example, #EXT-X-BYTERANGE:160364@1461888"
    * @public
    */
   IFrameOnlyPlaylists?: IFrameOnlyPlaylistType | undefined;
 
   /**
-   * Specifies whether to include the final (incomplete) segment in the media output when the pipeline stops producing output because of a channel stop, a channel pause or a loss of input to the pipeline.
+   * Specifies whether to include the final (incomplete) segment in the media output when the pipeline stops producing output because of a
+   * channel stop, a channel pause or a loss of input to the pipeline.
    * Auto means that MediaLive decides whether to include the final segment, depending on the channel class and the types of output groups.
    * Suppress means to never include the incomplete segment. We recommend you choose Auto and let MediaLive control the behavior.
    * @public
@@ -7514,7 +7868,8 @@ export interface HlsGroupSettings {
   /**
    * Applies only if Mode field is LIVE.
    *
-   * Specifies the maximum number of segments in the media manifest file. After this maximum, older segments are removed from the media manifest. This number must be smaller than the number in the Keep Segments field.
+   * Specifies the maximum number of segments in the media manifest file. After this maximum, older segments are removed from the media
+   * manifest. This number must be smaller than the number in the Keep Segments field.
    * @public
    */
   IndexNSegments?: number | undefined;
@@ -7526,13 +7881,16 @@ export interface HlsGroupSettings {
   InputLossAction?: InputLossActionForHlsOut | undefined;
 
   /**
-   * For use with encryptionType. The IV (Initialization Vector) is a 128-bit number used in conjunction with the key for encrypting blocks. If set to "include", IV is listed in the manifest, otherwise the IV is not in the manifest.
+   * For use with encryptionType. The IV (Initialization Vector) is a 128-bit number used in conjunction with the key for encrypting blocks.
+   * If set to "include", IV is listed in the manifest, otherwise the IV is not in the manifest.
    * @public
    */
   IvInManifest?: HlsIvInManifest | undefined;
 
   /**
-   * For use with encryptionType. The IV (Initialization Vector) is a 128-bit number used in conjunction with the key for encrypting blocks. If this setting is "followsSegmentNumber", it will cause the IV to change every segment (to match the segment number). If this is set to "explicit", you must enter a constantIv value.
+   * For use with encryptionType. The IV (Initialization Vector) is a 128-bit number used in conjunction with the key for encrypting blocks.
+   * If this setting is "followsSegmentNumber", it will cause the IV to change every segment (to match the segment number). If this is set
+   * to "explicit", you must enter a constantIv value.
    * @public
    */
   IvSource?: HlsIvSource | undefined;
@@ -7540,15 +7898,19 @@ export interface HlsGroupSettings {
   /**
    * Applies only if Mode field is LIVE.
    *
-   * Specifies the number of media segments to retain in the destination directory. This number should be bigger than indexNSegments (Num segments). We recommend (value = (2 x indexNsegments) + 1).
+   * Specifies the number of media segments to retain in the destination directory. This number should be bigger than indexNSegments (Num
+   * segments). We recommend (value = (2 x indexNsegments) + 1).
    *
-   * If this "keep segments" number is too low, the following might happen: the player is still reading a media manifest file that lists this segment, but that segment has been removed from the destination directory (as directed by indexNSegments). This situation would result in a 404 HTTP error on the player.
+   * If this "keep segments" number is too low, the following might happen: the player is still reading a media manifest file that lists
+   * this segment, but that segment has been removed from the destination directory (as directed by indexNSegments). This situation would
+   * result in a 404 HTTP error on the player.
    * @public
    */
   KeepSegments?: number | undefined;
 
   /**
-   * The value specifies how the key is represented in the resource identified by the URI.  If parameter is absent, an implicit value of "identity" is used.  A reverse DNS string can also be given.
+   * The value specifies how the key is represented in the resource identified by the URI.  If parameter is absent, an implicit value of
+   * "identity" is used.  A reverse DNS string can also be given.
    * @public
    */
   KeyFormat?: string | undefined;
@@ -7578,15 +7940,19 @@ export interface HlsGroupSettings {
   ManifestDurationFormat?: HlsManifestDurationFormat | undefined;
 
   /**
-   * Minimum length of MPEG-2 Transport Stream segments in seconds. When set, minimum segment length is enforced by looking ahead and back within the specified range for a nearby avail and extending the segment size if needed.
+   * Minimum length of MPEG-2 Transport Stream segments in seconds. When set, minimum segment length is enforced by looking ahead and back
+   * within the specified range for a nearby avail and extending the segment size if needed.
    * @public
    */
   MinSegmentLength?: number | undefined;
 
   /**
-   * If "vod", all segments are indexed and kept permanently in the destination and manifest. If "live", only the number segments specified in keepSegments and indexNSegments are kept; newer segments replace older segments, which may prevent players from rewinding all the way to the beginning of the event.
+   * If "vod", all segments are indexed and kept permanently in the destination and manifest. If "live", only the number segments specified
+   * in keepSegments and indexNSegments are kept; newer segments replace older segments, which may prevent players from rewinding all the
+   * way to the beginning of the event.
    *
-   * VOD mode uses HLS EXT-X-PLAYLIST-TYPE of EVENT while the channel is running, converting it to a "VOD" type manifest on completion of the stream.
+   * VOD mode uses HLS EXT-X-PLAYLIST-TYPE of EVENT while the channel is running, converting it to a "VOD" type manifest on completion of
+   * the stream.
    * @public
    */
   Mode?: HlsMode | undefined;
@@ -7610,9 +7976,11 @@ export interface HlsGroupSettings {
   /**
    * Specifies the algorithm used to drive the HLS EXT-X-PROGRAM-DATE-TIME clock. Options include:
    *
-   * INITIALIZE_FROM_OUTPUT_TIMECODE: The PDT clock is initialized as a function of the first output timecode, then incremented by the EXTINF duration of each encoded segment.
+   * INITIALIZE_FROM_OUTPUT_TIMECODE: The PDT clock is initialized as a function of the first output timecode, then incremented by the
+   * EXTINF duration of each encoded segment.
    *
-   * SYSTEM_CLOCK: The PDT clock is initialized as a function of the UTC wall clock, then incremented by the EXTINF duration of each encoded segment. If the PDT clock diverges from the wall clock by more than 500ms, it is resynchronized to the wall clock.
+   * SYSTEM_CLOCK: The PDT clock is initialized as a function of the UTC wall clock, then incremented by the EXTINF duration of each encoded
+   * segment. If the PDT clock diverges from the wall clock by more than 500ms, it is resynchronized to the wall clock.
    * @public
    */
   ProgramDateTimeClock?: HlsProgramDateTimeClock | undefined;
@@ -7624,17 +7992,22 @@ export interface HlsGroupSettings {
   ProgramDateTimePeriod?: number | undefined;
 
   /**
-   * ENABLED: The master manifest (.m3u8 file) for each pipeline includes information about both pipelines: first its own media files, then the media files of the other pipeline. This feature allows playout device that support stale manifest detection to switch from one manifest to the other, when the current manifest seems to be stale. There are still two destinations and two master manifests, but both master manifests reference the media files from both pipelines.
+   * ENABLED: The master manifest (.m3u8 file) for each pipeline includes information about both pipelines: first its own media files, then
+   * the media files of the other pipeline. This feature allows playout device that support stale manifest detection to switch from one
+   * manifest to the other, when the current manifest seems to be stale. There are still two destinations and two master manifests, but both
+   * master manifests reference the media files from both pipelines.
    *
    * DISABLED: The master manifest (.m3u8 file) for each pipeline includes information about its own pipeline only.
    *
-   * For an HLS output group with MediaPackage as the destination, the DISABLED behavior is always followed. MediaPackage regenerates the manifests it serves to players so a redundant manifest from MediaLive is irrelevant.
+   * For an HLS output group with MediaPackage as the destination, the DISABLED behavior is always followed. MediaPackage regenerates the
+   * manifests it serves to players so a redundant manifest from MediaLive is irrelevant.
    * @public
    */
   RedundantManifest?: HlsRedundantManifest | undefined;
 
   /**
-   * Length of MPEG-2 Transport Stream segments to create in seconds. Note that segments will end on the next keyframe after this duration, so actual segment length may be longer.
+   * Length of MPEG-2 Transport Stream segments to create in seconds. Note that segments will end on the next keyframe after this duration,
+   * so actual segment length may be longer.
    * @public
    */
   SegmentLength?: number | undefined;
@@ -7646,7 +8019,8 @@ export interface HlsGroupSettings {
   SegmentationMode?: HlsSegmentationMode | undefined;
 
   /**
-   * Number of segments to write to a subdirectory before starting a new one. directoryStructure must be subdirectoryPerStream for this setting to have an effect.
+   * Number of segments to write to a subdirectory before starting a new one. directoryStructure must be subdirectoryPerStream for this
+   * setting to have an effect.
    * @public
    */
   SegmentsPerSubdirectory?: number | undefined;
@@ -7678,7 +8052,10 @@ export interface HlsGroupSettings {
   /**
    * SEGMENTED_FILES: Emit the program as segments - multiple .ts media files.
    *
-   * SINGLE_FILE: Applies only if Mode field is VOD. Emit the program as a single .ts media file. The media manifest includes #EXT-X-BYTERANGE tags to index segments for playback. A typical use for this value is when sending the output to AWS Elemental MediaConvert, which can accept only a single media file. Playback while the channel is running is not guaranteed due to HTTP server caching.
+   * SINGLE_FILE: Applies only if Mode field is VOD. Emit the program as a single .ts media file. The media manifest includes
+   * #EXT-X-BYTERANGE tags to index segments for playback. A typical use for this value is when sending the output to AWS Elemental
+   * MediaConvert, which can accept only a single media file. Playback while the channel is running is not guaranteed due to HTTP server
+   * caching.
    * @public
    */
   TsFileMode?: HlsTsFileMode | undefined;
@@ -7783,7 +8160,8 @@ export interface MediaPackageV2GroupSettings {
   CaptionLanguageMappings?: CaptionLanguageMapping[] | undefined;
 
   /**
-   * Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an ID3 action to the channel schedule.
+   * Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an
+   * ID3 action to the channel schedule.
    * @public
    */
   Id3Behavior?: CmafId3Behavior | undefined;
@@ -7795,19 +8173,27 @@ export interface MediaPackageV2GroupSettings {
   KlvBehavior?: CmafKLVBehavior | undefined;
 
   /**
-   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+   * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be
+   * inserted in the output.
    * @public
    */
   NielsenId3Behavior?: CmafNielsenId3Behavior | undefined;
 
   /**
-   * SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35 cue point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate the cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't already going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option "scte35WithoutSegmentation" indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on that frame so that a downstream re-packager might split the segment there, but MediaLive itself will not introduce a new segment boundary there.
+   * SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35
+   * cue point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate
+   * the cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't
+   * already going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option
+   * "scte35WithoutSegmentation" indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on
+   * that frame so that a downstream re-packager might split the segment there, but MediaLive itself will not introduce a new segment
+   * boundary there.
    * @public
    */
   Scte35Type?: Scte35Type | undefined;
 
   /**
-   * The nominal duration of segments. The units are specified in SegmentLengthUnits. The segments will end on the next keyframe after the specified duration, so the actual segment length might be longer, and it might be a fraction of the units.
+   * The nominal duration of segments. The units are specified in SegmentLengthUnits. The segments will end on the next keyframe after the
+   * specified duration, so the actual segment length might be longer, and it might be a fraction of the units.
    * @public
    */
   SegmentLength?: number | undefined;
@@ -7849,9 +8235,12 @@ export interface MediaPackageV2GroupSettings {
   WatermarkingSettings?: MediaPackageV2WatermarkingSettings | undefined;
 
   /**
-   * Applies only to 608 Embedded output captions. Controls the CLOSED-CAPTIONS signaling that MediaPackage v2 writes into the HLS manifest it delivers.
-   * auto: The default. If captionLanguageMappings is non-empty, the HLS manifest includes a CLOSED-CAPTIONS line for each mapped caption channel. If captionLanguageMappings is empty, the HLS manifest omits any CLOSED-CAPTIONS line.
-   * none: The HLS manifest carries CLOSED-CAPTIONS=NONE on each EXT-X-STREAM-INF tag, which signals to players that the stream has no closed captions, so they stop offering a CC track. The API rejects none combined with a non-empty captionLanguageMappings.
+   * Applies only to 608 Embedded output captions. Controls the CLOSED-CAPTIONS signaling that MediaPackage v2 writes into the HLS manifest
+   * it delivers.
+   * auto: The default. If captionLanguageMappings is non-empty, the HLS manifest includes a CLOSED-CAPTIONS line for each mapped caption
+   * channel. If captionLanguageMappings is empty, the HLS manifest omits any CLOSED-CAPTIONS line.
+   * none: The HLS manifest carries CLOSED-CAPTIONS=NONE on each EXT-X-STREAM-INF tag, which signals to players that the stream has no
+   * closed captions, so they stop offering a CC track. The API rejects none combined with a non-empty captionLanguageMappings.
    * @public
    */
   CaptionLanguageSetting?: MediaPackageV2CaptionLanguageSetting | undefined;
@@ -7869,7 +8258,8 @@ export interface MediaPackageGroupSettings {
   Destination: OutputLocationRef | undefined;
 
   /**
-   * Parameters that apply only if the destination parameter (for the output group) specifies a channelGroup and channelName. Use of these two paramters indicates that the output group is for MediaPackage V2 (CMAF Ingest).
+   * Parameters that apply only if the destination parameter (for the output group) specifies a channelGroup and channelName. Use of these
+   * two paramters indicates that the output group is for MediaPackage V2 (CMAF Ingest).
    * @public
    */
   MediapackageV2GroupSettings?: MediaPackageV2GroupSettings | undefined;
@@ -7887,19 +8277,22 @@ export interface MsSmoothGroupSettings {
   AcquisitionPointId?: string | undefined;
 
   /**
-   * If set to passthrough for an audio-only MS Smooth output, the fragment absolute time will be set to the current timecode. This option does not write timecodes to the audio elementary stream.
+   * If set to passthrough for an audio-only MS Smooth output, the fragment absolute time will be set to the current timecode. This option
+   * does not write timecodes to the audio elementary stream.
    * @public
    */
   AudioOnlyTimecodeControl?: SmoothGroupAudioOnlyTimecodeControl | undefined;
 
   /**
-   * If set to verifyAuthenticity, verify the https certificate chain to a trusted Certificate Authority (CA).  This will cause https outputs to self-signed certificates to fail.
+   * If set to verifyAuthenticity, verify the https certificate chain to a trusted Certificate Authority (CA).  This will cause https
+   * outputs to self-signed certificates to fail.
    * @public
    */
   CertificateMode?: SmoothGroupCertificateMode | undefined;
 
   /**
-   * Number of seconds to wait before retrying connection to the IIS server if the connection is lost. Content will be cached during this time and the cache will be be delivered to the IIS server once the connection is re-established.
+   * Number of seconds to wait before retrying connection to the IIS server if the connection is lost. Content will be cached during this
+   * time and the cache will be be delivered to the IIS server once the connection is re-established.
    * @public
    */
   ConnectionRetryInterval?: number | undefined;
@@ -7919,7 +8312,8 @@ export interface MsSmoothGroupSettings {
   EventId?: string | undefined;
 
   /**
-   * Specifies whether or not to send an event ID to the IIS server. If no event ID is sent and the same Live Event is used without changing the publishing point, clients might see cached video from the previous run.
+   * Specifies whether or not to send an event ID to the IIS server. If no event ID is sent and the same Live Event is used without changing
+   * the publishing point, clients might see cached video from the previous run.
    *
    * Options:
    * - "useConfigured" - use the value provided in eventId
@@ -7960,7 +8354,8 @@ export interface MsSmoothGroupSettings {
   NumRetries?: number | undefined;
 
   /**
-   * Number of seconds before initiating a restart due to output failure, due to exhausting the numRetries on one segment, or exceeding filecacheDuration.
+   * Number of seconds before initiating a restart due to output failure, due to exhausting the numRetries on one segment, or exceeding
+   * filecacheDuration.
    * @public
    */
   RestartDelay?: number | undefined;
@@ -7980,7 +8375,8 @@ export interface MsSmoothGroupSettings {
   /**
    * Identifies the type of data to place in the sparse track:
    * - SCTE35: Insert SCTE-35 messages from the source content. With each message, insert an IDR frame to start a new segment.
-   * - SCTE35_WITHOUT_SEGMENTATION: Insert SCTE-35 messages from the source content. With each message, insert an IDR frame but don't start a new segment.
+   * - SCTE35_WITHOUT_SEGMENTATION: Insert SCTE-35 messages from the source content. With each message, insert an IDR frame but don't start
+   *   a new segment.
    * - NONE: Don't generate a sparse track for any outputs in this output group.
    * @public
    */
@@ -8019,7 +8415,8 @@ export interface MultiplexGroupSettings {}
  */
 export interface RtmpGroupSettings {
   /**
-   * Choose the ad marker type for this output group. MediaLive will create a message based on the content of each SCTE-35 message, format it for that marker type, and insert it in the datastream.
+   * Choose the ad marker type for this output group. MediaLive will create a message based on the content of each SCTE-35 message, format
+   * it for that marker type, and insert it in the datastream.
    * @public
    */
   AdMarkers?: RtmpAdMarkers[] | undefined;
@@ -8031,7 +8428,11 @@ export interface RtmpGroupSettings {
   AuthenticationScheme?: AuthenticationScheme | undefined;
 
   /**
-   * Controls behavior when content cache fills up. If remote origin server stalls the RTMP connection and does not accept content fast enough the 'Media Cache' will fill up. When the cache reaches the duration specified by cacheLength the cache will stop accepting new content. If set to disconnectImmediately, the RTMP output will force a disconnect. Clear the media cache, and reconnect after restartDelay seconds. If set to waitForServer, the RTMP output will wait up to 5 minutes to allow the origin server to begin accepting data again.
+   * Controls behavior when content cache fills up. If remote origin server stalls the RTMP connection and does not accept content fast
+   * enough the 'Media Cache' will fill up. When the cache reaches the duration specified by cacheLength the cache will stop accepting new
+   * content. If set to disconnectImmediately, the RTMP output will force a disconnect. Clear the media cache, and reconnect after
+   * restartDelay seconds. If set to waitForServer, the RTMP output will wait up to 5 minutes to allow the origin server to begin accepting
+   * data again.
    * @public
    */
   CacheFullBehavior?: RtmpCacheFullBehavior | undefined;
@@ -8043,7 +8444,9 @@ export interface RtmpGroupSettings {
   CacheLength?: number | undefined;
 
   /**
-   * Controls the types of data that passes to onCaptionInfo outputs.  If set to 'all' then 608 and 708 carried DTVCC data will be passed.  If set to 'field1AndField2608' then DTVCC data will be stripped out, but 608 data from both fields will be passed. If set to 'field1608' then only the data carried in 608 from field 1 video will be passed.
+   * Controls the types of data that passes to onCaptionInfo outputs.  If set to 'all' then 608 and 708 carried DTVCC data will be
+   * passed.  If set to 'field1AndField2608' then DTVCC data will be stripped out, but 608 data from both fields will be passed. If set to
+   * 'field1608' then only the data carried in 608 from field 1 video will be passed.
    * @public
    */
   CaptionData?: RtmpCaptionData | undefined;
@@ -8064,7 +8467,9 @@ export interface RtmpGroupSettings {
   RestartDelay?: number | undefined;
 
   /**
-   * Applies only when the rate control mode (in the codec settings) is CBR (constant bit rate). Controls whether the RTMP output stream is padded (with FILL NAL units) in order to achieve a constant bit rate that is truly constant. When there is no padding, the bandwidth varies (up to the bitrate value in the codec settings). We recommend that you choose Auto.
+   * Applies only when the rate control mode (in the codec settings) is CBR (constant bit rate). Controls whether the RTMP output stream is
+   * padded (with FILL NAL units) in order to achieve a constant bit rate that is truly constant. When there is no padding, the bandwidth
+   * varies (up to the bitrate value in the codec settings). We recommend that you choose Auto.
    * @public
    */
   IncludeFillerNalUnits?: IncludeFillerNalUnits | undefined;
@@ -8076,7 +8481,10 @@ export interface RtmpGroupSettings {
  */
 export interface SrtGroupSettings {
   /**
-   * Specifies behavior of last resort when input video is lost, and no more backup inputs are available. When dropTs is selected the entire transport stream will stop being emitted.  When dropProgram is selected the program can be dropped from the transport stream (and replaced with null packets to meet the TS bitrate requirement).  Or, when emitProgram is chosen the transport stream will continue to be produced normally with repeat frames, black frames, or slate frames substituted for the absent input video.
+   * Specifies behavior of last resort when input video is lost, and no more backup inputs are available. When dropTs is selected the entire
+   * transport stream will stop being emitted.  When dropProgram is selected the program can be dropped from the transport stream (and
+   * replaced with null packets to meet the TS bitrate requirement).  Or, when emitProgram is chosen the transport stream will continue to
+   * be produced normally with repeat frames, black frames, or slate frames substituted for the absent input video.
    * @public
    */
   InputLossAction?: InputLossActionForUdpOut | undefined;
@@ -8088,7 +8496,10 @@ export interface SrtGroupSettings {
  */
 export interface UdpGroupSettings {
   /**
-   * Specifies behavior of last resort when input video is lost, and no more backup inputs are available. When dropTs is selected the entire transport stream will stop being emitted.  When dropProgram is selected the program can be dropped from the transport stream (and replaced with null packets to meet the TS bitrate requirement).  Or, when emitProgram is chosen the transport stream will continue to be produced normally with repeat frames, black frames, or slate frames substituted for the absent input video.
+   * Specifies behavior of last resort when input video is lost, and no more backup inputs are available. When dropTs is selected the entire
+   * transport stream will stop being emitted.  When dropProgram is selected the program can be dropped from the transport stream (and
+   * replaced with null packets to meet the TS bitrate requirement).  Or, when emitProgram is chosen the transport stream will continue to
+   * be produced normally with repeat frames, black frames, or slate frames substituted for the absent input video.
    * @public
    */
   InputLossAction?: InputLossActionForUdpOut | undefined;
@@ -8226,13 +8637,15 @@ export interface PipelineDetail {
   ActiveInputAttachmentName?: string | undefined;
 
   /**
-   * The name of the input switch schedule action that occurred most recently and that resulted in the switch to the current input attachment for this pipeline.
+   * The name of the input switch schedule action that occurred most recently and that resulted in the switch to the current input
+   * attachment for this pipeline.
    * @public
    */
   ActiveInputSwitchActionName?: string | undefined;
 
   /**
-   * The name of the motion graphics activate action that occurred most recently and that resulted in the current graphics URI for this pipeline.
+   * The name of the motion graphics activate action that occurred most recently and that resulted in the current graphics URI for this
+   * pipeline.
    * @public
    */
   ActiveMotionGraphicsActionName?: string | undefined;
@@ -8256,7 +8669,8 @@ export interface PipelineDetail {
   ChannelEngineVersion?: ChannelEngineVersionResponse | undefined;
 
   /**
-   * A map of output names to the MediaConnect Router connection for this pipeline. Only present for channels with MediaConnect Router outputs.
+   * A map of output names to the MediaConnect Router connection for this pipeline. Only present for channels with MediaConnect Router
+   * outputs.
    * @public
    */
   MediaConnectRouterOutputConnectionMap?: Record<string, MediaConnectRouterOutputConnection> | undefined;
@@ -8466,13 +8880,15 @@ export interface RouteUpdateRequest {
  */
 export interface HlsId3SegmentTaggingScheduleActionSettings {
   /**
-   * Complete this parameter if you want to specify only the metadata, not the entire frame. MediaLive will insert the metadata in a TXXX frame. Enter the value as plain text. You can include standard MediaLive variable data such as the current segment number.
+   * Complete this parameter if you want to specify only the metadata, not the entire frame. MediaLive will insert the metadata in a TXXX
+   * frame. Enter the value as plain text. You can include standard MediaLive variable data such as the current segment number.
    * @public
    */
   Tag?: string | undefined;
 
   /**
-   * Complete this parameter if you want to specify the entire ID3 metadata. Enter a base64 string that contains one or more fully formed ID3 tags, according to the ID3 specification: http://id3.org/id3v2.4.0-structure
+   * Complete this parameter if you want to specify the entire ID3 metadata. Enter a base64 string that contains one or more fully formed
+   * ID3 tags, according to the ID3 specification: http://id3.org/id3v2.4.0-structure
    * @public
    */
   Id3?: string | undefined;
@@ -8496,13 +8912,15 @@ export interface HlsTimedMetadataScheduleActionSettings {
  */
 export interface Id3SegmentTaggingScheduleActionSettings {
   /**
-   * Complete this parameter if you want to specify the entire ID3 metadata. Enter a base64 string that contains one or more fully formed ID3 tags, according to the ID3 specification: http://id3.org/id3v2.4.0-structure
+   * Complete this parameter if you want to specify the entire ID3 metadata. Enter a base64 string that contains one or more fully formed
+   * ID3 tags, according to the ID3 specification: http://id3.org/id3v2.4.0-structure
    * @public
    */
   Id3?: string | undefined;
 
   /**
-   * Complete this parameter if you want to specify only the metadata, not the entire frame. MediaLive will insert the metadata in a TXXX frame. Enter the value as plain text. You can include standard MediaLive variable data such as the current segment number.
+   * Complete this parameter if you want to specify only the metadata, not the entire frame. MediaLive will insert the metadata in a TXXX
+   * frame. Enter the value as plain text. You can include standard MediaLive variable data such as the current segment number.
    * @public
    */
   Tag?: string | undefined;
@@ -8514,7 +8932,8 @@ export interface Id3SegmentTaggingScheduleActionSettings {
  */
 export interface StartTimecode {
   /**
-   * The timecode for the frame where you want to start the clip. Optional; if not specified, the clip starts at first frame in the file. Enter the timecode as HH:MM:SS:FF or HH:MM:SS;FF.
+   * The timecode for the frame where you want to start the clip. Optional; if not specified, the clip starts at first frame in the file.
+   * Enter the timecode as HH:MM:SS:FF or HH:MM:SS;FF.
    * @public
    */
   Timecode?: string | undefined;
@@ -8526,13 +8945,15 @@ export interface StartTimecode {
  */
 export interface StopTimecode {
   /**
-   * If you specify a StopTimecode in an input (in order to clip the file), you can specify if you want the clip to exclude (the default) or include the frame specified by the timecode.
+   * If you specify a StopTimecode in an input (in order to clip the file), you can specify if you want the clip to exclude (the default) or
+   * include the frame specified by the timecode.
    * @public
    */
   LastFrameClippingBehavior?: LastFrameClippingBehavior | undefined;
 
   /**
-   * The timecode for the frame where you want to stop the clip. Optional; if not specified, the clip continues to the end of the file. Enter the timecode as HH:MM:SS:FF or HH:MM:SS;FF.
+   * The timecode for the frame where you want to stop the clip. Optional; if not specified, the clip continues to the end of the file.
+   * Enter the timecode as HH:MM:SS:FF or HH:MM:SS;FF.
    * @public
    */
   Timecode?: string | undefined;
@@ -8568,7 +8989,8 @@ export interface InputClippingSettings {
  */
 export interface InputPrepareScheduleActionSettings {
   /**
-   * The name of the input attachment that should be prepared by this action. If no name is provided, the action will stop the most recent prepare (if any) when activated.
+   * The name of the input attachment that should be prepared by this action. If no name is provided, the action will stop the most recent
+   * prepare (if any) when activated.
    * @public
    */
   InputAttachmentNameReference?: string | undefined;
@@ -8580,7 +9002,8 @@ export interface InputPrepareScheduleActionSettings {
   InputClippingSettings?: InputClippingSettings | undefined;
 
   /**
-   * The value for the variable portion of the URL for the dynamic input, for this instance of the input. Each time you use the same dynamic input in an input switch action, you can provide a different value, in order to connect the input to a different content source.
+   * The value for the variable portion of the URL for the dynamic input, for this instance of the input. Each time you use the same dynamic
+   * input in an input switch action, you can provide a different value, in order to connect the input to a different content source.
    * @public
    */
   UrlPath?: string[] | undefined;
@@ -8604,7 +9027,8 @@ export interface InputSwitchScheduleActionSettings {
   InputClippingSettings?: InputClippingSettings | undefined;
 
   /**
-   * The value for the variable portion of the URL for the dynamic input, for this instance of the input. Each time you use the same dynamic input in an input switch action, you can provide a different value, in order to connect the input to a different content source.
+   * The value for the variable portion of the URL for the dynamic input, for this instance of the input. Each time you use the same dynamic
+   * input in an input switch action, you can provide a different value, in order to connect the input to a different content source.
    * @public
    */
   UrlPath?: string[] | undefined;
@@ -8616,7 +9040,8 @@ export interface InputSwitchScheduleActionSettings {
  */
 export interface MotionGraphicsActivateScheduleActionSettings {
   /**
-   * Duration (in milliseconds) that motion graphics should render on to the video stream. Leaving out this property or setting to 0 will result in rendering continuing until a deactivate action is processed.
+   * Duration (in milliseconds) that motion graphics should render on to the video stream. Leaving out this property or setting to 0 will
+   * result in rendering continuing until a deactivate action is processed.
    * @public
    */
   Duration?: number | undefined;
@@ -8640,7 +9065,9 @@ export interface MotionGraphicsActivateScheduleActionSettings {
   Username?: string | undefined;
 
   /**
-   * Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names. The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is optional only when this list contains at least one entry.
+   * Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names.
+   * The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is
+   * optional only when this list contains at least one entry.
    * @public
    */
   Overlays?: MotionGraphicsOverlayActivateSettings[] | undefined;
@@ -8700,7 +9127,10 @@ export interface Scte35ReturnToNetworkScheduleActionSettings {
  */
 export interface Scte35SpliceInsertScheduleActionSettings {
   /**
-   * Optional, the duration for the splice_insert, in 90 KHz ticks. To convert seconds to ticks, multiple the seconds by 90,000. If you enter a duration, there is an expectation that the downstream system can read the duration and cue in at that time. If you do not enter a duration, the splice_insert will continue indefinitely and there is an expectation that you will enter a return_to_network to end the splice_insert at the appropriate time.
+   * Optional, the duration for the splice_insert, in 90 KHz ticks. To convert seconds to ticks, multiple the seconds by 90,000. If you
+   * enter a duration, there is an expectation that the downstream system can read the duration and cue in at that time. If you do not enter
+   * a duration, the splice_insert will continue indefinitely and there is an expectation that you will enter a return_to_network to end the
+   * splice_insert at the appropriate time.
    * @public
    */
   Duration?: number | undefined;
@@ -8713,7 +9143,8 @@ export interface Scte35SpliceInsertScheduleActionSettings {
 }
 
 /**
- * Corresponds to SCTE-35 delivery_not_restricted_flag parameter. To declare delivery restrictions, include this element and its four "restriction" flags. To declare that there are no restrictions, omit this element.
+ * Corresponds to SCTE-35 delivery_not_restricted_flag parameter. To declare delivery restrictions, include this element and its four
+ * "restriction" flags. To declare that there are no restrictions, omit this element.
  * @public
  */
 export interface Scte35DeliveryRestrictions {
@@ -8766,7 +9197,9 @@ export interface Scte35SegmentationDescriptor {
   SegmentationCancelIndicator: Scte35SegmentationCancelIndicator | undefined;
 
   /**
-   * Corresponds to SCTE-35 segmentation_duration. Optional. The duration for the time_signal, in 90 KHz ticks. To convert seconds to ticks, multiple the seconds by 90,000. Enter time in 90 KHz clock ticks. If you do not enter a duration, the time_signal will continue until you insert a cancellation message.
+   * Corresponds to SCTE-35 segmentation_duration. Optional. The duration for the time_signal, in 90 KHz ticks. To convert seconds to ticks,
+   * multiple the seconds by 90,000. Enter time in 90 KHz clock ticks. If you do not enter a duration, the time_signal will continue until
+   * you insert a cancellation message.
    * @public
    */
   SegmentationDuration?: number | undefined;
@@ -8778,19 +9211,25 @@ export interface Scte35SegmentationDescriptor {
   SegmentationEventId: number | undefined;
 
   /**
-   * Corresponds to SCTE-35 segmentation_type_id. One of the segmentation_type_id values listed in the SCTE-35 specification. On the console, enter the ID in decimal (for example, "52"). In the CLI, API, or an SDK, enter the ID in hex (for example, "0x34") or decimal (for example, "52").
+   * Corresponds to SCTE-35 segmentation_type_id. One of the segmentation_type_id values listed in the SCTE-35 specification. On the
+   * console, enter the ID in decimal (for example, "52"). In the CLI, API, or an SDK, enter the ID in hex (for example, "0x34") or decimal
+   * (for example, "52").
    * @public
    */
   SegmentationTypeId?: number | undefined;
 
   /**
-   * Corresponds to SCTE-35 segmentation_upid. Enter a string containing the hexadecimal representation of the characters that make up the SCTE-35 segmentation_upid value. Must contain an even number of hex characters. Do not include spaces between each hex pair. For example, the ASCII "ADS Information" becomes hex "41445320496e666f726d6174696f6e.
+   * Corresponds to SCTE-35 segmentation_upid. Enter a string containing the hexadecimal representation of the characters that make up the
+   * SCTE-35 segmentation_upid value. Must contain an even number of hex characters. Do not include spaces between each hex pair. For
+   * example, the ASCII "ADS Information" becomes hex "41445320496e666f726d6174696f6e.
    * @public
    */
   SegmentationUpid?: string | undefined;
 
   /**
-   * Corresponds to SCTE-35 segmentation_upid_type. On the console, enter one of the types listed in the SCTE-35 specification, converted to a decimal. For example, "0x0C" hex from the specification is "12" in decimal. In the CLI, API, or an SDK, enter one of the types listed in the SCTE-35 specification, in either hex (for example, "0x0C" ) or in decimal (for example, "12").
+   * Corresponds to SCTE-35 segmentation_upid_type. On the console, enter one of the types listed in the SCTE-35 specification, converted to
+   * a decimal. For example, "0x0C" hex from the specification is "12" in decimal. In the CLI, API, or an SDK, enter one of the types listed
+   * in the SCTE-35 specification, in either hex (for example, "0x0C" ) or in decimal (for example, "12").
    * @public
    */
   SegmentationUpidType?: number | undefined;
@@ -8856,7 +9295,8 @@ export interface Scte35TimeSignalScheduleActionSettings {
  */
 export interface StaticImageActivateScheduleActionSettings {
   /**
-   * The duration in milliseconds for the image to remain on the video. If omitted or set to 0 the duration is unlimited and the image will remain until it is explicitly deactivated.
+   * The duration in milliseconds for the image to remain on the video. If omitted or set to 0 the duration is unlimited and the image will
+   * remain until it is explicitly deactivated.
    * @public
    */
   Duration?: number | undefined;
@@ -8868,37 +9308,46 @@ export interface StaticImageActivateScheduleActionSettings {
   FadeIn?: number | undefined;
 
   /**
-   * Applies only if a duration is specified. The time in milliseconds for the image to fade out. The fade-out starts when the duration time is hit, so it effectively extends the duration. Default is 0 (no fade-out).
+   * Applies only if a duration is specified. The time in milliseconds for the image to fade out. The fade-out starts when the duration time
+   * is hit, so it effectively extends the duration. Default is 0 (no fade-out).
    * @public
    */
   FadeOut?: number | undefined;
 
   /**
-   * The height of the image when inserted into the video, in pixels. The overlay will be scaled up or down to the specified height. Leave blank to use the native height of the overlay.
+   * The height of the image when inserted into the video, in pixels. The overlay will be scaled up or down to the specified height. Leave
+   * blank to use the native height of the overlay.
    * @public
    */
   Height?: number | undefined;
 
   /**
-   * The location and filename of the image file to overlay on the video. The file must be a 32-bit BMP, PNG, or TGA file, and must not be larger (in pixels) than the input video.
+   * The location and filename of the image file to overlay on the video. The file must be a 32-bit BMP, PNG, or TGA file, and must not be
+   * larger (in pixels) than the input video.
    * @public
    */
   Image: InputLocation | undefined;
 
   /**
-   * Placement of the left edge of the overlay relative to the left edge of the video frame, in pixels. 0 (the default) is the left edge of the frame. If the placement causes the overlay to extend beyond the right edge of the underlying video, then the overlay is cropped on the right.
+   * Placement of the left edge of the overlay relative to the left edge of the video frame, in pixels. 0 (the default) is the left edge of
+   * the frame. If the placement causes the overlay to extend beyond the right edge of the underlying video, then the overlay is cropped on
+   * the right.
    * @public
    */
   ImageX?: number | undefined;
 
   /**
-   * Placement of the top edge of the overlay relative to the top edge of the video frame, in pixels. 0 (the default) is the top edge of the frame. If the placement causes the overlay to extend beyond the bottom edge of the underlying video, then the overlay is cropped on the bottom.
+   * Placement of the top edge of the overlay relative to the top edge of the video frame, in pixels. 0 (the default) is the top edge of the
+   * frame. If the placement causes the overlay to extend beyond the bottom edge of the underlying video, then the overlay is cropped on the
+   * bottom.
    * @public
    */
   ImageY?: number | undefined;
 
   /**
-   * The number of the layer, 0 to 7. There are 8 layers that can be overlaid on the video, each layer with a different image. The layers are in Z order, which means that overlays with higher values of layer are inserted on top of overlays with lower values of layer. Default is 0.
+   * The number of the layer, 0 to 7. There are 8 layers that can be overlaid on the video, each layer with a different image. The layers
+   * are in Z order, which means that overlays with higher values of layer are inserted on top of overlays with lower values of layer.
+   * Default is 0.
    * @public
    */
   Layer?: number | undefined;
@@ -8910,7 +9359,8 @@ export interface StaticImageActivateScheduleActionSettings {
   Opacity?: number | undefined;
 
   /**
-   * The width of the image when inserted into the video, in pixels. The overlay will be scaled up or down to the specified width. Leave blank to use the native width of the overlay.
+   * The width of the image when inserted into the video, in pixels. The overlay will be scaled up or down to the specified width. Leave
+   * blank to use the native width of the overlay.
    * @public
    */
   Width?: number | undefined;
@@ -8940,7 +9390,8 @@ export interface StaticImageDeactivateScheduleActionSettings {
  */
 export interface StaticImageOutputActivateScheduleActionSettings {
   /**
-   * The duration in milliseconds for the image to remain on the video. If omitted or set to 0 the duration is unlimited and the image will remain until it is explicitly deactivated.
+   * The duration in milliseconds for the image to remain on the video. If omitted or set to 0 the duration is unlimited and the image will
+   * remain until it is explicitly deactivated.
    * @public
    */
   Duration?: number | undefined;
@@ -8952,37 +9403,46 @@ export interface StaticImageOutputActivateScheduleActionSettings {
   FadeIn?: number | undefined;
 
   /**
-   * Applies only if a duration is specified. The time in milliseconds for the image to fade out. The fade-out starts when the duration time is hit, so it effectively extends the duration. Default is 0 (no fade-out).
+   * Applies only if a duration is specified. The time in milliseconds for the image to fade out. The fade-out starts when the duration time
+   * is hit, so it effectively extends the duration. Default is 0 (no fade-out).
    * @public
    */
   FadeOut?: number | undefined;
 
   /**
-   * The height of the image when inserted into the video, in pixels. The overlay will be scaled up or down to the specified height. Leave blank to use the native height of the overlay.
+   * The height of the image when inserted into the video, in pixels. The overlay will be scaled up or down to the specified height. Leave
+   * blank to use the native height of the overlay.
    * @public
    */
   Height?: number | undefined;
 
   /**
-   * The location and filename of the image file to overlay on the video. The file must be a 32-bit BMP, PNG, or TGA file, and must not be larger (in pixels) than the input video.
+   * The location and filename of the image file to overlay on the video. The file must be a 32-bit BMP, PNG, or TGA file, and must not be
+   * larger (in pixels) than the input video.
    * @public
    */
   Image: InputLocation | undefined;
 
   /**
-   * Placement of the left edge of the overlay relative to the left edge of the video frame, in pixels. 0 (the default) is the left edge of the frame. If the placement causes the overlay to extend beyond the right edge of the underlying video, then the overlay is cropped on the right.
+   * Placement of the left edge of the overlay relative to the left edge of the video frame, in pixels. 0 (the default) is the left edge of
+   * the frame. If the placement causes the overlay to extend beyond the right edge of the underlying video, then the overlay is cropped on
+   * the right.
    * @public
    */
   ImageX?: number | undefined;
 
   /**
-   * Placement of the top edge of the overlay relative to the top edge of the video frame, in pixels. 0 (the default) is the top edge of the frame. If the placement causes the overlay to extend beyond the bottom edge of the underlying video, then the overlay is cropped on the bottom.
+   * Placement of the top edge of the overlay relative to the top edge of the video frame, in pixels. 0 (the default) is the top edge of the
+   * frame. If the placement causes the overlay to extend beyond the bottom edge of the underlying video, then the overlay is cropped on the
+   * bottom.
    * @public
    */
   ImageY?: number | undefined;
 
   /**
-   * The number of the layer, 0 to 7. There are 8 layers that can be overlaid on the video, each layer with a different image. The layers are in Z order, which means that overlays with higher values of layer are inserted on top of overlays with lower values of layer. Default is 0.
+   * The number of the layer, 0 to 7. There are 8 layers that can be overlaid on the video, each layer with a different image. The layers
+   * are in Z order, which means that overlays with higher values of layer are inserted on top of overlays with lower values of layer.
+   * Default is 0.
    * @public
    */
   Layer?: number | undefined;
@@ -9000,7 +9460,8 @@ export interface StaticImageOutputActivateScheduleActionSettings {
   OutputNames: string[] | undefined;
 
   /**
-   * The width of the image when inserted into the video, in pixels. The overlay will be scaled up or down to the specified width. Leave blank to use the native width of the overlay.
+   * The width of the image when inserted into the video, in pixels. The overlay will be scaled up or down to the specified width. Leave
+   * blank to use the native width of the overlay.
    * @public
    */
   Width?: number | undefined;
@@ -9156,7 +9617,9 @@ export interface ScheduleActionSettings {
  */
 export interface FixedModeScheduleActionStartSettings {
   /**
-   * Start time for the action to start in the channel. (Not the time for the action to be added to the schedule: actions are always added to the schedule immediately.) UTC format: yyyy-mm-ddThh:mm:ss.nnnZ. All the letters are digits (for example, mm might be 01) except for the two constants "T" for time and "Z" for "UTC format".
+   * Start time for the action to start in the channel. (Not the time for the action to be added to the schedule: actions are always added
+   * to the schedule immediately.) UTC format: yyyy-mm-ddThh:mm:ss.nnnZ. All the letters are digits (for example, mm might be 01) except for
+   * the two constants "T" for time and "Z" for "UTC format".
    * @public
    */
   Time: string | undefined;
@@ -9216,7 +9679,9 @@ export interface ScheduleActionStartSettings {
  */
 export interface ScheduleAction {
   /**
-   * The name of the action, must be unique within the schedule. This name provides the main reference to an action once it is added to the schedule. A name is unique if it is no longer in the schedule. The schedule is automatically cleaned up to remove actions with a start time of more than 1 hour ago (approximately) so at that point a name can be reused.
+   * The name of the action, must be unique within the schedule. This name provides the main reference to an action once it is added to the
+   * schedule. A name is unique if it is no longer in the schedule. The schedule is automatically cleaned up to remove actions with a start
+   * time of more than 1 hour ago (approximately) so at that point a name can be reused.
    * @public
    */
   ActionName: string | undefined;
@@ -9354,14 +9819,17 @@ export interface SrtCallerDecryptionRequest {
   Algorithm?: Algorithm | undefined;
 
   /**
-   * The ARN for the secret in Secrets Manager. Someone in your organization must create a secret and provide you with its ARN. This secret holds the passphrase that MediaLive will use to decrypt the source content.
+   * The ARN for the secret in Secrets Manager. Someone in your organization must create a secret and provide you with its ARN. This secret
+   * holds the passphrase that MediaLive will use to decrypt the source content.
    * @public
    */
   PassphraseSecretArn?: string | undefined;
 }
 
 /**
- * Configures the connection for a source that uses SRT as the connection protocol. In terms of establishing the connection, MediaLive is always the caller and the upstream system is always the listener. In terms of transmission of the source content, MediaLive is always the receiver and the upstream system is always the sender.
+ * Configures the connection for a source that uses SRT as the connection protocol. In terms of establishing the connection, MediaLive is
+ * always the caller and the upstream system is always the listener. In terms of transmission of the source content, MediaLive is always
+ * the receiver and the upstream system is always the sender.
  * @public
  */
 export interface SrtCallerSourceRequest {
@@ -9372,7 +9840,8 @@ export interface SrtCallerSourceRequest {
   Decryption?: SrtCallerDecryptionRequest | undefined;
 
   /**
-   * The preferred latency (in milliseconds) for implementing packet loss and recovery. Packet recovery is a key feature of SRT. Obtain this value from the operator at the upstream system.
+   * The preferred latency (in milliseconds) for implementing packet loss and recovery. Packet recovery is a key feature of SRT. Obtain this
+   * value from the operator at the upstream system.
    * @public
    */
   MinimumLatency?: number | undefined;
@@ -9390,7 +9859,8 @@ export interface SrtCallerSourceRequest {
   SrtListenerPort?: string | undefined;
 
   /**
-   * This value is required if the upstream system uses this identifier because without it, the SRT handshake between MediaLive (the caller) and the upstream system (the listener) might fail.
+   * This value is required if the upstream system uses this identifier because without it, the SRT handshake between MediaLive (the caller)
+   * and the upstream system (the listener) might fail.
    * @public
    */
   StreamId?: string | undefined;
@@ -9665,13 +10135,15 @@ export interface Av1Settings {
   BufSize?: number | undefined;
 
   /**
-   * Specify the type of color space to apply or choose to pass through. The default is to pass through the color space that is in the source.
+   * Specify the type of color space to apply or choose to pass through. The default is to pass through the color space that is in the
+   * source.
    * @public
    */
   ColorSpaceSettings?: Av1ColorSpaceSettings | undefined;
 
   /**
-   * Complete this property only if you set the afdSignaling property to FIXED. Choose the AFD value (4 bits) to write on all frames of the video encode.
+   * Complete this property only if you set the afdSignaling property to FIXED. Choose the AFD value (4 bits) to write on all frames of the
+   * video encode.
    * @public
    */
   FixedAfd?: FixedAfd | undefined;
@@ -9709,7 +10181,8 @@ export interface Av1Settings {
   Level?: Av1Level | undefined;
 
   /**
-   * Sets the amount of lookahead. A value of LOW can decrease latency and memory usage. A value of HIGH can produce better quality for certain content.
+   * Sets the amount of lookahead. A value of LOW can decrease latency and memory usage. A value of HIGH can produce better quality for
+   * certain content.
    * @public
    */
   LookAheadRateControl?: Av1LookAheadRateControl | undefined;
@@ -9722,9 +10195,11 @@ export interface Av1Settings {
   MaxBitrate?: number | undefined;
 
   /**
-   * Applies only if you enable SceneChangeDetect. Sets the interval between frames. This property ensures a minimum separation between repeated (cadence) I-frames and any I-frames inserted by scene change detection (SCD frames).
+   * Applies only if you enable SceneChangeDetect. Sets the interval between frames. This property ensures a minimum separation between
+   * repeated (cadence) I-frames and any I-frames inserted by scene change detection (SCD frames).
    * Enter a number for the interval, measured in number of frames.
-   * If an SCD frame and a cadence frame are closer than the specified number of frames, MediaLive shrinks or stretches the GOP to include the SCD frame. Then normal cadence resumes in the next GOP. For GOP stretch to succeed, you must enable LookAheadRateControl.
+   * If an SCD frame and a cadence frame are closer than the specified number of frames, MediaLive shrinks or stretches the GOP to include
+   * the SCD frame. Then normal cadence resumes in the next GOP. For GOP stretch to succeed, you must enable LookAheadRateControl.
    * Note that the maximum GOP stretch = (GOP size) + (Minimum I-interval) - 1
    * @public
    */
@@ -9743,10 +10218,14 @@ export interface Av1Settings {
   ParNumerator?: number | undefined;
 
   /**
-   * Controls the target quality for the video encode. With QVBR rate control mode, the final quality is the target quality, constrained by the maxBitrate.
+   * Controls the target quality for the video encode. With QVBR rate control mode, the final quality is the target quality, constrained by
+   * the maxBitrate.
    * Set values for the qvbrQualityLevel property and maxBitrate property that suit your most important viewing devices.
-   * To let MediaLive set the quality level (AUTO mode), leave the qvbrQualityLevel field empty. In this case, MediaLive uses the maximum bitrate, and the quality follows from that: more complex content might have a lower quality.
-   * Or set a target quality level and a maximum bitrate. With more complex content, MediaLive will try to achieve the target quality, but it won't exceed the maximum bitrate. With less complex content, This option will use only the bitrate needed to reach the target quality.
+   * To let MediaLive set the quality level (AUTO mode), leave the qvbrQualityLevel field empty. In this case, MediaLive uses the maximum
+   * bitrate, and the quality follows from that: more complex content might have a lower quality.
+   * Or set a target quality level and a maximum bitrate. With more complex content, MediaLive will try to achieve the target quality, but
+   * it won't exceed the maximum bitrate. With less complex content, This option will use only the bitrate needed to reach the target
+   * quality.
    * Recommended values are:
    * Primary screen: qvbrQualityLevel: Leave empty. maxBitrate: 4,000,000
    * PC or tablet: qvbrQualityLevel: Leave empty. maxBitrate: 1,500,000 to 3,000,000
@@ -9788,19 +10267,24 @@ export interface Av1Settings {
   /**
    * Used for QVBR rate control mode only.
    * Optional.
-   * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+   * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from
+   * de-allocating network bandwidth for this output.
    * @public
    */
   MinBitrate?: number | undefined;
 
   /**
-   * Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. Enabled: MediaLive will determine the appropriate level of spatial AQ to apply. Disabled: No spatial AQ. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+   * Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. Enabled: MediaLive will determine the
+   * appropriate level of spatial AQ to apply. Disabled: No spatial AQ. For more information, see the topic about video adaptive
+   * quantization in the MediaLive user guide.
    * @public
    */
   SpatialAq?: Av1SpatialAq | undefined;
 
   /**
-   * Temporal AQ makes adjustments within each frame based on variations in content complexity over time. Enabled: MediaLive will determine the appropriate level of temporal AQ to apply. Disabled: No temporal AQ. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+   * Temporal AQ makes adjustments within each frame based on variations in content complexity over time. Enabled: MediaLive will determine
+   * the appropriate level of temporal AQ to apply. Disabled: No temporal AQ. For more information, see the topic about video adaptive
+   * quantization in the MediaLive user guide.
    * @public
    */
   TemporalAq?: Av1TemporalAq | undefined;
@@ -9808,7 +10292,9 @@ export interface Av1Settings {
   /**
    * Controls how MediaLive inserts timecodes into the video output encode.
    * DISABLED: Do not insert timecodes.
-   * METADATA_OBU: Include timecodes. MediaLive inserts timecode metadata based on the timecode from the source specified in the Timecode Config property. The timecode metadata is a metadata OBU (Open Bitstream Unit) of type METADATA_TYPE_TIMECODE, in accordance with https://aomediacodec.github.io/av1-spec/#metadata-timecode-syntax.
+   * METADATA_OBU: Include timecodes. MediaLive inserts timecode metadata based on the timecode from the source specified in the Timecode
+   * Config property. The timecode metadata is a metadata OBU (Open Bitstream Unit) of type METADATA_TYPE_TIMECODE, in accordance with
+   * https://aomediacodec.github.io/av1-spec/#metadata-timecode-syntax.
    * @public
    */
   TimecodeInsertion?: Av1TimecodeInsertionBehavior | undefined;
@@ -9832,7 +10318,8 @@ export interface Av1Settings {
  */
 export interface FrameCaptureSettings {
   /**
-   * The frequency at which to capture frames for inclusion in the output. May be specified in either seconds or milliseconds, as specified by captureIntervalUnits.
+   * The frequency at which to capture frames for inclusion in the output. May be specified in either seconds or milliseconds, as specified
+   * by captureIntervalUnits.
    * @public
    */
   CaptureInterval?: number | undefined;
@@ -9911,7 +10398,8 @@ export interface TemporalFilterSettings {
   PostFilterSharpening?: TemporalFilterPostFilterSharpening | undefined;
 
   /**
-   * Choose a filter strength. We recommend a strength of 1 or 2. A higher strength might take out good information, resulting in an image that is overly soft.
+   * Choose a filter strength. We recommend a strength of 1 or 2. A higher strength might take out good information, resulting in an image
+   * that is overly soft.
    * @public
    */
   Strength?: TemporalFilterStrength | undefined;

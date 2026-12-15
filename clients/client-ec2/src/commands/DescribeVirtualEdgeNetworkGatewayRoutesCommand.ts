@@ -26,8 +26,11 @@ export interface DescribeVirtualEdgeNetworkGatewayRoutesCommandInput extends Des
 export interface DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput extends DescribeVirtualEdgeNetworkGatewayRoutesResult, __MetadataBearer {}
 
 /**
- * <p>Describes the static routes in your virtual edge network gateway route tables.</p>
- *          <p>This operation returns only static routes. For more information about viewing all routes in a route table, including routes learned from route server peers, see <a>DescribeVirtualEdgeNetworkGatewayRouteTableRib</a>.</p>
+ * Describes the static routes in your virtual edge network gateway route tables.
+ *
+ * This operation returns only static routes. For more information about viewing all routes in a route table, including routes learned
+ * from route server peers, see DescribeVirtualEdgeNetworkGatewayRouteTableRib.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -87,8 +90,8 @@ export interface DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput extends De
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To describe the static routes in a route table
  * ```javascript

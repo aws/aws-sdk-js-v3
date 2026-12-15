@@ -315,7 +315,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -355,12 +356,14 @@ export type AccountClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of AccountClient class. This is resolved and normalized from the {@link AccountClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AccountClient class. This is resolved and normalized from the
+ *  {@link AccountClientConfig | constructor configuration interface}.
  */
 export interface AccountClientResolvedConfig extends AccountClientResolvedConfigType {}
 
 /**
- * <p>Operations for Amazon Web Services Account Management</p>
+ * Operations for Amazon Web Services Account Management
+ *
  * @public
  */
 export class AccountClient extends __Client<
@@ -370,7 +373,8 @@ export class AccountClient extends __Client<
   AccountClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AccountClient class. This is resolved and normalized from the {@link AccountClientConfig | constructor configuration interface}.
+   * The resolved configuration of AccountClient class. This is resolved and normalized from the
+   * {@link AccountClientConfig | constructor configuration interface}.
    */
   readonly config: AccountClientResolvedConfig;
 

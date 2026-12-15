@@ -23,7 +23,10 @@ export interface DeleteCertificateAuthorityAssociationCommandInput extends Delet
 export interface DeleteCertificateAuthorityAssociationCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource. This operation is idempotent; removing an association that does not exist succeeds.</p>
+ * Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the
+ * association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource.
+ * This operation is idempotent; removing an association that does not exist succeeds.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -49,17 +52,20 @@ export interface DeleteCertificateAuthorityAssociationCommandOutput extends __Me
  * @see {@link ACMPCAClientResolvedConfig | config} for ACMPCAClient's `config` shape.
  *
  * @throws {@link InvalidArnException} (client fault)
- *  <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+ *
+ * The requested Amazon Resource Name (ARN) does not refer to an existing resource.
  *
  * @throws {@link InvalidStateException} (client fault)
- *  <p>The state of the private CA does not allow this action to occur.</p>
+ *
+ * The state of the private CA does not allow this action to occur.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
+ *
+ * A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.
  *
  * @throws {@link ACMPCAServiceException}
- * <p>Base exception class for all service exceptions from ACMPCA service.</p>
  *
+ * Base exception class for all service exceptions from ACMPCA service.
  *
  * @public
  */

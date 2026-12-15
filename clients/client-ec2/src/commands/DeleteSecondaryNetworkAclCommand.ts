@@ -23,7 +23,9 @@ export interface DeleteSecondaryNetworkAclCommandInput extends DeleteSecondaryNe
 export interface DeleteSecondaryNetworkAclCommandOutput extends DeleteSecondaryNetworkAclResult, __MetadataBearer {}
 
 /**
- * <p>Deletes a secondary network ACL. You must delete all associations for the secondary network ACL before you can delete it. You don't need to delete its entries first.</p>
+ * Deletes a secondary network ACL. You must delete all associations for the secondary network ACL before you can delete it. You don't
+ * need to delete its entries first.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,8 +71,8 @@ export interface DeleteSecondaryNetworkAclCommandOutput extends DeleteSecondaryN
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To delete a secondary network ACL
  * ```javascript

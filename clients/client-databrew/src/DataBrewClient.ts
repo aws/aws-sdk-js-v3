@@ -373,7 +373,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -413,16 +414,16 @@ export type DataBrewClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of DataBrewClient class. This is resolved and normalized from the {@link DataBrewClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DataBrewClient class. This is resolved and normalized from the
+ *  {@link DataBrewClientConfig | constructor configuration interface}.
  */
 export interface DataBrewClientResolvedConfig extends DataBrewClientResolvedConfigType {}
 
 /**
- * <p>
- *             Glue DataBrew is a visual, cloud-scale data-preparation service. DataBrew
- *             simplifies data preparation tasks, targeting data issues that are hard to spot and
- *             time-consuming to fix. DataBrew empowers users of all technical levels to visualize the
- *             data and perform one-click data transformations, with no coding required.</p>
+ * Glue DataBrew is a visual, cloud-scale data-preparation service. DataBrew simplifies data preparation tasks, targeting data issues that
+ * are hard to spot and time-consuming to fix. DataBrew empowers users of all technical levels to visualize the data and perform one-click
+ * data transformations, with no coding required.
+ *
  * @public
  */
 export class DataBrewClient extends __Client<
@@ -432,7 +433,8 @@ export class DataBrewClient extends __Client<
   DataBrewClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DataBrewClient class. This is resolved and normalized from the {@link DataBrewClientConfig | constructor configuration interface}.
+   * The resolved configuration of DataBrewClient class. This is resolved and normalized from the
+   * {@link DataBrewClientConfig | constructor configuration interface}.
    */
   readonly config: DataBrewClientResolvedConfig;
 

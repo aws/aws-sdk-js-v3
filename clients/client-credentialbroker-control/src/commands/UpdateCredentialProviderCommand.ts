@@ -23,7 +23,19 @@ export interface UpdateCredentialProviderCommandInput extends UpdateCredentialPr
 export interface UpdateCredentialProviderCommandOutput extends UpdateCredentialProviderResponse, __MetadataBearer {}
 
 /**
- * <p>Updates a CredentialProvider asynchronously. Supply only the fields to change; omitted fields are left unchanged (partial update). The configuration member you set must match the provider's existing type — an update cannot change the provider type.</p> <p>The operation is idempotent. It returns the provider with a transitional <code>status</code>; poll <code>GetCredentialProvider</code> to observe the transition.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs these actions on your behalf, each only when the request calls for it: <code>secretsmanager:GetSecretValue</code> and <code>secretsmanager:DescribeSecret</code> when the provider references a secret you own; <code>secretsmanager:CreateSecret</code> and <code>secretsmanager:PutSecretValue</code> when you supply the credential value instead, so that the service stores it in a secret it creates or updates; <code>secretsmanager:DeleteSecret</code> when an update leaves a service-created secret no longer needed; and <code>kms:CreateGrant</code>, <code>kms:DescribeKey</code>, <code>kms:GenerateDataKeyWithoutPlaintext</code>, <code>kms:ReEncryptFrom</code>, <code>kms:ReEncryptTo</code>, <code>kms:Encrypt</code>, and <code>kms:Decrypt</code> when a customer managed KMS key is in use.</p>
+ * Updates a CredentialProvider asynchronously. Supply only the fields to change; omitted fields are left unchanged (partial update). The
+ * configuration member you set must match the provider's existing type — an update cannot change the provider type.
+ *
+ * The operation is idempotent. It returns the provider with a transitional `status`; poll `GetCredentialProvider` to observe the
+ * transition.
+ *
+ * **Required permissions:** in addition to permission for this operation, the service performs these actions on your behalf, each only
+ * when the request calls for it: `secretsmanager:GetSecretValue` and `secretsmanager:DescribeSecret` when the provider references a
+ * secret you own; `secretsmanager:CreateSecret` and `secretsmanager:PutSecretValue` when you supply the credential value instead, so that
+ * the service stores it in a secret it creates or updates; `secretsmanager:DeleteSecret` when an update leaves a service-created secret
+ * no longer needed; and `kms:CreateGrant`, `kms:DescribeKey`, `kms:GenerateDataKeyWithoutPlaintext`, `kms:ReEncryptFrom`,
+ * `kms:ReEncryptTo`, `kms:Encrypt`, and `kms:Decrypt` when a customer managed KMS key is in use.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -483,26 +495,39 @@ export interface UpdateCredentialProviderCommandOutput extends UpdateCredentialP
  * @see {@link CredentialBrokerControlClientResolvedConfig | config} for CredentialBrokerControlClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>
+ *
+ * The caller is not authorized to perform the request, or a resource the request depends on refused access. `reason` distinguishes a
+ * denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or
+ * external identity provider, which usually points at a permission or configuration fix outside this API.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Nothing was changed. Depending on <code>reason</code>, the request may succeed if retried once the resource reaches a settled state, or it may require different input (for example a name that is not already taken).</p>
+ *
+ * The request conflicts with the current state of the resource. Nothing was changed. Depending on `reason`, the request may succeed if
+ * retried once the resource reaches a settled state, or it may require different input (for example a name that is not already taken).
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or update, read the resource back before retrying. Retryable: the same request may succeed later.</p>
+ *
+ * The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or
+ * update, read the resource back before retrying. Retryable: the same request may succeed later.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is still being created, can also be reported this way.</p>
+ *
+ * The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is
+ * still being created, can also be reported this way.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring <code>retryAfterSeconds</code> when it is present.</p>
+ *
+ * The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring
+ * `retryAfterSeconds` when it is present.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use <code>reason</code> to branch in code and <code>message</code> for the human-readable detail of which field or combination of fields was at fault.</p>
+ *
+ * The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use
+ * `reason` to branch in code and `message` for the human-readable detail of which field or combination of fields was at fault.
  *
  * @throws {@link CredentialBrokerControlServiceException}
- * <p>Base exception class for all service exceptions from CredentialBrokerControl service.</p>
  *
+ * Base exception class for all service exceptions from CredentialBrokerControl service.
  *
  * @public
  */

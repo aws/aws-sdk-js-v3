@@ -303,7 +303,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -359,18 +360,20 @@ export type PollyClientResolvedConfigType = __SmithyResolvedConfiguration<__Http
 /**
  * @public
  *
- *  The resolved configuration interface of PollyClient class. This is resolved and normalized from the {@link PollyClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PollyClient class. This is resolved and normalized from the
+ *  {@link PollyClientConfig | constructor configuration interface}.
  */
 export interface PollyClientResolvedConfig extends PollyClientResolvedConfigType {}
 
 /**
- * <p>Amazon Polly is a web service that makes it easy to synthesize speech from
- *       text.</p>
- *          <p>The Amazon Polly service provides API operations for synthesizing
- *       high-quality speech from plain text and Speech Synthesis Markup Language
- *       (SSML), along with managing pronunciations lexicons that enable you to get
- *       the best results for your application domain.</p>
- *          <p>Authenticated API calls must be signed using the Signature Version 4 Signing Process. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html">Signing Amazon Web Services API Requests</a> in the <i>IAM User Guide</i>.</p>
+ * Amazon Polly is a web service that makes it easy to synthesize speech from text.
+ *
+ * The Amazon Polly service provides API operations for synthesizing high-quality speech from plain text and Speech Synthesis Markup
+ * Language (SSML), along with managing pronunciations lexicons that enable you to get the best results for your application domain.
+ *
+ * Authenticated API calls must be signed using the Signature Version 4 Signing Process. For more information, see [Signing Amazon Web
+ * Services API Requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html) in the *IAM User Guide*.
+ *
  * @public
  */
 export class PollyClient extends __Client<
@@ -380,7 +383,8 @@ export class PollyClient extends __Client<
   PollyClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PollyClient class. This is resolved and normalized from the {@link PollyClientConfig | constructor configuration interface}.
+   * The resolved configuration of PollyClient class. This is resolved and normalized from the
+   * {@link PollyClientConfig | constructor configuration interface}.
    */
   readonly config: PollyClientResolvedConfig;
 

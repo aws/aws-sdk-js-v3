@@ -1,7 +1,8 @@
 // smithy-typescript generated code
 /* eslint-disable */
 /**
- * API Portal discovers the APIs running in your AWS accounts and organization, lets you manage them as Managed APIs, and publishes their documentation to developer portals.
+ * API Portal discovers the APIs running in your AWS accounts and organization, lets you manage them as Managed APIs, and publishes their
+ * documentation to developer portals.
  *
  * @packageDocumentation
  */

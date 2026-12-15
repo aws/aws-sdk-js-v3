@@ -23,7 +23,8 @@ export interface CreateFleetCommandInput extends CreateFleetRequest {}
 export interface CreateFleetCommandOutput extends CreateFleetResponse, __MetadataBearer {}
 
 /**
- * Creates a fleet. Fleets gather information relating to compute, or capacity, for renders within your farms. You can choose to manage your own capacity or opt to have fleets fully managed by Deadline Cloud.
+ * Creates a fleet. Fleets gather information relating to compute, or capacity, for renders within your farms. You can choose to manage
+ * your own capacity or opt to have fleets fully managed by Deadline Cloud.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -209,7 +210,8 @@ export interface CreateFleetCommandOutput extends CreateFleetResponse, __Metadat
  *  The requested resource can't be found.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  You exceeded your service quota. Service quotas, also referred to as limits, are the maximum number of service resources or operations for your Amazon Web Services account.
+ *  You exceeded your service quota. Service quotas, also referred to as limits, are the maximum number of service resources or operations
+ *  for your Amazon Web Services account.
  *
  * @throws {@link ThrottlingException} (client fault)
  *  Your request exceeded a request rate quota.
@@ -218,8 +220,8 @@ export interface CreateFleetCommandOutput extends CreateFleetResponse, __Metadat
  *  The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters.
  *
  * @throws {@link DeadlineServiceException}
- * <p>Base exception class for all service exceptions from Deadline service.</p>
  *
+ * Base exception class for all service exceptions from Deadline service.
  *
  * @public
  */

@@ -228,7 +228,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -268,7 +269,8 @@ export type AgentDiscoveryClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of AgentDiscoveryClient class. This is resolved and normalized from the {@link AgentDiscoveryClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AgentDiscoveryClient class. This is resolved and normalized from the
+ *  {@link AgentDiscoveryClientConfig | constructor configuration interface}.
  */
 export interface AgentDiscoveryClientResolvedConfig extends AgentDiscoveryClientResolvedConfigType {}
 
@@ -284,7 +286,8 @@ export class AgentDiscoveryClient extends __Client<
   AgentDiscoveryClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AgentDiscoveryClient class. This is resolved and normalized from the {@link AgentDiscoveryClientConfig | constructor configuration interface}.
+   * The resolved configuration of AgentDiscoveryClient class. This is resolved and normalized from the
+   * {@link AgentDiscoveryClientConfig | constructor configuration interface}.
    */
   readonly config: AgentDiscoveryClientResolvedConfig;
 

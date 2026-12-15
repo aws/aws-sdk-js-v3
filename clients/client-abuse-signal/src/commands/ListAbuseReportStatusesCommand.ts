@@ -23,7 +23,13 @@ export interface ListAbuseReportStatusesCommandInput extends ListAbuseReportStat
 export interface ListAbuseReportStatusesCommandOutput extends ListAbuseReportStatusesResponse, __MetadataBearer {}
 
 /**
- * <p>Lists abuse report statuses for the calling account, ordered by submission time, with optional filtering and pagination.</p> <p>Use the <code>correlationId</code> parameter to filter results by the reporter-provided correlation ID that was specified during report submission.</p> <p>Results are paginated. Use <code>nextToken</code> to retrieve additional results.</p>
+ * Lists abuse report statuses for the calling account, ordered by submission time, with optional filtering and pagination.
+ *
+ * Use the `correlationId` parameter to filter results by the reporter-provided correlation ID that was specified during report
+ * submission.
+ *
+ * Results are paginated. Use `nextToken` to retrieve additional results.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,20 +67,28 @@ export interface ListAbuseReportStatusesCommandOutput extends ListAbuseReportSta
  * @see {@link AbuseSignalClientResolvedConfig | config} for AbuseSignalClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller does not have sufficient access to perform this operation. Verify that the caller has the specific IAM permission for the operation it is calling (for example, <code>abuse:CreateAbuseReport</code>, <code>abuse:GetAbuseReportStatus</code>, or <code>abuse:ListAbuseReportStatuses</code>). Grant only the actions each caller requires.</p>
+ *
+ * The caller does not have sufficient access to perform this operation. Verify that the caller has the specific IAM permission for the
+ * operation it is calling (for example, `abuse:CreateAbuseReport`, `abuse:GetAbuseReportStatus`, or `abuse:ListAbuseReportStatuses`).
+ * Grant only the actions each caller requires.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An unexpected error occurred during the processing of the request. This error is retryable; check the <code>Retry-After</code> header before you retry.</p>
+ *
+ * An unexpected error occurred during the processing of the request. This error is retryable; check the `Retry-After` header before you
+ * retry.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. This error is retryable; retry with exponential backoff.</p>
+ *
+ * The request was denied due to request throttling. This error is retryable; retry with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service, which indicates that the request is not well-formed. Check <code>fieldList</code> for the specific members that failed validation.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service, which indicates that the request is not well-formed. Check
+ * `fieldList` for the specific members that failed validation.
  *
  * @throws {@link AbuseSignalServiceException}
- * <p>Base exception class for all service exceptions from AbuseSignal service.</p>
  *
+ * Base exception class for all service exceptions from AbuseSignal service.
  *
  * @example List abuse report statuses
  * ```javascript

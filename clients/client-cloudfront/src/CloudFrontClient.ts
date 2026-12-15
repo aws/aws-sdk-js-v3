@@ -1116,7 +1116,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -1156,12 +1157,18 @@ export type CloudFrontClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of CloudFrontClient class. This is resolved and normalized from the {@link CloudFrontClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudFrontClient class. This is resolved and normalized from the
+ *  {@link CloudFrontClientConfig | constructor configuration interface}.
  */
 export interface CloudFrontClientResolvedConfig extends CloudFrontClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon CloudFront</fullname> <p>This is the <i>Amazon CloudFront API Reference</i>. This guide is for developers who need detailed information about CloudFront API actions, data types, and errors. For detailed information about CloudFront features, see the <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html">Amazon CloudFront Developer Guide</a>.</p>
+ * Amazon CloudFront
+ *
+ * This is the *Amazon CloudFront API Reference*. This guide is for developers who need detailed information about CloudFront API actions,
+ * data types, and errors. For detailed information about CloudFront features, see the [Amazon CloudFront Developer
+ * Guide](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html).
+ *
  * @public
  */
 export class CloudFrontClient extends __Client<
@@ -1171,7 +1178,8 @@ export class CloudFrontClient extends __Client<
   CloudFrontClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudFrontClient class. This is resolved and normalized from the {@link CloudFrontClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudFrontClient class. This is resolved and normalized from the
+   * {@link CloudFrontClientConfig | constructor configuration interface}.
    */
   readonly config: CloudFrontClientResolvedConfig;
 

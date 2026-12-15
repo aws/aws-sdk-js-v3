@@ -53,7 +53,8 @@ export interface DeleteOneTimePriceCommandOutput extends DeleteOneTimePriceRespo
  *  The caller does not have sufficient permission to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  The request conflicts with the current state of the resource, such as a duplicate identifier or a version mismatch. Retrieve the current state of the resource and retry the request.
+ *  The request conflicts with the current state of the resource, such as a duplicate identifier or a version mismatch. Retrieve the
+ *  current state of the resource and retry the request.
  *
  * @throws {@link InternalServerException} (server fault)
  *  An unexpected error occurred while processing the request.
@@ -77,8 +78,8 @@ export interface DeleteOneTimePriceCommandOutput extends DeleteOneTimePriceRespo
  *  The request failed input validation.
  *
  * @throws {@link AppMonetizationServiceException}
- * <p>Base exception class for all service exceptions from AppMonetization service.</p>
  *
+ * Base exception class for all service exceptions from AppMonetization service.
  *
  * @public
  */

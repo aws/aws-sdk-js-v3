@@ -23,8 +23,13 @@ export interface ListWhatsAppUsernameSuggestionsCommandInput extends ListWhatsAp
 export interface ListWhatsAppUsernameSuggestionsCommandOutput extends ListWhatsAppUsernameSuggestionsOutput, __MetadataBearer {}
 
 /**
- * <p>Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call <code>UpdateWhatsAppUsername</code>. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first.</p>
- *          <p>If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns <code>AccessDeniedException</code>. Accept the agreement, and then retry the request.</p>
+ * Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more
+ * likely to be approved. To adopt one, call `UpdateWhatsAppUsername`. If a Facebook Page or Instagram account already uses a suggested
+ * username, you must link your phone number to that account first.
+ *
+ * If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns `AccessDeniedException`.
+ * Accept the agreement, and then retry the request.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -53,30 +58,36 @@ export interface ListWhatsAppUsernameSuggestionsCommandOutput extends ListWhatsA
  * @see {@link SocialMessagingClientResolvedConfig | config} for SocialMessagingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link DependencyException} (server fault)
- *  <p>Thrown when performing an action because a dependency would be broken.</p>
+ *
+ * Thrown when performing an action because a dependency would be broken.
  *
  * @throws {@link InternalServiceException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception, or
- *          failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception, or failure.
  *
  * @throws {@link InvalidParametersException} (client fault)
- *  <p>One or more parameters provided to the action are not valid.</p>
+ *
+ * One or more parameters provided to the action are not valid.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource was not found.</p>
+ *
+ * The resource was not found.
  *
  * @throws {@link ThrottledRequestException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request contains an invalid parameter value. </p>
+ *
+ * The request contains an invalid parameter value.
  *
  * @throws {@link SocialMessagingServiceException}
- * <p>Base exception class for all service exceptions from SocialMessaging service.</p>
  *
+ * Base exception class for all service exceptions from SocialMessaging service.
  *
  * @public
  */

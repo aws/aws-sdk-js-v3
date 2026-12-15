@@ -23,26 +23,21 @@ export interface GetScopedCredentialsCommandInput extends GetScopedCredentialsRe
 export interface GetScopedCredentialsCommandOutput extends GetScopedCredentialsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns a set of temporary security credentials that are scoped down from the caller's
- *       existing temporary security credentials. <code>GetScopedCredentials</code> preserves the
- *       caller's identity while narrowing the permissions and optionally shortening the session
- *       lifetime.</p>
- *          <p>For a comparison of <code>GetScopedCredentials</code> with the other API operations that
- *          produce temporary security credentials, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html">Requesting Temporary Security
- *             Credentials</a> and <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_sts-comparison.html">Compare STS
- *             credentials</a> in the IAM User Guide.</p>
- *          <p>
- *             <b>Credential requirements</b>
- *          </p>
- *          <p>You can only call <code>GetScopedCredentials</code> with temporary security credentials,
- *          for example, credentials from an assumed role or a federated session. You cannot call it
- *          with IAM user credentials or root credentials. If you want to scope down IAM user
- *          credentials, first call <code>GetSessionToken</code> to get temporary security credentials,
- *          and then call <code>GetScopedCredentials</code> with those credentials.</p>
- *          <note>
- *             <p>The <code>GetScopedCredentials</code> API is not available on the STS Global
- *             endpoint.</p>
- *          </note>
+ * Returns a set of temporary security credentials that are scoped down from the caller's existing temporary security credentials.
+ * `GetScopedCredentials` preserves the caller's identity while narrowing the permissions and optionally shortening the session lifetime.
+ *
+ * For a comparison of `GetScopedCredentials` with the other API operations that produce temporary security credentials, see [Requesting
+ * Temporary Security Credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html) and [Compare STS
+ * credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_sts-comparison.html) in the IAM User Guide.
+ *
+ * **Credential requirements**
+ *
+ * You can only call `GetScopedCredentials` with temporary security credentials, for example, credentials from an assumed role or a
+ * federated session. You cannot call it with IAM user credentials or root credentials. If you want to scope down IAM user credentials,
+ * first call `GetSessionToken` to get temporary security credentials, and then call `GetScopedCredentials` with those credentials.
+ *
+ * > **Note:** The `GetScopedCredentials` API is not available on the STS Global endpoint.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -85,35 +80,34 @@ export interface GetScopedCredentialsCommandOutput extends GetScopedCredentialsR
  * @see {@link STSClientResolvedConfig | config} for STSClient's `config` shape.
  *
  * @throws {@link InsufficientSessionLifetimeException} (client fault)
- *  <p>The request was rejected because the requested <code>DurationSeconds</code> is greater
- *             than the remaining lifetime of the calling session. <code>GetScopedCredentials</code>
- *             cannot extend a session beyond its original expiration. Request a duration that is less
- *             than or equal to the calling session's remaining lifetime, or omit
- *             <code>DurationSeconds</code> to inherit it.</p>
+ *
+ * The request was rejected because the requested `DurationSeconds` is greater than the remaining lifetime of the calling session.
+ * `GetScopedCredentials` cannot extend a session beyond its original expiration. Request a duration that is less than or equal to the
+ * calling session's remaining lifetime, or omit `DurationSeconds` to inherit it.
  *
  * @throws {@link InvalidSubjectCredentialsException} (client fault)
- *  <p>The request was rejected because the session used to call
- *         <code>GetScopedCredentials</code> is not a valid session. The calling session's credentials
- *         could not be validated or resolved.</p>
+ *
+ * The request was rejected because the session used to call `GetScopedCredentials` is not a valid session. The calling session's
+ * credentials could not be validated or resolved.
  *
  * @throws {@link MalformedPolicyDocumentException} (client fault)
- *  <p>The request was rejected because the policy document was malformed. The error message
- *             describes the specific error.</p>
+ *
+ * The request was rejected because the policy document was malformed. The error message describes the specific error.
  *
  * @throws {@link PackedPolicyTooLargeException} (client fault)
- *  <p>The request was rejected because the session token exceeded the maximum allowed size.
- *             The error message reports the session token size and the maximum allowed size, both in
- *             bytes. Session policies and session tags add to the session token size. For more
- *             information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing Session Tags in STS</a> in
- *             the <i>IAM User Guide</i>.</p>
- *          <p>You might receive this error even though you meet the individual session policy and
- *             session tag limits. Monitor <code>SessionTokenUtilization</code> to track how close the
- *             session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM and STS Entity Character Limits</a> in the <i>IAM User
- *                 Guide</i>.</p>
+ *
+ * The request was rejected because the session token exceeded the maximum allowed size. The error message reports the session token size
+ * and the maximum allowed size, both in bytes. Session policies and session tags add to the session token size. For more information, see
+ * [Passing Session Tags in STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html) in the *IAM User Guide*.
+ *
+ * You might receive this error even though you meet the individual session policy and session tag limits. Monitor
+ * `SessionTokenUtilization` to track how close the session token is to the maximum allowed size. For more information, see [IAM and STS
+ * Entity Character Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length)
+ * in the *IAM User Guide*.
  *
  * @throws {@link STSServiceException}
- * <p>Base exception class for all service exceptions from STS service.</p>
  *
+ * Base exception class for all service exceptions from STS service.
  *
  * @example To scope down existing temporary credentials
  * ```javascript

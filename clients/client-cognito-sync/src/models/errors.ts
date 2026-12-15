@@ -4,7 +4,8 @@ import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/
 import { CognitoSyncServiceException as __BaseException } from "./CognitoSyncServiceException";
 
 /**
- * An exception thrown when a bulk publish operation is requested less than 24 hours after a previous bulk publish operation completed successfully.
+ * An exception thrown when a bulk publish operation is requested less than 24 hours after a previous bulk publish operation completed
+ * successfully.
  * @public
  */
 export class AlreadyStreamedException extends __BaseException {
@@ -198,7 +199,8 @@ export class InvalidConfigurationException extends __BaseException {
 }
 
 /**
- * <p>Thrown if there are parallel requests to modify a resource.</p>
+ * Thrown if there are parallel requests to modify a resource.
+ *
  * @public
  */
 export class ConcurrentModificationException extends __BaseException {
@@ -219,7 +221,8 @@ export class ConcurrentModificationException extends __BaseException {
 }
 
 /**
- * <p>The AWS Lambda function returned invalid output or an exception.</p>
+ * The AWS Lambda function returned invalid output or an exception.
+ *
  * @public
  */
 export class InvalidLambdaFunctionOutputException extends __BaseException {
@@ -240,7 +243,8 @@ export class InvalidLambdaFunctionOutputException extends __BaseException {
 }
 
 /**
- * <p>AWS Lambda throttled your account, please contact AWS Support</p>
+ * AWS Lambda throttled your account, please contact AWS Support
+ *
  * @public
  */
 export class LambdaThrottledException extends __BaseException {

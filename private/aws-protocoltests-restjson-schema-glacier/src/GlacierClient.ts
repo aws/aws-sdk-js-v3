@@ -242,7 +242,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -284,7 +285,8 @@ export type GlacierClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of GlacierClient class. This is resolved and normalized from the {@link GlacierClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of GlacierClient class. This is resolved and normalized from the
+ *  {@link GlacierClientConfig | constructor configuration interface}.
  */
 export interface GlacierClientResolvedConfig extends GlacierClientResolvedConfigType {}
 
@@ -298,7 +300,8 @@ export class GlacierClient extends __Client<
   GlacierClientResolvedConfig
 > {
   /**
-   * The resolved configuration of GlacierClient class. This is resolved and normalized from the {@link GlacierClientConfig | constructor configuration interface}.
+   * The resolved configuration of GlacierClient class. This is resolved and normalized from the
+   * {@link GlacierClientConfig | constructor configuration interface}.
    */
   readonly config: GlacierClientResolvedConfig;
 

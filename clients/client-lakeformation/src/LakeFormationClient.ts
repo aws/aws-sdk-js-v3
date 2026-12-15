@@ -583,7 +583,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -629,13 +630,16 @@ export type LakeFormationClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of LakeFormationClient class. This is resolved and normalized from the {@link LakeFormationClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LakeFormationClient class. This is resolved and normalized from the
+ *  {@link LakeFormationClientConfig | constructor configuration interface}.
  */
 export interface LakeFormationClientResolvedConfig extends LakeFormationClientResolvedConfigType {}
 
 /**
- * <fullname>Lake Formation</fullname>
- *          <p>Defines the public endpoint for the Lake Formation service.</p>
+ * Lake Formation
+ *
+ * Defines the public endpoint for the Lake Formation service.
+ *
  * @public
  */
 export class LakeFormationClient extends __Client<
@@ -645,7 +649,8 @@ export class LakeFormationClient extends __Client<
   LakeFormationClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LakeFormationClient class. This is resolved and normalized from the {@link LakeFormationClientConfig | constructor configuration interface}.
+   * The resolved configuration of LakeFormationClient class. This is resolved and normalized from the
+   * {@link LakeFormationClientConfig | constructor configuration interface}.
    */
   readonly config: LakeFormationClientResolvedConfig;
 

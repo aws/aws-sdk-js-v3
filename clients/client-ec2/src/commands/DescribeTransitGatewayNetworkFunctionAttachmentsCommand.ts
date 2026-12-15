@@ -26,7 +26,9 @@ export interface DescribeTransitGatewayNetworkFunctionAttachmentsCommandInput ex
 export interface DescribeTransitGatewayNetworkFunctionAttachmentsCommandOutput extends DescribeTransitGatewayNetworkFunctionAttachmentsResult, __MetadataBearer {}
 
 /**
- * <p>Describes one or more network function attachments. You can describe attachments that you own or that are attached to a transit gateway that you own.</p>
+ * Describes one or more network function attachments. You can describe attachments that you own or that are attached to a transit gateway
+ * that you own.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -89,8 +91,8 @@ export interface DescribeTransitGatewayNetworkFunctionAttachmentsCommandOutput e
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

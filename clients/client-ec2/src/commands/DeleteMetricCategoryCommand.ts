@@ -23,9 +23,12 @@ export interface DeleteMetricCategoryCommandInput extends DeleteMetricCategoryRe
 export interface DeleteMetricCategoryCommandOutput extends DeleteMetricCategoryResult, __MetadataBearer {}
 
 /**
- * <p>Deletes the specified metric category. Associations between the metric category and
- *             your instances are removed asynchronously.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html#detailed-monitoring-metric-categories">Use metric categories for additional metrics</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * Deletes the specified metric category. Associations between the metric category and your instances are removed asynchronously.
+ *
+ * For more information, see [Use metric categories for additional
+ * metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/manage-detailed-monitoring.html#detailed-monitoring-metric-categories) in
+ * the *Amazon EC2 User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -53,8 +56,8 @@ export interface DeleteMetricCategoryCommandOutput extends DeleteMetricCategoryR
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

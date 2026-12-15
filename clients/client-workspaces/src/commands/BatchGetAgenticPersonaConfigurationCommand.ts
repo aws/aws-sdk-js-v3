@@ -26,7 +26,9 @@ export interface BatchGetAgenticPersonaConfigurationCommandInput extends BatchGe
 export interface BatchGetAgenticPersonaConfigurationCommandOutput extends BatchGetAgenticPersonaConfigurationResult, __MetadataBearer {}
 
 /**
- * <p>Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona configurations, the operation returns <code>AccessDeniedException</code> and no results.</p>
+ * Describes the specified agentic persona configurations. If you don't have permission to describe any one of the specified persona
+ * configurations, the operation returns `AccessDeniedException` and no results.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -82,17 +84,20 @@ export interface BatchGetAgenticPersonaConfigurationCommandOutput extends BatchG
  * @see {@link WorkSpacesClientResolvedConfig | config} for WorkSpacesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The user is not authorized to access a resource.</p>
+ *
+ * The user is not authorized to access a resource.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled. Retry the request with exponential backoff.</p>
+ *
+ * The request was throttled. Retry the request with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+ *
+ * Your request failed validation. Check the error message for the parameter that isn't valid.
  *
  * @throws {@link WorkSpacesServiceException}
- * <p>Base exception class for all service exceptions from WorkSpaces service.</p>
  *
+ * Base exception class for all service exceptions from WorkSpaces service.
  *
  * @example Example – Getting a persona configuration
  * ```javascript

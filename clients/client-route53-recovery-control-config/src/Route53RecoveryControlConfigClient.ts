@@ -339,7 +339,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -359,7 +360,8 @@ export type Route53RecoveryControlConfigClientConfigType = Partial<__SmithyConfi
 /**
  * @public
  *
- *  The configuration interface of Route53RecoveryControlConfigClient class constructor that set the region, credentials and other options.
+ *  The configuration interface of Route53RecoveryControlConfigClient class constructor that set the region, credentials and other
+ *  options.
  */
 export interface Route53RecoveryControlConfigClientConfig extends Route53RecoveryControlConfigClientConfigType {}
 
@@ -379,12 +381,14 @@ export type Route53RecoveryControlConfigClientResolvedConfigType = __SmithyResol
 /**
  * @public
  *
- *  The resolved configuration interface of Route53RecoveryControlConfigClient class. This is resolved and normalized from the {@link Route53RecoveryControlConfigClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of Route53RecoveryControlConfigClient class. This is resolved and normalized from the
+ *  {@link Route53RecoveryControlConfigClientConfig | constructor configuration interface}.
  */
 export interface Route53RecoveryControlConfigClientResolvedConfig extends Route53RecoveryControlConfigClientResolvedConfigType {}
 
 /**
- * <p>Recovery Control Configuration API Reference for Amazon Route 53 Application Recovery Controller</p>
+ * Recovery Control Configuration API Reference for Amazon Route 53 Application Recovery Controller
+ *
  * @public
  */
 export class Route53RecoveryControlConfigClient extends __Client<
@@ -394,7 +398,8 @@ export class Route53RecoveryControlConfigClient extends __Client<
   Route53RecoveryControlConfigClientResolvedConfig
 > {
   /**
-   * The resolved configuration of Route53RecoveryControlConfigClient class. This is resolved and normalized from the {@link Route53RecoveryControlConfigClientConfig | constructor configuration interface}.
+   * The resolved configuration of Route53RecoveryControlConfigClient class. This is resolved and normalized from the
+   * {@link Route53RecoveryControlConfigClientConfig | constructor configuration interface}.
    */
   readonly config: Route53RecoveryControlConfigClientResolvedConfig;
 

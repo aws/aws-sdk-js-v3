@@ -23,16 +23,15 @@ export interface DeleteMetricDataQueryDefinitionCommandInput extends DeleteMetri
 export interface DeleteMetricDataQueryDefinitionCommandOutput extends DeleteMetricDataQueryDefinitionOutput, __MetadataBearer {}
 
 /**
- * <p>Deletes a metric data query definition.</p>
- *          <p>This operation is idempotent. If the definition doesn't exist, the operation succeeds
- *             without returning an error.</p>
- *          <p>
- *             <b>Permissions</b>
- *          </p>
- *          <p>To delete a definition, you need the
- *                 <code>cloudwatch:DeleteMetricDataQueryDefinition</code> permission on the metric
- *             data query definition resource. You can use the <code>aws:ResourceTag/$\{TagKey\}</code>
- *             condition key to control access based on the tags of the definition.</p>
+ * Deletes a metric data query definition.
+ *
+ * This operation is idempotent. If the definition doesn't exist, the operation succeeds without returning an error.
+ *
+ * **Permissions**
+ *
+ * To delete a definition, you need the `cloudwatch:DeleteMetricDataQueryDefinition` permission on the metric data query definition
+ * resource. You can use the `aws:ResourceTag/$\{TagKey\}` condition key to control access based on the tags of the definition.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -57,8 +56,8 @@ export interface DeleteMetricDataQueryDefinitionCommandOutput extends DeleteMetr
  * @see {@link CloudWatchClientResolvedConfig | config} for CloudWatchClient's `config` shape.
  *
  * @throws {@link CloudWatchServiceException}
- * <p>Base exception class for all service exceptions from CloudWatch service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatch service.
  *
  * @public
  */

@@ -23,18 +23,18 @@ export interface ListMetricDataQueryDefinitionsCommandInput extends ListMetricDa
 export interface ListMetricDataQueryDefinitionsCommandOutput extends ListMetricDataQueryDefinitionsOutput, __MetadataBearer {}
 
 /**
- * <p>Lists the metric data query definitions in your account and Region.</p>
- *          <p>The results are summaries that don't include the expression. To get the full
- *             definition, call <code>GetMetricDataQueryDefinition</code> with its ID.</p>
- *          <p>This operation supports pagination. Use the <code>MaxResults</code> and
- *                 <code>NextToken</code> parameters to retrieve results in multiple calls.</p>
- *          <p>
- *             <b>Permissions</b>
- *          </p>
- *          <p>To list definitions, you need the
- *                 <code>cloudwatch:ListMetricDataQueryDefinitions</code> permission. This permission
- *             applies to all definitions in the account and Region. The results aren't filtered by
- *             tags.</p>
+ * Lists the metric data query definitions in your account and Region.
+ *
+ * The results are summaries that don't include the expression. To get the full definition, call `GetMetricDataQueryDefinition` with its
+ * ID.
+ *
+ * This operation supports pagination. Use the `MaxResults` and `NextToken` parameters to retrieve results in multiple calls.
+ *
+ * **Permissions**
+ *
+ * To list definitions, you need the `cloudwatch:ListMetricDataQueryDefinitions` permission. This permission applies to all definitions in
+ * the account and Region. The results aren't filtered by tags.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -70,8 +70,8 @@ export interface ListMetricDataQueryDefinitionsCommandOutput extends ListMetricD
  * @see {@link CloudWatchClientResolvedConfig | config} for CloudWatchClient's `config` shape.
  *
  * @throws {@link CloudWatchServiceException}
- * <p>Base exception class for all service exceptions from CloudWatch service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatch service.
  *
  * @public
  */

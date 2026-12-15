@@ -23,7 +23,12 @@ export interface ListDatasetsCommandInput extends ListDatasetsInput {}
 export interface ListDatasetsCommandOutput extends ListDatasetsOutput, __MetadataBearer {}
 
 /**
- * <p>Lists the Datasets in a Domain. You can list only the datasets of one type. The operation doesn't return datasets whose status is DELETED, and the order of the results isn't specified. We recommend using pagination to ensure that the operation returns quickly and successfully.</p> <p>Datasets are in preview release and are subject to change.</p>
+ * Lists the Datasets in a Domain. You can list only the datasets of one type. The operation doesn't return datasets whose status is
+ * DELETED, and the order of the results isn't specified. We recommend using pagination to ensure that the operation returns quickly and
+ * successfully.
+ *
+ * Datasets are in preview release and are subject to change.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,23 +70,28 @@ export interface ListDatasetsCommandOutput extends ListDatasetsOutput, __Metadat
  * @see {@link ConnectHealthClientResolvedConfig | config} for ConnectHealthClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>This error is thrown when the client does not supply proper credentials to the API.</p>
+ *
+ * This error is thrown when the client does not supply proper credentials to the API.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>This error is thrown when a transient error causes our API to fail.</p>
+ *
+ * This error is thrown when a transient error causes our API to fail.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>This error is thrown when the requested resource is not found.</p>
+ *
+ * This error is thrown when the requested resource is not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>This error is thrown when the client exceeds the allowed request rate.</p>
+ *
+ * This error is thrown when the client exceeds the allowed request rate.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>This error is thrown when the client supplies invalid input to the API.</p>
+ *
+ * This error is thrown when the client supplies invalid input to the API.
  *
  * @throws {@link ConnectHealthServiceException}
- * <p>Base exception class for all service exceptions from ConnectHealth service.</p>
  *
+ * Base exception class for all service exceptions from ConnectHealth service.
  *
  * @public
  */

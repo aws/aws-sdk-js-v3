@@ -303,7 +303,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -343,12 +344,14 @@ export type Route53ProfilesClientResolvedConfigType = __SmithyResolvedConfigurat
 /**
  * @public
  *
- *  The resolved configuration interface of Route53ProfilesClient class. This is resolved and normalized from the {@link Route53ProfilesClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of Route53ProfilesClient class. This is resolved and normalized from the
+ *  {@link Route53ProfilesClientConfig | constructor configuration interface}.
  */
 export interface Route53ProfilesClientResolvedConfig extends Route53ProfilesClientResolvedConfigType {}
 
 /**
- * <p> With Amazon Route 53 Profiles you can share Route 53 configurations with VPCs and Amazon Web Services accounts </p>
+ * With Amazon Route 53 Profiles you can share Route 53 configurations with VPCs and Amazon Web Services accounts
+ *
  * @public
  */
 export class Route53ProfilesClient extends __Client<
@@ -358,7 +361,8 @@ export class Route53ProfilesClient extends __Client<
   Route53ProfilesClientResolvedConfig
 > {
   /**
-   * The resolved configuration of Route53ProfilesClient class. This is resolved and normalized from the {@link Route53ProfilesClientConfig | constructor configuration interface}.
+   * The resolved configuration of Route53ProfilesClient class. This is resolved and normalized from the
+   * {@link Route53ProfilesClientConfig | constructor configuration interface}.
    */
   readonly config: Route53ProfilesClientResolvedConfig;
 

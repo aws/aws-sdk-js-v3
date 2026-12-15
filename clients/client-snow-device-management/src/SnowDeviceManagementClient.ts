@@ -273,7 +273,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -313,12 +314,14 @@ export type SnowDeviceManagementClientResolvedConfigType = __SmithyResolvedConfi
 /**
  * @public
  *
- *  The resolved configuration interface of SnowDeviceManagementClient class. This is resolved and normalized from the {@link SnowDeviceManagementClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SnowDeviceManagementClient class. This is resolved and normalized from the
+ *  {@link SnowDeviceManagementClientConfig | constructor configuration interface}.
  */
 export interface SnowDeviceManagementClientResolvedConfig extends SnowDeviceManagementClientResolvedConfigType {}
 
 /**
- * <p>Amazon Web Services Snow Device Management documentation.</p>
+ * Amazon Web Services Snow Device Management documentation.
+ *
  * @public
  */
 export class SnowDeviceManagementClient extends __Client<
@@ -328,7 +331,8 @@ export class SnowDeviceManagementClient extends __Client<
   SnowDeviceManagementClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SnowDeviceManagementClient class. This is resolved and normalized from the {@link SnowDeviceManagementClientConfig | constructor configuration interface}.
+   * The resolved configuration of SnowDeviceManagementClient class. This is resolved and normalized from the
+   * {@link SnowDeviceManagementClientConfig | constructor configuration interface}.
    */
   readonly config: SnowDeviceManagementClientResolvedConfig;
 

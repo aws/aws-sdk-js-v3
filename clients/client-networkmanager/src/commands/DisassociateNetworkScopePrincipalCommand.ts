@@ -26,7 +26,12 @@ export interface DisassociateNetworkScopePrincipalCommandInput extends Disassoci
 export interface DisassociateNetworkScopePrincipalCommandOutput extends DisassociateNetworkScopePrincipalResponse, __MetadataBearer {}
 
 /**
- * <p>Disassociates a principal from a network scope. The network scope must be in the <code>AVAILABLE</code> state. This operation is idempotent: if the principal is already <code>DISASSOCIATING</code>, the operation returns it unchanged. When the removal is complete, the principal is deleted, and later requests return <code>ResourceNotFoundException</code>. The principal is returned in a transitional state. To track it, call <code>ListNetworkScopePrincipals</code>. An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is removed and is no longer returned.</p>
+ * Disassociates a principal from a network scope. The network scope must be in the `AVAILABLE` state. This operation is idempotent: if
+ * the principal is already `DISASSOCIATING`, the operation returns it unchanged. When the removal is complete, the principal is deleted,
+ * and later requests return `ResourceNotFoundException`. The principal is returned in a transitional state. To track it, call
+ * `ListNetworkScopePrincipals`. An association becomes `ASSOCIATED` or `FAILED`. A disassociated principal is removed and is no longer
+ * returned.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -60,27 +65,32 @@ export interface DisassociateNetworkScopePrincipalCommandOutput extends Disassoc
  * @see {@link NetworkManagerClientResolvedConfig | config} for NetworkManagerClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict processing the request. Updating or deleting the resource can
- *             cause an inconsistent state.</p>
+ *
+ * There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request has failed due to an internal error.</p>
+ *
+ * The request has failed due to an internal error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource could not be found.</p>
+ *
+ * The specified resource could not be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints.</p>
+ *
+ * The input fails to satisfy the constraints.
  *
  * @throws {@link NetworkManagerServiceException}
- * <p>Base exception class for all service exceptions from NetworkManager service.</p>
  *
+ * Base exception class for all service exceptions from NetworkManager service.
  *
  * @example Example – Disassociating an account from a network scope
  * ```javascript

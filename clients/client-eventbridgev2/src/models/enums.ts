@@ -77,7 +77,7 @@ export type WebhookSignedMessageComposition =
  */
 export const WebhookDeduplicationType = {
   /**
-   * <p>Duplicates are detected by a hash of the event content.</p>
+   * Duplicates are detected by a hash of the event content.
    */
   CONTENT_BASED: "CONTENT_BASED",
 } as const;
@@ -230,11 +230,11 @@ export type MskConnectivity = (typeof MskConnectivity)[keyof typeof MskConnectiv
  */
 export const PointType = {
   /**
-   * <p>Start from the earliest available event.</p>
+   * Start from the earliest available event.
    */
   HORIZON: "HORIZON",
   /**
-   * <p>Start from a specific timestamp.</p>
+   * Start from a specific timestamp.
    */
   TIMESTAMP: "TIMESTAMP",
 } as const;
@@ -249,7 +249,7 @@ export type PointType = (typeof PointType)[keyof typeof PointType];
  */
 export const RetryStrategy = {
   /**
-   * <p>Retry all exceptions regardless of classification.</p>
+   * Retry all exceptions regardless of classification.
    */
   ALL: "ALL",
 } as const;
@@ -264,11 +264,11 @@ export type RetryStrategy = (typeof RetryStrategy)[keyof typeof RetryStrategy];
  */
 export const StartingPosition = {
   /**
-   * <p>Start from the latest events.</p>
+   * Start from the latest events.
    */
   LATEST: "LATEST",
   /**
-   * <p>Start from a specific point in time.</p>
+   * Start from a specific point in time.
    */
   POINT_IN_TIME: "POINT_IN_TIME",
 } as const;
@@ -296,15 +296,15 @@ export type SubscriberState = (typeof SubscriberState)[keyof typeof SubscriberSt
  */
 export const TransformerType = {
   /**
-   * <p>Transform the event using a JSONata expression.</p>
+   * Transform the event using a JSONata expression.
    */
   JSONATA: "JSONATA",
   /**
-   * <p>Deliver the raw event payload.</p>
+   * Deliver the raw event payload.
    */
   RAW: "RAW",
   /**
-   * <p>Deliver the event with metadata envelope.</p>
+   * Deliver the event with metadata envelope.
    */
   WITH_METADATA: "WITH_METADATA",
 } as const;
@@ -360,11 +360,11 @@ export type EventSourceType = (typeof EventSourceType)[keyof typeof EventSourceT
  */
 export const SuccessCode = {
   /**
-   * <p>The event was identified as a duplicate and was not re-published.</p>
+   * The event was identified as a duplicate and was not re-published.
    */
   DEDUPLICATED: "DEDUPLICATED",
   /**
-   * <p>The event was published to the message store.</p>
+   * The event was published to the message store.
    */
   PUBLISHED: "PUBLISHED",
 } as const;
@@ -379,11 +379,11 @@ export type SuccessCode = (typeof SuccessCode)[keyof typeof SuccessCode];
  */
 export const ResumePosition = {
   /**
-   * <p>Continue delivery from where it stopped (last persisted progress).</p>
+   * Continue delivery from where it stopped (last persisted progress).
    */
   LAST_PROCESSED: "LAST_PROCESSED",
   /**
-   * <p>Skip the backlog accrued while stopped; deliver only new events (resume at the tip).</p>
+   * Skip the backlog accrued while stopped; deliver only new events (resume at the tip).
    */
   LATEST: "LATEST",
 } as const;

@@ -23,7 +23,8 @@ export interface UntagResourceCommandInput extends UntagResourceRequest {}
 export interface UntagResourceCommandOutput extends UntagResourceResponse, __MetadataBearer {}
 
 /**
- * <p>Removes tags from an event bus, subscriber, or event source.</p>
+ * Removes tags from an event bus, subscriber, or event source.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -51,29 +52,37 @@ export interface UntagResourceCommandOutput extends UntagResourceResponse, __Met
  * @see {@link EventBridgeV2ClientResolvedConfig | config} for EventBridgeV2Client's `config` shape.
  *
  * @throws {@link ConcurrentModificationException} (client fault)
- *  <p>Another change to the resource is already in progress. Retry the request.</p>
+ *
+ * Another change to the resource is already in progress. Retry the request.
  *
  * @throws {@link InvalidStateException} (client fault)
- *  <p>The resource is not in a state that allows the operation. For example, an event bus that is still being created cannot accept events.</p>
+ *
+ * The resource is not in a state that allows the operation. For example, an event bus that is still being created cannot accept events.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource does not exist.</p>
+ *
+ * The resource does not exist.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.</p>
+ *
+ * The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use
+ * the AWS KMS key for the event bus.
  *
  * @throws {@link InternalException} (server fault)
- *  <p>The request failed because of an internal service error. Retry the request.</p>
+ *
+ * The request failed because of an internal service error. Retry the request.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>A request parameter is missing or not valid.</p>
+ *
+ * A request parameter is missing or not valid.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled because it exceeds a request rate limit. Retry the request with backoff.</p>
+ *
+ * The request was throttled because it exceeds a request rate limit. Retry the request with backoff.
  *
  * @throws {@link EventBridgeV2ServiceException}
- * <p>Base exception class for all service exceptions from EventBridgeV2 service.</p>
  *
+ * Base exception class for all service exceptions from EventBridgeV2 service.
  *
  * @public
  */

@@ -687,7 +687,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -727,12 +728,16 @@ export type IoTManagedIntegrationsClientResolvedConfigType = __SmithyResolvedCon
 /**
  * @public
  *
- *  The resolved configuration interface of IoTManagedIntegrationsClient class. This is resolved and normalized from the {@link IoTManagedIntegrationsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of IoTManagedIntegrationsClient class. This is resolved and normalized from the
+ *  {@link IoTManagedIntegrationsClientConfig | constructor configuration interface}.
  */
 export interface IoTManagedIntegrationsClientResolvedConfig extends IoTManagedIntegrationsClientResolvedConfigType {}
 
 /**
- * Managed integrations is a feature of AWS IoT Device Management that enables developers to quickly build innovative IoT solutions. Customers can use managed integrations to automate device setup workflows and support interoperability across many devices, regardless of device vendor or connectivity protocol. This allows developers to use a single user-interface to control, manage, and operate a range of devices.
+ * Managed integrations is a feature of AWS IoT Device Management that enables developers to quickly build innovative IoT solutions.
+ * Customers can use managed integrations to automate device setup workflows and support interoperability across many devices, regardless
+ * of device vendor or connectivity protocol. This allows developers to use a single user-interface to control, manage, and operate a
+ * range of devices.
  * @public
  */
 export class IoTManagedIntegrationsClient extends __Client<
@@ -742,7 +747,8 @@ export class IoTManagedIntegrationsClient extends __Client<
   IoTManagedIntegrationsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of IoTManagedIntegrationsClient class. This is resolved and normalized from the {@link IoTManagedIntegrationsClientConfig | constructor configuration interface}.
+   * The resolved configuration of IoTManagedIntegrationsClient class. This is resolved and normalized from the
+   * {@link IoTManagedIntegrationsClientConfig | constructor configuration interface}.
    */
   readonly config: IoTManagedIntegrationsClientResolvedConfig;
 

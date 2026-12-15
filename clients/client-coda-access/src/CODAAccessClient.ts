@@ -228,7 +228,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -268,12 +269,20 @@ export type CODAAccessClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of CODAAccessClient class. This is resolved and normalized from the {@link CODAAccessClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CODAAccessClient class. This is resolved and normalized from the
+ *  {@link CODAAccessClientConfig | constructor configuration interface}.
  */
 export interface CODAAccessClientResolvedConfig extends CODAAccessClientResolvedConfigType {}
 
 /**
- * <p>Amazon Web Services IAM CODA Access provides access to the IAM role that a capability grant has in its linked account. An operator is a principal that an access group's resource policy allows to call IssueGrantContext. The operator specifies an access group and a capability grant. If the access group's resource policy allows the operator, the grant is associated with the access group, the grant is <code>ACTIVE</code>, and its delegation is <code>ACCEPTED</code>, IAM CODA returns a grant context, which the operator presents to the STS AssumeRole operation to obtain credentials. No grant context is issued for a <code>DELEGATION_ONLY</code> grant, which has no role. Capability providers call the IssueGrantContext operation of IAM CODA Capability instead. To manage capabilities, delegations, and access groups, use the IAM CODA API.</p>
+ * Amazon Web Services IAM CODA Access provides access to the IAM role that a capability grant has in its linked account. An operator is a
+ * principal that an access group's resource policy allows to call IssueGrantContext. The operator specifies an access group and a
+ * capability grant. If the access group's resource policy allows the operator, the grant is associated with the access group, the grant
+ * is `ACTIVE`, and its delegation is `ACCEPTED`, IAM CODA returns a grant context, which the operator presents to the STS AssumeRole
+ * operation to obtain credentials. No grant context is issued for a `DELEGATION_ONLY` grant, which has no role. Capability providers call
+ * the IssueGrantContext operation of IAM CODA Capability instead. To manage capabilities, delegations, and access groups, use the IAM
+ * CODA API.
+ *
  * @public
  */
 export class CODAAccessClient extends __Client<
@@ -283,7 +292,8 @@ export class CODAAccessClient extends __Client<
   CODAAccessClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CODAAccessClient class. This is resolved and normalized from the {@link CODAAccessClientConfig | constructor configuration interface}.
+   * The resolved configuration of CODAAccessClient class. This is resolved and normalized from the
+   * {@link CODAAccessClientConfig | constructor configuration interface}.
    */
   readonly config: CODAAccessClientResolvedConfig;
 

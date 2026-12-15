@@ -243,7 +243,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -283,12 +284,14 @@ export type S3OutpostsClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of S3OutpostsClient class. This is resolved and normalized from the {@link S3OutpostsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of S3OutpostsClient class. This is resolved and normalized from the
+ *  {@link S3OutpostsClientConfig | constructor configuration interface}.
  */
 export interface S3OutpostsClientResolvedConfig extends S3OutpostsClientResolvedConfigType {}
 
 /**
- * <p>Amazon S3 on Outposts provides access to S3 on Outposts operations.</p>
+ * Amazon S3 on Outposts provides access to S3 on Outposts operations.
+ *
  * @public
  */
 export class S3OutpostsClient extends __Client<
@@ -298,7 +301,8 @@ export class S3OutpostsClient extends __Client<
   S3OutpostsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of S3OutpostsClient class. This is resolved and normalized from the {@link S3OutpostsClientConfig | constructor configuration interface}.
+   * The resolved configuration of S3OutpostsClient class. This is resolved and normalized from the
+   * {@link S3OutpostsClientConfig | constructor configuration interface}.
    */
   readonly config: S3OutpostsClientResolvedConfig;
 

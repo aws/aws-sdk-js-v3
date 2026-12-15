@@ -23,7 +23,19 @@ export interface CreateQuestionSetVersionCommandInput extends CreateQuestionSetV
 export interface CreateQuestionSetVersionCommandOutput extends CreateQuestionSetVersionResponse, __MetadataBearer {}
 
 /**
- * <p>Publishes the DRAFT version of the specified question set as a new version. The new version has the same name and questions as DRAFT, and you can't change it. DRAFT doesn't change, so you can continue to update it. </p> <p>Version numbers start at 1, and each new version has the next number. Elemental Inference never reuses a version number, even after you delete that version. </p> <p>If DRAFT hasn't changed since the latest published version, Elemental Inference doesn't create a version. Instead, it returns the latest version. A change to the name of the question set counts as a change to DRAFT. </p> <p>A question set can have a limited number of versions. If the question set already has the maximum number of versions, Elemental Inference returns ServiceQuotaExceededException. To free space for a new version, delete a version that you no longer need, or create a new question set. </p>
+ * Publishes the DRAFT version of the specified question set as a new version. The new version has the same name and questions as DRAFT,
+ * and you can't change it. DRAFT doesn't change, so you can continue to update it.
+ *
+ * Version numbers start at 1, and each new version has the next number. Elemental Inference never reuses a version number, even after you
+ * delete that version.
+ *
+ * If DRAFT hasn't changed since the latest published version, Elemental Inference doesn't create a version. Instead, it returns the
+ * latest version. A change to the name of the question set counts as a change to DRAFT.
+ *
+ * A question set can have a limited number of versions. If the question set already has the maximum number of versions, Elemental
+ * Inference returns ServiceQuotaExceededException. To free space for a new version, delete a version that you no longer need, or create a
+ * new question set.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -94,29 +106,40 @@ export interface CreateQuestionSetVersionCommandOutput extends CreateQuestionSet
  * @see {@link ElementalInferenceClientResolvedConfig | config} for ElementalInferenceClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request could not be completed due to a conflict.</p>
+ *
+ * The request could not be completed due to a conflict.
  *
  * @throws {@link InternalServerErrorException} (server fault)
- *  <p>An internal server error occurred. This is a temporary condition and the request can be retried. If the problem persists, contact AWS Support. </p>
+ *
+ * An internal server error occurred. This is a temporary condition and the request can be retried. If the problem persists, contact AWS
+ * Support.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource specified in the action doesn't exist.</p>
+ *
+ * The resource specified in the action doesn't exist.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request was rejected because it would exceed one or more service quotas for your account. Review your service quotas and either delete unused resources or request a quota increase. </p>
+ *
+ * The request was rejected because it would exceed one or more service quotas for your account. Review your service quotas and either
+ * delete unused resources or request a quota increase.
  *
  * @throws {@link TooManyRequestException} (client fault)
- *  <p>The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying. </p>
+ *
+ * The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of
+ * requests and use exponential backoff when retrying.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service. Check the error message for details about which parameter or field is invalid and correct the request before retrying. </p>
+ *
+ * The input fails to satisfy the constraints specified by the service. Check the error message for details about which parameter or field
+ * is invalid and correct the request before retrying.
  *
  * @throws {@link ElementalInferenceServiceException}
- * <p>Base exception class for all service exceptions from ElementalInference service.</p>
  *
+ * Base exception class for all service exceptions from ElementalInference service.
  *
  * @public
  */

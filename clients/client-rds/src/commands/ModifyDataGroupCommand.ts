@@ -23,7 +23,10 @@ export interface ModifyDataGroupCommandInput extends ModifyDataGroupMessage {}
 export interface ModifyDataGroupCommandOutput extends ModifyDataGroupResult, __MetadataBearer {}
 
 /**
- * <p>Modifies the settings of a data group. You can enable the data group endpoint, rename it, or disable it.</p> <p>You can modify a data group only when its status is <code>active</code>. To move a data group to another DB cluster, use <code>MoveDataGroup</code>.</p>
+ * Modifies the settings of a data group. You can enable the data group endpoint, rename it, or disable it.
+ *
+ * You can modify a data group only when its status is `active`. To move a data group to another DB cluster, use `MoveDataGroup`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,29 +77,37 @@ export interface ModifyDataGroupCommandOutput extends ModifyDataGroupResult, __M
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DataGroupEndpointAlreadyExistsFault} (client fault)
- *  <p>The specified data group endpoint name is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different name.</p>
+ *
+ * The specified data group endpoint name is already in use in your Amazon Web Services account in the current Amazon Web Services Region.
+ * Specify a different name.
  *
  * @throws {@link DataGroupEndpointNameRequiredFault} (client fault)
- *  <p>You must specify <code>DataGroupEndpointName</code> when you enable the data group endpoint.</p>
+ *
+ * You must specify `DataGroupEndpointName` when you enable the data group endpoint.
  *
  * @throws {@link DataGroupEndpointQuotaExceededFault} (client fault)
- *  <p>The request would result in you exceeding the allowed number of data group endpoints.</p>
+ *
+ * The request would result in you exceeding the allowed number of data group endpoints.
  *
  * @throws {@link DataGroupNotFoundFault} (client fault)
- *  <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+ *
+ * Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.
  *
  * @throws {@link DBClusterNotFoundFault} (client fault)
- *  <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+ *
+ * `DBClusterIdentifier` doesn't refer to an existing DB cluster.
  *
  * @throws {@link InvalidDataGroupStateFault} (client fault)
- *  <p>The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.</p>
+ *
+ * The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.
  *
  * @throws {@link InvalidDBClusterStateFault} (client fault)
- *  <p>The requested operation can't be performed while the cluster is in this state.</p>
+ *
+ * The requested operation can't be performed while the cluster is in this state.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To enable the endpoint of a data group
  * ```javascript

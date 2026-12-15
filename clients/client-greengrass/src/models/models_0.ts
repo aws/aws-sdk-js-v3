@@ -47,7 +47,8 @@ export interface ConnectivityInfo {
 }
 
 /**
- * Information about a connector. Connectors run on the Greengrass core and contain built-in integration with local infrastructure, device protocols, AWS, and other cloud services.
+ * Information about a connector. Connectors run on the Greengrass core and contain built-in integration with local infrastructure, device
+ * protocols, AWS, and other cloud services.
  * @public
  */
 export interface Connector {
@@ -58,7 +59,8 @@ export interface Connector {
   ConnectorArn: string | undefined;
 
   /**
-   * A descriptive or arbitrary ID for the connector. This value must be unique within the connector definition version. Max length is 128 characters with pattern [a-zA-Z0-9:_-]+.
+   * A descriptive or arbitrary ID for the connector. This value must be unique within the connector definition version. Max length is 128
+   * characters with pattern [a-zA-Z0-9:_-]+.
    * @public
    */
   Id: string | undefined;
@@ -82,7 +84,8 @@ export interface Core {
   CertificateArn: string | undefined;
 
   /**
-   * A descriptive or arbitrary ID for the core. This value must be unique within the core definition version. Max length is 128 characters with pattern ''[a-zA-Z0-9:_-]+''.
+   * A descriptive or arbitrary ID for the core. This value must be unique within the core definition version. Max length is 128 characters
+   * with pattern ''[a-zA-Z0-9:_-]+''.
    * @public
    */
   Id: string | undefined;
@@ -166,7 +169,8 @@ export interface Device {
   CertificateArn: string | undefined;
 
   /**
-   * A descriptive or arbitrary ID for the device. This value must be unique within the device definition version. Max length is 128 characters with pattern ''[a-zA-Z0-9:_-]+''.
+   * A descriptive or arbitrary ID for the device. This value must be unique within the device definition version. Max length is 128
+   * characters with pattern ''[a-zA-Z0-9:_-]+''.
    * @public
    */
   Id: string | undefined;
@@ -185,7 +189,10 @@ export interface Device {
 }
 
 /**
- * Specifies the user and group whose permissions are used when running the Lambda function. You can specify one or both values to override the default values. We recommend that you avoid running as root unless absolutely necessary to minimize the risk of unintended changes or malicious attacks. To run as root, you must set ''IsolationMode'' to ''NoContainer'' and update config.json in ''greengrass-root/config'' to set ''allowFunctionsToRunAsRoot'' to ''yes''.
+ * Specifies the user and group whose permissions are used when running the Lambda function. You can specify one or both values to
+ * override the default values. We recommend that you avoid running as root unless absolutely necessary to minimize the risk of unintended
+ * changes or malicious attacks. To run as root, you must set ''IsolationMode'' to ''NoContainer'' and update config.json in
+ * ''greengrass-root/config'' to set ''allowFunctionsToRunAsRoot'' to ''yes''.
  * @public
  */
 export interface FunctionRunAsConfig {
@@ -208,13 +215,18 @@ export interface FunctionRunAsConfig {
  */
 export interface FunctionExecutionConfig {
   /**
-   * Specifies whether the Lambda function runs in a Greengrass container (default) or without containerization. Unless your scenario requires that you run without containerization, we recommend that you run in a Greengrass container. Omit this value to run the Lambda function with the default containerization for the group.
+   * Specifies whether the Lambda function runs in a Greengrass container (default) or without containerization. Unless your scenario
+   * requires that you run without containerization, we recommend that you run in a Greengrass container. Omit this value to run the Lambda
+   * function with the default containerization for the group.
    * @public
    */
   IsolationMode?: FunctionIsolationMode | undefined;
 
   /**
-   * Specifies the user and group whose permissions are used when running the Lambda function. You can specify one or both values to override the default values. We recommend that you avoid running as root unless absolutely necessary to minimize the risk of unintended changes or malicious attacks. To run as root, you must set ''IsolationMode'' to ''NoContainer'' and update config.json in ''greengrass-root/config'' to set ''allowFunctionsToRunAsRoot'' to ''yes''.
+   * Specifies the user and group whose permissions are used when running the Lambda function. You can specify one or both values to
+   * override the default values. We recommend that you avoid running as root unless absolutely necessary to minimize the risk of unintended
+   * changes or malicious attacks. To run as root, you must set ''IsolationMode'' to ''NoContainer'' and update config.json in
+   * ''greengrass-root/config'' to set ''allowFunctionsToRunAsRoot'' to ''yes''.
    * @public
    */
   RunAs?: FunctionRunAsConfig | undefined;
@@ -244,7 +256,8 @@ export interface ResourceAccessPolicy {
  */
 export interface FunctionConfigurationEnvironment {
   /**
-   * If true, the Lambda function is allowed to access the host's /sys folder. Use this when the Lambda function needs to read device information from /sys. This setting applies only when you run the Lambda function in a Greengrass container.
+   * If true, the Lambda function is allowed to access the host's /sys folder. Use this when the Lambda function needs to read device
+   * information from /sys. This setting applies only when you run the Lambda function in a Greengrass container.
    * @public
    */
   AccessSysfs?: boolean | undefined;
@@ -256,7 +269,8 @@ export interface FunctionConfigurationEnvironment {
   Execution?: FunctionExecutionConfig | undefined;
 
   /**
-   * A list of the resources, with their permissions, to which the Lambda function will be granted access. A Lambda function can have at most 10 resources. ResourceAccessPolicies apply only when you run the Lambda function in a Greengrass container.
+   * A list of the resources, with their permissions, to which the Lambda function will be granted access. A Lambda function can have at
+   * most 10 resources. ResourceAccessPolicies apply only when you run the Lambda function in a Greengrass container.
    * @public
    */
   ResourceAccessPolicies?: ResourceAccessPolicy[] | undefined;
@@ -298,7 +312,8 @@ export interface FunctionConfiguration {
   Executable?: string | undefined;
 
   /**
-   * The memory size, in KB, which the function requires. This setting is not applicable and should be cleared when you run the Lambda function without containerization.
+   * The memory size, in KB, which the function requires. This setting is not applicable and should be cleared when you run the Lambda
+   * function without containerization.
    * @public
    */
   MemorySize?: number | undefined;
@@ -310,7 +325,8 @@ export interface FunctionConfiguration {
   Pinned?: boolean | undefined;
 
   /**
-   * The allowed function execution time, after which Lambda should terminate the function. This timeout still applies to pinned Lambda functions for each request.
+   * The allowed function execution time, after which Lambda should terminate the function. This timeout still applies to pinned Lambda
+   * functions for each request.
    * @public
    */
   Timeout?: number | undefined;
@@ -340,7 +356,8 @@ export interface Function {
   FunctionConfiguration?: FunctionConfiguration | undefined;
 
   /**
-   * A descriptive or arbitrary ID for the function. This value must be unique within the function definition version. Max length is 128 characters with pattern ''[a-zA-Z0-9:_-]+''.
+   * A descriptive or arbitrary ID for the function. This value must be unique within the function definition version. Max length is 128
+   * characters with pattern ''[a-zA-Z0-9:_-]+''.
    * @public
    */
   Id: string | undefined;
@@ -424,7 +441,8 @@ export interface Logger {
   Component: LoggerComponent | undefined;
 
   /**
-   * A descriptive or arbitrary ID for the logger. This value must be unique within the logger definition version. Max length is 128 characters with pattern ''[a-zA-Z0-9:_-]+''.
+   * A descriptive or arbitrary ID for the logger. This value must be unique within the logger definition version. Max length is 128
+   * characters with pattern ''[a-zA-Z0-9:_-]+''.
    * @public
    */
   Id: string | undefined;
@@ -454,7 +472,8 @@ export interface Logger {
  */
 export interface GroupOwnerSetting {
   /**
-   * If true, AWS IoT Greengrass automatically adds the specified Linux OS group owner of the resource to the Lambda process privileges. Thus the Lambda process will have the file access permissions of the added Linux group.
+   * If true, AWS IoT Greengrass automatically adds the specified Linux OS group owner of the resource to the Lambda process privileges.
+   * Thus the Lambda process will have the file access permissions of the added Linux group.
    * @public
    */
   AutoAddGroupOwner?: boolean | undefined;
@@ -478,7 +497,8 @@ export interface LocalDeviceResourceData {
   GroupOwnerSetting?: GroupOwnerSetting | undefined;
 
   /**
-   * The local absolute path of the device resource. The source path for a device resource can refer only to a character device or block device under ''/dev''.
+   * The local absolute path of the device resource. The source path for a device resource can refer only to a character device or block
+   * device under ''/dev''.
    * @public
    */
   SourcePath?: string | undefined;
@@ -514,7 +534,8 @@ export interface LocalVolumeResourceData {
  */
 export interface ResourceDownloadOwnerSetting {
   /**
-   * The group owner of the resource. This is the name of an existing Linux OS group on the system or a GID. The group's permissions are added to the Lambda process.
+   * The group owner of the resource. This is the name of an existing Linux OS group on the system or a GID. The group's permissions are
+   * added to the Lambda process.
    * @public
    */
   GroupOwner: string | undefined;
@@ -575,12 +596,14 @@ export interface SageMakerMachineLearningModelResourceData {
 }
 
 /**
- * Attributes that define a secret resource, which references a secret from AWS Secrets Manager. AWS IoT Greengrass stores a local, encrypted copy of the secret on the Greengrass core, where it can be securely accessed by connectors and Lambda functions.
+ * Attributes that define a secret resource, which references a secret from AWS Secrets Manager. AWS IoT Greengrass stores a local,
+ * encrypted copy of the secret on the Greengrass core, where it can be securely accessed by connectors and Lambda functions.
  * @public
  */
 export interface SecretsManagerSecretResourceData {
   /**
-   * The ARN of the Secrets Manager secret to make available on the core. The value of the secret's latest version (represented by the ''AWSCURRENT'' staging label) is included by default.
+   * The ARN of the Secrets Manager secret to make available on the core. The value of the secret's latest version (represented by the
+   * ''AWSCURRENT'' staging label) is included by default.
    * @public
    */
   ARN?: string | undefined;
@@ -593,7 +616,9 @@ export interface SecretsManagerSecretResourceData {
 }
 
 /**
- * A container for resource data. The container takes only one of the following supported resource data types: ''LocalDeviceResourceData'', ''LocalVolumeResourceData'', ''SageMakerMachineLearningModelResourceData'', ''S3MachineLearningModelResourceData'', ''SecretsManagerSecretResourceData''.
+ * A container for resource data. The container takes only one of the following supported resource data types:
+ * ''LocalDeviceResourceData'', ''LocalVolumeResourceData'', ''SageMakerMachineLearningModelResourceData'',
+ * ''S3MachineLearningModelResourceData'', ''SecretsManagerSecretResourceData''.
  * @public
  */
 export interface ResourceDataContainer {
@@ -634,13 +659,15 @@ export interface ResourceDataContainer {
  */
 export interface Resource {
   /**
-   * The resource ID, used to refer to a resource in the Lambda function configuration. Max length is 128 characters with pattern ''[a-zA-Z0-9:_-]+''. This must be unique within a Greengrass group.
+   * The resource ID, used to refer to a resource in the Lambda function configuration. Max length is 128 characters with pattern
+   * ''[a-zA-Z0-9:_-]+''. This must be unique within a Greengrass group.
    * @public
    */
   Id: string | undefined;
 
   /**
-   * The descriptive resource name, which is displayed on the AWS IoT Greengrass console. Max length 128 characters with pattern ''[a-zA-Z0-9:_-]+''. This must be unique within a Greengrass group.
+   * The descriptive resource name, which is displayed on the AWS IoT Greengrass console. Max length 128 characters with pattern
+   * ''[a-zA-Z0-9:_-]+''. This must be unique within a Greengrass group.
    * @public
    */
   Name: string | undefined;
@@ -658,13 +685,15 @@ export interface Resource {
  */
 export interface Subscription {
   /**
-   * A descriptive or arbitrary ID for the subscription. This value must be unique within the subscription definition version. Max length is 128 characters with pattern ''[a-zA-Z0-9:_-]+''.
+   * A descriptive or arbitrary ID for the subscription. This value must be unique within the subscription definition version. Max length is
+   * 128 characters with pattern ''[a-zA-Z0-9:_-]+''.
    * @public
    */
   Id: string | undefined;
 
   /**
-   * The source of the subscription. Can be a thing ARN, a Lambda function ARN, a connector ARN, 'cloud' (which represents the AWS IoT cloud), or 'GGShadowService'.
+   * The source of the subscription. Can be a thing ARN, a Lambda function ARN, a connector ARN, 'cloud' (which represents the AWS IoT
+   * cloud), or 'GGShadowService'.
    * @public
    */
   Source: string | undefined;
@@ -676,7 +705,8 @@ export interface Subscription {
   Subject: string | undefined;
 
   /**
-   * Where the message is sent to. Can be a thing ARN, a Lambda function ARN, a connector ARN, 'cloud' (which represents the AWS IoT cloud), or 'GGShadowService'.
+   * Where the message is sent to. Can be a thing ARN, a Lambda function ARN, a connector ARN, 'cloud' (which represents the AWS IoT cloud),
+   * or 'GGShadowService'.
    * @public
    */
   Target: string | undefined;
@@ -781,7 +811,8 @@ export interface AssociateServiceRoleToAccountResponse {
 }
 
 /**
- * Information about a bulk deployment. You cannot start a new bulk deployment while another one is still running or in a non-terminal state.
+ * Information about a bulk deployment. You cannot start a new bulk deployment while another one is still running or in a non-terminal
+ * state.
  * @public
  */
 export interface BulkDeployment {
@@ -810,7 +841,9 @@ export interface BulkDeployment {
  */
 export interface BulkDeploymentMetrics {
   /**
-   * The total number of records that returned a non-retryable error. For example, this can occur if a group record from the input file uses an invalid format or specifies a nonexistent group version, or if the execution role doesn't grant permission to deploy a group or group version.
+   * The total number of records that returned a non-retryable error. For example, this can occur if a group record from the input file uses
+   * an invalid format or specifies a nonexistent group version, or if the execution role doesn't grant permission to deploy a group or
+   * group version.
    * @public
    */
   InvalidInputRecords?: number | undefined;
@@ -822,7 +855,8 @@ export interface BulkDeploymentMetrics {
   RecordsProcessed?: number | undefined;
 
   /**
-   * The total number of deployment attempts that returned a retryable error. For example, a retry is triggered if the attempt to deploy a group returns a throttling error. ''StartBulkDeployment'' retries a group deployment up to five times.
+   * The total number of deployment attempts that returned a retryable error. For example, a retry is triggered if the attempt to deploy a
+   * group returns a throttling error. ''StartBulkDeployment'' retries a group deployment up to five times.
    * @public
    */
   RetryAttempts?: number | undefined;
@@ -1361,13 +1395,18 @@ export interface CreateDeviceDefinitionVersionResponse {
  */
 export interface FunctionDefaultExecutionConfig {
   /**
-   * Specifies whether the Lambda function runs in a Greengrass container (default) or without containerization. Unless your scenario requires that you run without containerization, we recommend that you run in a Greengrass container. Omit this value to run the Lambda function with the default containerization for the group.
+   * Specifies whether the Lambda function runs in a Greengrass container (default) or without containerization. Unless your scenario
+   * requires that you run without containerization, we recommend that you run in a Greengrass container. Omit this value to run the Lambda
+   * function with the default containerization for the group.
    * @public
    */
   IsolationMode?: FunctionIsolationMode | undefined;
 
   /**
-   * Specifies the user and group whose permissions are used when running the Lambda function. You can specify one or both values to override the default values. We recommend that you avoid running as root unless absolutely necessary to minimize the risk of unintended changes or malicious attacks. To run as root, you must set ''IsolationMode'' to ''NoContainer'' and update config.json in ''greengrass-root/config'' to set ''allowFunctionsToRunAsRoot'' to ''yes''.
+   * Specifies the user and group whose permissions are used when running the Lambda function. You can specify one or both values to
+   * override the default values. We recommend that you avoid running as root unless absolutely necessary to minimize the risk of unintended
+   * changes or malicious attacks. To run as root, you must set ''IsolationMode'' to ''NoContainer'' and update config.json in
+   * ''greengrass-root/config'' to set ''allowFunctionsToRunAsRoot'' to ''yes''.
    * @public
    */
   RunAs?: FunctionRunAsConfig | undefined;
@@ -1391,7 +1430,8 @@ export interface FunctionDefaultConfig {
  */
 export interface FunctionDefinitionVersion {
   /**
-   * The default configuration that applies to all Lambda functions in this function definition version. Individual Lambda functions can override these settings.
+   * The default configuration that applies to all Lambda functions in this function definition version. Individual Lambda functions can
+   * override these settings.
    * @public
    */
   DefaultConfig?: FunctionDefaultConfig | undefined;
@@ -1491,7 +1531,8 @@ export interface CreateFunctionDefinitionVersionRequest {
   AmznClientToken?: string | undefined;
 
   /**
-   * The default configuration that applies to all Lambda functions in this function definition version. Individual Lambda functions can override these settings.
+   * The default configuration that applies to all Lambda functions in this function definition version. Individual Lambda functions can
+   * override these settings.
    * @public
    */
   DefaultConfig?: FunctionDefaultConfig | undefined;
@@ -2653,7 +2694,9 @@ export interface GetConnectorDefinitionVersionRequest {
   ConnectorDefinitionId: string | undefined;
 
   /**
-   * The ID of the connector definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListConnectorDefinitionVersions'' requests. If the version is the last one that was associated with a connector definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+   * The ID of the connector definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation''
+   * object, which is returned by ''ListConnectorDefinitionVersions'' requests. If the version is the last one that was associated with a
+   * connector definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
    * @public
    */
   ConnectorDefinitionVersionId: string | undefined;
@@ -2781,7 +2824,9 @@ export interface GetCoreDefinitionVersionRequest {
   CoreDefinitionId: string | undefined;
 
   /**
-   * The ID of the core definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListCoreDefinitionVersions'' requests. If the version is the last one that was associated with a core definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+   * The ID of the core definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object,
+   * which is returned by ''ListCoreDefinitionVersions'' requests. If the version is the last one that was associated with a core
+   * definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
    * @public
    */
   CoreDefinitionVersionId: string | undefined;
@@ -2955,7 +3000,9 @@ export interface GetDeviceDefinitionVersionRequest {
   DeviceDefinitionId: string | undefined;
 
   /**
-   * The ID of the device definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListDeviceDefinitionVersions'' requests. If the version is the last one that was associated with a device definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+   * The ID of the device definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation''
+   * object, which is returned by ''ListDeviceDefinitionVersions'' requests. If the version is the last one that was associated with a
+   * device definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
    * @public
    */
   DeviceDefinitionVersionId: string | undefined;
@@ -3083,7 +3130,9 @@ export interface GetFunctionDefinitionVersionRequest {
   FunctionDefinitionId: string | undefined;
 
   /**
-   * The ID of the function definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListFunctionDefinitionVersions'' requests. If the version is the last one that was associated with a function definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+   * The ID of the function definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation''
+   * object, which is returned by ''ListFunctionDefinitionVersions'' requests. If the version is the last one that was associated with a
+   * function definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
    * @public
    */
   FunctionDefinitionVersionId: string | undefined;
@@ -3285,7 +3334,9 @@ export interface GetGroupVersionRequest {
   GroupId: string | undefined;
 
   /**
-   * The ID of the group version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListGroupVersions'' requests. If the version is the last one that was associated with a group, the value also maps to the ''LatestVersion'' property of the corresponding ''GroupInformation'' object.
+   * The ID of the group version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is
+   * returned by ''ListGroupVersions'' requests. If the version is the last one that was associated with a group, the value also maps to the
+   * ''LatestVersion'' property of the corresponding ''GroupInformation'' object.
    * @public
    */
   GroupVersionId: string | undefined;
@@ -3401,7 +3452,9 @@ export interface GetLoggerDefinitionVersionRequest {
   LoggerDefinitionId: string | undefined;
 
   /**
-   * The ID of the logger definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListLoggerDefinitionVersions'' requests. If the version is the last one that was associated with a logger definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+   * The ID of the logger definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation''
+   * object, which is returned by ''ListLoggerDefinitionVersions'' requests. If the version is the last one that was associated with a
+   * logger definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
    * @public
    */
   LoggerDefinitionVersionId: string | undefined;
@@ -3523,7 +3576,9 @@ export interface GetResourceDefinitionVersionRequest {
   ResourceDefinitionId: string | undefined;
 
   /**
-   * The ID of the resource definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListResourceDefinitionVersions'' requests. If the version is the last one that was associated with a resource definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+   * The ID of the resource definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation''
+   * object, which is returned by ''ListResourceDefinitionVersions'' requests. If the version is the last one that was associated with a
+   * resource definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
    * @public
    */
   ResourceDefinitionVersionId: string | undefined;
@@ -3667,7 +3722,9 @@ export interface GetSubscriptionDefinitionVersionRequest {
   SubscriptionDefinitionId: string | undefined;
 
   /**
-   * The ID of the subscription definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation'' object, which is returned by ''ListSubscriptionDefinitionVersions'' requests. If the version is the last one that was associated with a subscription definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
+   * The ID of the subscription definition version. This value maps to the ''Version'' property of the corresponding ''VersionInformation''
+   * object, which is returned by ''ListSubscriptionDefinitionVersions'' requests. If the version is the last one that was associated with a
+   * subscription definition, the value also maps to the ''LatestVersion'' property of the corresponding ''DefinitionInformation'' object.
    * @public
    */
   SubscriptionDefinitionVersionId: string | undefined;
@@ -4568,13 +4625,18 @@ export interface StartBulkDeploymentRequest {
   AmznClientToken?: string | undefined;
 
   /**
-   * The ARN of the execution role to associate with the bulk deployment operation. This IAM role must allow the ''greengrass:CreateDeployment'' action for all group versions that are listed in the input file. This IAM role must have access to the S3 bucket containing the input file.
+   * The ARN of the execution role to associate with the bulk deployment operation. This IAM role must allow the
+   * ''greengrass:CreateDeployment'' action for all group versions that are listed in the input file. This IAM role must have access to the
+   * S3 bucket containing the input file.
    * @public
    */
   ExecutionRoleArn: string | undefined;
 
   /**
-   * The URI of the input file contained in the S3 bucket. The execution role must have ''getObject'' permissions on this bucket to access the input file. The input file is a JSON-serialized, line delimited file with UTF-8 encoding that provides a list of group and version IDs and the deployment type. This file must be less than 100 MB. Currently, AWS IoT Greengrass supports only ''NewDeployment'' deployment types.
+   * The URI of the input file contained in the S3 bucket. The execution role must have ''getObject'' permissions on this bucket to access
+   * the input file. The input file is a JSON-serialized, line delimited file with UTF-8 encoding that provides a list of group and version
+   * IDs and the deployment type. This file must be less than 100 MB. Currently, AWS IoT Greengrass supports only ''NewDeployment''
+   * deployment types.
    * @public
    */
   InputFileUri: string | undefined;

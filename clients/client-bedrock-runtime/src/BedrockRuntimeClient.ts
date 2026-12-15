@@ -286,7 +286,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -338,12 +339,14 @@ export type BedrockRuntimeClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of BedrockRuntimeClient class. This is resolved and normalized from the {@link BedrockRuntimeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BedrockRuntimeClient class. This is resolved and normalized from the
+ *  {@link BedrockRuntimeClientConfig | constructor configuration interface}.
  */
 export interface BedrockRuntimeClientResolvedConfig extends BedrockRuntimeClientResolvedConfigType {}
 
 /**
- * <p>Describes the API operations for running inference using Amazon Bedrock models.</p>
+ * Describes the API operations for running inference using Amazon Bedrock models.
+ *
  * @public
  */
 export class BedrockRuntimeClient extends __Client<
@@ -353,7 +356,8 @@ export class BedrockRuntimeClient extends __Client<
   BedrockRuntimeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BedrockRuntimeClient class. This is resolved and normalized from the {@link BedrockRuntimeClientConfig | constructor configuration interface}.
+   * The resolved configuration of BedrockRuntimeClient class. This is resolved and normalized from the
+   * {@link BedrockRuntimeClientConfig | constructor configuration interface}.
    */
   readonly config: BedrockRuntimeClientResolvedConfig;
 

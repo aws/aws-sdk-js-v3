@@ -23,9 +23,9 @@ export interface DeletePolicyAssignmentCommandInput extends DeletePolicyAssignme
 export interface DeletePolicyAssignmentCommandOutput extends DeletePolicyAssignmentResponse, __MetadataBearer {}
 
 /**
- * <p>Removes a governance policy from an Amazon Quick Sight principal. If the principal doesn't have the specified
- *          policy, the request succeeds and makes no change. If the principal has a different policy of the same
- *          type, the request fails with a <code>ConflictException</code>.</p>
+ * Removes a governance policy from an Amazon Quick Sight principal. If the principal doesn't have the specified policy, the request
+ * succeeds and makes no change. If the principal has a different policy of the same type, the request fails with a `ConflictException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -53,29 +53,34 @@ export interface DeletePolicyAssignmentCommandOutput extends DeletePolicyAssignm
  * @see {@link QuickSightClientResolvedConfig | config} for QuickSightClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have access to this item. The provided credentials couldn't be
- * 			validated. You might not be authorized to carry out the request. Make sure that your
- * 			account is authorized to use the Amazon Quick Sight service, that your policies have the
- * 			correct permissions, and that you are using the correct credentials.</p>
+ *
+ * You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the
+ * request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct
+ * permissions, and that you are using the correct credentials.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Updating or deleting a resource can cause an inconsistent state.</p>
+ *
+ * Updating or deleting a resource can cause an inconsistent state.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>An internal failure occurred.</p>
+ *
+ * An internal failure occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>One or more resources can't be found.</p>
+ *
+ * One or more resources can't be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Access is throttled.</p>
+ *
+ * Access is throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link QuickSightServiceException}
- * <p>Base exception class for all service exceptions from QuickSight service.</p>
  *
+ * Base exception class for all service exceptions from QuickSight service.
  *
  * @public
  */

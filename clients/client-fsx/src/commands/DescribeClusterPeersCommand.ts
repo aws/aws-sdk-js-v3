@@ -23,16 +23,14 @@ export interface DescribeClusterPeersCommandInput extends DescribeClusterPeersRe
 export interface DescribeClusterPeersCommandOutput extends DescribeClusterPeersResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the description of specific Amazon FSx for NetApp ONTAP cluster peers, if a
- *             <code>ClusterPeerIds</code> value is provided. Otherwise, this operation returns all
- *             cluster peers owned by your Amazon Web Services account in the
- *             Amazon Web Services Region of the endpoint that you're calling.</p>
- *          <p>When retrieving all cluster peers, you can optionally specify the
- *             <code>MaxResults</code> parameter to limit the number of cluster peers in a response.
- *             If more cluster peers remain, Amazon FSx returns a <code>NextToken</code> value
- *             in the response. In this case, send a later request with the <code>NextToken</code>
- *             request parameter set to the value of <code>NextToken</code> from the last
- *             response.</p>
+ * Returns the description of specific Amazon FSx for NetApp ONTAP cluster peers, if a `ClusterPeerIds` value is provided. Otherwise, this
+ * operation returns all cluster peers owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that
+ * you're calling.
+ *
+ * When retrieving all cluster peers, you can optionally specify the `MaxResults` parameter to limit the number of cluster peers in a
+ * response. If more cluster peers remain, Amazon FSx returns a `NextToken` value in the response. In this case, send a later request with
+ * the `NextToken` request parameter set to the value of `NextToken` from the last response.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -107,21 +105,24 @@ export interface DescribeClusterPeersCommandOutput extends DescribeClusterPeersR
  * @see {@link FSxClientResolvedConfig | config} for FSxClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>A generic error indicating a failure with a client request.</p>
+ *
+ * A generic error indicating a failure with a client request.
  *
  * @throws {@link ClusterPeerNotFound} (client fault)
- *  <p>No Amazon FSx cluster peers were found based on the supplied
- *             parameters.</p>
+ *
+ * No Amazon FSx cluster peers were found based on the supplied parameters.
  *
  * @throws {@link FileSystemNotFound} (client fault)
- *  <p>No Amazon FSx file systems were found based upon supplied parameters.</p>
+ *
+ * No Amazon FSx file systems were found based upon supplied parameters.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>A generic error indicating a server-side failure.</p>
+ *
+ * A generic error indicating a server-side failure.
  *
  * @throws {@link FSxServiceException}
- * <p>Base exception class for all service exceptions from FSx service.</p>
  *
+ * Base exception class for all service exceptions from FSx service.
  *
  * @public
  */

@@ -59,9 +59,8 @@ export interface XmlEmptyMapsCommandOutput extends XmlEmptyMapsResponse, __Metad
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class XmlEmptyMapsCommand extends command<XmlEmptyMapsCommandInput, XmlEmptyMapsCommandOutput>(
   _ep0,

@@ -23,11 +23,12 @@ export interface DescribeObjectsCommandInput extends DescribeObjectsInput {}
 export interface DescribeObjectsCommandOutput extends DescribeObjectsOutput, __MetadataBearer {}
 
 /**
- * <p>Gets the object definitions for a set of objects associated with the pipeline. Object definitions are composed of
- *             a set of fields that define the properties of the object.</p>
+ * Gets the object definitions for a set of objects associated with the pipeline. Object definitions are composed of a set of fields that
+ * define the properties of the object.
  *
- *         <examples>
- *             <request>
+ *
+ *         &lt;examples&gt;
+ *             &lt;request&gt;
  *
  * POST / HTTP/1.1
  * Content-Type: application/x-amz-json-1.1
@@ -42,9 +43,9 @@ export interface DescribeObjectsCommandOutput extends DescribeObjectsOutput, __M
  *   ["Schedule"],
  *  "evaluateExpressions": true\}
  *
- *             </request>
+ *             &lt;/request&gt;
  *
- *             <response>
+ *             &lt;response&gt;
  *
  * x-amzn-RequestId: 4c18ea5d-0777-11e2-8a14-21bb8a1f50ef
  * Content-Type: application/x-amz-json-1.1
@@ -80,8 +81,8 @@ export interface DescribeObjectsCommandOutput extends DescribeObjectsOutput, __M
  *   ]
  * \}
  *
- *             </response>
- *         </examples>
+ *             &lt;/response&gt;
+ *         &lt;/examples&gt;
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -127,20 +128,25 @@ export interface DescribeObjectsCommandOutput extends DescribeObjectsOutput, __M
  * @see {@link DataPipelineClientResolvedConfig | config} for DataPipelineClient's `config` shape.
  *
  * @throws {@link InternalServiceError} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link InvalidRequestException} (client fault)
- *  <p>The request was not valid. Verify that your request was properly formatted, that the signature was generated with the correct credentials, and that you haven't exceeded any of the service limits for your account.</p>
+ *
+ * The request was not valid. Verify that your request was properly formatted, that the signature was generated with the correct
+ * credentials, and that you haven't exceeded any of the service limits for your account.
  *
  * @throws {@link PipelineDeletedException} (client fault)
- *  <p>The specified pipeline has been deleted.</p>
+ *
+ * The specified pipeline has been deleted.
  *
  * @throws {@link PipelineNotFoundException} (client fault)
- *  <p>The specified pipeline was not found. Verify that you used the correct user and account identifiers.</p>
+ *
+ * The specified pipeline was not found. Verify that you used the correct user and account identifiers.
  *
  * @throws {@link DataPipelineServiceException}
- * <p>Base exception class for all service exceptions from DataPipeline service.</p>
  *
+ * Base exception class for all service exceptions from DataPipeline service.
  *
  * @public
  */

@@ -232,19 +232,25 @@ import type {
  */
 export interface H264Settings {
   /**
-   * Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. We recommend that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the MediaLive user guide.
+   * Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce
+   * more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. We recommend
+   * that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the
+   * MediaLive user guide.
    * @public
    */
   AdaptiveQuantization?: H264AdaptiveQuantization | undefined;
 
   /**
-   * Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
+   * Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input
+   * AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd
+   * parameter.
    * @public
    */
   AfdSignaling?: AfdSignaling | undefined;
 
   /**
-   * Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
+   * Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group,
+   * each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
    * @public
    */
   Bitrate?: number | undefined;
@@ -268,7 +274,8 @@ export interface H264Settings {
   ColorMetadata?: H264ColorMetadata | undefined;
 
   /**
-   * Specify the type of color space to apply or choose to pass through. The default is to pass through the color space that is in the source.
+   * Specify the type of color space to apply or choose to pass through. The default is to pass through the color space that is in the
+   * source.
    * @public
    */
   ColorSpaceSettings?: H264ColorSpaceSettings | undefined;
@@ -299,21 +306,27 @@ export interface H264Settings {
   FixedAfd?: FixedAfd | undefined;
 
   /**
-   * Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+   * Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the
+   * value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user
+   * guide.
    * @public
    */
   FlickerAq?: H264FlickerAq | undefined;
 
   /**
-   * This setting applies only when scan type is "interlaced." It controls whether coding is performed on a field basis or on a frame basis. (When the video is progressive, the coding is always performed on a frame basis.)
+   * This setting applies only when scan type is "interlaced." It controls whether coding is performed on a field basis or on a frame basis.
+   * (When the video is progressive, the coding is always performed on a frame basis.)
    * enabled: Force MediaLive to code on a field basis, so that odd and even sets of fields are coded separately.
-   * disabled: Code the two sets of fields separately (on a field basis) or together (on a frame basis using PAFF), depending on what is most appropriate for the content.
+   * disabled: Code the two sets of fields separately (on a field basis) or together (on a frame basis using PAFF), depending on what is
+   * most appropriate for the content.
    * @public
    */
   ForceFieldPictures?: H264ForceFieldPictures | undefined;
 
   /**
-   * This field indicates how the output video frame rate is specified.  If "specified" is selected then the output video frame rate is determined by framerateNumerator and framerateDenominator, else if "initializeFromSource" is selected then the output video frame rate will be set equal to the input video frame rate of the first input.
+   * This field indicates how the output video frame rate is specified.  If "specified" is selected then the output video frame rate is
+   * determined by framerateNumerator and framerateDenominator, else if "initializeFromSource" is selected then the output video frame rate
+   * will be set equal to the input video frame rate of the first input.
    * @public
    */
   FramerateControl?: H264FramerateControl | undefined;
@@ -337,7 +350,8 @@ export interface H264Settings {
   GopBReference?: H264GopBReference | undefined;
 
   /**
-   * Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
+   * Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will
+   * receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
    * @public
    */
   GopClosedCadence?: number | undefined;
@@ -357,7 +371,8 @@ export interface H264Settings {
   GopSize?: number | undefined;
 
   /**
-   * Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run time.
+   * Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run
+   * time.
    * @public
    */
   GopSizeUnits?: H264GopSizeUnits | undefined;
@@ -383,7 +398,10 @@ export interface H264Settings {
   MaxBitrate?: number | undefined;
 
   /**
-   * Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
+   * Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between
+   * repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a
+   * cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as
+   * setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
    * @public
    */
   MinIInterval?: number | undefined;
@@ -395,7 +413,9 @@ export interface H264Settings {
   NumRefFrames?: number | undefined;
 
   /**
-   * This field indicates how the output pixel aspect ratio is specified.  If "specified" is selected then the output video pixel aspect ratio is determined by parNumerator and parDenominator, else if "initializeFromSource" is selected then the output pixsel aspect ratio will be set equal to the input video pixel aspect ratio of the first input.
+   * This field indicates how the output pixel aspect ratio is specified.  If "specified" is selected then the output video pixel aspect
+   * ratio is determined by parNumerator and parDenominator, else if "initializeFromSource" is selected then the output pixsel aspect ratio
+   * will be set equal to the input video pixel aspect ratio of the first input.
    * @public
    */
   ParControl?: H264ParControl | undefined;
@@ -420,18 +440,22 @@ export interface H264Settings {
 
   /**
    * Leave as STANDARD_QUALITY or choose a different value (which might result in additional costs to run the channel).
-   * - ENHANCED_QUALITY: Produces a slightly better video quality without an increase in the bitrate. Has an effect only when the Rate control mode is QVBR or CBR. If this channel is in a MediaLive multiplex, the value must be ENHANCED_QUALITY.
+   * - ENHANCED_QUALITY: Produces a slightly better video quality without an increase in the bitrate. Has an effect only when the Rate
+   *   control mode is QVBR or CBR. If this channel is in a MediaLive multiplex, the value must be ENHANCED_QUALITY.
    * - STANDARD_QUALITY: Valid for any Rate control mode.
    * @public
    */
   QualityLevel?: H264QualityLevel | undefined;
 
   /**
-   * Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. You can set a target quality or you can let MediaLive determine the best quality. To set a target quality, enter values in the QVBR quality level field and the Max bitrate field. Enter values that suit your most important viewing devices. Recommended values are:
+   * Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. You can set a target quality or you
+   * can let MediaLive determine the best quality. To set a target quality, enter values in the QVBR quality level field and the Max bitrate
+   * field. Enter values that suit your most important viewing devices. Recommended values are:
    * - Primary screen: Quality level: 8 to 10. Max bitrate: 4M
    * - PC or tablet: Quality level: 7. Max bitrate: 1.5M to 3M
    * - Smartphone: Quality level: 6. Max bitrate: 1M to 1.5M
-   * To let MediaLive decide, leave the QVBR quality level field empty, and in Max bitrate enter the maximum rate you want in the video. For more information, see the section called "Video - rate control mode" in the MediaLive user guide
+   * To let MediaLive decide, leave the QVBR quality level field empty, and in Max bitrate enter the maximum rate you want in the video. For
+   * more information, see the section called "Video - rate control mode" in the MediaLive user guide
    * @public
    */
   QvbrQualityLevel?: number | undefined;
@@ -471,26 +495,31 @@ export interface H264Settings {
   SceneChangeDetect?: H264SceneChangeDetect | undefined;
 
   /**
-   * Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
+   * Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or
+   * equal to half the number of macroblock rows for interlaced pictures.
    * This field is optional; when no value is specified the encoder will choose the number of slices based on encode resolution.
    * @public
    */
   Slices?: number | undefined;
 
   /**
-   * Softness. Selects quantizer matrix, larger values reduce high-frequency content in the encoded image.  If not set to zero, must be greater than 15.
+   * Softness. Selects quantizer matrix, larger values reduce high-frequency content in the encoded image.  If not set to zero, must be
+   * greater than 15.
    * @public
    */
   Softness?: number | undefined;
 
   /**
-   * Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+   * Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. The value to enter in this field
+   * depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the
+   * MediaLive user guide.
    * @public
    */
   SpatialAq?: H264SpatialAq | undefined;
 
   /**
-   * If set to fixed, use gopNumBFrames B-frames per sub-GOP. If set to dynamic, optimize the number of B-frames used for each sub-GOP to improve visual quality.
+   * If set to fixed, use gopNumBFrames B-frames per sub-GOP. If set to dynamic, optimize the number of B-frames used for each sub-GOP to
+   * improve visual quality.
    * @public
    */
   SubgopLength?: H264SubGopLength | undefined;
@@ -502,7 +531,9 @@ export interface H264Settings {
   Syntax?: H264Syntax | undefined;
 
   /**
-   * Temporal makes adjustments within each frame based on variations in content complexity over time. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+   * Temporal makes adjustments within each frame based on variations in content complexity over time. The value to enter in this field
+   * depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the
+   * MediaLive user guide.
    * @public
    */
   TemporalAq?: H264TemporalAq | undefined;
@@ -531,13 +562,17 @@ export interface H264Settings {
   /**
    * Used for QVBR rate control mode only.
    * Optional.
-   * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+   * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from
+   * de-allocating network bandwidth for this output.
    * @public
    */
   MinBitrate?: number | undefined;
 
   /**
-   * Specifies whether the encoder may apply explicit weighted prediction (EWP), an H.264 coding tool that can improve compression. EWP applies a scaling factor and offset to reference frames, which helps when brightness changes between frames, such as during a fade. When this setting is enabled, the encoder decides whether to apply EWP based on the output's other codec settings, such as profile and quality level. We recommend that you keep the default, enabled. When disabled, the encoder never applies EWP.
+   * Specifies whether the encoder may apply explicit weighted prediction (EWP), an H.264 coding tool that can improve compression. EWP
+   * applies a scaling factor and offset to reference frames, which helps when brightness changes between frames, such as during a fade.
+   * When this setting is enabled, the encoder decides whether to apply EWP based on the output's other codec settings, such as profile and
+   * quality level. We recommend that you keep the default, enabled. When disabled, the encoder never applies EWP.
    * @public
    */
   AllowExplicitWeightedPrediction?: H264AllowExplicitWeightedPrediction | undefined;
@@ -551,7 +586,8 @@ export interface DolbyVision81Settings {}
 
 /**
  * Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8.
- * Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+ * Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the
+ * `alternative_transfer_function` field in H265Settings.
  * @public
  */
 export interface DolbyVision84Settings {}
@@ -599,7 +635,8 @@ export interface H265ColorSpaceSettings {
 
   /**
    * Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8.
-   * Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+   * Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the
+   * `alternative_transfer_function` field in H265Settings.
    * @public
    */
   DolbyVision84Settings?: DolbyVision84Settings | undefined;
@@ -656,28 +693,36 @@ export interface H265FilterSettings {
  */
 export interface H265Settings {
   /**
-   * Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. Flicker is the only type that you can customize. We recommend that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the MediaLive user guide.
+   * Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce
+   * more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. Flicker is the
+   * only type that you can customize. We recommend that you set the field to Auto. For more information about all the options, see the
+   * topic about video adaptive quantization in the MediaLive user guide.
    * @public
    */
   AdaptiveQuantization?: H265AdaptiveQuantization | undefined;
 
   /**
-   * Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
+   * Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input
+   * AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd
+   * parameter.
    * @public
    */
   AfdSignaling?: AfdSignaling | undefined;
 
   /**
    * When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays.
-   * - 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18.
-   * - 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI.
+   * - 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative
+   *   Transfer Characteristics SEI carrying preferredTransferCharacteristics=18.
+   * - 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert
+   *   such SEI.
    * For Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)
    * @public
    */
   AlternativeTransferFunction?: H265AlternativeTransferFunction | undefined;
 
   /**
-   * Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
+   * Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group,
+   * each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
    * @public
    */
   Bitrate?: number | undefined;
@@ -695,7 +740,8 @@ export interface H265Settings {
   ColorMetadata?: H265ColorMetadata | undefined;
 
   /**
-   * Specify the type of color space to apply or choose to pass through. The default is to pass through the color space that is in the source.
+   * Specify the type of color space to apply or choose to pass through. The default is to pass through the color space that is in the
+   * source.
    * @public
    */
   ColorSpaceSettings?: H265ColorSpaceSettings | undefined;
@@ -720,7 +766,9 @@ export interface H265Settings {
   FixedAfd?: FixedAfd | undefined;
 
   /**
-   * Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+   * Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the
+   * value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user
+   * guide.
    * @public
    */
   FlickerAq?: H265FlickerAq | undefined;
@@ -738,7 +786,8 @@ export interface H265Settings {
   FramerateNumerator: number | undefined;
 
   /**
-   * Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
+   * Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will
+   * receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
    * @public
    */
   GopClosedCadence?: number | undefined;
@@ -752,7 +801,8 @@ export interface H265Settings {
   GopSize?: number | undefined;
 
   /**
-   * Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run time.
+   * Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run
+   * time.
    * @public
    */
   GopSizeUnits?: H265GopSizeUnits | undefined;
@@ -776,7 +826,10 @@ export interface H265Settings {
   MaxBitrate?: number | undefined;
 
   /**
-   * Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
+   * Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between
+   * repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a
+   * cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as
+   * setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
    * @public
    */
   MinIInterval?: number | undefined;
@@ -800,7 +853,8 @@ export interface H265Settings {
   Profile?: H265Profile | undefined;
 
   /**
-   * Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. Set values for the QVBR quality level field and Max bitrate field that suit your most important viewing devices. Recommended values are:
+   * Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. Set values for the QVBR quality
+   * level field and Max bitrate field that suit your most important viewing devices. Recommended values are:
    * - Primary screen: Quality level: 8 to 10. Max bitrate: 4M
    * - PC or tablet: Quality level: 7. Max bitrate: 1.5M to 3M
    * - Smartphone: Quality level: 6. Max bitrate: 1M to 1.5M
@@ -837,7 +891,8 @@ export interface H265Settings {
   SceneChangeDetect?: H265SceneChangeDetect | undefined;
 
   /**
-   * Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
+   * Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or
+   * equal to half the number of macroblock rows for interlaced pictures.
    * This field is optional; when no value is specified the encoder will choose the number of slices based on encode resolution.
    * @public
    */
@@ -864,7 +919,8 @@ export interface H265Settings {
   TimecodeBurninSettings?: TimecodeBurninSettings | undefined;
 
   /**
-   * If you are setting up the picture as a tile, you must set this to "disabled". In all other configurations, you typically enter "enabled".
+   * If you are setting up the picture as a tile, you must set this to "disabled". In all other configurations, you typically enter
+   * "enabled".
    * @public
    */
   MvOverPictureBoundaries?: H265MvOverPictureBoundaries | undefined;
@@ -901,7 +957,8 @@ export interface H265Settings {
   TileWidth?: number | undefined;
 
   /**
-   * Select the tree block size used for encoding. If you enter "auto", the encoder will pick the best size. If you are setting up the picture as a tile, you must set this to 32x32. In all other configurations, you typically enter "auto".
+   * Select the tree block size used for encoding. If you enter "auto", the encoder will pick the best size. If you are setting up the
+   * picture as a tile, you must set this to 32x32. In all other configurations, you typically enter "auto".
    * @public
    */
   TreeblockSize?: H265TreeblockSize | undefined;
@@ -940,7 +997,8 @@ export interface H265Settings {
   /**
    * Used for QVBR rate control mode only.
    * Optional.
-   * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+   * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from
+   * de-allocating network bandwidth for this output.
    * @public
    */
   MinBitrate?: number | undefined;
@@ -973,13 +1031,16 @@ export interface Mpeg2FilterSettings {
  */
 export interface Mpeg2Settings {
   /**
-   * Choose Off to disable adaptive quantization. Or choose another value to enable the quantizer and set its strength. The strengths are: Auto, Off, Low, Medium, High. When you enable this field, MediaLive allows intra-frame quantizers to vary, which might improve visual quality.
+   * Choose Off to disable adaptive quantization. Or choose another value to enable the quantizer and set its strength. The strengths are:
+   * Auto, Off, Low, Medium, High. When you enable this field, MediaLive allows intra-frame quantizers to vary, which might improve visual
+   * quality.
    * @public
    */
   AdaptiveQuantization?: Mpeg2AdaptiveQuantization | undefined;
 
   /**
-   * Indicates the AFD values that MediaLive will write into the video encode. If you do not know what AFD signaling is, or if your downstream system has not given you guidance, choose AUTO.
+   * Indicates the AFD values that MediaLive will write into the video encode. If you do not know what AFD signaling is, or if your
+   * downstream system has not given you guidance, choose AUTO.
    * AUTO: MediaLive will try to preserve the input AFD value (in cases where multiple AFD values are valid).
    * FIXED: MediaLive will use the value you specify in fixedAFD.
    * @public
@@ -987,13 +1048,16 @@ export interface Mpeg2Settings {
   AfdSignaling?: AfdSignaling | undefined;
 
   /**
-   * Specifies whether to include the color space metadata. The metadata describes the color space that applies to the video (the colorSpace field). We recommend that you insert the metadata.
+   * Specifies whether to include the color space metadata. The metadata describes the color space that applies to the video (the colorSpace
+   * field). We recommend that you insert the metadata.
    * @public
    */
   ColorMetadata?: Mpeg2ColorMetadata | undefined;
 
   /**
-   * Choose the type of color space conversion to apply to the output. For detailed information on setting up both the input and the output to obtain the desired color space in the output, see the section on \"MediaLive Features - Video - color space\" in the MediaLive User Guide.
+   * Choose the type of color space conversion to apply to the output. For detailed information on setting up both the input and the output
+   * to obtain the desired color space in the output, see the section on \"MediaLive Features - Video - color space\" in the MediaLive User
+   * Guide.
    * PASSTHROUGH: Keep the color space of the input content - do not convert it.
    * AUTO:Convert all content that is SD to rec 601, and convert all content that is HD to rec 709.
    * @public
@@ -1007,9 +1071,13 @@ export interface Mpeg2Settings {
   DisplayAspectRatio?: Mpeg2DisplayRatio | undefined;
 
   /**
-   * Optionally specify a noise reduction filter, which can improve quality of compressed content. If you do not choose a filter, no filter will be applied.
-   * TEMPORAL: This filter is useful for both source content that is noisy (when it has excessive digital artifacts) and source content that is clean.
-   * When the content is noisy, the filter cleans up the source content before the encoding phase, with these two effects: First, it improves the output video quality because the content has been cleaned up. Secondly, it decreases the bandwidth because MediaLive does not waste bits on encoding noise.
+   * Optionally specify a noise reduction filter, which can improve quality of compressed content. If you do not choose a filter, no filter
+   * will be applied.
+   * TEMPORAL: This filter is useful for both source content that is noisy (when it has excessive digital artifacts) and source content that
+   * is clean.
+   * When the content is noisy, the filter cleans up the source content before the encoding phase, with these two effects: First, it
+   * improves the output video quality because the content has been cleaned up. Secondly, it decreases the bandwidth because MediaLive does
+   * not waste bits on encoding noise.
    * When the content is reasonably clean, the filter tends to decrease the bitrate.
    * @public
    */
@@ -1022,13 +1090,15 @@ export interface Mpeg2Settings {
   FixedAfd?: FixedAfd | undefined;
 
   /**
-   * description": "The framerate denominator. For example, 1001. The framerate is the numerator divided by the denominator. For example, 24000 / 1001 = 23.976 FPS.
+   * description": "The framerate denominator. For example, 1001. The framerate is the numerator divided by the denominator. For example,
+   * 24000 / 1001 = 23.976 FPS.
    * @public
    */
   FramerateDenominator: number | undefined;
 
   /**
-   * The framerate numerator. For example, 24000. The framerate is the numerator divided by the denominator. For example, 24000 / 1001 = 23.976 FPS.
+   * The framerate numerator. For example, 24000. The framerate is the numerator divided by the denominator. For example, 24000 / 1001
+   * = 23.976 FPS.
    * @public
    */
   FramerateNumerator: number | undefined;
@@ -1046,7 +1116,8 @@ export interface Mpeg2Settings {
   GopNumBFrames?: number | undefined;
 
   /**
-   * Relates to the GOP structure. The GOP size (keyframe interval) in the units specified in gopSizeUnits. If you do not know what GOP is, use the default.
+   * Relates to the GOP structure. The GOP size (keyframe interval) in the units specified in gopSizeUnits. If you do not know what GOP is,
+   * use the default.
    * If gopSizeUnits is frames, then the gopSize must be an integer and must be greater than or equal to 1.
    * If gopSizeUnits is seconds, the gopSize must be greater than 0, but does not need to be an integer.
    * @public
@@ -1054,7 +1125,8 @@ export interface Mpeg2Settings {
   GopSize?: number | undefined;
 
   /**
-   * Relates to the GOP structure. Specifies whether the gopSize is specified in frames or seconds. If you do not plan to change the default gopSize, leave the default. If you specify SECONDS, MediaLive will internally convert the gop size to a frame count.
+   * Relates to the GOP structure. Specifies whether the gopSize is specified in frames or seconds. If you do not plan to change the default
+   * gopSize, leave the default. If you specify SECONDS, MediaLive will internally convert the gop size to a frame count.
    * @public
    */
   GopSizeUnits?: Mpeg2GopSizeUnits | undefined;
@@ -1074,7 +1146,8 @@ export interface Mpeg2Settings {
   SubgopLength?: Mpeg2SubGopLength | undefined;
 
   /**
-   * Determines how MediaLive inserts timecodes in the output video. For detailed information about setting up the input and the output for a timecode, see the section on \"MediaLive Features - Timecode configuration\" in the MediaLive User Guide.
+   * Determines how MediaLive inserts timecodes in the output video. For detailed information about setting up the input and the output for
+   * a timecode, see the section on \"MediaLive Features - Timecode configuration\" in the MediaLive User Guide.
    * DISABLED: do not include timecodes.
    * GOP_TIMECODE: Include timecode metadata in the GOP header.
    * @public
@@ -1167,20 +1240,26 @@ export interface VideoDescription {
   CodecSettings?: VideoCodecSettings | undefined;
 
   /**
-   * Output video height, in pixels. Must be an even number. For most codecs, you can leave this field and width blank in order to use the height and width (resolution) from the source. Note, however, that leaving blank is not recommended. For the Frame Capture codec, height and width are required.
+   * Output video height, in pixels. Must be an even number. For most codecs, you can leave this field and width blank in order to use the
+   * height and width (resolution) from the source. Note, however, that leaving blank is not recommended. For the Frame Capture codec,
+   * height and width are required.
    * @public
    */
   Height?: number | undefined;
 
   /**
-   * The name of this VideoDescription. Outputs will use this name to uniquely identify this Description.  Description names should be unique within this Live Event.
+   * The name of this VideoDescription. Outputs will use this name to uniquely identify this Description.  Description names should be
+   * unique within this Live Event.
    * @public
    */
   Name: string | undefined;
 
   /**
-   * Indicates how MediaLive will respond to the AFD values that might be in the input video. If you do not know what AFD signaling is, or if your downstream system has not given you guidance, choose PASSTHROUGH.
-   * RESPOND: MediaLive clips the input video using a formula that uses the AFD values (configured in afdSignaling ), the input display aspect ratio, and the output display aspect ratio. MediaLive also includes the AFD values in the output, unless the codec for this encode is FRAME_CAPTURE.
+   * Indicates how MediaLive will respond to the AFD values that might be in the input video. If you do not know what AFD signaling is, or
+   * if your downstream system has not given you guidance, choose PASSTHROUGH.
+   * RESPOND: MediaLive clips the input video using a formula that uses the AFD values (configured in afdSignaling ), the input display
+   * aspect ratio, and the output display aspect ratio. MediaLive also includes the AFD values in the output, unless the codec for this
+   * encode is FRAME_CAPTURE.
    * PASSTHROUGH: MediaLive ignores the AFD values and does not clip the video. But MediaLive does include the values in the output.
    * NONE: MediaLive does not clip the input video and does not include the AFD values in the output
    * @public
@@ -1191,19 +1270,23 @@ export interface VideoDescription {
    * Configures how MediaLive transforms the video picture to match the output frame.
    * Use STRETCH_TO_OUTPUT to stretch the video to fill the output frame. The video might get distorted.
    * Use DEFAULT to insert pillar boxes or letter boxes around the video to fill the output frame. The video won't get distorted.
-   * Use SMART_CROP to enable the smart crop feature that uses the Elemental Inference service to crop the frame using AI - see the MediaLive User Guide for more information.
+   * Use SMART_CROP to enable the smart crop feature that uses the Elemental Inference service to crop the frame using AI - see the
+   * MediaLive User Guide for more information.
    * @public
    */
   ScalingBehavior?: VideoDescriptionScalingBehavior | undefined;
 
   /**
-   * Changes the strength of the anti-alias filter used for scaling. 0 is the softest setting, 100 is the sharpest. A setting of 50 is recommended for most content.
+   * Changes the strength of the anti-alias filter used for scaling. 0 is the softest setting, 100 is the sharpest. A setting of 50 is
+   * recommended for most content.
    * @public
    */
   Sharpness?: number | undefined;
 
   /**
-   * Output video width, in pixels. Must be an even number. For most codecs, you can leave this field and height blank in order to use the height and width (resolution) from the source. Note, however, that leaving blank is not recommended. For the Frame Capture codec, height and width are required.
+   * Output video width, in pixels. Must be an even number. For most codecs, you can leave this field and height blank in order to use the
+   * height and width (resolution) from the source. Note, however, that leaving blank is not recommended. For the Frame Capture codec,
+   * height and width are required.
    * @public
    */
   Width?: number | undefined;
@@ -1264,7 +1347,8 @@ export interface AcceptInputDeviceTransferResponse {}
  */
 export interface AccountConfiguration {
   /**
-   * Specifies the KMS key to use for all features that use key encryption. Specify the ARN of a KMS key that you have created. Or leave blank to use the key that MediaLive creates and manages for you.
+   * Specifies the KMS key to use for all features that use key encryption. Specify the ARN of a KMS key that you have created. Or leave
+   * blank to use the key that MediaLive creates and manages for you.
    * @public
    */
   KmsKeyId?: string | undefined;
@@ -1318,7 +1402,8 @@ export interface Esam {
   AcquisitionPointId: string | undefined;
 
   /**
-   * When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+   * When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35
+   * messages and does not apply to OOB messages.
    * @public
    */
   AdAvailOffset?: number | undefined;
@@ -1330,7 +1415,8 @@ export interface Esam {
   PasswordParam?: string | undefined;
 
   /**
-   * The URL of the signal conditioner endpoint on the Placement Opportunity Information System (POIS). MediaLive sends SignalProcessingEvents here when SCTE-35 messages are read.
+   * The URL of the signal conditioner endpoint on the Placement Opportunity Information System (POIS). MediaLive sends
+   * SignalProcessingEvents here when SCTE-35 messages are read.
    * @public
    */
   PoisEndpoint: string | undefined;
@@ -1349,12 +1435,14 @@ export interface Esam {
 }
 
 /**
- * Typical configuration that applies breaks on splice inserts in addition to time signal placement opportunities, breaks, and advertisements.
+ * Typical configuration that applies breaks on splice inserts in addition to time signal placement opportunities, breaks, and
+ * advertisements.
  * @public
  */
 export interface Scte35SpliceInsert {
   /**
-   * When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+   * When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35
+   * messages and does not apply to OOB messages.
    * @public
    */
   AdAvailOffset?: number | undefined;
@@ -1378,7 +1466,8 @@ export interface Scte35SpliceInsert {
  */
 export interface Scte35TimeSignalApos {
   /**
-   * When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+   * When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35
+   * messages and does not apply to OOB messages.
    * @public
    */
   AdAvailOffset?: number | undefined;
@@ -1408,7 +1497,8 @@ export interface AvailSettings {
   Esam?: Esam | undefined;
 
   /**
-   * Typical configuration that applies breaks on splice inserts in addition to time signal placement opportunities, breaks, and advertisements.
+   * Typical configuration that applies breaks on splice inserts in addition to time signal placement opportunities, breaks, and
+   * advertisements.
    * @public
    */
   Scte35SpliceInsert?: Scte35SpliceInsert | undefined;
@@ -1426,16 +1516,21 @@ export interface AvailSettings {
  */
 export interface AvailConfiguration {
   /**
-   * Controls how SCTE-35 messages create cues. Splice Insert mode treats all segmentation signals traditionally. With Time Signal APOS mode only Time Signal Placement Opportunity and Break messages create segment breaks. With ESAM mode, signals are forwarded to an ESAM server for possible update.
+   * Controls how SCTE-35 messages create cues. Splice Insert mode treats all segmentation signals traditionally. With Time Signal APOS mode
+   * only Time Signal Placement Opportunity and Break messages create segment breaks. With ESAM mode, signals are forwarded to an ESAM
+   * server for possible update.
    * @public
    */
   AvailSettings?: AvailSettings | undefined;
 
   /**
-   * Configures whether SCTE 35 passthrough triggers segment breaks in all output groups that use segmented outputs. Insertion of a SCTE 35 message typically results in a segment break, in addition to the regular cadence of breaks. The segment breaks appear in video outputs, audio outputs, and captions outputs (if any).
+   * Configures whether SCTE 35 passthrough triggers segment breaks in all output groups that use segmented outputs. Insertion of a SCTE 35
+   * message typically results in a segment break, in addition to the regular cadence of breaks. The segment breaks appear in video outputs,
+   * audio outputs, and captions outputs (if any).
    *
    * ALL_OUTPUT_GROUPS: Default. Insert the segment break in in all output groups that have segmented outputs. This is the legacy behavior.
-   * SCTE35_ENABLED_OUTPUT_GROUPS: Insert the segment break only in output groups that have SCTE 35 passthrough enabled. This is the recommended value, because it reduces unnecessary segment breaks.
+   * SCTE35_ENABLED_OUTPUT_GROUPS: Insert the segment break only in output groups that have SCTE 35 passthrough enabled. This is the
+   * recommended value, because it reduces unnecessary segment breaks.
    * @public
    */
   Scte35SegmentationScope?: Scte35SegmentationScope | undefined;
@@ -1663,7 +1758,10 @@ export interface BlackoutSlate {
   BlackoutSlateImage?: InputLocation | undefined;
 
   /**
-   * Setting to enabled causes the encoder to blackout the video, audio, and captions, and raise the "Network Blackout Image" slate when an SCTE104/35 Network End Segmentation Descriptor is encountered. The blackout will be lifted when the Network Start Segmentation Descriptor is encountered. The Network End and Network Start descriptors must contain a network ID that matches the value entered in "Network ID".
+   * Setting to enabled causes the encoder to blackout the video, audio, and captions, and raise the "Network Blackout Image" slate when an
+   * SCTE104/35 Network End Segmentation Descriptor is encountered. The blackout will be lifted when the Network Start Segmentation
+   * Descriptor is encountered. The Network End and Network Start descriptors must contain a network ID that matches the value entered in
+   * "Network ID".
    * @public
    */
   NetworkEndBlackout?: BlackoutSlateNetworkEndBlackout | undefined;
@@ -1711,7 +1809,10 @@ export interface CancelInputDeviceTransferResponse {}
  */
 export interface ColorCorrectionSettings {
   /**
-   * An array of colorCorrections that applies when you are using 3D LUT files to perform color conversion on video. Each colorCorrection contains one 3D LUT file (that defines the color mapping for converting an input color space to an output color space), and the input/output combination that this 3D LUT file applies to. MediaLive reads the color space in the input metadata, determines the color space that you have specified for the output, and finds and uses the LUT file that applies to this combination.
+   * An array of colorCorrections that applies when you are using 3D LUT files to perform color conversion on video. Each colorCorrection
+   * contains one 3D LUT file (that defines the color mapping for converting an input color space to an output color space), and the
+   * input/output combination that this 3D LUT file applies to. MediaLive reads the color space in the input metadata, determines the color
+   * space that you have specified for the output, and finds and uses the LUT file that applies to this combination.
    * @public
    */
   GlobalColorCorrections: ColorCorrection[] | undefined;
@@ -1779,7 +1880,9 @@ export interface InputLossBehavior {
  */
 export interface DisabledLockingSettings {
   /**
-   * Optional. Only applies to CMAF Ingest Output Group and MediaPackage V2 Output Group. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+   * Optional. Only applies to CMAF Ingest Output Group and MediaPackage V2 Output Group. Enter a value here to use a custom epoch, instead
+   * of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in
+   * UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
    * @public
    */
   CustomEpoch?: string | undefined;
@@ -1791,13 +1894,17 @@ export interface DisabledLockingSettings {
  */
 export interface EpochLockingSettings {
   /**
-   * Optional. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+   * Optional. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify
+   * the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS
+   * portion to 00:00.
    * @public
    */
   CustomEpoch?: string | undefined;
 
   /**
-   * Optional. Enter a time for the jam sync. The default is midnight UTC. When epoch locking is enabled, MediaLive performs a daily jam sync on every output encode to ensure timecodes don’t diverge from the wall clock. The jam sync applies only to encodes with frame rate of 29.97 or 59.94 FPS. To override, enter a time in HH:MM:SS in UTC. Always set the MM:SS portion to 00:00.
+   * Optional. Enter a time for the jam sync. The default is midnight UTC. When epoch locking is enabled, MediaLive performs a daily jam
+   * sync on every output encode to ensure timecodes don’t diverge from the wall clock. The jam sync applies only to encodes with frame rate
+   * of 29.97 or 59.94 FPS. To override, enter a time in HH:MM:SS in UTC. Always set the MM:SS portion to 00:00.
    * @public
    */
   JamSyncTime?: string | undefined;
@@ -1809,13 +1916,17 @@ export interface EpochLockingSettings {
  */
 export interface PipelineLockingSettings {
   /**
-   * The method to use to lock the video frames in the pipelines. sourceTimecode (default): Use the timecode in the source. videoAlignment: Lock frames that the encoder identifies as having matching content. If videoAlignment is selected, existing timecodes will not be used for any locking decisions.
+   * The method to use to lock the video frames in the pipelines. sourceTimecode (default): Use the timecode in the source. videoAlignment:
+   * Lock frames that the encoder identifies as having matching content. If videoAlignment is selected, existing timecodes will not be used
+   * for any locking decisions.
    * @public
    */
   PipelineLockingMethod?: PipelineLockingMethod | undefined;
 
   /**
-   * Optional. Only applies to CMAF Ingest Output Group and MediaPackage V2 Output Group Only. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+   * Optional. Only applies to CMAF Ingest Output Group and MediaPackage V2 Output Group Only. Enter a value here to use a custom epoch,
+   * instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in
+   * YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
    * @public
    */
   CustomEpoch?: string | undefined;
@@ -1857,7 +1968,10 @@ export interface GlobalConfiguration {
   InitialAudioGain?: number | undefined;
 
   /**
-   * Indicates the action to take when the current input completes (e.g. end-of-file). When switchAndLoopInputs is configured the encoder will restart at the beginning of the first input.  When "none" is configured the encoder will transcode either black, a solid color, or a user specified slate images per the "Input Loss Behavior" configuration until the next input switch occurs (which is controlled through the Channel Schedule API).
+   * Indicates the action to take when the current input completes (e.g. end-of-file). When switchAndLoopInputs is configured the encoder
+   * will restart at the beginning of the first input.  When "none" is configured the encoder will transcode either black, a solid color, or
+   * a user specified slate images per the "Input Loss Behavior" configuration until the next input switch occurs (which is controlled
+   * through the Channel Schedule API).
    * @public
    */
   InputEndAction?: GlobalConfigurationInputEndAction | undefined;
@@ -1873,19 +1987,23 @@ export interface GlobalConfiguration {
    *
    * PIPELINE_LOCKING - MediaLive will attempt to synchronize the output of each pipeline to the other.
    * EPOCH_LOCKING - MediaLive will attempt to synchronize the output of each pipeline to the Unix epoch.
-   * DISABLED - MediaLive will not attempt to synchronize the output of pipelines. We advise against disabling output locking because it has negative side effects in most workflows. For more information, see the section about output locking (pipeline locking) in the Medialive user guide.
+   * DISABLED - MediaLive will not attempt to synchronize the output of pipelines. We advise against disabling output locking because it has
+   * negative side effects in most workflows. For more information, see the section about output locking (pipeline locking) in the Medialive
+   * user guide.
    * @public
    */
   OutputLockingMode?: GlobalConfigurationOutputLockingMode | undefined;
 
   /**
-   * Indicates whether the rate of frames emitted by the Live encoder should be paced by its system clock (which optionally may be locked to another source via NTP) or should be locked to the clock of the source that is providing the input stream.
+   * Indicates whether the rate of frames emitted by the Live encoder should be paced by its system clock (which optionally may be locked to
+   * another source via NTP) or should be locked to the clock of the source that is providing the input stream.
    * @public
    */
   OutputTimingSource?: GlobalConfigurationOutputTimingSource | undefined;
 
   /**
-   * Adjusts video input buffer for streams with very low video framerates. This is commonly set to enabled for music channels with less than one video frame per second.
+   * Adjusts video input buffer for streams with very low video framerates. This is commonly set to enabled for music channels with less
+   * than one video frame per second.
    * @public
    */
   SupportLowFramerateInputs?: GlobalConfigurationLowFramerateInputs | undefined;
@@ -1965,7 +2083,8 @@ export interface NielsenConfiguration {
  */
 export interface ThumbnailConfiguration {
   /**
-   * Enables the thumbnail feature. The feature generates thumbnails of the incoming video in each pipeline in the channel. AUTO turns the feature on, DISABLE turns the feature off.
+   * Enables the thumbnail feature. The feature generates thumbnails of the incoming video in each pipeline in the channel. AUTO turns the
+   * feature on, DISABLE turns the feature off.
    * @public
    */
   State: ThumbnailState | undefined;
@@ -1978,7 +2097,8 @@ export interface ThumbnailConfiguration {
 export interface TimecodeConfig {
   /**
    * Identifies the source for the timecode that will be associated with the events outputs.
-   * -Embedded (embedded): Initialize the output timecode with timecode from the the source.  If no embedded timecode is detected in the source, the system falls back to using "Start at 0" (zerobased).
+   * -Embedded (embedded): Initialize the output timecode with timecode from the the source.  If no embedded timecode is detected in the
+   * source, the system falls back to using "Start at 0" (zerobased).
    * -System Clock (systemclock): Use the UTC time.
    * -Start at 0 (zerobased): The time of the first frame of the event will be 00:00:00:00.
    * @public
@@ -1986,7 +2106,8 @@ export interface TimecodeConfig {
   Source: TimecodeConfigSource | undefined;
 
   /**
-   * Threshold in frames beyond which output timecode is resynchronized to the input timecode. Discrepancies below this threshold are permitted to avoid unnecessary discontinuities in the output timecode. No timecode sync when this is not specified.
+   * Threshold in frames beyond which output timecode is resynchronized to the input timecode. Discrepancies below this threshold are
+   * permitted to avoid unnecessary discontinuities in the output timecode. No timecode sync when this is not specified.
    * @public
    */
   SyncThreshold?: number | undefined;
@@ -2228,7 +2349,9 @@ export interface Channel {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an
+   * MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a
+   * MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -2270,13 +2393,20 @@ export interface ClaimDeviceResponse {}
  */
 export interface ClusterNetworkSettingsCreateRequest {
   /**
-   * Specify one network interface as the default route for traffic to and from the Node. MediaLive Anywhere uses this default when the destination for the traffic isn't covered by the route table for any of the networks. Specify the value of the appropriate logicalInterfaceName parameter that you create in the interfaceMappings.
+   * Specify one network interface as the default route for traffic to and from the Node. MediaLive Anywhere uses this default when the
+   * destination for the traffic isn't covered by the route table for any of the networks. Specify the value of the appropriate
+   * logicalInterfaceName parameter that you create in the interfaceMappings.
    * @public
    */
   DefaultRoute?: string | undefined;
 
   /**
-   * An array of interfaceMapping objects for this Cluster. You must create a mapping for node interfaces that you plan to use for encoding traffic. You typically don't create a mapping for the management interface. You define this mapping in the Cluster so that the mapping can be used by all the Nodes. Each mapping logically connects one interface on the nodes with one Network. Each mapping consists of a pair of parameters. The logicalInterfaceName parameter creates a logical name for the Node interface that handles a specific type of traffic. For example, my-Inputs-Interface. The networkID parameter refers to the ID of the network. When you create the Nodes in this Cluster, you will associate the logicalInterfaceName with the appropriate physical interface.
+   * An array of interfaceMapping objects for this Cluster. You must create a mapping for node interfaces that you plan to use for encoding
+   * traffic. You typically don't create a mapping for the management interface. You define this mapping in the Cluster so that the mapping
+   * can be used by all the Nodes. Each mapping logically connects one interface on the nodes with one Network. Each mapping consists of a
+   * pair of parameters. The logicalInterfaceName parameter creates a logical name for the Node interface that handles a specific type of
+   * traffic. For example, my-Inputs-Interface. The networkID parameter refers to the ID of the network. When you create the Nodes in this
+   * Cluster, you will associate the logicalInterfaceName with the appropriate physical interface.
    * @public
    */
   InterfaceMappings?: InterfaceMappingCreateRequest[] | undefined;
@@ -2288,13 +2418,22 @@ export interface ClusterNetworkSettingsCreateRequest {
  */
 export interface ClusterNetworkSettingsUpdateRequest {
   /**
-   * Include this parameter only if you want to change the default route for the Cluster. Specify one network interface as the default route for traffic to and from the node. MediaLive Anywhere uses this default when the destination for the traffic isn't covered by the route table for any of the networks. Specify the value of the appropriate logicalInterfaceName parameter that you create in the interfaceMappings.
+   * Include this parameter only if you want to change the default route for the Cluster. Specify one network interface as the default route
+   * for traffic to and from the node. MediaLive Anywhere uses this default when the destination for the traffic isn't covered by the route
+   * table for any of the networks. Specify the value of the appropriate logicalInterfaceName parameter that you create in the
+   * interfaceMappings.
    * @public
    */
   DefaultRoute?: string | undefined;
 
   /**
-   * An array of interfaceMapping objects for this Cluster. Include this parameter only if you want to change the interface mappings for the Cluster. Typically, you change the interface mappings only to fix an error you made when creating the mapping. In an update request, make sure that you enter the entire set of mappings again, not just the mappings that you want to add or change. You define this mapping so that the mapping can be used by all the Nodes. Each mapping logically connects one interface on the nodes with one Network. Each mapping consists of a pair of parameters. The logicalInterfaceName parameter creates a logical name for the Node interface that handles a specific type of traffic. For example, my-Inputs-Interface. The networkID parameter refers to the ID of the network. When you create the Nodes in this Cluster, you will associate the logicalInterfaceName with the appropriate physical interface.
+   * An array of interfaceMapping objects for this Cluster. Include this parameter only if you want to change the interface mappings for the
+   * Cluster. Typically, you change the interface mappings only to fix an error you made when creating the mapping. In an update request,
+   * make sure that you enter the entire set of mappings again, not just the mappings that you want to add or change. You define this
+   * mapping so that the mapping can be used by all the Nodes. Each mapping logically connects one interface on the nodes with one Network.
+   * Each mapping consists of a pair of parameters. The logicalInterfaceName parameter creates a logical name for the Node interface that
+   * handles a specific type of traffic. For example, my-Inputs-Interface. The networkID parameter refers to the ID of the network. When you
+   * create the Nodes in this Cluster, you will associate the logicalInterfaceName with the appropriate physical interface.
    * @public
    */
   InterfaceMappings?: InterfaceMappingUpdateRequest[] | undefined;
@@ -2318,7 +2457,9 @@ export interface InferenceSettings {
   AudioFeedInputs?: AudioFeedInput[] | undefined;
 
   /**
-   * The set of Contextual Metadata Enrichment methods enabled for this channel. Each method represents a specific way the channel will use the inference feed to augment its output with contextual metadata. An empty array (or omitting the field) disables enrichment. Order is not significant; duplicate values are not permitted.
+   * The set of Contextual Metadata Enrichment methods enabled for this channel. Each method represents a specific way the channel will use
+   * the inference feed to augment its output with contextual metadata. An empty array (or omitting the field) disables enrichment. Order is
+   * not significant; duplicate values are not permitted.
    * @public
    */
   EnrichmentMethods?: EnrichmentMethod[] | undefined;
@@ -2547,7 +2688,10 @@ export interface CreateChannelRequest {
   InferenceSettings?: InferenceSettings | undefined;
 
   /**
-   * Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
+   * Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG
+   * XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You
+   * can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that
+   * has a multiplex output destination.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -2583,7 +2727,8 @@ export interface CreateChannelPlacementGroupRequest {
   Name?: string | undefined;
 
   /**
-   * An array of one ID for the Node that you want to associate with the ChannelPlacementGroup. (You can't associate more than one Node with the ChannelPlacementGroup.) The Node and the ChannelPlacementGroup must be in the same Cluster.
+   * An array of one ID for the Node that you want to associate with the ChannelPlacementGroup. (You can't associate more than one Node with
+   * the ChannelPlacementGroup.) The Node and the ChannelPlacementGroup must be in the same Cluster.
    * @public
    */
   Nodes?: string[] | undefined;
@@ -2926,24 +3071,29 @@ export interface CreateCloudWatchAlarmTemplateGroupResponse {
 }
 
 /**
- * Create as many Clusters as you want, but create at least one. Each Cluster groups together Nodes that you want to treat as a collection. Within the Cluster, you will set up some Nodes as active Nodes, and some as backup Nodes, for Node failover purposes. Each Node can belong to only one Cluster.
+ * Create as many Clusters as you want, but create at least one. Each Cluster groups together Nodes that you want to treat as a
+ * collection. Within the Cluster, you will set up some Nodes as active Nodes, and some as backup Nodes, for Node failover purposes. Each
+ * Node can belong to only one Cluster.
  * @public
  */
 export interface CreateClusterRequest {
   /**
-   * Specify a type. All the Nodes that you later add to this Cluster must be this type of hardware. One Cluster instance can't contain different hardware types. You won't be able to change this parameter after you create the Cluster.
+   * Specify a type. All the Nodes that you later add to this Cluster must be this type of hardware. One Cluster instance can't contain
+   * different hardware types. You won't be able to change this parameter after you create the Cluster.
    * @public
    */
   ClusterType?: ClusterType | undefined;
 
   /**
-   * The ARN of the IAM role for the Node in this Cluster. The role must include all the operations that you expect these Node to perform. If necessary, create a role in IAM, then attach it here.
+   * The ARN of the IAM role for the Node in this Cluster. The role must include all the operations that you expect these Node to perform.
+   * If necessary, create a role in IAM, then attach it here.
    * @public
    */
   InstanceRoleArn?: string | undefined;
 
   /**
-   * Specify a name that is unique in the AWS account. We recommend that you assign a name that hints at the types of Nodes in the Cluster. Names are case-sensitive.
+   * Specify a name that is unique in the AWS account. We recommend that you assign a name that hints at the types of Nodes in the Cluster.
+   * Names are case-sensitive.
    * @public
    */
   Name?: string | undefined;
@@ -2997,7 +3147,8 @@ export interface CreateClusterResponse {
   Id?: string | undefined;
 
   /**
-   * The ARN of the IAM role for the Node in this Cluster. Any Nodes that are associated with this Cluster assume this role. The role gives permissions to the operations that you expect these Node to perform.
+   * The ARN of the IAM role for the Node in this Cluster. Any Nodes that are associated with this Cluster assume this role. The role gives
+   * permissions to the operations that you expect these Node to perform.
    * @public
    */
   InstanceRoleArn?: string | undefined;
@@ -3237,7 +3388,8 @@ export interface RouterSettings {
   Destinations?: RouterDestinationSettings[] | undefined;
 
   /**
-   * Encryption configuration for MediaConnect router. When using SECRETS_MANAGER encryption, you must provide the ARN of the secret used to encrypt data in transit. When using AUTOMATIC encryption, a service-managed secret will be used instead.
+   * Encryption configuration for MediaConnect router. When using SECRETS_MANAGER encryption, you must provide the ARN of the secret used to
+   * encrypt data in transit. When using AUTOMATIC encryption, a service-managed secret will be used instead.
    * @public
    */
   EncryptionType?: RouterEncryptionType | undefined;
@@ -3268,7 +3420,8 @@ export interface SrtListenerDecryptionRequest {
 }
 
 /**
- * Configuration for SRT Listener input. Encryption is REQUIRED for all SRT Listener inputs for security reasons. You must provide decryption settings including algorithm and passphrase secret ARN.
+ * Configuration for SRT Listener input. Encryption is REQUIRED for all SRT Listener inputs for security reasons. You must provide
+ * decryption settings including algorithm and passphrase secret ARN.
  * @public
  */
 export interface SrtListenerSettingsRequest {
@@ -3292,7 +3445,8 @@ export interface SrtListenerSettingsRequest {
 }
 
 /**
- * Configures the settings for SRT inputs. Provide either srtCallerSources (for SRT_CALLER type) OR srtListenerSettings (for SRT_LISTENER type), not both.
+ * Configures the settings for SRT inputs. Provide either srtCallerSources (for SRT_CALLER type) OR srtListenerSettings (for SRT_LISTENER
+ * type), not both.
  * @public
  */
 export interface SrtSettingsRequest {
@@ -3303,7 +3457,8 @@ export interface SrtSettingsRequest {
   SrtCallerSources?: SrtCallerSourceRequest[] | undefined;
 
   /**
-   * Configuration for SRT Listener input. Encryption is REQUIRED for all SRT Listener inputs for security reasons. You must provide decryption settings including algorithm and passphrase secret ARN.
+   * Configuration for SRT Listener input. Encryption is REQUIRED for all SRT Listener inputs for security reasons. You must provide
+   * decryption settings including algorithm and passphrase secret ARN.
    * @public
    */
   SrtListenerSettings?: SrtListenerSettingsRequest | undefined;
@@ -3672,7 +3827,9 @@ export interface MultiplexStatmuxVideoSettings {
   MinimumBitrate?: number | undefined;
 
   /**
-   * The purpose of the priority is to use a combination of the\nmultiplex rate control algorithm and the QVBR capability of the\nencoder to prioritize the video quality of some channels in a\nmultiplex over others. Channels that have a higher priority will\nget higher video quality at the expense of the video quality of\nother channels in the multiplex with lower priority.
+   * The purpose of the priority is to use a combination of the\nmultiplex rate control algorithm and the QVBR capability of the\nencoder to
+   * prioritize the video quality of some channels in a\nmultiplex over others. Channels that have a higher priority will\nget higher video
+   * quality at the expense of the video quality of\nother channels in the multiplex with lower priority.
    * @public
    */
   Priority?: number | undefined;
@@ -3891,7 +4048,9 @@ export interface MultiplexProgram {
   PacketIdentifiersMap?: MultiplexProgramPacketIdentifiersMap | undefined;
 
   /**
-   * Contains information about the current sources for the specified program in the specified multiplex. Keep in mind that each multiplex pipeline connects to both pipelines in a given source channel (the channel identified by the program). But only one of those channel pipelines is ever active at one time.
+   * Contains information about the current sources for the specified program in the specified multiplex. Keep in mind that each multiplex
+   * pipeline connects to both pipelines in a given source channel (the channel identified by the program). But only one of those channel
+   * pipelines is ever active at one time.
    * @public
    */
   PipelineDetails?: MultiplexProgramPipelineDetail[] | undefined;
@@ -3921,13 +4080,16 @@ export interface CreateMultiplexProgramResponse {
  */
 export interface CreateNetworkRequest {
   /**
-   * An array of IpPoolCreateRequests that identify a collection of IP addresses in your network that you want to reserve for use in MediaLive Anywhere. MediaLiveAnywhere uses these IP addresses for Push inputs (in both Bridge and NATnetworks) and for output destinations (only in Bridge networks). EachIpPoolUpdateRequest specifies one CIDR block.
+   * An array of IpPoolCreateRequests that identify a collection of IP addresses in your network that you want to reserve for use in
+   * MediaLive Anywhere. MediaLiveAnywhere uses these IP addresses for Push inputs (in both Bridge and NATnetworks) and for output
+   * destinations (only in Bridge networks). EachIpPoolUpdateRequest specifies one CIDR block.
    * @public
    */
   IpPools?: IpPoolCreateRequest[] | undefined;
 
   /**
-   * Specify a name that is unique in the AWS account. We recommend that you assign a name that hints at the type of traffic on the network. Names are case-sensitive.
+   * Specify a name that is unique in the AWS account. We recommend that you assign a name that hints at the type of traffic on the network.
+   * Names are case-sensitive.
    * @public
    */
   Name?: string | undefined;
@@ -3975,7 +4137,9 @@ export interface CreateNetworkResponse {
   Id?: string | undefined;
 
   /**
-   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
+   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use
+   * in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output
+   * destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
    * @public
    */
   IpPools?: IpPool[] | undefined;
@@ -4029,7 +4193,8 @@ export interface CreateNodeRequest {
   RequestId?: string | undefined;
 
   /**
-   * The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+   * The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node
+   * and might get used if an ACTIVE Node fails.
    * @public
    */
   Role?: NodeRole | undefined;
@@ -4053,7 +4218,8 @@ export interface CreateNodeResponse {
   Arn?: string | undefined;
 
   /**
-   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with any groups.
+   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with
+   * any groups.
    * @public
    */
   ChannelPlacementGroups?: string[] | undefined;
@@ -4095,7 +4261,8 @@ export interface CreateNodeResponse {
   NodeInterfaceMappings?: NodeInterfaceMapping[] | undefined;
 
   /**
-   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a
+   * redundant Node and might get used if an ACTIVE Node fails.
    * @public
    */
   Role?: NodeRole | undefined;
@@ -4107,7 +4274,8 @@ export interface CreateNodeResponse {
   State?: NodeState | undefined;
 
   /**
-   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses.
+   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI
+   * source uses.
    * @public
    */
   SdiSourceMappings?: SdiSourceMapping[] | undefined;
@@ -4131,7 +4299,8 @@ export interface CreateNodeRegistrationScriptRequest {
   Id?: string | undefined;
 
   /**
-   * Specify a pattern for MediaLive Anywhere to use to assign a name to each Node in the Cluster. The pattern can include the variables $hn (hostname of the node hardware) and $ts for the date and time that the Node is created, in UTC (for example, 2024-08-20T23:35:12Z).
+   * Specify a pattern for MediaLive Anywhere to use to assign a name to each Node in the Cluster. The pattern can include the variables $hn
+   * (hostname of the node hardware) and $ts for the date and time that the Node is created, in UTC (for example, 2024-08-20T23:35:12Z).
    * @public
    */
   Name?: string | undefined;
@@ -4149,7 +4318,8 @@ export interface CreateNodeRegistrationScriptRequest {
   RequestId?: string | undefined;
 
   /**
-   * The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+   * The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node
+   * and might get used if an ACTIVE Node fails.
    * @public
    */
   Role?: NodeRole | undefined;
@@ -4216,7 +4386,8 @@ export interface CreateSdiSourceRequest {
   Mode?: SdiSourceMode | undefined;
 
   /**
-   * Specify a name that is unique in the AWS account. We recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
+   * Specify a name that is unique in the AWS account. We recommend you assign a name that describes the source, for example
+   * curling-cameraA. Names are case-sensitive.
    * @public
    */
   Name?: string | undefined;
@@ -4704,7 +4875,9 @@ export interface DeleteChannelResponse {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an
+   * MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a
+   * MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -4842,7 +5015,8 @@ export interface DeleteClusterResponse {
   Id?: string | undefined;
 
   /**
-   * The ARN of the IAM role for the Node in this Cluster. Any Nodes that are associated with this Cluster assume this role. The role gives permissions to the operations that you expect these Node to perform.
+   * The ARN of the IAM role for the Node in this Cluster. Any Nodes that are associated with this Cluster assume this role. The role gives
+   * permissions to the operations that you expect these Node to perform.
    * @public
    */
   InstanceRoleArn?: string | undefined;
@@ -5046,7 +5220,9 @@ export interface DeleteMultiplexProgramResponse {
   PacketIdentifiersMap?: MultiplexProgramPacketIdentifiersMap | undefined;
 
   /**
-   * Contains information about the current sources for the specified program in the specified multiplex. Keep in mind that each multiplex pipeline connects to both pipelines in a given source channel (the channel identified by the program). But only one of those channel pipelines is ever active at one time.
+   * Contains information about the current sources for the specified program in the specified multiplex. Keep in mind that each multiplex
+   * pipeline connects to both pipelines in a given source channel (the channel identified by the program). But only one of those channel
+   * pipelines is ever active at one time.
    * @public
    */
   PipelineDetails?: MultiplexProgramPipelineDetail[] | undefined;
@@ -5094,7 +5270,9 @@ export interface DeleteNetworkResponse {
   Id?: string | undefined;
 
   /**
-   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
+   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use
+   * in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output
+   * destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
    * @public
    */
   IpPools?: IpPool[] | undefined;
@@ -5148,7 +5326,8 @@ export interface DeleteNodeResponse {
   Arn?: string | undefined;
 
   /**
-   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with any groups.
+   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with
+   * any groups.
    * @public
    */
   ChannelPlacementGroups?: string[] | undefined;
@@ -5190,7 +5369,8 @@ export interface DeleteNodeResponse {
   NodeInterfaceMappings?: NodeInterfaceMapping[] | undefined;
 
   /**
-   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a
+   * redundant Node and might get used if an ACTIVE Node fails.
    * @public
    */
   Role?: NodeRole | undefined;
@@ -5202,7 +5382,8 @@ export interface DeleteNodeResponse {
   State?: NodeState | undefined;
 
   /**
-   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses.
+   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI
+   * source uses.
    * @public
    */
   SdiSourceMappings?: SdiSourceMapping[] | undefined;
@@ -5588,7 +5769,9 @@ export interface DescribeChannelResponse {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an
+   * MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a
+   * MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -5702,7 +5885,8 @@ export interface DescribeClusterResponse {
   Id?: string | undefined;
 
   /**
-   * The ARN of the IAM role for the Node in this Cluster. Any Nodes that are associated with this Cluster assume this role. The role gives permissions to the operations that you expect these Node to perform.
+   * The ARN of the IAM role for the Node in this Cluster. Any Nodes that are associated with this Cluster assume this role. The role gives
+   * permissions to the operations that you expect these Node to perform.
    * @public
    */
   InstanceRoleArn?: string | undefined;
@@ -5768,8 +5952,11 @@ export interface DescribeInputResponse {
   Id?: string | undefined;
 
   /**
-   * STANDARD - MediaLive expects two sources to be connected to this input. If the channel is also STANDARD, both sources will be ingested. If the channel is SINGLE_PIPELINE, only the first source will be ingested; the second source will always be ignored, even if the first source fails.
-   * SINGLE_PIPELINE - You can connect only one source to this input. If the ChannelClass is also SINGLE_PIPELINE, this value is valid. If the ChannelClass is STANDARD, this value is not valid because the channel requires two sources in the input.
+   * STANDARD - MediaLive expects two sources to be connected to this input. If the channel is also STANDARD, both sources will be ingested.
+   * If the channel is SINGLE_PIPELINE, only the first source will be ingested; the second source will always be ignored, even if the first
+   * source fails.
+   * SINGLE_PIPELINE - You can connect only one source to this input. If the ChannelClass is also SINGLE_PIPELINE, this value is valid. If
+   * the ChannelClass is STANDARD, this value is not valid because the channel requires two sources in the input.
    * @public
    */
   InputClass?: InputClass | undefined;
@@ -5909,7 +6096,9 @@ export interface DescribeInputDeviceResponse {
   ConnectionState?: InputDeviceConnectionState | undefined;
 
   /**
-   * The status of the action to synchronize the device configuration. If you change the configuration of the input device (for example, the maximum bitrate), MediaLive sends the new data to the device. The device might not update itself immediately. SYNCED means the device has updated its configuration. SYNCING means that it has not updated its configuration.
+   * The status of the action to synchronize the device configuration. If you change the configuration of the input device (for example, the
+   * maximum bitrate), MediaLive sends the new data to the device. The device might not update itself immediately. SYNCED means the device
+   * has updated its configuration. SYNCING means that it has not updated its configuration.
    * @public
    */
   DeviceSettingsSyncState?: DeviceSettingsSyncState | undefined;
@@ -5987,7 +6176,8 @@ export interface DescribeInputDeviceResponse {
   MedialiveInputArns?: string[] | undefined;
 
   /**
-   * The output attachment type of the input device. Specifies MEDIACONNECT_FLOW if this device is the source for a MediaConnect flow. Specifies MEDIALIVE_INPUT if this device is the source for a MediaLive input.
+   * The output attachment type of the input device. Specifies MEDIACONNECT_FLOW if this device is the source for a MediaConnect flow.
+   * Specifies MEDIALIVE_INPUT if this device is the source for a MediaLive input.
    * @public
    */
   OutputType?: InputDeviceOutputType | undefined;
@@ -6227,7 +6417,9 @@ export interface DescribeMultiplexProgramResponse {
   PacketIdentifiersMap?: MultiplexProgramPacketIdentifiersMap | undefined;
 
   /**
-   * Contains information about the current sources for the specified program in the specified multiplex. Keep in mind that each multiplex pipeline connects to both pipelines in a given source channel (the channel identified by the program). But only one of those channel pipelines is ever active at one time.
+   * Contains information about the current sources for the specified program in the specified multiplex. Keep in mind that each multiplex
+   * pipeline connects to both pipelines in a given source channel (the channel identified by the program). But only one of those channel
+   * pipelines is ever active at one time.
    * @public
    */
   PipelineDetails?: MultiplexProgramPipelineDetail[] | undefined;
@@ -6275,7 +6467,9 @@ export interface DescribeNetworkResponse {
   Id?: string | undefined;
 
   /**
-   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
+   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use
+   * in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output
+   * destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
    * @public
    */
   IpPools?: IpPool[] | undefined;
@@ -6329,7 +6523,8 @@ export interface DescribeNodeResponse {
   Arn?: string | undefined;
 
   /**
-   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with any groups.
+   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with
+   * any groups.
    * @public
    */
   ChannelPlacementGroups?: string[] | undefined;
@@ -6371,7 +6566,8 @@ export interface DescribeNodeResponse {
   NodeInterfaceMappings?: NodeInterfaceMapping[] | undefined;
 
   /**
-   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a
+   * redundant Node and might get used if an ACTIVE Node fails.
    * @public
    */
   Role?: NodeRole | undefined;
@@ -6383,7 +6579,8 @@ export interface DescribeNodeResponse {
   State?: NodeState | undefined;
 
   /**
-   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses.
+   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI
+   * source uses.
    * @public
    */
   SdiSourceMappings?: SdiSourceMapping[] | undefined;
@@ -7163,7 +7360,8 @@ export interface InputDeviceMediaConnectConfigurableSettings {
   FlowArn?: string | undefined;
 
   /**
-   * The ARN for the role that MediaLive assumes to access the attached flow and secret. For more information about how to create this role, see the MediaLive user guide.
+   * The ARN for the role that MediaLive assumes to access the attached flow and secret. For more information about how to create this role,
+   * see the MediaLive user guide.
    * @public
    */
   RoleArn?: string | undefined;
@@ -7187,7 +7385,9 @@ export interface InputDeviceMediaConnectConfigurableSettings {
  */
 export interface InputDeviceConfigurableSettings {
   /**
-   * The input source that you want to use. If the device has a source connected to only one of its input ports, or if you don't care which source the device sends, specify Auto. If the device has sources connected to both its input ports, and you want to use a specific source, specify the source.
+   * The input source that you want to use. If the device has a source connected to only one of its input ports, or if you don't care which
+   * source the device sends, specify Auto. If the device has sources connected to both its input ports, and you want to use a specific
+   * source, specify the source.
    * @public
    */
   ConfiguredInput?: InputDeviceConfiguredInput | undefined;
@@ -7211,19 +7411,24 @@ export interface InputDeviceConfigurableSettings {
   Codec?: InputDeviceCodec | undefined;
 
   /**
-   * To attach this device to a MediaConnect flow, specify these parameters. To detach an existing flow, enter \{\} for the value of mediaconnectSettings. Only UHD devices can specify this parameter.
+   * To attach this device to a MediaConnect flow, specify these parameters. To detach an existing flow, enter \{\} for the value of
+   * mediaconnectSettings. Only UHD devices can specify this parameter.
    * @public
    */
   MediaconnectSettings?: InputDeviceMediaConnectConfigurableSettings | undefined;
 
   /**
-   * An array of eight audio configurations, one for each audio pair in the source. Set up each audio configuration either to exclude the pair, or to format it and include it in the output from the device. This parameter applies only to UHD devices, and only when the device is configured as the source for a MediaConnect flow. For an HD device, you configure the audio by setting up audio selectors in the channel configuration.
+   * An array of eight audio configurations, one for each audio pair in the source. Set up each audio configuration either to exclude the
+   * pair, or to format it and include it in the output from the device. This parameter applies only to UHD devices, and only when the
+   * device is configured as the source for a MediaConnect flow. For an HD device, you configure the audio by setting up audio selectors in
+   * the channel configuration.
    * @public
    */
   AudioChannelPairs?: InputDeviceConfigurableAudioChannelPairConfig[] | undefined;
 
   /**
-   * Choose the resolution of the Link device's source (HD or UHD). Make sure the resolution matches the current source from the device. This value determines MediaLive resource allocation and billing for this input. Only UHD devices can specify this parameter.
+   * Choose the resolution of the Link device's source (HD or UHD). Make sure the resolution matches the current source from the device.
+   * This value determines MediaLive resource allocation and billing for this input. Only UHD devices can specify this parameter.
    * @public
    */
   InputResolution?: string | undefined;
@@ -7253,7 +7458,8 @@ export interface ListAlertsRequest {
   NextToken?: string | undefined;
 
   /**
-   * Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with CLEARED state. ALL - Return all alerts.
+   * Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with
+   * CLEARED state. ALL - Return all alerts.
    * @public
    */
   StateFilter?: string | undefined;
@@ -7481,7 +7687,8 @@ export interface ListClusterAlertsRequest {
   NextToken?: string | undefined;
 
   /**
-   * Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with CLEARED state. ALL - Return all alerts.
+   * Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with
+   * CLEARED state. ALL - Return all alerts.
    * @public
    */
   StateFilter?: string | undefined;
@@ -7805,7 +8012,8 @@ export interface ListMultiplexAlertsRequest {
   NextToken?: string | undefined;
 
   /**
-   * Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with CLEARED state. ALL - Return all alerts.
+   * Specifies the set of alerts to return based on their state. SET - Return only alerts with SET state. CLEARED - Return only alerts with
+   * CLEARED state. ALL - Return all alerts.
    * @public
    */
   StateFilter?: string | undefined;
@@ -8351,7 +8559,8 @@ export interface PurchaseOfferingRequest {
   RequestId?: string | undefined;
 
   /**
-   * Requested reservation start time (UTC) in ISO-8601 format. The specified time must be between the first day of the current month and one year from now. If no value is given, the default is now.
+   * Requested reservation start time (UTC) in ISO-8601 format. The specified time must be between the first day of the current month and
+   * one year from now. If no value is given, the default is now.
    * @public
    */
   Start?: string | undefined;
@@ -8381,7 +8590,8 @@ export interface PurchaseOfferingResponse {
  */
 export interface RebootInputDeviceRequest {
   /**
-   * Force a reboot of an input device. If the device is streaming, it will stop streaming and begin rebooting within a few seconds of sending the command. If the device was streaming prior to the reboot, the device will resume streaming when the reboot completes.
+   * Force a reboot of an input device. If the device is streaming, it will stop streaming and begin rebooting within a few seconds of
+   * sending the command. If the device was streaming prior to the reboot, the device will resume streaming when the reboot completes.
    * @public
    */
   Force?: RebootInputDeviceForce | undefined;
@@ -8587,7 +8797,9 @@ export interface RestartChannelPipelinesResponse {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an
+   * MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a
+   * MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -8751,7 +8963,9 @@ export interface StartChannelResponse {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an
+   * MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a
+   * MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -9449,7 +9663,9 @@ export interface StopChannelResponse {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an
+   * MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a
+   * MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -9685,7 +9901,8 @@ export interface UpdateChannelRequest {
   Name?: string | undefined;
 
   /**
-   * An optional Amazon Resource Name (ARN) of the role to assume when running the Channel. If you do not specify this on an update call but the role was previously set that role will be removed.
+   * An optional Amazon Resource Name (ARN) of the role to assume when running the Channel. If you do not specify this on an update call but
+   * the role was previously set that role will be removed.
    * @public
    */
   RoleArn?: string | undefined;
@@ -9735,7 +9952,11 @@ export interface UpdateChannelRequest {
   SpecialRouterSettings?: SpecialRouterSettings | undefined;
 
   /**
-   * Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.
+   * Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG
+   * XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You
+   * can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that
+   * has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the
+   * channel first.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -9807,7 +10028,8 @@ export interface UpdateChannelPlacementGroupRequest {
   ClusterId: string | undefined;
 
   /**
-   * Include this parameter only if you want to change the current name of the ChannelPlacementGroup. Specify a name that is unique in the Cluster. You can't change the name. Names are case-sensitive.
+   * Include this parameter only if you want to change the current name of the ChannelPlacementGroup. Specify a name that is unique in the
+   * Cluster. You can't change the name. Names are case-sensitive.
    * @public
    */
   Name?: string | undefined;
@@ -10137,13 +10359,15 @@ export interface UpdateClusterRequest {
   ClusterId: string | undefined;
 
   /**
-   * Include this parameter only if you want to change the current name of the Cluster. Specify a name that is unique in the AWS account. You can't change the name. Names are case-sensitive.
+   * Include this parameter only if you want to change the current name of the Cluster. Specify a name that is unique in the AWS account.
+   * You can't change the name. Names are case-sensitive.
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * Include this property only if you want to change the current connections between the Nodes in the Cluster and the Networks the Cluster is associated with.
+   * Include this property only if you want to change the current connections between the Nodes in the Cluster and the Networks the Cluster
+   * is associated with.
    * @public
    */
   NetworkSettings?: ClusterNetworkSettingsUpdateRequest | undefined;
@@ -10161,7 +10385,8 @@ export interface UpdateClusterResponse {
   Arn?: string | undefined;
 
   /**
-   * An array of the IDs of the Channels that are associated with this Cluster. One Channel is associated with the Cluster as follows: A Channel belongs to a ChannelPlacementGroup. A ChannelPlacementGroup is attached to a Node. A Node belongs to a Cluster.
+   * An array of the IDs of the Channels that are associated with this Cluster. One Channel is associated with the Cluster as follows: A
+   * Channel belongs to a ChannelPlacementGroup. A ChannelPlacementGroup is attached to a Node. A Node belongs to a Cluster.
    * @public
    */
   ChannelIds?: string[] | undefined;
@@ -10539,7 +10764,9 @@ export interface UpdateInputDeviceResponse {
   ConnectionState?: InputDeviceConnectionState | undefined;
 
   /**
-   * The status of the action to synchronize the device configuration. If you change the configuration of the input device (for example, the maximum bitrate), MediaLive sends the new data to the device. The device might not update itself immediately. SYNCED means the device has updated its configuration. SYNCING means that it has not updated its configuration.
+   * The status of the action to synchronize the device configuration. If you change the configuration of the input device (for example, the
+   * maximum bitrate), MediaLive sends the new data to the device. The device might not update itself immediately. SYNCED means the device
+   * has updated its configuration. SYNCING means that it has not updated its configuration.
    * @public
    */
   DeviceSettingsSyncState?: DeviceSettingsSyncState | undefined;
@@ -10617,7 +10844,8 @@ export interface UpdateInputDeviceResponse {
   MedialiveInputArns?: string[] | undefined;
 
   /**
-   * The output attachment type of the input device. Specifies MEDIACONNECT_FLOW if this device is the source for a MediaConnect flow. Specifies MEDIALIVE_INPUT if this device is the source for a MediaLive input.
+   * The output attachment type of the input device. Specifies MEDIACONNECT_FLOW if this device is the source for a MediaConnect flow.
+   * Specifies MEDIALIVE_INPUT if this device is the source for a MediaLive input.
    * @public
    */
   OutputType?: InputDeviceOutputType | undefined;

@@ -932,7 +932,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -974,13 +975,18 @@ export type IoTSiteWiseClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of IoTSiteWiseClient class. This is resolved and normalized from the {@link IoTSiteWiseClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of IoTSiteWiseClient class. This is resolved and normalized from the
+ *  {@link IoTSiteWiseClientConfig | constructor configuration interface}.
  */
 export interface IoTSiteWiseClientResolvedConfig extends IoTSiteWiseClientResolvedConfigType {}
 
 /**
- * <p>Welcome to the IoT SiteWise API Reference. IoT SiteWise is an Amazon Web Services service that connects <a href="https://en.wikipedia.org/wiki/Internet_of_things#Industrial_applications">Industrial Internet of Things (IIoT)</a> devices to the power of the Amazon Web Services Cloud. For more information, see the
- *       <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/">IoT SiteWise User Guide</a>. For information about IoT SiteWise quotas, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+ * Welcome to the IoT SiteWise API Reference. IoT SiteWise is an Amazon Web Services service that connects [Industrial Internet of Things
+ * (IIoT)](https://en.wikipedia.org/wiki/Internet_of_things#Industrial_applications) devices to the power of the Amazon Web Services
+ * Cloud. For more information, see the [IoT SiteWise User Guide](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/). For
+ * information about IoT SiteWise quotas, see [Quotas](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html) in the *IoT
+ * SiteWise User Guide*.
+ *
  * @public
  */
 export class IoTSiteWiseClient extends __Client<
@@ -990,7 +996,8 @@ export class IoTSiteWiseClient extends __Client<
   IoTSiteWiseClientResolvedConfig
 > {
   /**
-   * The resolved configuration of IoTSiteWiseClient class. This is resolved and normalized from the {@link IoTSiteWiseClientConfig | constructor configuration interface}.
+   * The resolved configuration of IoTSiteWiseClient class. This is resolved and normalized from the
+   * {@link IoTSiteWiseClientConfig | constructor configuration interface}.
    */
   readonly config: IoTSiteWiseClientResolvedConfig;
 

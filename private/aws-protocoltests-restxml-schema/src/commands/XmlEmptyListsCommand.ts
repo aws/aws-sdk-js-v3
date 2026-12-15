@@ -155,9 +155,8 @@ export interface XmlEmptyListsCommandOutput extends XmlEmptyListsResponse, __Met
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class XmlEmptyListsCommand extends command<XmlEmptyListsCommandInput, XmlEmptyListsCommandOutput>(
   _ep0,

@@ -341,7 +341,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -385,7 +386,8 @@ export type EC2ProtocolClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of EC2ProtocolClient class. This is resolved and normalized from the {@link EC2ProtocolClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of EC2ProtocolClient class. This is resolved and normalized from the
+ *  {@link EC2ProtocolClientConfig | constructor configuration interface}.
  */
 export interface EC2ProtocolClientResolvedConfig extends EC2ProtocolClientResolvedConfigType {}
 
@@ -400,7 +402,8 @@ export class EC2ProtocolClient extends __Client<
   EC2ProtocolClientResolvedConfig
 > {
   /**
-   * The resolved configuration of EC2ProtocolClient class. This is resolved and normalized from the {@link EC2ProtocolClientConfig | constructor configuration interface}.
+   * The resolved configuration of EC2ProtocolClient class. This is resolved and normalized from the
+   * {@link EC2ProtocolClientConfig | constructor configuration interface}.
    */
   readonly config: EC2ProtocolClientResolvedConfig;
 

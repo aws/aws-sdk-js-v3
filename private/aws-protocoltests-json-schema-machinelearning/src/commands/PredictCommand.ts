@@ -74,9 +74,8 @@ export interface PredictCommandOutput extends PredictOutput, __MetadataBearer {}
  * @throws {@link ResourceNotFoundException} (client fault)
  *
  * @throws {@link MachineLearningServiceException}
- * <p>Base exception class for all service exceptions from MachineLearning service.</p>
  *
- *
+ * Base exception class for all service exceptions from MachineLearning service.
  */
 export class PredictCommand extends command<PredictCommandInput, PredictCommandOutput>(
   _ep0,

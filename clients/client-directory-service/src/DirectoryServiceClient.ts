@@ -606,7 +606,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -646,25 +647,25 @@ export type DirectoryServiceClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of DirectoryServiceClient class. This is resolved and normalized from the {@link DirectoryServiceClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DirectoryServiceClient class. This is resolved and normalized from the
+ *  {@link DirectoryServiceClientConfig | constructor configuration interface}.
  */
 export interface DirectoryServiceClientResolvedConfig extends DirectoryServiceClientResolvedConfigType {}
 
 /**
- * <fullname>Directory Service</fullname>
- *          <p>Directory Service is a web service that makes it easy for you to setup and run directories in the
- *          Amazon Web Services cloud, or connect your Amazon Web Services resources with an existing self-managed Microsoft Active
- *          Directory. This guide provides detailed information about Directory Service operations, data types,
- *          parameters, and errors. For information about Directory Services features, see <a href="https://aws.amazon.com/directoryservice/">Directory Service</a> and the <a href="http://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html">Directory Service
- *             Administration Guide</a>.</p>
- *          <note>
- *             <p>Amazon Web Services provides SDKs that consist of libraries and sample code for various
- *             programming languages and platforms (Java, Ruby, .Net, iOS, Android, etc.). The SDKs
- *             provide a convenient way to create programmatic access to Directory Service and other Amazon Web Services
- *             services. For more information about the Amazon Web Services SDKs, including how to download and
- *             install them, see <a href="http://aws.amazon.com/tools/">Tools for Amazon Web
- *                Services</a>.</p>
- *          </note>
+ * Directory Service
+ *
+ * Directory Service is a web service that makes it easy for you to setup and run directories in the Amazon Web Services cloud, or connect
+ * your Amazon Web Services resources with an existing self-managed Microsoft Active Directory. This guide provides detailed information
+ * about Directory Service operations, data types, parameters, and errors. For information about Directory Services features, see
+ * [Directory Service](https://aws.amazon.com/directoryservice/) and the [Directory Service Administration
+ * Guide](http://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html).
+ *
+ * > **Note:** Amazon Web Services provides SDKs that consist of libraries and sample code for various programming languages and platforms
+ * > (Java, Ruby, .Net, iOS, Android, etc.). The SDKs provide a convenient way to create programmatic access to Directory Service and
+ * > other Amazon Web Services services. For more information about the Amazon Web Services SDKs, including how to download and install
+ * > them, see [Tools for Amazon Web Services](http://aws.amazon.com/tools/).
+ *
  * @public
  */
 export class DirectoryServiceClient extends __Client<
@@ -674,7 +675,8 @@ export class DirectoryServiceClient extends __Client<
   DirectoryServiceClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DirectoryServiceClient class. This is resolved and normalized from the {@link DirectoryServiceClientConfig | constructor configuration interface}.
+   * The resolved configuration of DirectoryServiceClient class. This is resolved and normalized from the
+   * {@link DirectoryServiceClientConfig | constructor configuration interface}.
    */
   readonly config: DirectoryServiceClientResolvedConfig;
 

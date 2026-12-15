@@ -51,9 +51,8 @@ export interface XmlEmptyStringsCommandOutput extends XmlEmptyStringsResponse, _
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class XmlEmptyStringsCommand extends command<XmlEmptyStringsCommandInput, XmlEmptyStringsCommandOutput>(
   _ep0,

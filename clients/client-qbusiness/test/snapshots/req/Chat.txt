@@ -266,27 +266,26 @@ authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/qbusiness/aws4
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 186 [header-size] 67 [prelude-crc] 3498106870
-    [total-size] 103 [header-size] 85 [prelude-crc] 1429328207
+  [total-size] 151 [header-size] 67 [prelude-crc] 3922801731
+    [total-size] 68 [header-size] 52 [prelude-crc] 3924153685
 :date: Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time (timestamp)
-:chunk-signature: 80,161,86,128,49,150,60,24,102,239,229,85,115,59,223,185,71,220,79,137,222,221,216,218,43,208,228,78,158,65,23,78 (binary)
+:chunk-signature: 25,3,90,69,220,52,120,168,5,253,233,197,204,93,61,212,116,230,126,226,204,61,247,15,187,101,242,133,28,54,233,195 (binary)
 
 :event-type: endOfInputEvent
 :message-type: event
-:content-type: application/json
 
-[json]
-{}
+[empty]
 
-  [message-crc] 3847609753
-[message-crc] 1182294744
+
+  [message-crc] 3742158289
+[message-crc] 2205169866
 ============================================================
 
 [chunk (event-stream object view)]
   [total-size] 269 [header-size] 67 [prelude-crc] 3107706967
     [total-size] 186 [header-size] 96 [prelude-crc] 1927786116
 :date: Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time (timestamp)
-:chunk-signature: 116,208,25,39,206,28,78,157,230,215,134,196,245,165,174,173,187,207,237,235,201,167,76,167,107,227,164,147,179,101,168,137 (binary)
+:chunk-signature: 242,193,136,52,50,54,238,125,164,220,21,10,206,59,55,202,93,125,225,143,179,103,62,182,171,197,192,84,177,73,141,111 (binary)
 
 :event-type: authChallengeResponseEvent
 :message-type: event
@@ -302,18 +301,18 @@ authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/qbusiness/aws4
 }
 
   [message-crc] 4026555153
-[message-crc] 3703738241
+[message-crc] 729529462
 ============================================================
 
 [chunk (event-stream object view)]
   [total-size] 83 [header-size] 67 [prelude-crc] 4114905688
 :date: Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time (timestamp)
-:chunk-signature: 94,204,45,124,112,164,202,113,173,56,58,241,176,185,151,186,117,161,77,37,12,4,22,117,0,132,255,70,28,211,58,236 (binary)
+:chunk-signature: 236,153,222,182,172,30,38,201,251,125,187,184,111,20,168,246,185,207,118,238,234,90,247,59,3,163,76,199,27,157,220,197 (binary)
 
 [empty]
 
 
-[message-crc] 1577620663
+[message-crc] 3231794707
 ============================================================
 
 

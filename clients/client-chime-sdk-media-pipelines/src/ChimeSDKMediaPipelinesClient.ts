@@ -399,7 +399,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -439,13 +440,16 @@ export type ChimeSDKMediaPipelinesClientResolvedConfigType = __SmithyResolvedCon
 /**
  * @public
  *
- *  The resolved configuration interface of ChimeSDKMediaPipelinesClient class. This is resolved and normalized from the {@link ChimeSDKMediaPipelinesClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ChimeSDKMediaPipelinesClient class. This is resolved and normalized from the
+ *  {@link ChimeSDKMediaPipelinesClientConfig | constructor configuration interface}.
  */
 export interface ChimeSDKMediaPipelinesClientResolvedConfig extends ChimeSDKMediaPipelinesClientResolvedConfigType {}
 
 /**
- * <p>The Amazon Chime SDK media pipeline APIs in this section allow software developers to
- *          create Amazon Chime SDK media pipelines that capture, concatenate, or stream your Amazon Chime SDK meetings. For more information about media pipelines, see <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_Operations_Amazon_Chime_SDK_Media_Pipelines.html">Amazon Chime SDK media pipelines</a>. </p>
+ * The Amazon Chime SDK media pipeline APIs in this section allow software developers to create Amazon Chime SDK media pipelines that
+ * capture, concatenate, or stream your Amazon Chime SDK meetings. For more information about media pipelines, see [Amazon Chime SDK media
+ * pipelines](https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_Operations_Amazon_Chime_SDK_Media_Pipelines.html).
+ *
  * @public
  */
 export class ChimeSDKMediaPipelinesClient extends __Client<
@@ -455,7 +459,8 @@ export class ChimeSDKMediaPipelinesClient extends __Client<
   ChimeSDKMediaPipelinesClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ChimeSDKMediaPipelinesClient class. This is resolved and normalized from the {@link ChimeSDKMediaPipelinesClientConfig | constructor configuration interface}.
+   * The resolved configuration of ChimeSDKMediaPipelinesClient class. This is resolved and normalized from the
+   * {@link ChimeSDKMediaPipelinesClientConfig | constructor configuration interface}.
    */
   readonly config: ChimeSDKMediaPipelinesClientResolvedConfig;
 

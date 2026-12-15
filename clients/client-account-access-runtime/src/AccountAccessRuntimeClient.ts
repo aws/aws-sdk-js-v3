@@ -223,7 +223,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -263,12 +264,15 @@ export type AccountAccessRuntimeClientResolvedConfigType = __SmithyResolvedConfi
 /**
  * @public
  *
- *  The resolved configuration interface of AccountAccessRuntimeClient class. This is resolved and normalized from the {@link AccountAccessRuntimeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AccountAccessRuntimeClient class. This is resolved and normalized from the
+ *  {@link AccountAccessRuntimeClientConfig | constructor configuration interface}.
  */
 export interface AccountAccessRuntimeClientResolvedConfig extends AccountAccessRuntimeClientResolvedConfigType {}
 
 /**
- * <p>Use the Account Access Runtime API to list the roles that you can access and retrieve temporary Amazon Web Services credentials for those roles. You authenticate with a bearer token from IAM Identity Center. Each request is scoped to a tenant.</p>
+ * Use the Account Access Runtime API to list the roles that you can access and retrieve temporary Amazon Web Services credentials for
+ * those roles. You authenticate with a bearer token from IAM Identity Center. Each request is scoped to a tenant.
+ *
  * @public
  */
 export class AccountAccessRuntimeClient extends __Client<
@@ -278,7 +282,8 @@ export class AccountAccessRuntimeClient extends __Client<
   AccountAccessRuntimeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AccountAccessRuntimeClient class. This is resolved and normalized from the {@link AccountAccessRuntimeClientConfig | constructor configuration interface}.
+   * The resolved configuration of AccountAccessRuntimeClient class. This is resolved and normalized from the
+   * {@link AccountAccessRuntimeClientConfig | constructor configuration interface}.
    */
   readonly config: AccountAccessRuntimeClientResolvedConfig;
 

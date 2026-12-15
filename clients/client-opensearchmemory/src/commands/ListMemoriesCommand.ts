@@ -23,7 +23,21 @@ export interface ListMemoriesCommandInput extends ListMemoriesInput {}
 export interface ListMemoriesCommandOutput extends ListMemoriesOutput, __MetadataBearer {}
 
 /**
- * <p>Lists a space's memories without a query, for example the most recent memories or the memories of one strategy. Filter by strategy and optionally by owning actor or session, sort by creation or update time, and page through the results. Results have no relevance score. To query or filter by metadata, use <code>SearchMemories</code>.</p> <p>If memories are written or deleted while you page, the results can skip a memory or return it twice. You can page through only a limited number of results. A request past that limit fails with <code>ValidationException</code> (reason <code>invalidNextToken</code>), and the message gives the limit.</p> <p>Memories past their expiry (set from the space's <code>memoryExpiryDays</code> when each memory is written) are left out. Unlike <code>SearchMemories</code>, this operation also returns memories that consolidation has superseded.</p> <p>If the space uses a customer managed AWS KMS key, the call can also fail because of the key. It fails with <code>AccessDeniedException</code> if you aren't allowed to use the key, and with <code>ThrottlingException</code> if AWS KMS throttles the request. It fails with <code>ValidationException</code> if the key is disabled, pending deletion, or deleted.</p>
+ * Lists a space's memories without a query, for example the most recent memories or the memories of one strategy. Filter by strategy and
+ * optionally by owning actor or session, sort by creation or update time, and page through the results. Results have no relevance score.
+ * To query or filter by metadata, use `SearchMemories`.
+ *
+ * If memories are written or deleted while you page, the results can skip a memory or return it twice. You can page through only a
+ * limited number of results. A request past that limit fails with `ValidationException` (reason `invalidNextToken`), and the message
+ * gives the limit.
+ *
+ * Memories past their expiry (set from the space's `memoryExpiryDays` when each memory is written) are left out. Unlike `SearchMemories`,
+ * this operation also returns memories that consolidation has superseded.
+ *
+ * If the space uses a customer managed AWS KMS key, the call can also fail because of the key. It fails with `AccessDeniedException` if
+ * you aren't allowed to use the key, and with `ThrottlingException` if AWS KMS throttles the request. It fails with `ValidationException`
+ * if the key is disabled, pending deletion, or deleted.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -84,23 +98,30 @@ export interface ListMemoriesCommandOutput extends ListMemoriesOutput, __Metadat
  * @see {@link OpenSearchMemoryClientResolvedConfig | config} for OpenSearchMemoryClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. To use this operation, you must have AWS Identity and Access Management (IAM) permissions for the operation, and on the resource it acts on. If the space uses a customer managed AWS Key Management Service (AWS KMS) key, you must also have permission to use the key.</p>
+ *
+ * You don't have sufficient access to perform this operation. To use this operation, you must have AWS Identity and Access Management
+ * (IAM) permissions for the operation, and on the resource it acts on. If the space uses a customer managed AWS Key Management Service
+ * (AWS KMS) key, you must also have permission to use the key.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The service couldn't process the request because of an internal error. Retry the request.</p>
+ *
+ * The service couldn't process the request because of an internal error. Retry the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource doesn't exist. Check the IDs in the request.</p>
+ *
+ * The specified resource doesn't exist. Check the IDs in the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The service throttled the request. Retry the request with exponential backoff.</p>
+ *
+ * The service throttled the request. Retry the request with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. The <code>reason</code>, <code>message</code>, and <code>fieldList</code> members describe the problem. Fix the request, and then try again.</p>
+ *
+ * The request isn't valid. The `reason`, `message`, and `fieldList` members describe the problem. Fix the request, and then try again.
  *
  * @throws {@link OpenSearchMemoryServiceException}
- * <p>Base exception class for all service exceptions from OpenSearchMemory service.</p>
  *
+ * Base exception class for all service exceptions from OpenSearchMemory service.
  *
  * @public
  */

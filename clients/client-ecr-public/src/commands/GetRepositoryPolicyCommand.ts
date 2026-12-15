@@ -23,7 +23,8 @@ export interface GetRepositoryPolicyCommandInput extends GetRepositoryPolicyRequ
 export interface GetRepositoryPolicyCommandOutput extends GetRepositoryPolicyResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves the repository policy for the specified repository.</p>
+ * Retrieves the repository policy for the specified repository.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -53,29 +54,32 @@ export interface GetRepositoryPolicyCommandOutput extends GetRepositoryPolicyRes
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>The specified parameter is invalid. Review the available parameters for the API
- *          request.</p>
+ *
+ * The specified parameter is invalid. Review the available parameters for the API request.
  *
  * @throws {@link RepositoryNotFoundException} (client fault)
- *  <p>The specified repository can't be found. Check the spelling of the specified repository
- *          and ensure that you're performing operations on the correct registry.</p>
+ *
+ * The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on
+ * the correct registry.
  *
  * @throws {@link RepositoryPolicyNotFoundException} (client fault)
- *  <p>The specified repository and registry combination doesn't have an associated repository
- *          policy. Use <code>SetRepositoryPolicy</code> or <code>SetPremiumRepositoryPolicy</code> to
- *          set a policy on the repository.</p>
+ *
+ * The specified repository and registry combination doesn't have an associated repository policy. Use `SetRepositoryPolicy` or
+ * `SetPremiumRepositoryPolicy` to set a policy on the repository.
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ *
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region. Check that the action is available in the
- *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ *
+ * The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and
+ * try again in a supported Region.
  *
  * @throws {@link ECRPUBLICServiceException}
- * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
  *
+ * Base exception class for all service exceptions from ECRPUBLIC service.
  *
  * @public
  */

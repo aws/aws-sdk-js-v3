@@ -23,10 +23,16 @@ export interface ExportSnapshotCommandInput extends ExportSnapshotRequest {}
 export interface ExportSnapshotCommandOutput extends ExportSnapshotResponse, __MetadataBearer {}
 
 /**
- * <p>Exports the data of an enhanced snapshot to an Amazon S3 location. Managed Service for Apache Flink assumes the IAM role that you specify in <code>ExportDestinationConfiguration</code> to write the snapshot data. The snapshot must be in the <code>READY</code> status.</p>
- *          <p>This operation is asynchronous. To track the progress of the export, use <code>DescribeSnapshotOperation</code>.</p>
- *          <p>A snapshot can have only one export in progress at a time. If an export of the snapshot is already in progress, <code>LimitExceededException</code> is returned.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/managed-flink/latest/java/snapshots-import-export.html">Import and export</a>.</p>
+ * Exports the data of an enhanced snapshot to an Amazon S3 location. Managed Service for Apache Flink assumes the IAM role that you
+ * specify in `ExportDestinationConfiguration` to write the snapshot data. The snapshot must be in the `READY` status.
+ *
+ * This operation is asynchronous. To track the progress of the export, use `DescribeSnapshotOperation`.
+ *
+ * A snapshot can have only one export in progress at a time. If an export of the snapshot is already in progress,
+ * `LimitExceededException` is returned.
+ *
+ * For more information, see [Import and export](https://docs.aws.amazon.com/managed-flink/latest/java/snapshots-import-export.html).
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,29 +72,33 @@ export interface ExportSnapshotCommandOutput extends ExportSnapshotResponse, __M
  * @see {@link KinesisAnalyticsV2ClientResolvedConfig | config} for KinesisAnalyticsV2Client's `config` shape.
  *
  * @throws {@link ConcurrentModificationException} (client fault)
- *  <p>Exception thrown as a result of concurrent modifications to an application or snapshot. This error can
- *       be the result of attempting to modify an application without using the current application
- *       ID.</p>
+ *
+ * Exception thrown as a result of concurrent modifications to an application or snapshot. This error can be the result of attempting to
+ * modify an application without using the current application ID.
  *
  * @throws {@link InvalidArgumentException} (client fault)
- *  <p>The specified input parameter value is not valid.</p>
+ *
+ * The specified input parameter value is not valid.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The number of allowed resources has been exceeded.</p>
+ *
+ * The number of allowed resources has been exceeded.
  *
  * @throws {@link ResourceInUseException} (client fault)
- *  <p>The application or snapshot is not available for this operation.</p>
+ *
+ * The application or snapshot is not available for this operation.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified application, snapshot, or snapshot operation can't be found.</p>
+ *
+ * The specified application, snapshot, or snapshot operation can't be found.
  *
  * @throws {@link UnsupportedOperationException} (client fault)
- *  <p>The request was rejected because a specified parameter is not supported or a specified resource is not valid for this
- *       operation. </p>
+ *
+ * The request was rejected because a specified parameter is not supported or a specified resource is not valid for this operation.
  *
  * @throws {@link KinesisAnalyticsV2ServiceException}
- * <p>Base exception class for all service exceptions from KinesisAnalyticsV2 service.</p>
  *
+ * Base exception class for all service exceptions from KinesisAnalyticsV2 service.
  *
  * @public
  */

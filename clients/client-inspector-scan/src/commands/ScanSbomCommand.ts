@@ -23,7 +23,18 @@ export interface ScanSbomCommandInput extends ScanSbomRequest {}
 export interface ScanSbomCommandOutput extends ScanSbomResponse, __MetadataBearer {}
 
 /**
- * <p> Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon Inspector SBOM generator</a>. </p> <p> The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on your chosen vendor. </p> <note> <p> This action supports a maximum of 5,000 components per request and supports a maximum response size of 10MB (compressed or uncompressed). </p> </note> <p> For information about the operating systems this API supports, see <a href="https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os">Supported operating systems: Amazon Inspector Scans</a> in the <i>Amazon Inspector User Guide</i>. </p>
+ * Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources
+ * using the [Amazon Inspector SBOM generator](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html).
+ *
+ * The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores,
+ * you might notice a discrepency between them. However, you can triage the severity of either score depending on your chosen vendor.
+ *
+ * > **Note:** This action supports a maximum of 5,000 components per request and supports a maximum response size of 10MB (compressed or
+ * > uncompressed).
+ *
+ * For information about the operating systems this API supports, see [Supported operating systems: Amazon Inspector
+ * Scans](https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os) in the *Amazon Inspector User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,20 +65,24 @@ export interface ScanSbomCommandOutput extends ScanSbomResponse, __MetadataBeare
  * @see {@link InspectorScanClientResolvedConfig | config} for InspectorScanClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action. </p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or failure. </p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. </p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request has failed validation due to missing required fields or having invalid inputs.</p>
+ *
+ * The request has failed validation due to missing required fields or having invalid inputs.
  *
  * @throws {@link InspectorScanServiceException}
- * <p>Base exception class for all service exceptions from InspectorScan service.</p>
  *
+ * Base exception class for all service exceptions from InspectorScan service.
  *
  * @example Sample ScanSbom Call
  * ```javascript

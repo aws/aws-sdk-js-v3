@@ -23,7 +23,8 @@ export interface CreateDeviceDefinitionCommandInput extends CreateDeviceDefiniti
 export interface CreateDeviceDefinitionCommandOutput extends CreateDeviceDefinitionResponse, __MetadataBearer {}
 
 /**
- * Creates a device definition. You may provide the initial version of the device definition now or use ''CreateDeviceDefinitionVersion'' at a later time.
+ * Creates a device definition. You may provide the initial version of the device definition now or use ''CreateDeviceDefinitionVersion''
+ * at a later time.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,8 +74,8 @@ export interface CreateDeviceDefinitionCommandOutput extends CreateDeviceDefinit
  *  General error information.
  *
  * @throws {@link GreengrassServiceException}
- * <p>Base exception class for all service exceptions from Greengrass service.</p>
  *
+ * Base exception class for all service exceptions from Greengrass service.
  *
  * @public
  */

@@ -23,7 +23,8 @@ export interface CreateNetworkCommandInput extends CreateNetworkRequest {}
 export interface CreateNetworkCommandOutput extends CreateNetworkResponse, __MetadataBearer {}
 
 /**
- * Create as many Networks as you need. You will associate one or more Clusters with each Network.Each Network provides MediaLive Anywhere with required information about the network in your organization that you are using for video encoding using MediaLive.
+ * Create as many Networks as you need. You will associate one or more Clusters with each Network.Each Network provides MediaLive Anywhere
+ * with required information about the network in your organization that you are using for video encoding using MediaLive.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -103,8 +104,8 @@ export interface CreateNetworkCommandOutput extends CreateNetworkResponse, __Met
  *  Placeholder documentation for TooManyRequestsException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

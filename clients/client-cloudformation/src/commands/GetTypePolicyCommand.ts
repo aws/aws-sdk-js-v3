@@ -23,13 +23,14 @@ export interface GetTypePolicyCommandInput extends GetTypePolicyInput {}
 export interface GetTypePolicyCommandOutput extends GetTypePolicyOutput, __MetadataBearer {}
 
 /**
- * <p>Returns the type policy for a private resource type. The type must be in your current
- *       account and Region. A type policy says which accounts can use the type. Those accounts are in
- *       your organization. Only the management account can call this action. The account must belong
- *       to an organization in Organizations.</p>
- *          <p>The type might have no type policy yet. In that case, this action returns a
- *         <code>TypePolicyNotFoundException</code> error.</p>
- *          <p>For more about sharing resource types, see <a>PutTypePolicy</a>.</p>
+ * Returns the type policy for a private resource type. The type must be in your current account and Region. A type policy says which
+ * accounts can use the type. Those accounts are in your organization. Only the management account can call this action. The account must
+ * belong to an organization in Organizations.
+ *
+ * The type might have no type policy yet. In that case, this action returns a `TypePolicyNotFoundException` error.
+ *
+ * For more about sharing resource types, see PutTypePolicy.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -60,17 +61,20 @@ export interface GetTypePolicyCommandOutput extends GetTypePolicyOutput, __Metad
  * @see {@link CloudFormationClientResolvedConfig | config} for CloudFormationClient's `config` shape.
  *
  * @throws {@link CFNRegistryException} (client fault)
- *  <p>An error occurred during a CloudFormation registry operation.</p>
+ *
+ * An error occurred during a CloudFormation registry operation.
  *
  * @throws {@link TypeNotFoundException} (client fault)
- *  <p>The specified extension doesn't exist in the CloudFormation registry.</p>
+ *
+ * The specified extension doesn't exist in the CloudFormation registry.
  *
  * @throws {@link TypePolicyNotFoundException} (client fault)
- *  <p>The specified resource type doesn't have a type policy. To create one, use <a>PutTypePolicy</a>.</p>
+ *
+ * The specified resource type doesn't have a type policy. To create one, use PutTypePolicy.
  *
  * @throws {@link CloudFormationServiceException}
- * <p>Base exception class for all service exceptions from CloudFormation service.</p>
  *
+ * Base exception class for all service exceptions from CloudFormation service.
  *
  * @public
  */

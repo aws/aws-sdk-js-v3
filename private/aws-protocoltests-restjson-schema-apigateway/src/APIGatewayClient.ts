@@ -229,7 +229,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -271,7 +272,8 @@ export type APIGatewayClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of APIGatewayClient class. This is resolved and normalized from the {@link APIGatewayClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of APIGatewayClient class. This is resolved and normalized from the
+ *  {@link APIGatewayClientConfig | constructor configuration interface}.
  */
 export interface APIGatewayClientResolvedConfig extends APIGatewayClientResolvedConfigType {}
 
@@ -285,7 +287,8 @@ export class APIGatewayClient extends __Client<
   APIGatewayClientResolvedConfig
 > {
   /**
-   * The resolved configuration of APIGatewayClient class. This is resolved and normalized from the {@link APIGatewayClientConfig | constructor configuration interface}.
+   * The resolved configuration of APIGatewayClient class. This is resolved and normalized from the
+   * {@link APIGatewayClientConfig | constructor configuration interface}.
    */
   readonly config: APIGatewayClientResolvedConfig;
 

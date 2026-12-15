@@ -23,7 +23,8 @@ export interface DescribeTagsForOrganizationCommandInput extends DescribeTagsFor
 export interface DescribeTagsForOrganizationCommandOutput extends DescribeTagsForOrganizationResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the tags associated with Health events across all accounts in your organization.</p>
+ * Returns the tags associated with Health events across all accounts in your organization.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -63,11 +64,12 @@ export interface DescribeTagsForOrganizationCommandOutput extends DescribeTagsFo
  * @see {@link HealthClientResolvedConfig | config} for HealthClient's `config` shape.
  *
  * @throws {@link InvalidPaginationToken} (client fault)
- *  <p>The specified pagination token (<code>nextToken</code>) is not valid.</p>
+ *
+ * The specified pagination token (`nextToken`) is not valid.
  *
  * @throws {@link HealthServiceException}
- * <p>Base exception class for all service exceptions from Health service.</p>
  *
+ * Base exception class for all service exceptions from Health service.
  *
  * @public
  */

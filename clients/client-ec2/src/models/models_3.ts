@@ -119,1155 +119,1239 @@ import type {
 } from "./models_2";
 
 /**
- * <p>Specifies a Diffie-Hellman group number for the VPN tunnel for phase 2 IKE
- *             negotiations.</p>
+ * Specifies a Diffie-Hellman group number for the VPN tunnel for phase 2 IKE negotiations.
+ *
  * @public
  */
 export interface Phase2DHGroupNumbersRequestListValue {
   /**
-   * <p>The Diffie-Hellmann group number.</p>
+   * The Diffie-Hellmann group number.
+   *
    * @public
    */
   Value?: number | undefined;
 }
 
 /**
- * <p>Specifies the encryption algorithm for the VPN tunnel for phase 2 IKE
- *             negotiations.</p>
+ * Specifies the encryption algorithm for the VPN tunnel for phase 2 IKE negotiations.
+ *
  * @public
  */
 export interface Phase2EncryptionAlgorithmsRequestListValue {
   /**
-   * <p>The encryption algorithm.</p>
+   * The encryption algorithm.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>Specifies the integrity algorithm for the VPN tunnel for phase 2 IKE
- *             negotiations.</p>
+ * Specifies the integrity algorithm for the VPN tunnel for phase 2 IKE negotiations.
+ *
  * @public
  */
 export interface Phase2IntegrityAlgorithmsRequestListValue {
   /**
-   * <p>The integrity algorithm.</p>
+   * The integrity algorithm.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>The tunnel options for a single VPN tunnel.</p>
+ * The tunnel options for a single VPN tunnel.
+ *
  * @public
  */
 export interface VpnTunnelOptionsSpecification {
   /**
-   * <p>The range of inside IPv4 addresses for the tunnel. Any specified CIDR blocks must be
-   *             unique across all VPN connections that use the same virtual private gateway. </p>
-   *          <p>Constraints: A size /30 CIDR block from the <code>169.254.0.0/16</code> range. The
-   *             following CIDR blocks are reserved and cannot be used:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.0.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.1.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.2.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.3.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.4.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.5.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.169.252/30</code>
-   *                </p>
-   *             </li>
-   *          </ul>
+   * The range of inside IPv4 addresses for the tunnel. Any specified CIDR blocks must be unique across all VPN connections that use the
+   * same virtual private gateway.
+   *
+   * Constraints: A size /30 CIDR block from the `169.254.0.0/16` range. The following CIDR blocks are reserved and cannot be used:
+   *
+   * - `169.254.0.0/30`
+   * - `169.254.1.0/30`
+   * - `169.254.2.0/30`
+   * - `169.254.3.0/30`
+   * - `169.254.4.0/30`
+   * - `169.254.5.0/30`
+   * - `169.254.169.252/30`
+   *
    * @public
    */
   TunnelInsideCidr?: string | undefined;
 
   /**
-   * <p>The range of inside IPv6 addresses for the tunnel. Any specified CIDR blocks must be
-   *             unique across all VPN connections that use the same transit gateway.</p>
-   *          <p>Constraints: A size /126 CIDR block from the local <code>fd00::/8</code> range.</p>
+   * The range of inside IPv6 addresses for the tunnel. Any specified CIDR blocks must be unique across all VPN connections that use the
+   * same transit gateway.
+   *
+   * Constraints: A size /126 CIDR block from the local `fd00::/8` range.
+   *
    * @public
    */
   TunnelInsideIpv6Cidr?: string | undefined;
 
   /**
-   * <p>The pre-shared key (PSK) to establish initial authentication between the virtual
-   *             private gateway and customer gateway.</p>
-   *          <p>Constraints: Allowed characters are alphanumeric characters, periods (.), and
-   *             underscores (_). Must be between 8 and 64 characters in length and cannot start with
-   *             zero (0).</p>
+   * The pre-shared key (PSK) to establish initial authentication between the virtual private gateway and customer gateway.
+   *
+   * Constraints: Allowed characters are alphanumeric characters, periods (.), and underscores (_). Must be between 8 and 64 characters in
+   * length and cannot start with zero (0).
+   *
    * @public
    */
   PreSharedKey?: string | undefined;
 
   /**
-   * <p>The lifetime for phase 1 of the IKE negotiation, in seconds.</p>
-   *          <p>Constraints: A value between 900 and 28,800.</p>
-   *          <p>Default: <code>28800</code>
-   *          </p>
+   * The lifetime for phase 1 of the IKE negotiation, in seconds.
+   *
+   * Constraints: A value between 900 and 28,800.
+   *
+   * Default: `28800`
+   *
    * @public
    */
   Phase1LifetimeSeconds?: number | undefined;
 
   /**
-   * <p>The lifetime for phase 2 of the IKE negotiation, in seconds.</p>
-   *          <p>Constraints: A value between 900 and 3,600. The value must be less than the value for
-   *                 <code>Phase1LifetimeSeconds</code>.</p>
-   *          <p>Default: <code>3600</code>
-   *          </p>
+   * The lifetime for phase 2 of the IKE negotiation, in seconds.
+   *
+   * Constraints: A value between 900 and 3,600. The value must be less than the value for `Phase1LifetimeSeconds`.
+   *
+   * Default: `3600`
+   *
    * @public
    */
   Phase2LifetimeSeconds?: number | undefined;
 
   /**
-   * <p>The margin time, in seconds, before the phase 2 lifetime expires, during which the
-   *                 Amazon Web Services side of the VPN connection performs an IKE rekey. The exact time
-   *             of the rekey is randomly selected based on the value for
-   *                 <code>RekeyFuzzPercentage</code>.</p>
-   *          <p>Constraints: A value between 60 and half of <code>Phase2LifetimeSeconds</code>.</p>
-   *          <p>Default: <code>270</code>
-   *          </p>
+   * The margin time, in seconds, before the phase 2 lifetime expires, during which the Amazon Web Services side of the VPN connection
+   * performs an IKE rekey. The exact time of the rekey is randomly selected based on the value for `RekeyFuzzPercentage`.
+   *
+   * Constraints: A value between 60 and half of `Phase2LifetimeSeconds`.
+   *
+   * Default: `270`
+   *
    * @public
    */
   RekeyMarginTimeSeconds?: number | undefined;
 
   /**
-   * <p>The percentage of the rekey window (determined by <code>RekeyMarginTimeSeconds</code>)
-   *             during which the rekey time is randomly selected.</p>
-   *          <p>Constraints: A value between 0 and 100.</p>
-   *          <p>Default: <code>100</code>
-   *          </p>
+   * The percentage of the rekey window (determined by `RekeyMarginTimeSeconds`) during which the rekey time is randomly selected.
+   *
+   * Constraints: A value between 0 and 100.
+   *
+   * Default: `100`
+   *
    * @public
    */
   RekeyFuzzPercentage?: number | undefined;
 
   /**
-   * <p>The number of packets in an IKE replay window.</p>
-   *          <p>Constraints: A value between 64 and 2048.</p>
-   *          <p>Default: <code>1024</code>
-   *          </p>
+   * The number of packets in an IKE replay window.
+   *
+   * Constraints: A value between 64 and 2048.
+   *
+   * Default: `1024`
+   *
    * @public
    */
   ReplayWindowSize?: number | undefined;
 
   /**
-   * <p>The number of seconds after which a DPD timeout occurs.</p>
-   *          <p>Constraints: A value greater than or equal to 30.</p>
-   *          <p>Default: <code>30</code>
-   *          </p>
+   * The number of seconds after which a DPD timeout occurs.
+   *
+   * Constraints: A value greater than or equal to 30.
+   *
+   * Default: `30`
+   *
    * @public
    */
   DPDTimeoutSeconds?: number | undefined;
 
   /**
-   * <p>The action to take after DPD timeout occurs. Specify <code>restart</code> to restart
-   *             the IKE initiation. Specify <code>clear</code> to end the IKE session.</p>
-   *          <p>Valid Values: <code>clear</code> | <code>none</code> | <code>restart</code>
-   *          </p>
-   *          <p>Default: <code>clear</code>
-   *          </p>
+   * The action to take after DPD timeout occurs. Specify `restart` to restart the IKE initiation. Specify `clear` to end the IKE session.
+   *
+   * Valid Values: `clear` | `none` | `restart`
+   *
+   * Default: `clear`
+   *
    * @public
    */
   DPDTimeoutAction?: string | undefined;
 
   /**
-   * <p>One or more encryption algorithms that are permitted for the VPN tunnel for phase 1
-   *             IKE negotiations.</p>
-   *          <p>Valid values: <code>AES128</code> | <code>AES256</code> | <code>AES128-GCM-16</code> |
-   *                 <code>AES256-GCM-16</code>
-   *          </p>
+   * One or more encryption algorithms that are permitted for the VPN tunnel for phase 1 IKE negotiations.
+   *
+   * Valid values: `AES128` | `AES256` | `AES128-GCM-16` | `AES256-GCM-16`
+   *
    * @public
    */
   Phase1EncryptionAlgorithms?: Phase1EncryptionAlgorithmsRequestListValue[] | undefined;
 
   /**
-   * <p>One or more encryption algorithms that are permitted for the VPN tunnel for phase 2
-   *             IKE negotiations.</p>
-   *          <p>Valid values: <code>AES128</code> | <code>AES256</code> | <code>AES128-GCM-16</code> |
-   *                 <code>AES256-GCM-16</code>
-   *          </p>
+   * One or more encryption algorithms that are permitted for the VPN tunnel for phase 2 IKE negotiations.
+   *
+   * Valid values: `AES128` | `AES256` | `AES128-GCM-16` | `AES256-GCM-16`
+   *
    * @public
    */
   Phase2EncryptionAlgorithms?: Phase2EncryptionAlgorithmsRequestListValue[] | undefined;
 
   /**
-   * <p>One or more integrity algorithms that are permitted for the VPN tunnel for phase 1 IKE
-   *             negotiations.</p>
-   *          <p>Valid values: <code>SHA1</code> | <code>SHA2-256</code> | <code>SHA2-384</code> |
-   *                 <code>SHA2-512</code>
-   *          </p>
+   * One or more integrity algorithms that are permitted for the VPN tunnel for phase 1 IKE negotiations.
+   *
+   * Valid values: `SHA1` | `SHA2-256` | `SHA2-384` | `SHA2-512`
+   *
    * @public
    */
   Phase1IntegrityAlgorithms?: Phase1IntegrityAlgorithmsRequestListValue[] | undefined;
 
   /**
-   * <p>One or more integrity algorithms that are permitted for the VPN tunnel for phase 2 IKE
-   *             negotiations.</p>
-   *          <p>Valid values: <code>SHA1</code> | <code>SHA2-256</code> | <code>SHA2-384</code> |
-   *                 <code>SHA2-512</code>
-   *          </p>
+   * One or more integrity algorithms that are permitted for the VPN tunnel for phase 2 IKE negotiations.
+   *
+   * Valid values: `SHA1` | `SHA2-256` | `SHA2-384` | `SHA2-512`
+   *
    * @public
    */
   Phase2IntegrityAlgorithms?: Phase2IntegrityAlgorithmsRequestListValue[] | undefined;
 
   /**
-   * <p>One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for
-   *             phase 1 IKE negotiations.</p>
-   *          <p>Valid values: <code>2</code> | <code>14</code> | <code>15</code> | <code>16</code> |
-   *                 <code>17</code> | <code>18</code> | <code>19</code> | <code>20</code> |
-   *                 <code>21</code> | <code>22</code> | <code>23</code> | <code>24</code> |
-   *                 <code>35</code>
-   *          </p>
+   * One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for phase 1 IKE negotiations.
+   *
+   * Valid values: `2` | `14` | `15` | `16` | `17` | `18` | `19` | `20` | `21` | `22` | `23` | `24` | `35`
+   *
    * @public
    */
   Phase1DHGroupNumbers?: Phase1DHGroupNumbersRequestListValue[] | undefined;
 
   /**
-   * <p>One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for
-   *             phase 2 IKE negotiations.</p>
-   *          <p>Valid values: <code>2</code> | <code>5</code> | <code>14</code> | <code>15</code> |
-   *                 <code>16</code> | <code>17</code> | <code>18</code> | <code>19</code> |
-   *                 <code>20</code> | <code>21</code> | <code>22</code> | <code>23</code> |
-   *                 <code>24</code> | <code>35</code> | <code>36</code> | <code>37</code>
-   *          </p>
+   * One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for phase 2 IKE negotiations.
+   *
+   * Valid values: `2` | `5` | `14` | `15` | `16` | `17` | `18` | `19` | `20` | `21` | `22` | `23` | `24` | `35` | `36` | `37`
+   *
    * @public
    */
   Phase2DHGroupNumbers?: Phase2DHGroupNumbersRequestListValue[] | undefined;
 
   /**
-   * <p>The IKE versions that are permitted for the VPN tunnel.</p>
-   *          <p>Valid values: <code>ikev1</code> | <code>ikev2</code>
-   *          </p>
+   * The IKE versions that are permitted for the VPN tunnel.
+   *
+   * Valid values: `ikev1` | `ikev2`
+   *
    * @public
    */
   IKEVersions?: IKEVersionsRequestListValue[] | undefined;
 
   /**
-   * <p>The action to take when the establishing the tunnel for the VPN connection. By
-   *             default, your customer gateway device must initiate the IKE negotiation and bring up the
-   *             tunnel. Specify <code>start</code> for Amazon Web Services to initiate the IKE
-   *             negotiation.</p>
-   *          <p>Valid Values: <code>add</code> | <code>start</code>
-   *          </p>
-   *          <p>Default: <code>add</code>
-   *          </p>
+   * The action to take when the establishing the tunnel for the VPN connection. By default, your customer gateway device must initiate the
+   * IKE negotiation and bring up the tunnel. Specify `start` for Amazon Web Services to initiate the IKE negotiation.
+   *
+   * Valid Values: `add` | `start`
+   *
+   * Default: `add`
+   *
    * @public
    */
   StartupAction?: string | undefined;
 
   /**
-   * <p>Options for logging VPN tunnel activity.</p>
+   * Options for logging VPN tunnel activity.
+   *
    * @public
    */
   LogOptions?: VpnTunnelLogOptionsSpecification | undefined;
 
   /**
-   * <p>Turn on or off tunnel endpoint lifecycle control feature.</p>
+   * Turn on or off tunnel endpoint lifecycle control feature.
+   *
    * @public
    */
   EnableTunnelLifecycleControl?: boolean | undefined;
 
   /**
-   * <p>One or more additional key exchange rounds that are permitted for the VPN tunnel for
-   *             phase 1 IKE negotiations. Additional key exchanges occur after the initial
-   *             Diffie-Hellman exchange. Each round must have a unique round number.</p>
-   *          <p>Additional key exchanges are supported only with IKEv2. You can't specify a
-   *             <code>required</code> round if <code>IKEVersions</code> contains only
-   *             <code>ikev1</code>.</p>
+   * One or more additional key exchange rounds that are permitted for the VPN tunnel for phase 1 IKE negotiations. Additional key exchanges
+   * occur after the initial Diffie-Hellman exchange. Each round must have a unique round number.
+   *
+   * Additional key exchanges are supported only with IKEv2. You can't specify a `required` round if `IKEVersions` contains only `ikev1`.
+   *
    * @public
    */
   Phase1AdditionalKeyExchanges?: VpnAdditionalKeyExchangeRequest[] | undefined;
 
   /**
-   * <p>One or more additional key exchange rounds that are permitted for the VPN tunnel for
-   *             phase 2 IKE negotiations. Additional key exchanges occur after the initial
-   *             Diffie-Hellman exchange. Each round must have a unique round number.</p>
-   *          <p>Additional key exchanges are supported only with IKEv2. You can't specify a
-   *             <code>required</code> round if <code>IKEVersions</code> contains only
-   *             <code>ikev1</code>.</p>
+   * One or more additional key exchange rounds that are permitted for the VPN tunnel for phase 2 IKE negotiations. Additional key exchanges
+   * occur after the initial Diffie-Hellman exchange. Each round must have a unique round number.
+   *
+   * Additional key exchanges are supported only with IKEv2. You can't specify a `required` round if `IKEVersions` contains only `ikev1`.
+   *
    * @public
    */
   Phase2AdditionalKeyExchanges?: VpnAdditionalKeyExchangeRequest[] | undefined;
 }
 
 /**
- * <p>Describes VPN connection options.</p>
+ * Describes VPN connection options.
+ *
  * @public
  */
 export interface VpnConnectionOptionsSpecification {
   /**
-   * <p>Indicate whether to enable acceleration for the VPN connection.</p>
-   *          <p>Default: <code>false</code>
-   *          </p>
+   * Indicate whether to enable acceleration for the VPN connection.
+   *
+   * Default: `false`
+   *
    * @public
    */
   EnableAcceleration?: boolean | undefined;
 
   /**
-   * <p>Indicate whether the VPN tunnels process IPv4 or IPv6 traffic.</p>
-   *          <p>Default: <code>ipv4</code>
-   *          </p>
+   * Indicate whether the VPN tunnels process IPv4 or IPv6 traffic.
+   *
+   * Default: `ipv4`
+   *
    * @public
    */
   TunnelInsideIpVersion?: TunnelInsideIpVersion | undefined;
 
   /**
-   * <p>The tunnel options for the VPN connection.</p>
+   * The tunnel options for the VPN connection.
+   *
    * @public
    */
   TunnelOptions?: VpnTunnelOptionsSpecification[] | undefined;
 
   /**
-   * <p>The IPv4 CIDR on the customer gateway (on-premises) side of the VPN connection.</p>
-   *          <p>Default: <code>0.0.0.0/0</code>
-   *          </p>
+   * The IPv4 CIDR on the customer gateway (on-premises) side of the VPN connection.
+   *
+   * Default: `0.0.0.0/0`
+   *
    * @public
    */
   LocalIpv4NetworkCidr?: string | undefined;
 
   /**
-   * <p>The IPv4 CIDR on the Amazon Web Services side of the VPN connection.</p>
-   *          <p>Default: <code>0.0.0.0/0</code>
-   *          </p>
+   * The IPv4 CIDR on the Amazon Web Services side of the VPN connection.
+   *
+   * Default: `0.0.0.0/0`
+   *
    * @public
    */
   RemoteIpv4NetworkCidr?: string | undefined;
 
   /**
-   * <p>The IPv6 CIDR on the customer gateway (on-premises) side of the VPN connection.</p>
-   *          <p>Default: <code>::/0</code>
-   *          </p>
+   * The IPv6 CIDR on the customer gateway (on-premises) side of the VPN connection.
+   *
+   * Default: `::/0`
+   *
    * @public
    */
   LocalIpv6NetworkCidr?: string | undefined;
 
   /**
-   * <p>The IPv6 CIDR on the Amazon Web Services side of the VPN connection.</p>
-   *          <p>Default: <code>::/0</code>
-   *          </p>
+   * The IPv6 CIDR on the Amazon Web Services side of the VPN connection.
+   *
+   * Default: `::/0`
+   *
    * @public
    */
   RemoteIpv6NetworkCidr?: string | undefined;
 
   /**
-   * <p>The type of IP address assigned to the outside interface of the customer gateway device.</p>
-   *          <p>Valid values: <code>PrivateIpv4</code> | <code>PublicIpv4</code>  | <code>Ipv6</code>
-   *          </p>
-   *          <p>Default: <code>PublicIpv4</code>
-   *          </p>
+   * The type of IP address assigned to the outside interface of the customer gateway device.
+   *
+   * Valid values: `PrivateIpv4` | `PublicIpv4` | `Ipv6`
+   *
+   * Default: `PublicIpv4`
+   *
    * @public
    */
   OutsideIpAddressType?: string | undefined;
 
   /**
-   * <p>The transit gateway attachment ID to use for the VPN tunnel.</p>
-   *          <p>Required if <code>OutsideIpAddressType</code> is set to <code>PrivateIpv4</code>.</p>
+   * The transit gateway attachment ID to use for the VPN tunnel.
+   *
+   * Required if `OutsideIpAddressType` is set to `PrivateIpv4`.
+   *
    * @public
    */
   TransportTransitGatewayAttachmentId?: string | undefined;
 
   /**
-   * <p>
-   * 			The desired bandwidth specification for the VPN tunnel, used when creating or modifying VPN connection options to set the tunnel's throughput
-   * 			capacity. <code>standard</code> supports up to 1.25 Gbps per tunnel, while <code>large</code> supports up to 5 Gbps per tunnel. The default value is <code>standard</code>. Existing
-   * 			VPN connections without a bandwidth setting will automatically default to <code>standard</code>.
-   * 		</p>
+   * The desired bandwidth specification for the VPN tunnel, used when creating or modifying VPN connection options to set the tunnel's
+   * throughput capacity. `standard` supports up to 1.25 Gbps per tunnel, while `large` supports up to 5 Gbps per tunnel. The default value
+   * is `standard`. Existing VPN connections without a bandwidth setting will automatically default to `standard`.
+   *
    * @public
    */
   TunnelBandwidth?: VpnTunnelBandwidth | undefined;
 
   /**
-   * <p>Indicate whether the VPN connection uses static routes only. If you are creating a VPN
-   *             connection for a device that does not support BGP, you must specify <code>true</code>.
-   *             Use <a>CreateVpnConnectionRoute</a> to create a static route.</p>
-   *          <p>Default: <code>false</code>
-   *          </p>
+   * Indicate whether the VPN connection uses static routes only. If you are creating a VPN connection for a device that does not support
+   * BGP, you must specify `true`. Use CreateVpnConnectionRoute to create a static route.
+   *
+   * Default: `false`
+   *
    * @public
    */
   StaticRoutesOnly?: boolean | undefined;
 }
 
 /**
- * <p>Contains the parameters for CreateVpnConnection.</p>
+ * Contains the parameters for CreateVpnConnection.
+ *
  * @public
  */
 export interface CreateVpnConnectionRequest {
   /**
-   * <p>The ID of the customer gateway.</p>
+   * The ID of the customer gateway.
+   *
    * @public
    */
   CustomerGatewayId: string | undefined;
 
   /**
-   * <p>The type of VPN connection (<code>ipsec.1</code>).</p>
+   * The type of VPN connection (`ipsec.1`).
+   *
    * @public
    */
   Type: string | undefined;
 
   /**
-   * <p>The ID of the virtual private gateway. If you specify a virtual private gateway, you
-   *             cannot specify a transit gateway.</p>
+   * The ID of the virtual private gateway. If you specify a virtual private gateway, you cannot specify a transit gateway.
+   *
    * @public
    */
   VpnGatewayId?: string | undefined;
 
   /**
-   * <p>The ID of the transit gateway. If you specify a transit gateway, you cannot specify a virtual private
-   *             gateway.</p>
+   * The ID of the transit gateway. If you specify a transit gateway, you cannot specify a virtual private gateway.
+   *
    * @public
    */
   TransitGatewayId?: string | undefined;
 
   /**
-   * <p>The ID of the VPN concentrator to associate with the VPN connection.</p>
+   * The ID of the VPN concentrator to associate with the VPN connection.
+   *
    * @public
    */
   VpnConcentratorId?: string | undefined;
 
   /**
-   * <p>The tags to apply to the VPN connection.</p>
+   * The tags to apply to the VPN connection.
+   *
    * @public
    */
   TagSpecifications?: TagSpecification[] | undefined;
 
   /**
-   * <p>Specifies the storage mode for the pre-shared key (PSK). Valid values are <code>Standard</code>" (stored in the Site-to-Site VPN service) or <code>SecretsManager</code> (stored in Amazon Web Services Secrets Manager).</p>
+   * Specifies the storage mode for the pre-shared key (PSK). Valid values are `Standard`" (stored in the Site-to-Site VPN service) or
+   * `SecretsManager` (stored in Amazon Web Services Secrets Manager).
+   *
    * @public
    */
   PreSharedKeyStorage?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The options for the VPN connection.</p>
+   * The options for the VPN connection.
+   *
    * @public
    */
   Options?: VpnConnectionOptionsSpecification | undefined;
 }
 
 /**
- * <p>The internet key exchange (IKE) version permitted for the VPN tunnel.</p>
+ * The internet key exchange (IKE) version permitted for the VPN tunnel.
+ *
  * @public
  */
 export interface IKEVersionsListValue {
   /**
-   * <p>The IKE version.</p>
+   * The IKE version.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>Options for sending VPN tunnel logs to CloudWatch.</p>
+ * Options for sending VPN tunnel logs to CloudWatch.
+ *
  * @public
  */
 export interface CloudWatchLogOptions {
   /**
-   * <p>Status of VPN tunnel logging feature. Default value is <code>False</code>.</p>
-   *          <p>Valid values: <code>True</code> | <code>False</code>
-   *          </p>
+   * Status of VPN tunnel logging feature. Default value is `False`.
+   *
+   * Valid values: `True` | `False`
+   *
    * @public
    */
   LogEnabled?: boolean | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the CloudWatch log group to send logs to.</p>
+   * The Amazon Resource Name (ARN) of the CloudWatch log group to send logs to.
+   *
    * @public
    */
   LogGroupArn?: string | undefined;
 
   /**
-   * <p>Configured log format. Default format is <code>json</code>.</p>
-   *          <p>Valid values: <code>json</code> | <code>text</code>
-   *          </p>
+   * Configured log format. Default format is `json`.
+   *
+   * Valid values: `json` | `text`
+   *
    * @public
    */
   LogOutputFormat?: string | undefined;
 
   /**
-   * <p>Indicates whether Border Gateway Protocol (BGP) logging is enabled for the VPN connection. Default value is <code>False</code>.</p>
-   *          <p>Valid values: <code>True</code> | <code>False</code>
-   *          </p>
+   * Indicates whether Border Gateway Protocol (BGP) logging is enabled for the VPN connection. Default value is `False`.
+   *
+   * Valid values: `True` | `False`
+   *
    * @public
    */
   BgpLogEnabled?: boolean | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the CloudWatch log group for BGP logs.</p>
+   * The Amazon Resource Name (ARN) of the CloudWatch log group for BGP logs.
+   *
    * @public
    */
   BgpLogGroupArn?: string | undefined;
 
   /**
-   * <p>The output format for BGP logs sent to CloudWatch. Default format is <code>json</code>.</p>
-   *          <p>Valid values: <code>json</code> | <code>text</code>
-   *          </p>
+   * The output format for BGP logs sent to CloudWatch. Default format is `json`.
+   *
+   * Valid values: `json` | `text`
+   *
    * @public
    */
   BgpLogOutputFormat?: string | undefined;
 }
 
 /**
- * <p>Options for logging VPN tunnel activity.</p>
+ * Options for logging VPN tunnel activity.
+ *
  * @public
  */
 export interface VpnTunnelLogOptions {
   /**
-   * <p>Options for sending VPN tunnel logs to CloudWatch.</p>
+   * Options for sending VPN tunnel logs to CloudWatch.
+   *
    * @public
    */
   CloudWatchLogOptions?: CloudWatchLogOptions | undefined;
 }
 
 /**
- * <p>The Diffie-Hellmann group number for phase 1 IKE negotiations.</p>
+ * The Diffie-Hellmann group number for phase 1 IKE negotiations.
+ *
  * @public
  */
 export interface Phase1DHGroupNumbersListValue {
   /**
-   * <p>The Diffie-Hellmann group number.</p>
+   * The Diffie-Hellmann group number.
+   *
    * @public
    */
   Value?: number | undefined;
 }
 
 /**
- * <p>The encryption algorithm for phase 1 IKE negotiations.</p>
+ * The encryption algorithm for phase 1 IKE negotiations.
+ *
  * @public
  */
 export interface Phase1EncryptionAlgorithmsListValue {
   /**
-   * <p>The value for the encryption algorithm.</p>
+   * The value for the encryption algorithm.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>The integrity algorithm for phase 1 IKE negotiations.</p>
+ * The integrity algorithm for phase 1 IKE negotiations.
+ *
  * @public
  */
 export interface Phase1IntegrityAlgorithmsListValue {
   /**
-   * <p>The value for the integrity algorithm.</p>
+   * The value for the integrity algorithm.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>The Diffie-Hellmann group number for phase 2 IKE negotiations.</p>
+ * The Diffie-Hellmann group number for phase 2 IKE negotiations.
+ *
  * @public
  */
 export interface Phase2DHGroupNumbersListValue {
   /**
-   * <p>The Diffie-Hellmann group number.</p>
+   * The Diffie-Hellmann group number.
+   *
    * @public
    */
   Value?: number | undefined;
 }
 
 /**
- * <p>The encryption algorithm for phase 2 IKE negotiations.</p>
+ * The encryption algorithm for phase 2 IKE negotiations.
+ *
  * @public
  */
 export interface Phase2EncryptionAlgorithmsListValue {
   /**
-   * <p>The encryption algorithm.</p>
+   * The encryption algorithm.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>The integrity algorithm for phase 2 IKE negotiations.</p>
+ * The integrity algorithm for phase 2 IKE negotiations.
+ *
  * @public
  */
 export interface Phase2IntegrityAlgorithmsListValue {
   /**
-   * <p>The integrity algorithm.</p>
+   * The integrity algorithm.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>The VPN tunnel options.</p>
+ * The VPN tunnel options.
+ *
  * @public
  */
 export interface TunnelOption {
   /**
-   * <p>The external IP address of the VPN tunnel.</p>
+   * The external IP address of the VPN tunnel.
+   *
    * @public
    */
   OutsideIpAddress?: string | undefined;
 
   /**
-   * <p>The range of inside IPv4 addresses for the tunnel.</p>
+   * The range of inside IPv4 addresses for the tunnel.
+   *
    * @public
    */
   TunnelInsideCidr?: string | undefined;
 
   /**
-   * <p>The range of inside IPv6 addresses for the tunnel.</p>
+   * The range of inside IPv6 addresses for the tunnel.
+   *
    * @public
    */
   TunnelInsideIpv6Cidr?: string | undefined;
 
   /**
-   * <p>The pre-shared key (PSK) to establish initial authentication between the virtual
-   *             private gateway and the customer gateway.</p>
+   * The pre-shared key (PSK) to establish initial authentication between the virtual private gateway and the customer gateway.
+   *
    * @public
    */
   PreSharedKey?: string | undefined;
 
   /**
-   * <p>The lifetime for phase 1 of the IKE negotiation, in seconds.</p>
+   * The lifetime for phase 1 of the IKE negotiation, in seconds.
+   *
    * @public
    */
   Phase1LifetimeSeconds?: number | undefined;
 
   /**
-   * <p>The lifetime for phase 2 of the IKE negotiation, in seconds.</p>
+   * The lifetime for phase 2 of the IKE negotiation, in seconds.
+   *
    * @public
    */
   Phase2LifetimeSeconds?: number | undefined;
 
   /**
-   * <p>The margin time, in seconds, before the phase 2 lifetime expires, during which the
-   *                 Amazon Web Services side of the VPN connection performs an IKE rekey.</p>
+   * The margin time, in seconds, before the phase 2 lifetime expires, during which the Amazon Web Services side of the VPN connection
+   * performs an IKE rekey.
+   *
    * @public
    */
   RekeyMarginTimeSeconds?: number | undefined;
 
   /**
-   * <p>The percentage of the rekey window determined by <code>RekeyMarginTimeSeconds</code>
-   *             during which the rekey time is randomly selected.</p>
+   * The percentage of the rekey window determined by `RekeyMarginTimeSeconds` during which the rekey time is randomly selected.
+   *
    * @public
    */
   RekeyFuzzPercentage?: number | undefined;
 
   /**
-   * <p>The number of packets in an IKE replay window.</p>
+   * The number of packets in an IKE replay window.
+   *
    * @public
    */
   ReplayWindowSize?: number | undefined;
 
   /**
-   * <p>The number of seconds after which a DPD timeout occurs.</p>
+   * The number of seconds after which a DPD timeout occurs.
+   *
    * @public
    */
   DpdTimeoutSeconds?: number | undefined;
 
   /**
-   * <p>The action to take after a DPD timeout occurs.</p>
+   * The action to take after a DPD timeout occurs.
+   *
    * @public
    */
   DpdTimeoutAction?: string | undefined;
 
   /**
-   * <p>The permitted encryption algorithms for the VPN tunnel for phase 1 IKE
-   *             negotiations.</p>
+   * The permitted encryption algorithms for the VPN tunnel for phase 1 IKE negotiations.
+   *
    * @public
    */
   Phase1EncryptionAlgorithms?: Phase1EncryptionAlgorithmsListValue[] | undefined;
 
   /**
-   * <p>The permitted encryption algorithms for the VPN tunnel for phase 2 IKE
-   *             negotiations.</p>
+   * The permitted encryption algorithms for the VPN tunnel for phase 2 IKE negotiations.
+   *
    * @public
    */
   Phase2EncryptionAlgorithms?: Phase2EncryptionAlgorithmsListValue[] | undefined;
 
   /**
-   * <p>The permitted integrity algorithms for the VPN tunnel for phase 1 IKE
-   *             negotiations.</p>
+   * The permitted integrity algorithms for the VPN tunnel for phase 1 IKE negotiations.
+   *
    * @public
    */
   Phase1IntegrityAlgorithms?: Phase1IntegrityAlgorithmsListValue[] | undefined;
 
   /**
-   * <p>The permitted integrity algorithms for the VPN tunnel for phase 2 IKE
-   *             negotiations.</p>
+   * The permitted integrity algorithms for the VPN tunnel for phase 2 IKE negotiations.
+   *
    * @public
    */
   Phase2IntegrityAlgorithms?: Phase2IntegrityAlgorithmsListValue[] | undefined;
 
   /**
-   * <p>The permitted Diffie-Hellman group numbers for the VPN tunnel for phase 1 IKE
-   *             negotiations.</p>
+   * The permitted Diffie-Hellman group numbers for the VPN tunnel for phase 1 IKE negotiations.
+   *
    * @public
    */
   Phase1DHGroupNumbers?: Phase1DHGroupNumbersListValue[] | undefined;
 
   /**
-   * <p>The permitted Diffie-Hellman group numbers for the VPN tunnel for phase 2 IKE
-   *             negotiations.</p>
+   * The permitted Diffie-Hellman group numbers for the VPN tunnel for phase 2 IKE negotiations.
+   *
    * @public
    */
   Phase2DHGroupNumbers?: Phase2DHGroupNumbersListValue[] | undefined;
 
   /**
-   * <p>The IKE versions that are permitted for the VPN tunnel.</p>
+   * The IKE versions that are permitted for the VPN tunnel.
+   *
    * @public
    */
   IkeVersions?: IKEVersionsListValue[] | undefined;
 
   /**
-   * <p>The action to take when the establishing the VPN tunnels for a VPN connection.</p>
+   * The action to take when the establishing the VPN tunnels for a VPN connection.
+   *
    * @public
    */
   StartupAction?: string | undefined;
 
   /**
-   * <p>Options for logging VPN tunnel activity.</p>
+   * Options for logging VPN tunnel activity.
+   *
    * @public
    */
   LogOptions?: VpnTunnelLogOptions | undefined;
 
   /**
-   * <p>Status of tunnel endpoint lifecycle control feature.</p>
+   * Status of tunnel endpoint lifecycle control feature.
+   *
    * @public
    */
   EnableTunnelLifecycleControl?: boolean | undefined;
 
   /**
-   * <p>The permitted additional key exchange rounds for the VPN tunnel for phase 1 IKE
-   *             negotiations.</p>
+   * The permitted additional key exchange rounds for the VPN tunnel for phase 1 IKE negotiations.
+   *
    * @public
    */
   Phase1AdditionalKeyExchanges?: VpnAdditionalKeyExchange[] | undefined;
 
   /**
-   * <p>The permitted additional key exchange rounds for the VPN tunnel for phase 2 IKE
-   *             negotiations.</p>
+   * The permitted additional key exchange rounds for the VPN tunnel for phase 2 IKE negotiations.
+   *
    * @public
    */
   Phase2AdditionalKeyExchanges?: VpnAdditionalKeyExchange[] | undefined;
 }
 
 /**
- * <p>Describes VPN connection options.</p>
+ * Describes VPN connection options.
+ *
  * @public
  */
 export interface VpnConnectionOptions {
   /**
-   * <p>Indicates whether acceleration is enabled for the VPN connection.</p>
+   * Indicates whether acceleration is enabled for the VPN connection.
+   *
    * @public
    */
   EnableAcceleration?: boolean | undefined;
 
   /**
-   * <p>Indicates whether the VPN connection uses static routes only. Static routes must be
-   *             used for devices that don't support BGP.</p>
+   * Indicates whether the VPN connection uses static routes only. Static routes must be used for devices that don't support BGP.
+   *
    * @public
    */
   StaticRoutesOnly?: boolean | undefined;
 
   /**
-   * <p>The IPv4 CIDR on the customer gateway (on-premises) side of the VPN connection.</p>
+   * The IPv4 CIDR on the customer gateway (on-premises) side of the VPN connection.
+   *
    * @public
    */
   LocalIpv4NetworkCidr?: string | undefined;
 
   /**
-   * <p>The IPv4 CIDR on the Amazon Web Services side of the VPN connection.</p>
+   * The IPv4 CIDR on the Amazon Web Services side of the VPN connection.
+   *
    * @public
    */
   RemoteIpv4NetworkCidr?: string | undefined;
 
   /**
-   * <p>The IPv6 CIDR on the customer gateway (on-premises) side of the VPN connection.</p>
+   * The IPv6 CIDR on the customer gateway (on-premises) side of the VPN connection.
+   *
    * @public
    */
   LocalIpv6NetworkCidr?: string | undefined;
 
   /**
-   * <p>The IPv6 CIDR on the Amazon Web Services side of the VPN connection.</p>
+   * The IPv6 CIDR on the Amazon Web Services side of the VPN connection.
+   *
    * @public
    */
   RemoteIpv6NetworkCidr?: string | undefined;
 
   /**
-   * <p>The type of IPv4 address assigned to the outside interface of the customer gateway.</p>
-   *          <p>Valid values: <code>PrivateIpv4</code> | <code>PublicIpv4</code> | <code>Ipv6</code>
-   *          </p>
-   *          <p>Default: <code>PublicIpv4</code>
-   *          </p>
+   * The type of IPv4 address assigned to the outside interface of the customer gateway.
+   *
+   * Valid values: `PrivateIpv4` | `PublicIpv4` | `Ipv6`
+   *
+   * Default: `PublicIpv4`
+   *
    * @public
    */
   OutsideIpAddressType?: string | undefined;
 
   /**
-   * <p>The transit gateway attachment ID in use for the VPN tunnel.</p>
+   * The transit gateway attachment ID in use for the VPN tunnel.
+   *
    * @public
    */
   TransportTransitGatewayAttachmentId?: string | undefined;
 
   /**
-   * <p>Indicates whether the VPN tunnels process IPv4 or IPv6 traffic.</p>
+   * Indicates whether the VPN tunnels process IPv4 or IPv6 traffic.
+   *
    * @public
    */
   TunnelInsideIpVersion?: TunnelInsideIpVersion | undefined;
 
   /**
-   * <p>Indicates the VPN tunnel options.</p>
+   * Indicates the VPN tunnel options.
+   *
    * @public
    */
   TunnelOptions?: TunnelOption[] | undefined;
 
   /**
-   * <p>
-   * 			The configured bandwidth for the VPN tunnel. Represents the current throughput capacity setting for the tunnel connection. <code>standard</code> tunnel bandwidth supports up to 1.25 Gbps per tunnel while <code>large</code>
-   * 			supports up to 5 Gbps per tunnel. If no tunnel bandwidth was specified for the connection, <code>standard</code> is used as the default value.
-   * 		</p>
+   * The configured bandwidth for the VPN tunnel. Represents the current throughput capacity setting for the tunnel connection. `standard`
+   * tunnel bandwidth supports up to 1.25 Gbps per tunnel while `large` supports up to 5 Gbps per tunnel. If no tunnel bandwidth was
+   * specified for the connection, `standard` is used as the default value.
+   *
    * @public
    */
   TunnelBandwidth?: VpnTunnelBandwidth | undefined;
 }
 
 /**
- * <p>Describes a static route for a VPN connection.</p>
+ * Describes a static route for a VPN connection.
+ *
  * @public
  */
 export interface VpnStaticRoute {
   /**
-   * <p>The CIDR block associated with the local subnet of the customer data center.</p>
+   * The CIDR block associated with the local subnet of the customer data center.
+   *
    * @public
    */
   DestinationCidrBlock?: string | undefined;
 
   /**
-   * <p>Indicates how the routes were provided.</p>
+   * Indicates how the routes were provided.
+   *
    * @public
    */
   Source?: VpnStaticRouteSource | undefined;
 
   /**
-   * <p>The current state of the static route.</p>
+   * The current state of the static route.
+   *
    * @public
    */
   State?: VpnState | undefined;
 }
 
 /**
- * <p>Describes telemetry for a VPN tunnel.</p>
+ * Describes telemetry for a VPN tunnel.
+ *
  * @public
  */
 export interface VgwTelemetry {
   /**
-   * <p>The number of accepted routes.</p>
+   * The number of accepted routes.
+   *
    * @public
    */
   AcceptedRouteCount?: number | undefined;
 
   /**
-   * <p>The date and time of the last change in status. This field is updated when changes in IKE (Phase 1), IPSec (Phase 2), or BGP status are detected.</p>
+   * The date and time of the last change in status. This field is updated when changes in IKE (Phase 1), IPSec (Phase 2), or BGP status are
+   * detected.
+   *
    * @public
    */
   LastStatusChange?: Date | undefined;
 
   /**
-   * <p>The Internet-routable IP address of the virtual private gateway's outside
-   *             interface.</p>
+   * The Internet-routable IP address of the virtual private gateway's outside interface.
+   *
    * @public
    */
   OutsideIpAddress?: string | undefined;
 
   /**
-   * <p>The status of the VPN tunnel.</p>
+   * The status of the VPN tunnel.
+   *
    * @public
    */
   Status?: TelemetryStatus | undefined;
 
   /**
-   * <p>If an error occurs, a description of the error.</p>
+   * If an error occurs, a description of the error.
+   *
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the VPN tunnel endpoint certificate.</p>
+   * The Amazon Resource Name (ARN) of the VPN tunnel endpoint certificate.
+   *
    * @public
    */
   CertificateArn?: string | undefined;
 }
 
 /**
- * <p>Describes a VPN connection.</p>
+ * Describes a VPN connection.
+ *
  * @public
  */
 export interface VpnConnection {
   /**
-   * <p>The category of the VPN connection. A value of <code>VPN</code> indicates an Amazon Web Services VPN connection. A value of <code>VPN-Classic</code> indicates an Amazon Web Services Classic VPN connection.</p>
+   * The category of the VPN connection. A value of `VPN` indicates an Amazon Web Services VPN connection. A value of `VPN-Classic`
+   * indicates an Amazon Web Services Classic VPN connection.
+   *
    * @public
    */
   Category?: string | undefined;
 
   /**
-   * <p>The ID of the transit gateway associated with the VPN connection.</p>
+   * The ID of the transit gateway associated with the VPN connection.
+   *
    * @public
    */
   TransitGatewayId?: string | undefined;
 
   /**
-   * <p>The ID of the VPN concentrator associated with the VPN connection.</p>
+   * The ID of the VPN concentrator associated with the VPN connection.
+   *
    * @public
    */
   VpnConcentratorId?: string | undefined;
 
   /**
-   * <p>The ARN of the core network.</p>
+   * The ARN of the core network.
+   *
    * @public
    */
   CoreNetworkArn?: string | undefined;
 
   /**
-   * <p>The ARN of the core network attachment.</p>
+   * The ARN of the core network attachment.
+   *
    * @public
    */
   CoreNetworkAttachmentArn?: string | undefined;
 
   /**
-   * <p>The current state of the gateway association.</p>
+   * The current state of the gateway association.
+   *
    * @public
    */
   GatewayAssociationState?: GatewayAssociationState | undefined;
 
   /**
-   * <p>The VPN connection options.</p>
+   * The VPN connection options.
+   *
    * @public
    */
   Options?: VpnConnectionOptions | undefined;
 
   /**
-   * <p>The static routes associated with the VPN connection.</p>
+   * The static routes associated with the VPN connection.
+   *
    * @public
    */
   Routes?: VpnStaticRoute[] | undefined;
 
   /**
-   * <p>Any tags assigned to the VPN connection.</p>
+   * Any tags assigned to the VPN connection.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>Information about the VPN tunnel.</p>
+   * Information about the VPN tunnel.
+   *
    * @public
    */
   VgwTelemetry?: VgwTelemetry[] | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Secrets Manager secret storing the pre-shared key(s) for the VPN connection.</p>
+   * The Amazon Resource Name (ARN) of the Secrets Manager secret storing the pre-shared key(s) for the VPN connection.
+   *
    * @public
    */
   PreSharedKeyArn?: string | undefined;
 
   /**
-   * <p>The ID of the VPN connection.</p>
+   * The ID of the VPN connection.
+   *
    * @public
    */
   VpnConnectionId?: string | undefined;
 
   /**
-   * <p>The current state of the VPN connection.</p>
+   * The current state of the VPN connection.
+   *
    * @public
    */
   State?: VpnState | undefined;
 
   /**
-   * <p>The configuration information for the VPN connection's customer gateway (in the native
-   *             XML format). This element is always present in the <a>CreateVpnConnection</a>
-   *             response; however, it's present in the <a>DescribeVpnConnections</a> response
-   *             only if the VPN connection is in the <code>pending</code> or <code>available</code>
-   *             state.</p>
+   * The configuration information for the VPN connection's customer gateway (in the native XML format). This element is always present in
+   * the CreateVpnConnection response; however, it's present in the DescribeVpnConnections response only if the VPN connection is in the
+   * `pending` or `available` state.
+   *
    * @public
    */
   CustomerGatewayConfiguration?: string | undefined;
 
   /**
-   * <p>The type of VPN connection.</p>
+   * The type of VPN connection.
+   *
    * @public
    */
   Type?: GatewayType | undefined;
 
   /**
-   * <p>The ID of the customer gateway at your end of the VPN connection.</p>
+   * The ID of the customer gateway at your end of the VPN connection.
+   *
    * @public
    */
   CustomerGatewayId?: string | undefined;
 
   /**
-   * <p>The ID of the virtual private gateway at the Amazon Web Services side of the VPN
-   *             connection.</p>
+   * The ID of the virtual private gateway at the Amazon Web Services side of the VPN connection.
+   *
    * @public
    */
   VpnGatewayId?: string | undefined;
 }
 
 /**
- * <p>Contains the output of CreateVpnConnection.</p>
+ * Contains the output of CreateVpnConnection.
+ *
  * @public
  */
 export interface CreateVpnConnectionResult {
   /**
-   * <p>Information about the VPN connection.</p>
+   * Information about the VPN connection.
+   *
    * @public
    */
   VpnConnection?: VpnConnection | undefined;
 }
 
 /**
- * <p>Contains the parameters for CreateVpnConnectionRoute.</p>
+ * Contains the parameters for CreateVpnConnectionRoute.
+ *
  * @public
  */
 export interface CreateVpnConnectionRouteRequest {
   /**
-   * <p>The CIDR block associated with the local subnet of the customer network.</p>
+   * The CIDR block associated with the local subnet of the customer network.
+   *
    * @public
    */
   DestinationCidrBlock: string | undefined;
 
   /**
-   * <p>The ID of the VPN connection.</p>
+   * The ID of the VPN connection.
+   *
    * @public
    */
   VpnConnectionId: string | undefined;
 }
 
 /**
- * <p>Contains the parameters for CreateVpnGateway.</p>
+ * Contains the parameters for CreateVpnGateway.
+ *
  * @public
  */
 export interface CreateVpnGatewayRequest {
   /**
-   * <p>The Availability Zone for the virtual private gateway.</p>
+   * The Availability Zone for the virtual private gateway.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The type of VPN connection this virtual private gateway supports.</p>
+   * The type of VPN connection this virtual private gateway supports.
+   *
    * @public
    */
   Type: GatewayType | undefined;
 
   /**
-   * <p>The tags to apply to the virtual private gateway.</p>
+   * The tags to apply to the virtual private gateway.
+   *
    * @public
    */
   TagSpecifications?: TagSpecification[] | undefined;
 
   /**
-   * <p>A private Autonomous System Number (ASN) for the Amazon side of a BGP session. If
-   *             you're using a 16-bit ASN, it must be in the 64512 to 65534 range. If you're using a
-   *             32-bit ASN, it must be in the 4200000000 to 4294967294 range.</p>
-   *          <p>Default: 64512</p>
+   * A private Autonomous System Number (ASN) for the Amazon side of a BGP session. If you're using a 16-bit ASN, it must be in the 64512 to
+   * 65534 range. If you're using a 32-bit ASN, it must be in the 4200000000 to 4294967294 range.
+   *
+   * Default: 64512
+   *
    * @public
    */
   AmazonSideAsn?: number | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes a virtual private gateway.</p>
+ * Describes a virtual private gateway.
+ *
  * @public
  */
 export interface VpnGateway {
   /**
-   * <p>The private Autonomous System Number (ASN) for the Amazon side of a BGP
-   *             session.</p>
+   * The private Autonomous System Number (ASN) for the Amazon side of a BGP session.
+   *
    * @public
    */
   AmazonSideAsn?: number | undefined;
 
   /**
-   * <p>Any tags assigned to the virtual private gateway.</p>
+   * Any tags assigned to the virtual private gateway.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The ID of the virtual private gateway.</p>
+   * The ID of the virtual private gateway.
+   *
    * @public
    */
   VpnGatewayId?: string | undefined;
 
   /**
-   * <p>The current state of the virtual private gateway.</p>
+   * The current state of the virtual private gateway.
+   *
    * @public
    */
   State?: VpnState | undefined;
 
   /**
-   * <p>The type of VPN connection the virtual private gateway supports.</p>
+   * The type of VPN connection the virtual private gateway supports.
+   *
    * @public
    */
   Type?: GatewayType | undefined;
 
   /**
-   * <p>The Availability Zone where the virtual private gateway was created, if applicable.
-   *             This field may be empty or not returned.</p>
+   * The Availability Zone where the virtual private gateway was created, if applicable. This field may be empty or not returned.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>Any VPCs attached to the virtual private gateway.</p>
+   * Any VPCs attached to the virtual private gateway.
+   *
    * @public
    */
   VpcAttachments?: VpcAttachment[] | undefined;
 }
 
 /**
- * <p>Contains the output of CreateVpnGateway.</p>
+ * Contains the output of CreateVpnGateway.
+ *
  * @public
  */
 export interface CreateVpnGatewayResult {
   /**
-   * <p>Information about the virtual private gateway.</p>
+   * Information about the virtual private gateway.
+   *
    * @public
    */
   VpnGateway?: VpnGateway | undefined;
@@ -1278,21 +1362,25 @@ export interface CreateVpnGatewayResult {
  */
 export interface DeleteApplicationStatusCheckRequest {
   /**
-   * <p>The ID of the application status check to delete.</p>
+   * The ID of the application status check to delete.
+   *
    * @public
    */
   ApplicationStatusCheckId: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token, the service ignores the request but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same token, the service ignores the request but does not return an error. For more information, see [Ensuring
+   * idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1303,7 +1391,8 @@ export interface DeleteApplicationStatusCheckRequest {
  */
 export interface DeleteApplicationStatusCheckResult {
   /**
-   * <p>Information about the deleted application status check.</p>
+   * Information about the deleted application status check.
+   *
    * @public
    */
   ApplicationStatusCheck?: ApplicationStatusCheckResponseObject | undefined;
@@ -1314,18 +1403,16 @@ export interface DeleteApplicationStatusCheckResult {
  */
 export interface DeleteCapacityManagerDataExportRequest {
   /**
-   * <p>
    * The unique identifier of the data export configuration to delete.
-   * </p>
+   *
    * @public
    */
   CapacityManagerDataExportId: string | undefined;
 
   /**
-   * <p>
    * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
-   * If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.
-   * </p>
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1336,9 +1423,8 @@ export interface DeleteCapacityManagerDataExportRequest {
  */
 export interface DeleteCapacityManagerDataExportResult {
   /**
-   * <p>
    * The unique identifier of the deleted data export configuration.
-   * </p>
+   *
    * @public
    */
   CapacityManagerDataExportId?: string | undefined;
@@ -1349,15 +1435,16 @@ export interface DeleteCapacityManagerDataExportResult {
  */
 export interface DeleteCarrierGatewayRequest {
   /**
-   * <p>The ID of the carrier gateway.</p>
+   * The ID of the carrier gateway.
+   *
    * @public
    */
   CarrierGatewayId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1368,7 +1455,8 @@ export interface DeleteCarrierGatewayRequest {
  */
 export interface DeleteCarrierGatewayResult {
   /**
-   * <p>Information about the carrier gateway.</p>
+   * Information about the carrier gateway.
+   *
    * @public
    */
   CarrierGateway?: CarrierGateway | undefined;
@@ -1379,13 +1467,16 @@ export interface DeleteCarrierGatewayResult {
  */
 export interface DeleteClientVpnEndpointRequest {
   /**
-   * <p>The ID of the Client VPN to be deleted.</p>
+   * The ID of the Client VPN to be deleted.
+   *
    * @public
    */
   ClientVpnEndpointId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1396,7 +1487,8 @@ export interface DeleteClientVpnEndpointRequest {
  */
 export interface DeleteClientVpnEndpointResult {
   /**
-   * <p>The current state of the Client VPN endpoint.</p>
+   * The current state of the Client VPN endpoint.
+   *
    * @public
    */
   Status?: ClientVpnEndpointStatus | undefined;
@@ -1407,13 +1499,16 @@ export interface DeleteClientVpnEndpointResult {
  */
 export interface DeleteClientVpnEndpointAuthorizationPolicyRequest {
   /**
-   * <p>The ID of the Client VPN endpoint.</p>
+   * The ID of the Client VPN endpoint.
+   *
    * @public
    */
   ClientVpnEndpointId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1424,7 +1519,8 @@ export interface DeleteClientVpnEndpointAuthorizationPolicyRequest {
  */
 export interface DeleteClientVpnEndpointAuthorizationPolicyResult {
   /**
-   * <p>The current state of the authorization policy.</p>
+   * The current state of the authorization policy.
+   *
    * @public
    */
   Status?: ClientVpnAuthorizationPolicyStatus | undefined;
@@ -1435,25 +1531,30 @@ export interface DeleteClientVpnEndpointAuthorizationPolicyResult {
  */
 export interface DeleteClientVpnRouteRequest {
   /**
-   * <p>The ID of the Client VPN endpoint from which the route is to be deleted.</p>
+   * The ID of the Client VPN endpoint from which the route is to be deleted.
+   *
    * @public
    */
   ClientVpnEndpointId: string | undefined;
 
   /**
-   * <p>The ID of the target subnet used by the route.</p>
+   * The ID of the target subnet used by the route.
+   *
    * @public
    */
   TargetVpcSubnetId?: string | undefined;
 
   /**
-   * <p>The IPv4 address range, in CIDR notation, of the route to be deleted.</p>
+   * The IPv4 address range, in CIDR notation, of the route to be deleted.
+   *
    * @public
    */
   DestinationCidrBlock: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1464,7 +1565,8 @@ export interface DeleteClientVpnRouteRequest {
  */
 export interface DeleteClientVpnRouteResult {
   /**
-   * <p>The current state of the route.</p>
+   * The current state of the route.
+   *
    * @public
    */
   Status?: ClientVpnRouteStatus | undefined;
@@ -1475,23 +1577,23 @@ export interface DeleteClientVpnRouteResult {
  */
 export interface DeleteCoipCidrRequest {
   /**
-   * <p> A customer-owned IP address range that you want to delete. </p>
+   * A customer-owned IP address range that you want to delete.
+   *
    * @public
    */
   Cidr: string | undefined;
 
   /**
-   * <p>
-   *         The ID of the customer-owned address pool.
-   *       </p>
+   * The ID of the customer-owned address pool.
+   *
    * @public
    */
   CoipPoolId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1502,9 +1604,8 @@ export interface DeleteCoipCidrRequest {
  */
 export interface DeleteCoipCidrResult {
   /**
-   * <p>
-   *        Information about a range of customer-owned IP addresses.
-   *       </p>
+   * Information about a range of customer-owned IP addresses.
+   *
    * @public
    */
   CoipCidr?: CoipCidr | undefined;
@@ -1515,15 +1616,16 @@ export interface DeleteCoipCidrResult {
  */
 export interface DeleteCoipPoolRequest {
   /**
-   * <p>The ID of the CoIP pool that you want to delete. </p>
+   * The ID of the CoIP pool that you want to delete.
+   *
    * @public
    */
   CoipPoolId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1534,28 +1636,30 @@ export interface DeleteCoipPoolRequest {
  */
 export interface DeleteCoipPoolResult {
   /**
-   * <p>Information about the CoIP address pool.</p>
+   * Information about the CoIP address pool.
+   *
    * @public
    */
   CoipPool?: CoipPool | undefined;
 }
 
 /**
- * <p>Contains the parameters for DeleteCustomerGateway.</p>
+ * Contains the parameters for DeleteCustomerGateway.
+ *
  * @public
  */
 export interface DeleteCustomerGatewayRequest {
   /**
-   * <p>The ID of the customer gateway.</p>
+   * The ID of the customer gateway.
+   *
    * @public
    */
   CustomerGatewayId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1566,15 +1670,16 @@ export interface DeleteCustomerGatewayRequest {
  */
 export interface DeleteDhcpOptionsRequest {
   /**
-   * <p>The ID of the DHCP options set.</p>
+   * The ID of the DHCP options set.
+   *
    * @public
    */
   DhcpOptionsId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1585,15 +1690,16 @@ export interface DeleteDhcpOptionsRequest {
  */
 export interface DeleteEgressOnlyInternetGatewayRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the egress-only internet gateway.</p>
+   * The ID of the egress-only internet gateway.
+   *
    * @public
    */
   EgressOnlyInternetGatewayId: string | undefined;
@@ -1604,7 +1710,8 @@ export interface DeleteEgressOnlyInternetGatewayRequest {
  */
 export interface DeleteEgressOnlyInternetGatewayResult {
   /**
-   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
+   * Returns `true` if the request succeeds; otherwise, it returns an error.
+   *
    * @public
    */
   ReturnCode?: boolean | undefined;
@@ -1615,89 +1722,100 @@ export interface DeleteEgressOnlyInternetGatewayResult {
  */
 export interface DeleteFleetsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IDs of the EC2 Fleets.</p>
-   *          <p>Constraints: In a single request, you can specify up to 25 <code>instant</code> fleet
-   *          IDs and up to 100 <code>maintain</code> or <code>request</code> fleet IDs. </p>
+   * The IDs of the EC2 Fleets.
+   *
+   * Constraints: In a single request, you can specify up to 25 `instant` fleet IDs and up to 100 `maintain` or `request` fleet IDs.
+   *
    * @public
    */
   FleetIds: string[] | undefined;
 
   /**
-   * <p>Indicates whether to terminate the associated instances when the EC2 Fleet is deleted. The default is to
-   *          terminate the instances.</p>
-   *          <p>To let the instances continue to run after the EC2 Fleet is deleted, specify
-   *             <code>no-terminate-instances</code>. Supported only for fleets of type
-   *             <code>maintain</code> and <code>request</code>.</p>
-   *          <p>For <code>instant</code> fleets, you cannot specify <code>NoTerminateInstances</code>. A
-   *          deleted <code>instant</code> fleet with running instances is not supported.</p>
+   * Indicates whether to terminate the associated instances when the EC2 Fleet is deleted. The default is to terminate the instances.
+   *
+   * To let the instances continue to run after the EC2 Fleet is deleted, specify `no-terminate-instances`. Supported only for fleets of
+   * type `maintain` and `request`.
+   *
+   * For `instant` fleets, you cannot specify `NoTerminateInstances`. A deleted `instant` fleet with running instances is not supported.
+   *
    * @public
    */
   TerminateInstances: boolean | undefined;
 }
 
 /**
- * <p>Describes an EC2 Fleet that was successfully deleted.</p>
+ * Describes an EC2 Fleet that was successfully deleted.
+ *
  * @public
  */
 export interface DeleteFleetSuccessItem {
   /**
-   * <p>The current state of the EC2 Fleet.</p>
+   * The current state of the EC2 Fleet.
+   *
    * @public
    */
   CurrentFleetState?: FleetStateCode | undefined;
 
   /**
-   * <p>The previous state of the EC2 Fleet.</p>
+   * The previous state of the EC2 Fleet.
+   *
    * @public
    */
   PreviousFleetState?: FleetStateCode | undefined;
 
   /**
-   * <p>The ID of the EC2 Fleet.</p>
+   * The ID of the EC2 Fleet.
+   *
    * @public
    */
   FleetId?: string | undefined;
 }
 
 /**
- * <p>Describes an EC2 Fleet error.</p>
+ * Describes an EC2 Fleet error.
+ *
  * @public
  */
 export interface DeleteFleetError {
   /**
-   * <p>The error code.</p>
+   * The error code.
+   *
    * @public
    */
   Code?: DeleteFleetErrorCode | undefined;
 
   /**
-   * <p>The description for the error code.</p>
+   * The description for the error code.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>Describes an EC2 Fleet that was not successfully deleted.</p>
+ * Describes an EC2 Fleet that was not successfully deleted.
+ *
  * @public
  */
 export interface DeleteFleetErrorItem {
   /**
-   * <p>The error.</p>
+   * The error.
+   *
    * @public
    */
   Error?: DeleteFleetError | undefined;
 
   /**
-   * <p>The ID of the EC2 Fleet.</p>
+   * The ID of the EC2 Fleet.
+   *
    * @public
    */
   FleetId?: string | undefined;
@@ -1708,13 +1826,15 @@ export interface DeleteFleetErrorItem {
  */
 export interface DeleteFleetsResult {
   /**
-   * <p>Information about the EC2 Fleets that are successfully deleted.</p>
+   * Information about the EC2 Fleets that are successfully deleted.
+   *
    * @public
    */
   SuccessfulFleetDeletions?: DeleteFleetSuccessItem[] | undefined;
 
   /**
-   * <p>Information about the EC2 Fleets that are not successfully deleted.</p>
+   * Information about the EC2 Fleets that are not successfully deleted.
+   *
    * @public
    */
   UnsuccessfulFleetDeletions?: DeleteFleetErrorItem[] | undefined;
@@ -1725,16 +1845,18 @@ export interface DeleteFleetsResult {
  */
 export interface DeleteFlowLogsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>One or more flow log IDs.</p>
-   *          <p>Constraint: Maximum of 1000 flow log IDs.</p>
+   * One or more flow log IDs.
+   *
+   * Constraint: Maximum of 1000 flow log IDs.
+   *
    * @public
    */
   FlowLogIds: string[] | undefined;
@@ -1745,7 +1867,8 @@ export interface DeleteFlowLogsRequest {
  */
 export interface DeleteFlowLogsResult {
   /**
-   * <p>Information about the flow logs that could not be deleted successfully.</p>
+   * Information about the flow logs that could not be deleted successfully.
+   *
    * @public
    */
   Unsuccessful?: UnsuccessfulItem[] | undefined;
@@ -1756,15 +1879,16 @@ export interface DeleteFlowLogsResult {
  */
 export interface DeleteFpgaImageRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the AFI.</p>
+   * The ID of the AFI.
+   *
    * @public
    */
   FpgaImageId: string | undefined;
@@ -1775,7 +1899,8 @@ export interface DeleteFpgaImageRequest {
  */
 export interface DeleteFpgaImageResult {
   /**
-   * <p>Is <code>true</code> if the request succeeds, and an error otherwise.</p>
+   * Is `true` if the request succeeds, and an error otherwise.
+   *
    * @public
    */
   Return?: boolean | undefined;
@@ -1786,15 +1911,16 @@ export interface DeleteFpgaImageResult {
  */
 export interface DeleteImageUsageReportRequest {
   /**
-   * <p>The ID of the report to delete.</p>
+   * The ID of the report to delete.
+   *
    * @public
    */
   ReportId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -1805,7 +1931,8 @@ export interface DeleteImageUsageReportRequest {
  */
 export interface DeleteImageUsageReportResult {
   /**
-   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
+   * Returns `true` if the request succeeds; otherwise, it returns an error.
+   *
    * @public
    */
   Return?: boolean | undefined;
@@ -1816,15 +1943,16 @@ export interface DeleteImageUsageReportResult {
  */
 export interface DeleteInstanceConnectEndpointRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *             and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *             Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the EC2 Instance Connect Endpoint to delete.</p>
+   * The ID of the EC2 Instance Connect Endpoint to delete.
+   *
    * @public
    */
   InstanceConnectEndpointId: string | undefined;
@@ -1835,7 +1963,8 @@ export interface DeleteInstanceConnectEndpointRequest {
  */
 export interface DeleteInstanceConnectEndpointResult {
   /**
-   * <p>Information about the EC2 Instance Connect Endpoint.</p>
+   * Information about the EC2 Instance Connect Endpoint.
+   *
    * @public
    */
   InstanceConnectEndpoint?: Ec2InstanceConnectEndpoint | undefined;
@@ -1846,40 +1975,45 @@ export interface DeleteInstanceConnectEndpointResult {
  */
 export interface DeleteInstanceEventWindowRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>Specify <code>true</code> to force delete the event window. Use the force delete
-   *          parameter if the event window is currently associated with targets.</p>
+   * Specify `true` to force delete the event window. Use the force delete parameter if the event window is currently associated with
+   * targets.
+   *
    * @public
    */
   ForceDelete?: boolean | undefined;
 
   /**
-   * <p>The ID of the event window.</p>
+   * The ID of the event window.
+   *
    * @public
    */
   InstanceEventWindowId: string | undefined;
 }
 
 /**
- * <p>The state of the event window.</p>
+ * The state of the event window.
+ *
  * @public
  */
 export interface InstanceEventWindowStateChange {
   /**
-   * <p>The ID of the event window.</p>
+   * The ID of the event window.
+   *
    * @public
    */
   InstanceEventWindowId?: string | undefined;
 
   /**
-   * <p>The current state of the event window.</p>
+   * The current state of the event window.
+   *
    * @public
    */
   State?: InstanceEventWindowState | undefined;
@@ -1890,7 +2024,8 @@ export interface InstanceEventWindowStateChange {
  */
 export interface DeleteInstanceEventWindowResult {
   /**
-   * <p>The state of the event window.</p>
+   * The state of the event window.
+   *
    * @public
    */
   InstanceEventWindowState?: InstanceEventWindowStateChange | undefined;
@@ -1901,15 +2036,16 @@ export interface DeleteInstanceEventWindowResult {
  */
 export interface DeleteInternetGatewayRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the internet gateway.</p>
+   * The ID of the internet gateway.
+   *
    * @public
    */
   InternetGatewayId: string | undefined;
@@ -1920,42 +2056,33 @@ export interface DeleteInternetGatewayRequest {
  */
 export interface DeleteIpamRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the IPAM to delete.</p>
+   * The ID of the IPAM to delete.
+   *
    * @public
    */
   IpamId: string | undefined;
 
   /**
-   * <p>Enables you to quickly delete an IPAM, private scopes, pools in private scopes, and
-   *          any allocations in the pools in private scopes. You cannot delete the IPAM with this option if there is a pool in your public scope. If you use this option, IPAM does the following:</p>
-   *          <ul>
-   *             <li>
-   *                <p>Deallocates any CIDRs allocated to VPC resources (such as VPCs) in pools in private scopes.</p>
-   *                <note>
-   *                   <p>No VPC resources are deleted as a result of enabling this option. The CIDR associated with the resource will no longer be allocated from an IPAM pool, but the CIDR itself will remain unchanged.</p>
-   *                </note>
-   *             </li>
-   *             <li>
-   *                <p>Deprovisions all IPv4 CIDRs provisioned to IPAM pools in private scopes.</p>
-   *             </li>
-   *             <li>
-   *                <p>Deletes all IPAM pools in private scopes.</p>
-   *             </li>
-   *             <li>
-   *                <p>Deletes all non-default private scopes in the IPAM.</p>
-   *             </li>
-   *             <li>
-   *                <p>Deletes the default public and private scopes and the IPAM.</p>
-   *             </li>
-   *          </ul>
+   * Enables you to quickly delete an IPAM, private scopes, pools in private scopes, and any allocations in the pools in private scopes. You
+   * cannot delete the IPAM with this option if there is a pool in your public scope. If you use this option, IPAM does the following:
+   *
+   * - Deallocates any CIDRs allocated to VPC resources (such as VPCs) in pools in private scopes.
+   *
+   *   > **Note:** No VPC resources are deleted as a result of enabling this option. The CIDR associated with the resource will no longer be
+   *   allocated from an IPAM pool, but the CIDR itself will remain unchanged.
+   * - Deprovisions all IPv4 CIDRs provisioned to IPAM pools in private scopes.
+   * - Deletes all IPAM pools in private scopes.
+   * - Deletes all non-default private scopes in the IPAM.
+   * - Deletes the default public and private scopes and the IPAM.
+   *
    * @public
    */
   Cascade?: boolean | undefined;
@@ -1966,7 +2093,8 @@ export interface DeleteIpamRequest {
  */
 export interface DeleteIpamResult {
   /**
-   * <p>Information about the results of the deletion.</p>
+   * Information about the results of the deletion.
+   *
    * @public
    */
   Ipam?: Ipam | undefined;
@@ -1977,15 +2105,16 @@ export interface DeleteIpamResult {
  */
 export interface DeleteIpamExternalResourceVerificationTokenRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The token ID.</p>
+   * The token ID.
+   *
    * @public
    */
   IpamExternalResourceVerificationTokenId: string | undefined;
@@ -1996,7 +2125,8 @@ export interface DeleteIpamExternalResourceVerificationTokenRequest {
  */
 export interface DeleteIpamExternalResourceVerificationTokenResult {
   /**
-   * <p>The verification token.</p>
+   * The verification token.
+   *
    * @public
    */
   IpamExternalResourceVerificationToken?: IpamExternalResourceVerificationToken | undefined;
@@ -2007,13 +2137,16 @@ export interface DeleteIpamExternalResourceVerificationTokenResult {
  */
 export interface DeleteIpamInternetRegistryAssociationRequest {
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the IPAM internet registry association to delete.</p>
+   * The ID of the IPAM internet registry association to delete.
+   *
    * @public
    */
   IpamInternetRegistryAssociationId: string | undefined;
@@ -2024,7 +2157,8 @@ export interface DeleteIpamInternetRegistryAssociationRequest {
  */
 export interface DeleteIpamInternetRegistryAssociationResult {
   /**
-   * <p>Information about the deleted internet registry association.</p>
+   * Information about the deleted internet registry association.
+   *
    * @public
    */
   IpamInternetRegistryAssociation?: IpamInternetRegistryAssociation | undefined;
@@ -2035,15 +2169,16 @@ export interface DeleteIpamInternetRegistryAssociationResult {
  */
 export interface DeleteIpamPolicyRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the IPAM policy to delete.</p>
+   * The ID of the IPAM policy to delete.
+   *
    * @public
    */
   IpamPolicyId: string | undefined;
@@ -2054,8 +2189,14 @@ export interface DeleteIpamPolicyRequest {
  */
 export interface DeleteIpamPolicyResult {
   /**
-   * <p>Information about the deleted IPAM policy.</p>
-   *          <p>An IPAM policy is a set of rules that define how public IPv4 addresses from IPAM pools are allocated to Amazon Web Services resources. Each rule maps an Amazon Web Services service to IPAM pools that the service will use to get IP addresses. A single policy can have multiple rules and be applied to multiple Amazon Web Services Regions. If the IPAM pool run out of addresses then the services fallback to Amazon-provided IP addresses. A policy can be applied to an individual Amazon Web Services account or an entity within Amazon Web Services Organizations.</p>
+   * Information about the deleted IPAM policy.
+   *
+   * An IPAM policy is a set of rules that define how public IPv4 addresses from IPAM pools are allocated to Amazon Web Services resources.
+   * Each rule maps an Amazon Web Services service to IPAM pools that the service will use to get IP addresses. A single policy can have
+   * multiple rules and be applied to multiple Amazon Web Services Regions. If the IPAM pool run out of addresses then the services fallback
+   * to Amazon-provided IP addresses. A policy can be applied to an individual Amazon Web Services account or an entity within Amazon Web
+   * Services Organizations.
+   *
    * @public
    */
   IpamPolicy?: IpamPolicy | undefined;
@@ -2066,25 +2207,27 @@ export interface DeleteIpamPolicyResult {
  */
 export interface DeleteIpamPoolRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the pool to delete.</p>
+   * The ID of the pool to delete.
+   *
    * @public
    */
   IpamPoolId: string | undefined;
 
   /**
-   * <p>Enables you to quickly delete an IPAM pool and all resources within that pool, including
-   *          provisioned CIDRs, allocations, and other pools.</p>
-   *          <important>
-   *             <p>You can only use this option to delete pools in the private scope or pools in the public scope with a source resource. A source resource is a resource used to provision CIDRs to a resource planning pool.</p>
-   *          </important>
+   * Enables you to quickly delete an IPAM pool and all resources within that pool, including provisioned CIDRs, allocations, and other
+   * pools.
+   *
+   * > **Important:** You can only use this option to delete pools in the private scope or pools in the public scope with a source resource.
+   * > A source resource is a resource used to provision CIDRs to a resource planning pool.
+   *
    * @public
    */
   Cascade?: boolean | undefined;
@@ -2095,7 +2238,8 @@ export interface DeleteIpamPoolRequest {
  */
 export interface DeleteIpamPoolResult {
   /**
-   * <p>Information about the results of the deletion.</p>
+   * Information about the results of the deletion.
+   *
    * @public
    */
   IpamPool?: IpamPool | undefined;
@@ -2106,15 +2250,16 @@ export interface DeleteIpamPoolResult {
  */
 export interface DeleteIpamPrefixListResolverRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the IPAM prefix list resolver to delete.</p>
+   * The ID of the IPAM prefix list resolver to delete.
+   *
    * @public
    */
   IpamPrefixListResolverId: string | undefined;
@@ -2125,7 +2270,8 @@ export interface DeleteIpamPrefixListResolverRequest {
  */
 export interface DeleteIpamPrefixListResolverResult {
   /**
-   * <p>Information about the IPAM prefix list resolver that was deleted.</p>
+   * Information about the IPAM prefix list resolver that was deleted.
+   *
    * @public
    */
   IpamPrefixListResolver?: IpamPrefixListResolver | undefined;
@@ -2136,15 +2282,16 @@ export interface DeleteIpamPrefixListResolverResult {
  */
 export interface DeleteIpamPrefixListResolverTargetRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the IPAM prefix list resolver target to delete.</p>
+   * The ID of the IPAM prefix list resolver target to delete.
+   *
    * @public
    */
   IpamPrefixListResolverTargetId: string | undefined;
@@ -2155,7 +2302,8 @@ export interface DeleteIpamPrefixListResolverTargetRequest {
  */
 export interface DeleteIpamPrefixListResolverTargetResult {
   /**
-   * <p>Information about the IPAM prefix list resolver target that was deleted.</p>
+   * Information about the IPAM prefix list resolver target that was deleted.
+   *
    * @public
    */
   IpamPrefixListResolverTarget?: IpamPrefixListResolverTarget | undefined;
@@ -2166,15 +2314,16 @@ export interface DeleteIpamPrefixListResolverTargetResult {
  */
 export interface DeleteIpamResourceDiscoveryRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IPAM resource discovery ID.</p>
+   * The IPAM resource discovery ID.
+   *
    * @public
    */
   IpamResourceDiscoveryId: string | undefined;
@@ -2185,7 +2334,8 @@ export interface DeleteIpamResourceDiscoveryRequest {
  */
 export interface DeleteIpamResourceDiscoveryResult {
   /**
-   * <p>The IPAM resource discovery.</p>
+   * The IPAM resource discovery.
+   *
    * @public
    */
   IpamResourceDiscovery?: IpamResourceDiscovery | undefined;
@@ -2196,31 +2346,38 @@ export interface DeleteIpamResourceDiscoveryResult {
  */
 export interface DeleteIpamRoutingPolicyRegistrationRequest {
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the IPAM internet registry association.</p>
+   * The ID of the IPAM internet registry association.
+   *
    * @public
    */
   IpamInternetRegistryAssociationId: string | undefined;
 
   /**
-   * <p>The IP address prefix in CIDR notation identifying the routing policy registration to delete.</p>
+   * The IP address prefix in CIDR notation identifying the routing policy registration to delete.
+   *
    * @public
    */
   Cidr: string | undefined;
 
   /**
-   * <p>Forces the deletion even if it conflicts with an announced route. Default: <code>false</code>.</p>
+   * Forces the deletion even if it conflicts with an announced route. Default: `false`.
+   *
    * @public
    */
   Force?: boolean | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the operation ignores the request, but does not return an error.</p>
+   * A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous
+   * request, the operation ignores the request, but does not return an error.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -2231,7 +2388,8 @@ export interface DeleteIpamRoutingPolicyRegistrationRequest {
  */
 export interface DeleteIpamRoutingPolicyRegistrationResult {
   /**
-   * <p>Information about the routing policy registration delta created by this deletion.</p>
+   * Information about the routing policy registration delta created by this deletion.
+   *
    * @public
    */
   IpamRoutingPolicyRegistrationDelta?: IpamRoutingPolicyRegistrationDelta | undefined;
@@ -2242,15 +2400,16 @@ export interface DeleteIpamRoutingPolicyRegistrationResult {
  */
 export interface DeleteIpamScopeRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the scope to delete.</p>
+   * The ID of the scope to delete.
+   *
    * @public
    */
   IpamScopeId: string | undefined;
@@ -2261,7 +2420,8 @@ export interface DeleteIpamScopeRequest {
  */
 export interface DeleteIpamScopeResult {
   /**
-   * <p>Information about the results of the deletion.</p>
+   * Information about the results of the deletion.
+   *
    * @public
    */
   IpamScope?: IpamScope | undefined;
@@ -2272,21 +2432,23 @@ export interface DeleteIpamScopeResult {
  */
 export interface DeleteKeyPairRequest {
   /**
-   * <p>The name of the key pair.</p>
+   * The name of the key pair.
+   *
    * @public
    */
   KeyName?: string | undefined;
 
   /**
-   * <p>The ID of the key pair.</p>
+   * The ID of the key pair.
+   *
    * @public
    */
   KeyPairId?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2297,13 +2459,15 @@ export interface DeleteKeyPairRequest {
  */
 export interface DeleteKeyPairResult {
   /**
-   * <p>Is <code>true</code> if the request succeeds, and an error otherwise.</p>
+   * Is `true` if the request succeeds, and an error otherwise.
+   *
    * @public
    */
   Return?: boolean | undefined;
 
   /**
-   * <p>The ID of the key pair.</p>
+   * The ID of the key pair.
+   *
    * @public
    */
   KeyPairId?: string | undefined;
@@ -2314,26 +2478,27 @@ export interface DeleteKeyPairResult {
  */
 export interface DeleteLaunchTemplateRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the launch template.</p>
-   *          <p>You must specify either the launch template ID or the launch template name, but not
-   *             both.</p>
+   * The ID of the launch template.
+   *
+   * You must specify either the launch template ID or the launch template name, but not both.
+   *
    * @public
    */
   LaunchTemplateId?: string | undefined;
 
   /**
-   * <p>The name of the launch template.</p>
-   *          <p>You must specify either the launch template ID or the launch template name, but not
-   *             both.</p>
+   * The name of the launch template.
+   *
+   * You must specify either the launch template ID or the launch template name, but not both.
+   *
    * @public
    */
   LaunchTemplateName?: string | undefined;
@@ -2344,7 +2509,8 @@ export interface DeleteLaunchTemplateRequest {
  */
 export interface DeleteLaunchTemplateResult {
   /**
-   * <p>Information about the launch template.</p>
+   * Information about the launch template.
+   *
    * @public
    */
   LaunchTemplate?: LaunchTemplate | undefined;
@@ -2355,106 +2521,118 @@ export interface DeleteLaunchTemplateResult {
  */
 export interface DeleteLaunchTemplateVersionsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the launch template.</p>
-   *          <p>You must specify either the launch template ID or the launch template name, but not
-   *             both.</p>
+   * The ID of the launch template.
+   *
+   * You must specify either the launch template ID or the launch template name, but not both.
+   *
    * @public
    */
   LaunchTemplateId?: string | undefined;
 
   /**
-   * <p>The name of the launch template.</p>
-   *          <p>You must specify either the launch template ID or the launch template name, but not
-   *             both.</p>
+   * The name of the launch template.
+   *
+   * You must specify either the launch template ID or the launch template name, but not both.
+   *
    * @public
    */
   LaunchTemplateName?: string | undefined;
 
   /**
-   * <p>The version numbers of one or more launch template versions to delete. You can specify
-   *             up to 200 launch template version numbers.</p>
+   * The version numbers of one or more launch template versions to delete. You can specify up to 200 launch template version numbers.
+   *
    * @public
    */
   Versions: string[] | undefined;
 }
 
 /**
- * <p>Describes a launch template version that was successfully deleted.</p>
+ * Describes a launch template version that was successfully deleted.
+ *
  * @public
  */
 export interface DeleteLaunchTemplateVersionsResponseSuccessItem {
   /**
-   * <p>The ID of the launch template.</p>
+   * The ID of the launch template.
+   *
    * @public
    */
   LaunchTemplateId?: string | undefined;
 
   /**
-   * <p>The name of the launch template.</p>
+   * The name of the launch template.
+   *
    * @public
    */
   LaunchTemplateName?: string | undefined;
 
   /**
-   * <p>The version number of the launch template.</p>
+   * The version number of the launch template.
+   *
    * @public
    */
   VersionNumber?: number | undefined;
 }
 
 /**
- * <p>Describes the error that's returned when you cannot delete a launch template
- *             version.</p>
+ * Describes the error that's returned when you cannot delete a launch template version.
+ *
  * @public
  */
 export interface ResponseError {
   /**
-   * <p>The error code.</p>
+   * The error code.
+   *
    * @public
    */
   Code?: LaunchTemplateErrorCode | undefined;
 
   /**
-   * <p>The error message, if applicable.</p>
+   * The error message, if applicable.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>Describes a launch template version that could not be deleted.</p>
+ * Describes a launch template version that could not be deleted.
+ *
  * @public
  */
 export interface DeleteLaunchTemplateVersionsResponseErrorItem {
   /**
-   * <p>The ID of the launch template.</p>
+   * The ID of the launch template.
+   *
    * @public
    */
   LaunchTemplateId?: string | undefined;
 
   /**
-   * <p>The name of the launch template.</p>
+   * The name of the launch template.
+   *
    * @public
    */
   LaunchTemplateName?: string | undefined;
 
   /**
-   * <p>The version number of the launch template.</p>
+   * The version number of the launch template.
+   *
    * @public
    */
   VersionNumber?: number | undefined;
 
   /**
-   * <p>Information about the error.</p>
+   * Information about the error.
+   *
    * @public
    */
   ResponseError?: ResponseError | undefined;
@@ -2465,13 +2643,15 @@ export interface DeleteLaunchTemplateVersionsResponseErrorItem {
  */
 export interface DeleteLaunchTemplateVersionsResult {
   /**
-   * <p>Information about the launch template versions that were successfully deleted.</p>
+   * Information about the launch template versions that were successfully deleted.
+   *
    * @public
    */
   SuccessfullyDeletedLaunchTemplateVersions?: DeleteLaunchTemplateVersionsResponseSuccessItem[] | undefined;
 
   /**
-   * <p>Information about the launch template versions that could not be deleted.</p>
+   * Information about the launch template versions that could not be deleted.
+   *
    * @public
    */
   UnsuccessfullyDeletedLaunchTemplateVersions?: DeleteLaunchTemplateVersionsResponseErrorItem[] | undefined;
@@ -2482,30 +2662,31 @@ export interface DeleteLaunchTemplateVersionsResult {
  */
 export interface DeleteLocalGatewayRouteRequest {
   /**
-   * <p>The CIDR range for the route. This must match the CIDR for the route exactly.</p>
+   * The CIDR range for the route. This must match the CIDR for the route exactly.
+   *
    * @public
    */
   DestinationCidrBlock?: string | undefined;
 
   /**
-   * <p>The ID of the local gateway route table.</p>
+   * The ID of the local gateway route table.
+   *
    * @public
    */
   LocalGatewayRouteTableId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>
-   *          Use a prefix list in place of <code>DestinationCidrBlock</code>. You cannot use
-   *          <code>DestinationPrefixListId</code> and <code>DestinationCidrBlock</code> in the same request.
-   *       </p>
+   * Use a prefix list in place of `DestinationCidrBlock`. You cannot use `DestinationPrefixListId` and `DestinationCidrBlock` in the same
+   * request.
+   *
    * @public
    */
   DestinationPrefixListId?: string | undefined;
@@ -2516,7 +2697,8 @@ export interface DeleteLocalGatewayRouteRequest {
  */
 export interface DeleteLocalGatewayRouteResult {
   /**
-   * <p>Information about the route.</p>
+   * Information about the route.
+   *
    * @public
    */
   Route?: LocalGatewayRoute | undefined;
@@ -2527,17 +2709,16 @@ export interface DeleteLocalGatewayRouteResult {
  */
 export interface DeleteLocalGatewayRouteTableRequest {
   /**
-   * <p>
-   *       The ID of the local gateway route table.
-   *       </p>
+   * The ID of the local gateway route table.
+   *
    * @public
    */
   LocalGatewayRouteTableId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2548,7 +2729,8 @@ export interface DeleteLocalGatewayRouteTableRequest {
  */
 export interface DeleteLocalGatewayRouteTableResult {
   /**
-   * <p>Information about the local gateway route table.</p>
+   * Information about the local gateway route table.
+   *
    * @public
    */
   LocalGatewayRouteTable?: LocalGatewayRouteTable | undefined;
@@ -2559,17 +2741,16 @@ export interface DeleteLocalGatewayRouteTableResult {
  */
 export interface DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationRequest {
   /**
-   * <p>
-   *          The ID of the local gateway route table virtual interface group association.
-   *       </p>
+   * The ID of the local gateway route table virtual interface group association.
+   *
    * @public
    */
   LocalGatewayRouteTableVirtualInterfaceGroupAssociationId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2580,7 +2761,8 @@ export interface DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationReq
  */
 export interface DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationResult {
   /**
-   * <p>Information about the association.</p>
+   * Information about the association.
+   *
    * @public
    */
   LocalGatewayRouteTableVirtualInterfaceGroupAssociation?: LocalGatewayRouteTableVirtualInterfaceGroupAssociation | undefined;
@@ -2591,15 +2773,16 @@ export interface DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationRes
  */
 export interface DeleteLocalGatewayRouteTableVpcAssociationRequest {
   /**
-   * <p>The ID of the association.</p>
+   * The ID of the association.
+   *
    * @public
    */
   LocalGatewayRouteTableVpcAssociationId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2610,7 +2793,8 @@ export interface DeleteLocalGatewayRouteTableVpcAssociationRequest {
  */
 export interface DeleteLocalGatewayRouteTableVpcAssociationResult {
   /**
-   * <p>Information about the association.</p>
+   * Information about the association.
+   *
    * @public
    */
   LocalGatewayRouteTableVpcAssociation?: LocalGatewayRouteTableVpcAssociation | undefined;
@@ -2621,15 +2805,16 @@ export interface DeleteLocalGatewayRouteTableVpcAssociationResult {
  */
 export interface DeleteLocalGatewayVirtualInterfaceRequest {
   /**
-   * <p>The ID of the local virtual interface to delete.</p>
+   * The ID of the local virtual interface to delete.
+   *
    * @public
    */
   LocalGatewayVirtualInterfaceId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2640,7 +2825,8 @@ export interface DeleteLocalGatewayVirtualInterfaceRequest {
  */
 export interface DeleteLocalGatewayVirtualInterfaceResult {
   /**
-   * <p>Information about the deleted local gateway virtual interface.</p>
+   * Information about the deleted local gateway virtual interface.
+   *
    * @public
    */
   LocalGatewayVirtualInterface?: LocalGatewayVirtualInterface | undefined;
@@ -2651,15 +2837,16 @@ export interface DeleteLocalGatewayVirtualInterfaceResult {
  */
 export interface DeleteLocalGatewayVirtualInterfaceGroupRequest {
   /**
-   * <p>The ID of the local gateway virtual interface group to delete.</p>
+   * The ID of the local gateway virtual interface group to delete.
+   *
    * @public
    */
   LocalGatewayVirtualInterfaceGroupId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2670,7 +2857,8 @@ export interface DeleteLocalGatewayVirtualInterfaceGroupRequest {
  */
 export interface DeleteLocalGatewayVirtualInterfaceGroupResult {
   /**
-   * <p>Information about the deleted local gateway virtual interface group.</p>
+   * Information about the deleted local gateway virtual interface group.
+   *
    * @public
    */
   LocalGatewayVirtualInterfaceGroup?: LocalGatewayVirtualInterfaceGroup | undefined;
@@ -2681,15 +2869,16 @@ export interface DeleteLocalGatewayVirtualInterfaceGroupResult {
  */
 export interface DeleteManagedPrefixListRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the prefix list.</p>
+   * The ID of the prefix list.
+   *
    * @public
    */
   PrefixListId: string | undefined;
@@ -2700,7 +2889,8 @@ export interface DeleteManagedPrefixListRequest {
  */
 export interface DeleteManagedPrefixListResult {
   /**
-   * <p>Information about the prefix list.</p>
+   * Information about the prefix list.
+   *
    * @public
    */
   PrefixList?: ManagedPrefixList | undefined;
@@ -2711,15 +2901,16 @@ export interface DeleteManagedPrefixListResult {
  */
 export interface DeleteMetricCategoryRequest {
   /**
-   * <p>The ID of the metric category.</p>
+   * The ID of the metric category.
+   *
    * @public
    */
   MetricCategoryId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2730,7 +2921,8 @@ export interface DeleteMetricCategoryRequest {
  */
 export interface DeleteMetricCategoryResult {
   /**
-   * <p>The ID of the metric category that was deleted.</p>
+   * The ID of the metric category that was deleted.
+   *
    * @public
    */
   MetricCategoryId?: string | undefined;
@@ -2741,15 +2933,16 @@ export interface DeleteMetricCategoryResult {
  */
 export interface DeleteNatGatewayRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the NAT gateway.</p>
+   * The ID of the NAT gateway.
+   *
    * @public
    */
   NatGatewayId: string | undefined;
@@ -2760,7 +2953,8 @@ export interface DeleteNatGatewayRequest {
  */
 export interface DeleteNatGatewayResult {
   /**
-   * <p>The ID of the NAT gateway.</p>
+   * The ID of the NAT gateway.
+   *
    * @public
    */
   NatGatewayId?: string | undefined;
@@ -2771,15 +2965,16 @@ export interface DeleteNatGatewayResult {
  */
 export interface DeleteNetworkAclRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the network ACL.</p>
+   * The ID of the network ACL.
+   *
    * @public
    */
   NetworkAclId: string | undefined;
@@ -2790,27 +2985,30 @@ export interface DeleteNetworkAclRequest {
  */
 export interface DeleteNetworkAclEntryRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the network ACL.</p>
+   * The ID of the network ACL.
+   *
    * @public
    */
   NetworkAclId: string | undefined;
 
   /**
-   * <p>The rule number of the entry to delete.</p>
+   * The rule number of the entry to delete.
+   *
    * @public
    */
   RuleNumber: number | undefined;
 
   /**
-   * <p>Indicates whether the rule is an egress rule.</p>
+   * Indicates whether the rule is an egress rule.
+   *
    * @public
    */
   Egress: boolean | undefined;
@@ -2821,15 +3019,16 @@ export interface DeleteNetworkAclEntryRequest {
  */
 export interface DeleteNetworkingFlexCostAllocationPoliciesRequest {
   /**
-   * <p>The IDs of the flex cost allocation policies to delete. You can specify up to 50 policy IDs. This parameter is required.</p>
+   * The IDs of the flex cost allocation policies to delete. You can specify up to 50 policy IDs. This parameter is required.
+   *
    * @public
    */
   FcaPolicyIds: string[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2840,13 +3039,15 @@ export interface DeleteNetworkingFlexCostAllocationPoliciesRequest {
  */
 export interface DeleteNetworkingFlexCostAllocationPoliciesResult {
   /**
-   * <p>The IDs of the policies that were successfully deleted.</p>
+   * The IDs of the policies that were successfully deleted.
+   *
    * @public
    */
   Successful?: string[] | undefined;
 
   /**
-   * <p>Information about the policies that could not be deleted.</p>
+   * Information about the policies that could not be deleted.
+   *
    * @public
    */
   Failed?: FlexCostAllocationOperationFailure[] | undefined;
@@ -2857,15 +3058,16 @@ export interface DeleteNetworkingFlexCostAllocationPoliciesResult {
  */
 export interface DeleteNetworkInsightsAccessScopeRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the Network Access Scope.</p>
+   * The ID of the Network Access Scope.
+   *
    * @public
    */
   NetworkInsightsAccessScopeId: string | undefined;
@@ -2876,7 +3078,8 @@ export interface DeleteNetworkInsightsAccessScopeRequest {
  */
 export interface DeleteNetworkInsightsAccessScopeResult {
   /**
-   * <p>The ID of the Network Access Scope.</p>
+   * The ID of the Network Access Scope.
+   *
    * @public
    */
   NetworkInsightsAccessScopeId?: string | undefined;
@@ -2887,15 +3090,16 @@ export interface DeleteNetworkInsightsAccessScopeResult {
  */
 export interface DeleteNetworkInsightsAccessScopeAnalysisRequest {
   /**
-   * <p>The ID of the Network Access Scope analysis.</p>
+   * The ID of the Network Access Scope analysis.
+   *
    * @public
    */
   NetworkInsightsAccessScopeAnalysisId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -2906,7 +3110,8 @@ export interface DeleteNetworkInsightsAccessScopeAnalysisRequest {
  */
 export interface DeleteNetworkInsightsAccessScopeAnalysisResult {
   /**
-   * <p>The ID of the Network Access Scope analysis.</p>
+   * The ID of the Network Access Scope analysis.
+   *
    * @public
    */
   NetworkInsightsAccessScopeAnalysisId?: string | undefined;
@@ -2917,15 +3122,16 @@ export interface DeleteNetworkInsightsAccessScopeAnalysisResult {
  */
 export interface DeleteNetworkInsightsAnalysisRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the network insights analysis.</p>
+   * The ID of the network insights analysis.
+   *
    * @public
    */
   NetworkInsightsAnalysisId: string | undefined;
@@ -2936,7 +3142,8 @@ export interface DeleteNetworkInsightsAnalysisRequest {
  */
 export interface DeleteNetworkInsightsAnalysisResult {
   /**
-   * <p>The ID of the network insights analysis.</p>
+   * The ID of the network insights analysis.
+   *
    * @public
    */
   NetworkInsightsAnalysisId?: string | undefined;
@@ -2947,15 +3154,16 @@ export interface DeleteNetworkInsightsAnalysisResult {
  */
 export interface DeleteNetworkInsightsPathRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the path.</p>
+   * The ID of the path.
+   *
    * @public
    */
   NetworkInsightsPathId: string | undefined;
@@ -2966,68 +3174,73 @@ export interface DeleteNetworkInsightsPathRequest {
  */
 export interface DeleteNetworkInsightsPathResult {
   /**
-   * <p>The ID of the path.</p>
+   * The ID of the path.
+   *
    * @public
    */
   NetworkInsightsPathId?: string | undefined;
 }
 
 /**
- * <p>Contains the parameters for DeleteNetworkInterface.</p>
+ * Contains the parameters for DeleteNetworkInterface.
+ *
  * @public
  */
 export interface DeleteNetworkInterfaceRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the network interface.</p>
+   * The ID of the network interface.
+   *
    * @public
    */
   NetworkInterfaceId: string | undefined;
 }
 
 /**
- * <p>Contains the parameters for DeleteNetworkInterfacePermission.</p>
+ * Contains the parameters for DeleteNetworkInterfacePermission.
+ *
  * @public
  */
 export interface DeleteNetworkInterfacePermissionRequest {
   /**
-   * <p>The ID of the network interface permission.</p>
+   * The ID of the network interface permission.
+   *
    * @public
    */
   NetworkInterfacePermissionId: string | undefined;
 
   /**
-   * <p>Specify <code>true</code> to remove the permission even if the network interface is
-   *             attached to an instance.</p>
+   * Specify `true` to remove the permission even if the network interface is attached to an instance.
+   *
    * @public
    */
   Force?: boolean | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Contains the output for DeleteNetworkInterfacePermission.</p>
+ * Contains the output for DeleteNetworkInterfacePermission.
+ *
  * @public
  */
 export interface DeleteNetworkInterfacePermissionResult {
   /**
-   * <p>Is <code>true</code> if the request succeeds and an error otherwise.</p>
+   * Is `true` if the request succeeds and an error otherwise.
+   *
    * @public
    */
   Return?: boolean | undefined;
@@ -3038,15 +3251,16 @@ export interface DeleteNetworkInterfacePermissionResult {
  */
 export interface DeletePlacementGroupRequest {
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The name of the placement group.</p>
+   * The name of the placement group.
+   *
    * @public
    */
   GroupName: string | undefined;
@@ -3057,21 +3271,25 @@ export interface DeletePlacementGroupRequest {
  */
 export interface DeletePublicIpv4PoolRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the public IPv4 pool you want to delete.</p>
+   * The ID of the public IPv4 pool you want to delete.
+   *
    * @public
    */
   PoolId: string | undefined;
 
   /**
-   * <p>The Availability Zone (AZ) or Local Zone (LZ) network border group that the resource that the IP address is assigned to is in. Defaults to an AZ network border group. For more information on available Local Zones, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail">Local Zone availability</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * The Availability Zone (AZ) or Local Zone (LZ) network border group that the resource that the IP address is assigned to is in. Defaults
+   * to an AZ network border group. For more information on available Local Zones, see [Local Zone
+   * availability](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html#byoip-zone-avail) in the *Amazon EC2 User Guide*.
+   *
    * @public
    */
   NetworkBorderGroup?: string | undefined;
@@ -3082,7 +3300,8 @@ export interface DeletePublicIpv4PoolRequest {
  */
 export interface DeletePublicIpv4PoolResult {
   /**
-   * <p>Information about the result of deleting the public IPv4 pool.</p>
+   * Information about the result of deleting the public IPv4 pool.
+   *
    * @public
    */
   ReturnValue?: boolean | undefined;
@@ -3093,65 +3312,72 @@ export interface DeletePublicIpv4PoolResult {
  */
 export interface DeleteQueuedReservedInstancesRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making
-   *       the request, and provides an error response. If you have the required permissions, the error
-   *       response is <code>DryRunOperation</code>. Otherwise, it is
-   *       <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IDs of the Reserved Instances.</p>
+   * The IDs of the Reserved Instances.
+   *
    * @public
    */
   ReservedInstancesIds: string[] | undefined;
 }
 
 /**
- * <p>Describes the error for a Reserved Instance whose queued purchase could not be
- *       deleted.</p>
+ * Describes the error for a Reserved Instance whose queued purchase could not be deleted.
+ *
  * @public
  */
 export interface DeleteQueuedReservedInstancesError {
   /**
-   * <p>The error code.</p>
+   * The error code.
+   *
    * @public
    */
   Code?: DeleteQueuedReservedInstancesErrorCode | undefined;
 
   /**
-   * <p>The error message.</p>
+   * The error message.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>Describes a Reserved Instance whose queued purchase was not deleted.</p>
+ * Describes a Reserved Instance whose queued purchase was not deleted.
+ *
  * @public
  */
 export interface FailedQueuedPurchaseDeletion {
   /**
-   * <p>The error.</p>
+   * The error.
+   *
    * @public
    */
   Error?: DeleteQueuedReservedInstancesError | undefined;
 
   /**
-   * <p>The ID of the Reserved Instance.</p>
+   * The ID of the Reserved Instance.
+   *
    * @public
    */
   ReservedInstancesId?: string | undefined;
 }
 
 /**
- * <p>Describes a Reserved Instance whose queued purchase was successfully deleted.</p>
+ * Describes a Reserved Instance whose queued purchase was successfully deleted.
+ *
  * @public
  */
 export interface SuccessfulQueuedPurchaseDeletion {
   /**
-   * <p>The ID of the Reserved Instance.</p>
+   * The ID of the Reserved Instance.
+   *
    * @public
    */
   ReservedInstancesId?: string | undefined;
@@ -3162,13 +3388,15 @@ export interface SuccessfulQueuedPurchaseDeletion {
  */
 export interface DeleteQueuedReservedInstancesResult {
   /**
-   * <p>Information about the queued purchases that were successfully deleted.</p>
+   * Information about the queued purchases that were successfully deleted.
+   *
    * @public
    */
   SuccessfulQueuedPurchaseDeletions?: SuccessfulQueuedPurchaseDeletion[] | undefined;
 
   /**
-   * <p>Information about the queued purchases that could not be deleted.</p>
+   * Information about the queued purchases that could not be deleted.
+   *
    * @public
    */
   FailedQueuedPurchaseDeletions?: FailedQueuedPurchaseDeletion[] | undefined;
@@ -3179,33 +3407,37 @@ export interface DeleteQueuedReservedInstancesResult {
  */
 export interface DeleteRouteRequest {
   /**
-   * <p>The ID of the prefix list for the route.</p>
+   * The ID of the prefix list for the route.
+   *
    * @public
    */
   DestinationPrefixListId?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the route table.</p>
+   * The ID of the route table.
+   *
    * @public
    */
   RouteTableId: string | undefined;
 
   /**
-   * <p>The IPv4 CIDR range for the route. The value you specify must match the CIDR for the route exactly.</p>
+   * The IPv4 CIDR range for the route. The value you specify must match the CIDR for the route exactly.
+   *
    * @public
    */
   DestinationCidrBlock?: string | undefined;
 
   /**
-   * <p>The IPv6 CIDR range for the route. The value you specify must match the CIDR for the route exactly.</p>
+   * The IPv6 CIDR range for the route. The value you specify must match the CIDR for the route exactly.
+   *
    * @public
    */
   DestinationIpv6CidrBlock?: string | undefined;
@@ -3216,15 +3448,16 @@ export interface DeleteRouteRequest {
  */
 export interface DeleteRouteServerRequest {
   /**
-   * <p>The ID of the route server to delete.</p>
+   * The ID of the route server to delete.
+   *
    * @public
    */
   RouteServerId: string | undefined;
 
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3235,7 +3468,8 @@ export interface DeleteRouteServerRequest {
  */
 export interface DeleteRouteServerResult {
   /**
-   * <p>Information about the deleted route server.</p>
+   * Information about the deleted route server.
+   *
    * @public
    */
   RouteServer?: RouteServer | undefined;
@@ -3246,15 +3480,16 @@ export interface DeleteRouteServerResult {
  */
 export interface DeleteRouteServerEndpointRequest {
   /**
-   * <p>The ID of the route server endpoint to delete.</p>
+   * The ID of the route server endpoint to delete.
+   *
    * @public
    */
   RouteServerEndpointId: string | undefined;
 
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3265,7 +3500,8 @@ export interface DeleteRouteServerEndpointRequest {
  */
 export interface DeleteRouteServerEndpointResult {
   /**
-   * <p>Information about the deleted route server endpoint.</p>
+   * Information about the deleted route server endpoint.
+   *
    * @public
    */
   RouteServerEndpoint?: RouteServerEndpoint | undefined;
@@ -3276,15 +3512,16 @@ export interface DeleteRouteServerEndpointResult {
  */
 export interface DeleteRouteServerPeerRequest {
   /**
-   * <p>The ID of the route server peer to delete.</p>
+   * The ID of the route server peer to delete.
+   *
    * @public
    */
   RouteServerPeerId: string | undefined;
 
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3295,7 +3532,8 @@ export interface DeleteRouteServerPeerRequest {
  */
 export interface DeleteRouteServerPeerResult {
   /**
-   * <p>Information about the deleted route server peer.</p>
+   * Information about the deleted route server peer.
+   *
    * @public
    */
   RouteServerPeer?: RouteServerPeer | undefined;
@@ -3306,15 +3544,16 @@ export interface DeleteRouteServerPeerResult {
  */
 export interface DeleteRouteTableRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the route table.</p>
+   * The ID of the route table.
+   *
    * @public
    */
   RouteTableId: string | undefined;
@@ -3325,19 +3564,24 @@ export interface DeleteRouteTableRequest {
  */
 export interface DeleteSecondaryNetworkRequest {
   /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensure
+   * Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the secondary network.</p>
+   * The ID of the secondary network.
+   *
    * @public
    */
   SecondaryNetworkId: string | undefined;
@@ -3348,13 +3592,16 @@ export interface DeleteSecondaryNetworkRequest {
  */
 export interface DeleteSecondaryNetworkResult {
   /**
-   * <p>Information about the secondary network.</p>
+   * Information about the secondary network.
+   *
    * @public
    */
   SecondaryNetwork?: SecondaryNetwork | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the
+   * request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -3365,19 +3612,24 @@ export interface DeleteSecondaryNetworkResult {
  */
 export interface DeleteSecondaryNetworkAclRequest {
   /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensure
+   * Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the secondary network ACL.</p>
+   * The ID of the secondary network ACL.
+   *
    * @public
    */
   SecondaryNetworkAclId: string | undefined;
@@ -3388,13 +3640,16 @@ export interface DeleteSecondaryNetworkAclRequest {
  */
 export interface DeleteSecondaryNetworkAclResult {
   /**
-   * <p>Information about the secondary network ACL.</p>
+   * Information about the secondary network ACL.
+   *
    * @public
    */
   SecondaryNetworkAcl?: SecondaryNetworkAcl | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the
+   * request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -3405,19 +3660,24 @@ export interface DeleteSecondaryNetworkAclResult {
  */
 export interface DeleteSecondaryNetworkAclAssociationRequest {
   /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensure
+   * Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the secondary network ACL association.</p>
+   * The ID of the secondary network ACL association.
+   *
    * @public
    */
   SecondaryNetworkAclAssociationId: string | undefined;
@@ -3428,32 +3688,39 @@ export interface DeleteSecondaryNetworkAclAssociationRequest {
  */
 export interface DeleteSecondaryNetworkAclAssociationResult {
   /**
-   * <p>Information about the secondary network ACL association.</p>
+   * Information about the secondary network ACL association.
+   *
    * @public
    */
   SecondaryNetworkAclAssociation?: SecondaryNetworkAclAssociation | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the
+   * request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Describes the direction and rule number that identify an entry in a secondary network ACL.</p>
+ * Describes the direction and rule number that identify an entry in a secondary network ACL.
+ *
  * @public
  */
 export interface SecondaryNetworkAclEntryKeyRequest {
   /**
-   * <p>The direction of traffic that the entry applies to.</p>
+   * The direction of traffic that the entry applies to.
+   *
    * @public
    */
   Direction?: SecondaryNetworkAclEntryDirection | undefined;
 
   /**
-   * <p>The rule number of the entry.</p>
-   *          <p>Constraints: Positive integer from 1 to 32766.</p>
+   * The rule number of the entry.
+   *
+   * Constraints: Positive integer from 1 to 32766.
+   *
    * @public
    */
   RuleNumber?: number | undefined;
@@ -3464,19 +3731,23 @@ export interface SecondaryNetworkAclEntryKeyRequest {
  */
 export interface DeleteSecondaryNetworkAclEntriesRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The entries to delete. Each entry must exist in the secondary network ACL.</p>
+   * The entries to delete. Each entry must exist in the secondary network ACL.
+   *
    * @public
    */
   Entries?: SecondaryNetworkAclEntryKeyRequest[] | undefined;
 
   /**
-   * <p>The ID of the secondary network ACL.</p>
+   * The ID of the secondary network ACL.
+   *
    * @public
    */
   SecondaryNetworkAclId: string | undefined;
@@ -3487,7 +3758,8 @@ export interface DeleteSecondaryNetworkAclEntriesRequest {
  */
 export interface DeleteSecondaryNetworkAclEntriesResult {
   /**
-   * <p>Information about the entries that were deleted.</p>
+   * Information about the entries that were deleted.
+   *
    * @public
    */
   SecondaryNetworkAclEntries?: SecondaryNetworkAclEntry[] | undefined;
@@ -3498,19 +3770,24 @@ export interface DeleteSecondaryNetworkAclEntriesResult {
  */
 export interface DeleteSecondarySubnetRequest {
   /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensure
+   * Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the secondary subnet to delete.</p>
+   * The ID of the secondary subnet to delete.
+   *
    * @public
    */
   SecondarySubnetId: string | undefined;
@@ -3521,13 +3798,16 @@ export interface DeleteSecondarySubnetRequest {
  */
 export interface DeleteSecondarySubnetResult {
   /**
-   * <p>Information about the secondary subnet being deleted.</p>
+   * Information about the secondary subnet being deleted.
+   *
    * @public
    */
   SecondarySubnet?: SecondarySubnet | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the
+   * request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -3538,23 +3818,24 @@ export interface DeleteSecondarySubnetResult {
  */
 export interface DeleteSecurityGroupRequest {
   /**
-   * <p>The ID of the security group.</p>
+   * The ID of the security group.
+   *
    * @public
    */
   GroupId?: string | undefined;
 
   /**
-   * <p>[Default VPC] The name of the security group. You can specify either the
-   *             security group name or the security group ID. For security groups in a nondefault VPC,
-   *             you must specify the security group ID.</p>
+   * [Default VPC] The name of the security group. You can specify either the security group name or the security group ID. For security
+   * groups in a nondefault VPC, you must specify the security group ID.
+   *
    * @public
    */
   GroupName?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3565,13 +3846,15 @@ export interface DeleteSecurityGroupRequest {
  */
 export interface DeleteSecurityGroupResult {
   /**
-   * <p>Returns <code>true</code> if the request succeeds; otherwise, returns an error.</p>
+   * Returns `true` if the request succeeds; otherwise, returns an error.
+   *
    * @public
    */
   Return?: boolean | undefined;
 
   /**
-   * <p>The ID of the deleted security group.</p>
+   * The ID of the deleted security group.
+   *
    * @public
    */
   GroupId?: string | undefined;
@@ -3582,30 +3865,31 @@ export interface DeleteSecurityGroupResult {
  */
 export interface DeleteSnapshotRequest {
   /**
-   * <p>The ID of the EBS snapshot.</p>
+   * The ID of the EBS snapshot.
+   *
    * @public
    */
   SnapshotId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Contains the parameters for DeleteSpotDatafeedSubscription.</p>
+ * Contains the parameters for DeleteSpotDatafeedSubscription.
+ *
  * @public
  */
 export interface DeleteSpotDatafeedSubscriptionRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *             <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3616,15 +3900,16 @@ export interface DeleteSpotDatafeedSubscriptionRequest {
  */
 export interface DeleteSubnetRequest {
   /**
-   * <p>The ID of the subnet.</p>
+   * The ID of the subnet.
+   *
    * @public
    */
   SubnetId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3635,15 +3920,16 @@ export interface DeleteSubnetRequest {
  */
 export interface DeleteSubnetCidrReservationRequest {
   /**
-   * <p>The ID of the subnet CIDR reservation.</p>
+   * The ID of the subnet CIDR reservation.
+   *
    * @public
    */
   SubnetCidrReservationId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3654,7 +3940,8 @@ export interface DeleteSubnetCidrReservationRequest {
  */
 export interface DeleteSubnetCidrReservationResult {
   /**
-   * <p>Information about the deleted subnet CIDR reservation.</p>
+   * Information about the deleted subnet CIDR reservation.
+   *
    * @public
    */
   DeletedSubnetCidrReservation?: SubnetCidrReservation | undefined;
@@ -3665,29 +3952,32 @@ export interface DeleteSubnetCidrReservationResult {
  */
 export interface DeleteTagsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IDs of the resources, separated by spaces.</p>
-   *          <p>Constraints: Up to 1000 resource IDs. We recommend breaking up this request into smaller batches.</p>
+   * The IDs of the resources, separated by spaces.
+   *
+   * Constraints: Up to 1000 resource IDs. We recommend breaking up this request into smaller batches.
+   *
    * @public
    */
   Resources: string[] | undefined;
 
   /**
-   * <p>The tags to delete. Specify a tag key and an optional tag value to delete
-   *             specific tags. If you specify a tag key without a tag value, we delete any tag with this
-   *             key regardless of its value. If you specify a tag key with an empty string as the tag
-   *             value, we delete the tag only if its value is an empty string.</p>
-   *          <p>If you omit this parameter, we delete all user-defined tags for the specified
-   *             resources. We do not delete Amazon Web Services-generated tags (tags that have the <code>aws:</code>
-   *             prefix).</p>
-   *          <p>Constraints: Up to 1000 tags.</p>
+   * The tags to delete. Specify a tag key and an optional tag value to delete specific tags. If you specify a tag key without a tag value,
+   * we delete any tag with this key regardless of its value. If you specify a tag key with an empty string as the tag value, we delete the
+   * tag only if its value is an empty string.
+   *
+   * If you omit this parameter, we delete all user-defined tags for the specified resources. We do not delete Amazon Web Services-generated
+   * tags (tags that have the `aws:` prefix).
+   *
+   * Constraints: Up to 1000 tags.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -3698,15 +3988,16 @@ export interface DeleteTagsRequest {
  */
 export interface DeleteTrafficMirrorFilterRequest {
   /**
-   * <p>The ID of the Traffic Mirror filter.</p>
+   * The ID of the Traffic Mirror filter.
+   *
    * @public
    */
   TrafficMirrorFilterId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3717,7 +4008,8 @@ export interface DeleteTrafficMirrorFilterRequest {
  */
 export interface DeleteTrafficMirrorFilterResult {
   /**
-   * <p>The ID of the Traffic Mirror filter.</p>
+   * The ID of the Traffic Mirror filter.
+   *
    * @public
    */
   TrafficMirrorFilterId?: string | undefined;
@@ -3728,15 +4020,16 @@ export interface DeleteTrafficMirrorFilterResult {
  */
 export interface DeleteTrafficMirrorFilterRuleRequest {
   /**
-   * <p>The ID of the Traffic Mirror rule.</p>
+   * The ID of the Traffic Mirror rule.
+   *
    * @public
    */
   TrafficMirrorFilterRuleId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3747,7 +4040,8 @@ export interface DeleteTrafficMirrorFilterRuleRequest {
  */
 export interface DeleteTrafficMirrorFilterRuleResult {
   /**
-   * <p>The ID of the deleted Traffic Mirror rule.</p>
+   * The ID of the deleted Traffic Mirror rule.
+   *
    * @public
    */
   TrafficMirrorFilterRuleId?: string | undefined;
@@ -3758,15 +4052,16 @@ export interface DeleteTrafficMirrorFilterRuleResult {
  */
 export interface DeleteTrafficMirrorSessionRequest {
   /**
-   * <p>The ID of the Traffic Mirror session.</p>
+   * The ID of the Traffic Mirror session.
+   *
    * @public
    */
   TrafficMirrorSessionId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3777,7 +4072,8 @@ export interface DeleteTrafficMirrorSessionRequest {
  */
 export interface DeleteTrafficMirrorSessionResult {
   /**
-   * <p>The ID of the deleted Traffic Mirror session.</p>
+   * The ID of the deleted Traffic Mirror session.
+   *
    * @public
    */
   TrafficMirrorSessionId?: string | undefined;
@@ -3788,15 +4084,16 @@ export interface DeleteTrafficMirrorSessionResult {
  */
 export interface DeleteTrafficMirrorTargetRequest {
   /**
-   * <p>The ID of the Traffic Mirror target.</p>
+   * The ID of the Traffic Mirror target.
+   *
    * @public
    */
   TrafficMirrorTargetId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3807,7 +4104,8 @@ export interface DeleteTrafficMirrorTargetRequest {
  */
 export interface DeleteTrafficMirrorTargetResult {
   /**
-   * <p>The ID of the deleted Traffic Mirror target.</p>
+   * The ID of the deleted Traffic Mirror target.
+   *
    * @public
    */
   TrafficMirrorTargetId?: string | undefined;
@@ -3818,15 +4116,16 @@ export interface DeleteTrafficMirrorTargetResult {
  */
 export interface DeleteTransitGatewayRequest {
   /**
-   * <p>The ID of the transit gateway.</p>
+   * The ID of the transit gateway.
+   *
    * @public
    */
   TransitGatewayId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3837,7 +4136,8 @@ export interface DeleteTransitGatewayRequest {
  */
 export interface DeleteTransitGatewayResult {
   /**
-   * <p>Information about the deleted transit gateway.</p>
+   * Information about the deleted transit gateway.
+   *
    * @public
    */
   TransitGateway?: TransitGateway | undefined;
@@ -3848,13 +4148,16 @@ export interface DeleteTransitGatewayResult {
  */
 export interface DeleteTransitGatewayClientVpnAttachmentRequest {
   /**
-   * <p>The ID of the Transit Gateway attachment.</p>
+   * The ID of the Transit Gateway attachment.
+   *
    * @public
    */
   TransitGatewayAttachmentId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3865,7 +4168,8 @@ export interface DeleteTransitGatewayClientVpnAttachmentRequest {
  */
 export interface DeleteTransitGatewayClientVpnAttachmentResult {
   /**
-   * <p>Information about the Transit Gateway Client VPN attachment.</p>
+   * Information about the Transit Gateway Client VPN attachment.
+   *
    * @public
    */
   TransitGatewayClientVpnAttachment?: TransitGatewayClientVpnAttachment | undefined;
@@ -3876,15 +4180,16 @@ export interface DeleteTransitGatewayClientVpnAttachmentResult {
  */
 export interface DeleteTransitGatewayConnectRequest {
   /**
-   * <p>The ID of the Connect attachment.</p>
+   * The ID of the Connect attachment.
+   *
    * @public
    */
   TransitGatewayAttachmentId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3895,7 +4200,8 @@ export interface DeleteTransitGatewayConnectRequest {
  */
 export interface DeleteTransitGatewayConnectResult {
   /**
-   * <p>Information about the deleted Connect attachment.</p>
+   * Information about the deleted Connect attachment.
+   *
    * @public
    */
   TransitGatewayConnect?: TransitGatewayConnect | undefined;
@@ -3906,15 +4212,16 @@ export interface DeleteTransitGatewayConnectResult {
  */
 export interface DeleteTransitGatewayConnectPeerRequest {
   /**
-   * <p>The ID of the Connect peer.</p>
+   * The ID of the Connect peer.
+   *
    * @public
    */
   TransitGatewayConnectPeerId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3925,7 +4232,8 @@ export interface DeleteTransitGatewayConnectPeerRequest {
  */
 export interface DeleteTransitGatewayConnectPeerResult {
   /**
-   * <p>Information about the deleted Connect peer.</p>
+   * Information about the deleted Connect peer.
+   *
    * @public
    */
   TransitGatewayConnectPeer?: TransitGatewayConnectPeer | undefined;
@@ -3936,15 +4244,16 @@ export interface DeleteTransitGatewayConnectPeerResult {
  */
 export interface DeleteTransitGatewayMeteringPolicyRequest {
   /**
-   * <p>The ID of the transit gateway metering policy to delete.</p>
+   * The ID of the transit gateway metering policy to delete.
+   *
    * @public
    */
   TransitGatewayMeteringPolicyId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3955,7 +4264,8 @@ export interface DeleteTransitGatewayMeteringPolicyRequest {
  */
 export interface DeleteTransitGatewayMeteringPolicyResult {
   /**
-   * <p>Information about the deleted transit gateway metering policy.</p>
+   * Information about the deleted transit gateway metering policy.
+   *
    * @public
    */
   TransitGatewayMeteringPolicy?: TransitGatewayMeteringPolicy | undefined;
@@ -3966,21 +4276,23 @@ export interface DeleteTransitGatewayMeteringPolicyResult {
  */
 export interface DeleteTransitGatewayMeteringPolicyEntryRequest {
   /**
-   * <p>The ID of the transit gateway metering policy containing the entry to delete.</p>
+   * The ID of the transit gateway metering policy containing the entry to delete.
+   *
    * @public
    */
   TransitGatewayMeteringPolicyId: string | undefined;
 
   /**
-   * <p>The rule number of the metering policy entry to delete.</p>
+   * The rule number of the metering policy entry to delete.
+   *
    * @public
    */
   PolicyRuleNumber: number | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -3991,7 +4303,8 @@ export interface DeleteTransitGatewayMeteringPolicyEntryRequest {
  */
 export interface DeleteTransitGatewayMeteringPolicyEntryResult {
   /**
-   * <p>Information about the deleted transit gateway metering policy entry.</p>
+   * Information about the deleted transit gateway metering policy entry.
+   *
    * @public
    */
   TransitGatewayMeteringPolicyEntry?: TransitGatewayMeteringPolicyEntry | undefined;
@@ -4002,15 +4315,16 @@ export interface DeleteTransitGatewayMeteringPolicyEntryResult {
  */
 export interface DeleteTransitGatewayMulticastDomainRequest {
   /**
-   * <p>The ID of the transit gateway multicast domain.</p>
+   * The ID of the transit gateway multicast domain.
+   *
    * @public
    */
   TransitGatewayMulticastDomainId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4021,7 +4335,8 @@ export interface DeleteTransitGatewayMulticastDomainRequest {
  */
 export interface DeleteTransitGatewayMulticastDomainResult {
   /**
-   * <p>Information about the deleted transit gateway multicast domain.</p>
+   * Information about the deleted transit gateway multicast domain.
+   *
    * @public
    */
   TransitGatewayMulticastDomain?: TransitGatewayMulticastDomain | undefined;
@@ -4032,15 +4347,16 @@ export interface DeleteTransitGatewayMulticastDomainResult {
  */
 export interface DeleteTransitGatewayNetworkFunctionAttachmentRequest {
   /**
-   * <p>The ID of the network function attachment.</p>
+   * The ID of the network function attachment.
+   *
    * @public
    */
   TransitGatewayAttachmentId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4051,7 +4367,8 @@ export interface DeleteTransitGatewayNetworkFunctionAttachmentRequest {
  */
 export interface DeleteTransitGatewayNetworkFunctionAttachmentResult {
   /**
-   * <p>Information about the deleted network function attachment.</p>
+   * Information about the deleted network function attachment.
+   *
    * @public
    */
   TransitGatewayNetworkFunctionAttachment?: TransitGatewayNetworkFunctionAttachment | undefined;
@@ -4062,15 +4379,16 @@ export interface DeleteTransitGatewayNetworkFunctionAttachmentResult {
  */
 export interface DeleteTransitGatewayPeeringAttachmentRequest {
   /**
-   * <p>The ID of the transit gateway peering attachment.</p>
+   * The ID of the transit gateway peering attachment.
+   *
    * @public
    */
   TransitGatewayAttachmentId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4081,7 +4399,8 @@ export interface DeleteTransitGatewayPeeringAttachmentRequest {
  */
 export interface DeleteTransitGatewayPeeringAttachmentResult {
   /**
-   * <p>The transit gateway peering attachment.</p>
+   * The transit gateway peering attachment.
+   *
    * @public
    */
   TransitGatewayPeeringAttachment?: TransitGatewayPeeringAttachment | undefined;
@@ -4092,15 +4411,16 @@ export interface DeleteTransitGatewayPeeringAttachmentResult {
  */
 export interface DeleteTransitGatewayPolicyTableRequest {
   /**
-   * <p>The transit gateway policy table to delete.</p>
+   * The transit gateway policy table to delete.
+   *
    * @public
    */
   TransitGatewayPolicyTableId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4111,7 +4431,8 @@ export interface DeleteTransitGatewayPolicyTableRequest {
  */
 export interface DeleteTransitGatewayPolicyTableResult {
   /**
-   * <p>Provides details about the deleted transit gateway policy table.</p>
+   * Provides details about the deleted transit gateway policy table.
+   *
    * @public
    */
   TransitGatewayPolicyTable?: TransitGatewayPolicyTable | undefined;
@@ -4122,21 +4443,23 @@ export interface DeleteTransitGatewayPolicyTableResult {
  */
 export interface DeleteTransitGatewayPolicyTableEntryRequest {
   /**
-   * <p>The ID of the transit gateway policy table.</p>
+   * The ID of the transit gateway policy table.
+   *
    * @public
    */
   TransitGatewayPolicyTableId: string | undefined;
 
   /**
-   * <p>The rule number of the policy table entry to delete.</p>
+   * The rule number of the policy table entry to delete.
+   *
    * @public
    */
   PolicyRuleNumber: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4147,7 +4470,8 @@ export interface DeleteTransitGatewayPolicyTableEntryRequest {
  */
 export interface DeleteTransitGatewayPolicyTableEntryResult {
   /**
-   * <p>Describes a transit gateway policy table entry</p>
+   * Describes a transit gateway policy table entry
+   *
    * @public
    */
   TransitGatewayPolicyTableEntry?: TransitGatewayPolicyTableEntry | undefined;
@@ -4158,21 +4482,23 @@ export interface DeleteTransitGatewayPolicyTableEntryResult {
  */
 export interface DeleteTransitGatewayPrefixListReferenceRequest {
   /**
-   * <p>The ID of the route table.</p>
+   * The ID of the route table.
+   *
    * @public
    */
   TransitGatewayRouteTableId: string | undefined;
 
   /**
-   * <p>The ID of the prefix list.</p>
+   * The ID of the prefix list.
+   *
    * @public
    */
   PrefixListId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4183,7 +4509,8 @@ export interface DeleteTransitGatewayPrefixListReferenceRequest {
  */
 export interface DeleteTransitGatewayPrefixListReferenceResult {
   /**
-   * <p>Information about the deleted prefix list reference.</p>
+   * Information about the deleted prefix list reference.
+   *
    * @public
    */
   TransitGatewayPrefixListReference?: TransitGatewayPrefixListReference | undefined;
@@ -4194,21 +4521,23 @@ export interface DeleteTransitGatewayPrefixListReferenceResult {
  */
 export interface DeleteTransitGatewayRouteRequest {
   /**
-   * <p>The ID of the transit gateway route table.</p>
+   * The ID of the transit gateway route table.
+   *
    * @public
    */
   TransitGatewayRouteTableId: string | undefined;
 
   /**
-   * <p>The CIDR range for the route. This must match the CIDR for the route exactly.</p>
+   * The CIDR range for the route. This must match the CIDR for the route exactly.
+   *
    * @public
    */
   DestinationCidrBlock: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4219,7 +4548,8 @@ export interface DeleteTransitGatewayRouteRequest {
  */
 export interface DeleteTransitGatewayRouteResult {
   /**
-   * <p>Information about the route.</p>
+   * Information about the route.
+   *
    * @public
    */
   Route?: TransitGatewayRoute | undefined;
@@ -4230,15 +4560,16 @@ export interface DeleteTransitGatewayRouteResult {
  */
 export interface DeleteTransitGatewayRouteTableRequest {
   /**
-   * <p>The ID of the transit gateway route table.</p>
+   * The ID of the transit gateway route table.
+   *
    * @public
    */
   TransitGatewayRouteTableId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4249,7 +4580,8 @@ export interface DeleteTransitGatewayRouteTableRequest {
  */
 export interface DeleteTransitGatewayRouteTableResult {
   /**
-   * <p>Information about the deleted transit gateway route table.</p>
+   * Information about the deleted transit gateway route table.
+   *
    * @public
    */
   TransitGatewayRouteTable?: TransitGatewayRouteTable | undefined;
@@ -4260,15 +4592,16 @@ export interface DeleteTransitGatewayRouteTableResult {
  */
 export interface DeleteTransitGatewayRouteTableAnnouncementRequest {
   /**
-   * <p>The transit gateway route table ID that's being deleted. </p>
+   * The transit gateway route table ID that's being deleted.
+   *
    * @public
    */
   TransitGatewayRouteTableAnnouncementId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4279,7 +4612,8 @@ export interface DeleteTransitGatewayRouteTableAnnouncementRequest {
  */
 export interface DeleteTransitGatewayRouteTableAnnouncementResult {
   /**
-   * <p>Provides details about a deleted transit gateway route table.</p>
+   * Provides details about a deleted transit gateway route table.
+   *
    * @public
    */
   TransitGatewayRouteTableAnnouncement?: TransitGatewayRouteTableAnnouncement | undefined;
@@ -4290,15 +4624,16 @@ export interface DeleteTransitGatewayRouteTableAnnouncementResult {
  */
 export interface DeleteTransitGatewayVpcAttachmentRequest {
   /**
-   * <p>The ID of the attachment.</p>
+   * The ID of the attachment.
+   *
    * @public
    */
   TransitGatewayAttachmentId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4309,7 +4644,8 @@ export interface DeleteTransitGatewayVpcAttachmentRequest {
  */
 export interface DeleteTransitGatewayVpcAttachmentResult {
   /**
-   * <p>Information about the deleted VPC attachment.</p>
+   * Information about the deleted VPC attachment.
+   *
    * @public
    */
   TransitGatewayVpcAttachment?: TransitGatewayVpcAttachment | undefined;
@@ -4320,22 +4656,24 @@ export interface DeleteTransitGatewayVpcAttachmentResult {
  */
 export interface DeleteVerifiedAccessEndpointRequest {
   /**
-   * <p>The ID of the Verified Access endpoint.</p>
+   * The ID of the Verified Access endpoint.
+   *
    * @public
    */
   VerifiedAccessEndpointId: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive token that you provide to ensure idempotency of your
-   *             modification request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
+   * A unique, case-sensitive token that you provide to ensure idempotency of your modification request. For more information, see [Ensuring
+   * idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4346,7 +4684,8 @@ export interface DeleteVerifiedAccessEndpointRequest {
  */
 export interface DeleteVerifiedAccessEndpointResult {
   /**
-   * <p>Details about the Verified Access endpoint.</p>
+   * Details about the Verified Access endpoint.
+   *
    * @public
    */
   VerifiedAccessEndpoint?: VerifiedAccessEndpoint | undefined;
@@ -4357,22 +4696,24 @@ export interface DeleteVerifiedAccessEndpointResult {
  */
 export interface DeleteVerifiedAccessGroupRequest {
   /**
-   * <p>The ID of the Verified Access group.</p>
+   * The ID of the Verified Access group.
+   *
    * @public
    */
   VerifiedAccessGroupId: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive token that you provide to ensure idempotency of your
-   *             modification request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
+   * A unique, case-sensitive token that you provide to ensure idempotency of your modification request. For more information, see [Ensuring
+   * idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4383,7 +4724,8 @@ export interface DeleteVerifiedAccessGroupRequest {
  */
 export interface DeleteVerifiedAccessGroupResult {
   /**
-   * <p>Details about the Verified Access group.</p>
+   * Details about the Verified Access group.
+   *
    * @public
    */
   VerifiedAccessGroup?: VerifiedAccessGroup | undefined;
@@ -4394,22 +4736,24 @@ export interface DeleteVerifiedAccessGroupResult {
  */
 export interface DeleteVerifiedAccessInstanceRequest {
   /**
-   * <p>The ID of the Verified Access instance.</p>
+   * The ID of the Verified Access instance.
+   *
    * @public
    */
   VerifiedAccessInstanceId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>A unique, case-sensitive token that you provide to ensure idempotency of your
-   *             modification request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
+   * A unique, case-sensitive token that you provide to ensure idempotency of your modification request. For more information, see [Ensuring
+   * idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -4420,7 +4764,8 @@ export interface DeleteVerifiedAccessInstanceRequest {
  */
 export interface DeleteVerifiedAccessInstanceResult {
   /**
-   * <p>Details about the Verified Access instance.</p>
+   * Details about the Verified Access instance.
+   *
    * @public
    */
   VerifiedAccessInstance?: VerifiedAccessInstance | undefined;
@@ -4431,22 +4776,24 @@ export interface DeleteVerifiedAccessInstanceResult {
  */
 export interface DeleteVerifiedAccessTrustProviderRequest {
   /**
-   * <p>The ID of the Verified Access trust provider.</p>
+   * The ID of the Verified Access trust provider.
+   *
    * @public
    */
   VerifiedAccessTrustProviderId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>A unique, case-sensitive token that you provide to ensure idempotency of your
-   *             modification request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
+   * A unique, case-sensitive token that you provide to ensure idempotency of your modification request. For more information, see [Ensuring
+   * idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -4457,7 +4804,8 @@ export interface DeleteVerifiedAccessTrustProviderRequest {
  */
 export interface DeleteVerifiedAccessTrustProviderResult {
   /**
-   * <p>Details about the Verified Access trust provider.</p>
+   * Details about the Verified Access trust provider.
+   *
    * @public
    */
   VerifiedAccessTrustProvider?: VerifiedAccessTrustProvider | undefined;
@@ -4468,19 +4816,24 @@ export interface DeleteVerifiedAccessTrustProviderResult {
  */
 export interface DeleteVirtualEdgeNetworkGatewayRequest {
   /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensure
+   * Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ID of the virtual edge network gateway.</p>
+   * The ID of the virtual edge network gateway.
+   *
    * @public
    */
   VirtualEdgeNetworkGatewayId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4491,13 +4844,16 @@ export interface DeleteVirtualEdgeNetworkGatewayRequest {
  */
 export interface DeleteVirtualEdgeNetworkGatewayResult {
   /**
-   * <p>Information about the virtual edge network gateway.</p>
+   * Information about the virtual edge network gateway.
+   *
    * @public
    */
   VirtualEdgeNetworkGateway?: VirtualEdgeNetworkGateway | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the
+   * request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -4508,25 +4864,30 @@ export interface DeleteVirtualEdgeNetworkGatewayResult {
  */
 export interface DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest {
   /**
-   * <p>The ID of the virtual edge network gateway.</p>
+   * The ID of the virtual edge network gateway.
+   *
    * @public
    */
   VirtualEdgeNetworkGatewayId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IPv4 CIDR block of the allowed advertisement. You must specify either <code>Ipv4CidrBlock</code> or <code>Ipv6CidrBlock</code>, but not both.</p>
+   * The IPv4 CIDR block of the allowed advertisement. You must specify either `Ipv4CidrBlock` or `Ipv6CidrBlock`, but not both.
+   *
    * @public
    */
   Ipv4CidrBlock?: string | undefined;
 
   /**
-   * <p>The IPv6 CIDR block of the allowed advertisement. You must specify either <code>Ipv4CidrBlock</code> or <code>Ipv6CidrBlock</code>, but not both.</p>
+   * The IPv6 CIDR block of the allowed advertisement. You must specify either `Ipv4CidrBlock` or `Ipv6CidrBlock`, but not both.
+   *
    * @public
    */
   Ipv6CidrBlock?: string | undefined;
@@ -4537,7 +4898,8 @@ export interface DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest {
  */
 export interface DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult {
   /**
-   * <p>Information about the allowed advertisement.</p>
+   * Information about the allowed advertisement.
+   *
    * @public
    */
   VirtualEdgeNetworkGatewayAllowedAdvertisement?: VirtualEdgeNetworkGatewayAllowedAdvertisement | undefined;
@@ -4548,25 +4910,32 @@ export interface DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult {
  */
 export interface DeleteVirtualEdgeNetworkGatewayRoutesRequest {
   /**
-   * <p>The ID of the virtual edge network gateway route table.</p>
+   * The ID of the virtual edge network gateway route table.
+   *
    * @public
    */
   VirtualEdgeNetworkGatewayRouteTableId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IPv4 destination CIDR blocks of the routes to delete. You must specify either <code>Ipv4DestinationCidrBlocks</code> or <code>Ipv6DestinationCidrBlocks</code>, but not both.</p>
+   * The IPv4 destination CIDR blocks of the routes to delete. You must specify either `Ipv4DestinationCidrBlocks` or
+   * `Ipv6DestinationCidrBlocks`, but not both.
+   *
    * @public
    */
   Ipv4DestinationCidrBlocks?: string[] | undefined;
 
   /**
-   * <p>The IPv6 destination CIDR blocks of the routes to delete. You must specify either <code>Ipv4DestinationCidrBlocks</code> or <code>Ipv6DestinationCidrBlocks</code>, but not both.</p>
+   * The IPv6 destination CIDR blocks of the routes to delete. You must specify either `Ipv4DestinationCidrBlocks` or
+   * `Ipv6DestinationCidrBlocks`, but not both.
+   *
    * @public
    */
   Ipv6DestinationCidrBlocks?: string[] | undefined;
@@ -4577,7 +4946,8 @@ export interface DeleteVirtualEdgeNetworkGatewayRoutesRequest {
  */
 export interface DeleteVirtualEdgeNetworkGatewayRoutesResult {
   /**
-   * <p>Information about the routes that were deleted.</p>
+   * Information about the routes that were deleted.
+   *
    * @public
    */
   VirtualEdgeNetworkGatewayRoutes?: VirtualEdgeNetworkGatewayRoute[] | undefined;
@@ -4588,19 +4958,24 @@ export interface DeleteVirtualEdgeNetworkGatewayRoutesResult {
  */
 export interface DeleteVirtualEdgeNetworkGatewayRouteTableRequest {
   /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensure
+   * Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ID of the virtual edge network gateway route table.</p>
+   * The ID of the virtual edge network gateway route table.
+   *
    * @public
    */
   VirtualEdgeNetworkGatewayRouteTableId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4611,13 +4986,16 @@ export interface DeleteVirtualEdgeNetworkGatewayRouteTableRequest {
  */
 export interface DeleteVirtualEdgeNetworkGatewayRouteTableResult {
   /**
-   * <p>Information about the virtual edge network gateway route table.</p>
+   * Information about the virtual edge network gateway route table.
+   *
    * @public
    */
   VirtualEdgeNetworkGatewayRouteTable?: VirtualEdgeNetworkGatewayRouteTable | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the
+   * request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -4628,19 +5006,24 @@ export interface DeleteVirtualEdgeNetworkGatewayRouteTableResult {
  */
 export interface DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest {
   /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensure
+   * Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ID of the virtual edge network gateway route table association.</p>
+   * The ID of the virtual edge network gateway route table association.
+   *
    * @public
    */
   VirtualEdgeNetworkGatewayRouteTableAssociationId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4651,13 +5034,16 @@ export interface DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest {
  */
 export interface DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult {
   /**
-   * <p>Information about the virtual edge network gateway route table association.</p>
+   * Information about the virtual edge network gateway route table association.
+   *
    * @public
    */
   VirtualEdgeNetworkGatewayRouteTableAssociation?: VirtualEdgeNetworkGatewayRouteTableAssociation | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the
+   * request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -4668,19 +5054,24 @@ export interface DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult {
  */
 export interface DeleteVirtualEdgeNetworkRouteServerPeerRequest {
   /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensure
+   * Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html).
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ID of the route server peer.</p>
+   * The ID of the route server peer.
+   *
    * @public
    */
   VirtualEdgeNetworkRouteServerPeerId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4691,13 +5082,16 @@ export interface DeleteVirtualEdgeNetworkRouteServerPeerRequest {
  */
 export interface DeleteVirtualEdgeNetworkRouteServerPeerResult {
   /**
-   * <p>Information about the route server peer.</p>
+   * Information about the route server peer.
+   *
    * @public
    */
   VirtualEdgeNetworkRouteServerPeer?: VirtualEdgeNetworkRouteServerPeer | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the
+   * request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -4708,15 +5102,16 @@ export interface DeleteVirtualEdgeNetworkRouteServerPeerResult {
  */
 export interface DeleteVolumeRequest {
   /**
-   * <p>The ID of the volume.</p>
+   * The ID of the volume.
+   *
    * @public
    */
   VolumeId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4727,15 +5122,16 @@ export interface DeleteVolumeRequest {
  */
 export interface DeleteVpcRequest {
   /**
-   * <p>The ID of the VPC.</p>
+   * The ID of the VPC.
+   *
    * @public
    */
   VpcId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4746,15 +5142,16 @@ export interface DeleteVpcRequest {
  */
 export interface DeleteVpcBlockPublicAccessExclusionRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the exclusion.</p>
+   * The ID of the exclusion.
+   *
    * @public
    */
   ExclusionId: string | undefined;
@@ -4765,7 +5162,8 @@ export interface DeleteVpcBlockPublicAccessExclusionRequest {
  */
 export interface DeleteVpcBlockPublicAccessExclusionResult {
   /**
-   * <p>Details about an exclusion.</p>
+   * Details about an exclusion.
+   *
    * @public
    */
   VpcBlockPublicAccessExclusion?: VpcBlockPublicAccessExclusion | undefined;
@@ -4776,15 +5174,16 @@ export interface DeleteVpcBlockPublicAccessExclusionResult {
  */
 export interface DeleteVpcEncryptionControlRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the VPC Encryption Control resource to delete.</p>
+   * The ID of the VPC Encryption Control resource to delete.
+   *
    * @public
    */
   VpcEncryptionControlId: string | undefined;
@@ -4795,7 +5194,8 @@ export interface DeleteVpcEncryptionControlRequest {
  */
 export interface DeleteVpcEncryptionControlResult {
   /**
-   * <p>Information about the deleted VPC Encryption Control configuration.</p>
+   * Information about the deleted VPC Encryption Control configuration.
+   *
    * @public
    */
   VpcEncryptionControl?: VpcEncryptionControl | undefined;
@@ -4806,15 +5206,16 @@ export interface DeleteVpcEncryptionControlResult {
  */
 export interface DeleteVpcEndpointConnectionNotificationsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IDs of the notifications.</p>
+   * The IDs of the notifications.
+   *
    * @public
    */
   ConnectionNotificationIds: string[] | undefined;
@@ -4825,8 +5226,8 @@ export interface DeleteVpcEndpointConnectionNotificationsRequest {
  */
 export interface DeleteVpcEndpointConnectionNotificationsResult {
   /**
-   * <p>Information about the notifications that could not be deleted
-   *             successfully.</p>
+   * Information about the notifications that could not be deleted successfully.
+   *
    * @public
    */
   Unsuccessful?: UnsuccessfulItem[] | undefined;
@@ -4837,15 +5238,16 @@ export interface DeleteVpcEndpointConnectionNotificationsResult {
  */
 export interface DeleteVpcEndpointsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IDs of the VPC endpoints.</p>
+   * The IDs of the VPC endpoints.
+   *
    * @public
    */
   VpcEndpointIds: string[] | undefined;
@@ -4856,7 +5258,8 @@ export interface DeleteVpcEndpointsRequest {
  */
 export interface DeleteVpcEndpointsResult {
   /**
-   * <p>Information about the VPC endpoints that were not successfully deleted.</p>
+   * Information about the VPC endpoints that were not successfully deleted.
+   *
    * @public
    */
   Unsuccessful?: UnsuccessfulItem[] | undefined;
@@ -4867,15 +5270,16 @@ export interface DeleteVpcEndpointsResult {
  */
 export interface DeleteVpcEndpointServiceConfigurationsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IDs of the services.</p>
+   * The IDs of the services.
+   *
    * @public
    */
   ServiceIds: string[] | undefined;
@@ -4886,8 +5290,8 @@ export interface DeleteVpcEndpointServiceConfigurationsRequest {
  */
 export interface DeleteVpcEndpointServiceConfigurationsResult {
   /**
-   * <p>Information about the service configurations that were not deleted, if
-   *             applicable.</p>
+   * Information about the service configurations that were not deleted, if applicable.
+   *
    * @public
    */
   Unsuccessful?: UnsuccessfulItem[] | undefined;
@@ -4898,15 +5302,16 @@ export interface DeleteVpcEndpointServiceConfigurationsResult {
  */
 export interface DeleteVpcPeeringConnectionRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the VPC peering connection.</p>
+   * The ID of the VPC peering connection.
+   *
    * @public
    */
   VpcPeeringConnectionId: string | undefined;
@@ -4917,7 +5322,8 @@ export interface DeleteVpcPeeringConnectionRequest {
  */
 export interface DeleteVpcPeeringConnectionResult {
   /**
-   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
+   * Returns `true` if the request succeeds; otherwise, it returns an error.
+   *
    * @public
    */
   Return?: boolean | undefined;
@@ -4928,15 +5334,16 @@ export interface DeleteVpcPeeringConnectionResult {
  */
 export interface DeleteVpnConcentratorRequest {
   /**
-   * <p>The ID of the VPN concentrator to delete.</p>
+   * The ID of the VPN concentrator to delete.
+   *
    * @public
    */
   VpnConcentratorId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4947,67 +5354,73 @@ export interface DeleteVpnConcentratorRequest {
  */
 export interface DeleteVpnConcentratorResult {
   /**
-   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
+   * Returns `true` if the request succeeds; otherwise, it returns an error.
+   *
    * @public
    */
   Return?: boolean | undefined;
 }
 
 /**
- * <p>Contains the parameters for DeleteVpnConnection.</p>
+ * Contains the parameters for DeleteVpnConnection.
+ *
  * @public
  */
 export interface DeleteVpnConnectionRequest {
   /**
-   * <p>The ID of the VPN connection.</p>
+   * The ID of the VPN connection.
+   *
    * @public
    */
   VpnConnectionId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Contains the parameters for DeleteVpnConnectionRoute.</p>
+ * Contains the parameters for DeleteVpnConnectionRoute.
+ *
  * @public
  */
 export interface DeleteVpnConnectionRouteRequest {
   /**
-   * <p>The CIDR block associated with the local subnet of the customer network.</p>
+   * The CIDR block associated with the local subnet of the customer network.
+   *
    * @public
    */
   DestinationCidrBlock: string | undefined;
 
   /**
-   * <p>The ID of the VPN connection.</p>
+   * The ID of the VPN connection.
+   *
    * @public
    */
   VpnConnectionId: string | undefined;
 }
 
 /**
- * <p>Contains the parameters for DeleteVpnGateway.</p>
+ * Contains the parameters for DeleteVpnGateway.
+ *
  * @public
  */
 export interface DeleteVpnGatewayRequest {
   /**
-   * <p>The ID of the virtual private gateway.</p>
+   * The ID of the virtual private gateway.
+   *
    * @public
    */
   VpnGatewayId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -5018,16 +5431,16 @@ export interface DeleteVpnGatewayRequest {
  */
 export interface DeprovisionByoipCidrRequest {
   /**
-   * <p>The address range, in CIDR notation. The prefix must be the same prefix
-   *          that you specified when you provisioned the address range.</p>
+   * The address range, in CIDR notation. The prefix must be the same prefix that you specified when you provisioned the address range.
+   *
    * @public
    */
   Cidr: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -5038,7 +5451,8 @@ export interface DeprovisionByoipCidrRequest {
  */
 export interface DeprovisionByoipCidrResult {
   /**
-   * <p>Information about the address range.</p>
+   * Information about the address range.
+   *
    * @public
    */
   ByoipCidr?: ByoipCidr | undefined;
@@ -5049,51 +5463,58 @@ export interface DeprovisionByoipCidrResult {
  */
 export interface DeprovisionIpamByoasnRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IPAM ID.</p>
+   * The IPAM ID.
+   *
    * @public
    */
   IpamId: string | undefined;
 
   /**
-   * <p>An ASN.</p>
+   * An ASN.
+   *
    * @public
    */
   Asn: string | undefined;
 }
 
 /**
- * <p>The Autonomous System Number (ASN) and BYOIP CIDR association.</p>
+ * The Autonomous System Number (ASN) and BYOIP CIDR association.
+ *
  * @public
  */
 export interface Byoasn {
   /**
-   * <p>A public 2-byte or 4-byte ASN.</p>
+   * A public 2-byte or 4-byte ASN.
+   *
    * @public
    */
   Asn?: string | undefined;
 
   /**
-   * <p>An IPAM ID.</p>
+   * An IPAM ID.
+   *
    * @public
    */
   IpamId?: string | undefined;
 
   /**
-   * <p>The status message.</p>
+   * The status message.
+   *
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>The provisioning state of the BYOASN.</p>
+   * The provisioning state of the BYOASN.
+   *
    * @public
    */
   State?: AsnState | undefined;
@@ -5104,7 +5525,8 @@ export interface Byoasn {
  */
 export interface DeprovisionIpamByoasnResult {
   /**
-   * <p>An ASN and BYOIP CIDR association.</p>
+   * An ASN and BYOIP CIDR association.
+   *
    * @public
    */
   Byoasn?: Byoasn | undefined;
@@ -5115,76 +5537,89 @@ export interface DeprovisionIpamByoasnResult {
  */
 export interface DeprovisionIpamPoolCidrRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the pool that has the CIDR you want to deprovision.</p>
+   * The ID of the pool that has the CIDR you want to deprovision.
+   *
    * @public
    */
   IpamPoolId: string | undefined;
 
   /**
-   * <p>The CIDR which you want to deprovision from the pool.</p>
+   * The CIDR which you want to deprovision from the pool.
+   *
    * @public
    */
   Cidr?: string | undefined;
 }
 
 /**
- * <p>Details related to why an IPAM pool CIDR failed to be provisioned.</p>
+ * Details related to why an IPAM pool CIDR failed to be provisioned.
+ *
  * @public
  */
 export interface IpamPoolCidrFailureReason {
   /**
-   * <p>An error code related to why an IPAM pool CIDR failed to be provisioned.</p>
+   * An error code related to why an IPAM pool CIDR failed to be provisioned.
+   *
    * @public
    */
   Code?: IpamPoolCidrFailureCode | undefined;
 
   /**
-   * <p>A message related to why an IPAM pool CIDR failed to be provisioned.</p>
+   * A message related to why an IPAM pool CIDR failed to be provisioned.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>A CIDR provisioned to an IPAM pool.</p>
+ * A CIDR provisioned to an IPAM pool.
+ *
  * @public
  */
 export interface IpamPoolCidr {
   /**
-   * <p>The CIDR provisioned to the IPAM pool. A CIDR is a representation of an IP address and its associated network mask (or netmask)
-   *          and refers to a range of IP addresses. An IPv4 CIDR example is <code>10.24.34.0/23</code>. An IPv6 CIDR example is <code>2001:DB8::/32</code>.</p>
+   * The CIDR provisioned to the IPAM pool. A CIDR is a representation of an IP address and its associated network mask (or netmask) and
+   * refers to a range of IP addresses. An IPv4 CIDR example is `10.24.34.0/23`. An IPv6 CIDR example is `2001:DB8::/32`.
+   *
    * @public
    */
   Cidr?: string | undefined;
 
   /**
-   * <p>The state of the CIDR.</p>
+   * The state of the CIDR.
+   *
    * @public
    */
   State?: IpamPoolCidrState | undefined;
 
   /**
-   * <p>Details related to why an IPAM pool CIDR failed to be provisioned.</p>
+   * Details related to why an IPAM pool CIDR failed to be provisioned.
+   *
    * @public
    */
   FailureReason?: IpamPoolCidrFailureReason | undefined;
 
   /**
-   * <p>The IPAM pool CIDR ID.</p>
+   * The IPAM pool CIDR ID.
+   *
    * @public
    */
   IpamPoolCidrId?: string | undefined;
 
   /**
-   * <p>The netmask length of the CIDR you'd like to provision to a pool. Can be used for provisioning Amazon-provided IPv6 CIDRs to top-level pools and for provisioning CIDRs to pools with source pools. Cannot be used to provision BYOIP CIDRs to top-level pools. "NetmaskLength" or "Cidr" is required.</p>
+   * The netmask length of the CIDR you'd like to provision to a pool. Can be used for provisioning Amazon-provided IPv6 CIDRs to top-level
+   * pools and for provisioning CIDRs to pools with source pools. Cannot be used to provision BYOIP CIDRs to top-level pools.
+   * "NetmaskLength" or "Cidr" is required.
+   *
    * @public
    */
   NetmaskLength?: number | undefined;
@@ -5195,7 +5630,8 @@ export interface IpamPoolCidr {
  */
 export interface DeprovisionIpamPoolCidrResult {
   /**
-   * <p>The deprovisioned pool CIDR.</p>
+   * The deprovisioned pool CIDR.
+   *
    * @public
    */
   IpamPoolCidr?: IpamPoolCidr | undefined;
@@ -5206,21 +5642,23 @@ export interface DeprovisionIpamPoolCidrResult {
  */
 export interface DeprovisionPublicIpv4PoolCidrRequest {
   /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * A check for whether you have the required permissions for the action without actually making the request and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The ID of the pool that you want to deprovision the CIDR from.</p>
+   * The ID of the pool that you want to deprovision the CIDR from.
+   *
    * @public
    */
   PoolId: string | undefined;
 
   /**
-   * <p>The CIDR you want to deprovision from the pool.</p>
+   * The CIDR you want to deprovision from the pool.
+   *
    * @public
    */
   Cidr: string | undefined;
@@ -5231,92 +5669,80 @@ export interface DeprovisionPublicIpv4PoolCidrRequest {
  */
 export interface DeprovisionPublicIpv4PoolCidrResult {
   /**
-   * <p>The ID of the pool that you deprovisioned the CIDR from.</p>
+   * The ID of the pool that you deprovisioned the CIDR from.
+   *
    * @public
    */
   PoolId?: string | undefined;
 
   /**
-   * <p>The deprovisioned CIDRs.</p>
+   * The deprovisioned CIDRs.
+   *
    * @public
    */
   DeprovisionedAddresses?: string[] | undefined;
 }
 
 /**
- * <p>Contains the parameters for DeregisterImage.</p>
+ * Contains the parameters for DeregisterImage.
+ *
  * @public
  */
 export interface DeregisterImageRequest {
   /**
-   * <p>The ID of the AMI.</p>
+   * The ID of the AMI.
+   *
    * @public
    */
   ImageId: string | undefined;
 
   /**
-   * <p>Specifies whether to delete the snapshots associated with the AMI during
-   *       deregistration.</p>
-   *          <note>
-   *             <p>If a snapshot is associated with multiple AMIs, it is not deleted, regardless of this setting.</p>
-   *          </note>
-   *          <p>Default: The snapshots are not deleted.</p>
+   * Specifies whether to delete the snapshots associated with the AMI during deregistration.
+   *
+   * > **Note:** If a snapshot is associated with multiple AMIs, it is not deleted, regardless of this setting.
+   *
+   * Default: The snapshots are not deleted.
+   *
    * @public
    */
   DeleteAssociatedSnapshots?: boolean | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>The snapshot ID and its deletion result code.</p>
+ * The snapshot ID and its deletion result code.
+ *
  * @public
  */
 export interface DeleteSnapshotReturnCode {
   /**
-   * <p>The ID of the snapshot.</p>
+   * The ID of the snapshot.
+   *
    * @public
    */
   SnapshotId?: string | undefined;
 
   /**
-   * <p>The result code from the snapshot deletion attempt. Possible values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>success</code> - The snapshot was successfully deleted.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>skipped</code> - The snapshot was not deleted because it's associated with other
-   *           AMIs.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>missing-permissions</code> - The snapshot was not deleted because the role lacks
-   *             <code>DeleteSnapshot</code> permissions. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/security_iam_service-with-iam.html">How
-   *             Amazon EBS works with IAM</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>internal-error</code> - The snapshot was not deleted due to a server
-   *           error.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>client-error</code> - The snapshot was not deleted due to a client configuration
-   *           error.</p>
-   *             </li>
-   *          </ul>
-   *          <p>For details about an error, check the <code>DeleteSnapshot</code> event in the CloudTrail
-   *       event history. For more information, see <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/tutorial-event-history.html">View event history</a>
-   *       in the <i>Amazon Web Services CloudTrail User Guide</i>.</p>
+   * The result code from the snapshot deletion attempt. Possible values:
+   *
+   * - `success` - The snapshot was successfully deleted.
+   * - `skipped` - The snapshot was not deleted because it's associated with other AMIs.
+   * - `missing-permissions` - The snapshot was not deleted because the role lacks `DeleteSnapshot` permissions. For more information, see
+   *   [How Amazon EBS works with IAM](https://docs.aws.amazon.com/ebs/latest/userguide/security_iam_service-with-iam.html).
+   * - `internal-error` - The snapshot was not deleted due to a server error.
+   * - `client-error` - The snapshot was not deleted due to a client configuration error.
+   *
+   * For details about an error, check the `DeleteSnapshot` event in the CloudTrail event history. For more information, see [View event
+   * history](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/tutorial-event-history.html) in the *Amazon Web Services CloudTrail
+   * User Guide*.
+   *
    * @public
    */
   ReturnCode?: SnapshotReturnCodes | undefined;
@@ -5327,36 +5753,37 @@ export interface DeleteSnapshotReturnCode {
  */
 export interface DeregisterImageResult {
   /**
-   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
+   * Returns `true` if the request succeeds; otherwise, it returns an error.
+   *
    * @public
    */
   Return?: boolean | undefined;
 
   /**
-   * <p>The deletion result for each snapshot associated with the AMI, including the snapshot ID
-   *       and its success or error code.</p>
+   * The deletion result for each snapshot associated with the AMI, including the snapshot ID and its success or error code.
+   *
    * @public
    */
   DeleteSnapshotResults?: DeleteSnapshotReturnCode[] | undefined;
 }
 
 /**
- * <p>Information about the tag keys to deregister for the current Region. You can either
- *          specify individual tag keys or deregister all tag keys in the current Region. You must
- *          specify either <code>IncludeAllTagsOfInstance</code> or <code>InstanceTagKeys</code> in the
- *          request</p>
+ * Information about the tag keys to deregister for the current Region. You can either specify individual tag keys or deregister all tag
+ * keys in the current Region. You must specify either `IncludeAllTagsOfInstance` or `InstanceTagKeys` in the request
+ *
  * @public
  */
 export interface DeregisterInstanceTagAttributeRequest {
   /**
-   * <p>Indicates whether to deregister all tag keys in the current Region. Specify
-   *             <code>false</code> to deregister all tag keys.</p>
+   * Indicates whether to deregister all tag keys in the current Region. Specify `false` to deregister all tag keys.
+   *
    * @public
    */
   IncludeAllTagsOfInstance?: boolean | undefined;
 
   /**
-   * <p>Information about the tag keys to deregister.</p>
+   * Information about the tag keys to deregister.
+   *
    * @public
    */
   InstanceTagKeys?: string[] | undefined;
@@ -5367,35 +5794,38 @@ export interface DeregisterInstanceTagAttributeRequest {
  */
 export interface DeregisterInstanceEventNotificationAttributesRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>Information about the tag keys to deregister.</p>
+   * Information about the tag keys to deregister.
+   *
    * @public
    */
   InstanceTagAttribute: DeregisterInstanceTagAttributeRequest | undefined;
 }
 
 /**
- * <p>Describes the registered tag keys for the current Region.</p>
+ * Describes the registered tag keys for the current Region.
+ *
  * @public
  */
 export interface InstanceTagNotificationAttribute {
   /**
-   * <p>The registered tag keys.</p>
+   * The registered tag keys.
+   *
    * @public
    */
   InstanceTagKeys?: string[] | undefined;
 
   /**
-   * <p>Indicates wheter all tag keys in the current Region are registered to appear in
-   *          scheduled event notifications. <code>true</code> indicates that all tag keys in the current
-   *          Region are registered.</p>
+   * Indicates wheter all tag keys in the current Region are registered to appear in scheduled event notifications. `true` indicates that
+   * all tag keys in the current Region are registered.
+   *
    * @public
    */
   IncludeAllTagsOfInstance?: boolean | undefined;
@@ -5406,7 +5836,8 @@ export interface InstanceTagNotificationAttribute {
  */
 export interface DeregisterInstanceEventNotificationAttributesResult {
   /**
-   * <p>The resulting set of tag keys.</p>
+   * The resulting set of tag keys.
+   *
    * @public
    */
   InstanceTagAttribute?: InstanceTagNotificationAttribute | undefined;
@@ -5417,51 +5848,58 @@ export interface DeregisterInstanceEventNotificationAttributesResult {
  */
 export interface DeregisterTransitGatewayMulticastGroupMembersRequest {
   /**
-   * <p>The ID of the transit gateway multicast domain.</p>
+   * The ID of the transit gateway multicast domain.
+   *
    * @public
    */
   TransitGatewayMulticastDomainId?: string | undefined;
 
   /**
-   * <p>The IP address assigned to the  transit gateway multicast group.</p>
+   * The IP address assigned to the transit gateway multicast group.
+   *
    * @public
    */
   GroupIpAddress?: string | undefined;
 
   /**
-   * <p>The IDs of the group members' network interfaces.</p>
+   * The IDs of the group members' network interfaces.
+   *
    * @public
    */
   NetworkInterfaceIds?: string[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes the deregistered  transit gateway multicast group members.</p>
+ * Describes the deregistered transit gateway multicast group members.
+ *
  * @public
  */
 export interface TransitGatewayMulticastDeregisteredGroupMembers {
   /**
-   * <p>The ID of the transit gateway multicast domain.</p>
+   * The ID of the transit gateway multicast domain.
+   *
    * @public
    */
   TransitGatewayMulticastDomainId?: string | undefined;
 
   /**
-   * <p>The network interface IDs of the deregistered members.</p>
+   * The network interface IDs of the deregistered members.
+   *
    * @public
    */
   DeregisteredNetworkInterfaceIds?: string[] | undefined;
 
   /**
-   * <p>The IP address assigned to the  transit gateway multicast group.</p>
+   * The IP address assigned to the transit gateway multicast group.
+   *
    * @public
    */
   GroupIpAddress?: string | undefined;
@@ -5472,7 +5910,8 @@ export interface TransitGatewayMulticastDeregisteredGroupMembers {
  */
 export interface DeregisterTransitGatewayMulticastGroupMembersResult {
   /**
-   * <p>Information about the deregistered members.</p>
+   * Information about the deregistered members.
+   *
    * @public
    */
   DeregisteredMulticastGroupMembers?: TransitGatewayMulticastDeregisteredGroupMembers | undefined;
@@ -5483,51 +5922,58 @@ export interface DeregisterTransitGatewayMulticastGroupMembersResult {
  */
 export interface DeregisterTransitGatewayMulticastGroupSourcesRequest {
   /**
-   * <p>The ID of the transit gateway multicast domain.</p>
+   * The ID of the transit gateway multicast domain.
+   *
    * @public
    */
   TransitGatewayMulticastDomainId?: string | undefined;
 
   /**
-   * <p>The IP address assigned to the  transit gateway multicast group.</p>
+   * The IP address assigned to the transit gateway multicast group.
+   *
    * @public
    */
   GroupIpAddress?: string | undefined;
 
   /**
-   * <p>The IDs of the group sources' network interfaces.</p>
+   * The IDs of the group sources' network interfaces.
+   *
    * @public
    */
   NetworkInterfaceIds?: string[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes the deregistered  transit gateway multicast group sources.</p>
+ * Describes the deregistered transit gateway multicast group sources.
+ *
  * @public
  */
 export interface TransitGatewayMulticastDeregisteredGroupSources {
   /**
-   * <p>The ID of the transit gateway multicast domain.</p>
+   * The ID of the transit gateway multicast domain.
+   *
    * @public
    */
   TransitGatewayMulticastDomainId?: string | undefined;
 
   /**
-   * <p>The network interface IDs of the non-registered members.</p>
+   * The network interface IDs of the non-registered members.
+   *
    * @public
    */
   DeregisteredNetworkInterfaceIds?: string[] | undefined;
 
   /**
-   * <p>The IP address assigned to the  transit gateway multicast group.</p>
+   * The IP address assigned to the transit gateway multicast group.
+   *
    * @public
    */
   GroupIpAddress?: string | undefined;
@@ -5538,7 +5984,8 @@ export interface TransitGatewayMulticastDeregisteredGroupSources {
  */
 export interface DeregisterTransitGatewayMulticastGroupSourcesResult {
   /**
-   * <p>Information about the deregistered group sources.</p>
+   * Information about the deregistered group sources.
+   *
    * @public
    */
   DeregisteredMulticastGroupSources?: TransitGatewayMulticastDeregisteredGroupSources | undefined;
@@ -5549,15 +5996,16 @@ export interface DeregisterTransitGatewayMulticastGroupSourcesResult {
  */
 export interface DescribeAccountAttributesRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *            and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *            Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The account attribute names.</p>
+   * The account attribute names.
+   *
    * @public
    */
   AttributeNames?: AccountAttributeName[] | undefined;
@@ -5568,7 +6016,8 @@ export interface DescribeAccountAttributesRequest {
  */
 export interface DescribeAccountAttributesResult {
   /**
-   * <p>Information about the account attributes.</p>
+   * Information about the account attributes.
+   *
    * @public
    */
   AccountAttributes?: AccountAttribute[] | undefined;
@@ -5579,9 +6028,9 @@ export interface DescribeAccountAttributesResult {
  */
 export interface DescribeAccountVpcEncryptionControlRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -5592,31 +6041,37 @@ export interface DescribeAccountVpcEncryptionControlRequest {
  */
 export interface DescribeAccountVpcEncryptionControlResult {
   /**
-   * <p>Information about the account-level VPC Encryption Control configuration.</p>
+   * Information about the account-level VPC Encryption Control configuration.
+   *
    * @public
    */
   AccountVpcEncryptionControl?: AccountVpcEncryptionControl | undefined;
 }
 
 /**
- * <p>A filter name and value pair that is used to return a more specific list of results from a describe operation.
- *          Filters can be used to match a set of resources by specific criteria, such as tags, attributes, or IDs.</p>
- *          <p>If you specify multiple filters, the filters are joined with an <code>AND</code>, and the request returns only
- *            results that match all of the specified filters.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Filtering.html#Filtering_Resources_CLI">List and filter using the CLI and API</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * A filter name and value pair that is used to return a more specific list of results from a describe operation. Filters can be used to
+ * match a set of resources by specific criteria, such as tags, attributes, or IDs.
+ *
+ * If you specify multiple filters, the filters are joined with an `AND`, and the request returns only results that match all of the
+ * specified filters.
+ *
+ * For more information, see [List and filter using the CLI and
+ * API](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Filtering.html#Filtering_Resources_CLI) in the *Amazon EC2 User Guide*.
+ *
  * @public
  */
 export interface Filter {
   /**
-   * <p>The name of the filter. Filter names are case-sensitive.</p>
+   * The name of the filter. Filter names are case-sensitive.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The filter values. Filter values are case-sensitive. If you specify multiple values for a
-   *          filter, the values are joined with an <code>OR</code>, and the request returns all results
-   *          that match any of the specified values.</p>
+   * The filter values. Filter values are case-sensitive. If you specify multiple values for a filter, the values are joined with an `OR`,
+   * and the request returns all results that match any of the specified values.
+   *
    * @public
    */
   Values?: string[] | undefined;
@@ -5627,72 +6082,47 @@ export interface Filter {
  */
 export interface DescribeAddressesRequest {
   /**
-   * <p>One or more Elastic IP addresses.</p>
-   *          <p>Default: Describes all your Elastic IP addresses.</p>
+   * One or more Elastic IP addresses.
+   *
+   * Default: Describes all your Elastic IP addresses.
+   *
    * @public
    */
   PublicIps?: string[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>One or more filters. Filter names and values are case-sensitive.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>allocation-id</code> - The allocation ID for the address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>association-id</code> - The association ID for the address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The ID of the instance the address is associated with, if any.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-border-group</code> -  A unique set of Availability Zones, Local Zones,
-   *            or Wavelength Zones from where Amazon Web Services advertises IP addresses. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface-id</code> - The ID of the network interface that the address is associated with, if any.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface-owner-id</code> - The Amazon Web Services account ID of the owner.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>private-ip-address</code> - The private IP address associated with the Elastic IP address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>public-ip</code> - The Elastic IP address, or the carrier IP address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
+   * One or more filters. Filter names and values are case-sensitive.
+   *
+   * - `allocation-id` - The allocation ID for the address.
+   * - `association-id` - The association ID for the address.
+   * - `instance-id` - The ID of the instance the address is associated with, if any.
+   * - `network-border-group` - A unique set of Availability Zones, Local Zones, or Wavelength Zones from where Amazon Web Services
+   *   advertises IP addresses.
+   * - `network-interface-id` - The ID of the network interface that the address is associated with, if any.
+   * - `network-interface-owner-id` - The Amazon Web Services account ID of the owner.
+   * - `private-ip-address` - The private IP address associated with the Elastic IP address.
+   * - `public-ip` - The Elastic IP address, or the carrier IP address.
+   * - `tag`:&lt;key&gt; - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value
+   *   as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify
+   *   `tag:Owner` for the filter name and `TeamA` for the filter value.
+   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
+   *   regardless of the tag value.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Information about the allocation IDs.</p>
+   * Information about the allocation IDs.
+   *
    * @public
    */
   AllocationIds?: string[] | undefined;
@@ -5703,7 +6133,8 @@ export interface DescribeAddressesRequest {
  */
 export interface DescribeAddressesResult {
   /**
-   * <p>Information about the Elastic IP addresses.</p>
+   * Information about the Elastic IP addresses.
+   *
    * @public
    */
   Addresses?: Address[] | undefined;
@@ -5714,33 +6145,38 @@ export interface DescribeAddressesResult {
  */
 export interface DescribeAddressesAttributeRequest {
   /**
-   * <p>[EC2-VPC] The allocation IDs.</p>
+   * [EC2-VPC] The allocation IDs.
+   *
    * @public
    */
   AllocationIds?: string[] | undefined;
 
   /**
-   * <p>The attribute of the IP address.</p>
+   * The attribute of the IP address.
+   *
    * @public
    */
   Attribute?: AddressAttributeName | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+   * The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned
+   * `nextToken` value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -5751,13 +6187,15 @@ export interface DescribeAddressesAttributeRequest {
  */
 export interface DescribeAddressesAttributeResult {
   /**
-   * <p>Information about the IP addresses.</p>
+   * Information about the IP addresses.
+   *
    * @public
    */
   Addresses?: AddressAttribute[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5768,27 +6206,30 @@ export interface DescribeAddressesAttributeResult {
  */
 export interface DescribeAddressTransfersRequest {
   /**
-   * <p>The allocation IDs of Elastic IP addresses.</p>
+   * The allocation IDs of Elastic IP addresses.
+   *
    * @public
    */
   AllocationIds?: string[] | undefined;
 
   /**
-   * <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+   * Specify the pagination token from a previous request to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of address transfers to return in one page of results.</p>
+   * The maximum number of address transfers to return in one page of results.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -5799,13 +6240,15 @@ export interface DescribeAddressTransfersRequest {
  */
 export interface DescribeAddressTransfersResult {
   /**
-   * <p>The Elastic IP address transfer.</p>
+   * The Elastic IP address transfer.
+   *
    * @public
    */
   AddressTransfers?: AddressTransfer[] | undefined;
 
   /**
-   * <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+   * Specify the pagination token from a previous request to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5816,33 +6259,38 @@ export interface DescribeAddressTransfersResult {
  */
 export interface DescribeAggregateIdFormatRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes the ID format for a resource.</p>
+ * Describes the ID format for a resource.
+ *
  * @public
  */
 export interface IdFormat {
   /**
-   * <p>The date in UTC at which you are permanently switched over to using longer IDs. If a deadline is not yet available for this resource type, this field is not returned.</p>
+   * The date in UTC at which you are permanently switched over to using longer IDs. If a deadline is not yet available for this resource
+   * type, this field is not returned.
+   *
    * @public
    */
   Deadline?: Date | undefined;
 
   /**
-   * <p>The type of resource.</p>
+   * The type of resource.
+   *
    * @public
    */
   Resource?: string | undefined;
 
   /**
-   * <p>Indicates whether longer IDs (17-character IDs) are enabled for the resource.</p>
+   * Indicates whether longer IDs (17-character IDs) are enabled for the resource.
+   *
    * @public
    */
   UseLongIds?: boolean | undefined;
@@ -5853,15 +6301,16 @@ export interface IdFormat {
  */
 export interface DescribeAggregateIdFormatResult {
   /**
-   * <p>Indicates whether all resource types in the Region are configured to use longer IDs.
-   *             This value is only <code>true</code> if all users are configured to use longer IDs for
-   *             all resources types in the Region.</p>
+   * Indicates whether all resource types in the Region are configured to use longer IDs. This value is only `true` if all users are
+   * configured to use longer IDs for all resources types in the Region.
+   *
    * @public
    */
   UseLongIdsAggregated?: boolean | undefined;
 
   /**
-   * <p>Information about each resource's ID format.</p>
+   * Information about each resource's ID format.
+   *
    * @public
    */
   Statuses?: IdFormat[] | undefined;
@@ -5872,279 +6321,256 @@ export interface DescribeAggregateIdFormatResult {
  */
 export interface DescribeApplicationStatusRequest {
   /**
-   * <p>The IDs of the instances for which to describe application status.</p>
+   * The IDs of the instances for which to describe application status.
+   *
    * @public
    */
   InstanceIds?: string[] | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone-id</code> – The ID of the Availability Zone.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>status</code> – The instance-level application status. For valid values and their meanings, see <code>ApplicationStatus</code>.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `availability-zone-id` – The ID of the Availability Zone.
+   * - `status` – The instance-level application status. For valid values and their meanings, see `ApplicationStatus`.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes the reason for an application status check result.</p>
+ * Describes the reason for an application status check result.
+ *
  * @public
  */
 export interface ApplicationStatusReason {
   /**
-   * <p>The reason code for the application status check result. Possible values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ResponseCodeMatched</code> – The HTTP status code returned by the health check matched the configured <code>StatusCodeMatcher</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ResponseCodeMismatch</code> – The HTTP status code returned by the health check did not match the configured <code>StatusCodeMatcher</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConnectionTimeout</code> – The connection to the target timed out.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ResponseTimeout</code> – The health check timed out while waiting for a response from the target.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConnectionRefused</code> – The target refused the health check connection.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConnectionReset</code> – The target reset the health check connection before returning a response.</p>
-   *             </li>
-   *          </ul>
-   *          <p>Current health check results use the values in the preceding list. Legacy results that do not contain structured reason metadata can instead contain a producer error type, such as <code>Http Status Code</code> or <code>HttpConnectTimeoutException</code>.</p>
-   *          <p>For <code>ResponseCodeMatched</code> and <code>ResponseCodeMismatch</code>, the <code>statusCode</code> field contains the returned HTTP status code. The <code>protocol</code> field contains the protocol used for the health check.</p>
+   * The reason code for the application status check result. Possible values:
+   *
+   * - `ResponseCodeMatched` – The HTTP status code returned by the health check matched the configured `StatusCodeMatcher`.
+   * - `ResponseCodeMismatch` – The HTTP status code returned by the health check did not match the configured `StatusCodeMatcher`.
+   * - `ConnectionTimeout` – The connection to the target timed out.
+   * - `ResponseTimeout` – The health check timed out while waiting for a response from the target.
+   * - `ConnectionRefused` – The target refused the health check connection.
+   * - `ConnectionReset` – The target reset the health check connection before returning a response.
+   *
+   * Current health check results use the values in the preceding list. Legacy results that do not contain structured reason metadata can
+   * instead contain a producer error type, such as `Http Status Code` or `HttpConnectTimeoutException`.
+   *
+   * For `ResponseCodeMatched` and `ResponseCodeMismatch`, the `statusCode` field contains the returned HTTP status code. The `protocol`
+   * field contains the protocol used for the health check.
+   *
    * @public
    */
   Code?: string | undefined;
 
   /**
-   * <p>The HTTP status code returned by the health check.</p>
+   * The HTTP status code returned by the health check.
+   *
    * @public
    */
   StatusCode?: number | undefined;
 
   /**
-   * <p>The protocol used for the health check. Possible values: <code>HTTP</code> and <code>HTTPS</code>.</p>
+   * The protocol used for the health check. Possible values: `HTTP` and `HTTPS`.
+   *
    * @public
    */
   Protocol?: string | undefined;
 }
 
 /**
- * <p>Describes the details of an application status check for an instance.</p>
+ * Describes the details of an application status check for an instance.
+ *
  * @public
  */
 export interface ApplicationStatusDetail {
   /**
-   * <p>The ID of the application status check.</p>
+   * The ID of the application status check.
+   *
    * @public
    */
   ApplicationStatusCheckId?: string | undefined;
 
   /**
-   * <p>The date and time when the check was last updated.</p>
+   * The date and time when the check was last updated.
+   *
    * @public
    */
   CheckUpdateTime?: Date | undefined;
 
   /**
-   * <p>The aggregation setting for the application status check. When set to <code>included</code>, the result of this check contributes to the instance-level application status. When set to <code>excluded</code>, the check runs independently and does not affect the instance-level status.</p>
+   * The aggregation setting for the application status check. When set to `included`, the result of this check contributes to the
+   * instance-level application status. When set to `excluded`, the check runs independently and does not affect the instance-level status.
+   *
    * @public
    */
   Aggregation?: AggregationStatusEnum | undefined;
 
   /**
-   * <p>The status of the individual application status check. Possible values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>passed</code> – The check reached its success threshold.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>failed</code> – The check reached its failure threshold.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>initializing</code> – The check is initializing or has not reached a success or failure threshold.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>insufficient-data</code> – The check does not have enough data to determine a result.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>not-applicable</code> – The check does not apply to the instance.</p>
-   *             </li>
-   *          </ul>
-   *          <p>This value reflects the check result and is not affected by aggregation or suppression.</p>
+   * The status of the individual application status check. Possible values:
+   *
+   * - `passed` – The check reached its success threshold.
+   * - `failed` – The check reached its failure threshold.
+   * - `initializing` – The check is initializing or has not reached a success or failure threshold.
+   * - `insufficient-data` – The check does not have enough data to determine a result.
+   * - `not-applicable` – The check does not apply to the instance.
+   *
+   * This value reflects the check result and is not affected by aggregation or suppression.
+   *
    * @public
    */
   Status?: ApplicationStatusCheckEnum | undefined;
 
   /**
-   * <p>The date and time of the last status update for this check.</p>
+   * The date and time of the last status update for this check.
+   *
    * @public
    */
   StatusTimeStamp?: Date | undefined;
 
   /**
-   * <p>The date and time when the current status started for this check.</p>
+   * The date and time when the current status started for this check.
+   *
    * @public
    */
   StatusSince?: Date | undefined;
 
   /**
-   * <p>The reason for the current status.</p>
+   * The reason for the current status.
+   *
    * @public
    */
   Reason?: ApplicationStatusReason | undefined;
 }
 
 /**
- * <p>Describes the application-level health status for an instance.</p>
+ * Describes the application-level health status for an instance.
+ *
  * @public
  */
 export interface ApplicationStatus {
   /**
-   * <p>The current instance-level application status. This status is derived from application status checks with <code>Aggregation</code> set to <code>included</code>. Possible values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ok</code> – All included checks passed.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>impaired</code> – At least one included check failed.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>initializing</code> – At least one included check is initializing, and no included check is impaired.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>insufficient-data</code> – At least one included check has insufficient data, and no included check is impaired or initializing.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>not-applicable</code> – No checks with <code>Aggregation</code> set to <code>included</code> apply to the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>suppressed</code> – Application status reporting is suppressed for the instance.</p>
-   *             </li>
-   *          </ul>
-   *          <p>Checks with <code>Aggregation</code> set to <code>excluded</code> do not affect this value.</p>
+   * The current instance-level application status. This status is derived from application status checks with `Aggregation` set to
+   * `included`. Possible values:
+   *
+   * - `ok` – All included checks passed.
+   * - `impaired` – At least one included check failed.
+   * - `initializing` – At least one included check is initializing, and no included check is impaired.
+   * - `insufficient-data` – At least one included check has insufficient data, and no included check is impaired or initializing.
+   * - `not-applicable` – No checks with `Aggregation` set to `included` apply to the instance.
+   * - `suppressed` – Application status reporting is suppressed for the instance.
+   *
+   * Checks with `Aggregation` set to `excluded` do not affect this value.
+   *
    * @public
    */
   Status?: ApplicationStatusEnum | undefined;
 
   /**
-   * <p>The date and time of the last status update.</p>
+   * The date and time of the last status update.
+   *
    * @public
    */
   StatusTimeStamp?: Date | undefined;
 
   /**
-   * <p>The date and time when the current status started.</p>
+   * The date and time when the current status started.
+   *
    * @public
    */
   StatusSince?: Date | undefined;
 
   /**
-   * <p>The date and time when application status reporting resumes after suppression.</p>
+   * The date and time when application status reporting resumes after suppression.
+   *
    * @public
    */
   ResumeAt?: Date | undefined;
 
   /**
-   * <p>Details about the application status checks for the instance.</p>
+   * Details about the application status checks for the instance.
+   *
    * @public
    */
   Details?: ApplicationStatusDetail[] | undefined;
 }
 
 /**
- * <p>Describes the application status for an instance.</p>
+ * Describes the application status for an instance.
+ *
  * @public
  */
 export interface InstanceApplicationStatus {
   /**
-   * <p>The ID of the instance.</p>
+   * The ID of the instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The Availability Zone of the instance.</p>
+   * The Availability Zone of the instance.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone of the instance.</p>
+   * The ID of the Availability Zone of the instance.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The application status for the instance.</p>
+   * The application status for the instance.
+   *
    * @public
    */
   ApplicationStatus?: ApplicationStatus | undefined;
 
   /**
-   * <p>The tags assigned to the instance.</p>
+   * The tags assigned to the instance.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Describes the application statuses for instances.</p>
+ * Describes the application statuses for instances.
+ *
  * @public
  */
 export interface ApplicationStatusesResponseType {
   /**
-   * <p>The application status information for the instances.</p>
+   * The application status information for the instances.
+   *
    * @public
    */
   Instances?: InstanceApplicationStatus[] | undefined;
@@ -6155,14 +6581,15 @@ export interface ApplicationStatusesResponseType {
  */
 export interface DescribeApplicationStatusResult {
   /**
-   * <p>The application statuses for the specified instances.</p>
+   * The application statuses for the specified instances.
+   *
    * @public
    */
   ApplicationStatuses?: ApplicationStatusesResponseType | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6173,81 +6600,82 @@ export interface DescribeApplicationStatusResult {
  */
 export interface DescribeApplicationStatusCheckAssociationsRequest {
   /**
-   * <p>The IDs of the application status checks for which to describe associations.</p>
+   * The IDs of the application status checks for which to describe associations.
+   *
    * @public
    */
   ApplicationStatusCheckIds?: string[] | undefined;
 
   /**
-   * <p>The filters to use to limit the results.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>association-type</code> – The type of association. Valid values: <code>tag</code> and <code>instance-id</code>.</p>
-   *             </li>
-   *          </ul>
+   * The filters to use to limit the results.
+   *
+   * - `association-type` – The type of association. Valid values: `tag` and `instance-id`.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Information about an application status check association. Each item in the <code>associationSet</code> of a <code>DescribeApplicationStatusCheckAssociations</code> response is of this type.</p>
+ * Information about an application status check association. Each item in the `associationSet` of a
+ * `DescribeApplicationStatusCheckAssociations` response is of this type.
+ *
  * @public
  */
 export interface ApplicationStatusCheckAssociationObject {
   /**
-   * <p>The ID of the application status check.</p>
+   * The ID of the application status check.
+   *
    * @public
    */
   ApplicationStatusCheckId?: string | undefined;
 
   /**
-   * <p>The type of target that the application status check is associated with. Possible values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code> – The check applies to current and future instances with a matching tag key-value pair.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> – The check applies to a specific instance.</p>
-   *             </li>
-   *          </ul>
+   * The type of target that the application status check is associated with. Possible values:
+   *
+   * - `tag` – The check applies to current and future instances with a matching tag key-value pair.
+   * - `instance-id` – The check applies to a specific instance.
+   *
    * @public
    */
   AssociationType?: AssociationTypeEnum | undefined;
 
   /**
-   * <p>The key for the association. This value is present only for tag-based associations, where it contains the tag key. For instance-based associations, this value is absent.</p>
+   * The key for the association. This value is present only for tag-based associations, where it contains the tag key. For instance-based
+   * associations, this value is absent.
+   *
    * @public
    */
   Key?: string | undefined;
 
   /**
-   * <p>The value for the association target. For tag-based associations, this is the tag value. For instance-based associations, this is the instance ID (for example, <code>i-0123456789abcdef0</code>).</p>
+   * The value for the association target. For tag-based associations, this is the tag value. For instance-based associations, this is the
+   * instance ID (for example, `i-0123456789abcdef0`).
+   *
    * @public
    */
   Value?: string | undefined;
@@ -6258,20 +6686,22 @@ export interface ApplicationStatusCheckAssociationObject {
  */
 export interface DescribeApplicationStatusCheckAssociationsResult {
   /**
-   * <p>The associations for the specified application status checks.</p>
+   * The associations for the specified application status checks.
+   *
    * @public
    */
   Associations?: ApplicationStatusCheckAssociationObject[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The tags associated with the application status checks.</p>
+   * The tags associated with the application status checks.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -6282,47 +6712,49 @@ export interface DescribeApplicationStatusCheckAssociationsResult {
  */
 export interface DescribeApplicationStatusChecksRequest {
   /**
-   * <p>The IDs of the application status checks to describe.</p>
+   * The IDs of the application status checks to describe.
+   *
    * @public
    */
   ApplicationStatusCheckIds?: string[] | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>aggregation</code> – The aggregation setting. Valid values: <code>included</code> and <code>excluded</code>.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `aggregation` – The aggregation setting. Valid values: `included` and `excluded`.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
+   * the output. For more information, see
+   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Specifies whether to include recently deleted application status checks that remain available during the deletion grace period. If you omit this parameter or set it to <code>false</code>, the response includes only active checks.</p>
+   * Specifies whether to include recently deleted application status checks that remain available during the deletion grace period. If you
+   * omit this parameter or set it to `false`, the response includes only active checks.
+   *
    * @public
    */
   IncludeAll?: boolean | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -6333,14 +6765,15 @@ export interface DescribeApplicationStatusChecksRequest {
  */
 export interface DescribeApplicationStatusChecksResult {
   /**
-   * <p>Information about the application status checks.</p>
+   * Information about the application status checks.
+   *
    * @public
    */
   ApplicationStatusChecks?: ApplicationStatusCheckResponseObject[] | undefined;
 
   /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
-   *          are no more items to return.</p>
+   * The token to include in another request to get the next page of items. This value is `null` when there are no more items to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6351,248 +6784,214 @@ export interface DescribeApplicationStatusChecksResult {
  */
 export interface DescribeAvailabilityZonesRequest {
   /**
-   * <p>The names of the Availability Zones, Local Zones, and Wavelength Zones.</p>
+   * The names of the Availability Zones, Local Zones, and Wavelength Zones.
+   *
    * @public
    */
   ZoneNames?: string[] | undefined;
 
   /**
-   * <p>The IDs of the Availability Zones, Local Zones, and Wavelength Zones.</p>
+   * The IDs of the Availability Zones, Local Zones, and Wavelength Zones.
+   *
    * @public
    */
   ZoneIds?: string[] | undefined;
 
   /**
-   * <p>Include all Availability Zones, Local Zones, and Wavelength Zones regardless of your
-   *       opt-in status.</p>
-   *          <p>If you do not use this parameter, the results include only the zones for the Regions where you have chosen the option to opt in.</p>
+   * Include all Availability Zones, Local Zones, and Wavelength Zones regardless of your opt-in status.
+   *
+   * If you do not use this parameter, the results include only the zones for the Regions where you have chosen the option to opt in.
+   *
    * @public
    */
   AllAvailabilityZones?: boolean | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>group-long-name</code> - The long name of the zone group for the Availability Zone (for
-   *           example, <code>US West (Oregon) 1</code>), the Local Zone (for example, for Zone group <code>us-west-2-lax-1</code>, it is <code>US West (Los Angeles)</code>,
-   *           or the Wavelength Zone (for example, for Zone group <code>us-east-1-wl1</code>, it is <code>US East (Verizon)</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>group-name</code> - The name of the zone group for the Availability Zone (for
-   *           example, <code>us-east-1-zg-1</code>), the Local Zone (for example, <code>us-west-2-lax-1</code>),
-   *           or the Wavelength Zone (for example, <code>us-east-1-wl1</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>message</code> - The Zone message.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>opt-in-status</code> - The opt-in status (<code>opted-in</code> |
-   *             <code>not-opted-in</code> | <code>opt-in-not-required</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>parent-zone-id</code> - The ID of the zone that handles some of the Local Zone
-   *           and Wavelength Zone control plane operations, such as API calls.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>parent-zone-name</code> - The ID of the zone that handles some of the Local Zone
-   *           and Wavelength Zone control plane operations, such as API calls.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>region-name</code> - The name of the Region for the Zone (for example,
-   *             <code>us-east-1</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the Availability Zone, the Local Zone, or the
-   *           Wavelength Zone (<code>available</code> | <code>unavailable</code> |
-   *             <code>constrained</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>zone-id</code> - The ID of the Availability Zone (for example,
-   *             <code>use1-az1</code>), the Local Zone (for example, <code>usw2-lax1-az1</code>), or the
-   *           Wavelength Zone (for example, <code>us-east-1-wl1-bos-wlz-1</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>zone-name</code> - The name of the Availability Zone (for example,
-   *             <code>us-east-1a</code>), the Local Zone (for example, <code>us-west-2-lax-1a</code>), or
-   *           the Wavelength Zone (for example, <code>us-east-1-wl1-bos-wlz-1</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>zone-type</code> - The type of zone (<code>availability-zone</code> |
-   *           <code>local-zone</code> | <code>wavelength-zone</code>).</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `group-long-name` - The long name of the zone group for the Availability Zone (for example, `US West (Oregon) 1`), the Local Zone
+   *   (for example, for Zone group `us-west-2-lax-1`, it is `US West (Los Angeles)`, or the Wavelength Zone (for example, for Zone group
+   *   `us-east-1-wl1`, it is `US East (Verizon)`.
+   * - `group-name` - The name of the zone group for the Availability Zone (for example, `us-east-1-zg-1`), the Local Zone (for example,
+   *   `us-west-2-lax-1`), or the Wavelength Zone (for example, `us-east-1-wl1`).
+   * - `message` - The Zone message.
+   * - `opt-in-status` - The opt-in status (`opted-in` | `not-opted-in` | `opt-in-not-required`).
+   * - `parent-zone-id` - The ID of the zone that handles some of the Local Zone and Wavelength Zone control plane operations, such as API
+   *   calls.
+   * - `parent-zone-name` - The ID of the zone that handles some of the Local Zone and Wavelength Zone control plane operations, such as API
+   *   calls.
+   * - `region-name` - The name of the Region for the Zone (for example, `us-east-1`).
+   * - `state` - The state of the Availability Zone, the Local Zone, or the Wavelength Zone (`available` | `unavailable` | `constrained`).
+   * - `zone-id` - The ID of the Availability Zone (for example, `use1-az1`), the Local Zone (for example, `usw2-lax1-az1`), or the
+   *   Wavelength Zone (for example, `us-east-1-wl1-bos-wlz-1`).
+   * - `zone-name` - The name of the Availability Zone (for example, `us-east-1a`), the Local Zone (for example, `us-west-2-lax-1a`), or the
+   *   Wavelength Zone (for example, `us-east-1-wl1-bos-wlz-1`).
+   * - `zone-type` - The type of zone (`availability-zone` | `local-zone` | `wavelength-zone`).
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 }
 
 /**
- * <p>Describes the geography information for an Availability Zone or Local Zone.</p>
+ * Describes the geography information for an Availability Zone or Local Zone.
+ *
  * @public
  */
 export interface AvailabilityZoneGeography {
   /**
-   * <p>The name of the geography, for example, <code>United States of America</code>.</p>
+   * The name of the geography, for example, `United States of America`.
+   *
    * @public
    */
   Name?: string | undefined;
 }
 
 /**
- * <p>Describes a message about an Availability Zone, Local Zone, or Wavelength Zone.</p>
+ * Describes a message about an Availability Zone, Local Zone, or Wavelength Zone.
+ *
  * @public
  */
 export interface AvailabilityZoneMessage {
   /**
-   * <p>The message about the Availability Zone, Local Zone, or Wavelength Zone.</p>
+   * The message about the Availability Zone, Local Zone, or Wavelength Zone.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>Describes the sub-geography information for an Availability Zone or Local Zone.</p>
+ * Describes the sub-geography information for an Availability Zone or Local Zone.
+ *
  * @public
  */
 export interface AvailabilityZoneSubGeography {
   /**
-   * <p>The name of the sub-geography, for example, <code>Oregon.</code>
-   *          </p>
+   * The name of the sub-geography, for example, `Oregon.`
+   *
    * @public
    */
   Name?: string | undefined;
 }
 
 /**
- * <p>Describes Availability Zones, Local Zones, and Wavelength Zones.</p>
+ * Describes Availability Zones, Local Zones, and Wavelength Zones.
+ *
  * @public
  */
 export interface AvailabilityZone {
   /**
-   * <p>For Availability Zones, this parameter always has the value of
-   *         <code>opt-in-not-required</code>.</p>
-   *          <p>For Local Zones and Wavelength Zones, this parameter is the opt-in status. The possible
-   *       values are <code>opted-in</code> and <code>not-opted-in</code>.</p>
+   * For Availability Zones, this parameter always has the value of `opt-in-not-required`.
+   *
+   * For Local Zones and Wavelength Zones, this parameter is the opt-in status. The possible values are `opted-in` and `not-opted-in`.
+   *
    * @public
    */
   OptInStatus?: AvailabilityZoneOptInStatus | undefined;
 
   /**
-   * <p>Any messages about the Availability Zone, Local Zone, or Wavelength Zone.</p>
+   * Any messages about the Availability Zone, Local Zone, or Wavelength Zone.
+   *
    * @public
    */
   Messages?: AvailabilityZoneMessage[] | undefined;
 
   /**
-   * <p>The name of the Region.</p>
+   * The name of the Region.
+   *
    * @public
    */
   RegionName?: string | undefined;
 
   /**
-   * <p>The name of the Availability Zone, Local Zone, or Wavelength Zone.</p>
+   * The name of the Availability Zone, Local Zone, or Wavelength Zone.
+   *
    * @public
    */
   ZoneName?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone, Local Zone, or Wavelength Zone.</p>
+   * The ID of the Availability Zone, Local Zone, or Wavelength Zone.
+   *
    * @public
    */
   ZoneId?: string | undefined;
 
   /**
-   * <p>The name of the zone group. For example:</p>
-   *          <ul>
-   *             <li>
-   *                <p>Availability Zones - <code>us-east-1-zg-1</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>Local Zones - <code>us-west-2-lax-1</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>Wavelength Zones - <code>us-east-1-wl1-bos-wlz-1</code>
-   *                </p>
-   *             </li>
-   *          </ul>
+   * The name of the zone group. For example:
+   *
+   * - Availability Zones - `us-east-1-zg-1`
+   * - Local Zones - `us-west-2-lax-1`
+   * - Wavelength Zones - `us-east-1-wl1-bos-wlz-1`
+   *
    * @public
    */
   GroupName?: string | undefined;
 
   /**
-   * <p>The name of the network border group.</p>
+   * The name of the network border group.
+   *
    * @public
    */
   NetworkBorderGroup?: string | undefined;
 
   /**
-   * <p>The type of zone.</p>
-   *          <p>Valid values: <code>availability-zone</code> | <code>local-zone</code> |
-   *         <code>wavelength-zone</code>
-   *          </p>
+   * The type of zone.
+   *
+   * Valid values: `availability-zone` | `local-zone` | `wavelength-zone`
+   *
    * @public
    */
   ZoneType?: string | undefined;
 
   /**
-   * <p>The name of the zone that handles some of the Local Zone or Wavelength Zone control plane
-   *       operations, such as API calls.</p>
+   * The name of the zone that handles some of the Local Zone or Wavelength Zone control plane operations, such as API calls.
+   *
    * @public
    */
   ParentZoneName?: string | undefined;
 
   /**
-   * <p>The ID of the zone that handles some of the Local Zone or Wavelength Zone control plane
-   *       operations, such as API calls.</p>
+   * The ID of the zone that handles some of the Local Zone or Wavelength Zone control plane operations, such as API calls.
+   *
    * @public
    */
   ParentZoneId?: string | undefined;
 
   /**
-   * <p>The long name of the Availability Zone group, Local Zone group, or Wavelength Zone
-   *       group.</p>
+   * The long name of the Availability Zone group, Local Zone group, or Wavelength Zone group.
+   *
    * @public
    */
   GroupLongName?: string | undefined;
 
   /**
-   * <p>The geography information for the Availability Zone or Local Zone. The geography is returned as a list.</p>
+   * The geography information for the Availability Zone or Local Zone. The geography is returned as a list.
+   *
    * @public
    */
   Geography?: AvailabilityZoneGeography[] | undefined;
 
   /**
-   * <p>The sub-geography information for the Availability Zone or Local Zone. The sub-geography is returned
-   *       as a list.</p>
+   * The sub-geography information for the Availability Zone or Local Zone. The sub-geography is returned as a list.
+   *
    * @public
    */
   SubGeography?: AvailabilityZoneSubGeography[] | undefined;
 
   /**
-   * <p>The state of the Availability Zone, Local Zone, or Wavelength Zone. The possible values are
-   *         <code>available</code>, <code>unavailable</code>, and <code>constrained</code>.</p>
+   * The state of the Availability Zone, Local Zone, or Wavelength Zone. The possible values are `available`, `unavailable`, and
+   * `constrained`.
+   *
    * @public
    */
   State?: AvailabilityZoneState | undefined;
@@ -6603,7 +7002,8 @@ export interface AvailabilityZone {
  */
 export interface DescribeAvailabilityZonesResult {
   /**
-   * <p>Information about the Availability Zones, Local Zones, and Wavelength Zones.</p>
+   * Information about the Availability Zones, Local Zones, and Wavelength Zones.
+   *
    * @public
    */
   AvailabilityZones?: AvailabilityZone[] | undefined;
@@ -6614,64 +7014,73 @@ export interface DescribeAvailabilityZonesResult {
  */
 export interface DescribeAwsNetworkPerformanceMetricSubscriptionsRequest {
   /**
-   * <p>The maximum number of results to return with a single call.
-   *    To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+   * The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned
+   * `nextToken` value.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>One or more filters.</p>
+   * One or more filters.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 }
 
 /**
- * <p>Describes an Infrastructure Performance subscription.</p>
+ * Describes an Infrastructure Performance subscription.
+ *
  * @public
  */
 export interface Subscription {
   /**
-   * <p>The Region or Availability Zone that's the source for the subscription. For example, <code>us-east-1</code>.</p>
+   * The Region or Availability Zone that's the source for the subscription. For example, `us-east-1`.
+   *
    * @public
    */
   Source?: string | undefined;
 
   /**
-   * <p>The Region or Availability Zone that's the target for the subscription. For example, <code>eu-west-1</code>.</p>
+   * The Region or Availability Zone that's the target for the subscription. For example, `eu-west-1`.
+   *
    * @public
    */
   Destination?: string | undefined;
 
   /**
-   * <p>The metric used for the subscription.</p>
+   * The metric used for the subscription.
+   *
    * @public
    */
   Metric?: MetricType | undefined;
 
   /**
-   * <p>The statistic used for the subscription.</p>
+   * The statistic used for the subscription.
+   *
    * @public
    */
   Statistic?: StatisticType | undefined;
 
   /**
-   * <p>The data aggregation time for the subscription.</p>
+   * The data aggregation time for the subscription.
+   *
    * @public
    */
   Period?: PeriodType | undefined;
@@ -6682,13 +7091,15 @@ export interface Subscription {
  */
 export interface DescribeAwsNetworkPerformanceMetricSubscriptionsResult {
   /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * The token to use to retrieve the next page of results. This value is `null` when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Describes the current Infrastructure Performance subscriptions.</p>
+   * Describes the current Infrastructure Performance subscriptions.
+   *
    * @public
    */
   Subscriptions?: Subscription[] | undefined;
@@ -6699,68 +7110,36 @@ export interface DescribeAwsNetworkPerformanceMetricSubscriptionsResult {
  */
 export interface DescribeBundleTasksRequest {
   /**
-   * <p>The bundle task IDs.</p>
-   *          <p>Default: Describes all your bundle tasks.</p>
+   * The bundle task IDs.
+   *
+   * Default: Describes all your bundle tasks.
+   *
    * @public
    */
   BundleIds?: string[] | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>bundle-id</code> - The ID of the bundle task.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>error-code</code> - If the task failed, the error code returned.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>error-message</code> - If the task failed, the error message returned.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The ID of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>progress</code> - The level of task completion, as a percentage (for example,
-   *           20%).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>s3-bucket</code> - The Amazon S3 bucket to store the AMI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>s3-prefix</code> - The beginning of the AMI name.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>start-time</code> - The time the task started (for example,
-   *           2013-09-15T17:15:20.000Z).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the task (<code>pending</code> |
-   *             <code>waiting-for-shutdown</code> | <code>bundling</code> | <code>storing</code> |
-   *             <code>cancelling</code> | <code>complete</code> | <code>failed</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>update-time</code> - The time of the most recent update for the task.</p>
-   *             </li>
-   *          </ul>
+   * The filters.
+   *
+   * - `bundle-id` - The ID of the bundle task.
+   * - `error-code` - If the task failed, the error code returned.
+   * - `error-message` - If the task failed, the error message returned.
+   * - `instance-id` - The ID of the instance.
+   * - `progress` - The level of task completion, as a percentage (for example, 20%).
+   * - `s3-bucket` - The Amazon S3 bucket to store the AMI.
+   * - `s3-prefix` - The beginning of the AMI name.
+   * - `start-time` - The time the task started (for example, 2013-09-15T17:15:20.000Z).
+   * - `state` - The state of the task (`pending` | `waiting-for-shutdown` | `bundling` | `storing` | `cancelling` | `complete` | `failed`).
+   * - `update-time` - The time of the most recent update for the task.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
@@ -6771,7 +7150,8 @@ export interface DescribeBundleTasksRequest {
  */
 export interface DescribeBundleTasksResult {
   /**
-   * <p>Information about the bundle tasks.</p>
+   * Information about the bundle tasks.
+   *
    * @public
    */
   BundleTasks?: BundleTask[] | undefined;
@@ -6782,22 +7162,24 @@ export interface DescribeBundleTasksResult {
  */
 export interface DescribeByoipCidrsRequest {
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+   * The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned
+   * `nextToken` value.
+   *
    * @public
    */
   MaxResults: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;

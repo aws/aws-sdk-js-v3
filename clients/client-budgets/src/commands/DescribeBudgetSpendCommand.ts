@@ -23,16 +23,15 @@ export interface DescribeBudgetSpendCommandInput extends DescribeBudgetSpendRequ
 export interface DescribeBudgetSpendCommandOutput extends DescribeBudgetSpendResponse, __MetadataBearer {}
 
 /**
- * <p>Describes the spend of a budget for the budget's current period. Use this operation
- *          with a budget that uses the <code>PublicOnDemandCost</code> or
- *             <code>EstimatedContractedCost</code> metric.</p>
- *          <p>By default, the response has one row for each budget limit. If the budget has
- *             <code>BudgetLimitDimensions</code>, set <code>GroupBy</code> to the budget's
- *             <code>SpendAttributions</code> key to get one row for each principal instead. Use
- *             <code>FilterExpression</code> to return only some principals. Rows are sorted by
- *          spend, from highest to lowest.</p>
- *          <p>Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional
- *          results.</p>
+ * Describes the spend of a budget for the budget's current period. Use this operation with a budget that uses the `PublicOnDemandCost` or
+ * `EstimatedContractedCost` metric.
+ *
+ * By default, the response has one row for each budget limit. If the budget has `BudgetLimitDimensions`, set `GroupBy` to the budget's
+ * `SpendAttributions` key to get one row for each principal instead. Use `FilterExpression` to return only some principals. Rows are
+ * sorted by spend, from highest to lowest.
+ *
+ * Results are paginated. Use the `NextToken` parameter to retrieve additional results.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -193,30 +192,36 @@ export interface DescribeBudgetSpendCommandOutput extends DescribeBudgetSpendRes
  * @see {@link BudgetsClientResolvedConfig | config} for BudgetsClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You are not authorized to use this operation with the given parameters.</p>
+ *
+ * You are not authorized to use this operation with the given parameters.
  *
  * @throws {@link ExpiredNextTokenException} (client fault)
- *  <p>The pagination token expired.</p>
+ *
+ * The pagination token expired.
  *
  * @throws {@link InternalErrorException} (server fault)
- *  <p>An error on the server occurred during the processing of your request. Try again later.</p>
+ *
+ * An error on the server occurred during the processing of your request. Try again later.
  *
  * @throws {@link InvalidNextTokenException} (client fault)
- *  <p>The pagination token is invalid.</p>
+ *
+ * The pagination token is invalid.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>An error on the client occurred. Typically, the cause is an invalid input value.</p>
+ *
+ * An error on the client occurred. Typically, the cause is an invalid input value.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>We can’t locate the resource that you specified.</p>
+ *
+ * We can’t locate the resource that you specified.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The number of API requests has exceeded the maximum allowed API request throttling limit
- *       for the account.</p>
+ *
+ * The number of API requests has exceeded the maximum allowed API request throttling limit for the account.
  *
  * @throws {@link BudgetsServiceException}
- * <p>Base exception class for all service exceptions from Budgets service.</p>
  *
+ * Base exception class for all service exceptions from Budgets service.
  *
  * @public
  */

@@ -5,7 +5,10 @@ import { CredentialBrokerServiceException as __BaseException } from "./Credentia
 import type { AccessDeniedReason, ConflictExceptionReason, ValidationExceptionReason } from "./enums";
 
 /**
- * <p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>
+ * The caller is not authorized to perform the request, or a resource the request depends on refused access. `reason` distinguishes a
+ * denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or
+ * external identity provider, which usually points at a permission or configuration fix outside this API.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -34,7 +37,9 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request conflicts with the current state of the resource. Nothing was changed. Depending on <code>reason</code>, the request may succeed if retried once the resource reaches a settled state, or it may require different input (for example a name that is not already taken).</p>
+ * The request conflicts with the current state of the resource. Nothing was changed. Depending on `reason`, the request may succeed if
+ * retried once the resource reaches a settled state, or it may require different input (for example a name that is not already taken).
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -42,13 +47,15 @@ export class ConflictException extends __BaseException {
   readonly name = "ConflictException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The identifier of the resource the request conflicted with, when the service attributes the conflict to a single resource.</p>
+   * The identifier of the resource the request conflicted with, when the service attributes the conflict to a single resource.
+   *
    * @public
    */
   resourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource named by <code>resourceId</code>, when present.</p>
+   * The type of the resource named by `resourceId`, when present.
+   *
    * @public
    */
   resourceType?: string | undefined;
@@ -77,7 +84,9 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or update, read the resource back before retrying. Retryable: the same request may succeed later.</p>
+ * The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or
+ * update, read the resource back before retrying. Retryable: the same request may succeed later.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -86,7 +95,8 @@ export class InternalServerException extends __BaseException {
   readonly $fault = "server" as const;
   $retryable = {};
   /**
-   * <p>The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.</p>
+   * The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -106,7 +116,9 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is still being created, can also be reported this way.</p>
+ * The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is
+ * still being created, can also be reported this way.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -114,13 +126,15 @@ export class ResourceNotFoundException extends __BaseException {
   readonly name = "ResourceNotFoundException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The identifier of the resource that could not be found, echoed from the request.</p>
+   * The identifier of the resource that could not be found, echoed from the request.
+   *
    * @public
    */
   resourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource named by <code>resourceId</code>, when present.</p>
+   * The type of the resource named by `resourceId`, when present.
+   *
    * @public
    */
   resourceType?: string | undefined;
@@ -141,7 +155,9 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>A downstream dependency the broker relies on is temporarily unavailable, notably the customer's external IdP token/discovery endpoint (upstream 5xx, <code>server_error</code>, or <code>temporarily_unavailable</code>). Retryable: the same request may succeed later.</p>
+ * A downstream dependency the broker relies on is temporarily unavailable, notably the customer's external IdP token/discovery endpoint
+ * (upstream 5xx, `server_error`, or `temporarily_unavailable`). Retryable: the same request may succeed later.
+ *
  * @public
  */
 export class ServiceUnavailableException extends __BaseException {
@@ -150,7 +166,8 @@ export class ServiceUnavailableException extends __BaseException {
   readonly $fault = "server" as const;
   $retryable = {};
   /**
-   * <p>The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.</p>
+   * The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -170,7 +187,9 @@ export class ServiceUnavailableException extends __BaseException {
 }
 
 /**
- * <p>The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring <code>retryAfterSeconds</code> when it is present.</p>
+ * The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring
+ * `retryAfterSeconds` when it is present.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -181,7 +200,8 @@ export class ThrottlingException extends __BaseException {
     throttling: true,
   };
   /**
-   * <p>The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.</p>
+   * The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -201,7 +221,9 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use <code>reason</code> to branch in code and <code>message</code> for the human-readable detail of which field or combination of fields was at fault.</p>
+ * The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use
+ * `reason` to branch in code and `message` for the human-readable detail of which field or combination of fields was at fault.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -230,7 +252,9 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The request would exceed a service quota, so it was rejected and nothing was created or changed. Delete resources that are no longer needed, or request a quota increase in Service Quotas using <code>serviceCode</code> and <code>quotaCode</code>, then retry.</p>
+ * The request would exceed a service quota, so it was rejected and nothing was created or changed. Delete resources that are no longer
+ * needed, or request a quota increase in Service Quotas using `serviceCode` and `quotaCode`, then retry.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -238,25 +262,29 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The identifier of the resource whose quota was exceeded, when the quota applies to a specific resource rather than the account.</p>
+   * The identifier of the resource whose quota was exceeded, when the quota applies to a specific resource rather than the account.
+   *
    * @public
    */
   resourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource named by <code>resourceId</code>, when present.</p>
+   * The type of the resource named by `resourceId`, when present.
+   *
    * @public
    */
   resourceType?: string | undefined;
 
   /**
-   * <p>The Service Quotas requirement that identifies the originating service.</p>
+   * The Service Quotas requirement that identifies the originating service.
+   *
    * @public
    */
   serviceCode?: string | undefined;
 
   /**
-   * <p>The Service Quotas requirement that identifies the originating quota.</p>
+   * The Service Quotas requirement that identifies the originating quota.
+   *
    * @public
    */
   quotaCode?: string | undefined;

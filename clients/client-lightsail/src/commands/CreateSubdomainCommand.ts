@@ -24,17 +24,15 @@ export interface CreateSubdomainCommandInput extends CreateSubdomainRequest {}
 export interface CreateSubdomainCommandOutput extends CreateSubdomainResult, __MetadataBearer {}
 
 /**
- * <p>Creates a Lightsail subdomain, such as <code>mysite</code>, with the web address
- *         <code>mysite.amazonlightsail.com</code>. After the subdomain is created, use the
- *         <code>UpdateSubdomainAssociation</code> action to associate it with a Lightsail
- *       resource.</p>
- *          <p>When you create a nested subdomain, such as <code>blog.mysite</code>, and you don't
- *       already have the top-level subdomain (<code>mysite</code>), Lightsail adds the top-level
- *       subdomain to your account in the <code>IMPLICIT</code> state.</p>
- *          <p>You can have up to 30 subdomains in your account. Nested subdomains, subdomains in the
- *         <code>CREATE_FAILED</code> state, and deleted subdomains that other accounts can't create yet
- *       count toward this quota. Subdomains in the <code>IMPLICIT</code> state don't count toward this
- *       quota.</p>
+ * Creates a Lightsail subdomain, such as `mysite`, with the web address `mysite.amazonlightsail.com`. After the subdomain is created, use
+ * the `UpdateSubdomainAssociation` action to associate it with a Lightsail resource.
+ *
+ * When you create a nested subdomain, such as `blog.mysite`, and you don't already have the top-level subdomain (`mysite`), Lightsail
+ * adds the top-level subdomain to your account in the `IMPLICIT` state.
+ *
+ * You can have up to 30 subdomains in your account. Nested subdomains, subdomains in the `CREATE_FAILED` state, and deleted subdomains
+ * that other accounts can't create yet count toward this quota. Subdomains in the `IMPLICIT` state don't count toward this quota.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -146,34 +144,35 @@ export interface CreateSubdomainCommandOutput extends CreateSubdomainResult, __M
  * @see {@link LightsailClientResolvedConfig | config} for LightsailClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Lightsail throws this exception when the user cannot be authenticated or uses invalid
- *       credentials to access a resource.</p>
+ *
+ * Lightsail throws this exception when the user cannot be authenticated or uses invalid credentials to access a resource.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>Lightsail throws this exception when user input does not conform to the validation rules
- *       of an input field.</p>
- *          <note>
- *             <p>Domain and distribution APIs are only available in the N. Virginia
- *           (<code>us-east-1</code>) Amazon Web Services Region. Please set your Amazon Web Services
- *         Region configuration to <code>us-east-1</code> to create, view, or edit these
- *         resources.</p>
- *          </note>
+ *
+ * Lightsail throws this exception when user input does not conform to the validation rules of an input field.
+ *
+ * > **Note:** Domain and distribution APIs are only available in the N. Virginia (`us-east-1`) Amazon Web Services Region. Please set
+ * > your Amazon Web Services Region configuration to `us-east-1` to create, view, or edit these resources.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>Lightsail throws this exception when it cannot find a resource.</p>
+ *
+ * Lightsail throws this exception when it cannot find a resource.
  *
  * @throws {@link OperationFailureException} (client fault)
- *  <p>Lightsail throws this exception when an operation fails to execute.</p>
+ *
+ * Lightsail throws this exception when an operation fails to execute.
  *
  * @throws {@link ServiceException} (server fault)
- *  <p>A general service exception.</p>
+ *
+ * A general service exception.
  *
  * @throws {@link UnauthenticatedException} (client fault)
- *  <p>Lightsail throws this exception when the user has not been authenticated.</p>
+ *
+ * Lightsail throws this exception when the user has not been authenticated.
  *
  * @throws {@link LightsailServiceException}
- * <p>Base exception class for all service exceptions from Lightsail service.</p>
  *
+ * Base exception class for all service exceptions from Lightsail service.
  *
  * @public
  */

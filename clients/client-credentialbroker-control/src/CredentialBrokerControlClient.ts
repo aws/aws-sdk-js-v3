@@ -294,7 +294,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -334,12 +335,17 @@ export type CredentialBrokerControlClientResolvedConfigType = __SmithyResolvedCo
 /**
  * @public
  *
- *  The resolved configuration interface of CredentialBrokerControlClient class. This is resolved and normalized from the {@link CredentialBrokerControlClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CredentialBrokerControlClient class. This is resolved and normalized from the
+ *  {@link CredentialBrokerControlClientConfig | constructor configuration interface}.
  */
 export interface CredentialBrokerControlClientResolvedConfig extends CredentialBrokerControlClientResolvedConfigType {}
 
 /**
- * <fullname>AWS IAM CredentialBroker Control</fullname> <p>AWS IAM CredentialBroker obtains, refreshes, authorizes and vaults credentials issued by external identity providers and authorization servers on behalf of your workloads, so the workloads never handle long-lived secrets directly.</p>
+ * AWS IAM CredentialBroker Control
+ *
+ * AWS IAM CredentialBroker obtains, refreshes, authorizes and vaults credentials issued by external identity providers and authorization
+ * servers on behalf of your workloads, so the workloads never handle long-lived secrets directly.
+ *
  * @public
  */
 export class CredentialBrokerControlClient extends __Client<
@@ -349,7 +355,8 @@ export class CredentialBrokerControlClient extends __Client<
   CredentialBrokerControlClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CredentialBrokerControlClient class. This is resolved and normalized from the {@link CredentialBrokerControlClientConfig | constructor configuration interface}.
+   * The resolved configuration of CredentialBrokerControlClient class. This is resolved and normalized from the
+   * {@link CredentialBrokerControlClientConfig | constructor configuration interface}.
    */
   readonly config: CredentialBrokerControlClientResolvedConfig;
 

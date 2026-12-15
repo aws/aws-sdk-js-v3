@@ -26,7 +26,25 @@ export interface BatchCreateCertificateAuthorityReplicaCommandInput extends Batc
 export interface BatchCreateCertificateAuthorityReplicaCommandOutput extends BatchCreateCertificateAuthorityReplicaResponse, __MetadataBearer {}
 
 /**
- * <p>Creates replicas of an <code>ACTIVE</code> multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region.</p> <p>If the request is not valid, for example because the primary CA is not <code>ACTIVE</code>, the operation returns an error and creates no replicas.</p> <p>Amazon Web Services Private CA processes each Region independently and lists the results under <code>Successful</code> or <code>Failed</code>. For more information about failure reasons, see <code>FailedReplica</code>.</p> <p>To use this operation, you must have the <code>acm-pca:CreateCertificateAuthorityReplica</code> permission on the primary CA, and the <code>acm-pca:CreateCertificateAuthority</code> permission in each replica Region. If you tag the replicas, you must also have the <code>acm-pca:TagCertificateAuthority</code> permission in each replica Region. Amazon Web Services Private CA checks <code>acm-pca:CreateCertificateAuthorityReplica</code> once for each replica. If any replica is denied, the whole request is denied and Amazon Web Services Private CA creates no replicas.</p> <p>Amazon Web Services Private CA creates replicas asynchronously. To check the status of each replica, use the <code>ListCertificateAuthorityReplicas</code> operation.</p>
+ * Creates replicas of an `ACTIVE` multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this
+ * operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the
+ * Region, and counts against the CA quota of its Region.
+ *
+ * If the request is not valid, for example because the primary CA is not `ACTIVE`, the operation returns an error and creates no
+ * replicas.
+ *
+ * Amazon Web Services Private CA processes each Region independently and lists the results under `Successful` or `Failed`. For more
+ * information about failure reasons, see `FailedReplica`.
+ *
+ * To use this operation, you must have the `acm-pca:CreateCertificateAuthorityReplica` permission on the primary CA, and the
+ * `acm-pca:CreateCertificateAuthority` permission in each replica Region. If you tag the replicas, you must also have the
+ * `acm-pca:TagCertificateAuthority` permission in each replica Region. Amazon Web Services Private CA checks
+ * `acm-pca:CreateCertificateAuthorityReplica` once for each replica. If any replica is denied, the whole request is denied and Amazon Web
+ * Services Private CA creates no replicas.
+ *
+ * Amazon Web Services Private CA creates replicas asynchronously. To check the status of each replica, use the
+ * `ListCertificateAuthorityReplicas` operation.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -79,20 +97,24 @@ export interface BatchCreateCertificateAuthorityReplicaCommandOutput extends Bat
  * @see {@link ACMPCAClientResolvedConfig | config} for ACMPCAClient's `config` shape.
  *
  * @throws {@link InvalidArgsException} (client fault)
- *  <p>One or more of the specified arguments was not valid.</p>
+ *
+ * One or more of the specified arguments was not valid.
  *
  * @throws {@link InvalidArnException} (client fault)
- *  <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+ *
+ * The requested Amazon Resource Name (ARN) does not refer to an existing resource.
  *
  * @throws {@link InvalidStateException} (client fault)
- *  <p>The state of the private CA does not allow this action to occur.</p>
+ *
+ * The state of the private CA does not allow this action to occur.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
+ *
+ * A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.
  *
  * @throws {@link ACMPCAServiceException}
- * <p>Base exception class for all service exceptions from ACMPCA service.</p>
  *
+ * Base exception class for all service exceptions from ACMPCA service.
  *
  * @public
  */

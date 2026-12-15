@@ -432,7 +432,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -472,14 +473,17 @@ export type MemoryDBClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of MemoryDBClient class. This is resolved and normalized from the {@link MemoryDBClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MemoryDBClient class. This is resolved and normalized from the
+ *  {@link MemoryDBClientConfig | constructor configuration interface}.
  */
 export interface MemoryDBClientResolvedConfig extends MemoryDBClientResolvedConfigType {}
 
 /**
- * <p>MemoryDB is a fully managed, Redis OSS-compatible, in-memory database that delivers ultra-fast performance and Multi-AZ durability for modern applications built using microservices architectures.
+ * MemoryDB is a fully managed, Redis OSS-compatible, in-memory database that delivers ultra-fast performance and Multi-AZ durability for
+ * modern applications built using microservices architectures. MemoryDB stores the entire database in-memory, enabling low latency and
+ * high throughput data access. It is compatible with Redis OSS, a popular open source data store, enabling you to leverage Redis OSS’
+ * flexible and friendly data structures, APIs, and commands.
  *
- *        MemoryDB stores the entire database in-memory, enabling low latency and high throughput data access. It is compatible with Redis OSS, a popular open source data store, enabling you to leverage Redis OSS’ flexible and friendly data structures, APIs, and commands.</p>
  * @public
  */
 export class MemoryDBClient extends __Client<
@@ -489,7 +493,8 @@ export class MemoryDBClient extends __Client<
   MemoryDBClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MemoryDBClient class. This is resolved and normalized from the {@link MemoryDBClientConfig | constructor configuration interface}.
+   * The resolved configuration of MemoryDBClient class. This is resolved and normalized from the
+   * {@link MemoryDBClientConfig | constructor configuration interface}.
    */
   readonly config: MemoryDBClientResolvedConfig;
 

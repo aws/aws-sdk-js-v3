@@ -276,7 +276,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -316,22 +317,26 @@ export type IoTDataPlaneClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of IoTDataPlaneClient class. This is resolved and normalized from the {@link IoTDataPlaneClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of IoTDataPlaneClient class. This is resolved and normalized from the
+ *  {@link IoTDataPlaneClientConfig | constructor configuration interface}.
  */
 export interface IoTDataPlaneClientResolvedConfig extends IoTDataPlaneClientResolvedConfigType {}
 
 /**
- * <fullname>IoT data</fullname>
- *          <p>IoT data enables secure, bi-directional communication between Internet-connected things (such as sensors,
- *       actuators, embedded devices, or smart appliances) and the Amazon Web Services cloud. It implements a broker for applications and
- *       things to publish messages over HTTP (Publish) and retrieve, update, and delete shadows. A shadow is a
- *       persistent representation of your things and their state in the Amazon Web Services cloud.</p>
- *          <p>Find the endpoint address for actions in IoT data by running this CLI command:</p>
- *          <p>
- *             <code>aws iot describe-endpoint --endpoint-type iot:Data-ATS</code>
- *          </p>
- *          <p>The service name used by <a href="https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html">Amazon Web ServicesSignature Version 4</a>
- *       to sign requests is: <i>iotdevicegateway</i>.</p>
+ * IoT data
+ *
+ * IoT data enables secure, bi-directional communication between Internet-connected things (such as sensors, actuators, embedded devices,
+ * or smart appliances) and the Amazon Web Services cloud. It implements a broker for applications and things to publish messages over
+ * HTTP (Publish) and retrieve, update, and delete shadows. A shadow is a persistent representation of your things and their state in the
+ * Amazon Web Services cloud.
+ *
+ * Find the endpoint address for actions in IoT data by running this CLI command:
+ *
+ * `aws iot describe-endpoint --endpoint-type iot:Data-ATS`
+ *
+ * The service name used by [Amazon Web ServicesSignature Version
+ * 4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html) to sign requests is: *iotdevicegateway*.
+ *
  * @public
  */
 export class IoTDataPlaneClient extends __Client<
@@ -341,7 +346,8 @@ export class IoTDataPlaneClient extends __Client<
   IoTDataPlaneClientResolvedConfig
 > {
   /**
-   * The resolved configuration of IoTDataPlaneClient class. This is resolved and normalized from the {@link IoTDataPlaneClientConfig | constructor configuration interface}.
+   * The resolved configuration of IoTDataPlaneClient class. This is resolved and normalized from the
+   * {@link IoTDataPlaneClientConfig | constructor configuration interface}.
    */
   readonly config: IoTDataPlaneClientResolvedConfig;
 

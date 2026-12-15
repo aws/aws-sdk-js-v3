@@ -477,7 +477,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -517,12 +518,18 @@ export type NeptunedataClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of NeptunedataClient class. This is resolved and normalized from the {@link NeptunedataClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of NeptunedataClient class. This is resolved and normalized from the
+ *  {@link NeptunedataClientConfig | constructor configuration interface}.
  */
 export interface NeptunedataClientResolvedConfig extends NeptunedataClientResolvedConfigType {}
 
 /**
- * <fullname>Neptune Data API</fullname> <p>The Amazon Neptune data API provides SDK support for more than 40 of Neptune's data operations, including data loading, query execution, data inquiry, and machine learning. It supports the Gremlin and openCypher query languages, and is available in all SDK languages. It automatically signs API requests and greatly simplifies integrating Neptune into your applications.</p>
+ * Neptune Data API
+ *
+ * The Amazon Neptune data API provides SDK support for more than 40 of Neptune's data operations, including data loading, query
+ * execution, data inquiry, and machine learning. It supports the Gremlin and openCypher query languages, and is available in all SDK
+ * languages. It automatically signs API requests and greatly simplifies integrating Neptune into your applications.
+ *
  * @public
  */
 export class NeptunedataClient extends __Client<
@@ -532,7 +539,8 @@ export class NeptunedataClient extends __Client<
   NeptunedataClientResolvedConfig
 > {
   /**
-   * The resolved configuration of NeptunedataClient class. This is resolved and normalized from the {@link NeptunedataClientConfig | constructor configuration interface}.
+   * The resolved configuration of NeptunedataClient class. This is resolved and normalized from the
+   * {@link NeptunedataClientConfig | constructor configuration interface}.
    */
   readonly config: NeptunedataClientResolvedConfig;
 

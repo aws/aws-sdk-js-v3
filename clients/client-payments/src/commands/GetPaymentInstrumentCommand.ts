@@ -23,7 +23,12 @@ export interface GetPaymentInstrumentCommandInput extends GetPaymentInstrumentRe
 export interface GetPaymentInstrumentCommandOutput extends GetPaymentInstrumentResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves a payment instrument on your account, including the details that are specific to its payment method, such as a card's last four digits. Identify the instrument by its Amazon Resource Name (ARN) or by its ID. <code>ListPaymentInstruments</code> returns both.</p> <p>To use this operation, you must have Amazon Web Services Identity and Access Management (IAM) permission for <code>payments:GetPaymentInstrument</code>. You can scope this permission to the instrument's ARN.</p>
+ * Retrieves a payment instrument on your account, including the details that are specific to its payment method, such as a card's last
+ * four digits. Identify the instrument by its Amazon Resource Name (ARN) or by its ID. `ListPaymentInstruments` returns both.
+ *
+ * To use this operation, you must have Amazon Web Services Identity and Access Management (IAM) permission for
+ * `payments:GetPaymentInstrument`. You can scope this permission to the instrument's ARN.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -95,23 +100,31 @@ export interface GetPaymentInstrumentCommandOutput extends GetPaymentInstrumentR
  * @see {@link PaymentsClientResolvedConfig | config} for PaymentsClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request is denied because you don't have sufficient access to perform this operation. Verify that you have the required permissions and try again. This error is also returned, instead of <code>ResourceNotFoundException</code>, when you aren't authorized for the resource, so the response doesn't reveal whether the resource exists.</p>
+ *
+ * The request is denied because you don't have sufficient access to perform this operation. Verify that you have the required permissions
+ * and try again. This error is also returned, instead of `ResourceNotFoundException`, when you aren't authorized for the resource, so the
+ * response doesn't reveal whether the resource exists.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing failed because of an unknown error, exception, or failure. Retry your request.</p>
+ *
+ * The request processing failed because of an unknown error, exception, or failure. Retry your request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource couldn't be found. Verify that the resource ID is correct. This error is returned only when you're authorized for the resource.</p>
+ *
+ * The requested resource couldn't be found. Verify that the resource ID is correct. This error is returned only when you're authorized
+ * for the resource.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+ *
+ * The request was denied due to request throttling. Reduce the frequency of your requests and try again.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. Check <code>reason</code> and <code>fieldList</code> for the cause, correct the request, and try again.</p>
+ *
+ * The request isn't valid. Check `reason` and `fieldList` for the cause, correct the request, and try again.
  *
  * @throws {@link PaymentsServiceException}
- * <p>Base exception class for all service exceptions from Payments service.</p>
  *
+ * Base exception class for all service exceptions from Payments service.
  *
  * @example Invoke GetPaymentInstrument
  * ```javascript

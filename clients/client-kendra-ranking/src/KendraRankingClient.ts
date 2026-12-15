@@ -267,7 +267,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -307,14 +308,14 @@ export type KendraRankingClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of KendraRankingClient class. This is resolved and normalized from the {@link KendraRankingClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KendraRankingClient class. This is resolved and normalized from the
+ *  {@link KendraRankingClientConfig | constructor configuration interface}.
  */
 export interface KendraRankingClientResolvedConfig extends KendraRankingClientResolvedConfigType {}
 
 /**
- * <p>Amazon Kendra Intelligent Ranking uses Amazon Kendra
- *             semantic search capabilities to intelligently re-rank a search
- *             service's results.</p>
+ * Amazon Kendra Intelligent Ranking uses Amazon Kendra semantic search capabilities to intelligently re-rank a search service's results.
+ *
  * @public
  */
 export class KendraRankingClient extends __Client<
@@ -324,7 +325,8 @@ export class KendraRankingClient extends __Client<
   KendraRankingClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KendraRankingClient class. This is resolved and normalized from the {@link KendraRankingClientConfig | constructor configuration interface}.
+   * The resolved configuration of KendraRankingClient class. This is resolved and normalized from the
+   * {@link KendraRankingClientConfig | constructor configuration interface}.
    */
   readonly config: KendraRankingClientResolvedConfig;
 

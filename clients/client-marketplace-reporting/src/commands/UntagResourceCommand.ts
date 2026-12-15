@@ -51,13 +51,16 @@ export interface UntagResourceCommandOutput extends UntagResourceOutput, __Metad
  * @see {@link MarketplaceReportingClientResolvedConfig | config} for MarketplaceReportingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The request is malformed, or it contains an error such as an invalid parameter. Ensure the request has all required parameters.</p>
+ *
+ * The request is malformed, or it contains an error such as an invalid parameter. Ensure the request has all required parameters.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The operation failed due to a server error.</p>
+ *
+ * The operation failed due to a server error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  The requested data subscription does not exist or is not owned by the calling account.
@@ -66,11 +69,12 @@ export interface UntagResourceCommandOutput extends UntagResourceOutput, __Metad
  *  The request was throttled. Retry with exponential backoff.
  *
  * @throws {@link UnauthorizedException} (client fault)
- *  <p>You do not have permission to perform this action.</p>
+ *
+ * You do not have permission to perform this action.
  *
  * @throws {@link MarketplaceReportingServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceReporting service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceReporting service.
  *
  * @example Removing tags from a data subscription
  * ```javascript

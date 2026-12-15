@@ -23,10 +23,9 @@ export interface TagResourceCommandInput extends TagResourceInput {}
 export interface TagResourceCommandOutput extends TagResourceOutput, __MetadataBearer {}
 
 /**
- * <p>Adds specified tags to a resource with the specified ARN. Existing tags
- *       on a resource are not changed if they are not specified in the request
- *       parameters. If you specify a tag key that already exists on the resource,
- *       the value in the request replaces the existing value.</p>
+ * Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not changed if they are not specified in the
+ * request parameters. If you specify a tag key that already exists on the resource, the value in the request replaces the existing value.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,34 +53,36 @@ export interface TagResourceCommandOutput extends TagResourceOutput, __MetadataB
  * @see {@link PollyClientResolvedConfig | config} for PollyClient's `config` shape.
  *
  * @throws {@link InvalidTagParameterException} (client fault)
- *  <p>The resource ARN or a tag in the request isn't valid. Specify the ARN
- *       of a supported resource in the Amazon Web Services account and Region of the request.
- *       Tag keys can have a maximum length of 128 characters, and tag values can
- *       have a maximum length of 256 characters. Correct the ARN or the tags, and
- *       then try again.</p>
+ *
+ * The resource ARN or a tag in the request isn't valid. Specify the ARN of a supported resource in the Amazon Web Services account and
+ * Region of the request. Tag keys can have a maximum length of 128 characters, and tag values can have a maximum length of 256
+ * characters. Correct the ARN or the tags, and then try again.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>Amazon Polly can't find the specified resource. Verify that the resource
- *       exists in the Amazon Web Services account and Region of the request and that its ARN or
- *       ID is spelled correctly, and then try again.</p>
+ *
+ * Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the
+ * request and that its ARN or ID is spelled correctly, and then try again.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>An unknown condition has caused a service failure.</p>
+ *
+ * An unknown condition has caused a service failure.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because of request throttling.</p>
+ *
+ * The request was denied because of request throttling.
  *
  * @throws {@link TooManyTagsException} (client fault)
- *  <p>The list of tags on the resource is over the limit. The maximum number
- *       of tags that can be applied to a resource is 50. Remove unused tags or
- *       reduce the number of tags in the request, and then try again.</p>
+ *
+ * The list of tags on the resource is over the limit. The maximum number of tags that can be applied to a resource is 50. Remove unused
+ * tags or reduce the number of tags in the request, and then try again.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link PollyServiceException}
- * <p>Base exception class for all service exceptions from Polly service.</p>
  *
+ * Base exception class for all service exceptions from Polly service.
  *
  * @example To add tags to a lexicon
  * ```javascript

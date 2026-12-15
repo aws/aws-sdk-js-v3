@@ -135,9 +135,8 @@ export interface DuplexStreamWithInitialMessagesCommandOutput extends DuplexStre
  * @throws {@link ServiceUnavailableError} (server fault)
  *
  * @throws {@link RestJsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestJsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestJsonProtocol service.
  */
 export class DuplexStreamWithInitialMessagesCommand extends command<DuplexStreamWithInitialMessagesCommandInput, DuplexStreamWithInitialMessagesCommandOutput>(
   _ep0,

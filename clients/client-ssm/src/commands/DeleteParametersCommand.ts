@@ -23,15 +23,14 @@ export interface DeleteParametersCommandInput extends DeleteParametersRequest {}
 export interface DeleteParametersCommandOutput extends DeleteParametersResult, __MetadataBearer {}
 
 /**
- * <p>Delete a list of parameters. After deleting a parameter, wait for at least 30 seconds to
- *    create a parameter with the same name.</p>
- *          <important>
- *             <p>This operation is authorized against the <code>ssm:DeleteParameters</code> action, not
- *     against <code>ssm:DeleteParameter</code>. Denying <code>ssm:DeleteParameter</code> for a
- *     parameter doesn't prevent a principal from deleting that parameter with this operation. For more
- *     information, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html">Restricting access to
- *      specific parameters and paths</a> in the <i>Amazon Web Services Systems Manager User Guide</i>.</p>
- *          </important>
+ * Delete a list of parameters. After deleting a parameter, wait for at least 30 seconds to create a parameter with the same name.
+ *
+ * > **Important:** This operation is authorized against the `ssm:DeleteParameters` action, not against `ssm:DeleteParameter`. Denying
+ * > `ssm:DeleteParameter` for a parameter doesn't prevent a principal from deleting that parameter with this operation. For more
+ * > information, see [Restricting access to specific parameters and
+ * > paths](https://docs.aws.amazon.com/systems-manager/latest/userguide/ps-restrict-parameter-access.html) in the *Amazon Web Services
+ * > Systems Manager User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,11 +64,12 @@ export interface DeleteParametersCommandOutput extends DeleteParametersResult, _
  * @see {@link SSMClientResolvedConfig | config} for SSMClient's `config` shape.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>An error occurred on the server side.</p>
+ *
+ * An error occurred on the server side.
  *
  * @throws {@link SSMServiceException}
- * <p>Base exception class for all service exceptions from SSM service.</p>
  *
+ * Base exception class for all service exceptions from SSM service.
  *
  * @public
  */

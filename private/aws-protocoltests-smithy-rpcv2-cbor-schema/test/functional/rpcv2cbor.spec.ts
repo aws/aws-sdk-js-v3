@@ -137,6 +137,10 @@ const equivalentContents = (expected: any, generated: any): boolean => {
     return expected === generated;
   }
 
+  if (expected instanceof Date || generated instanceof Date) {
+    return expected instanceof Date && generated instanceof Date && expected.getTime() === generated.getTime();
+  }
+
   // If a test fails with an issue in the below 6 lines, it's likely
   // due to an issue in the nestedness or existence of the property
   // being compared.
@@ -205,6 +209,9 @@ function normalizeByteArrayType(data: any) {
   if (data instanceof Uint8Array) {
     return Uint8Array.from(data);
   }
+  if (data instanceof Date) {
+    return new Date(data.getTime());
+  }
   if (data instanceof String || data instanceof Boolean || data instanceof Number) {
     return data.valueOf();
   }
@@ -255,7 +262,7 @@ it("empty_input:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v/8=`;
+    const bodyString = "v/8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -274,7 +281,7 @@ it("empty_output:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v/8=`
+      "v/8="
     ),
   });
 
@@ -304,7 +311,7 @@ it("empty_output_no_body:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      ``
+      ""
     ),
   });
 
@@ -334,7 +341,7 @@ it("RpcV2CborFloat16Inf:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `oWV2YWx1Zfl8AA==`
+      "oWV2YWx1Zfl8AA=="
     ),
   });
 
@@ -380,7 +387,7 @@ it("RpcV2CborFloat16NegInf:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `oWV2YWx1Zfn8AA==`
+      "oWV2YWx1Zfn8AA=="
     ),
   });
 
@@ -426,7 +433,7 @@ it("RpcV2CborFloat16LSBNaN:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `oWV2YWx1Zfl8AQ==`
+      "oWV2YWx1Zfl8AQ=="
     ),
   });
 
@@ -472,7 +479,7 @@ it("RpcV2CborFloat16MSBNaN:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `oWV2YWx1Zfl+AA==`
+      "oWV2YWx1Zfl+AA=="
     ),
   });
 
@@ -518,7 +525,7 @@ it("RpcV2CborFloat16Subnormal:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `oWV2YWx1ZfkAUA==`
+      "oWV2YWx1ZfkAUA=="
     ),
   });
 
@@ -564,7 +571,7 @@ it("RpcV2CborDateTimeWithFractionalSeconds:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2hkYXRldGltZcH7Qcw32zgPvnf/`
+      "v2hkYXRldGltZcH7Qcw32zgPvnf/"
     ),
   });
 
@@ -610,7 +617,7 @@ it.skip("RpcV2CborInvalidGreetingError:Error:GreetingWithErrors", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2ZfX3R5cGV4LnNtaXRoeS5wcm90b2NvbHRlc3RzLnJwY3YyQ2JvciNJbnZhbGlkR3JlZXRpbmdnTWVzc2FnZWJIaf8=`
+      "v2ZfX3R5cGV4LnNtaXRoeS5wcm90b2NvbHRlc3RzLnJwY3YyQ2JvciNJbnZhbGlkR3JlZXRpbmdnTWVzc2FnZWJIaf8="
     ),
   });
 
@@ -661,7 +668,7 @@ it.skip("RpcV2CborComplexError:Error:GreetingWithErrors", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2ZfX3R5cGV4K3NtaXRoeS5wcm90b2NvbHRlc3RzLnJwY3YyQ2JvciNDb21wbGV4RXJyb3JoVG9wTGV2ZWxpVG9wIGxldmVsZk5lc3RlZL9jRm9vY2Jhcv//`
+      "v2ZfX3R5cGV4K3NtaXRoeS5wcm90b2NvbHRlc3RzLnJwY3YyQ2JvciNDb21wbGV4RXJyb3JoVG9wTGV2ZWxpVG9wIGxldmVsZk5lc3RlZL9jRm9vY2Jhcv//"
     ),
   });
 
@@ -712,7 +719,7 @@ it.skip("RpcV2CborEmptyComplexError:Error:GreetingWithErrors", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2ZfX3R5cGV4K3NtaXRoeS5wcm90b2NvbHRlc3RzLnJwY3YyQ2JvciNDb21wbGV4RXJyb3L/`
+      "v2ZfX3R5cGV4K3NtaXRoeS5wcm90b2NvbHRlc3RzLnJwY3YyQ2JvciNDb21wbGV4RXJyb3L/"
     ),
   });
 
@@ -785,7 +792,7 @@ it("no_output:Response", async () => {
       {
         "smithy-protocol": "rpc-v2-cbor",
       },
-      ``
+      ""
     ),
   });
 
@@ -815,7 +822,7 @@ it("NoOutputClientAllowsEmptyCbor:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v/8=`
+      "v/8="
     ),
   });
 
@@ -846,7 +853,7 @@ it("NoOutputClientAllowsEmptyBody:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      ``
+      ""
     ),
   });
 
@@ -900,7 +907,7 @@ it.skip("RpcV2CborClientPopulatesDefaultValuesInInput:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2hkZWZhdWx0c79tZGVmYXVsdFN0cmluZ2JoaW5kZWZhdWx0Qm9vbGVhbvVrZGVmYXVsdExpc3Sf/3BkZWZhdWx0VGltZXN0YW1wwQBrZGVmYXVsdEJsb2JDYWJja2RlZmF1bHRCeXRlAWxkZWZhdWx0U2hvcnQBbmRlZmF1bHRJbnRlZ2VyCmtkZWZhdWx0TG9uZxhkbGRlZmF1bHRGbG9hdPo/gAAAbWRlZmF1bHREb3VibGX6P4AAAGpkZWZhdWx0TWFwv/9rZGVmYXVsdEVudW1jRk9PbmRlZmF1bHRJbnRFbnVtAWtlbXB0eVN0cmluZ2BsZmFsc2VCb29sZWFu9GllbXB0eUJsb2JAaHplcm9CeXRlAGl6ZXJvU2hvcnQAa3plcm9JbnRlZ2VyAGh6ZXJvTG9uZwBpemVyb0Zsb2F0+gAAAABqemVyb0RvdWJsZfoAAAAA//8=`;
+    const bodyString = "v2hkZWZhdWx0c79tZGVmYXVsdFN0cmluZ2JoaW5kZWZhdWx0Qm9vbGVhbvVrZGVmYXVsdExpc3Sf/3BkZWZhdWx0VGltZXN0YW1wwQBrZGVmYXVsdEJsb2JDYWJja2RlZmF1bHRCeXRlAWxkZWZhdWx0U2hvcnQBbmRlZmF1bHRJbnRlZ2VyCmtkZWZhdWx0TG9uZxhkbGRlZmF1bHRGbG9hdPo/gAAAbWRlZmF1bHREb3VibGX6P4AAAGpkZWZhdWx0TWFwv/9rZGVmYXVsdEVudW1jRk9PbmRlZmF1bHRJbnRFbnVtAWtlbXB0eVN0cmluZ2BsZmFsc2VCb29sZWFu9GllbXB0eUJsb2JAaHplcm9CeXRlAGl6ZXJvU2hvcnQAa3plcm9JbnRlZ2VyAGh6ZXJvTG9uZwBpemVyb0Zsb2F0+gAAAABqemVyb0RvdWJsZfoAAAAA//8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -941,7 +948,7 @@ it.skip("RpcV2CborClientSkipsTopLevelDefaultValuesInInput:Request", async () => 
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v/8=`;
+    const bodyString = "v/8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1011,7 +1018,7 @@ it.skip("RpcV2CborClientUsesExplicitlyProvidedMemberValuesOverDefaults:Request",
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2hkZWZhdWx0c7dtZGVmYXVsdFN0cmluZ2NieWVuZGVmYXVsdEJvb2xlYW71a2RlZmF1bHRMaXN0gWFhcGRlZmF1bHRUaW1lc3RhbXDB+z/wAAAAAAAAa2RlZmF1bHRCbG9iQmhpa2RlZmF1bHRCeXRlAmxkZWZhdWx0U2hvcnQCbmRlZmF1bHRJbnRlZ2VyFGtkZWZhdWx0TG9uZxjIbGRlZmF1bHRGbG9hdPpAAAAAbWRlZmF1bHREb3VibGX7QAAAAAAAAABqZGVmYXVsdE1hcKFkbmFtZWRKYWNra2RlZmF1bHRFbnVtY0JBUm5kZWZhdWx0SW50RW51bQJrZW1wdHlTdHJpbmdjZm9vbGZhbHNlQm9vbGVhbvVpZW1wdHlCbG9iQmhpaHplcm9CeXRlAWl6ZXJvU2hvcnQBa3plcm9JbnRlZ2VyAWh6ZXJvTG9uZwFpemVyb0Zsb2F0+j+AAABqemVyb0RvdWJsZfs/8AAAAAAAAP8=`;
+    const bodyString = "v2hkZWZhdWx0c7dtZGVmYXVsdFN0cmluZ2NieWVuZGVmYXVsdEJvb2xlYW71a2RlZmF1bHRMaXN0gWFhcGRlZmF1bHRUaW1lc3RhbXDB+z/wAAAAAAAAa2RlZmF1bHRCbG9iQmhpa2RlZmF1bHRCeXRlAmxkZWZhdWx0U2hvcnQCbmRlZmF1bHRJbnRlZ2VyFGtkZWZhdWx0TG9uZxjIbGRlZmF1bHRGbG9hdPpAAAAAbWRlZmF1bHREb3VibGX7QAAAAAAAAABqZGVmYXVsdE1hcKFkbmFtZWRKYWNra2RlZmF1bHRFbnVtY0JBUm5kZWZhdWx0SW50RW51bQJrZW1wdHlTdHJpbmdjZm9vbGZhbHNlQm9vbGVhbvVpZW1wdHlCbG9iQmhpaHplcm9CeXRlAWl6ZXJvU2hvcnQBa3plcm9JbnRlZ2VyAWh6ZXJvTG9uZwFpemVyb0Zsb2F0+j+AAABqemVyb0RvdWJsZfs/8AAAAAAAAP8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1054,14 +1061,15 @@ it.skip("RpcV2CborClientUsesExplicitlyProvidedValuesInTopLevel:Request", async (
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v290b3BMZXZlbERlZmF1bHRiaGl0b3RoZXJUb3BMZXZlbERlZmF1bHQA/w==`;
+    const bodyString = "v290b3BMZXZlbERlZmF1bHRiaGl0b3RoZXJUb3BMZXZlbERlZmF1bHQA/w==";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
 });
 
 /**
- * Typically, non top-level members would have defaults filled in, but if they have the clientOptional trait, the defaults should be ignored.
+ * Typically, non top-level members would have defaults filled in, but if they have the clientOptional trait, the defaults should be
+ * ignored.
  */
 it.skip("RpcV2CborClientIgnoresNonTopLevelDefaultsOnMembersWithClientOptional:Request", async () => {
   const client = new RpcV2ProtocolClient({
@@ -1097,7 +1105,7 @@ it.skip("RpcV2CborClientIgnoresNonTopLevelDefaultsOnMembersWithClientOptional:Re
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v3ZjbGllbnRPcHRpb25hbERlZmF1bHRzoP8=`;
+    const bodyString = "v3ZjbGllbnRPcHRpb25hbERlZmF1bHRzoP8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1116,7 +1124,7 @@ it.skip("RpcV2CborClientPopulatesDefaultsValuesWhenMissingInResponse:Response", 
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v/8=`
+      "v/8="
     ),
   });
 
@@ -1186,7 +1194,7 @@ it.skip("RpcV2CborClientIgnoresDefaultValuesIfMemberValuesArePresentInResponse:R
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v21kZWZhdWx0U3RyaW5nY2J5ZW5kZWZhdWx0Qm9vbGVhbvRrZGVmYXVsdExpc3SBYWFwZGVmYXVsdFRpbWVzdGFtcMH7QAAAAAAAAABrZGVmYXVsdEJsb2JCaGlrZGVmYXVsdEJ5dGUCbGRlZmF1bHRTaG9ydAJuZGVmYXVsdEludGVnZXIUa2RlZmF1bHRMb25nGMhsZGVmYXVsdEZsb2F0+kAAAABtZGVmYXVsdERvdWJsZftAAAAAAAAAAGpkZWZhdWx0TWFwoWRuYW1lZEphY2trZGVmYXVsdEVudW1jQkFSbmRlZmF1bHRJbnRFbnVtAmtlbXB0eVN0cmluZ2Nmb29sZmFsc2VCb29sZWFu9WllbXB0eUJsb2JCaGloemVyb0J5dGUBaXplcm9TaG9ydAFremVyb0ludGVnZXIBaHplcm9Mb25nAWl6ZXJvRmxvYXT6P4AAAGp6ZXJvRG91Ymxl+z/wAAAAAAAA/w==`
+      "v21kZWZhdWx0U3RyaW5nY2J5ZW5kZWZhdWx0Qm9vbGVhbvRrZGVmYXVsdExpc3SBYWFwZGVmYXVsdFRpbWVzdGFtcMH7QAAAAAAAAABrZGVmYXVsdEJsb2JCaGlrZGVmYXVsdEJ5dGUCbGRlZmF1bHRTaG9ydAJuZGVmYXVsdEludGVnZXIUa2RlZmF1bHRMb25nGMhsZGVmYXVsdEZsb2F0+kAAAABtZGVmYXVsdERvdWJsZftAAAAAAAAAAGpkZWZhdWx0TWFwoWRuYW1lZEphY2trZGVmYXVsdEVudW1jQkFSbmRlZmF1bHRJbnRFbnVtAmtlbXB0eVN0cmluZ2Nmb29sZmFsc2VCb29sZWFu9WllbXB0eUJsb2JCaGloemVyb0J5dGUBaXplcm9TaG9ydAFremVyb0ludGVnZXIBaHplcm9Mb25nAWl6ZXJvRmxvYXT6P4AAAGp6ZXJvRG91Ymxl+z/wAAAAAAAA/w=="
     ),
   });
 
@@ -1281,7 +1289,7 @@ it("optional_input:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v/8=`;
+    const bodyString = "v/8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1300,7 +1308,7 @@ it("optional_output:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v/8=`
+      "v/8="
     ),
   });
 
@@ -1364,7 +1372,7 @@ it("RpcV2CborRecursiveShapes:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2ZuZXN0ZWS/Y2Zvb2RGb28xZm5lc3RlZL9jYmFyZEJhcjFvcmVjdXJzaXZlTWVtYmVyv2Nmb29kRm9vMmZuZXN0ZWS/Y2JhcmRCYXIy//////8=`;
+    const bodyString = "v2ZuZXN0ZWS/Y2Zvb2RGb28xZm5lc3RlZL9jYmFyZEJhcjFvcmVjdXJzaXZlTWVtYmVyv2Nmb29kRm9vMmZuZXN0ZWS/Y2JhcmRCYXIy//////8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1383,7 +1391,7 @@ it("RpcV2CborRecursiveShapes:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2ZuZXN0ZWS/Y2Zvb2RGb28xZm5lc3RlZL9jYmFyZEJhcjFvcmVjdXJzaXZlTWVtYmVyv2Nmb29kRm9vMmZuZXN0ZWS/Y2JhcmRCYXIy//////8=`
+      "v2ZuZXN0ZWS/Y2Zvb2RGb28xZm5lc3RlZL9jYmFyZEJhcjFvcmVjdXJzaXZlTWVtYmVyv2Nmb29kRm9vMmZuZXN0ZWS/Y2JhcmRCYXIy//////8="
     ),
   });
 
@@ -1440,7 +1448,7 @@ it("RpcV2CborRecursiveShapesUsingDefiniteLength:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `oWZuZXN0ZWSiY2Zvb2RGb28xZm5lc3RlZKJjYmFyZEJhcjFvcmVjdXJzaXZlTWVtYmVyomNmb29kRm9vMmZuZXN0ZWShY2JhcmRCYXIy`
+      "oWZuZXN0ZWSiY2Zvb2RGb28xZm5lc3RlZKJjYmFyZEJhcjFvcmVjdXJzaXZlTWVtYmVyomNmb29kRm9vMmZuZXN0ZWShY2JhcmRCYXIy"
     ),
   });
 
@@ -1527,7 +1535,7 @@ it("RpcV2CborMaps:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `oW5kZW5zZVN0cnVjdE1hcKJjZm9voWJoaWV0aGVyZWNiYXqhYmhpY2J5ZQ==`;
+    const bodyString = "oW5kZW5zZVN0cnVjdE1hcKJjZm9voWJoaWV0aGVyZWNiYXqhYmhpY2J5ZQ==";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1574,7 +1582,7 @@ it("RpcV2CborSerializesZeroValuesInMaps:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `om5kZW5zZU51bWJlck1hcKFheABvZGVuc2VCb29sZWFuTWFwoWF49A==`;
+    const bodyString = "om5kZW5zZU51bWJlck1hcKFheABvZGVuc2VCb29sZWFuTWFwoWF49A==";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1623,7 +1631,7 @@ it("RpcV2CborSerializesDenseSetMap:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `oWtkZW5zZVNldE1hcKJheIBheYJhYWFi`;
+    const bodyString = "oWtkZW5zZVNldE1hcKJheIBheYJhYWFi";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1642,7 +1650,7 @@ it("RpcV2CborMaps:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `oW5kZW5zZVN0cnVjdE1hcKJjZm9voWJoaWV0aGVyZWNiYXqhYmhpY2J5ZQ==`
+      "oW5kZW5zZVN0cnVjdE1hcKJjZm9voWJoaWV0aGVyZWNiYXqhYmhpY2J5ZQ=="
     ),
   });
 
@@ -1695,7 +1703,7 @@ it("RpcV2CborDeserializesZeroValuesInMaps:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `om5kZW5zZU51bWJlck1hcKFheABvZGVuc2VCb29sZWFuTWFwoWF49A==`
+      "om5kZW5zZU51bWJlck1hcKFheABvZGVuc2VCb29sZWFuTWFwoWF49A=="
     ),
   });
 
@@ -1746,7 +1754,7 @@ it("RpcV2CborDeserializesDenseSetMap:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `oWtkZW5zZVNldE1hcKJheIBheYJhYWFi`
+      "oWtkZW5zZVNldE1hcKJheIBheYJhYWFi"
     ),
   });
 
@@ -1873,7 +1881,7 @@ it("RpcV2CborLists:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2pzdHJpbmdMaXN0gmNmb29jYmFyaXN0cmluZ1NldIJjZm9vY2JhcmtpbnRlZ2VyTGlzdIIBAmtib29sZWFuTGlzdIL19G10aW1lc3RhbXBMaXN0gsH7QdTX+/OAAADB+0HU1/vzgAAAaGVudW1MaXN0gmNGb29hMGtpbnRFbnVtTGlzdIIBAnBuZXN0ZWRTdHJpbmdMaXN0goJjZm9vY2JhcoJjYmF6Y3F1eG1zdHJ1Y3R1cmVMaXN0gqJhYWExYWJhMqJhYWEzYWJhNGhibG9iTGlzdIJDZm9vQ2Jhcv8=`;
+    const bodyString = "v2pzdHJpbmdMaXN0gmNmb29jYmFyaXN0cmluZ1NldIJjZm9vY2JhcmtpbnRlZ2VyTGlzdIIBAmtib29sZWFuTGlzdIL19G10aW1lc3RhbXBMaXN0gsH7QdTX+/OAAADB+0HU1/vzgAAAaGVudW1MaXN0gmNGb29hMGtpbnRFbnVtTGlzdIIBAnBuZXN0ZWRTdHJpbmdMaXN0goJjZm9vY2JhcoJjYmF6Y3F1eG1zdHJ1Y3R1cmVMaXN0gqJhYWExYWJhMqJhYWEzYWJhNGhibG9iTGlzdIJDZm9vQ2Jhcv8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1916,7 +1924,7 @@ it("RpcV2CborListsEmpty:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2pzdHJpbmdMaXN0n///`;
+    const bodyString = "v2pzdHJpbmdMaXN0n///";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1959,7 +1967,7 @@ it("RpcV2CborListsEmptyUsingDefiniteLength:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `oWpzdHJpbmdMaXN0gA==`;
+    const bodyString = "oWpzdHJpbmdMaXN0gA==";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -1978,7 +1986,7 @@ it("RpcV2CborLists:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2pzdHJpbmdMaXN0n2Nmb29jYmFy/2lzdHJpbmdTZXSfY2Zvb2NiYXL/a2ludGVnZXJMaXN0nwEC/2tib29sZWFuTGlzdJ/19P9tdGltZXN0YW1wTGlzdJ/B+0HU1/vzgAAAwftB1Nf784AAAP9oZW51bUxpc3SfY0Zvb2Ew/2tpbnRFbnVtTGlzdJ8BAv9wbmVzdGVkU3RyaW5nTGlzdJ+fY2Zvb2NiYXL/n2NiYXpjcXV4//9tc3RydWN0dXJlTGlzdJ+/YWFhMWFiYTL/v2FhYTNhYmE0//9oYmxvYkxpc3SfQ2Zvb0NiYXL//w==`
+      "v2pzdHJpbmdMaXN0n2Nmb29jYmFy/2lzdHJpbmdTZXSfY2Zvb2NiYXL/a2ludGVnZXJMaXN0nwEC/2tib29sZWFuTGlzdJ/19P9tdGltZXN0YW1wTGlzdJ/B+0HU1/vzgAAAwftB1Nf784AAAP9oZW51bUxpc3SfY0Zvb2Ew/2tpbnRFbnVtTGlzdJ8BAv9wbmVzdGVkU3RyaW5nTGlzdJ+fY2Zvb2NiYXL/n2NiYXpjcXV4//9tc3RydWN0dXJlTGlzdJ+/YWFhMWFiYTL/v2FhYTNhYmE0//9oYmxvYkxpc3SfQ2Zvb0NiYXL//w=="
     ),
   });
 
@@ -2075,7 +2083,7 @@ it("RpcV2CborListsEmpty:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2pzdHJpbmdMaXN0n///`
+      "v2pzdHJpbmdMaXN0n///"
     ),
   });
 
@@ -2122,7 +2130,7 @@ it("RpcV2CborIndefiniteStringInsideIndefiniteListCanDeserialize:Response", async
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2pzdHJpbmdMaXN0n394HUFuIGV4YW1wbGUgaW5kZWZpbml0ZSBzdHJpbmcsdyB3aGljaCB3aWxsIGJlIGNodW5rZWQsbiBvbiBlYWNoIGNvbW1h/394NUFub3RoZXIgZXhhbXBsZSBpbmRlZmluaXRlIHN0cmluZyB3aXRoIG9ubHkgb25lIGNodW5r/3ZUaGlzIGlzIGEgcGxhaW4gc3RyaW5n//8=`
+      "v2pzdHJpbmdMaXN0n394HUFuIGV4YW1wbGUgaW5kZWZpbml0ZSBzdHJpbmcsdyB3aGljaCB3aWxsIGJlIGNodW5rZWQsbiBvbiBlYWNoIGNvbW1h/394NUFub3RoZXIgZXhhbXBsZSBpbmRlZmluaXRlIHN0cmluZyB3aXRoIG9ubHkgb25lIGNodW5r/3ZUaGlzIGlzIGEgcGxhaW4gc3RyaW5n//8="
     ),
   });
 
@@ -2172,7 +2180,7 @@ it("RpcV2CborIndefiniteStringInsideDefiniteListCanDeserialize:Response", async (
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `oWpzdHJpbmdMaXN0g394HUFuIGV4YW1wbGUgaW5kZWZpbml0ZSBzdHJpbmcsdyB3aGljaCB3aWxsIGJlIGNodW5rZWQsbiBvbiBlYWNoIGNvbW1h/394NUFub3RoZXIgZXhhbXBsZSBpbmRlZmluaXRlIHN0cmluZyB3aXRoIG9ubHkgb25lIGNodW5r/3ZUaGlzIGlzIGEgcGxhaW4gc3RyaW5n`
+      "oWpzdHJpbmdMaXN0g394HUFuIGV4YW1wbGUgaW5kZWZpbml0ZSBzdHJpbmcsdyB3aGljaCB3aWxsIGJlIGNodW5rZWQsbiBvbiBlYWNoIGNvbW1h/394NUFub3RoZXIgZXhhbXBsZSBpbmRlZmluaXRlIHN0cmluZyB3aXRoIG9ubHkgb25lIGNodW5r/3ZUaGlzIGlzIGEgcGxhaW4gc3RyaW5n"
     ),
   });
 
@@ -2252,7 +2260,7 @@ it("RpcV2CborSparseMaps:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v29zcGFyc2VTdHJ1Y3RNYXC/Y2Zvb79iaGlldGhlcmX/Y2Jher9iaGljYnll////`;
+    const bodyString = "v29zcGFyc2VTdHJ1Y3RNYXC/Y2Zvb79iaGlldGhlcmX/Y2Jher9iaGljYnll////";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -2305,7 +2313,7 @@ it("RpcV2CborSerializesNullMapValues:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v3BzcGFyc2VCb29sZWFuTWFwv2F49v9vc3BhcnNlTnVtYmVyTWFwv2F49v9vc3BhcnNlU3RyaW5nTWFwv2F49v9vc3BhcnNlU3RydWN0TWFwv2F49v//`;
+    const bodyString = "v3BzcGFyc2VCb29sZWFuTWFwv2F49v9vc3BhcnNlTnVtYmVyTWFwv2F49v9vc3BhcnNlU3RyaW5nTWFwv2F49v9vc3BhcnNlU3RydWN0TWFwv2F49v//";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -2354,7 +2362,7 @@ it("RpcV2CborSerializesSparseSetMap:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2xzcGFyc2VTZXRNYXC/YXif/2F5n2FhYWL///8=`;
+    const bodyString = "v2xzcGFyc2VTZXRNYXC/YXif/2F5n2FhYWL///8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -2404,7 +2412,7 @@ it("RpcV2CborSerializesSparseSetMapAndRetainsNull:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2xzcGFyc2VTZXRNYXC/YXif/2F5n2FhYWL/YXr2//8=`;
+    const bodyString = "v2xzcGFyc2VTZXRNYXC/YXif/2F5n2FhYWL/YXr2//8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -2451,7 +2459,7 @@ it("RpcV2CborSerializesZeroValuesInSparseMaps:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v29zcGFyc2VOdW1iZXJNYXC/YXgA/3BzcGFyc2VCb29sZWFuTWFwv2F49P//`;
+    const bodyString = "v29zcGFyc2VOdW1iZXJNYXC/YXgA/3BzcGFyc2VCb29sZWFuTWFwv2F49P//";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -2470,7 +2478,7 @@ it("RpcV2CborSparseJsonMaps:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v29zcGFyc2VTdHJ1Y3RNYXC/Y2Zvb79iaGlldGhlcmX/Y2Jher9iaGljYnll////`
+      "v29zcGFyc2VTdHJ1Y3RNYXC/Y2Zvb79iaGlldGhlcmX/Y2Jher9iaGljYnll////"
     ),
   });
 
@@ -2523,7 +2531,7 @@ it("RpcV2CborDeserializesNullMapValues:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v3BzcGFyc2VCb29sZWFuTWFwv2F49v9vc3BhcnNlTnVtYmVyTWFwv2F49v9vc3BhcnNlU3RyaW5nTWFwv2F49v9vc3BhcnNlU3RydWN0TWFwv2F49v//`
+      "v3BzcGFyc2VCb29sZWFuTWFwv2F49v9vc3BhcnNlTnVtYmVyTWFwv2F49v9vc3BhcnNlU3RyaW5nTWFwv2F49v9vc3BhcnNlU3RydWN0TWFwv2F49v//"
     ),
   });
 
@@ -2580,7 +2588,7 @@ it("RpcV2CborDeserializesSparseSetMap:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2xzcGFyc2VTZXRNYXC/YXmfYWFhYv9heJ////8=`
+      "v2xzcGFyc2VTZXRNYXC/YXmfYWFhYv9heJ////8="
     ),
   });
 
@@ -2633,7 +2641,7 @@ it("RpcV2CborDeserializesSparseSetMapAndRetainsNull:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2xzcGFyc2VTZXRNYXC/YXif/2F5n2FhYWL/YXr2//8=`
+      "v2xzcGFyc2VTZXRNYXC/YXif/2F5n2FhYWL/YXr2//8="
     ),
   });
 
@@ -2687,7 +2695,7 @@ it("RpcV2CborDeserializesZeroValuesInSparseMaps:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v29zcGFyc2VOdW1iZXJNYXC/YXgA/3BzcGFyc2VCb29sZWFuTWFwv2F49P//`
+      "v29zcGFyc2VOdW1iZXJNYXC/YXgA/3BzcGFyc2VCb29sZWFuTWFwv2F49P//"
     ),
   });
 
@@ -2764,7 +2772,7 @@ it("RpcV2CborSerializesUnionValue:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `omhjb250ZW50c6Frc3RyaW5nVmFsdWVjZm9vam90aGVyVmFsdWVjYmFy`;
+    const bodyString = "omhjb250ZW50c6Frc3RyaW5nVmFsdWVjZm9vam90aGVyVmFsdWVjYmFy";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -2811,7 +2819,7 @@ it("RpcV2CborSerializesNestedUnionValue:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `omhjb250ZW50c6FqdW5pb25WYWx1ZaFrc3RyaW5nVmFsdWVjZm9vam90aGVyVmFsdWVjYmFy`;
+    const bodyString = "omhjb250ZW50c6FqdW5pb25WYWx1ZaFrc3RyaW5nVmFsdWVjZm9vam90aGVyVmFsdWVjYmFy";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -2830,7 +2838,7 @@ it("RpcV2CborDeserializesUnionValue:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `omhjb250ZW50c6Frc3RyaW5nVmFsdWVjZm9vam90aGVyVmFsdWVjYmFy`
+      "omhjb250ZW50c6Frc3RyaW5nVmFsdWVjZm9vam90aGVyVmFsdWVjYmFy"
     ),
   });
 
@@ -2879,7 +2887,7 @@ it("RpcV2CborDeserializesNestedUnionValue:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `omhjb250ZW50c6FqdW5pb25WYWx1ZaFrc3RyaW5nVmFsdWVjZm9vam90aGVyVmFsdWVjYmFy`
+      "omhjb250ZW50c6FqdW5pb25WYWx1ZaFrc3RyaW5nVmFsdWVjZm9vam90aGVyVmFsdWVjYmFy"
     ),
   });
 
@@ -2962,7 +2970,7 @@ it("RpcV2CborSimpleScalarProperties:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2lieXRlVmFsdWUFa2RvdWJsZVZhbHVl+z/+OVgQYk3TcWZhbHNlQm9vbGVhblZhbHVl9GpmbG9hdFZhbHVl+kD0AABsaW50ZWdlclZhbHVlGQEAaWxvbmdWYWx1ZRkmkWpzaG9ydFZhbHVlGSaqa3N0cmluZ1ZhbHVlZnNpbXBsZXB0cnVlQm9vbGVhblZhbHVl9WlibG9iVmFsdWVDZm9v/w==`;
+    const bodyString = "v2lieXRlVmFsdWUFa2RvdWJsZVZhbHVl+z/+OVgQYk3TcWZhbHNlQm9vbGVhblZhbHVl9GpmbG9hdFZhbHVl+kD0AABsaW50ZWdlclZhbHVlGQEAaWxvbmdWYWx1ZRkmkWpzaG9ydFZhbHVlGSaqa3N0cmluZ1ZhbHVlZnNpbXBsZXB0cnVlQm9vbGVhblZhbHVl9WlibG9iVmFsdWVDZm9v/w==";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -3004,7 +3012,7 @@ it("RpcV2CborClientDoesntSerializeNullStructureValues:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v/8=`;
+    const bodyString = "v/8=";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -3047,7 +3055,7 @@ it("RpcV2CborSupportsNaNFloatInputs:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2tkb3VibGVWYWx1Zft/+AAAAAAAAGpmbG9hdFZhbHVl+n/AAAD/`;
+    const bodyString = "v2tkb3VibGVWYWx1Zft/+AAAAAAAAGpmbG9hdFZhbHVl+n/AAAD/";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -3090,7 +3098,7 @@ it("RpcV2CborSupportsInfinityFloatInputs:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2tkb3VibGVWYWx1Zft/8AAAAAAAAGpmbG9hdFZhbHVl+n+AAAD/`;
+    const bodyString = "v2tkb3VibGVWYWx1Zft/8AAAAAAAAGpmbG9hdFZhbHVl+n+AAAD/";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -3133,7 +3141,7 @@ it("RpcV2CborSupportsNegativeInfinityFloatInputs:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v2tkb3VibGVWYWx1Zfv/8AAAAAAAAGpmbG9hdFZhbHVl+v+AAAD/`;
+    const bodyString = "v2tkb3VibGVWYWx1Zfv/8AAAAAAAAGpmbG9hdFZhbHVl+v+AAAD/";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -3152,7 +3160,7 @@ it("RpcV2CborSimpleScalarProperties:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v3B0cnVlQm9vbGVhblZhbHVl9XFmYWxzZUJvb2xlYW5WYWx1ZfRpYnl0ZVZhbHVlBWtkb3VibGVWYWx1Zfs//jlYEGJN02pmbG9hdFZhbHVl+kD0AABsaW50ZWdlclZhbHVlGQEAanNob3J0VmFsdWUZJqprc3RyaW5nVmFsdWVmc2ltcGxlaWJsb2JWYWx1ZUNmb2//`
+      "v3B0cnVlQm9vbGVhblZhbHVl9XFmYWxzZUJvb2xlYW5WYWx1ZfRpYnl0ZVZhbHVlBWtkb3VibGVWYWx1Zfs//jlYEGJN02pmbG9hdFZhbHVl+kD0AABsaW50ZWdlclZhbHVlGQEAanNob3J0VmFsdWUZJqprc3RyaW5nVmFsdWVmc2ltcGxlaWJsb2JWYWx1ZUNmb2//"
     ),
   });
 
@@ -3206,7 +3214,7 @@ it("RpcV2CborSimpleScalarPropertiesUsingDefiniteLength:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `qXB0cnVlQm9vbGVhblZhbHVl9XFmYWxzZUJvb2xlYW5WYWx1ZfRpYnl0ZVZhbHVlBWtkb3VibGVWYWx1Zfs//jlYEGJN02pmbG9hdFZhbHVl+kD0AABsaW50ZWdlclZhbHVlGQEAanNob3J0VmFsdWUZJqprc3RyaW5nVmFsdWVmc2ltcGxlaWJsb2JWYWx1ZUNmb28=`
+      "qXB0cnVlQm9vbGVhblZhbHVl9XFmYWxzZUJvb2xlYW5WYWx1ZfRpYnl0ZVZhbHVlBWtkb3VibGVWYWx1Zfs//jlYEGJN02pmbG9hdFZhbHVl+kD0AABsaW50ZWdlclZhbHVlGQEAanNob3J0VmFsdWUZJqprc3RyaW5nVmFsdWVmc2ltcGxlaWJsb2JWYWx1ZUNmb28="
     ),
   });
 
@@ -3260,7 +3268,7 @@ it("RpcV2CborClientDoesntDeserializeNullStructureValues:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2tzdHJpbmdWYWx1Zfb/`
+      "v2tzdHJpbmdWYWx1Zfb/"
     ),
   });
 
@@ -3290,7 +3298,7 @@ it("RpcV2CborSupportsNaNFloatOutputs:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2tkb3VibGVWYWx1Zft/+AAAAAAAAGpmbG9hdFZhbHVl+n/AAAD/`
+      "v2tkb3VibGVWYWx1Zft/+AAAAAAAAGpmbG9hdFZhbHVl+n/AAAD/"
     ),
   });
 
@@ -3337,7 +3345,7 @@ it("RpcV2CborSupportsInfinityFloatOutputs:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2tkb3VibGVWYWx1Zft/8AAAAAAAAGpmbG9hdFZhbHVl+n+AAAD/`
+      "v2tkb3VibGVWYWx1Zft/8AAAAAAAAGpmbG9hdFZhbHVl+n+AAAD/"
     ),
   });
 
@@ -3384,7 +3392,7 @@ it("RpcV2CborSupportsNegativeInfinityFloatOutputs:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2tkb3VibGVWYWx1Zfv/8AAAAAAAAGpmbG9hdFZhbHVl+v+AAAD/`
+      "v2tkb3VibGVWYWx1Zfv/8AAAAAAAAGpmbG9hdFZhbHVl+v+AAAD/"
     ),
   });
 
@@ -3431,7 +3439,7 @@ it("RpcV2CborSupportsUpcastingDataOnDeserialize:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2tkb3VibGVWYWx1Zfk+AGpmbG9hdFZhbHVl+UegbGludGVnZXJWYWx1ZRg4aWxvbmdWYWx1ZRkBAGpzaG9ydFZhbHVlCv8=`
+      "v2tkb3VibGVWYWx1Zfk+AGpmbG9hdFZhbHVl+UegbGludGVnZXJWYWx1ZRg4aWxvbmdWYWx1ZRkBAGpzaG9ydFZhbHVlCv8="
     ),
   });
 
@@ -3483,7 +3491,7 @@ it("RpcV2CborExtraFieldsInTheBodyShouldBeSkippedByClients:Response", async () =>
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v2lieXRlVmFsdWUFa2RvdWJsZVZhbHVl+z/+OVgQYk3TcWZhbHNlQm9vbGVhblZhbHVl9GpmbG9hdFZhbHVl+kD0AABrZXh0cmFPYmplY3S/c2luZGVmaW5pdGVMZW5ndGhNYXC/a3dpdGhBbkFycmF5nwECA///cWRlZmluaXRlTGVuZ3RoTWFwo3J3aXRoQURlZmluaXRlQXJyYXmDAQIDeB1hbmRTb21lSW5kZWZpbml0ZUxlbmd0aFN0cmluZ3gfdGhhdCBoYXMsIGJlZW4gY2h1bmtlZCBvbiBjb21tYWxub3JtYWxTdHJpbmdjZm9vanNob3J0VmFsdWUZJw9uc29tZU90aGVyRmllbGR2dGhpcyBzaG91bGQgYmUgc2tpcHBlZP9saW50ZWdlclZhbHVlGQEAaWxvbmdWYWx1ZRkmkWpzaG9ydFZhbHVlGSaqa3N0cmluZ1ZhbHVlZnNpbXBsZXB0cnVlQm9vbGVhblZhbHVl9WlibG9iVmFsdWVDZm9v/w==`
+      "v2lieXRlVmFsdWUFa2RvdWJsZVZhbHVl+z/+OVgQYk3TcWZhbHNlQm9vbGVhblZhbHVl9GpmbG9hdFZhbHVl+kD0AABrZXh0cmFPYmplY3S/c2luZGVmaW5pdGVMZW5ndGhNYXC/a3dpdGhBbkFycmF5nwECA///cWRlZmluaXRlTGVuZ3RoTWFwo3J3aXRoQURlZmluaXRlQXJyYXmDAQIDeB1hbmRTb21lSW5kZWZpbml0ZUxlbmd0aFN0cmluZ3gfdGhhdCBoYXMsIGJlZW4gY2h1bmtlZCBvbiBjb21tYWxub3JtYWxTdHJpbmdjZm9vanNob3J0VmFsdWUZJw9uc29tZU90aGVyRmllbGR2dGhpcyBzaG91bGQgYmUgc2tpcHBlZP9saW50ZWdlclZhbHVlGQEAaWxvbmdWYWx1ZRkmkWpzaG9ydFZhbHVlGSaqa3N0cmluZ1ZhbHVlZnNpbXBsZXB0cnVlQm9vbGVhblZhbHVl9WlibG9iVmFsdWVDZm9v/w=="
     ),
   });
 
@@ -3563,7 +3571,7 @@ it("RpcV2CborSparseMapsSerializeNullValues:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v29zcGFyc2VTdHJpbmdNYXC/Y2Zvb/b//w==`;
+    const bodyString = "v29zcGFyc2VTdHJpbmdNYXC/Y2Zvb/b//w==";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -3607,7 +3615,7 @@ it("RpcV2CborSparseListsSerializeNull:Request", async () => {
     expect(r.headers["smithy-protocol"]).toBe("rpc-v2-cbor");
 
     expect(r.body, `Body was undefined.`).toBeDefined();
-    const bodyString = `v3BzcGFyc2VTdHJpbmdMaXN0n/b//w==`;
+    const bodyString = "v3BzcGFyc2VTdHJpbmdMaXN0n/b//w==";
     const unequalParts: any = compareEquivalentCborBodies(bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -3626,7 +3634,7 @@ it("RpcV2CborSparseMapsDeserializeNullValues:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v29zcGFyc2VTdHJpbmdNYXC/Y2Zvb/b//w==`
+      "v29zcGFyc2VTdHJpbmdNYXC/Y2Zvb/b//w=="
     ),
   });
 
@@ -3674,7 +3682,7 @@ it("RpcV2CborSparseListsDeserializeNull:Response", async () => {
         "smithy-protocol": "rpc-v2-cbor",
         "content-type": "application/cbor",
       },
-      `v3BzcGFyc2VTdHJpbmdMaXN0n/b//w==`
+      "v3BzcGFyc2VTdHJpbmdMaXN0n/b//w=="
     ),
   });
 

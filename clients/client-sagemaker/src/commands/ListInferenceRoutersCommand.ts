@@ -23,7 +23,9 @@ export interface ListInferenceRoutersCommandInput extends ListInferenceRoutersIn
 export interface ListInferenceRoutersCommandOutput extends ListInferenceRoutersOutput, __MetadataBearer {}
 
 /**
- * <p>Lists the inference routers in your account in the current Amazon Web Services Region. A router that you just created might not appear in the list right away.</p>
+ * Lists the inference routers in your account in the current Amazon Web Services Region. A router that you just created might not appear
+ * in the list right away.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,8 +61,8 @@ export interface ListInferenceRoutersCommandOutput extends ListInferenceRoutersO
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

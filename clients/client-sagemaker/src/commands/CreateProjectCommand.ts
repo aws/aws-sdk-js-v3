@@ -23,7 +23,15 @@ export interface CreateProjectCommandInput extends CreateProjectInput {}
 export interface CreateProjectCommandOutput extends CreateProjectOutput, __MetadataBearer {}
 
 /**
- * <p>Creates a machine learning (ML) project. You can create the following types of projects:</p> <ul> <li> <p> <code>CLASSIC</code> - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To create a <code>CLASSIC</code> project, specify <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p> </li> <li> <p> <code>STANDARD</code> - A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard. To create a <code>STANDARD</code> project, specify <code>ProjectConfig</code>.</p> </li> </ul> <p> <code>STANDARD</code> projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.</p>
+ * Creates a machine learning (ML) project. You can create the following types of projects:
+ *
+ * - `CLASSIC` - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To
+ *   create a `CLASSIC` project, specify `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
+ * - `STANDARD` - A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard. To create a
+ *   `STANDARD` project, specify `ProjectConfig`.
+ *
+ * `STANDARD` projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -92,11 +100,12 @@ export interface CreateProjectCommandOutput extends CreateProjectOutput, __Metad
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceLimitExceeded} (client fault)
- *  <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
+ *
+ * You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

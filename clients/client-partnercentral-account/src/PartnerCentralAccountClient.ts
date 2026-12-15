@@ -558,7 +558,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -598,12 +599,16 @@ export type PartnerCentralAccountClientResolvedConfigType = __SmithyResolvedConf
 /**
  * @public
  *
- *  The resolved configuration interface of PartnerCentralAccountClient class. This is resolved and normalized from the {@link PartnerCentralAccountClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PartnerCentralAccountClient class. This is resolved and normalized from the
+ *  {@link PartnerCentralAccountClientConfig | constructor configuration interface}.
  */
 export interface PartnerCentralAccountClientResolvedConfig extends PartnerCentralAccountClientResolvedConfigType {}
 
 /**
- * <p>AWS Partner Central Account service provides APIs for managing partner accounts, connections, and profiles within the AWS Partner Network. This service enables partners to create and manage their partner profiles, establish connections with other partners, and maintain their account information.</p>
+ * AWS Partner Central Account service provides APIs for managing partner accounts, connections, and profiles within the AWS Partner
+ * Network. This service enables partners to create and manage their partner profiles, establish connections with other partners, and
+ * maintain their account information.
+ *
  * @public
  */
 export class PartnerCentralAccountClient extends __Client<
@@ -613,7 +618,8 @@ export class PartnerCentralAccountClient extends __Client<
   PartnerCentralAccountClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PartnerCentralAccountClient class. This is resolved and normalized from the {@link PartnerCentralAccountClientConfig | constructor configuration interface}.
+   * The resolved configuration of PartnerCentralAccountClient class. This is resolved and normalized from the
+   * {@link PartnerCentralAccountClientConfig | constructor configuration interface}.
    */
   readonly config: PartnerCentralAccountClientResolvedConfig;
 

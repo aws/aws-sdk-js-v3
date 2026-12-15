@@ -23,7 +23,8 @@ export interface GetExtensionCommandInput extends GetExtensionInput {}
 export interface GetExtensionCommandOutput extends GetExtensionOutput, __MetadataBearer {}
 
 /**
- * Retrieves a released extension by its id. By default returns the latest version; use the version parameter to retrieve a specific release.
+ * Retrieves a released extension by its id. By default returns the latest version; use the version parameter to retrieve a specific
+ * release.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -227,8 +228,8 @@ export interface GetExtensionCommandOutput extends GetExtensionOutput, __Metadat
  *  The request rate exceeded a limit. Retry with capped exponential backoff and jitter.
  *
  * @throws {@link CloudExtensionsServiceException}
- * <p>Base exception class for all service exceptions from CloudExtensions service.</p>
  *
+ * Base exception class for all service exceptions from CloudExtensions service.
  *
  * @public
  */

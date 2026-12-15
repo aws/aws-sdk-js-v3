@@ -23,10 +23,10 @@ export interface DescribeImageScanFindingsCommandInput extends DescribeImageScan
 export interface DescribeImageScanFindingsCommandOutput extends DescribeImageScanFindingsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the scan status and vulnerability findings for an image in a premium repository.
- *          Images in premium repositories are scanned automatically when they're pushed, and are
- *          rescanned as new vulnerabilities are published. Image scanning isn't currently supported
- *          for free repositories.</p>
+ * Returns the scan status and vulnerability findings for an image in a premium repository. Images in premium repositories are scanned
+ * automatically when they're pushed, and are rescanned as new vulnerabilities are published. Image scanning isn't currently supported for
+ * free repositories.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -169,34 +169,36 @@ export interface DescribeImageScanFindingsCommandOutput extends DescribeImageSca
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link ImageNotFoundException} (client fault)
- *  <p>The image requested doesn't exist in the specified repository. Check the image tag or
- *          digest. To list the images in a repository, use <code>DescribeImages</code> or
- *          <code>DescribeImageTags</code>, or for a premium repository that you're entitled to,
- *          <code>DescribeEntitledImages</code> or <code>DescribeEntitledImageTags</code>.</p>
+ *
+ * The image requested doesn't exist in the specified repository. Check the image tag or digest. To list the images in a repository, use
+ * `DescribeImages` or `DescribeImageTags`, or for a premium repository that you're entitled to, `DescribeEntitledImages` or
+ * `DescribeEntitledImageTags`.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>The specified parameter is invalid. Review the available parameters for the API
- *          request.</p>
+ *
+ * The specified parameter is invalid. Review the available parameters for the API request.
  *
  * @throws {@link RepositoryNotFoundException} (client fault)
- *  <p>The specified repository can't be found. Check the spelling of the specified repository
- *          and ensure that you're performing operations on the correct registry.</p>
+ *
+ * The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on
+ * the correct registry.
  *
  * @throws {@link ScanNotFoundException} (client fault)
- *  <p>The specified image scan can't be found. Make sure that the image has been
- *          scanned.</p>
+ *
+ * The specified image scan can't be found. Make sure that the image has been scanned.
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ *
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>There was an error validating the request. Check the request parameters and try
- *          again.</p>
+ *
+ * There was an error validating the request. Check the request parameters and try again.
  *
  * @throws {@link ECRPUBLICServiceException}
- * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
  *
+ * Base exception class for all service exceptions from ECRPUBLIC service.
  *
  * @example To describe the scan findings for an image in a premium repository
  * ```javascript

@@ -23,18 +23,19 @@ export interface UpdateSubdomainAssociationCommandInput extends UpdateSubdomainA
 export interface UpdateSubdomainAssociationCommandOutput extends UpdateSubdomainAssociationResult, __MetadataBearer {}
 
 /**
- * <p>Associates a Lightsail subdomain with a resource, disassociates it from a resource, or
- *       moves it from one resource to another resource.</p>
- *          <p>Currently, you can associate a subdomain only with a Lightsail content delivery network
- *       (CDN) distribution. A resource can be associated with only one subdomain at a time.</p>
- *          <p>When you associate a subdomain with a distribution, Lightsail attaches the subdomain's
- *       certificate to the distribution. You can't associate a subdomain with a distribution that uses
- *       a custom domain, which is a distribution that has a Lightsail certificate attached.</p>
- *          <p>You can transfer each subdomain to another resource only once in a 24-hour period.</p>
- *          <p>The update is asynchronous. The response returns the subdomain in the
- *         <code>ATTACHING</code>, <code>DETACHING</code>, or <code>TRANSFERRING</code> state, and an
- *       operation. To check when the update is complete, use the <code>GetSubdomains</code>
- *       action.</p>
+ * Associates a Lightsail subdomain with a resource, disassociates it from a resource, or moves it from one resource to another resource.
+ *
+ * Currently, you can associate a subdomain only with a Lightsail content delivery network (CDN) distribution. A resource can be
+ * associated with only one subdomain at a time.
+ *
+ * When you associate a subdomain with a distribution, Lightsail attaches the subdomain's certificate to the distribution. You can't
+ * associate a subdomain with a distribution that uses a custom domain, which is a distribution that has a Lightsail certificate attached.
+ *
+ * You can transfer each subdomain to another resource only once in a 24-hour period.
+ *
+ * The update is asynchronous. The response returns the subdomain in the `ATTACHING`, `DETACHING`, or `TRANSFERRING` state, and an
+ * operation. To check when the update is complete, use the `GetSubdomains` action.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -142,34 +143,35 @@ export interface UpdateSubdomainAssociationCommandOutput extends UpdateSubdomain
  * @see {@link LightsailClientResolvedConfig | config} for LightsailClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Lightsail throws this exception when the user cannot be authenticated or uses invalid
- *       credentials to access a resource.</p>
+ *
+ * Lightsail throws this exception when the user cannot be authenticated or uses invalid credentials to access a resource.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>Lightsail throws this exception when user input does not conform to the validation rules
- *       of an input field.</p>
- *          <note>
- *             <p>Domain and distribution APIs are only available in the N. Virginia
- *           (<code>us-east-1</code>) Amazon Web Services Region. Please set your Amazon Web Services
- *         Region configuration to <code>us-east-1</code> to create, view, or edit these
- *         resources.</p>
- *          </note>
+ *
+ * Lightsail throws this exception when user input does not conform to the validation rules of an input field.
+ *
+ * > **Note:** Domain and distribution APIs are only available in the N. Virginia (`us-east-1`) Amazon Web Services Region. Please set
+ * > your Amazon Web Services Region configuration to `us-east-1` to create, view, or edit these resources.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>Lightsail throws this exception when it cannot find a resource.</p>
+ *
+ * Lightsail throws this exception when it cannot find a resource.
  *
  * @throws {@link OperationFailureException} (client fault)
- *  <p>Lightsail throws this exception when an operation fails to execute.</p>
+ *
+ * Lightsail throws this exception when an operation fails to execute.
  *
  * @throws {@link ServiceException} (server fault)
- *  <p>A general service exception.</p>
+ *
+ * A general service exception.
  *
  * @throws {@link UnauthenticatedException} (client fault)
- *  <p>Lightsail throws this exception when the user has not been authenticated.</p>
+ *
+ * Lightsail throws this exception when the user has not been authenticated.
  *
  * @throws {@link LightsailServiceException}
- * <p>Base exception class for all service exceptions from Lightsail service.</p>
  *
+ * Base exception class for all service exceptions from Lightsail service.
  *
  * @public
  */

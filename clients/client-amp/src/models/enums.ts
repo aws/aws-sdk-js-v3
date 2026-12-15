@@ -203,11 +203,13 @@ export type WorkspaceStatusCode = (typeof WorkspaceStatusCode)[keyof typeof Work
  */
 export const LoggingConfigurationStatusCode = {
   /**
-   * Logging configuration has been created/updated. Update/Deletion is disallowed until logging configuration is ACTIVE and workspace status is ACTIVE.
+   * Logging configuration has been created/updated. Update/Deletion is disallowed until logging configuration is ACTIVE and workspace
+   * status is ACTIVE.
    */
   ACTIVE: "ACTIVE",
   /**
-   * Logging configuration is being created. Update/Deletion is disallowed until logging configuration is ACTIVE and workspace status is ACTIVE.
+   * Logging configuration is being created. Update/Deletion is disallowed until logging configuration is ACTIVE and workspace status is
+   * ACTIVE.
    */
   CREATING: "CREATING",
   /**
@@ -215,7 +217,8 @@ export const LoggingConfigurationStatusCode = {
    */
   CREATION_FAILED: "CREATION_FAILED",
   /**
-   * Logging configuration is being deleting. Update/Deletion is disallowed until logging configuration is ACTIVE and workspace status is ACTIVE.
+   * Logging configuration is being deleting. Update/Deletion is disallowed until logging configuration is ACTIVE and workspace status is
+   * ACTIVE.
    */
   DELETING: "DELETING",
   /**
@@ -223,7 +226,8 @@ export const LoggingConfigurationStatusCode = {
    */
   UPDATE_FAILED: "UPDATE_FAILED",
   /**
-   * Logging configuration is being updated. Update/Deletion is disallowed until logging configuration is ACTIVE and workspace status is ACTIVE.
+   * Logging configuration is being updated. Update/Deletion is disallowed until logging configuration is ACTIVE and workspace status is
+   * ACTIVE.
    */
   UPDATING: "UPDATING",
 } as const;
@@ -335,7 +339,8 @@ export type WorkspaceConfigurationStatusCode =
  */
 export const WorkspacePolicyStatusCode = {
   /**
-   * Resource-based Policy has been created/updated. Update/Deletion is disallowed until Resource-based Policy is ACTIVE and Workspace is ACTIVE.
+   * Resource-based Policy has been created/updated. Update/Deletion is disallowed until Resource-based Policy is ACTIVE and Workspace is
+   * ACTIVE.
    */
   ACTIVE: "ACTIVE",
   /**

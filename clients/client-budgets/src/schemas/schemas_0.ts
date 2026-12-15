@@ -412,7 +412,7 @@ export var BlockServiceActionDefinition$: StaticStructureSchema = [3, n0, _BSAD,
 export var Budget$: StaticStructureSchema = [3, n0, _B,
   0,
   [_BN, _TU, _BT, _BL, _BLD, _SAp, _PBL, _CF, _CT, _TP, _CS, _LUT, _AAD, _FE, _Me, _BVA, _HS, _SS],
-  [0, 0, 0, () => Spend$, () => BudgetLimitDimensions, 64 | 0, () => PlannedBudgetLimits, [2, n0, _CF, 0, 0, 64 | 0], () => CostTypes$, () => TimePeriod$, () => CalculatedSpend$, 4, () => AutoAdjustData$, () => Expression$, 64 | 0, 0, () => HealthStatus$, () => SpendSummary$], 3
+  [0, 0, 0, () => Spend$, () => BudgetLimitDimensions, 64 | 0, () => PlannedBudgetLimits, [2, n0, _CF, 0, 0, 64 | 0], () => CostTypes$, () => TimePeriod$, () => CalculatedSpend$, 4, () => AutoAdjustData$, [() => Expression$, 0], 64 | 0, 0, () => HealthStatus$, () => SpendSummary$], 3
 ];
 export var BudgetedAndActualAmounts$: StaticStructureSchema = [3, n0, _BAAA,
   0,
@@ -432,7 +432,7 @@ export var BudgetNotificationsForAccount$: StaticStructureSchema = [3, n0, _BNFA
 export var BudgetPerformanceHistory$: StaticStructureSchema = [3, n0, _BPH,
   0,
   [_BN, _BT, _CF, _CT, _TU, _BVA, _BAAAL, _FE, _Me],
-  [0, 0, [2, n0, _CF, 0, 0, 64 | 0], () => CostTypes$, 0, 0, () => BudgetedAndActualAmountsList, () => Expression$, 64 | 0]
+  [0, 0, [2, n0, _CF, 0, 0, 64 | 0], () => CostTypes$, 0, 0, () => BudgetedAndActualAmountsList, [() => Expression$, 0], 64 | 0]
 ];
 export var CalculatedSpend$: StaticStructureSchema = [3, n0, _CS,
   0,
@@ -462,7 +462,7 @@ export var CreateBudgetActionResponse$: StaticStructureSchema = [3, n0, _CBARr,
 export var CreateBudgetRequest$: StaticStructureSchema = [3, n0, _CBR,
   0,
   [_AIc, _B, _NWS, _RT],
-  [0, () => Budget$, [() => NotificationWithSubscribersList, 0], () => ResourceTagList], 2
+  [0, [() => Budget$, 0], [() => NotificationWithSubscribersList, 0], () => ResourceTagList], 2
 ];
 export var CreateBudgetResponse$: StaticStructureSchema = [3, n0, _CBRr,
   0,
@@ -592,7 +592,7 @@ export var DescribeBudgetPerformanceHistoryRequest$: StaticStructureSchema = [3,
 export var DescribeBudgetPerformanceHistoryResponse$: StaticStructureSchema = [3, n0, _DBPHRe,
   0,
   [_BPH, _NTe],
-  [() => BudgetPerformanceHistory$, 0]
+  [[() => BudgetPerformanceHistory$, 0], 0]
 ];
 export var DescribeBudgetRequest$: StaticStructureSchema = [3, n0, _DBRes,
   0,
@@ -602,7 +602,7 @@ export var DescribeBudgetRequest$: StaticStructureSchema = [3, n0, _DBRes,
 export var DescribeBudgetResponse$: StaticStructureSchema = [3, n0, _DBResc,
   0,
   [_B],
-  [() => Budget$]
+  [[() => Budget$, 0]]
 ];
 export var DescribeBudgetSpendForPrincipalRequest$: StaticStructureSchema = [3, n0, _DBSFPR,
   0,
@@ -617,7 +617,7 @@ export var DescribeBudgetSpendForPrincipalResponse$: StaticStructureSchema = [3,
 export var DescribeBudgetSpendRequest$: StaticStructureSchema = [3, n0, _DBSR,
   0,
   [_AIc, _BN, _GB, _FE, _MR, _NTe],
-  [0, 0, () => GroupDefinitions, () => Expression$, 1, [() => SpendPaginationToken, 0]], 2
+  [0, 0, () => GroupDefinitions, [() => Expression$, 0], 1, [() => SpendPaginationToken, 0]], 2
 ];
 export var DescribeBudgetSpendResponse$: StaticStructureSchema = [3, n0, _DBSRe,
   0,
@@ -632,7 +632,7 @@ export var DescribeBudgetsRequest$: StaticStructureSchema = [3, n0, _DBRescr,
 export var DescribeBudgetsResponse$: StaticStructureSchema = [3, n0, _DBRescri,
   0,
   [_Bu, _NTe],
-  [() => Budgets, 0]
+  [[() => Budgets, 0], 0]
 ];
 export var DescribeNotificationsForBudgetRequest$: StaticStructureSchema = [3, n0, _DNFBR,
   0,
@@ -667,7 +667,7 @@ export var ExecuteBudgetActionResponse$: StaticStructureSchema = [3, n0, _EBARx,
 export var Expression$: StaticStructureSchema = [3, n0, _E,
   0,
   [_O, _An, _Not, _Di, _ICA, _Ta, _CC, _PA],
-  [() => Expressions, () => Expressions, () => Expression$, () => ExpressionDimensionValues$, () => IdentityCenterAttributeValues$, () => TagValues$, () => CostCategoryValues$, () => ProductAttributeValues$]
+  [[() => Expressions, 0], [() => Expressions, 0], [() => Expression$, 0], () => ExpressionDimensionValues$, [() => IdentityCenterAttributeValues$, 0], () => TagValues$, () => CostCategoryValues$, () => ProductAttributeValues$]
 ];
 export var ExpressionDimensionValues$: StaticStructureSchema = [3, n0, _EDV,
   0,
@@ -812,7 +812,7 @@ export var UpdateBudgetActionResponse$: StaticStructureSchema = [3, n0, _UBARp,
 export var UpdateBudgetRequest$: StaticStructureSchema = [3, n0, _UBR,
   0,
   [_AIc, _NB],
-  [0, () => Budget$], 2
+  [0, [() => Budget$, 0]], 2
 ];
 export var UpdateBudgetResponse$: StaticStructureSchema = [3, n0, _UBRp,
   0,
@@ -857,11 +857,13 @@ var BudgetNotificationsForAccountList: StaticListSchema = [1, n0, _BNFAL,
   0, () => BudgetNotificationsForAccount$
 ];
 var Budgets: StaticListSchema = [1, n0, _Bu,
-  0, () => Budget$
+  0, [() => Budget$,
+    0]
 ];
 var DimensionValues = 64 | 0;
 var Expressions: StaticListSchema = [1, n0, _Ex,
-  0, () => Expression$
+  0, [() => Expression$,
+    0]
 ];
 var GroupDefinitions: StaticListSchema = [1, n0, _GD,
   0, () => GroupDefinition$

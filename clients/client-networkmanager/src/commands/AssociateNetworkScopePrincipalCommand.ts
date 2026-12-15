@@ -23,7 +23,12 @@ export interface AssociateNetworkScopePrincipalCommandInput extends AssociateNet
 export interface AssociateNetworkScopePrincipalCommandOutput extends AssociateNetworkScopePrincipalResponse, __MetadataBearer {}
 
 /**
- * <p>Associates an AWS account with a network scope as a principal. The network scope must be in the <code>AVAILABLE</code> state, and the account can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until <code>ListNetworkScopePrincipals</code> no longer returns it. The principal is returned in a transitional state. To track it, call <code>ListNetworkScopePrincipals</code>. An association becomes <code>ASSOCIATED</code> or <code>FAILED</code>. A disassociated principal is removed and is no longer returned.</p>
+ * Associates an AWS account with a network scope as a principal. The network scope must be in the `AVAILABLE` state, and the account
+ * can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until
+ * `ListNetworkScopePrincipals` no longer returns it. The principal is returned in a transitional state. To track it, call
+ * `ListNetworkScopePrincipals`. An association becomes `ASSOCIATED` or `FAILED`. A disassociated principal is removed and is no longer
+ * returned.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -60,30 +65,36 @@ export interface AssociateNetworkScopePrincipalCommandOutput extends AssociateNe
  * @see {@link NetworkManagerClientResolvedConfig | config} for NetworkManagerClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict processing the request. Updating or deleting the resource can
- *             cause an inconsistent state.</p>
+ *
+ * There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request has failed due to an internal error.</p>
+ *
+ * The request has failed due to an internal error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource could not be found.</p>
+ *
+ * The specified resource could not be found.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>A service limit was exceeded.</p>
+ *
+ * A service limit was exceeded.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints.</p>
+ *
+ * The input fails to satisfy the constraints.
  *
  * @throws {@link NetworkManagerServiceException}
- * <p>Base exception class for all service exceptions from NetworkManager service.</p>
  *
+ * Base exception class for all service exceptions from NetworkManager service.
  *
  * @example Example – Associating an account with a network scope
  * ```javascript

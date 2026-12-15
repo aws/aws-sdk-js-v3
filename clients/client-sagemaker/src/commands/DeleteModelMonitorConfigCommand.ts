@@ -23,7 +23,13 @@ export interface DeleteModelMonitorConfigCommandInput extends DeleteModelMonitor
 export interface DeleteModelMonitorConfigCommandOutput extends DeleteModelMonitorConfigResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to <code>Deleting</code>, and SageMaker AI removes the configuration when deletion completes. The response is empty.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+ * Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is
+ * asynchronous: the status of the configuration changes to `Deleting`, and SageMaker AI removes the configuration when deletion
+ * completes. The response is empty.
+ *
+ * > **Note:** This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not
+ * > recommended for production environments.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -48,14 +54,16 @@ export interface DeleteModelMonitorConfigCommandOutput extends DeleteModelMonito
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+ *
+ * There was a conflict when you attempted to modify a SageMaker entity such as an `Experiment` or `Artifact`.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

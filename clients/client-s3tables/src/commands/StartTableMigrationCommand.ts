@@ -23,7 +23,33 @@ export interface StartTableMigrationCommandInput extends StartTableMigrationRequ
 export interface StartTableMigrationCommandOutput extends StartTableMigrationResponse, __MetadataBearer {}
 
 /**
- * <p>Starts migrating an Amazon Web Services Glue Data Catalog table into a new table in a table bucket. The migration runs asynchronously: this operation returns the migration ID and its initial state, and you track progress with <code>GetTableMigration</code>.</p> <p>The namespace must already exist. If a table with the specified name already exists, the request fails with a <code>ConflictException</code>. The request has no client token. If a request times out, call <code>ListTableMigrations</code> to check whether the migration started before you retry.</p> <p>The migration creates the table during planning and commits data to it as it runs. Until you call <code>CompleteTableMigration</code>, you can read the table, but you can't write to it. If the migration fails or is cancelled, the table and the data already committed to it remain.</p> <p>The migration first checks the source and the destination, and writes the table compatibility and object compatibility reports to the bucket that you specify in <code>migrationOutput</code>. If you set <code>reviewMigrationPlan</code> to <code>true</code>, the migration waits in the <code>pendingReview</code> state so that you can review the reports, and continues only when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. Otherwise, it continues to migrate the data, and writes the object migration report when the migration ends. If planning fails, the migration writes no object migration report.</p> <dl> <dt>Permissions</dt> <dd> <ul> <li> <p>You must have the <code>s3tables:StartTableMigration</code> permission to use this operation.</p> </li> <li> <p>You must have the <code>iam:PassRole</code> permission on the role that you specify in <code>roleARN</code>, with a condition that allows passing it to <code>migration.s3tables.amazonaws.com</code>. Set the <code>iam:AssociatedResourceArn</code> condition key to the table bucket ARN.</p> </li> <li> <p>If <code>destinationTable</code> specifies SSE-KMS encryption, you must have the <code>kms:DescribeKey</code> and <code>kms:GenerateDataKey</code> permissions on the KMS key. You must also grant the S3 Tables maintenance principal access to the key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a>.</p> </li> </ul> </dd> </dl>
+ * Starts migrating an Amazon Web Services Glue Data Catalog table into a new table in a table bucket. The migration runs asynchronously:
+ * this operation returns the migration ID and its initial state, and you track progress with `GetTableMigration`.
+ *
+ * The namespace must already exist. If a table with the specified name already exists, the request fails with a `ConflictException`. The
+ * request has no client token. If a request times out, call `ListTableMigrations` to check whether the migration started before you
+ * retry.
+ *
+ * The migration creates the table during planning and commits data to it as it runs. Until you call `CompleteTableMigration`, you can
+ * read the table, but you can't write to it. If the migration fails or is cancelled, the table and the data already committed to it
+ * remain.
+ *
+ * The migration first checks the source and the destination, and writes the table compatibility and object compatibility reports to the
+ * bucket that you specify in `migrationOutput`. If you set `reviewMigrationPlan` to `true`, the migration waits in the `pendingReview`
+ * state so that you can review the reports, and continues only when you call `UpdateTableMigration` with `requestedState` set to
+ * `queued`. Otherwise, it continues to migrate the data, and writes the object migration report when the migration ends. If planning
+ * fails, the migration writes no object migration report.
+ *
+ * - **Permissions**
+ *
+ *   - You must have the `s3tables:StartTableMigration` permission to use this operation.
+ *   - You must have the `iam:PassRole` permission on the role that you specify in `roleARN`, with a condition that allows passing it to
+ *     `migration.s3tables.amazonaws.com`. Set the `iam:AssociatedResourceArn` condition key to the table bucket ARN.
+ *   - If `destinationTable` specifies SSE-KMS encryption, you must have the `kms:DescribeKey` and `kms:GenerateDataKey` permissions on
+ *     the KMS key. You must also grant the S3 Tables maintenance principal access to the key. For more information, see [Permissions
+ *     requirements for S3 Tables SSE-KMS
+ *     encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html).
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -132,29 +158,37 @@ export interface StartTableMigrationCommandOutput extends StartTableMigrationRes
  * @see {@link S3TablesClientResolvedConfig | config} for S3TablesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The action cannot be performed because you do not have the required permission.</p>
+ *
+ * The action cannot be performed because you do not have the required permission.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The request is invalid or malformed.</p>
+ *
+ * The request is invalid or malformed.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.</p>
+ *
+ * The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress
+ * or already in the requested state. If the conflict is with a concurrent write, you can retry the request.
  *
  * @throws {@link ForbiddenException} (client fault)
- *  <p>The caller isn't authorized to make the request.</p>
+ *
+ * The caller isn't authorized to make the request.
  *
  * @throws {@link InternalServerErrorException} (server fault)
- *  <p>The request failed due to an internal server error.</p>
+ *
+ * The request failed due to an internal server error.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>The request was rejected because the specified resource could not be found.</p>
+ *
+ * The request was rejected because the specified resource could not be found.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>The limit on the number of requests per second was exceeded.</p>
+ *
+ * The limit on the number of requests per second was exceeded.
  *
  * @throws {@link S3TablesServiceException}
- * <p>Base exception class for all service exceptions from S3Tables service.</p>
  *
+ * Base exception class for all service exceptions from S3Tables service.
  *
  * @public
  */

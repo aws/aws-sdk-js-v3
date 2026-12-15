@@ -23,7 +23,10 @@ export interface DeleteDBClusterGroupCommandInput extends DeleteDBClusterGroupMe
 export interface DeleteDBClusterGroupCommandOutput extends DeleteDBClusterGroupResult, __MetadataBearer {}
 
 /**
- * <p>Deletes a DB cluster group. You can't delete a DB cluster group that has deletion protection enabled.</p> <p>Remove all DB clusters from the DB cluster group with <code>RemoveDBClusterFromDBClusterGroup</code> before you delete it.</p>
+ * Deletes a DB cluster group. You can't delete a DB cluster group that has deletion protection enabled.
+ *
+ * Remove all DB clusters from the DB cluster group with `RemoveDBClusterFromDBClusterGroup` before you delete it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -100,14 +103,16 @@ export interface DeleteDBClusterGroupCommandOutput extends DeleteDBClusterGroupR
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupNotFoundFault} (client fault)
- *  <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+ *
+ * The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.
  *
  * @throws {@link InvalidDBClusterGroupStateFault} (client fault)
- *  <p>The DB cluster group isn't in a valid state.</p>
+ *
+ * The DB cluster group isn't in a valid state.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To delete a DB cluster group
  * ```javascript

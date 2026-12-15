@@ -229,65 +229,9 @@ x-amzn-transcribe-pii-entity-types: __PiiEntityTypes__
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 130 [header-size] 89 [prelude-crc] 3165902283
-:event-type: BadRequestException
-:message-type: event
-:content-type: application/json
-
-[json]
-{
-  "Message": "__Message__"
-}
-
-[message-crc] 3527602785
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 133 [header-size] 92 [prelude-crc] 2130312532
-:event-type: LimitExceededException
-:message-type: event
-:content-type: application/json
-
-[json]
-{
-  "Message": "__Message__"
-}
-
-[message-crc] 4051346964
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 135 [header-size] 94 [prelude-crc] 3929526040
-:event-type: InternalFailureException
-:message-type: event
-:content-type: application/json
-
-[json]
-{
-  "Message": "__Message__"
-}
-
-[message-crc] 280564743
-============================================================
-
-[chunk (event-stream object view)]
-  [total-size] 128 [header-size] 87 [prelude-crc] 566995884
-:event-type: ConflictException
-:message-type: event
-:content-type: application/json
-
-[json]
-{
-  "Message": "__Message__"
-}
-
-[message-crc] 3623801315
-============================================================
-
-[chunk (event-stream object view)]
   [total-size] 138 [header-size] 97 [prelude-crc] 2764121748
-:event-type: ServiceUnavailableException
-:message-type: event
+:message-type: exception
+:exception-type: BadRequestException
 :content-type: application/json
 
 [json]
@@ -295,7 +239,63 @@ x-amzn-transcribe-pii-entity-types: __PiiEntityTypes__
   "Message": "__Message__"
 }
 
-[message-crc] 715233848
+[message-crc] 770095567
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 141 [header-size] 100 [prelude-crc] 1720389131
+:message-type: exception
+:exception-type: LimitExceededException
+:content-type: application/json
+
+[json]
+{
+  "Message": "__Message__"
+}
+
+[message-crc] 3931333198
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 143 [header-size] 102 [prelude-crc] 4064623687
+:message-type: exception
+:exception-type: InternalFailureException
+:content-type: application/json
+
+[json]
+{
+  "Message": "__Message__"
+}
+
+[message-crc] 25147799
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 136 [header-size] 95 [prelude-crc] 526411871
+:message-type: exception
+:exception-type: ConflictException
+:content-type: application/json
+
+[json]
+{
+  "Message": "__Message__"
+}
+
+[message-crc] 4206963324
+============================================================
+
+[chunk (event-stream object view)]
+  [total-size] 146 [header-size] 105 [prelude-crc] 4203377381
+:message-type: exception
+:exception-type: ServiceUnavailableException
+:content-type: application/json
+
+[json]
+{
+  "Message": "__Message__"
+}
+
+[message-crc] 2511953719
 ============================================================
 
 [chunk (b64)]
@@ -303,251 +303,14 @@ Cg==
 
 
 
---- [output object] ---
+[ExpectedCommandError]
 {
-  CallAnalyticsTranscriptResultStream: async_it[
-    {
-      UtteranceEvent: {
-        UtteranceId: "__UtteranceId__",
-        IsPartial: (boolean) false,
-        ParticipantRole: "__ParticipantRole__",
-        BeginOffsetMillis: (number) 0,
-        EndOffsetMillis: (number) 0,
-        Transcript: "__Transcript__",
-        Items: [
-          {
-            BeginOffsetMillis: (number) 0,
-            EndOffsetMillis: (number) 0,
-            Type: "__Type__",
-            Content: "__Content__",
-            Confidence: (number) 0,
-            VocabularyFilterMatch: (boolean) false,
-            Stable: (boolean) false
-          },
-          {
-            BeginOffsetMillis: (number) 0,
-            EndOffsetMillis: (number) 0,
-            Type: "__Type__",
-            Content: "__Content__",
-            Confidence: (number) 0,
-            VocabularyFilterMatch: (boolean) false,
-            Stable: (boolean) false
-          },
-          {
-            BeginOffsetMillis: (number) 0,
-            EndOffsetMillis: (number) 0,
-            Type: "__Type__",
-            Content: "__Content__",
-            Confidence: (number) 0,
-            VocabularyFilterMatch: (boolean) false,
-            Stable: (boolean) false
-          }
-        ],
-        Entities: [
-          {
-            BeginOffsetMillis: (number) 0,
-            EndOffsetMillis: (number) 0,
-            Category: "__Category__",
-            Type: "__Type__",
-            Content: "__Content__",
-            Confidence: (number) 0
-          },
-          {
-            BeginOffsetMillis: (number) 0,
-            EndOffsetMillis: (number) 0,
-            Category: "__Category__",
-            Type: "__Type__",
-            Content: "__Content__",
-            Confidence: (number) 0
-          },
-          {
-            BeginOffsetMillis: (number) 0,
-            EndOffsetMillis: (number) 0,
-            Category: "__Category__",
-            Type: "__Type__",
-            Content: "__Content__",
-            Confidence: (number) 0
-          }
-        ],
-        Sentiment: "__Sentiment__",
-        IssuesDetected: [
-          {
-            CharacterOffsets: {
-              Begin: (number) 0,
-              End: (number) 0
-            }
-          },
-          {
-            CharacterOffsets: {
-              Begin: (number) 0,
-              End: (number) 0
-            }
-          },
-          {
-            CharacterOffsets: {
-              Begin: (number) 0,
-              End: (number) 0
-            }
-          }
-        ],
-        LanguageCode: "__LanguageCode__",
-        LanguageIdentification: [
-          {
-            LanguageCode: "__LanguageCode__",
-            Score: (number) 0
-          },
-          {
-            LanguageCode: "__LanguageCode__",
-            Score: (number) 0
-          },
-          {
-            LanguageCode: "__LanguageCode__",
-            Score: (number) 0
-          }
-        ]
-      }
-    },
-    {
-      CategoryEvent: {
-        MatchedCategories: [
-          "__member__",
-          "__member__",
-          "__member__"
-        ],
-        MatchedDetails: {
-          key1: {
-            TimestampRanges: [
-              {
-                BeginOffsetMillis: (number) 0,
-                EndOffsetMillis: (number) 0
-              },
-              {
-                BeginOffsetMillis: (number) 0,
-                EndOffsetMillis: (number) 0
-              },
-              {
-                BeginOffsetMillis: (number) 0,
-                EndOffsetMillis: (number) 0
-              }
-            ]
-          },
-          key2: {
-            TimestampRanges: [
-              {
-                BeginOffsetMillis: (number) 0,
-                EndOffsetMillis: (number) 0
-              },
-              {
-                BeginOffsetMillis: (number) 0,
-                EndOffsetMillis: (number) 0
-              },
-              {
-                BeginOffsetMillis: (number) 0,
-                EndOffsetMillis: (number) 0
-              }
-            ]
-          },
-          key3: {
-            TimestampRanges: [
-              {
-                BeginOffsetMillis: (number) 0,
-                EndOffsetMillis: (number) 0
-              },
-              {
-                BeginOffsetMillis: (number) 0,
-                EndOffsetMillis: (number) 0
-              },
-              {
-                BeginOffsetMillis: (number) 0,
-                EndOffsetMillis: (number) 0
-              }
-            ]
-          }
-        }
-      }
-    },
-    {
-      BadRequestException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "BadRequestException",
-        Message: "__Message__",
-        message: "__Message__"
-      }
-    },
-    {
-      LimitExceededException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "LimitExceededException",
-        Message: "__Message__",
-        message: "__Message__"
-      }
-    },
-    {
-      InternalFailureException: {
-        $fault: "server",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "InternalFailureException",
-        Message: "__Message__",
-        message: "__Message__"
-      }
-    },
-    {
-      ConflictException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ConflictException",
-        Message: "__Message__",
-        message: "__Message__"
-      }
-    },
-    {
-      ServiceUnavailableException: {
-        $fault: "server",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "ServiceUnavailableException",
-        Message: "__Message__",
-        message: "__Message__"
-      }
-    }
-  ],
-  RequestId: "__RequestId__",
-  LanguageCode: "__LanguageCode__",
-  MediaSampleRateHertz: (number) 0,
-  MediaEncoding: "__MediaEncoding__",
-  VocabularyName: "__VocabularyName__",
-  SessionId: "__SessionId__",
-  VocabularyFilterName: "__VocabularyFilterName__",
-  VocabularyFilterMethod: "__VocabularyFilterMethod__",
-  LanguageModelName: "__LanguageModelName__",
-  IdentifyLanguage: (boolean) false,
-  LanguageOptions: "__LanguageOptions__",
-  PreferredLanguage: "__PreferredLanguage__",
-  VocabularyNames: "__VocabularyNames__",
-  VocabularyFilterNames: "__VocabularyFilterNames__",
-  EnablePartialResultsStabilization: (boolean) false,
-  PartialResultsStability: "__PartialResultsStability__",
-  ContentIdentificationType: "__ContentIdentificationType__",
-  ContentRedactionType: "__ContentRedactionType__",
-  PiiEntityTypes: "__PiiEntityTypes__",
-  $metadata: {
-    httpStatusCode: (number) 200,
-    requestId: "1111amzn-requ-stid-uuid-000000001111",
-    extendedRequestId: (undefined),
-    cfId: (undefined),
-    attempts: (number) 1,
-    totalRetryDelay: (number) 0
-  }
+  $fault: "client",
+  $response: (undefined),
+  $retryable: (undefined),
+  $metadata: (undefined),
+  name: "BadRequestException",
+  Message: "__Message__",
+  message: "__Message__"
 }
 

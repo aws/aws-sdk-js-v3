@@ -54,9 +54,8 @@ export interface EchoCommandOutput extends EchoOutput, __MetadataBearer {}
  *  For some reason, this service does not like palindromes!
  *
  * @throws {@link EchoServiceServiceException}
- * <p>Base exception class for all service exceptions from EchoService service.</p>
  *
- *
+ * Base exception class for all service exceptions from EchoService service.
  */
 export class EchoCommand extends command<EchoCommandInput, EchoCommandOutput>(
   _ep0,

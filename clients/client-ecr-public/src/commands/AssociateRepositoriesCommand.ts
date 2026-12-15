@@ -23,10 +23,10 @@ export interface AssociateRepositoriesCommandInput extends AssociateRepositories
 export interface AssociateRepositoriesCommandOutput extends AssociateRepositoriesResponse, __MetadataBearer {}
 
 /**
- * <p>Associates a repository with another repository of a different type in the same public
- *          registry, so that the Amazon ECR Public Gallery shows them side by side. One repository must be
- *          <code>FREE</code> and the other must be <code>PREMIUM</code>. Both repositories must
- *          already exist, and each repository can have at most one associated repository.</p>
+ * Associates a repository with another repository of a different type in the same public registry, so that the Amazon ECR Public Gallery
+ * shows them side by side. One repository must be `FREE` and the other must be `PREMIUM`. Both repositories must already exist, and each
+ * repository can have at most one associated repository.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,35 +61,38 @@ export interface AssociateRepositoriesCommandOutput extends AssociateRepositorie
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link AssociationAlreadyExistsException} (client fault)
- *  <p>One of the specified repositories is already associated with another repository. A
- *          repository can have only one associated repository. Use
- *          <code>DisassociateRepositories</code> to remove the existing association, then try
- *          again.</p>
+ *
+ * One of the specified repositories is already associated with another repository. A repository can have only one associated repository.
+ * Use `DisassociateRepositories` to remove the existing association, then try again.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>The specified parameter is invalid. Review the available parameters for the API
- *          request.</p>
+ *
+ * The specified parameter is invalid. Review the available parameters for the API request.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The operation didn't succeed because it would have exceeded a service limit for your
- *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service
- *             quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
+ *
+ * The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see [Amazon ECR
+ * Public service quotas](https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html) in the Amazon Elastic Container
+ * Registry Public User Guide.
  *
  * @throws {@link RepositoryNotFoundException} (client fault)
- *  <p>The specified repository can't be found. Check the spelling of the specified repository
- *          and ensure that you're performing operations on the correct registry.</p>
+ *
+ * The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on
+ * the correct registry.
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ *
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region. Check that the action is available in the
- *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ *
+ * The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and
+ * try again in a supported Region.
  *
  * @throws {@link ECRPUBLICServiceException}
- * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
  *
+ * Base exception class for all service exceptions from ECRPUBLIC service.
  *
  * @example To associate a free repository with a premium repository
  * ```javascript

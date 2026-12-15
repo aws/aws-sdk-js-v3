@@ -366,7 +366,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -406,12 +407,18 @@ export type ElementalInferenceClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of ElementalInferenceClient class. This is resolved and normalized from the {@link ElementalInferenceClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ElementalInferenceClient class. This is resolved and normalized from the
+ *  {@link ElementalInferenceClientConfig | constructor configuration interface}.
  */
 export interface ElementalInferenceClientResolvedConfig extends ElementalInferenceClientResolvedConfigType {}
 
 /**
- * <p>This is the AWS Elemental Inference REST API Reference. It provides information on the URL, request contents, and response contents of each AWS Elemental Inference REST operation. </p> <p>We assume that you have the IAM permissions that you need to use AWS Elemental Inference via the REST API. We also assume that you are familiar with the features and operations of AWS Elemental Inference as described in <i>AWS Elemental Inference User Guide</i>. </p>
+ * This is the AWS Elemental Inference REST API Reference. It provides information on the URL, request contents, and response contents of
+ * each AWS Elemental Inference REST operation.
+ *
+ * We assume that you have the IAM permissions that you need to use AWS Elemental Inference via the REST API. We also assume that you are
+ * familiar with the features and operations of AWS Elemental Inference as described in *AWS Elemental Inference User Guide*.
+ *
  * @public
  */
 export class ElementalInferenceClient extends __Client<
@@ -421,7 +428,8 @@ export class ElementalInferenceClient extends __Client<
   ElementalInferenceClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ElementalInferenceClient class. This is resolved and normalized from the {@link ElementalInferenceClientConfig | constructor configuration interface}.
+   * The resolved configuration of ElementalInferenceClient class. This is resolved and normalized from the
+   * {@link ElementalInferenceClientConfig | constructor configuration interface}.
    */
   readonly config: ElementalInferenceClientResolvedConfig;
 

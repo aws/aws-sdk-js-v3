@@ -26,8 +26,11 @@ export interface CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandInpu
 export interface CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput extends CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult, __MetadataBearer {}
 
 /**
- * <p>Associates a virtual edge network gateway route table with a secondary subnet.</p>
- *          <p>The secondary subnet must be in the same secondary network as the route table. The address family of the route table must match the address family of the secondary subnet CIDR block.</p>
+ * Associates a virtual edge network gateway route table with a secondary subnet.
+ *
+ * The secondary subnet must be in the same secondary network as the route table. The address family of the route table must match the
+ * address family of the secondary subnet CIDR block.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -97,8 +100,8 @@ export interface CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutp
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To associate a route table with a secondary subnet
  * ```javascript

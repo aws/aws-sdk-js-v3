@@ -5,7 +5,10 @@ import { AbuseSignalServiceException as __BaseException } from "./AbuseSignalSer
 import type { SubmissionRequirement, ValidationExceptionField } from "./models_0";
 
 /**
- * <p>The caller does not have sufficient access to perform this operation. Verify that the caller has the specific IAM permission for the operation it is calling (for example, <code>abuse:CreateAbuseReport</code>, <code>abuse:GetAbuseReportStatus</code>, or <code>abuse:ListAbuseReportStatuses</code>). Grant only the actions each caller requires.</p>
+ * The caller does not have sufficient access to perform this operation. Verify that the caller has the specific IAM permission for the
+ * operation it is calling (for example, `abuse:CreateAbuseReport`, `abuse:GetAbuseReportStatus`, or `abuse:ListAbuseReportStatuses`).
+ * Grant only the actions each caller requires.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -26,7 +29,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request conflicts with the current state of the resource. For example, an idempotency token was reused with a different payload.</p>
+ * The request conflicts with the current state of the resource. For example, an idempotency token was reused with a different payload.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -47,7 +51,9 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>An unexpected error occurred during the processing of the request. This error is retryable; check the <code>Retry-After</code> header before you retry.</p>
+ * An unexpected error occurred during the processing of the request. This error is retryable; check the `Retry-After` header before you
+ * retry.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -56,7 +62,8 @@ export class InternalServerException extends __BaseException {
   readonly $fault = "server" as const;
   $retryable = {};
   /**
-   * <p>The number of seconds to wait before you retry the request. The service also returns this value in the <code>Retry-After</code> HTTP header.</p>
+   * The number of seconds to wait before you retry the request. The service also returns this value in the `Retry-After` HTTP header.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -76,7 +83,10 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The report is well-formed and satisfies the XARF schema, but it does not meet one or more submission requirements (for example, the submission lookback window or <code>source_identifier</code> restrictions). This error is distinct from <code>ValidationException</code> (HTTP 400), which indicates that the report is not well-formed. Retrying the same report will not succeed; the report content must change.</p>
+ * The report is well-formed and satisfies the XARF schema, but it does not meet one or more submission requirements (for example, the
+ * submission lookback window or `source_identifier` restrictions). This error is distinct from `ValidationException` (HTTP 400), which
+ * indicates that the report is not well-formed. Retrying the same report will not succeed; the report content must change.
+ *
  * @public
  */
 export class SubmissionRequirementException extends __BaseException {
@@ -84,7 +94,8 @@ export class SubmissionRequirementException extends __BaseException {
   readonly name = "SubmissionRequirementException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A list of the specific submission requirements that the report did not meet.</p>
+   * A list of the specific submission requirements that the report did not meet.
+   *
    * @public
    */
   unmetRequirements?: SubmissionRequirement[] | undefined;
@@ -104,7 +115,8 @@ export class SubmissionRequirementException extends __BaseException {
 }
 
 /**
- * <p>The request was denied due to request throttling. This error is retryable; retry with exponential backoff.</p>
+ * The request was denied due to request throttling. This error is retryable; retry with exponential backoff.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -115,19 +127,22 @@ export class ThrottlingException extends __BaseException {
     throttling: true,
   };
   /**
-   * <p>The code for the Amazon Web Services service that is associated with the quota that was exceeded.</p>
+   * The code for the Amazon Web Services service that is associated with the quota that was exceeded.
+   *
    * @public
    */
   serviceCode?: string | undefined;
 
   /**
-   * <p>The code for the service quota that was exceeded.</p>
+   * The code for the service quota that was exceeded.
+   *
    * @public
    */
   quotaCode?: string | undefined;
 
   /**
-   * <p>The number of seconds to wait before you retry the request. The service also returns this value in the <code>Retry-After</code> HTTP header.</p>
+   * The number of seconds to wait before you retry the request. The service also returns this value in the `Retry-After` HTTP header.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -149,7 +164,9 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The input fails to satisfy the constraints specified by the service, which indicates that the request is not well-formed. Check <code>fieldList</code> for the specific members that failed validation.</p>
+ * The input fails to satisfy the constraints specified by the service, which indicates that the request is not well-formed. Check
+ * `fieldList` for the specific members that failed validation.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -157,7 +174,8 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>A list of the specific input fields that failed validation.</p>
+   * A list of the specific input fields that failed validation.
+   *
    * @public
    */
   fieldList?: ValidationExceptionField[] | undefined;
@@ -177,7 +195,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The specified resource was not found. Verify that the <code>reportId</code> is correct.</p>
+ * The specified resource was not found. Verify that the `reportId` is correct.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -185,7 +204,8 @@ export class ResourceNotFoundException extends __BaseException {
   readonly name = "ResourceNotFoundException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The identifier of the resource that was not found.</p>
+   * The identifier of the resource that was not found.
+   *
    * @public
    */
   resourceId: string | undefined;

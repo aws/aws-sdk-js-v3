@@ -23,7 +23,20 @@ export interface ListAssessmentOutcomesCommandInput extends ListAssessmentOutcom
 export interface ListAssessmentOutcomesCommandOutput extends ListAssessmentOutcomesOutput, __MetadataBearer {}
 
 /**
- * <p>Returns the compliance score of a framework in a project over a time range. You can narrow the score to one control, one resource, or one control on one resource. You can also get one score per control for a resource.</p> <p>The operation returns either the current score or a history of scores, depending on whether you specify a time range.</p> <ul> <li> <p>Current score. If you don't specify <code>startTime</code> or <code>endTime</code>, and you use the default <code>LAST</code> statistic, the operation returns the most recent score as a single data point. Its <code>timestamp</code> is the time of the assessment that produced the score. This option isn't available when you get one score per control.</p> </li> <li> <p>History. If you specify <code>startTime</code>, <code>endTime</code>, or both, or you specify the <code>MAX</code>, <code>MIN</code>, or <code>AVG</code> statistic, the operation divides the time range into buckets of one hour or one day (set by <code>period</code>). It returns one data point for each bucket that has a score, newest first. Buckets with no score are left out, so match each data point to its bucket by <code>timestamp</code>.</p> </li> </ul> <p>Specify times in UTC. The time range includes <code>startTime</code> and excludes <code>endTime</code>.</p>
+ * Returns the compliance score of a framework in a project over a time range. You can narrow the score to one control, one resource, or
+ * one control on one resource. You can also get one score per control for a resource.
+ *
+ * The operation returns either the current score or a history of scores, depending on whether you specify a time range.
+ *
+ * - Current score. If you don't specify `startTime` or `endTime`, and you use the default `LAST` statistic, the operation returns the
+ *   most recent score as a single data point. Its `timestamp` is the time of the assessment that produced the score. This option isn't
+ *   available when you get one score per control.
+ * - History. If you specify `startTime`, `endTime`, or both, or you specify the `MAX`, `MIN`, or `AVG` statistic, the operation divides
+ *   the time range into buckets of one hour or one day (set by `period`). It returns one data point for each bucket that has a score,
+ *   newest first. Buckets with no score are left out, so match each data point to its bucket by `timestamp`.
+ *
+ * Specify times in UTC. The time range includes `startTime` and excludes `endTime`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,23 +86,29 @@ export interface ListAssessmentOutcomesCommandOutput extends ListAssessmentOutco
  * @see {@link AssuranceClientResolvedConfig | config} for AssuranceClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.</p>
+ *
+ * You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated
+ * but lacks permission to invoke the operation.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred.</p>
+ *
+ * An internal server error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled.</p>
+ *
+ * The request was throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation.</p>
+ *
+ * The request failed validation.
  *
  * @throws {@link AssuranceServiceException}
- * <p>Base exception class for all service exceptions from Assurance service.</p>
  *
+ * Base exception class for all service exceptions from Assurance service.
  *
  * @example Daily score history for one control on one S3 bucket
  * ```javascript

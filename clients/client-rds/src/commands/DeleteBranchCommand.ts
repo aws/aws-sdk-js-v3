@@ -23,7 +23,10 @@ export interface DeleteBranchCommandInput extends DeleteBranchMessage {}
 export interface DeleteBranchCommandOutput extends DeleteBranchResult, __MetadataBearer {}
 
 /**
- * <p>Deletes a branch. Amazon RDS sets the status of the branch to <code>deleting</code> and deletes it asynchronously.</p> <p>You can't delete a branch that other branches were created from. Delete those branches first.</p>
+ * Deletes a branch. Amazon RDS sets the status of the branch to `deleting` and deletes it asynchronously.
+ *
+ * You can't delete a branch that other branches were created from. Delete those branches first.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -86,17 +89,20 @@ export interface DeleteBranchCommandOutput extends DeleteBranchResult, __Metadat
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link BranchNotFoundFault} (client fault)
- *  <p>The specified branch doesn't exist.</p>
+ *
+ * The specified branch doesn't exist.
  *
  * @throws {@link DBClusterNotFoundFault} (client fault)
- *  <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+ *
+ * `DBClusterIdentifier` doesn't refer to an existing DB cluster.
  *
  * @throws {@link InvalidBranchStateFault} (client fault)
- *  <p>The branch isn't in a valid state for the operation.</p>
+ *
+ * The branch isn't in a valid state for the operation.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example Example&ndash;To delete a branch of a DB cluster
  * ```javascript

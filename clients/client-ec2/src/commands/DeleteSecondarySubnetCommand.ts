@@ -23,8 +23,11 @@ export interface DeleteSecondarySubnetCommandInput extends DeleteSecondarySubnet
 export interface DeleteSecondarySubnetCommandOutput extends DeleteSecondarySubnetResult, __MetadataBearer {}
 
 /**
- * <p>Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.</p>
- *          <p>A <code>virtual-edge</code> secondary subnet also must not have a route table association, route server peers, or a secondary network ACL association prior to deletion.</p>
+ * Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.
+ *
+ * A `virtual-edge` secondary subnet also must not have a route table association, route server peers, or a secondary network ACL
+ * association prior to deletion.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -86,8 +89,8 @@ export interface DeleteSecondarySubnetCommandOutput extends DeleteSecondarySubne
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To delete a secondary subnet
  * ```javascript

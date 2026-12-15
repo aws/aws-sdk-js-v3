@@ -46,7 +46,9 @@ const checkState = async (client: ImagebuilderClient, input: GetImageCommandInpu
   return { state: WaiterState.RETRY, reason };
 };
 /**
- * Wait until an image build version reaches the AVAILABLE state, meaning the build completed, including distribution and integration of output resources. The waiter fails if the image reaches the FAILED or CANCELLED state. Specify the full image build version ARN; wildcard version ARNs only resolve to images that are already available.
+ * Wait until an image build version reaches the AVAILABLE state, meaning the build completed, including distribution and integration of
+ * output resources. The waiter fails if the image reaches the FAILED or CANCELLED state. Specify the full image build version ARN;
+ * wildcard version ARNs only resolve to images that are already available.
  *  @deprecated Use waitUntilImageAvailable instead. waitForImageAvailable does not throw error in non-success cases.
  */
 export const waitForImageAvailable = async (
@@ -57,7 +59,9 @@ export const waitForImageAvailable = async (
   return createWaiter({ ...serviceDefaults, ...params }, input, checkState);
 };
 /**
- * Wait until an image build version reaches the AVAILABLE state, meaning the build completed, including distribution and integration of output resources. The waiter fails if the image reaches the FAILED or CANCELLED state. Specify the full image build version ARN; wildcard version ARNs only resolve to images that are already available.
+ * Wait until an image build version reaches the AVAILABLE state, meaning the build completed, including distribution and integration of
+ * output resources. The waiter fails if the image reaches the FAILED or CANCELLED state. Specify the full image build version ARN;
+ * wildcard version ARNs only resolve to images that are already available.
  *  @param params - Waiter configuration options.
  *  @param input - The input to GetImageCommand for polling.
  */

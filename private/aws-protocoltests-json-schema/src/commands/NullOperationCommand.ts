@@ -51,9 +51,8 @@ export interface NullOperationCommandOutput extends NullOperationInputOutput, __
  * @see {@link JsonProtocolClientResolvedConfig | config} for JsonProtocolClient's `config` shape.
  *
  * @throws {@link JsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from JsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from JsonProtocol service.
  */
 export class NullOperationCommand extends command<NullOperationCommandInput, NullOperationCommandOutput>(
   _ep0,

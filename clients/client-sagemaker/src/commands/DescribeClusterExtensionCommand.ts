@@ -23,7 +23,10 @@ export interface DescribeClusterExtensionCommandInput extends DescribeClusterExt
 export interface DescribeClusterExtensionCommandOutput extends DescribeClusterExtensionResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves information about an extension installed on a SageMaker HyperPod cluster. The information includes the extension's version, configuration, and status, and a summary of how many cluster nodes are running the current version and configuration of the extension. If the extension has problems on some nodes, the response also lists the problems and how many nodes each one affects.</p>
+ * Retrieves information about an extension installed on a SageMaker HyperPod cluster. The information includes the extension's version,
+ * configuration, and status, and a summary of how many cluster nodes are running the current version and configuration of the extension.
+ * If the extension has problems on some nodes, the response also lists the problems and how many nodes each one affects.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,11 +76,12 @@ export interface DescribeClusterExtensionCommandOutput extends DescribeClusterEx
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

@@ -240,7 +240,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -280,12 +281,33 @@ export type AbuseSignalClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of AbuseSignalClient class. This is resolved and normalized from the {@link AbuseSignalClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AbuseSignalClient class. This is resolved and normalized from the
+ *  {@link AbuseSignalClientConfig | constructor configuration interface}.
  */
 export interface AbuseSignalClientResolvedConfig extends AbuseSignalClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Web Services Abuse Signal</fullname> <p>Amazon Web Services Abuse Signal API provides programmatic means to report suspected abuse of Amazon Web Services resources. You can use the API to submit abuse reports about Amazon Web Services resources and to track the status of your reports. Amazon Web Services Trust &amp; Safety uses the information that you provide to investigate and try to resolve the incident that you reported.</p> <p>You submit reports in the eXtended Abuse Reporting Format (XARF), an open standard for structured abuse reporting. For more information, see <a href="https://xarf.org/docs/introduction/">XARF on the XARF website</a>. Reports can cover a wide range of abuse categories, including spam, phishing, distributed denial of service (DDoS), malware distribution, and copyright infringement.</p> <p>With the Amazon Web Services Abuse Signal API, you can:</p> <ul> <li> <p> <b>Submit abuse reports</b> – Create structured abuse reports by using the XARF format, with full support for all XARF v4 report types.</p> </li> <li> <p> <b>Track report status</b> – Monitor the processing status of submitted reports, from submission through resolution.</p> </li> <li> <p> <b>List and filter reports</b> – Retrieve the status of all reports, with optional filtering by correlation ID.</p> </li> <li> <p> <b>Retry submissions safely</b> – Safely retry report submissions without creating duplicates by using client tokens.</p> </li> </ul> <important> <p> <b>Cross-Region data residency:</b> By submitting a report, you instruct Amazon Web Services to store it in all supported Regions (<code>us-east-1</code>, <code>us-west-2</code>, and <code>eu-west-2</code>), including across the United States and Europe. If data must remain in a single Region, do not include it in the report.</p> </important>
+ * Amazon Web Services Abuse Signal
+ *
+ * Amazon Web Services Abuse Signal API provides programmatic means to report suspected abuse of Amazon Web Services resources. You can
+ * use the API to submit abuse reports about Amazon Web Services resources and to track the status of your reports. Amazon Web Services
+ * Trust &amp; Safety uses the information that you provide to investigate and try to resolve the incident that you reported.
+ *
+ * You submit reports in the eXtended Abuse Reporting Format (XARF), an open standard for structured abuse reporting. For more
+ * information, see [XARF on the XARF website](https://xarf.org/docs/introduction/). Reports can cover a wide range of abuse categories,
+ * including spam, phishing, distributed denial of service (DDoS), malware distribution, and copyright infringement.
+ *
+ * With the Amazon Web Services Abuse Signal API, you can:
+ *
+ * - **Submit abuse reports** – Create structured abuse reports by using the XARF format, with full support for all XARF v4 report types.
+ * - **Track report status** – Monitor the processing status of submitted reports, from submission through resolution.
+ * - **List and filter reports** – Retrieve the status of all reports, with optional filtering by correlation ID.
+ * - **Retry submissions safely** – Safely retry report submissions without creating duplicates by using client tokens.
+ *
+ * > **Important:** **Cross-Region data residency:** By submitting a report, you instruct Amazon Web Services to store it in all supported
+ * > Regions (`us-east-1`, `us-west-2`, and `eu-west-2`), including across the United States and Europe. If data must remain in a single
+ * > Region, do not include it in the report.
+ *
  * @public
  */
 export class AbuseSignalClient extends __Client<
@@ -295,7 +317,8 @@ export class AbuseSignalClient extends __Client<
   AbuseSignalClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AbuseSignalClient class. This is resolved and normalized from the {@link AbuseSignalClientConfig | constructor configuration interface}.
+   * The resolved configuration of AbuseSignalClient class. This is resolved and normalized from the
+   * {@link AbuseSignalClientConfig | constructor configuration interface}.
    */
   readonly config: AbuseSignalClientResolvedConfig;
 

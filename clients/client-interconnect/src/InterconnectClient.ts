@@ -288,7 +288,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -328,12 +329,14 @@ export type InterconnectClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of InterconnectClient class. This is resolved and normalized from the {@link InterconnectClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of InterconnectClient class. This is resolved and normalized from the
+ *  {@link InterconnectClientConfig | constructor configuration interface}.
  */
 export interface InterconnectClientResolvedConfig extends InterconnectClientResolvedConfigType {}
 
 /**
- * <p>Provides managed connections between your Amazon Web Services network resources and select partner network resources.</p>
+ * Provides managed connections between your Amazon Web Services network resources and select partner network resources.
+ *
  * @public
  */
 export class InterconnectClient extends __Client<
@@ -343,7 +346,8 @@ export class InterconnectClient extends __Client<
   InterconnectClientResolvedConfig
 > {
   /**
-   * The resolved configuration of InterconnectClient class. This is resolved and normalized from the {@link InterconnectClientConfig | constructor configuration interface}.
+   * The resolved configuration of InterconnectClient class. This is resolved and normalized from the
+   * {@link InterconnectClientConfig | constructor configuration interface}.
    */
   readonly config: InterconnectClientResolvedConfig;
 

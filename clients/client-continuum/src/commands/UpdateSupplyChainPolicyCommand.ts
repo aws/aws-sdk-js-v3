@@ -23,7 +23,10 @@ export interface UpdateSupplyChainPolicyCommandInput extends UpdateSupplyChainPo
 export interface UpdateSupplyChainPolicyCommandOutput extends UpdateSupplyChainPolicyResponse, __MetadataBearer {}
 
 /**
- * <p>Updates an existing policy. You can change the description, add rules, and change rules that have no active policy exception. The name can't be changed, existing rules can't be removed, and rules with an active policy exception can't be changed until the exception expires or is deleted. The policy's ID, ARN, and tags don't change.</p>
+ * Updates an existing policy. You can change the description, add rules, and change rules that have no active policy exception. The name
+ * can't be changed, existing rules can't be removed, and rules with an active policy exception can't be changed until the exception
+ * expires or is deleted. The policy's ID, ARN, and tags don't change.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -115,26 +118,32 @@ export interface UpdateSupplyChainPolicyCommandOutput extends UpdateSupplyChainP
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+ *
+ * You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the state of the resource and try again.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An unexpected error occurred on the server. Try the request again.</p>
+ *
+ * An unexpected error occurred on the server. Try the request again.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+ *
+ * The resource you requested doesn't exist. Check the identifier and try again.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. Check the request parameters and try again.</p>
+ *
+ * The request isn't valid. Check the request parameters and try again.
  *
  * @throws {@link ContinuumServiceException}
- * <p>Base exception class for all service exceptions from Continuum service.</p>
  *
+ * Base exception class for all service exceptions from Continuum service.
  *
  * @public
  */

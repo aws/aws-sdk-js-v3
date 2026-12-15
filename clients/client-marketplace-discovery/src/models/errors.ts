@@ -5,7 +5,10 @@ import type { ValidationExceptionReason } from "./enums";
 import { MarketplaceDiscoveryServiceException as __BaseException } from "./MarketplaceDiscoveryServiceException";
 
 /**
- * <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+ * You don't have sufficient access to perform this operation. For the permissions that each operation requires, see [Access control for
+ * the AWS Marketplace Discovery API](https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html) in
+ * the *AWS Marketplace Developer Guide*.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -26,7 +29,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>Unexpected error during processing of the request.</p>
+ * Unexpected error during processing of the request.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -47,7 +51,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+ * The request was denied due to request throttling. Reduce the frequency of your requests and retry.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -68,7 +73,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+ * The input fails to satisfy the constraints specified by the service. Check the `reason` field for the constraint that failed.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -76,7 +82,22 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The reason that the input fails to satisfy the constraints that the Discovery API specifies. This field has one of the following values:</p> <dl> <dt>INVALID_PAGINATION_TOKEN</dt> <dd> <p>The <code>nextToken</code> value is malformed, expired, or belongs to a different request. Start the pagination again from the first page.</p> </dd> <dt>MALFORMED_REQUEST_PARAMETERS</dt> <dd> <p>One or more request parameters have an invalid value. Correct the parameters that you specified, and then resubmit your request.</p> </dd> <dt>PAGINATION_LIMIT_EXCEEDED</dt> <dd> <p>The request asks for results beyond the deepest page that the operation returns. Narrow your request with filters or a more specific search.</p> </dd> </dl>
+   * The reason that the input fails to satisfy the constraints that the Discovery API specifies. This field has one of the following
+   * values:
+   *
+   * - **INVALID_PAGINATION_TOKEN**
+   *
+   *   The `nextToken` value is malformed, expired, or belongs to a different request. Start the pagination again from the first page.
+   *
+   * - **MALFORMED_REQUEST_PARAMETERS**
+   *
+   *   One or more request parameters have an invalid value. Correct the parameters that you specified, and then resubmit your request.
+   *
+   * - **PAGINATION_LIMIT_EXCEEDED**
+   *
+   *   The request asks for results beyond the deepest page that the operation returns. Narrow your request with filters or a more specific
+   *   search.
+   *
    * @public
    */
   reason?: ValidationExceptionReason | undefined;
@@ -96,7 +117,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
+ * The specified resource doesn't exist. Verify that the identifier is correct.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {

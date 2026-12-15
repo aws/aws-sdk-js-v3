@@ -26,11 +26,12 @@ export interface GetTemporaryGlueFunctionCredentialsCommandInput extends GetTemp
 export interface GetTemporaryGlueFunctionCredentialsCommandOutput extends GetTemporaryGlueFunctionCredentialsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns temporary credentials that you can use to download the artifacts of a user-defined function whose
- *       <code>GovernanceMode</code> is <code>LAKE_FORMATION</code>. Lake Formation assumes the role that you
- *       registered for the function's <code>ArtifactLocation</code>. The credentials have read-only access to that location in
- *       Amazon S3.</p>
- *          <p>To use this operation, you must have the <code>EXECUTE</code> permission on the function.</p>
+ * Returns temporary credentials that you can use to download the artifacts of a user-defined function whose `GovernanceMode` is
+ * `LAKE_FORMATION`. Lake Formation assumes the role that you registered for the function's `ArtifactLocation`. The credentials have
+ * read-only access to that location in Amazon S3.
+ *
+ * To use this operation, you must have the `EXECUTE` permission on the function.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -63,26 +64,32 @@ export interface GetTemporaryGlueFunctionCredentialsCommandOutput extends GetTem
  * @see {@link LakeFormationClientResolvedConfig | config} for LakeFormationClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access to a resource was denied.</p>
+ *
+ * Access to a resource was denied.
  *
  * @throws {@link EntityNotFoundException} (client fault)
- *  <p>A specified entity does not exist.</p>
+ *
+ * A specified entity does not exist.
  *
  * @throws {@link GlueEncryptionException} (client fault)
- *  <p>An encryption operation failed.</p>
+ *
+ * An encryption operation failed.
  *
  * @throws {@link InternalServiceException} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The input provided was not valid.</p>
+ *
+ * The input provided was not valid.
  *
  * @throws {@link OperationTimeoutException} (client fault)
- *  <p>The operation timed out.</p>
+ *
+ * The operation timed out.
  *
  * @throws {@link LakeFormationServiceException}
- * <p>Base exception class for all service exceptions from LakeFormation service.</p>
  *
+ * Base exception class for all service exceptions from LakeFormation service.
  *
  * @public
  */

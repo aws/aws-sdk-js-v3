@@ -245,7 +245,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -287,16 +288,18 @@ export type DynamoDBStreamsClientResolvedConfigType = __SmithyResolvedConfigurat
 /**
  * @public
  *
- *  The resolved configuration interface of DynamoDBStreamsClient class. This is resolved and normalized from the {@link DynamoDBStreamsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DynamoDBStreamsClient class. This is resolved and normalized from the
+ *  {@link DynamoDBStreamsClientConfig | constructor configuration interface}.
  */
 export interface DynamoDBStreamsClientResolvedConfig extends DynamoDBStreamsClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon DynamoDB</fullname>
- *          <p>Amazon DynamoDB Streams provides API actions for accessing streams and processing
- *          stream records. To learn more about application development with Streams, see <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html">Capturing
- *             Table Activity with DynamoDB Streams</a> in the Amazon DynamoDB Developer
- *          Guide.</p>
+ * Amazon DynamoDB
+ *
+ * Amazon DynamoDB Streams provides API actions for accessing streams and processing stream records. To learn more about application
+ * development with Streams, see [Capturing Table Activity with DynamoDB
+ * Streams](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html) in the Amazon DynamoDB Developer Guide.
+ *
  * @public
  */
 export class DynamoDBStreamsClient extends __Client<
@@ -306,7 +309,8 @@ export class DynamoDBStreamsClient extends __Client<
   DynamoDBStreamsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DynamoDBStreamsClient class. This is resolved and normalized from the {@link DynamoDBStreamsClientConfig | constructor configuration interface}.
+   * The resolved configuration of DynamoDBStreamsClient class. This is resolved and normalized from the
+   * {@link DynamoDBStreamsClientConfig | constructor configuration interface}.
    */
   readonly config: DynamoDBStreamsClientResolvedConfig;
 

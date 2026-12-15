@@ -23,7 +23,10 @@ export interface ListCapacityReservationsCommandInput extends ListCapacityReserv
 export interface ListCapacityReservationsCommandOutput extends ListCapacityReservationsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the SageMaker Capacity Reservations in your account.</p> <p>An empty list is a valid response.</p>
+ * Lists the SageMaker Capacity Reservations in your account.
+ *
+ * An empty list is a valid response.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,8 +77,8 @@ export interface ListCapacityReservationsCommandOutput extends ListCapacityReser
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

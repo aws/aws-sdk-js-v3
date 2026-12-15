@@ -50,9 +50,8 @@ export interface HttpRequestWithFloatLabelsCommandOutput extends __MetadataBeare
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class HttpRequestWithFloatLabelsCommand extends command<HttpRequestWithFloatLabelsCommandInput, HttpRequestWithFloatLabelsCommandOutput>(
   _ep0,

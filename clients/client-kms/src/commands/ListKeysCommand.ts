@@ -23,59 +23,41 @@ export interface ListKeysCommandInput extends ListKeysRequest {}
 export interface ListKeysCommandOutput extends ListKeysResponse, __MetadataBearer {}
 
 /**
- * <p>Gets a list of all KMS keys in the caller's Amazon Web Services account and Region.</p>
- *          <p>You can also use <code>ListKeys</code> to list KMS keys in the Region that other
- *         Amazon Web Services accounts shared with the caller's Amazon Web Services account through Resource Access Manager (RAM). To list
- *       them, use the <code>ResourceOwners</code> parameter. If you omit <code>ResourceOwners</code>,
- *         <code>ListKeys</code> lists only the KMS keys in the caller's Amazon Web Services account.</p>
- *          <p>When <code>ResourceOwners</code> includes <code>OTHER_ACCOUNTS_VIA_RAM</code>,
- *         <code>ListKeys</code> returns the KMS keys that other Amazon Web Services accounts currently share with
- *       the caller's Amazon Web Services account through RAM. For information about how and when a resource
- *       that another account shares becomes available to your Amazon Web Services account, see <a href="https://docs.aws.amazon.com/ram/latest/userguide/working-with-shared.html">Access Amazon Web Services
- *         resources shared with you</a> in the <i>RAM User Guide</i>.</p>
- *          <p>
- *             <b>Cross-account use</b>: No. This operation doesn't take a KMS
- *       key parameter, so you can't use it to list the KMS keys of a specific Amazon Web Services account. The only
- *       KMS keys in other Amazon Web Services accounts that <code>ListKeys</code> returns are the ones that other
- *       accounts shared with the caller's Amazon Web Services account through RAM. To list them, set the
- *         <code>ResourceOwners</code> parameter to include <code>OTHER_ACCOUNTS_VIA_RAM</code>.</p>
- *          <p>
- *             <b>Required permissions</b>: <a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html">kms:ListKeys</a> (IAM policy)</p>
- *          <p>The same <code>kms:ListKeys</code> permission lets you list the KMS keys that other
- *       accounts shared with you through RAM. KMS doesn't evaluate the key policies of shared KMS
- *       keys when it lists them. To use a shared KMS key, you need permission for each operation on
- *       that KMS key.</p>
- *          <p>
- *             <b>Related operations:</b>
- *          </p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <a>CreateKey</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a>DescribeKey</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a>ListAliases</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a>ListResourceTags</a>
- *                </p>
- *             </li>
- *          </ul>
- *          <p>
- *             <b>Eventual consistency</b>: The KMS API follows an eventual consistency model.
- *   For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency">KMS eventual consistency</a>.</p>
- *          <p>KMS keys that other Amazon Web Services accounts share with you can take some time to appear in or
- *       disappear from <code>ListKeys</code> results after changes to resource shares, such as
- *       accepting an invitation or deleting a resource share.</p>
+ * Gets a list of all KMS keys in the caller's Amazon Web Services account and Region.
+ *
+ * You can also use `ListKeys` to list KMS keys in the Region that other Amazon Web Services accounts shared with the caller's Amazon Web
+ * Services account through Resource Access Manager (RAM). To list them, use the `ResourceOwners` parameter. If you omit `ResourceOwners`,
+ * `ListKeys` lists only the KMS keys in the caller's Amazon Web Services account.
+ *
+ * When `ResourceOwners` includes `OTHER_ACCOUNTS_VIA_RAM`, `ListKeys` returns the KMS keys that other Amazon Web Services accounts
+ * currently share with the caller's Amazon Web Services account through RAM. For information about how and when a resource that another
+ * account shares becomes available to your Amazon Web Services account, see [Access Amazon Web Services resources shared with
+ * you](https://docs.aws.amazon.com/ram/latest/userguide/working-with-shared.html) in the *RAM User Guide*.
+ *
+ * **Cross-account use**: No. This operation doesn't take a KMS key parameter, so you can't use it to list the KMS keys of a specific
+ * Amazon Web Services account. The only KMS keys in other Amazon Web Services accounts that `ListKeys` returns are the ones that other
+ * accounts shared with the caller's Amazon Web Services account through RAM. To list them, set the `ResourceOwners` parameter to include
+ * `OTHER_ACCOUNTS_VIA_RAM`.
+ *
+ * **Required permissions**: [kms:ListKeys](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html) (IAM
+ * policy)
+ *
+ * The same `kms:ListKeys` permission lets you list the KMS keys that other accounts shared with you through RAM. KMS doesn't evaluate the
+ * key policies of shared KMS keys when it lists them. To use a shared KMS key, you need permission for each operation on that KMS key.
+ *
+ * **Related operations:**
+ *
+ * - CreateKey
+ * - DescribeKey
+ * - ListAliases
+ * - ListResourceTags
+ *
+ * **Eventual consistency**: The KMS API follows an eventual consistency model. For more information, see [KMS eventual
+ * consistency](https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency).
+ *
+ * KMS keys that other Amazon Web Services accounts share with you can take some time to appear in or disappear from `ListKeys` results
+ * after changes to resource shares, such as accepting an invitation or deleting a resource share.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -113,20 +95,20 @@ export interface ListKeysCommandOutput extends ListKeysResponse, __MetadataBeare
  * @see {@link KMSClientResolvedConfig | config} for KMSClient's `config` shape.
  *
  * @throws {@link DependencyTimeoutException} (server fault)
- *  <p>The system timed out while trying to fulfill the request. You can retry the
- *       request.</p>
+ *
+ * The system timed out while trying to fulfill the request. You can retry the request.
  *
  * @throws {@link InvalidMarkerException} (client fault)
- *  <p>The request was rejected because the marker that specifies where pagination should next
- *       begin is not valid.</p>
+ *
+ * The request was rejected because the marker that specifies where pagination should next begin is not valid.
  *
  * @throws {@link KMSInternalException} (server fault)
- *  <p>The request was rejected because an internal exception occurred. The request can be
- *       retried.</p>
+ *
+ * The request was rejected because an internal exception occurred. The request can be retried.
  *
  * @throws {@link KMSServiceException}
- * <p>Base exception class for all service exceptions from KMS service.</p>
  *
+ * Base exception class for all service exceptions from KMS service.
  *
  * @example To list KMS keys
  * ```javascript

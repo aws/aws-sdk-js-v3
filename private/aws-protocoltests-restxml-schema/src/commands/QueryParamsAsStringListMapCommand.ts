@@ -54,9 +54,8 @@ export interface QueryParamsAsStringListMapCommandOutput extends __MetadataBeare
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class QueryParamsAsStringListMapCommand extends command<QueryParamsAsStringListMapCommandInput, QueryParamsAsStringListMapCommandOutput>(
   _ep0,

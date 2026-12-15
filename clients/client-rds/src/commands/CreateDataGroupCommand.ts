@@ -23,7 +23,11 @@ export interface CreateDataGroupCommandInput extends CreateDataGroupMessage {}
 export interface CreateDataGroupCommandOutput extends CreateDataGroupResult, __MetadataBearer {}
 
 /**
- * <p>Creates a data group in an Aurora DB cluster. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit.</p> <p>Creating a data group is asynchronous. The data group has the status <code>creating</code> until it becomes <code>active</code>.</p>
+ * Creates a data group in an Aurora DB cluster. A data group is a container for one or more databases in an Aurora DB cluster that you
+ * manage as a single unit.
+ *
+ * Creating a data group is asynchronous. The data group has the status `creating` until it becomes `active`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -85,32 +89,42 @@ export interface CreateDataGroupCommandOutput extends CreateDataGroupResult, __M
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DataGroupEndpointAlreadyExistsFault} (client fault)
- *  <p>The specified data group endpoint name is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different name.</p>
+ *
+ * The specified data group endpoint name is already in use in your Amazon Web Services account in the current Amazon Web Services Region.
+ * Specify a different name.
  *
  * @throws {@link DataGroupEndpointNameRequiredFault} (client fault)
- *  <p>You must specify <code>DataGroupEndpointName</code> when you enable the data group endpoint.</p>
+ *
+ * You must specify `DataGroupEndpointName` when you enable the data group endpoint.
  *
  * @throws {@link DataGroupEndpointQuotaExceededFault} (client fault)
- *  <p>The request would result in you exceeding the allowed number of data group endpoints.</p>
+ *
+ * The request would result in you exceeding the allowed number of data group endpoints.
  *
  * @throws {@link DataGroupNameInUseFault} (client fault)
- *  <p>The specified data group name is already in use on the DB cluster. For a move, the name is in use on the target DB cluster.</p>
+ *
+ * The specified data group name is already in use on the DB cluster. For a move, the name is in use on the target DB cluster.
  *
  * @throws {@link DataGroupQuotaExceededFault} (client fault)
- *  <p>The DB cluster already has the maximum number of data groups. For a move, the target DB cluster already has the maximum number of data groups.</p>
+ *
+ * The DB cluster already has the maximum number of data groups. For a move, the target DB cluster already has the maximum number of data
+ * groups.
  *
  * @throws {@link DBClusterNotFoundFault} (client fault)
- *  <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+ *
+ * `DBClusterIdentifier` doesn't refer to an existing DB cluster.
  *
  * @throws {@link InvalidDBClusterStateFault} (client fault)
- *  <p>The requested operation can't be performed while the cluster is in this state.</p>
+ *
+ * The requested operation can't be performed while the cluster is in this state.
  *
  * @throws {@link KMSKeyNotAccessibleFault} (client fault)
- *  <p>An error occurred accessing an Amazon Web Services KMS key.</p>
+ *
+ * An error occurred accessing an Amazon Web Services KMS key.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To create a data group in a DB cluster
  * ```javascript

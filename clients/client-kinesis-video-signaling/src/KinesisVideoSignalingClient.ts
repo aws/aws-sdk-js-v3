@@ -235,7 +235,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -275,14 +276,15 @@ export type KinesisVideoSignalingClientResolvedConfigType = __SmithyResolvedConf
 /**
  * @public
  *
- *  The resolved configuration interface of KinesisVideoSignalingClient class. This is resolved and normalized from the {@link KinesisVideoSignalingClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KinesisVideoSignalingClient class. This is resolved and normalized from the
+ *  {@link KinesisVideoSignalingClientConfig | constructor configuration interface}.
  */
 export interface KinesisVideoSignalingClientResolvedConfig extends KinesisVideoSignalingClientResolvedConfigType {}
 
 /**
- * <p>Kinesis Video Streams Signaling Service is a intermediate service that establishes a
- *             communication channel for discovering peers, transmitting offers and answers in order to
- *             establish peer-to-peer connection in webRTC technology.</p>
+ * Kinesis Video Streams Signaling Service is a intermediate service that establishes a communication channel for discovering peers,
+ * transmitting offers and answers in order to establish peer-to-peer connection in webRTC technology.
+ *
  * @public
  */
 export class KinesisVideoSignalingClient extends __Client<
@@ -292,7 +294,8 @@ export class KinesisVideoSignalingClient extends __Client<
   KinesisVideoSignalingClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KinesisVideoSignalingClient class. This is resolved and normalized from the {@link KinesisVideoSignalingClientConfig | constructor configuration interface}.
+   * The resolved configuration of KinesisVideoSignalingClient class. This is resolved and normalized from the
+   * {@link KinesisVideoSignalingClientConfig | constructor configuration interface}.
    */
   readonly config: KinesisVideoSignalingClientResolvedConfig;
 

@@ -23,7 +23,8 @@ export interface DeleteSnapmirrorRelationshipCommandInput extends DeleteSnapmirr
 export interface DeleteSnapmirrorRelationshipCommandOutput extends DeleteSnapmirrorRelationshipResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes an Amazon FSx for NetApp ONTAP SnapMirror relationship.</p>
+ * Deletes an Amazon FSx for NetApp ONTAP SnapMirror relationship.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,23 +53,25 @@ export interface DeleteSnapmirrorRelationshipCommandOutput extends DeleteSnapmir
  * @see {@link FSxClientResolvedConfig | config} for FSxClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>A generic error indicating a failure with a client request.</p>
+ *
+ * A generic error indicating a failure with a client request.
  *
  * @throws {@link IncompatibleParameterError} (client fault)
- *  <p>The error returned when a second request is received with the same client request
- *             token but different parameters settings. A client request token should always uniquely
- *             identify a single request.</p>
+ *
+ * The error returned when a second request is received with the same client request token but different parameters settings. A client
+ * request token should always uniquely identify a single request.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>A generic error indicating a server-side failure.</p>
+ *
+ * A generic error indicating a server-side failure.
  *
  * @throws {@link SnapmirrorRelationshipNotFound} (client fault)
- *  <p>No Amazon FSx SnapMirror relationships were found based on the supplied
- *             parameters.</p>
+ *
+ * No Amazon FSx SnapMirror relationships were found based on the supplied parameters.
  *
  * @throws {@link FSxServiceException}
- * <p>Base exception class for all service exceptions from FSx service.</p>
  *
+ * Base exception class for all service exceptions from FSx service.
  *
  * @public
  */

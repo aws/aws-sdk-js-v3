@@ -516,7 +516,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -556,13 +557,14 @@ export type AppSyncClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of AppSyncClient class. This is resolved and normalized from the {@link AppSyncClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AppSyncClient class. This is resolved and normalized from the
+ *  {@link AppSyncClientConfig | constructor configuration interface}.
  */
 export interface AppSyncClientResolvedConfig extends AppSyncClientResolvedConfigType {}
 
 /**
- * <p>AppSync provides API actions for creating and interacting with data
- *          sources using GraphQL from your application.</p>
+ * AppSync provides API actions for creating and interacting with data sources using GraphQL from your application.
+ *
  * @public
  */
 export class AppSyncClient extends __Client<
@@ -572,7 +574,8 @@ export class AppSyncClient extends __Client<
   AppSyncClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AppSyncClient class. This is resolved and normalized from the {@link AppSyncClientConfig | constructor configuration interface}.
+   * The resolved configuration of AppSyncClient class. This is resolved and normalized from the
+   * {@link AppSyncClientConfig | constructor configuration interface}.
    */
   readonly config: AppSyncClientResolvedConfig;
 

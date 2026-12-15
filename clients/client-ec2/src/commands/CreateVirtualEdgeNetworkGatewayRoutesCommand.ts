@@ -26,8 +26,11 @@ export interface CreateVirtualEdgeNetworkGatewayRoutesCommandInput extends Creat
 export interface CreateVirtualEdgeNetworkGatewayRoutesCommandOutput extends CreateVirtualEdgeNetworkGatewayRoutesResult, __MetadataBearer {}
 
 /**
- * <p>Creates one or more static routes in a virtual edge network gateway route table.</p>
- *          <p>The request creates all of the specified routes or none of them. Each destination CIDR block must be unique in the request and must not already exist in the route table.</p>
+ * Creates one or more static routes in a virtual edge network gateway route table.
+ *
+ * The request creates all of the specified routes or none of them. Each destination CIDR block must be unique in the request and must not
+ * already exist in the route table.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -97,8 +100,8 @@ export interface CreateVirtualEdgeNetworkGatewayRoutesCommandOutput extends Crea
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To create routes in a route table
  * ```javascript

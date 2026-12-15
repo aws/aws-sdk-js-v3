@@ -483,7 +483,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -523,27 +524,25 @@ export type CostExplorerClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of CostExplorerClient class. This is resolved and normalized from the {@link CostExplorerClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CostExplorerClient class. This is resolved and normalized from the
+ *  {@link CostExplorerClientConfig | constructor configuration interface}.
  */
 export interface CostExplorerClientResolvedConfig extends CostExplorerClientResolvedConfigType {}
 
 /**
- * <p>You can use the Cost Explorer API to programmatically query your cost and usage data.
- *       You can query for aggregated data such as total monthly costs or total daily usage. You can
- *       also query for granular data. This might include the number of daily write operations for
- *       Amazon DynamoDB database tables in your production environment. </p>
- *          <p>Service Endpoint</p>
- *          <p>The Cost Explorer API provides the following endpoint:</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <code>https://ce.us-east-1.amazonaws.com</code>
- *                </p>
- *             </li>
- *          </ul>
- *          <p>For information about the costs that are associated with the Cost Explorer API, see
- *         <a href="http://aws.amazon.com/aws-cost-management/pricing/">Amazon Web Services Cost
- *         Management Pricing</a>.</p>
+ * You can use the Cost Explorer API to programmatically query your cost and usage data. You can query for aggregated data such as total
+ * monthly costs or total daily usage. You can also query for granular data. This might include the number of daily write operations for
+ * Amazon DynamoDB database tables in your production environment.
+ *
+ * Service Endpoint
+ *
+ * The Cost Explorer API provides the following endpoint:
+ *
+ * - `https://ce.us-east-1.amazonaws.com`
+ *
+ * For information about the costs that are associated with the Cost Explorer API, see [Amazon Web Services Cost Management
+ * Pricing](http://aws.amazon.com/aws-cost-management/pricing/).
+ *
  * @public
  */
 export class CostExplorerClient extends __Client<
@@ -553,7 +552,8 @@ export class CostExplorerClient extends __Client<
   CostExplorerClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CostExplorerClient class. This is resolved and normalized from the {@link CostExplorerClientConfig | constructor configuration interface}.
+   * The resolved configuration of CostExplorerClient class. This is resolved and normalized from the
+   * {@link CostExplorerClientConfig | constructor configuration interface}.
    */
   readonly config: CostExplorerClientResolvedConfig;
 

@@ -42,17 +42,17 @@ import type {
  */
 export interface ModifyAccountRequest {
   /**
-   * <p>The status of BYOL.</p>
+   * The status of BYOL.
+   *
    * @public
    */
   DedicatedTenancySupport?: DedicatedTenancySupportEnum | undefined;
 
   /**
-   * <p>The IP address range, specified as an IPv4 CIDR block, for the management network
-   *          interface. Specify an IP address range that is compatible with your network and in CIDR
-   *          notation (that is, specify the range as an IPv4 CIDR block). The CIDR block size must be
-   *          /16 (for example, 203.0.113.25/16). It must also be specified as available by the
-   *             <code>ListAvailableManagementCidrRanges</code> operation.</p>
+   * The IP address range, specified as an IPv4 CIDR block, for the management network interface. Specify an IP address range that is
+   * compatible with your network and in CIDR notation (that is, specify the range as an IPv4 CIDR block). The CIDR block size must be /16
+   * (for example, 203.0.113.25/16). It must also be specified as available by the `ListAvailableManagementCidrRanges` operation.
+   *
    * @public
    */
   DedicatedTenancyManagementCidrRange?: string | undefined;
@@ -63,7 +63,8 @@ export interface ModifyAccountRequest {
  */
 export interface ModifyAccountResult {
   /**
-   * <p>The text message to describe the status of BYOL modification.</p>
+   * The text message to describe the status of BYOL modification.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -74,19 +75,22 @@ export interface ModifyAccountResult {
  */
 export interface ModifyCertificateBasedAuthPropertiesRequest {
   /**
-   * <p>The resource identifiers, in the form of directory IDs.</p>
+   * The resource identifiers, in the form of directory IDs.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The properties of the certificate-based authentication.</p>
+   * The properties of the certificate-based authentication.
+   *
    * @public
    */
   CertificateBasedAuthProperties?: CertificateBasedAuthProperties | undefined;
 
   /**
-   * <p>The properties of the certificate-based authentication you want to delete.</p>
+   * The properties of the certificate-based authentication you want to delete.
+   *
    * @public
    */
   PropertiesToDelete?: DeletableCertificateBasedAuthProperty[] | undefined;
@@ -102,13 +106,15 @@ export interface ModifyCertificateBasedAuthPropertiesResult {}
  */
 export interface ModifyClientPropertiesRequest {
   /**
-   * <p>The resource identifiers, in the form of directory IDs.</p>
+   * The resource identifiers, in the form of directory IDs.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>Information about the Amazon WorkSpaces client.</p>
+   * Information about the Amazon WorkSpaces client.
+   *
    * @public
    */
   ClientProperties: ClientProperties | undefined;
@@ -124,14 +130,15 @@ export interface ModifyClientPropertiesResult {}
  */
 export interface ModifyEndpointEncryptionModeRequest {
   /**
-   * <p> The identifier of the directory.</p>
+   * The identifier of the directory.
+   *
    * @public
    */
   DirectoryId: string | undefined;
 
   /**
-   * <p>The encryption mode used for endpoint connections when streaming to WorkSpaces Personal
-   *          or WorkSpace Pools.</p>
+   * The encryption mode used for endpoint connections when streaming to WorkSpaces Personal or WorkSpace Pools.
+   *
    * @public
    */
   EndpointEncryptionMode: EndpointEncryptionMode | undefined;
@@ -147,31 +154,27 @@ export interface ModifyEndpointEncryptionModeResponse {}
  */
 export interface ModifySamlPropertiesRequest {
   /**
-   * <p>The directory identifier for which you want to configure SAML properties.</p>
+   * The directory identifier for which you want to configure SAML properties.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The properties for configuring SAML 2.0 authentication.</p>
+   * The properties for configuring SAML 2.0 authentication.
+   *
    * @public
    */
   SamlProperties?: SamlProperties | undefined;
 
   /**
-   * <p>The SAML properties to delete as part of your request.</p>
-   *          <p>Specify one of the following options:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>SAML_PROPERTIES_USER_ACCESS_URL</code> to delete the user access URL.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SAML_PROPERTIES_RELAY_STATE_PARAMETER_NAME</code> to delete the
-   *                relay state parameter name.</p>
-   *             </li>
-   *          </ul>
+   * The SAML properties to delete as part of your request.
+   *
+   * Specify one of the following options:
+   *
+   * - `SAML_PROPERTIES_USER_ACCESS_URL` to delete the user access URL.
+   * - `SAML_PROPERTIES_RELAY_STATE_PARAMETER_NAME` to delete the relay state parameter name.
+   *
    * @public
    */
   PropertiesToDelete?: DeletableSamlProperty[] | undefined;
@@ -187,13 +190,15 @@ export interface ModifySamlPropertiesResult {}
  */
 export interface ModifySelfservicePermissionsRequest {
   /**
-   * <p>The identifier of the directory.</p>
+   * The identifier of the directory.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The permissions to enable or disable self-service capabilities.</p>
+   * The permissions to enable or disable self-service capabilities.
+   *
    * @public
    */
   SelfservicePermissions: SelfservicePermissions | undefined;
@@ -209,13 +214,15 @@ export interface ModifySelfservicePermissionsResult {}
  */
 export interface ModifyStreamingPropertiesRequest {
   /**
-   * <p>The identifier of the resource.</p>
+   * The identifier of the resource.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The streaming properties to configure.</p>
+   * The streaming properties to configure.
+   *
    * @public
    */
   StreamingProperties?: StreamingProperties | undefined;
@@ -231,13 +238,15 @@ export interface ModifyStreamingPropertiesResult {}
  */
 export interface ModifyWorkspaceAccessPropertiesRequest {
   /**
-   * <p>The identifier of the directory.</p>
+   * The identifier of the directory.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The device types and operating systems to enable or disable for access.</p>
+   * The device types and operating systems to enable or disable for access.
+   *
    * @public
    */
   WorkspaceAccessProperties: WorkspaceAccessProperties | undefined;
@@ -249,63 +258,60 @@ export interface ModifyWorkspaceAccessPropertiesRequest {
 export interface ModifyWorkspaceAccessPropertiesResult {}
 
 /**
- * <p>Describes the default properties that are used for creating WorkSpaces. For more
- *          information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/update-directory-details.html">Update Directory
- *             Details for Your WorkSpaces</a>. </p>
+ * Describes the default properties that are used for creating WorkSpaces. For more information, see [Update Directory Details for Your
+ * WorkSpaces](https://docs.aws.amazon.com/workspaces/latest/adminguide/update-directory-details.html).
+ *
  * @public
  */
 export interface WorkspaceCreationProperties {
   /**
-   * <p>Indicates whether internet access is enabled for your WorkSpaces.</p>
+   * Indicates whether internet access is enabled for your WorkSpaces.
+   *
    * @public
    */
   EnableInternetAccess?: boolean | undefined;
 
   /**
-   * <p>The default organizational unit (OU) for your WorkSpaces directories. This string must
-   *          be the full Lightweight Directory Access Protocol (LDAP) distinguished name for the target
-   *          domain and OU. It must be in the form
-   *                <code>"OU=<i>value</i>,DC=<i>value</i>,DC=<i>value</i>"</code>,
-   *          where <i>value</i> is any string of characters, and the number of domain
-   *          components (DCs) is two or more. For example,
-   *             <code>OU=WorkSpaces_machines,DC=machines,DC=example,DC=com</code>. </p>
-   *          <important>
-   *             <ul>
-   *                <li>
-   *                   <p>To avoid errors, certain characters in the distinguished name must be escaped.
-   *                   For more information, see <a href="https://docs.microsoft.com/previous-versions/windows/desktop/ldap/distinguished-names"> Distinguished Names</a> in the Microsoft documentation.</p>
-   *                </li>
-   *                <li>
-   *                   <p>The API doesn't validate whether the OU exists.</p>
-   *                </li>
-   *             </ul>
-   *          </important>
+   * The default organizational unit (OU) for your WorkSpaces directories. This string must be the full Lightweight Directory Access
+   * Protocol (LDAP) distinguished name for the target domain and OU. It must be in the form `"OU=value,DC=value,DC=value"`, where *value*
+   * is any string of characters, and the number of domain components (DCs) is two or more. For example,
+   * `OU=WorkSpaces_machines,DC=machines,DC=example,DC=com`.
+   *
+   * > **Important:**
+   * >
+   * > - To avoid errors, certain characters in the distinguished name must be escaped. For more information, see [Distinguished
+   * >   Names](https://docs.microsoft.com/previous-versions/windows/desktop/ldap/distinguished-names) in the Microsoft documentation.
+   * > - The API doesn't validate whether the OU exists.
+   *
    * @public
    */
   DefaultOu?: string | undefined;
 
   /**
-   * <p>The identifier of your custom security group.</p>
+   * The identifier of your custom security group.
+   *
    * @public
    */
   CustomSecurityGroupId?: string | undefined;
 
   /**
-   * <p>Indicates whether users are local administrators of their WorkSpaces.</p>
+   * Indicates whether users are local administrators of their WorkSpaces.
+   *
    * @public
    */
   UserEnabledAsLocalAdministrator?: boolean | undefined;
 
   /**
-   * <p>Indicates whether maintenance mode is enabled for your WorkSpaces. For more information,
-   *          see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html">WorkSpace
-   *             Maintenance</a>. </p>
+   * Indicates whether maintenance mode is enabled for your WorkSpaces. For more information, see [WorkSpace
+   * Maintenance](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html).
+   *
    * @public
    */
   EnableMaintenanceMode?: boolean | undefined;
 
   /**
-   * <p>Indicates the IAM role ARN of the instance.</p>
+   * Indicates the IAM role ARN of the instance.
+   *
    * @public
    */
   InstanceIamRoleArn?: string | undefined;
@@ -316,13 +322,15 @@ export interface WorkspaceCreationProperties {
  */
 export interface ModifyWorkspaceCreationPropertiesRequest {
   /**
-   * <p>The identifier of the directory.</p>
+   * The identifier of the directory.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The default properties for creating WorkSpaces.</p>
+   * The default properties for creating WorkSpaces.
+   *
    * @public
    */
   WorkspaceCreationProperties: WorkspaceCreationProperties | undefined;
@@ -338,19 +346,22 @@ export interface ModifyWorkspaceCreationPropertiesResult {}
  */
 export interface ModifyWorkspacePropertiesRequest {
   /**
-   * <p>The identifier of the WorkSpace.</p>
+   * The identifier of the WorkSpace.
+   *
    * @public
    */
   WorkspaceId: string | undefined;
 
   /**
-   * <p>The properties of the WorkSpace.</p>
+   * The properties of the WorkSpace.
+   *
    * @public
    */
   WorkspaceProperties?: WorkspaceProperties | undefined;
 
   /**
-   * <p>Indicates the data replication status.</p>
+   * Indicates the data replication status.
+   *
    * @public
    */
   DataReplication?: DataReplication | undefined;
@@ -366,13 +377,15 @@ export interface ModifyWorkspacePropertiesResult {}
  */
 export interface ModifyWorkspaceStateRequest {
   /**
-   * <p>The identifier of the WorkSpace.</p>
+   * The identifier of the WorkSpace.
+   *
    * @public
    */
   WorkspaceId: string | undefined;
 
   /**
-   * <p>The WorkSpace state.</p>
+   * The WorkSpace state.
+   *
    * @public
    */
   WorkspaceState: TargetWorkspaceState | undefined;
@@ -384,12 +397,14 @@ export interface ModifyWorkspaceStateRequest {
 export interface ModifyWorkspaceStateResult {}
 
 /**
- * <p>Describes the information used to reboot a WorkSpace.</p>
+ * Describes the information used to reboot a WorkSpace.
+ *
  * @public
  */
 export interface RebootRequest {
   /**
-   * <p>The identifier of the WorkSpace.</p>
+   * The identifier of the WorkSpace.
+   *
    * @public
    */
   WorkspaceId: string | undefined;
@@ -400,7 +415,8 @@ export interface RebootRequest {
  */
 export interface RebootWorkspacesRequest {
   /**
-   * <p>The WorkSpaces to reboot. You can specify up to 25 WorkSpaces.</p>
+   * The WorkSpaces to reboot. You can specify up to 25 WorkSpaces.
+   *
    * @public
    */
   RebootWorkspaceRequests: RebootRequest[] | undefined;
@@ -411,19 +427,22 @@ export interface RebootWorkspacesRequest {
  */
 export interface RebootWorkspacesResult {
   /**
-   * <p>Information about the WorkSpaces that could not be rebooted.</p>
+   * Information about the WorkSpaces that could not be rebooted.
+   *
    * @public
    */
   FailedRequests?: FailedWorkspaceChangeRequest[] | undefined;
 }
 
 /**
- * <p>Describes the information used to rebuild a WorkSpace.</p>
+ * Describes the information used to rebuild a WorkSpace.
+ *
  * @public
  */
 export interface RebuildRequest {
   /**
-   * <p>The identifier of the WorkSpace.</p>
+   * The identifier of the WorkSpace.
+   *
    * @public
    */
   WorkspaceId: string | undefined;
@@ -434,7 +453,8 @@ export interface RebuildRequest {
  */
 export interface RebuildWorkspacesRequest {
   /**
-   * <p>The WorkSpace to rebuild. You can specify a single WorkSpace.</p>
+   * The WorkSpace to rebuild. You can specify a single WorkSpace.
+   *
    * @public
    */
   RebuildWorkspaceRequests: RebuildRequest[] | undefined;
@@ -445,7 +465,8 @@ export interface RebuildWorkspacesRequest {
  */
 export interface RebuildWorkspacesResult {
   /**
-   * <p>Information about the WorkSpace that could not be rebuilt.</p>
+   * Information about the WorkSpace that could not be rebuilt.
+   *
    * @public
    */
   FailedRequests?: FailedWorkspaceChangeRequest[] | undefined;
@@ -456,91 +477,101 @@ export interface RebuildWorkspacesResult {
  */
 export interface RegisterWorkspaceDirectoryRequest {
   /**
-   * <p>The identifier of the directory. You cannot register a directory if it does not have a
-   *          status of Active. If the directory does not have a status of Active, you will receive an
-   *          InvalidResourceStateException error. If you have already registered the maximum number of
-   *          directories that you can register with Amazon WorkSpaces, you will receive a
-   *          ResourceLimitExceededException error. Deregister directories that you are not using for
-   *          WorkSpaces, and try again.</p>
+   * The identifier of the directory. You cannot register a directory if it does not have a status of Active. If the directory does not have
+   * a status of Active, you will receive an InvalidResourceStateException error. If you have already registered the maximum number of
+   * directories that you can register with Amazon WorkSpaces, you will receive a ResourceLimitExceededException error. Deregister
+   * directories that you are not using for WorkSpaces, and try again.
+   *
    * @public
    */
   DirectoryId?: string | undefined;
 
   /**
-   * <p>The identifiers of the subnets for your virtual private cloud (VPC). Make sure that the
-   *          subnets are in supported Availability Zones. The subnets must also be in separate
-   *          Availability Zones. If these conditions are not met, you will receive an
-   *          OperationNotSupportedException error.</p>
+   * The identifiers of the subnets for your virtual private cloud (VPC). Make sure that the subnets are in supported Availability Zones.
+   * The subnets must also be in separate Availability Zones. If these conditions are not met, you will receive an
+   * OperationNotSupportedException error.
+   *
    * @public
    */
   SubnetIds?: string[] | undefined;
 
   /**
-   * <p>Indicates whether self-service capabilities are enabled or disabled.</p>
+   * Indicates whether self-service capabilities are enabled or disabled.
+   *
    * @public
    */
   EnableSelfService?: boolean | undefined;
 
   /**
-   * <p>Indicates whether your WorkSpace directory is dedicated or shared. To use Bring Your Own
-   *          License (BYOL) images, this value must be set to <code>DEDICATED</code> and your Amazon Web Services account must be enabled for BYOL. If your account has not been enabled for
-   *          BYOL, you will receive an InvalidParameterValuesException error. For more information about
-   *          BYOL images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html">Bring Your Own Windows
-   *             Desktop Images</a>.</p>
+   * Indicates whether your WorkSpace directory is dedicated or shared. To use Bring Your Own License (BYOL) images, this value must be set
+   * to `DEDICATED` and your Amazon Web Services account must be enabled for BYOL. If your account has not been enabled for BYOL, you will
+   * receive an InvalidParameterValuesException error. For more information about BYOL images, see [Bring Your Own Windows Desktop
+   * Images](https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html).
+   *
    * @public
    */
   Tenancy?: Tenancy | undefined;
 
   /**
-   * <p>The tags associated with the directory.</p>
+   * The tags associated with the directory.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The name of the directory to register.</p>
+   * The name of the directory to register.
+   *
    * @public
    */
   WorkspaceDirectoryName?: string | undefined;
 
   /**
-   * <p>Description of the directory to register.</p>
+   * Description of the directory to register.
+   *
    * @public
    */
   WorkspaceDirectoryDescription?: string | undefined;
 
   /**
-   * <p>The type of identity management the user is using.</p>
+   * The type of identity management the user is using.
+   *
    * @public
    */
   UserIdentityType?: UserIdentityType | undefined;
 
   /**
-   * <p>Indicates how users are set up on the WorkSpace operating system. To use local users with an AWS IAM Identity Center directory, specify <code>LOCAL_USER</code>.</p>
+   * Indicates how users are set up on the WorkSpace operating system. To use local users with an AWS IAM Identity Center directory, specify
+   * `LOCAL_USER`.
+   *
    * @public
    */
   WorkspaceOsUserMode?: WorkspaceOSUserMode | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the identity center instance.</p>
+   * The Amazon Resource Name (ARN) of the identity center instance.
+   *
    * @public
    */
   IdcInstanceArn?: string | undefined;
 
   /**
-   * <p>The details about Microsoft Entra config.</p>
+   * The details about Microsoft Entra config.
+   *
    * @public
    */
   MicrosoftEntraConfig?: MicrosoftEntraConfig | undefined;
 
   /**
-   * <p>Indicates whether the directory's WorkSpace type is personal or pools.</p>
+   * Indicates whether the directory's WorkSpace type is personal or pools.
+   *
    * @public
    */
   WorkspaceType?: WorkspaceType | undefined;
 
   /**
-   * <p>The active directory config of the directory.</p>
+   * The active directory config of the directory.
+   *
    * @public
    */
   ActiveDirectoryConfig?: ActiveDirectoryConfig | undefined;
@@ -551,13 +582,15 @@ export interface RegisterWorkspaceDirectoryRequest {
  */
 export interface RegisterWorkspaceDirectoryResult {
   /**
-   * <p>The identifier of the directory.</p>
+   * The identifier of the directory.
+   *
    * @public
    */
   DirectoryId?: string | undefined;
 
   /**
-   * <p>The registration status of the WorkSpace directory.</p>
+   * The registration status of the WorkSpace directory.
+   *
    * @public
    */
   State?: WorkspaceDirectoryState | undefined;
@@ -568,13 +601,15 @@ export interface RegisterWorkspaceDirectoryResult {
  */
 export interface RejectAccountLinkInvitationRequest {
   /**
-   * <p>The identifier of the account link</p>
+   * The identifier of the account link
+   *
    * @public
    */
   LinkId: string | undefined;
 
   /**
-   * <p>The client token of the account link invitation to reject.</p>
+   * The client token of the account link invitation to reject.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -585,7 +620,8 @@ export interface RejectAccountLinkInvitationRequest {
  */
 export interface RejectAccountLinkInvitationResult {
   /**
-   * <p>Information about the account link.</p>
+   * Information about the account link.
+   *
    * @public
    */
   AccountLink?: AccountLink | undefined;
@@ -596,7 +632,8 @@ export interface RejectAccountLinkInvitationResult {
  */
 export interface RestoreWorkspaceRequest {
   /**
-   * <p>The identifier of the WorkSpace.</p>
+   * The identifier of the WorkSpace.
+   *
    * @public
    */
   WorkspaceId: string | undefined;
@@ -612,13 +649,15 @@ export interface RestoreWorkspaceResult {}
  */
 export interface RevokeIpRulesRequest {
   /**
-   * <p>The identifier of the group.</p>
+   * The identifier of the group.
+   *
    * @public
    */
   GroupId: string | undefined;
 
   /**
-   * <p>The rules to remove from the group.</p>
+   * The rules to remove from the group.
+   *
    * @public
    */
   UserRules: string[] | undefined;
@@ -634,7 +673,9 @@ export interface RevokeIpRulesResult {}
  */
 export interface StartAgenticAccountSetupRequest {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to make the request idempotent. A new token starts setup only when the status is <code>NOT_SET_UP</code> or <code>SETUP_FAILED</code>; otherwise the current setup is returned.</p>
+   * A unique, case-sensitive identifier that you provide to make the request idempotent. A new token starts setup only when the status is
+   * `NOT_SET_UP` or `SETUP_FAILED`; otherwise the current setup is returned.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -645,19 +686,22 @@ export interface StartAgenticAccountSetupRequest {
  */
 export interface StartAgenticAccountSetupResult {
   /**
-   * <p>The agentic account setup.</p>
+   * The agentic account setup.
+   *
    * @public
    */
   AgenticAccountSetup: AgenticAccountSetup | undefined;
 }
 
 /**
- * <p>Information used to start a WorkSpace.</p>
+ * Information used to start a WorkSpace.
+ *
  * @public
  */
 export interface StartRequest {
   /**
-   * <p>The identifier of the WorkSpace.</p>
+   * The identifier of the WorkSpace.
+   *
    * @public
    */
   WorkspaceId?: string | undefined;
@@ -668,7 +712,8 @@ export interface StartRequest {
  */
 export interface StartWorkspacesRequest {
   /**
-   * <p>The WorkSpaces to start. You can specify up to 25 WorkSpaces.</p>
+   * The WorkSpaces to start. You can specify up to 25 WorkSpaces.
+   *
    * @public
    */
   StartWorkspaceRequests: StartRequest[] | undefined;
@@ -679,7 +724,8 @@ export interface StartWorkspacesRequest {
  */
 export interface StartWorkspacesResult {
   /**
-   * <p>Information about the WorkSpaces that could not be started.</p>
+   * Information about the WorkSpaces that could not be started.
+   *
    * @public
    */
   FailedRequests?: FailedWorkspaceChangeRequest[] | undefined;
@@ -690,7 +736,8 @@ export interface StartWorkspacesResult {
  */
 export interface StartWorkspacesPoolRequest {
   /**
-   * <p>The identifier of the pool.</p>
+   * The identifier of the pool.
+   *
    * @public
    */
   PoolId: string | undefined;
@@ -702,12 +749,14 @@ export interface StartWorkspacesPoolRequest {
 export interface StartWorkspacesPoolResult {}
 
 /**
- * <p>Describes the information used to stop a WorkSpace.</p>
+ * Describes the information used to stop a WorkSpace.
+ *
  * @public
  */
 export interface StopRequest {
   /**
-   * <p>The identifier of the WorkSpace.</p>
+   * The identifier of the WorkSpace.
+   *
    * @public
    */
   WorkspaceId?: string | undefined;
@@ -718,7 +767,8 @@ export interface StopRequest {
  */
 export interface StopWorkspacesRequest {
   /**
-   * <p>The WorkSpaces to stop. You can specify up to 25 WorkSpaces.</p>
+   * The WorkSpaces to stop. You can specify up to 25 WorkSpaces.
+   *
    * @public
    */
   StopWorkspaceRequests: StopRequest[] | undefined;
@@ -729,7 +779,8 @@ export interface StopWorkspacesRequest {
  */
 export interface StopWorkspacesResult {
   /**
-   * <p>Information about the WorkSpaces that could not be stopped.</p>
+   * Information about the WorkSpaces that could not be stopped.
+   *
    * @public
    */
   FailedRequests?: FailedWorkspaceChangeRequest[] | undefined;
@@ -740,7 +791,8 @@ export interface StopWorkspacesResult {
  */
 export interface StopWorkspacesPoolRequest {
   /**
-   * <p>The identifier of the pool.</p>
+   * The identifier of the pool.
+   *
    * @public
    */
   PoolId: string | undefined;
@@ -752,12 +804,14 @@ export interface StopWorkspacesPoolRequest {
 export interface StopWorkspacesPoolResult {}
 
 /**
- * <p>Describes the information used to terminate a WorkSpace.</p>
+ * Describes the information used to terminate a WorkSpace.
+ *
  * @public
  */
 export interface TerminateRequest {
   /**
-   * <p>The identifier of the WorkSpace.</p>
+   * The identifier of the WorkSpace.
+   *
    * @public
    */
   WorkspaceId: string | undefined;
@@ -768,7 +822,8 @@ export interface TerminateRequest {
  */
 export interface TerminateWorkspacesRequest {
   /**
-   * <p>The WorkSpaces to terminate. You can specify up to 25 WorkSpaces.</p>
+   * The WorkSpaces to terminate. You can specify up to 25 WorkSpaces.
+   *
    * @public
    */
   TerminateWorkspaceRequests: TerminateRequest[] | undefined;
@@ -779,7 +834,8 @@ export interface TerminateWorkspacesRequest {
  */
 export interface TerminateWorkspacesResult {
   /**
-   * <p>Information about the WorkSpaces that could not be terminated.</p>
+   * Information about the WorkSpaces that could not be terminated.
+   *
    * @public
    */
   FailedRequests?: FailedWorkspaceChangeRequest[] | undefined;
@@ -790,7 +846,8 @@ export interface TerminateWorkspacesResult {
  */
 export interface TerminateWorkspacesPoolRequest {
   /**
-   * <p>The identifier of the pool.</p>
+   * The identifier of the pool.
+   *
    * @public
    */
   PoolId: string | undefined;
@@ -806,7 +863,8 @@ export interface TerminateWorkspacesPoolResult {}
  */
 export interface TerminateWorkspacesPoolSessionRequest {
   /**
-   * <p>The identifier of the pool session.</p>
+   * The identifier of the pool session.
+   *
    * @public
    */
   SessionId: string | undefined;
@@ -822,23 +880,18 @@ export interface TerminateWorkspacesPoolSessionResult {}
  */
 export interface UpdateAgenticConnectorActivationStatusRequest {
   /**
-   * <p>The identifier of the connector.</p>
+   * The identifier of the connector.
+   *
    * @public
    */
   AgenticConnectorId: string | undefined;
 
   /**
-   * <p>The activation status to set:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ACTIVATED</code> – You activated the connector.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DEACTIVATED</code> – You deactivated the connector.</p>
-   *             </li>
-   *          </ul>
+   * The activation status to set:
+   *
+   * - `ACTIVATED` – You activated the connector.
+   * - `DEACTIVATED` – You deactivated the connector.
+   *
    * @public
    */
   ActivationStatus: AgenticConnectorTargetActivationStatus | undefined;
@@ -849,7 +902,8 @@ export interface UpdateAgenticConnectorActivationStatusRequest {
  */
 export interface UpdateAgenticConnectorActivationStatusResult {
   /**
-   * <p>The agentic connector.</p>
+   * The agentic connector.
+   *
    * @public
    */
   AgenticConnector: AgenticConnector | undefined;
@@ -860,25 +914,29 @@ export interface UpdateAgenticConnectorActivationStatusResult {
  */
 export interface UpdateConnectClientAddInRequest {
   /**
-   * <p>The identifier of the client add-in to update.</p>
+   * The identifier of the client add-in to update.
+   *
    * @public
    */
   AddInId: string | undefined;
 
   /**
-   * <p>The directory identifier for which the client add-in is configured.</p>
+   * The directory identifier for which the client add-in is configured.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The name of the client add-in.</p>
+   * The name of the client add-in.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The endpoint URL of the Connect Customer client add-in.</p>
+   * The endpoint URL of the Connect Customer client add-in.
+   *
    * @public
    */
   URL?: string | undefined;
@@ -894,13 +952,15 @@ export interface UpdateConnectClientAddInResult {}
  */
 export interface UpdateConnectionAliasPermissionRequest {
   /**
-   * <p>The identifier of the connection alias that you want to update permissions for.</p>
+   * The identifier of the connection alias that you want to update permissions for.
+   *
    * @public
    */
   AliasId: string | undefined;
 
   /**
-   * <p>Indicates whether to share or unshare the connection alias with the specified Amazon Web Services account.</p>
+   * Indicates whether to share or unshare the connection alias with the specified Amazon Web Services account.
+   *
    * @public
    */
   ConnectionAliasPermission: ConnectionAliasPermission | undefined;
@@ -916,13 +976,15 @@ export interface UpdateConnectionAliasPermissionResult {}
  */
 export interface UpdateRulesOfIpGroupRequest {
   /**
-   * <p>The identifier of the group.</p>
+   * The identifier of the group.
+   *
    * @public
    */
   GroupId: string | undefined;
 
   /**
-   * <p>One or more rules.</p>
+   * One or more rules.
+   *
    * @public
    */
   UserRules: IpRuleItem[] | undefined;
@@ -938,13 +1000,15 @@ export interface UpdateRulesOfIpGroupResult {}
  */
 export interface UpdateWorkspaceBundleRequest {
   /**
-   * <p>The identifier of the bundle.</p>
+   * The identifier of the bundle.
+   *
    * @public
    */
   BundleId?: string | undefined;
 
   /**
-   * <p>The identifier of the image.</p>
+   * The identifier of the image.
+   *
    * @public
    */
   ImageId?: string | undefined;
@@ -960,24 +1024,24 @@ export interface UpdateWorkspaceBundleResult {}
  */
 export interface UpdateWorkspaceImagePermissionRequest {
   /**
-   * <p>The identifier of the image.</p>
+   * The identifier of the image.
+   *
    * @public
    */
   ImageId: string | undefined;
 
   /**
-   * <p>The permission to copy the image. This permission can be revoked only after an image has
-   *          been shared.</p>
+   * The permission to copy the image. This permission can be revoked only after an image has been shared.
+   *
    * @public
    */
   AllowCopyImage: boolean | undefined;
 
   /**
-   * <p>The identifier of the Amazon Web Services account to share or unshare the image
-   *          with.</p>
-   *          <important>
-   *             <p>Before sharing the image, confirm that you are sharing to the correct Amazon Web Services account ID.</p>
-   *          </important>
+   * The identifier of the Amazon Web Services account to share or unshare the image with.
+   *
+   * > **Important:** Before sharing the image, confirm that you are sharing to the correct Amazon Web Services account ID.
+   *
    * @public
    */
   SharedAccountId: string | undefined;
@@ -993,49 +1057,57 @@ export interface UpdateWorkspaceImagePermissionResult {}
  */
 export interface UpdateWorkspacesPoolRequest {
   /**
-   * <p>The identifier of the specified pool to update.</p>
+   * The identifier of the specified pool to update.
+   *
    * @public
    */
   PoolId: string | undefined;
 
   /**
-   * <p>Describes the specified pool to update.</p>
+   * Describes the specified pool to update.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The identifier of the bundle.</p>
+   * The identifier of the bundle.
+   *
    * @public
    */
   BundleId?: string | undefined;
 
   /**
-   * <p>The identifier of the directory.</p>
+   * The identifier of the directory.
+   *
    * @public
    */
   DirectoryId?: string | undefined;
 
   /**
-   * <p>The desired capacity for the pool.</p>
+   * The desired capacity for the pool.
+   *
    * @public
    */
   Capacity?: Capacity | undefined;
 
   /**
-   * <p>The persistent application settings for users in the pool.</p>
+   * The persistent application settings for users in the pool.
+   *
    * @public
    */
   ApplicationSettings?: ApplicationSettingsRequest | undefined;
 
   /**
-   * <p>Indicates the timeout settings of the specified pool.</p>
+   * Indicates the timeout settings of the specified pool.
+   *
    * @public
    */
   TimeoutSettings?: TimeoutSettings | undefined;
 
   /**
-   * <p>The desired running mode for the pool. The running mode can only be updated when the pool is in a stopped state.</p>
+   * The desired running mode for the pool. The running mode can only be updated when the pool is in a stopped state.
+   *
    * @public
    */
   RunningMode?: PoolsRunningMode | undefined;
@@ -1046,7 +1118,8 @@ export interface UpdateWorkspacesPoolRequest {
  */
 export interface UpdateWorkspacesPoolResult {
   /**
-   * <p>Describes the specified pool.</p>
+   * Describes the specified pool.
+   *
    * @public
    */
   WorkspacesPool?: WorkspacesPool | undefined;

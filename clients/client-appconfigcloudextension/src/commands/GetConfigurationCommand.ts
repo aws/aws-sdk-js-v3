@@ -90,8 +90,8 @@ export interface GetConfigurationCommandOutput extends GetConfigurationResponse,
  * reason and errors to act on them.
  *
  * @throws {@link AppConfigCloudExtensionServiceException}
- * <p>Base exception class for all service exceptions from AppConfigCloudExtension service.</p>
  *
+ * Base exception class for all service exceptions from AppConfigCloudExtension service.
  *
  * @public
  */

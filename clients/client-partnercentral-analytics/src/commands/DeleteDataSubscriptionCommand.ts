@@ -23,7 +23,8 @@ export interface DeleteDataSubscriptionCommandInput extends DeleteDataSubscripti
 export interface DeleteDataSubscriptionCommandOutput extends DeleteDataSubscriptionOutput, __MetadataBearer {}
 
 /**
- * Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
+ * Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's
+ * bucket. Deleting an already-deleted subscription succeeds.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -64,8 +65,8 @@ export interface DeleteDataSubscriptionCommandOutput extends DeleteDataSubscript
  *  The request was denied due to request throttling. Reduce your request rate and retry with exponential backoff.
  *
  * @throws {@link PartnerCentralAnalyticsServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralAnalytics service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralAnalytics service.
  *
  * @example Deleting a data subscription
  * ```javascript

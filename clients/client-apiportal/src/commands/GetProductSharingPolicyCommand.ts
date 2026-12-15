@@ -66,8 +66,8 @@ export interface GetProductSharingPolicyCommandOutput extends GetProductSharingP
  *  The requested resource does not exist, or you do not have access to it.
  *
  * @throws {@link APIPortalServiceException}
- * <p>Base exception class for all service exceptions from APIPortal service.</p>
  *
+ * Base exception class for all service exceptions from APIPortal service.
  *
  * @public
  */

@@ -51,9 +51,8 @@ export interface HttpStringPayloadCommandOutput extends StringPayloadInput, __Me
  * @see {@link RestJsonProtocolClientResolvedConfig | config} for RestJsonProtocolClient's `config` shape.
  *
  * @throws {@link RestJsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestJsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestJsonProtocol service.
  */
 export class HttpStringPayloadCommand extends command<HttpStringPayloadCommandInput, HttpStringPayloadCommandOutput>(
   _ep0,

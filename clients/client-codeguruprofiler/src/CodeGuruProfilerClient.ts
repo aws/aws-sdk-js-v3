@@ -330,7 +330,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -370,34 +371,29 @@ export type CodeGuruProfilerClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of CodeGuruProfilerClient class. This is resolved and normalized from the {@link CodeGuruProfilerClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CodeGuruProfilerClient class. This is resolved and normalized from the
+ *  {@link CodeGuruProfilerClientConfig | constructor configuration interface}.
  */
 export interface CodeGuruProfilerClientResolvedConfig extends CodeGuruProfilerClientResolvedConfigType {}
 
 /**
- * <p>
- *           This section provides documentation for the Amazon CodeGuru Profiler API operations.
- *       </p>
- *          <p>
- *          Amazon CodeGuru Profiler collects runtime performance data from your live applications, and provides
- *          recommendations that can help you fine-tune your application performance. Using machine learning
- *          algorithms, CodeGuru Profiler can help you find your most expensive lines of code and suggest ways you can
- *          improve efficiency and remove CPU bottlenecks.
- *       </p>
- *          <p>
- *          Amazon CodeGuru Profiler provides different visualizations of profiling data to help you identify what code is
- *          running on the CPU, see how much time is consumed, and suggest ways to reduce CPU utilization.
- *       </p>
- *          <note>
- *             <p>Amazon CodeGuru Profiler currently supports applications written in all Java virtual machine (JVM)
- *             languages and Python. While CodeGuru Profiler supports both visualizations and recommendations for applications
- *             written in Java, it can also generate visualizations and a subset of recommendations for
- *             applications written in other JVM languages and Python.</p>
- *          </note>
- *          <p>
- *          For more information, see <a href="https://docs.aws.amazon.com/codeguru/latest/profiler-ug/what-is-codeguru-profiler.html">What is Amazon CodeGuru Profiler</a> in
- *          the <i>Amazon CodeGuru Profiler User Guide</i>.
- *       </p>
+ * This section provides documentation for the Amazon CodeGuru Profiler API operations.
+ *
+ * Amazon CodeGuru Profiler collects runtime performance data from your live applications, and provides recommendations that can help you
+ * fine-tune your application performance. Using machine learning algorithms, CodeGuru Profiler can help you find your most expensive
+ * lines of code and suggest ways you can improve efficiency and remove CPU bottlenecks.
+ *
+ * Amazon CodeGuru Profiler provides different visualizations of profiling data to help you identify what code is running on the CPU, see
+ * how much time is consumed, and suggest ways to reduce CPU utilization.
+ *
+ * > **Note:** Amazon CodeGuru Profiler currently supports applications written in all Java virtual machine (JVM) languages and Python.
+ * > While CodeGuru Profiler supports both visualizations and recommendations for applications written in Java, it can also generate
+ * > visualizations and a subset of recommendations for applications written in other JVM languages and Python.
+ *
+ * For more information, see [What is Amazon CodeGuru
+ * Profiler](https://docs.aws.amazon.com/codeguru/latest/profiler-ug/what-is-codeguru-profiler.html) in the *Amazon CodeGuru Profiler User
+ * Guide*.
+ *
  * @public
  */
 export class CodeGuruProfilerClient extends __Client<
@@ -407,7 +403,8 @@ export class CodeGuruProfilerClient extends __Client<
   CodeGuruProfilerClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CodeGuruProfilerClient class. This is resolved and normalized from the {@link CodeGuruProfilerClientConfig | constructor configuration interface}.
+   * The resolved configuration of CodeGuruProfilerClient class. This is resolved and normalized from the
+   * {@link CodeGuruProfilerClientConfig | constructor configuration interface}.
    */
   readonly config: CodeGuruProfilerClientResolvedConfig;
 

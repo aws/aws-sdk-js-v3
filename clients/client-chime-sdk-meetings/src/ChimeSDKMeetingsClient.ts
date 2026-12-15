@@ -291,7 +291,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -331,14 +332,17 @@ export type ChimeSDKMeetingsClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of ChimeSDKMeetingsClient class. This is resolved and normalized from the {@link ChimeSDKMeetingsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ChimeSDKMeetingsClient class. This is resolved and normalized from the
+ *  {@link ChimeSDKMeetingsClientConfig | constructor configuration interface}.
  */
 export interface ChimeSDKMeetingsClientResolvedConfig extends ChimeSDKMeetingsClientResolvedConfigType {}
 
 /**
- * <p>The Amazon Chime SDK meetings APIs in this section allow software developers to create Amazon Chime SDK meetings, set the Amazon Web Services Regions for meetings, create and manage users, and send and
- *             receive meeting notifications. For more information about the meeting APIs, see
- *             <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_Operations_Amazon_Chime_SDK_Meetings.html">Amazon Chime SDK meetings</a>.</p>
+ * The Amazon Chime SDK meetings APIs in this section allow software developers to create Amazon Chime SDK meetings, set the Amazon Web
+ * Services Regions for meetings, create and manage users, and send and receive meeting notifications. For more information about the
+ * meeting APIs, see [Amazon Chime SDK
+ * meetings](https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_Operations_Amazon_Chime_SDK_Meetings.html).
+ *
  * @public
  */
 export class ChimeSDKMeetingsClient extends __Client<
@@ -348,7 +352,8 @@ export class ChimeSDKMeetingsClient extends __Client<
   ChimeSDKMeetingsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ChimeSDKMeetingsClient class. This is resolved and normalized from the {@link ChimeSDKMeetingsClientConfig | constructor configuration interface}.
+   * The resolved configuration of ChimeSDKMeetingsClient class. This is resolved and normalized from the
+   * {@link ChimeSDKMeetingsClientConfig | constructor configuration interface}.
    */
   readonly config: ChimeSDKMeetingsClientResolvedConfig;
 

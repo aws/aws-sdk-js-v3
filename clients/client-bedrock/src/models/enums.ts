@@ -386,11 +386,11 @@ export type DataRetentionMode = (typeof DataRetentionMode)[keyof typeof DataRete
  */
 export const DataRetentionStorageModelProvider = {
   /**
-   * <p>The Anthropic model provider.</p>
+   * The Anthropic model provider.
    */
   ANTHROPIC: "anthropic",
   /**
-   * <p>The OpenAI model provider.</p>
+   * The OpenAI model provider.
    */
   OPENAI: "openai",
 } as const;
@@ -406,15 +406,15 @@ export type DataRetentionStorageModelProvider =
  */
 export const DataRetentionStorageResourceStatus = {
   /**
-   * <p>Access to the destination resource was denied.</p>
+   * Access to the destination resource was denied.
    */
   ACCESS_DENIED: "access_denied",
   /**
-   * <p>The destination resource has passed validation.</p>
+   * The destination resource has passed validation.
    */
   ACTIVE: "active",
   /**
-   * <p>Validation of the destination resource is pending.</p>
+   * Validation of the destination resource is pending.
    */
   PENDING: "pending",
 } as const;
@@ -430,15 +430,15 @@ export type DataRetentionStorageResourceStatus =
  */
 export const DataRetentionStorageScope = {
   /**
-   * <p>The calling AWS account.</p>
+   * The calling AWS account.
    */
   ACCOUNT: "account",
   /**
-   * <p>The calling account's organization.</p>
+   * The calling account's organization.
    */
   ORGANIZATION: "organization",
   /**
-   * <p>The named project addressed by the request.</p>
+   * The named project addressed by the request.
    */
   PROJECT: "project",
 } as const;
@@ -453,11 +453,12 @@ export type DataRetentionStorageScope = (typeof DataRetentionStorageScope)[keyof
  */
 export const DataRetentionStorageDestination = {
   /**
-   * <p>Retained data uses Amazon-managed storage. Do not provide <code>storageConfiguration</code>.</p>
+   * Retained data uses Amazon-managed storage. Do not provide `storageConfiguration`.
    */
   AMAZON_MANAGED: "amazon_managed",
   /**
-   * <p>Stores retained data in the Amazon S3 bucket you specify and encrypts it with the AWS KMS key you specify. You must provide <code>storageConfiguration</code>.</p>
+   * Stores retained data in the Amazon S3 bucket you specify and encrypts it with the AWS KMS key you specify. You must provide
+   * `storageConfiguration`.
    */
   CUSTOMER_MANAGED: "customer_managed",
 } as const;
@@ -1044,11 +1045,11 @@ export type FoundationModelLifecycleStatus =
  */
 export const ProjectStatus = {
   /**
-   * <p>The project has not been archived.</p>
+   * The project has not been archived.
    */
   ACTIVE: "active",
   /**
-   * <p>The project rejects new inference requests and mutations. Its stored data remains readable until it expires.</p>
+   * The project rejects new inference requests and mutations. Its stored data remains readable until it expires.
    */
   ARCHIVED: "archived",
 } as const;
@@ -1230,19 +1231,19 @@ export type FineTuningJobStatus = (typeof FineTuningJobStatus)[keyof typeof Fine
  */
 export const TrustedAccessProgramScope = {
   /**
-   * <p>The calling AWS account.</p>
+   * The calling AWS account.
    */
   ACCOUNT: "account",
   /**
-   * <p>The calling account's current organization.</p>
+   * The calling account's current organization.
    */
   ORGANIZATION: "organization",
   /**
-   * <p>Program fallback when no stored record decides the status. This is not a writable scope.</p>
+   * Program fallback when no stored record decides the status. This is not a writable scope.
    */
   PROGRAM_DEFAULT: "program_default",
   /**
-   * <p>The named project addressed by the request.</p>
+   * The named project addressed by the request.
    */
   PROJECT: "project",
 } as const;
@@ -1257,15 +1258,15 @@ export type TrustedAccessProgramScope = (typeof TrustedAccessProgramScope)[keyof
  */
 export const TrustedAccessProgramOptIn = {
   /**
-   * <p>Explicitly opt out at this scope.</p>
+   * Explicitly opt out at this scope.
    */
   DISABLED: "disabled",
   /**
-   * <p>Accept the program's terms and opt in at this scope.</p>
+   * Accept the program's terms and opt in at this scope.
    */
   ENABLED: "enabled",
   /**
-   * <p>Defer to a broader scope without accepting or declining the program at this scope.</p>
+   * Defer to a broader scope without accepting or declining the program at this scope.
    */
   INHERIT: "inherit",
 } as const;
@@ -1280,23 +1281,23 @@ export type TrustedAccessProgramOptIn = (typeof TrustedAccessProgramOptIn)[keyof
  */
 export const TrustedAccessProgramStatus = {
   /**
-   * <p>Approved and explicitly opted out at the deciding enrollment scope.</p>
+   * Approved and explicitly opted out at the deciding enrollment scope.
    */
   DISABLED: "disabled",
   /**
-   * <p>Approved with no resolved enabled or disabled preference, or qualified by a read-only automatic eligibility preview.</p>
+   * Approved with no resolved enabled or disabled preference, or qualified by a read-only automatic eligibility preview.
    */
   ELIGIBLE: "eligible",
   /**
-   * <p>Approved and opted in for the evaluated context.</p>
+   * Approved and opted in for the evaluated context.
    */
   ENABLED: "enabled",
   /**
-   * <p>No applicable approval or revocation exists. The status reason explains how to request access.</p>
+   * No applicable approval or revocation exists. The status reason explains how to request access.
    */
   REQUESTABLE: "requestable",
   /**
-   * <p>An applicable revocation removes eligibility. The saved opt-in preference is preserved.</p>
+   * An applicable revocation removes eligibility. The saved opt-in preference is preserved.
    */
   REVOKED: "revoked",
 } as const;

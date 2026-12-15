@@ -23,17 +23,15 @@ export interface SetAliasCommandInput extends SetAliasInput {}
 export interface SetAliasCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Assigns an alias to an existing stack. An alias is an alternative name for a stack that
- *       can be used in place of the stack name in any CloudFormation API call that accepts the
- *       <code>StackName</code> parameter. This enables you to effectively rename a stack without
- *       recreating it.</p>
- *          <p>After setting an alias, both the original stack name and the alias resolve to the same
- *       stack. Setting an alias does not change the stack's ARN, physical resource IDs, or any
- *       deployed resources.</p>
- *          <note>
- *             <p>Each stack can have at most one alias. To change a stack's alias, first remove the
- *         existing alias using <a>RemoveAlias</a>, then set a new one.</p>
- *          </note>
+ * Assigns an alias to an existing stack. An alias is an alternative name for a stack that can be used in place of the stack name in any
+ * CloudFormation API call that accepts the `StackName` parameter. This enables you to effectively rename a stack without recreating it.
+ *
+ * After setting an alias, both the original stack name and the alias resolve to the same stack. Setting an alias does not change the
+ * stack's ARN, physical resource IDs, or any deployed resources.
+ *
+ * > **Note:** Each stack can have at most one alias. To change a stack's alias, first remove the existing alias using RemoveAlias, then
+ * > set a new one.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,16 +57,19 @@ export interface SetAliasCommandOutput extends __MetadataBearer {}
  * @see {@link CloudFormationClientResolvedConfig | config} for CloudFormationClient's `config` shape.
  *
  * @throws {@link AlreadyExistsException} (client fault)
- *  <p>The resource with the name requested already exists.</p>
+ *
+ * The resource with the name requested already exists.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The quota for the resource has already been reached.</p>
- *          <p>For information about resource and stack limitations, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-limits.html">CloudFormation quotas</a> in the
- *    <i>CloudFormation User Guide</i>.</p>
+ *
+ * The quota for the resource has already been reached.
+ *
+ * For information about resource and stack limitations, see [CloudFormation
+ * quotas](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-limits.html) in the *CloudFormation User Guide*.
  *
  * @throws {@link CloudFormationServiceException}
- * <p>Base exception class for all service exceptions from CloudFormation service.</p>
  *
+ * Base exception class for all service exceptions from CloudFormation service.
  *
  * @example Example – Set an alias for a stack
  * ```javascript

@@ -23,7 +23,10 @@ export interface ListPublisherAssociationsCommandInput extends ListPublisherAsso
 export interface ListPublisherAssociationsCommandOutput extends ListPublisherAssociationsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the registry record associations that your account created. Specify <code>publisherArn</code> to list only the associations for that publisher, or omit it to list associations across all of your publishers. Results are eventually consistent, so an association that you just created or removed can take a few seconds to appear in or disappear from the list.</p>
+ * Lists the registry record associations that your account created. Specify `publisherArn` to list only the associations for that
+ * publisher, or omit it to list associations across all of your publishers. Results are eventually consistent, so an association that you
+ * just created or removed can take a few seconds to appear in or disappear from the list.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,20 +64,24 @@ export interface ListPublisherAssociationsCommandOutput extends ListPublisherAss
  * @see {@link AgentRegistryControlClientResolvedConfig | config} for AgentRegistryControlClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller is not authorized to perform the requested action.</p>
+ *
+ * The caller is not authorized to perform the requested action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+ *
+ * The request failed due to an unexpected internal error; the caller may retry.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+ *
+ * The request was denied due to request throttling; the caller may retry after a delay.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation of one or more input fields.</p>
+ *
+ * The request failed validation of one or more input fields.
  *
  * @throws {@link AgentRegistryControlServiceException}
- * <p>Base exception class for all service exceptions from AgentRegistryControl service.</p>
  *
+ * Base exception class for all service exceptions from AgentRegistryControl service.
  *
  * @public
  */

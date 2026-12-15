@@ -23,7 +23,8 @@ export interface DescribeTagsOnboardingStatusForOrganizationCommandInput {}
 export interface DescribeTagsOnboardingStatusForOrganizationCommandOutput extends DescribeTagsOnboardingStatusForOrganizationResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the current onboarding status of the Health tags feature for your organization.</p>
+ * Returns the current onboarding status of the Health tags feature for your organization.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -48,8 +49,8 @@ export interface DescribeTagsOnboardingStatusForOrganizationCommandOutput extend
  * @see {@link HealthClientResolvedConfig | config} for HealthClient's `config` shape.
  *
  * @throws {@link HealthServiceException}
- * <p>Base exception class for all service exceptions from Health service.</p>
  *
+ * Base exception class for all service exceptions from Health service.
  *
  * @public
  */

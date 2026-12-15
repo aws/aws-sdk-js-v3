@@ -49,9 +49,8 @@ export interface FractionalSecondsCommandOutput extends FractionalSecondsOutput,
  * @see {@link RpcV2ProtocolClientResolvedConfig | config} for RpcV2ProtocolClient's `config` shape.
  *
  * @throws {@link RpcV2ProtocolServiceException}
- * <p>Base exception class for all service exceptions from RpcV2Protocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RpcV2Protocol service.
  */
 export class FractionalSecondsCommand extends command<FractionalSecondsCommandInput, FractionalSecondsCommandOutput>(
   _ep0,

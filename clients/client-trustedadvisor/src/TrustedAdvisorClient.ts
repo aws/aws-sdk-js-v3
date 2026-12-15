@@ -291,7 +291,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -331,12 +332,14 @@ export type TrustedAdvisorClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of TrustedAdvisorClient class. This is resolved and normalized from the {@link TrustedAdvisorClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of TrustedAdvisorClient class. This is resolved and normalized from the
+ *  {@link TrustedAdvisorClientConfig | constructor configuration interface}.
  */
 export interface TrustedAdvisorClientResolvedConfig extends TrustedAdvisorClientResolvedConfigType {}
 
 /**
- * <p>TrustedAdvisor Public API</p>
+ * TrustedAdvisor Public API
+ *
  * @public
  */
 export class TrustedAdvisorClient extends __Client<
@@ -346,7 +349,8 @@ export class TrustedAdvisorClient extends __Client<
   TrustedAdvisorClientResolvedConfig
 > {
   /**
-   * The resolved configuration of TrustedAdvisorClient class. This is resolved and normalized from the {@link TrustedAdvisorClientConfig | constructor configuration interface}.
+   * The resolved configuration of TrustedAdvisorClient class. This is resolved and normalized from the
+   * {@link TrustedAdvisorClientConfig | constructor configuration interface}.
    */
   readonly config: TrustedAdvisorClientResolvedConfig;
 

@@ -6,20 +6,22 @@ import type { Tag } from "./models_0";
  */
 export interface StartResourceEvaluationResponse {
   /**
-   * <p>A
-   * 			unique ResourceEvaluationId that is associated with a single execution.</p>
+   * A unique ResourceEvaluationId that is associated with a single execution.
+   *
    * @public
    */
   ResourceEvaluationId?: string | undefined;
 }
 
 /**
- * <p>The input for the <a>StopConfigurationRecorder</a> operation.</p>
+ * The input for the StopConfigurationRecorder operation.
+ *
  * @public
  */
 export interface StopConfigurationRecorderRequest {
   /**
-   * <p>The name of the customer managed configuration recorder that you want to stop.</p>
+   * The name of the customer managed configuration recorder that you want to stop.
+   *
    * @public
    */
   ConfigurationRecorderName: string | undefined;
@@ -30,60 +32,25 @@ export interface StopConfigurationRecorderRequest {
  */
 export interface TagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. The following resources are supported:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigurationRecorder</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigRule</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>OrganizationConfigRule</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConformancePack</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>OrganizationConformancePack</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigurationAggregator</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AggregationAuthorization</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>StoredQuery</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>Connector</code>
-   *                </p>
-   *             </li>
-   *          </ul>
+   * The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. The following resources are supported:
+   *
+   * - `ConfigurationRecorder`
+   * - `ConfigRule`
+   * - `OrganizationConfigRule`
+   * - `ConformancePack`
+   * - `OrganizationConformancePack`
+   * - `ConfigurationAggregator`
+   * - `AggregationAuthorization`
+   * - `StoredQuery`
+   * - `Connector`
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>An array of tag object.</p>
+   * An array of tag object.
+   *
    * @public
    */
   Tags: Tag[] | undefined;
@@ -94,60 +61,25 @@ export interface TagResourceRequest {
  */
 export interface UntagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. The following resources are supported:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigurationRecorder</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigRule</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>OrganizationConfigRule</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConformancePack</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>OrganizationConformancePack</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigurationAggregator</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AggregationAuthorization</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>StoredQuery</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>Connector</code>
-   *                </p>
-   *             </li>
-   *          </ul>
+   * The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. The following resources are supported:
+   *
+   * - `ConfigurationRecorder`
+   * - `ConfigRule`
+   * - `OrganizationConfigRule`
+   * - `ConformancePack`
+   * - `OrganizationConformancePack`
+   * - `ConfigurationAggregator`
+   * - `AggregationAuthorization`
+   * - `StoredQuery`
+   * - `Connector`
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>The keys of the tags to be removed.</p>
+   * The keys of the tags to be removed.
+   *
    * @public
    */
   TagKeys: string[] | undefined;

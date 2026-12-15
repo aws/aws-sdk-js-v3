@@ -23,7 +23,55 @@ export interface CreateJobCommandInput extends CreateJobRequest {}
 export interface CreateJobCommandOutput extends CreateJobResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf.</p> <p>Specify one of the following job categories, which determines the type of workload that the job runs:</p> <dl> <dt>AgentRFT</dt> <dd> <p>Fine-tune a model using multi-turn reinforcement learning with reward signals.</p> </dd> <dt>AgentRFTEvaluation</dt> <dd> <p>Evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset. This category computes metrics such as pass@k and mean reward.</p> </dd> <dt>DataQualityEvaluation</dt> <dd> <p>Evaluate the quality of a generated or bring-your-own dataset using quality metrics or your own specification.</p> </dd> <dt>DataTransformation</dt> <dd> <p>Transform datasets into the format you need, for example for model customization.</p> </dd> <dt>GapAnalysis</dt> <dd> <p>Run a gap analysis job. Analyze completed model evaluation results against your evaluation criteria to find the records that fail and categorize the failures behind model underperformance in your domain.</p> </dd> <dt>GenAIEvaluation</dt> <dd> <p>Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge evaluators, or score your own pre-generated responses. Use this category to check response quality before you deploy.</p> </dd> <dt>SyntheticDataGeneration</dt> <dd> <p>Generate synthetic training and testing datasets from your context data and specifications.</p> </dd> </dl> <p>Before creating a job, call <code>ListJobSchemaVersions</code> and <code>DescribeJobSchemaVersion</code> to retrieve the configuration schema for your job category. The <code>JobConfigDocument</code> must conform to the schema specified by <code>JobConfigSchemaVersion</code>.</p> <p>The following operations are related to <code>CreateJob</code>:</p> <ul> <li> <p> <code>DescribeJob</code> </p> </li> <li> <p> <code>ListJobs</code> </p> </li> <li> <p> <code>StopJob</code> </p> </li> <li> <p> <code>DeleteJob</code> </p> </li> <li> <p> <code>ListJobSchemaVersions</code> </p> </li> <li> <p> <code>DescribeJobSchemaVersion</code> </p> </li> </ul>
+ * Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide.
+ * You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to
+ * access resources on your behalf.
+ *
+ * Specify one of the following job categories, which determines the type of workload that the job runs:
+ *
+ * - **AgentRFT**
+ *
+ *   Fine-tune a model using multi-turn reinforcement learning with reward signals.
+ *
+ * - **AgentRFTEvaluation**
+ *
+ *   Evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset. This category computes metrics
+ *   such as pass@k and mean reward.
+ *
+ * - **DataQualityEvaluation**
+ *
+ *   Evaluate the quality of a generated or bring-your-own dataset using quality metrics or your own specification.
+ *
+ * - **DataTransformation**
+ *
+ *   Transform datasets into the format you need, for example for model customization.
+ *
+ * - **GapAnalysis**
+ *
+ *   Run a gap analysis job. Analyze completed model evaluation results against your evaluation criteria to find the records that fail and
+ *   categorize the failures behind model underperformance in your domain.
+ *
+ * - **GenAIEvaluation**
+ *
+ *   Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge evaluators, or score your own
+ *   pre-generated responses. Use this category to check response quality before you deploy.
+ *
+ * - **SyntheticDataGeneration**
+ *
+ *   Generate synthetic training and testing datasets from your context data and specifications.
+ *
+ * Before creating a job, call `ListJobSchemaVersions` and `DescribeJobSchemaVersion` to retrieve the configuration schema for your job
+ * category. The `JobConfigDocument` must conform to the schema specified by `JobConfigSchemaVersion`.
+ *
+ * The following operations are related to `CreateJob`:
+ *
+ * - `DescribeJob`
+ * - `ListJobs`
+ * - `StopJob`
+ * - `DeleteJob`
+ * - `ListJobSchemaVersions`
+ * - `DescribeJobSchemaVersion`
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -60,17 +108,20 @@ export interface CreateJobCommandOutput extends CreateJobResponse, __MetadataBea
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceInUse} (client fault)
- *  <p>Resource being accessed is in use.</p>
+ *
+ * Resource being accessed is in use.
  *
  * @throws {@link ResourceLimitExceeded} (client fault)
- *  <p> You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created. </p>
+ *
+ * You have exceeded an SageMaker resource limit. For example, you might have too many training jobs created.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

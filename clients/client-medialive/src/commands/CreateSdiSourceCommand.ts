@@ -23,7 +23,9 @@ export interface CreateSdiSourceCommandInput extends CreateSdiSourceRequest {}
 export interface CreateSdiSourceCommandOutput extends CreateSdiSourceResponse, __MetadataBearer {}
 
 /**
- * Create an SdiSource for each video source that uses the SDI protocol. You will reference the SdiSource when you create an SDI input in MediaLive. You will also reference it in an SdiSourceMapping, in order to create a connection between the logical SdiSource and the physical SDI card and port that the physical SDI source uses.
+ * Create an SdiSource for each video source that uses the SDI protocol. You will reference the SdiSource when you create an SDI input in
+ * MediaLive. You will also reference it in an SdiSourceMapping, in order to create a connection between the logical SdiSource and the
+ * physical SDI card and port that the physical SDI source uses.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -87,8 +89,8 @@ export interface CreateSdiSourceCommandOutput extends CreateSdiSourceResponse, _
  *  Placeholder documentation for TooManyRequestsException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

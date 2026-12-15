@@ -148,6 +148,10 @@ const equivalentContents = (expected: any, generated: any): boolean => {
     return expected === generated;
   }
 
+  if (expected instanceof Date || generated instanceof Date) {
+    return expected instanceof Date && generated instanceof Date && expected.getTime() === generated.getTime();
+  }
+
   // If a test fails with an issue in the below 6 lines, it's likely
   // due to an issue in the nestedness or existence of the property
   // being compared.
@@ -216,6 +220,9 @@ function normalizeByteArrayType(data: any) {
   if (data instanceof Uint8Array) {
     return Uint8Array.from(data);
   }
+  if (data instanceof Date) {
+    return new Date(data.getTime());
+  }
   if (data instanceof String || data instanceof Boolean || data instanceof Number) {
     return data.valueOf();
   }
@@ -238,11 +245,7 @@ it("Ec2QueryDateTimeWithNegativeOffset:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<DatetimeOffsetsResponse xmlns="https://example.com/">
-          <datetime>2019-12-16T22:48:18-01:00</datetime>
-          <requestId>requestid</requestId>
-      </DatetimeOffsetsResponse>
-      `
+      "<DatetimeOffsetsResponse xmlns=\"https://example.com/\">\n    <datetime>2019-12-16T22:48:18-01:00</datetime>\n    <requestId>requestid</requestId>\n</DatetimeOffsetsResponse>\n"
     ),
   });
 
@@ -287,11 +290,7 @@ it("Ec2QueryDateTimeWithPositiveOffset:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<DatetimeOffsetsResponse xmlns="https://example.com/">
-          <datetime>2019-12-17T00:48:18+01:00</datetime>
-          <requestId>requestid</requestId>
-      </DatetimeOffsetsResponse>
-      `
+      "<DatetimeOffsetsResponse xmlns=\"https://example.com/\">\n    <datetime>2019-12-17T00:48:18+01:00</datetime>\n    <requestId>requestid</requestId>\n</DatetimeOffsetsResponse>\n"
     ),
   });
 
@@ -354,7 +353,7 @@ it("Ec2QueryEmptyInputAndEmptyOutput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=EmptyInputAndEmptyOutput&Version=2020-01-08`;
+    const bodyString = "Action=EmptyInputAndEmptyOutput&Version=2020-01-08";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -372,10 +371,7 @@ it("Ec2QueryEmptyInputAndEmptyOutput:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<EmptyInputAndEmptyOutputResponse xmlns="https://example.com/">
-          <requestId>requestid</requestId>
-      </EmptyInputAndEmptyOutputResponse>
-      `
+      "<EmptyInputAndEmptyOutputResponse xmlns=\"https://example.com/\">\n    <requestId>requestid</requestId>\n</EmptyInputAndEmptyOutputResponse>\n"
     ),
   });
 
@@ -423,7 +419,7 @@ it("Ec2QueryEndpointTrait:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=EndpointOperation&Version=2020-01-08`;
+    const bodyString = "Action=EndpointOperation&Version=2020-01-08";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -465,7 +461,7 @@ it("Ec2QueryEndpointTraitWithHostLabel:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=EndpointWithHostLabelOperation&Version=2020-01-08&Label=bar`;
+    const bodyString = "Action=EndpointWithHostLabelOperation&Version=2020-01-08&Label=bar";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -483,11 +479,7 @@ it("Ec2QueryDateTimeWithFractionalSeconds:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<FractionalSecondsResponse xmlns="https://example.com/">
-          <datetime>2000-01-02T20:34:56.123Z</datetime>
-          <requestId>requestid</requestId>
-      </FractionalSecondsResponse>
-      `
+      "<FractionalSecondsResponse xmlns=\"https://example.com/\">\n    <datetime>2000-01-02T20:34:56.123Z</datetime>\n    <requestId>requestid</requestId>\n</FractionalSecondsResponse>\n"
     ),
   });
 
@@ -532,11 +524,7 @@ it("Ec2GreetingWithErrors:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<GreetingWithErrorsResponse xmlns="https://example.com/">
-          <greeting>Hello</greeting>
-          <requestId>requestid</requestId>
-      </GreetingWithErrorsResponse>
-      `
+      "<GreetingWithErrorsResponse xmlns=\"https://example.com/\">\n    <greeting>Hello</greeting>\n    <requestId>requestid</requestId>\n</GreetingWithErrorsResponse>\n"
     ),
   });
 
@@ -581,16 +569,7 @@ it("Ec2InvalidGreetingError:Error:GreetingWithErrors", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<Response>
-          <Errors>
-              <Error>
-                  <Code>InvalidGreeting</Code>
-                  <Message>Hi</Message>
-              </Error>
-          </Errors>
-          <RequestID>foo-id</RequestID>
-      </Response>
-      `
+      "<Response>\n    <Errors>\n        <Error>\n            <Code>InvalidGreeting</Code>\n            <Message>Hi</Message>\n        </Error>\n    </Errors>\n    <RequestID>foo-id</RequestID>\n</Response>\n"
     ),
   });
 
@@ -637,20 +616,7 @@ it("Ec2ComplexError:Error:GreetingWithErrors", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<Response>
-          <Errors>
-              <Error>
-                  <Code>ComplexError</Code>
-                  <Message>Hi</Message>
-                  <TopLevel>Top level</TopLevel>
-                  <Nested>
-                      <Foo>bar</Foo>
-                  </Nested>
-              </Error>
-          </Errors>
-          <RequestID>foo-id</RequestID>
-      </Response>
-      `
+      "<Response>\n    <Errors>\n        <Error>\n            <Code>ComplexError</Code>\n            <Message>Hi</Message>\n            <TopLevel>Top level</TopLevel>\n            <Nested>\n                <Foo>bar</Foo>\n            </Nested>\n        </Error>\n    </Errors>\n    <RequestID>foo-id</RequestID>\n</Response>\n"
     ),
   });
 
@@ -717,7 +683,7 @@ it("Ec2QueryHostWithPath:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=HostWithPathOperation&Version=2020-01-08`;
+    const bodyString = "Action=HostWithPathOperation&Version=2020-01-08";
     const unequalParts: any = compareEquivalentUnknownTypeBodies(utf8Encoder, bodyString, r.body);
     expect(unequalParts).toBeUndefined();
   }
@@ -735,11 +701,7 @@ it("Ec2IgnoresWrappingXmlName:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<IgnoresWrappingXmlNameResponse xmlns="https://example.com/">
-          <foo>bar</foo>
-          <requestId>requestid</requestId>
-      </IgnoresWrappingXmlNameResponse>
-      `
+      "<IgnoresWrappingXmlNameResponse xmlns=\"https://example.com/\">\n    <foo>bar</foo>\n    <requestId>requestid</requestId>\n</IgnoresWrappingXmlNameResponse>\n"
     ),
   });
 
@@ -813,7 +775,7 @@ it("Ec2NestedStructures:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=NestedStructures&Version=2020-01-08&Nested.StringArg=foo&Nested.OtherArg=true&Nested.RecursiveArg.StringArg=baz`;
+    const bodyString = "Action=NestedStructures&Version=2020-01-08&Nested.StringArg=foo&Nested.OtherArg=true&Nested.RecursiveArg.StringArg=baz";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -846,7 +808,7 @@ it("Ec2QueryNoInputAndOutput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=NoInputAndOutput&Version=2020-01-08`;
+    const bodyString = "Action=NoInputAndOutput&Version=2020-01-08";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -864,10 +826,7 @@ it("Ec2QueryNoInputAndOutput:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<NoInputAndOutputResponse xmlns="https://example.com/">
-          <requestId>requestid</requestId>
-      </NoInputAndOutputResponse>
-      `
+      "<NoInputAndOutputResponse xmlns=\"https://example.com/\">\n    <requestId>requestid</requestId>\n</NoInputAndOutputResponse>\n"
     ),
   });
 
@@ -987,7 +946,7 @@ it("Ec2ProtocolIdempotencyTokenAutoFill:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryIdempotencyTokenAutoFill&Version=2020-01-08&Token=00000000-0000-4000-8000-000000000000`;
+    const bodyString = "Action=QueryIdempotencyTokenAutoFill&Version=2020-01-08&Token=00000000-0000-4000-8000-000000000000";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1028,7 +987,7 @@ it("Ec2ProtocolIdempotencyTokenAutoFillIsSet:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryIdempotencyTokenAutoFill&Version=2020-01-08&Token=00000000-0000-4000-8000-000000000123`;
+    const bodyString = "Action=QueryIdempotencyTokenAutoFill&Version=2020-01-08&Token=00000000-0000-4000-8000-000000000123";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1077,7 +1036,7 @@ it("Ec2Lists:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08&ListArg.1=foo&ListArg.2=bar&ListArg.3=baz&ComplexListArg.1.Hi=hello&ComplexListArg.2.Hi=hola`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08&ListArg.1=foo&ListArg.2=bar&ListArg.3=baz&ComplexListArg.1.Hi=hello&ComplexListArg.2.Hi=hola";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1115,7 +1074,7 @@ it("Ec2EmptyQueryLists:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1155,7 +1114,7 @@ it("Ec2ListArgWithXmlNameMember:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08&ListArgWithXmlNameMember.1=A&ListArgWithXmlNameMember.2=B`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08&ListArgWithXmlNameMember.1=A&ListArgWithXmlNameMember.2=B";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1195,7 +1154,7 @@ it("Ec2ListMemberWithXmlName:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08&Hi.1=A&Hi.2=B`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08&Hi.1=A&Hi.2=B";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1237,7 +1196,7 @@ it("Ec2ListNestedStructWithList:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryLists&Version=2020-01-08&NestedWithList.ListArg.1=A&NestedWithList.ListArg.2=B`;
+    const bodyString = "Action=QueryLists&Version=2020-01-08&NestedWithList.ListArg.1=A&NestedWithList.ListArg.2=B";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1280,7 +1239,7 @@ it("Ec2TimestampsInput:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=QueryTimestamps&Version=2020-01-08&NormalFormat=2015-01-25T08%3A00%3A00Z&EpochMember=1422172800&EpochTarget=1422172800`;
+    const bodyString = "Action=QueryTimestamps&Version=2020-01-08&NormalFormat=2015-01-25T08%3A00%3A00Z&EpochMember=1422172800&EpochTarget=1422172800";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1298,22 +1257,7 @@ it("Ec2RecursiveShapes:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<RecursiveXmlShapesResponse xmlns="https://example.com/">
-          <nested>
-              <foo>Foo1</foo>
-              <nested>
-                  <bar>Bar1</bar>
-                  <recursiveMember>
-                      <foo>Foo2</foo>
-                      <nested>
-                          <bar>Bar2</bar>
-                      </nested>
-                  </recursiveMember>
-              </nested>
-          </nested>
-          <requestId>requestid</requestId>
-      </RecursiveXmlShapesResponse>
-      `
+      "<RecursiveXmlShapesResponse xmlns=\"https://example.com/\">\n    <nested>\n        <foo>Foo1</foo>\n        <nested>\n            <bar>Bar1</bar>\n            <recursiveMember>\n                <foo>Foo2</foo>\n                <nested>\n                    <bar>Bar2</bar>\n                </nested>\n            </recursiveMember>\n        </nested>\n    </nested>\n    <requestId>requestid</requestId>\n</RecursiveXmlShapesResponse>\n"
     ),
   });
 
@@ -1393,7 +1337,7 @@ it("Ec2SimpleInputParamsStrings:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Foo=val1&Bar=val2`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Foo=val1&Bar=val2";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1435,7 +1379,7 @@ it("Ec2SimpleInputParamsStringAndBooleanTrue:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Foo=val1&Baz=true`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Foo=val1&Baz=true";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1476,7 +1420,7 @@ it("Ec2SimpleInputParamsStringsAndBooleanFalse:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Baz=false`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Baz=false";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1517,7 +1461,7 @@ it("Ec2SimpleInputParamsInteger:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Bam=10`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Bam=10";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1558,7 +1502,7 @@ it("Ec2SimpleInputParamsFloat:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Boo=10.8`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Boo=10.8";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1599,7 +1543,7 @@ it("Ec2SimpleInputParamsBlob:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&Qux=dmFsdWU%3D`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&Qux=dmFsdWU%3D";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1640,7 +1584,7 @@ it("Ec2Enums:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&FooEnum=Foo`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&FooEnum=Foo";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1681,7 +1625,7 @@ it("Ec2Query:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&HasQueryName=Hi`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&HasQueryName=Hi";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1722,7 +1666,7 @@ it("Ec2QueryIsPreferred:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&HasQueryAndXmlName=Hi`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&HasQueryAndXmlName=Hi";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1763,7 +1707,7 @@ it("Ec2XmlNameIsUppercased:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&UsesXmlName=Hi`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&UsesXmlName=Hi";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1806,7 +1750,7 @@ it("Ec2QueryNameDistinctFromXmlNameAndMemberName:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&QueryName=value1&queryAndXmlName=value2&XmlNameOnly=value3`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&QueryName=value1&queryAndXmlName=value2&XmlNameOnly=value3";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1848,7 +1792,7 @@ it("Ec2QuerySupportsNaNFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&FloatValue=NaN&Boo=NaN`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&FloatValue=NaN&Boo=NaN";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1890,7 +1834,7 @@ it("Ec2QuerySupportsInfinityFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&FloatValue=Infinity&Boo=Infinity`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&FloatValue=Infinity&Boo=Infinity";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1932,7 +1876,7 @@ it("Ec2QuerySupportsNegativeInfinityFloatInputs:Request", async () => {
 
     expect(r.body, `Body was undefined.`).toBeDefined();
     const utf8Encoder = client.config.utf8Encoder;
-    const bodyString = `Action=SimpleInputParams&Version=2020-01-08&FloatValue=-Infinity&Boo=-Infinity`;
+    const bodyString = "Action=SimpleInputParams&Version=2020-01-08&FloatValue=-Infinity&Boo=-Infinity";
     const unequalParts: any = compareEquivalentFormUrlencodedBodies(bodyString, r.body.toString());
     expect(unequalParts).toBeUndefined();
   }
@@ -1950,20 +1894,7 @@ it("Ec2SimpleScalarProperties:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<SimpleScalarXmlPropertiesResponse xmlns="https://example.com/">
-          <stringValue>string</stringValue>
-          <emptyStringValue/>
-          <trueBooleanValue>true</trueBooleanValue>
-          <falseBooleanValue>false</falseBooleanValue>
-          <byteValue>1</byteValue>
-          <shortValue>2</shortValue>
-          <integerValue>3</integerValue>
-          <longValue>4</longValue>
-          <floatValue>5.5</floatValue>
-          <DoubleDribble>6.5</DoubleDribble>
-          <requestId>requestid</requestId>
-      </SimpleScalarXmlPropertiesResponse>
-      `
+      "<SimpleScalarXmlPropertiesResponse xmlns=\"https://example.com/\">\n    <stringValue>string</stringValue>\n    <emptyStringValue/>\n    <trueBooleanValue>true</trueBooleanValue>\n    <falseBooleanValue>false</falseBooleanValue>\n    <byteValue>1</byteValue>\n    <shortValue>2</shortValue>\n    <integerValue>3</integerValue>\n    <longValue>4</longValue>\n    <floatValue>5.5</floatValue>\n    <DoubleDribble>6.5</DoubleDribble>\n    <requestId>requestid</requestId>\n</SimpleScalarXmlPropertiesResponse>\n"
     ),
   });
 
@@ -2017,11 +1948,7 @@ it("Ec2QuerySupportsNaNFloatOutputs:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<SimpleScalarXmlPropertiesResponse xmlns="https://example.com/">
-          <floatValue>NaN</floatValue>
-          <DoubleDribble>NaN</DoubleDribble>
-      </SimpleScalarXmlPropertiesResponse>
-      `
+      "<SimpleScalarXmlPropertiesResponse xmlns=\"https://example.com/\">\n    <floatValue>NaN</floatValue>\n    <DoubleDribble>NaN</DoubleDribble>\n</SimpleScalarXmlPropertiesResponse>\n"
     ),
   });
 
@@ -2067,11 +1994,7 @@ it("Ec2QuerySupportsInfinityFloatOutputs:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<SimpleScalarXmlPropertiesResponse xmlns="https://example.com/">
-          <floatValue>Infinity</floatValue>
-          <DoubleDribble>Infinity</DoubleDribble>
-      </SimpleScalarXmlPropertiesResponse>
-      `
+      "<SimpleScalarXmlPropertiesResponse xmlns=\"https://example.com/\">\n    <floatValue>Infinity</floatValue>\n    <DoubleDribble>Infinity</DoubleDribble>\n</SimpleScalarXmlPropertiesResponse>\n"
     ),
   });
 
@@ -2117,11 +2040,7 @@ it("Ec2QuerySupportsNegativeInfinityFloatOutputs:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<SimpleScalarXmlPropertiesResponse xmlns="https://example.com/">
-          <floatValue>-Infinity</floatValue>
-          <DoubleDribble>-Infinity</DoubleDribble>
-      </SimpleScalarXmlPropertiesResponse>
-      `
+      "<SimpleScalarXmlPropertiesResponse xmlns=\"https://example.com/\">\n    <floatValue>-Infinity</floatValue>\n    <DoubleDribble>-Infinity</DoubleDribble>\n</SimpleScalarXmlPropertiesResponse>\n"
     ),
   });
 
@@ -2167,11 +2086,7 @@ it("Ec2XmlBlobs:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlBlobsResponse xmlns="https://example.com/">
-          <data>dmFsdWU=</data>
-          <requestId>requestid</requestId>
-      </XmlBlobsResponse>
-      `
+      "<XmlBlobsResponse xmlns=\"https://example.com/\">\n    <data>dmFsdWU=</data>\n    <requestId>requestid</requestId>\n</XmlBlobsResponse>\n"
     ),
   });
 
@@ -2216,11 +2131,7 @@ it("Ec2XmlEmptyBlobs:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlEmptyBlobsResponse xmlns="https://example.com/">
-          <data></data>
-          <requestId>requestid</requestId>
-      </XmlEmptyBlobsResponse>
-      `
+      "<XmlEmptyBlobsResponse xmlns=\"https://example.com/\">\n    <data></data>\n    <requestId>requestid</requestId>\n</XmlEmptyBlobsResponse>\n"
     ),
   });
 
@@ -2265,11 +2176,7 @@ it("Ec2XmlEmptySelfClosedBlobs:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlEmptyBlobsResponse xmlns="https://example.com/">
-          <data/>
-          <requestId>requestid</requestId>
-      </XmlEmptyBlobsResponse>
-      `
+      "<XmlEmptyBlobsResponse xmlns=\"https://example.com/\">\n    <data/>\n    <requestId>requestid</requestId>\n</XmlEmptyBlobsResponse>\n"
     ),
   });
 
@@ -2314,11 +2221,7 @@ it("Ec2XmlEmptyLists:Response", async () => {
       {
         "content-type": "text/xml",
       },
-      `<XmlEmptyListsResponse xmlns="https://example.com/">
-        <stringList/>
-        <stringSet></stringSet>
-      </XmlEmptyListsResponse>
-      `
+      "<XmlEmptyListsResponse xmlns=\"https://example.com/\">\n  <stringList/>\n  <stringSet></stringSet>\n</XmlEmptyListsResponse>\n"
     ),
   });
 
@@ -2366,31 +2269,7 @@ it("Ec2XmlEnums:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlEnumsResponse xmlns="https://example.com/">
-          <fooEnum1>Foo</fooEnum1>
-          <fooEnum2>0</fooEnum2>
-          <fooEnum3>1</fooEnum3>
-          <fooEnumList>
-              <member>Foo</member>
-              <member>0</member>
-          </fooEnumList>
-          <fooEnumSet>
-              <member>Foo</member>
-              <member>0</member>
-          </fooEnumSet>
-          <fooEnumMap>
-              <entry>
-                  <key>hi</key>
-                  <value>Foo</value>
-              </entry>
-              <entry>
-                  <key>zero</key>
-                  <value>0</value>
-              </entry>
-          </fooEnumMap>
-          <requestId>requestid</requestId>
-      </XmlEnumsResponse>
-      `
+      "<XmlEnumsResponse xmlns=\"https://example.com/\">\n    <fooEnum1>Foo</fooEnum1>\n    <fooEnum2>0</fooEnum2>\n    <fooEnum3>1</fooEnum3>\n    <fooEnumList>\n        <member>Foo</member>\n        <member>0</member>\n    </fooEnumList>\n    <fooEnumSet>\n        <member>Foo</member>\n        <member>0</member>\n    </fooEnumSet>\n    <fooEnumMap>\n        <entry>\n            <key>hi</key>\n            <value>Foo</value>\n        </entry>\n        <entry>\n            <key>zero</key>\n            <value>0</value>\n        </entry>\n    </fooEnumMap>\n    <requestId>requestid</requestId>\n</XmlEnumsResponse>\n"
     ),
   });
 
@@ -2449,31 +2328,7 @@ it("Ec2XmlIntEnums:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlIntEnumsResponse xmlns="https://example.com/">
-          <intEnum1>1</intEnum1>
-          <intEnum2>2</intEnum2>
-          <intEnum3>3</intEnum3>
-          <intEnumList>
-              <member>1</member>
-              <member>2</member>
-          </intEnumList>
-          <intEnumSet>
-              <member>1</member>
-              <member>2</member>
-          </intEnumSet>
-          <intEnumMap>
-              <entry>
-                  <key>a</key>
-                  <value>1</value>
-              </entry>
-              <entry>
-                  <key>b</key>
-                  <value>2</value>
-              </entry>
-          </intEnumMap>
-          <requestId>requestid</requestId>
-      </XmlIntEnumsResponse>
-      `
+      "<XmlIntEnumsResponse xmlns=\"https://example.com/\">\n    <intEnum1>1</intEnum1>\n    <intEnum2>2</intEnum2>\n    <intEnum3>3</intEnum3>\n    <intEnumList>\n        <member>1</member>\n        <member>2</member>\n    </intEnumList>\n    <intEnumSet>\n        <member>1</member>\n        <member>2</member>\n    </intEnumSet>\n    <intEnumMap>\n        <entry>\n            <key>a</key>\n            <value>1</value>\n        </entry>\n        <entry>\n            <key>b</key>\n            <value>2</value>\n        </entry>\n    </intEnumMap>\n    <requestId>requestid</requestId>\n</XmlIntEnumsResponse>\n"
     ),
   });
 
@@ -2532,70 +2387,7 @@ it("Ec2XmlLists:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlListsResponse xmlns="https://example.com/">
-          <stringList>
-              <member>foo</member>
-              <member>bar</member>
-          </stringList>
-          <stringSet>
-              <member>foo</member>
-              <member>bar</member>
-          </stringSet>
-          <integerList>
-              <member>1</member>
-              <member>2</member>
-          </integerList>
-          <booleanList>
-              <member>true</member>
-              <member>false</member>
-          </booleanList>
-          <timestampList>
-              <member>2014-04-29T18:30:38Z</member>
-              <member>2014-04-29T18:30:38Z</member>
-          </timestampList>
-          <enumList>
-              <member>Foo</member>
-              <member>0</member>
-          </enumList>
-          <intEnumList>
-              <member>1</member>
-              <member>2</member>
-          </intEnumList>
-          <nestedStringList>
-              <member>
-                  <member>foo</member>
-                  <member>bar</member>
-              </member>
-              <member>
-                  <member>baz</member>
-                  <member>qux</member>
-              </member>
-          </nestedStringList>
-          <renamed>
-              <item>foo</item>
-              <item>bar</item>
-          </renamed>
-          <flattenedList>hi</flattenedList>
-          <flattenedList>bye</flattenedList>
-          <customName>yep</customName>
-          <customName>nope</customName>
-          <flattenedListWithMemberNamespace xmlns="https://xml-member.example.com">a</flattenedListWithMemberNamespace>
-          <flattenedListWithMemberNamespace xmlns="https://xml-member.example.com">b</flattenedListWithMemberNamespace>
-          <flattenedListWithNamespace>a</flattenedListWithNamespace>
-          <flattenedListWithNamespace>b</flattenedListWithNamespace>
-          <myStructureList>
-              <item>
-                  <value>1</value>
-                  <other>2</other>
-              </item>
-              <item>
-                  <value>3</value>
-                  <other>4</other>
-              </item>
-          </myStructureList>
-          <requestId>requestid</requestId>
-      </XmlListsResponse>
-      `
+      "<XmlListsResponse xmlns=\"https://example.com/\">\n    <stringList>\n        <member>foo</member>\n        <member>bar</member>\n    </stringList>\n    <stringSet>\n        <member>foo</member>\n        <member>bar</member>\n    </stringSet>\n    <integerList>\n        <member>1</member>\n        <member>2</member>\n    </integerList>\n    <booleanList>\n        <member>true</member>\n        <member>false</member>\n    </booleanList>\n    <timestampList>\n        <member>2014-04-29T18:30:38Z</member>\n        <member>2014-04-29T18:30:38Z</member>\n    </timestampList>\n    <enumList>\n        <member>Foo</member>\n        <member>0</member>\n    </enumList>\n    <intEnumList>\n        <member>1</member>\n        <member>2</member>\n    </intEnumList>\n    <nestedStringList>\n        <member>\n            <member>foo</member>\n            <member>bar</member>\n        </member>\n        <member>\n            <member>baz</member>\n            <member>qux</member>\n        </member>\n    </nestedStringList>\n    <renamed>\n        <item>foo</item>\n        <item>bar</item>\n    </renamed>\n    <flattenedList>hi</flattenedList>\n    <flattenedList>bye</flattenedList>\n    <customName>yep</customName>\n    <customName>nope</customName>\n    <flattenedListWithMemberNamespace xmlns=\"https://xml-member.example.com\">a</flattenedListWithMemberNamespace>\n    <flattenedListWithMemberNamespace xmlns=\"https://xml-member.example.com\">b</flattenedListWithMemberNamespace>\n    <flattenedListWithNamespace>a</flattenedListWithNamespace>\n    <flattenedListWithNamespace>b</flattenedListWithNamespace>\n    <myStructureList>\n        <item>\n            <value>1</value>\n            <other>2</other>\n        </item>\n        <item>\n            <value>3</value>\n            <other>4</other>\n        </item>\n    </myStructureList>\n    <requestId>requestid</requestId>\n</XmlListsResponse>\n"
     ),
   });
 
@@ -2707,17 +2499,7 @@ it("Ec2XmlNamespaces:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlNamespacesResponse xmlns="https://example.com/">
-          <nested>
-              <foo xmlns:baz="http://baz.com">Foo</foo>
-              <values xmlns="http://qux.com">
-                  <member xmlns="http://bux.com">Bar</member>
-                  <member xmlns="http://bux.com">Baz</member>
-              </values>
-          </nested>
-          <requestId>requestid</requestId>
-      </XmlNamespacesResponse>
-      `
+      "<XmlNamespacesResponse xmlns=\"https://example.com/\">\n    <nested>\n        <foo xmlns:baz=\"http://baz.com\">Foo</foo>\n        <values xmlns=\"http://qux.com\">\n            <member xmlns=\"http://bux.com\">Bar</member>\n            <member xmlns=\"http://bux.com\">Baz</member>\n        </values>\n    </nested>\n    <requestId>requestid</requestId>\n</XmlNamespacesResponse>\n"
     ),
   });
 
@@ -2768,11 +2550,7 @@ it("Ec2XmlTimestamps:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <normal>2014-04-29T18:30:38Z</normal>
-          <requestId>requestid</requestId>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <normal>2014-04-29T18:30:38Z</normal>\n    <requestId>requestid</requestId>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -2817,11 +2595,7 @@ it("Ec2XmlTimestampsWithDateTimeFormat:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <dateTime>2014-04-29T18:30:38Z</dateTime>
-          <requestId>requestid</requestId>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <dateTime>2014-04-29T18:30:38Z</dateTime>\n    <requestId>requestid</requestId>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -2866,11 +2640,7 @@ it("Ec2XmlTimestampsWithDateTimeOnTargetFormat:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <dateTimeOnTarget>2014-04-29T18:30:38Z</dateTimeOnTarget>
-          <requestId>requestid</requestId>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <dateTimeOnTarget>2014-04-29T18:30:38Z</dateTimeOnTarget>\n    <requestId>requestid</requestId>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -2915,11 +2685,7 @@ it("Ec2XmlTimestampsWithEpochSecondsFormat:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <epochSeconds>1398796238</epochSeconds>
-          <requestId>requestid</requestId>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <epochSeconds>1398796238</epochSeconds>\n    <requestId>requestid</requestId>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -2964,11 +2730,7 @@ it("Ec2XmlTimestampsWithEpochSecondsOnTargetFormat:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <epochSecondsOnTarget>1398796238</epochSecondsOnTarget>
-          <requestId>requestid</requestId>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <epochSecondsOnTarget>1398796238</epochSecondsOnTarget>\n    <requestId>requestid</requestId>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -3013,11 +2775,7 @@ it("Ec2XmlTimestampsWithHttpDateFormat:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <httpDate>Tue, 29 Apr 2014 18:30:38 GMT</httpDate>
-          <requestId>requestid</requestId>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <httpDate>Tue, 29 Apr 2014 18:30:38 GMT</httpDate>\n    <requestId>requestid</requestId>\n</XmlTimestampsResponse>\n"
     ),
   });
 
@@ -3062,11 +2820,7 @@ it("Ec2XmlTimestampsWithHttpDateOnTargetFormat:Response", async () => {
       {
         "content-type": "text/xml;charset=UTF-8",
       },
-      `<XmlTimestampsResponse xmlns="https://example.com/">
-          <httpDateOnTarget>Tue, 29 Apr 2014 18:30:38 GMT</httpDateOnTarget>
-          <requestId>requestid</requestId>
-      </XmlTimestampsResponse>
-      `
+      "<XmlTimestampsResponse xmlns=\"https://example.com/\">\n    <httpDateOnTarget>Tue, 29 Apr 2014 18:30:38 GMT</httpDateOnTarget>\n    <requestId>requestid</requestId>\n</XmlTimestampsResponse>\n"
     ),
   });
 

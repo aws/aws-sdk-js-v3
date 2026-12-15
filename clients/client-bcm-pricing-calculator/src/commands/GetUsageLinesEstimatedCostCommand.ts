@@ -23,7 +23,13 @@ export interface GetUsageLinesEstimatedCostCommandInput extends GetUsageLinesEst
 export interface GetUsageLinesEstimatedCostCommandOutput extends GetUsageLinesEstimatedCostResponse, __MetadataBearer {}
 
 /**
- * <p> Retrieves the estimated cost of a list of usage lines. Each usage line identifies a billing line by its service code, usage type, and operation, and includes the usage amount to price. The estimate is based on Amazon Web Services pricing data and the rate type you choose. It doesn't include taxes, and your actual charges depend on your usage. </p> <p> The response includes the estimated cost of each usage line that was priced. It also includes each usage line that couldn't be priced, and the reason it couldn't be priced. </p>
+ * Retrieves the estimated cost of a list of usage lines. Each usage line identifies a billing line by its service code, usage type, and
+ * operation, and includes the usage amount to price. The estimate is based on Amazon Web Services pricing data and the rate type you
+ * choose. It doesn't include taxes, and your actual charges depend on your usage.
+ *
+ * The response includes the estimated cost of each usage line that was priced. It also includes each usage line that couldn't be priced,
+ * and the reason it couldn't be priced.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -85,23 +91,29 @@ export interface GetUsageLinesEstimatedCostCommandOutput extends GetUsageLinesEs
  * @see {@link BCMPricingCalculatorClientResolvedConfig | config} for BCMPricingCalculatorClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
+ *
+ * The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required
+ * permissions and try again.
  *
  * @throws {@link DataUnavailableException} (client fault)
- *  <p> The requested data is currently unavailable. </p>
+ *
+ * The requested data is currently unavailable.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
+ *
+ * An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p> The request was denied due to request throttling. </p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
+ *
+ * The input provided fails to satisfy the constraints specified by an Amazon Web Services service.
  *
  * @throws {@link BCMPricingCalculatorServiceException}
- * <p>Base exception class for all service exceptions from BCMPricingCalculator service.</p>
  *
+ * Base exception class for all service exceptions from BCMPricingCalculator service.
  *
  * @public
  */

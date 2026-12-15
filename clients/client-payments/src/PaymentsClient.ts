@@ -258,7 +258,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -298,12 +299,27 @@ export type PaymentsClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of PaymentsClient class. This is resolved and normalized from the {@link PaymentsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PaymentsClient class. This is resolved and normalized from the
+ *  {@link PaymentsClientConfig | constructor configuration interface}.
  */
 export interface PaymentsClientResolvedConfig extends PaymentsClientResolvedConfigType {}
 
 /**
- * <p>Amazon Web Services Payments manages how money moves between you and Amazon Web Services. It holds the payment instruments you use to pay Amazon Web Services and to receive money from Amazon Web Services, such as cards and bank accounts. It collects payment for your Amazon Web Services invoices, applies your payments and credit memos to them, and returns refunds.</p> <p>A payment instrument is a channel that moves money between you and Amazon Web Services, and its payment method is the kind of instrument, such as a card or a bank account. A financial record is an invoice or credit memo. It shows how much of its amount is outstanding, processing, settled, and canceled as Amazon Web Services applies payments and credits.</p> <p>With the Amazon Web Services Payments API, you can read your financial records and account balances, and read your payment instruments and their status.</p> <p>The Amazon Web Services Payments API provides the following endpoint:</p> <p> <code>https://payments.us-east-1.api.aws</code> </p>
+ * Amazon Web Services Payments manages how money moves between you and Amazon Web Services. It holds the payment instruments you use to
+ * pay Amazon Web Services and to receive money from Amazon Web Services, such as cards and bank accounts. It collects payment for your
+ * Amazon Web Services invoices, applies your payments and credit memos to them, and returns refunds.
+ *
+ * A payment instrument is a channel that moves money between you and Amazon Web Services, and its payment method is the kind of
+ * instrument, such as a card or a bank account. A financial record is an invoice or credit memo. It shows how much of its amount is
+ * outstanding, processing, settled, and canceled as Amazon Web Services applies payments and credits.
+ *
+ * With the Amazon Web Services Payments API, you can read your financial records and account balances, and read your payment instruments
+ * and their status.
+ *
+ * The Amazon Web Services Payments API provides the following endpoint:
+ *
+ * `https://payments.us-east-1.api.aws`
+ *
  * @public
  */
 export class PaymentsClient extends __Client<
@@ -313,7 +329,8 @@ export class PaymentsClient extends __Client<
   PaymentsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PaymentsClient class. This is resolved and normalized from the {@link PaymentsClientConfig | constructor configuration interface}.
+   * The resolved configuration of PaymentsClient class. This is resolved and normalized from the
+   * {@link PaymentsClientConfig | constructor configuration interface}.
    */
   readonly config: PaymentsClientResolvedConfig;
 

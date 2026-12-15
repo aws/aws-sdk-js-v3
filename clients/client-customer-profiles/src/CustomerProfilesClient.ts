@@ -849,7 +849,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -889,30 +890,27 @@ export type CustomerProfilesClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of CustomerProfilesClient class. This is resolved and normalized from the {@link CustomerProfilesClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CustomerProfilesClient class. This is resolved and normalized from the
+ *  {@link CustomerProfilesClientConfig | constructor configuration interface}.
  */
 export interface CustomerProfilesClientResolvedConfig extends CustomerProfilesClientResolvedConfigType {}
 
 /**
- * <fullname>Connect Customer Customer Profiles</fullname>
- *          <ul>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Customer_Profiles.html">Customer Profiles actions</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Customer_Profiles.html">Customer Profiles data types</a>
- *                </p>
- *             </li>
- *          </ul>
- *          <p>Connect Customer Customer Profiles is a unified customer profile for your contact
- *          center that has pre-built connectors powered by AppFlow that make it easy to combine
- *          customer information from third party applications, such as Salesforce (CRM), ServiceNow
- *          (ITSM), and your enterprise resource planning (ERP), with contact history from your Connect Customer contact center. </p>
- *          <p>For more information about the Connect Customer Customer Profiles feature, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/customer-profiles.html">Use Customer
- *             Profiles</a> in the <i>Connect Customer Administrator's Guide</i>. </p>
+ * Connect Customer Customer Profiles
+ *
+ * - [Customer Profiles
+ *   actions](https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Customer_Profiles.html)
+ * - [Customer Profiles data
+ *   types](https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Customer_Profiles.html)
+ *
+ * Connect Customer Customer Profiles is a unified customer profile for your contact center that has pre-built connectors powered by
+ * AppFlow that make it easy to combine customer information from third party applications, such as Salesforce (CRM), ServiceNow (ITSM),
+ * and your enterprise resource planning (ERP), with contact history from your Connect Customer contact center.
+ *
+ * For more information about the Connect Customer Customer Profiles feature, see [Use Customer
+ * Profiles](https://docs.aws.amazon.com/connect/latest/adminguide/customer-profiles.html) in the *Connect Customer Administrator's
+ * Guide*.
+ *
  * @public
  */
 export class CustomerProfilesClient extends __Client<
@@ -922,7 +920,8 @@ export class CustomerProfilesClient extends __Client<
   CustomerProfilesClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CustomerProfilesClient class. This is resolved and normalized from the {@link CustomerProfilesClientConfig | constructor configuration interface}.
+   * The resolved configuration of CustomerProfilesClient class. This is resolved and normalized from the
+   * {@link CustomerProfilesClientConfig | constructor configuration interface}.
    */
   readonly config: CustomerProfilesClientResolvedConfig;
 

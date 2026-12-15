@@ -59,7 +59,8 @@ export interface AppConfigCloudExtension {
 }
 
 /**
- * Serves AWS AppConfig configurations and feature flags from a local cache through the AWS Cloud Extensions runtime. By default, send requests to http://localhost:5333/appconfig.
+ * Serves AWS AppConfig configurations and feature flags from a local cache through the AWS Cloud Extensions runtime. By default, send
+ * requests to http://localhost:5333/appconfig.
  * @public
  */
 export class AppConfigCloudExtension extends AppConfigCloudExtensionClient implements AppConfigCloudExtension {}

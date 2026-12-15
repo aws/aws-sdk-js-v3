@@ -231,7 +231,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -271,12 +272,17 @@ export type ApiGatewayManagementApiClientResolvedConfigType = __SmithyResolvedCo
 /**
  * @public
  *
- *  The resolved configuration interface of ApiGatewayManagementApiClient class. This is resolved and normalized from the {@link ApiGatewayManagementApiClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ApiGatewayManagementApiClient class. This is resolved and normalized from the
+ *  {@link ApiGatewayManagementApiClientConfig | constructor configuration interface}.
  */
 export interface ApiGatewayManagementApiClientResolvedConfig extends ApiGatewayManagementApiClientResolvedConfigType {}
 
 /**
- * <p>The Amazon API Gateway Management API allows you to directly manage runtime aspects of your deployed APIs. To use it, you must explicitly set the SDK's endpoint to point to the endpoint of your deployed API. The endpoint will be of the form https://\{api-id\}.execute-api.\{region\}.amazonaws.com/\{stage\}, or will be the endpoint corresponding to your API's custom domain and base path, if applicable.</p>
+ * The Amazon API Gateway Management API allows you to directly manage runtime aspects of your deployed APIs. To use it, you must
+ * explicitly set the SDK's endpoint to point to the endpoint of your deployed API. The endpoint will be of the form
+ * https://\{api-id\}.execute-api.\{region\}.amazonaws.com/\{stage\}, or will be the endpoint corresponding to your API's custom domain
+ * and base path, if applicable.
+ *
  * @public
  */
 export class ApiGatewayManagementApiClient extends __Client<
@@ -286,7 +292,8 @@ export class ApiGatewayManagementApiClient extends __Client<
   ApiGatewayManagementApiClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ApiGatewayManagementApiClient class. This is resolved and normalized from the {@link ApiGatewayManagementApiClientConfig | constructor configuration interface}.
+   * The resolved configuration of ApiGatewayManagementApiClient class. This is resolved and normalized from the
+   * {@link ApiGatewayManagementApiClientConfig | constructor configuration interface}.
    */
   readonly config: ApiGatewayManagementApiClientResolvedConfig;
 

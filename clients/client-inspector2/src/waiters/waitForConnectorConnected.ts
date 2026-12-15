@@ -70,7 +70,10 @@ const checkState = async (client: Inspector2Client, input: ListConnectorsCommand
   return { state: WaiterState.RETRY, reason };
 };
 /**
- * Wait until a connector reaches the CONNECTED health status, typically after CreateConnector or UpdateConnector + ConnectorEnabled. Caller MUST filter ListConnectors by the specific connector ARN so the matchers apply only to the target connector. Success when all returned items have health.connectorStatus == CONNECTED. Failure when any item is in health.connectorStatus == FAILED_TO_CONNECT or enablementStatus == FAILED_TO_ENABLE.
+ * Wait until a connector reaches the CONNECTED health status, typically after CreateConnector or UpdateConnector + ConnectorEnabled.
+ * Caller MUST filter ListConnectors by the specific connector ARN so the matchers apply only to the target connector. Success when all
+ * returned items have health.connectorStatus == CONNECTED. Failure when any item is in health.connectorStatus == FAILED_TO_CONNECT or
+ * enablementStatus == FAILED_TO_ENABLE.
  *  @deprecated Use waitUntilConnectorConnected instead. waitForConnectorConnected does not throw error in non-success cases.
  */
 export const waitForConnectorConnected = async (
@@ -81,7 +84,10 @@ export const waitForConnectorConnected = async (
   return createWaiter({ ...serviceDefaults, ...params }, input, checkState);
 };
 /**
- * Wait until a connector reaches the CONNECTED health status, typically after CreateConnector or UpdateConnector + ConnectorEnabled. Caller MUST filter ListConnectors by the specific connector ARN so the matchers apply only to the target connector. Success when all returned items have health.connectorStatus == CONNECTED. Failure when any item is in health.connectorStatus == FAILED_TO_CONNECT or enablementStatus == FAILED_TO_ENABLE.
+ * Wait until a connector reaches the CONNECTED health status, typically after CreateConnector or UpdateConnector + ConnectorEnabled.
+ * Caller MUST filter ListConnectors by the specific connector ARN so the matchers apply only to the target connector. Success when all
+ * returned items have health.connectorStatus == CONNECTED. Failure when any item is in health.connectorStatus == FAILED_TO_CONNECT or
+ * enablementStatus == FAILED_TO_ENABLE.
  *  @param params - Waiter configuration options.
  *  @param input - The input to ListConnectorsCommand for polling.
  */

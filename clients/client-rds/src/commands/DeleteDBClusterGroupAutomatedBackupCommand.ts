@@ -26,7 +26,8 @@ export interface DeleteDBClusterGroupAutomatedBackupCommandInput extends DeleteD
 export interface DeleteDBClusterGroupAutomatedBackupCommandOutput extends DeleteDBClusterGroupAutomatedBackupResult, __MetadataBearer {}
 
 /**
- * <p>Deletes the automated backups of a DB cluster group.</p>
+ * Deletes the automated backups of a DB cluster group.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,14 +75,17 @@ export interface DeleteDBClusterGroupAutomatedBackupCommandOutput extends Delete
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupAutomatedBackupNotFoundFault} (client fault)
- *  <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+ *
+ * The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is
+ * correct.
  *
  * @throws {@link InvalidDBClusterGroupAutomatedBackupStateFault} (client fault)
- *  <p>The automated backup of the DB cluster group isn't in a valid state.</p>
+ *
+ * The automated backup of the DB cluster group isn't in a valid state.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To delete the retained automated backups of a deleted DB cluster group
  * ```javascript

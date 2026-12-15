@@ -486,7 +486,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -526,22 +527,21 @@ export type CodeBuildClientResolvedConfigType = __SmithyResolvedConfiguration<__
 /**
  * @public
  *
- *  The resolved configuration interface of CodeBuildClient class. This is resolved and normalized from the {@link CodeBuildClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CodeBuildClient class. This is resolved and normalized from the
+ *  {@link CodeBuildClientConfig | constructor configuration interface}.
  */
 export interface CodeBuildClientResolvedConfig extends CodeBuildClientResolvedConfigType {}
 
 /**
- * <fullname>CodeBuild</fullname>
- *          <p>CodeBuild is a fully managed build service in the cloud. CodeBuild compiles your source code,
- *             runs unit tests, and produces artifacts that are ready to deploy. CodeBuild eliminates the
- *             need to provision, manage, and scale your own build servers. It provides prepackaged
- *             build environments for the most popular programming languages and build tools, such as
- *             Apache Maven, Gradle, and more. You can also fully customize build environments in CodeBuild
- *             to use your own build tools. CodeBuild scales automatically to meet peak build requests. You
- *             pay only for the build time you consume. For more information about CodeBuild, see the <i>
- *                <a href="https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html">CodeBuild User
- *                     Guide</a>.</i>
- *          </p>
+ * CodeBuild
+ *
+ * CodeBuild is a fully managed build service in the cloud. CodeBuild compiles your source code, runs unit tests, and produces artifacts
+ * that are ready to deploy. CodeBuild eliminates the need to provision, manage, and scale your own build servers. It provides prepackaged
+ * build environments for the most popular programming languages and build tools, such as Apache Maven, Gradle, and more. You can also
+ * fully customize build environments in CodeBuild to use your own build tools. CodeBuild scales automatically to meet peak build
+ * requests. You pay only for the build time you consume. For more information about CodeBuild, see the *[CodeBuild User
+ * Guide](https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html).*
+ *
  * @public
  */
 export class CodeBuildClient extends __Client<
@@ -551,7 +551,8 @@ export class CodeBuildClient extends __Client<
   CodeBuildClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CodeBuildClient class. This is resolved and normalized from the {@link CodeBuildClientConfig | constructor configuration interface}.
+   * The resolved configuration of CodeBuildClient class. This is resolved and normalized from the
+   * {@link CodeBuildClientConfig | constructor configuration interface}.
    */
   readonly config: CodeBuildClientResolvedConfig;
 

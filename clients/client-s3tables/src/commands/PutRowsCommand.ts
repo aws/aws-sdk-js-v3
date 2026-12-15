@@ -30,7 +30,33 @@ export interface PutRowsCommandInput extends PutRowsCommandInputType {}
 export interface PutRowsCommandOutput extends PutRowsResponse, __MetadataBearer {}
 
 /**
- * <p>The <code>PutRows</code> operation writes rows to a channel of a table in Amazon S3 Tables, so that you can stream data into the table.</p> <p>The following limits apply to each request:</p> <ul> <li> <p>The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails with a <code>BadRequestException</code> error.</p> </li> <li> <p>The maximum number of rows in a payload is 100,000. If the payload contains more rows, the request fails with a <code>BadRequestException</code> error.</p> </li> <li> <p>Only the <code>default</code> channel is supported. If you specify any other <code>channelId</code>, the request fails with a <code>BadRequestException</code> error.</p> </li> </ul> <p>You can gzip-compress the request body and set <code>Content-Encoding: gzip</code>. The 50 MiB limit applies to the request body and, if the body is compressed, also to the decompressed body. The data decoded from the payload is also limited to 50 MiB.</p> <p>To send Avro, set <code>payloadFormat</code> to <code>AVRO</code>. The payload of each request must be a single Apache Avro Object Container File (OCF) with at least one row. To write more files, send a separate request for each one. Each field of the writer schema must match a column of the table. The row limit counts the rows in the file.</p> <dl> <dt>Permissions</dt> <dd> <p>To use this operation, you must have all of the following permissions on the table. Amazon S3 Tables doesn't have a separate <code>s3tables:PutRows</code> permission.</p> <ul> <li> <p> <code>s3tables:GetTableData</code> </p> </li> <li> <p> <code>s3tables:PutTableData</code> </p> </li> <li> <p> <code>s3tables:GetTableMetadataLocation</code> </p> </li> <li> <p> <code>s3tables:UpdateTableMetadataLocation</code> </p> </li> </ul> </dd> </dl>
+ * The `PutRows` operation writes rows to a channel of a table in Amazon S3 Tables, so that you can stream data into the table.
+ *
+ * The following limits apply to each request:
+ *
+ * - The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails with a `BadRequestException`
+ *   error.
+ * - The maximum number of rows in a payload is 100,000. If the payload contains more rows, the request fails with a `BadRequestException`
+ *   error.
+ * - Only the `default` channel is supported. If you specify any other `channelId`, the request fails with a `BadRequestException` error.
+ *
+ * You can gzip-compress the request body and set `Content-Encoding: gzip`. The 50 MiB limit applies to the request body and, if the body
+ * is compressed, also to the decompressed body. The data decoded from the payload is also limited to 50 MiB.
+ *
+ * To send Avro, set `payloadFormat` to `AVRO`. The payload of each request must be a single Apache Avro Object Container File (OCF) with
+ * at least one row. To write more files, send a separate request for each one. Each field of the writer schema must match a column of the
+ * table. The row limit counts the rows in the file.
+ *
+ * - **Permissions**
+ *
+ *   To use this operation, you must have all of the following permissions on the table. Amazon S3 Tables doesn't have a separate
+ *   `s3tables:PutRows` permission.
+ *
+ *   - `s3tables:GetTableData`
+ *   - `s3tables:PutTableData`
+ *   - `s3tables:GetTableMetadataLocation`
+ *   - `s3tables:UpdateTableMetadataLocation`
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,26 +87,32 @@ export interface PutRowsCommandOutput extends PutRowsResponse, __MetadataBearer 
  * @see {@link S3TablesClientResolvedConfig | config} for S3TablesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The action cannot be performed because you do not have the required permission.</p>
+ *
+ * The action cannot be performed because you do not have the required permission.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The request is invalid or malformed.</p>
+ *
+ * The request is invalid or malformed.
  *
  * @throws {@link InternalServerErrorException} (server fault)
- *  <p>The request failed due to an internal server error.</p>
+ *
+ * The request failed due to an internal server error.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>The request was rejected because the specified resource could not be found.</p>
+ *
+ * The request was rejected because the specified resource could not be found.
  *
  * @throws {@link ServiceUnavailableException} (server fault)
- *  <p>The request failed because the service is temporarily unavailable. Retry your request.</p>
+ *
+ * The request failed because the service is temporarily unavailable. Retry your request.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>The limit on the number of requests per second was exceeded.</p>
+ *
+ * The limit on the number of requests per second was exceeded.
  *
  * @throws {@link S3TablesServiceException}
- * <p>Base exception class for all service exceptions from S3Tables service.</p>
  *
+ * Base exception class for all service exceptions from S3Tables service.
  *
  * @public
  */

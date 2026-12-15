@@ -321,7 +321,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -361,12 +362,12 @@ export type KafkaConnectClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of KafkaConnectClient class. This is resolved and normalized from the {@link KafkaConnectClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KafkaConnectClient class. This is resolved and normalized from the
+ *  {@link KafkaConnectClientConfig | constructor configuration interface}.
  */
 export interface KafkaConnectClientResolvedConfig extends KafkaConnectClientResolvedConfigType {}
 
 /**
- * <p/>
  * @public
  */
 export class KafkaConnectClient extends __Client<
@@ -376,7 +377,8 @@ export class KafkaConnectClient extends __Client<
   KafkaConnectClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KafkaConnectClient class. This is resolved and normalized from the {@link KafkaConnectClientConfig | constructor configuration interface}.
+   * The resolved configuration of KafkaConnectClient class. This is resolved and normalized from the
+   * {@link KafkaConnectClientConfig | constructor configuration interface}.
    */
   readonly config: KafkaConnectClientResolvedConfig;
 

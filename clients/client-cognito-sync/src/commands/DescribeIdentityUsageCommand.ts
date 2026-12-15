@@ -23,20 +23,23 @@ export interface DescribeIdentityUsageCommandInput extends DescribeIdentityUsage
 export interface DescribeIdentityUsageCommandOutput extends DescribeIdentityUsageResponse, __MetadataBearer {}
 
 /**
- * <p>Gets usage information for an identity, including number of datasets and data usage.</p>
- *       <p>This API can be called with temporary user credentials provided by Cognito Identity or with developer credentials.</p>
- *       <examples>
- *          <example>
- *             <name>DescribeIdentityUsage</name>
- *             <description>The following examples have been edited for readability.</description>
- *             <request>
+ * Gets usage information for an identity, including number of datasets and data usage.
+ *
+ * This API can be called with temporary user credentials provided by Cognito Identity or with developer credentials.
+ *
+ *       &lt;examples&gt;
+ *          &lt;example&gt;
+ *             &lt;name&gt;DescribeIdentityUsage&lt;/name&gt;
+ *             &lt;description&gt;The following examples have been edited for readability.&lt;/description&gt;
+ *             &lt;request&gt;
  * POST / HTTP/1.1
  * CONTENT-TYPE: application/json
  * X-AMZN-REQUESTID: 33f9b4e4-a177-4aad-a3bb-6edb7980b283
  * X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.DescribeIdentityUsage
  * HOST: cognito-sync.us-east-1.amazonaws.com:443
  * X-AMZ-DATE: 20141111T215129Z
- * AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;host;x-amz-date;x-amz-target;x-amzn-requestid, Signature=<signature>
+ * AUTHORIZATION: AWS4-HMAC-SHA256 Credential=&lt;credential&gt;,
+ * SignedHeaders=content-type;host;x-amz-date;x-amz-target;x-amzn-requestid, Signature=&lt;signature&gt;
  *
  * \{
  *     "Operation": "com.amazonaws.cognito.sync.model#DescribeIdentityUsage",
@@ -47,8 +50,8 @@ export interface DescribeIdentityUsageCommandOutput extends DescribeIdentityUsag
  *         "IdentityId": "IDENTITY_ID"
  *     \}
  * \}
- *                </request>
- *             <response>
+ *                &lt;/request&gt;
+ *             &lt;response&gt;
  *                1.1 200 OK
  * x-amzn-requestid: 33f9b4e4-a177-4aad-a3bb-6edb7980b283
  * content-type: application/json
@@ -70,9 +73,9 @@ export interface DescribeIdentityUsageCommandOutput extends DescribeIdentityUsag
  *     \},
  *     "Version": "1.0"
  * \}
- *                </response>
- *          </example>
- *       </examples>
+ *                &lt;/response&gt;
+ *          &lt;/example&gt;
+ *       &lt;/examples&gt;
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -126,8 +129,8 @@ export interface DescribeIdentityUsageCommandOutput extends DescribeIdentityUsag
  *       throttled.
  *
  * @throws {@link CognitoSyncServiceException}
- * <p>Base exception class for all service exceptions from CognitoSync service.</p>
  *
+ * Base exception class for all service exceptions from CognitoSync service.
  *
  * @public
  */

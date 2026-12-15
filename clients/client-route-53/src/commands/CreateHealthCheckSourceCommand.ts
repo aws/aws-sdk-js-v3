@@ -23,10 +23,21 @@ export interface CreateHealthCheckSourceCommandInput extends CreateHealthCheckSo
 export interface CreateHealthCheckSourceCommandOutput extends CreateHealthCheckSourceResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a health check source, which defines the virtual private cloud (VPC), subnets, and security groups from which Route 53 sends private endpoint health check requests. To use this operation, you must have the <code>route53:CreateHealthCheckSource</code> permission. You must also have permission to create a service-linked role.</p>
- *          <p>Specify a VPC, one subnet in each Availability Zone that Route 53 uses for private endpoint health checks in the Amazon Web Services Region, and one or more security groups for each subnet. The security groups must allow outbound traffic to the endpoints that you want to check.</p>
- *          <p>Route 53 creates a health check source asynchronously, and the initial <code>HealthCheckSourceStatus</code> is <code>CREATE_PENDING</code>. Call <code>GetHealthCheckSource</code> until the status is <code>CREATE_COMPLETED</code> before you create health checks that use the source. You can't change the configuration of a health check source after you create it.</p>
- *          <p>If AWS Identity and Access Management (IAM) is still deleting the Route 53 service-linked role for your account, the request fails with <code>InvalidInput</code>. Retry after the deletion completes.</p>
+ * Creates a health check source, which defines the virtual private cloud (VPC), subnets, and security groups from which Route 53 sends
+ * private endpoint health check requests. To use this operation, you must have the `route53:CreateHealthCheckSource` permission. You must
+ * also have permission to create a service-linked role.
+ *
+ * Specify a VPC, one subnet in each Availability Zone that Route 53 uses for private endpoint health checks in the Amazon Web Services
+ * Region, and one or more security groups for each subnet. The security groups must allow outbound traffic to the endpoints that you want
+ * to check.
+ *
+ * Route 53 creates a health check source asynchronously, and the initial `HealthCheckSourceStatus` is `CREATE_PENDING`. Call
+ * `GetHealthCheckSource` until the status is `CREATE_COMPLETED` before you create health checks that use the source. You can't change the
+ * configuration of a health check source after you create it.
+ *
+ * If AWS Identity and Access Management (IAM) is still deleting the Route 53 service-linked role for your account, the request fails with
+ * `InvalidInput`. Retry after the deletion completes.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,23 +84,36 @@ export interface CreateHealthCheckSourceCommandOutput extends CreateHealthCheckS
  * @see {@link Route53ClientResolvedConfig | config} for Route53Client's `config` shape.
  *
  * @throws {@link HealthCheckSourceAlreadyExists} (client fault)
- *  <p>The health check source that you're attempting to create already exists. Route 53 returns this error when you submit a request that has the same value for <code>CallerReference</code> as an existing health check source and one or more values that differ from the existing health check source. To create another health check source, specify a new value for <code>CallerReference</code>. To find the existing health check source, call <code>ListHealthCheckSources</code>.</p>
+ *
+ * The health check source that you're attempting to create already exists. Route 53 returns this error when you submit a request that has
+ * the same value for `CallerReference` as an existing health check source and one or more values that differ from the existing health
+ * check source. To create another health check source, specify a new value for `CallerReference`. To find the existing health check
+ * source, call `ListHealthCheckSources`.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The input is not valid.</p>
+ *
+ * The input is not valid.
  *
  * @throws {@link InvalidVPCId} (client fault)
- *  <p>The VPC ID that you specified either isn't a valid ID or the current account is not
- * 			authorized to access this VPC.</p>
+ *
+ * The VPC ID that you specified either isn't a valid ID or the current account is not authorized to access this VPC.
  *
  * @throws {@link TooManyHealthCheckSources} (client fault)
- *  <p>You can't create this health check source because the current account has reached its maximum number of health check sources. The maximum includes every health check source that hasn't reached <code>DELETE_COMPLETED</code> status, including a health check source with a status of <code>CREATE_FAILED</code>.</p>
- *          <p>For information about default limits, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html">Limits</a> in the <i>Amazon Route 53 Developer Guide</i>.</p>
- *          <p>For information about how to get the current limit for an account, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetAccountLimit.html">GetAccountLimit</a>. To request a higher limit, <a href="http://aws.amazon.com/route53-request">create a case</a> with the Amazon Web Services Support Center.</p>
+ *
+ * You can't create this health check source because the current account has reached its maximum number of health check sources. The
+ * maximum includes every health check source that hasn't reached `DELETE_COMPLETED` status, including a health check source with a status
+ * of `CREATE_FAILED`.
+ *
+ * For information about default limits, see [Limits](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html) in
+ * the *Amazon Route 53 Developer Guide*.
+ *
+ * For information about how to get the current limit for an account, see
+ * [GetAccountLimit](https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetAccountLimit.html). To request a higher limit, [create
+ * a case](http://aws.amazon.com/route53-request) with the Amazon Web Services Support Center.
  *
  * @throws {@link Route53ServiceException}
- * <p>Base exception class for all service exceptions from Route53 service.</p>
  *
+ * Base exception class for all service exceptions from Route53 service.
  *
  * @public
  */

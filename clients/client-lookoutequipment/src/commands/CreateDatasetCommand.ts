@@ -23,10 +23,9 @@ export interface CreateDatasetCommandInput extends CreateDatasetRequest {}
 export interface CreateDatasetCommandOutput extends CreateDatasetResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a container for a collection of data being ingested for analysis. The dataset
- *          contains the metadata describing where the data is and what the data actually looks like.
- *          For example, it contains the location of the data source, the data schema, and other
- *          information. A dataset also contains any tags associated with the ingested data. </p>
+ * Creates a container for a collection of data being ingested for analysis. The dataset contains the metadata describing where the data
+ * is and what the data actually looks like. For example, it contains the location of the data source, the data schema, and other
+ * information. A dataset also contains any tags associated with the ingested data.
  *
  * @deprecated (since 2026-10-07) End of support notice: On October 7, 2026, AWS ended support for Amazon Lookout for Equipment. For more information, see https://aws.amazon.com/products/lifecycle/
  * @example
@@ -68,30 +67,33 @@ export interface CreateDatasetCommandOutput extends CreateDatasetResponse, __Met
  * @see {@link LookoutEquipmentClientResolvedConfig | config} for LookoutEquipmentClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request could not be completed because you do not have access to the resource.
- *       </p>
+ *
+ * The request could not be completed because you do not have access to the resource.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p> The request could not be completed due to a conflict with the current state of the
- *          target resource. </p>
+ *
+ * The request could not be completed due to a conflict with the current state of the target resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p> Processing of the request has failed because of an unknown error, exception or failure.
- *       </p>
+ *
+ * Processing of the request has failed because of an unknown error, exception or failure.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p> Resource limitations have been exceeded. </p>
+ *
+ * Resource limitations have been exceeded.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p> The input fails to satisfy constraints specified by Amazon Lookout for Equipment or a related Amazon Web Services
- *          service that's being utilized. </p>
+ *
+ * The input fails to satisfy constraints specified by Amazon Lookout for Equipment or a related Amazon Web Services service that's being
+ * utilized.
  *
  * @throws {@link LookoutEquipmentServiceException}
- * <p>Base exception class for all service exceptions from LookoutEquipment service.</p>
  *
+ * Base exception class for all service exceptions from LookoutEquipment service.
  *
  * @public
  */

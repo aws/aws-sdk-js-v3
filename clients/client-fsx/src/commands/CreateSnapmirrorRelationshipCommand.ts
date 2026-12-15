@@ -23,12 +23,12 @@ export interface CreateSnapmirrorRelationshipCommandInput extends CreateSnapmirr
 export interface CreateSnapmirrorRelationshipCommandOutput extends CreateSnapmirrorRelationshipResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a SnapMirror relationship that replicates data from a source volume to a
- *             destination volume on an Amazon FSx for NetApp ONTAP file system.</p>
- *          <p>The <code>CreateSnapmirrorRelationship</code> operation returns while the SnapMirror
- *             relationship's lifecycle state is still <code>CREATING</code>. You can check the SnapMirror
- *             relationship creation status by calling the DescribeSnapmirrorRelationships
- *             operation.</p>
+ * Creates a SnapMirror relationship that replicates data from a source volume to a destination volume on an Amazon FSx for NetApp ONTAP
+ * file system.
+ *
+ * The `CreateSnapmirrorRelationship` operation returns while the SnapMirror relationship's lifecycle state is still `CREATING`. You can
+ * check the SnapMirror relationship creation status by calling the DescribeSnapmirrorRelationships operation.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -117,29 +117,34 @@ export interface CreateSnapmirrorRelationshipCommandOutput extends CreateSnapmir
  * @see {@link FSxClientResolvedConfig | config} for FSxClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>A generic error indicating a failure with a client request.</p>
+ *
+ * A generic error indicating a failure with a client request.
  *
  * @throws {@link IncompatibleParameterError} (client fault)
- *  <p>The error returned when a second request is received with the same client request
- *             token but different parameters settings. A client request token should always uniquely
- *             identify a single request.</p>
+ *
+ * The error returned when a second request is received with the same client request token but different parameters settings. A client
+ * request token should always uniquely identify a single request.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>A generic error indicating a server-side failure.</p>
+ *
+ * A generic error indicating a server-side failure.
  *
  * @throws {@link ServiceLimitExceeded} (client fault)
- *  <p>An error indicating that a particular service limit was exceeded. You can increase
- *             some service limits by contacting Amazon Web Services Support.</p>
+ *
+ * An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web
+ * Services Support.
  *
  * @throws {@link UnsupportedOperation} (client fault)
- *  <p>The requested operation is not supported for this resource or API.</p>
+ *
+ * The requested operation is not supported for this resource or API.
  *
  * @throws {@link VolumeNotFound} (client fault)
- *  <p>No Amazon FSx volumes were found based upon the supplied parameters.</p>
+ *
+ * No Amazon FSx volumes were found based upon the supplied parameters.
  *
  * @throws {@link FSxServiceException}
- * <p>Base exception class for all service exceptions from FSx service.</p>
  *
+ * Base exception class for all service exceptions from FSx service.
  *
  * @public
  */

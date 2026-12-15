@@ -23,8 +23,11 @@ export interface CreateVirtualEdgeNetworkGatewayCommandInput extends CreateVirtu
 export interface CreateVirtualEdgeNetworkGatewayCommandOutput extends CreateVirtualEdgeNetworkGatewayResult, __MetadataBearer {}
 
 /**
- * <p>Creates a virtual edge network gateway in a secondary network.</p>
- *          <p>The secondary network must have the network type <code>virtual-edge</code>. The virtual edge network gateway is in the same Availability Zone as the secondary network.</p>
+ * Creates a virtual edge network gateway in a secondary network.
+ *
+ * The secondary network must have the network type `virtual-edge`. The virtual edge network gateway is in the same Availability Zone as
+ * the secondary network.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -80,8 +83,8 @@ export interface CreateVirtualEdgeNetworkGatewayCommandOutput extends CreateVirt
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To create a virtual edge network gateway
  * ```javascript

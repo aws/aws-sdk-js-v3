@@ -23,8 +23,9 @@ export interface GetPolicyAssignmentCommandInput extends GetPolicyAssignmentRequ
 export interface GetPolicyAssignmentCommandOutput extends GetPolicyAssignmentResponse, __MetadataBearer {}
 
 /**
- * <p>Describes the policy of the specified type that an Amazon Quick Sight principal has. If the principal has no
- *          policy of that type, the response contains no policy details.</p>
+ * Describes the policy of the specified type that an Amazon Quick Sight principal has. If the principal has no policy of that type, the
+ * response contains no policy details.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -56,26 +57,30 @@ export interface GetPolicyAssignmentCommandOutput extends GetPolicyAssignmentRes
  * @see {@link QuickSightClientResolvedConfig | config} for QuickSightClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have access to this item. The provided credentials couldn't be
- * 			validated. You might not be authorized to carry out the request. Make sure that your
- * 			account is authorized to use the Amazon Quick Sight service, that your policies have the
- * 			correct permissions, and that you are using the correct credentials.</p>
+ *
+ * You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the
+ * request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct
+ * permissions, and that you are using the correct credentials.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>An internal failure occurred.</p>
+ *
+ * An internal failure occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>One or more resources can't be found.</p>
+ *
+ * One or more resources can't be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Access is throttled.</p>
+ *
+ * Access is throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link QuickSightServiceException}
- * <p>Base exception class for all service exceptions from QuickSight service.</p>
  *
+ * Base exception class for all service exceptions from QuickSight service.
  *
  * @public
  */

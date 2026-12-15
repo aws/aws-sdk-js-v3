@@ -23,12 +23,14 @@ export interface DeleteRetentionPolicyCommandInput extends DeleteRetentionPolicy
 export interface DeleteRetentionPolicyCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Deletes the specified retention policy.</p>
- *          <p>Log events do not expire if they belong to log groups without a retention
- *       policy.</p>
- *          <p>If an account-level retention policy applies to this log group, the log group uses
- *       the retention period from that policy. For more information about account-level retention
- *       policies, see <a href="https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutAccountPolicy.html">PutAccountPolicy</a>.</p>
+ * Deletes the specified retention policy.
+ *
+ * Log events do not expire if they belong to log groups without a retention policy.
+ *
+ * If an account-level retention policy applies to this log group, the log group uses the retention period from that policy. For more
+ * information about account-level retention policies, see
+ * [PutAccountPolicy](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutAccountPolicy.html).
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -53,20 +55,24 @@ export interface DeleteRetentionPolicyCommandOutput extends __MetadataBearer {}
  * @see {@link CloudWatchLogsClientResolvedConfig | config} for CloudWatchLogsClient's `config` shape.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>A parameter is specified incorrectly.</p>
+ *
+ * A parameter is specified incorrectly.
  *
  * @throws {@link OperationAbortedException} (client fault)
- *  <p>Multiple concurrent requests to update the same resource were in conflict.</p>
+ *
+ * Multiple concurrent requests to update the same resource were in conflict.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource does not exist.</p>
+ *
+ * The specified resource does not exist.
  *
  * @throws {@link ServiceUnavailableException} (server fault)
- *  <p>The service cannot complete the request.</p>
+ *
+ * The service cannot complete the request.
  *
  * @throws {@link CloudWatchLogsServiceException}
- * <p>Base exception class for all service exceptions from CloudWatchLogs service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatchLogs service.
  *
  * @public
  */

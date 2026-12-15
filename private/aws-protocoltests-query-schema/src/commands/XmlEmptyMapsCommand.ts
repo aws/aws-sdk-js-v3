@@ -53,9 +53,8 @@ export interface XmlEmptyMapsCommandOutput extends XmlMapsOutput, __MetadataBear
  * @see {@link QueryProtocolClientResolvedConfig | config} for QueryProtocolClient's `config` shape.
  *
  * @throws {@link QueryProtocolServiceException}
- * <p>Base exception class for all service exceptions from QueryProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from QueryProtocol service.
  */
 export class XmlEmptyMapsCommand extends command<XmlEmptyMapsCommandInput, XmlEmptyMapsCommandOutput>(
   _ep0,

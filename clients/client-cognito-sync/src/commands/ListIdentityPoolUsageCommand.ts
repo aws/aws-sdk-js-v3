@@ -23,22 +23,24 @@ export interface ListIdentityPoolUsageCommandInput extends ListIdentityPoolUsage
 export interface ListIdentityPoolUsageCommandOutput extends ListIdentityPoolUsageResponse, __MetadataBearer {}
 
 /**
- * <p>Gets a list of identity pools registered with Cognito.</p>
- *       <p>ListIdentityPoolUsage can only be called with developer credentials. You
- *          cannot make this API call with the temporary user credentials provided by Cognito
- *          Identity.</p>
- *       <examples>
- *          <example>
- *             <name>ListIdentityPoolUsage</name>
- *             <description>The following examples have been edited for readability.</description>
- *             <request>
+ * Gets a list of identity pools registered with Cognito.
+ *
+ * ListIdentityPoolUsage can only be called with developer credentials. You cannot make this API call with the temporary user credentials
+ * provided by Cognito Identity.
+ *
+ *       &lt;examples&gt;
+ *          &lt;example&gt;
+ *             &lt;name&gt;ListIdentityPoolUsage&lt;/name&gt;
+ *             &lt;description&gt;The following examples have been edited for readability.&lt;/description&gt;
+ *             &lt;request&gt;
  * POST / HTTP/1.1
  * CONTENT-TYPE: application/json
  * X-AMZN-REQUESTID: 9be7c425-ef05-48c0-aef3-9f0ff2fe17d3
  * X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.ListIdentityPoolUsage
  * HOST: cognito-sync.us-east-1.amazonaws.com:443
  * X-AMZ-DATE: 20141111T211414Z
- * AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;host;x-amz-date;x-amz-target;x-amzn-requestid, Signature=<signature>
+ * AUTHORIZATION: AWS4-HMAC-SHA256 Credential=&lt;credential&gt;,
+ * SignedHeaders=content-type;host;x-amz-date;x-amz-target;x-amzn-requestid, Signature=&lt;signature&gt;
  *
  * \{
  *     "Operation": "com.amazonaws.cognito.sync.model#ListIdentityPoolUsage",
@@ -48,8 +50,8 @@ export interface ListIdentityPoolUsageCommandOutput extends ListIdentityPoolUsag
  *         "MaxResults": "2"
  *     \}
  * \}
- *                </request>
- *             <response>
+ *                &lt;/request&gt;
+ *             &lt;response&gt;
  * 1.1 200 OK
  * x-amzn-requestid: 9be7c425-ef05-48c0-aef3-9f0ff2fe17d3
  * content-type: application/json
@@ -79,9 +81,9 @@ export interface ListIdentityPoolUsageCommandOutput extends ListIdentityPoolUsag
  *     \},
  *     "Version": "1.0"
  * \}
- *                </response>
- *          </example>
- *       </examples>
+ *                &lt;/response&gt;
+ *          &lt;/example&gt;
+ *       &lt;/examples&gt;
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -135,8 +137,8 @@ export interface ListIdentityPoolUsageCommandOutput extends ListIdentityPoolUsag
  *       throttled.
  *
  * @throws {@link CognitoSyncServiceException}
- * <p>Base exception class for all service exceptions from CognitoSync service.</p>
  *
+ * Base exception class for all service exceptions from CognitoSync service.
  *
  * @public
  */

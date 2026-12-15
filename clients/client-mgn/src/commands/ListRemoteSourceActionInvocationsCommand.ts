@@ -26,7 +26,8 @@ export interface ListRemoteSourceActionInvocationsCommandInput extends ListRemot
 export interface ListRemoteSourceActionInvocationsCommandOutput extends ListRemoteSourceActionInvocationsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the invocations of a source action job, one for each source server and source action, with optional filtering.</p>
+ * Lists the invocations of a source action job, one for each source server and source action, with optional filtering.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -77,17 +78,20 @@ export interface ListRemoteSourceActionInvocationsCommandOutput extends ListRemo
  * @see {@link MgnClientResolvedConfig | config} for MgnClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>Resource not found exception.</p>
+ *
+ * Resource not found exception.
  *
  * @throws {@link UninitializedAccountException} (client fault)
- *  <p>Uninitialized account exception.</p>
+ *
+ * Uninitialized account exception.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Validate exception.</p>
+ *
+ * Validate exception.
  *
  * @throws {@link MgnServiceException}
- * <p>Base exception class for all service exceptions from Mgn service.</p>
  *
+ * Base exception class for all service exceptions from Mgn service.
  *
  * @public
  */

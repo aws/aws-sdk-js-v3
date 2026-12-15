@@ -194,7 +194,7 @@ export type FunctionType = (typeof FunctionType)[keyof typeof FunctionType];
  */
 export const HlsTagName = {
   /**
-   * <p>The <code>EXT-X-DATERANGE</code> tag in an HLS media playlist.</p>
+   * The `EXT-X-DATERANGE` tag in an HLS media playlist.
    */
   EXT_X_DATERANGE: "EXT-X-DATERANGE",
 } as const;

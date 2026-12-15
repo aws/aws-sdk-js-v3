@@ -315,7 +315,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -355,12 +356,22 @@ export type TaxSettingsClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of TaxSettingsClient class. This is resolved and normalized from the {@link TaxSettingsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of TaxSettingsClient class. This is resolved and normalized from the
+ *  {@link TaxSettingsClientConfig | constructor configuration interface}.
  */
 export interface TaxSettingsClientResolvedConfig extends TaxSettingsClientResolvedConfigType {}
 
 /**
- * <p>You can use the tax setting API to programmatically set, modify, and delete the tax registration number (TRN), associated business legal name, and address (Collectively referred to as "TRN information"). You can also programmatically view TRN information and tax addresses ("Tax profiles"). </p> <p>You can use this API to automate your TRN information settings instead of manually using the console.</p> <p>Service Endpoint</p> <ul> <li> <p>https://tax.us-east-1.amazonaws.com</p> </li> </ul>
+ * You can use the tax setting API to programmatically set, modify, and delete the tax registration number (TRN), associated business
+ * legal name, and address (Collectively referred to as "TRN information"). You can also programmatically view TRN information and tax
+ * addresses ("Tax profiles").
+ *
+ * You can use this API to automate your TRN information settings instead of manually using the console.
+ *
+ * Service Endpoint
+ *
+ * - https://tax.us-east-1.amazonaws.com
+ *
  * @public
  */
 export class TaxSettingsClient extends __Client<
@@ -370,7 +381,8 @@ export class TaxSettingsClient extends __Client<
   TaxSettingsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of TaxSettingsClient class. This is resolved and normalized from the {@link TaxSettingsClientConfig | constructor configuration interface}.
+   * The resolved configuration of TaxSettingsClient class. This is resolved and normalized from the
+   * {@link TaxSettingsClientConfig | constructor configuration interface}.
    */
   readonly config: TaxSettingsClientResolvedConfig;
 

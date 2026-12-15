@@ -23,19 +23,18 @@ export interface RedrivePipelineExecutionCommandInput extends RedrivePipelineExe
 export interface RedrivePipelineExecutionCommandOutput extends RedrivePipelineExecutionResponse, __MetadataBearer {}
 
 /**
- * <p>Re-runs the failed compute nodes of a pipeline execution in place, on the same pipeline
- * execution. Compute nodes that succeeded are not re-run, and compute nodes that were blocked
- * by a failure run after their parents succeed. The execution keeps its inputs.</p>
- * <p>When computeNodeNames is omitted, every compute node that is FAILED at the time of the call
- * is re-run. When computeNodeNames is provided, only the named compute nodes are re-run. In both
- * cases the pipeline execution can be FAILED or RUNNING.</p>
- * <p>A FAILED pipeline execution can be re-driven only while its retained artifacts have not expired or
- * been deleted. Calling it on an execution in any state other than FAILED or RUNNING returns a
- * conflict error. Calling it on a FAILED execution whose retained artifacts have expired,
- * are being deleted or have been deleted returns a conflict error. Calling it when no compute node is
- * FAILED, or when a named compute node is not FAILED (for example, because it is already being re-run),
- * returns a conflict error. This operation is asynchronous; use DescribePipelineExecution to see the
- * execution status.</p>
+ * Re-runs the failed compute nodes of a pipeline execution in place, on the same pipeline execution. Compute nodes that succeeded are not
+ * re-run, and compute nodes that were blocked by a failure run after their parents succeed. The execution keeps its inputs.
+ *
+ * When computeNodeNames is omitted, every compute node that is FAILED at the time of the call is re-run. When computeNodeNames is
+ * provided, only the named compute nodes are re-run. In both cases the pipeline execution can be FAILED or RUNNING.
+ *
+ * A FAILED pipeline execution can be re-driven only while its retained artifacts have not expired or been deleted. Calling it on an
+ * execution in any state other than FAILED or RUNNING returns a conflict error. Calling it on a FAILED execution whose retained artifacts
+ * have expired, are being deleted or have been deleted returns a conflict error. Calling it when no compute node is FAILED, or when a
+ * named compute node is not FAILED (for example, because it is already being re-run), returns a conflict error. This operation is
+ * asynchronous; use DescribePipelineExecution to see the execution status.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -71,37 +70,46 @@ export interface RedrivePipelineExecutionCommandOutput extends RedrivePipelineEx
  * @see {@link IoTSiteWiseClientResolvedConfig | config} for IoTSiteWiseClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access is denied.</p>
+ *
+ * Access is denied.
  *
  * @throws {@link ConflictingOperationException} (client fault)
- *  <p>Your request has conflicting operations. This can occur if you're trying to perform more
- *       than one operation on the same resource at the same time.</p>
+ *
+ * Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the
+ * same time.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>IoT SiteWise can't process your request right now. Try again later.</p>
+ *
+ * IoT SiteWise can't process your request right now. Try again later.
  *
  * @throws {@link InvalidRequestException} (client fault)
- *  <p>The request isn't valid. This can occur if your request contains malformed JSON or
- *       unsupported characters. Check your request and try again.</p>
+ *
+ * The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters. Check your request and try
+ * again.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>You've reached the quota for a resource. For example, this can occur if you're trying to
- *       associate more than the allowed number of child assets or attempting to create more than the
- *       allowed number of properties for an asset model.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+ *
+ * You've reached the quota for a resource. For example, this can occur if you're trying to associate more than the allowed number of
+ * child assets or attempting to create more than the allowed number of properties for an asset model.
+ *
+ * For more information, see [Quotas](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html) in the *IoT SiteWise User
+ * Guide*.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource can't be found.</p>
+ *
+ * The requested resource can't be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Your request exceeded a rate limit. For example, you might have exceeded the number of
- *       IoT SiteWise assets that can be created per second, the allowed number of messages per second, and so
- *       on.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html">Quotas</a> in the <i>IoT SiteWise User Guide</i>.</p>
+ *
+ * Your request exceeded a rate limit. For example, you might have exceeded the number of IoT SiteWise assets that can be created per
+ * second, the allowed number of messages per second, and so on.
+ *
+ * For more information, see [Quotas](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/quotas.html) in the *IoT SiteWise User
+ * Guide*.
  *
  * @throws {@link IoTSiteWiseServiceException}
- * <p>Base exception class for all service exceptions from IoTSiteWise service.</p>
  *
+ * Base exception class for all service exceptions from IoTSiteWise service.
  *
  * @example Re-drive the failed compute nodes of a pipeline execution
  * ```javascript

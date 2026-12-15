@@ -436,7 +436,11 @@ export interface MarketplaceDiscovery {
 }
 
 /**
- * <p>With the AWS Marketplace Discovery API (Discovery API), you have programmatic access to the AWS Marketplace catalog. You can search and browse listings, retrieve product details and fulfillment options, and access public and private offer pricing and terms. For more information, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-apis.html">Using the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+ * With the AWS Marketplace Discovery API (Discovery API), you have programmatic access to the AWS Marketplace catalog. You can search and
+ * browse listings, retrieve product details and fulfillment options, and access public and private offer pricing and terms. For more
+ * information, see [Using the AWS Marketplace Discovery
+ * API](https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-apis.html) in the *AWS Marketplace Developer Guide*.
+ *
  * @public
  */
 export class MarketplaceDiscovery extends MarketplaceDiscoveryClient implements MarketplaceDiscovery {}

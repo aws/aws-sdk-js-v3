@@ -240,7 +240,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -280,12 +281,12 @@ export type PersonalizeRuntimeClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of PersonalizeRuntimeClient class. This is resolved and normalized from the {@link PersonalizeRuntimeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PersonalizeRuntimeClient class. This is resolved and normalized from the
+ *  {@link PersonalizeRuntimeClientConfig | constructor configuration interface}.
  */
 export interface PersonalizeRuntimeClientResolvedConfig extends PersonalizeRuntimeClientResolvedConfigType {}
 
 /**
- * <p></p>
  * @public
  */
 export class PersonalizeRuntimeClient extends __Client<
@@ -295,7 +296,8 @@ export class PersonalizeRuntimeClient extends __Client<
   PersonalizeRuntimeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PersonalizeRuntimeClient class. This is resolved and normalized from the {@link PersonalizeRuntimeClientConfig | constructor configuration interface}.
+   * The resolved configuration of PersonalizeRuntimeClient class. This is resolved and normalized from the
+   * {@link PersonalizeRuntimeClientConfig | constructor configuration interface}.
    */
   readonly config: PersonalizeRuntimeClientResolvedConfig;
 

@@ -23,7 +23,19 @@ export interface DeleteCaseCommandInput extends DeleteCaseRequest {}
 export interface DeleteCaseCommandOutput extends DeleteCaseResponse, __MetadataBearer {}
 
 /**
- * <p> The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot:</p> <ul> <li> <p>Retrieve related items</p> </li> <li> <p>Access audit history</p> </li> <li> <p>Perform any operations that require the CaseID</p> </li> </ul> <p>You can't delete a case while it's part of a merge that is running, as either the primary or the secondary case. The request fails with a <code>ConflictException</code>. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html">StartMergeCases</a>.</p> <important> <p>This action is irreversible. After you delete a case, you cannot recover its data.</p> </important>
+ * The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion,
+ * you cannot:
+ *
+ * - Retrieve related items
+ * - Access audit history
+ * - Perform any operations that require the CaseID
+ *
+ * You can't delete a case while it's part of a merge that is running, as either the primary or the secondary case. The request fails with
+ * a `ConflictException`. For more information, see
+ * [StartMergeCases](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html).
+ *
+ * > **Important:** This action is irreversible. After you delete a case, you cannot recover its data.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -49,26 +61,34 @@ export interface DeleteCaseCommandOutput extends DeleteCaseResponse, __MetadataB
  * @see {@link ConnectCasesClientResolvedConfig | config} for ConnectCasesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The requested operation would cause a conflict with the current state of a service resource associated with the request. Resolve the conflict before retrying this request. See the accompanying error message for details.</p>
+ *
+ * The requested operation would cause a conflict with the current state of a service resource associated with the request. Resolve the
+ * conflict before retrying this request. See the accompanying error message for details.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>We couldn't process your request because of an issue with the server. Try again later.</p>
+ *
+ * We couldn't process your request because of an issue with the server. Try again later.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>We couldn't find the requested resource. Check that your resources exists and were created in the same Amazon Web Services Region as your request, and try your request again.</p>
+ *
+ * We couldn't find the requested resource. Check that your resources exists and were created in the same Amazon Web Services Region as
+ * your request, and try your request again.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The rate has been exceeded for this API. Please try again after a few minutes.</p>
+ *
+ * The rate has been exceeded for this API. Please try again after a few minutes.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. Check the syntax and try again.</p>
+ *
+ * The request isn't valid. Check the syntax and try again.
  *
  * @throws {@link ConnectCasesServiceException}
- * <p>Base exception class for all service exceptions from ConnectCases service.</p>
  *
+ * Base exception class for all service exceptions from ConnectCases service.
  *
  * @public
  */

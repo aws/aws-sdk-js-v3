@@ -87,8 +87,8 @@ export interface GetProxyUpdateCommandOutput extends GetProxyUpdateResponse, __M
  *  An unexpected error occurred while processing the request.
  *
  * @throws {@link ELBProxyServiceException}
- * <p>Base exception class for all service exceptions from ELBProxy service.</p>
  *
+ * Base exception class for all service exceptions from ELBProxy service.
  *
  * @example To get information about a proxy update
  * ```javascript

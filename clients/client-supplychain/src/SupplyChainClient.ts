@@ -381,7 +381,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -421,18 +422,22 @@ export type SupplyChainClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of SupplyChainClient class. This is resolved and normalized from the {@link SupplyChainClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SupplyChainClient class. This is resolved and normalized from the
+ *  {@link SupplyChainClientConfig | constructor configuration interface}.
  */
 export interface SupplyChainClientResolvedConfig extends SupplyChainClientResolvedConfigType {}
 
 /**
- * <p>
- *             AWS Supply Chain is a cloud-based application that works with your enterprise resource planning (ERP) and supply chain management systems. Using AWS Supply Chain, you can connect and extract your inventory, supply, and demand related data from existing ERP or supply chain systems into a single data model.
- *         </p>
- *          <p>The AWS Supply Chain API supports configuration data import for Supply Planning.</p>
- *          <p>
- *             All AWS Supply chain API operations are Amazon-authenticated and certificate-signed. They not only require the use of the AWS SDK, but also allow for the exclusive use of AWS Identity and Access Management users and roles to help facilitate access, trust, and permission policies.
- *         </p>
+ * AWS Supply Chain is a cloud-based application that works with your enterprise resource planning (ERP) and supply chain management
+ * systems. Using AWS Supply Chain, you can connect and extract your inventory, supply, and demand related data from existing ERP or
+ * supply chain systems into a single data model.
+ *
+ * The AWS Supply Chain API supports configuration data import for Supply Planning.
+ *
+ * All AWS Supply chain API operations are Amazon-authenticated and certificate-signed. They not only require the use of the AWS SDK, but
+ * also allow for the exclusive use of AWS Identity and Access Management users and roles to help facilitate access, trust, and permission
+ * policies.
+ *
  * @public
  */
 export class SupplyChainClient extends __Client<
@@ -442,7 +447,8 @@ export class SupplyChainClient extends __Client<
   SupplyChainClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SupplyChainClient class. This is resolved and normalized from the {@link SupplyChainClientConfig | constructor configuration interface}.
+   * The resolved configuration of SupplyChainClient class. This is resolved and normalized from the
+   * {@link SupplyChainClientConfig | constructor configuration interface}.
    */
   readonly config: SupplyChainClientResolvedConfig;
 

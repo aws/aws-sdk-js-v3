@@ -23,7 +23,8 @@ export interface GetRegistryCatalogDataCommandInput extends GetRegistryCatalogDa
 export interface GetRegistryCatalogDataCommandOutput extends GetRegistryCatalogDataResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves catalog metadata for a public registry.</p>
+ * Retrieves catalog metadata for a public registry.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,16 +53,18 @@ export interface GetRegistryCatalogDataCommandOutput extends GetRegistryCatalogD
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ *
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region. Check that the action is available in the
- *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ *
+ * The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and
+ * try again in a supported Region.
  *
  * @throws {@link ECRPUBLICServiceException}
- * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
  *
+ * Base exception class for all service exceptions from ECRPUBLIC service.
  *
  * @public
  */

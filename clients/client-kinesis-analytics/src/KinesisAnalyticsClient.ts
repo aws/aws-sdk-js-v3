@@ -327,7 +327,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -367,21 +368,24 @@ export type KinesisAnalyticsClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of KinesisAnalyticsClient class. This is resolved and normalized from the {@link KinesisAnalyticsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KinesisAnalyticsClient class. This is resolved and normalized from the
+ *  {@link KinesisAnalyticsClientConfig | constructor configuration interface}.
  */
 export interface KinesisAnalyticsClientResolvedConfig extends KinesisAnalyticsClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Kinesis Analytics</fullname>
- *         <p>
- *             <b>Overview</b>
- *          </p>
- *         <note>
- *             <p>This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version 2 of the API supports SQL and Java applications. For more information about version 2, see <a href="/kinesisanalytics/latest/apiv2/Welcome.html">Amazon Kinesis Data Analytics API V2 Documentation</a>.</p>
- *          </note>
- *         <p>This is the <i>Amazon Kinesis Analytics v1 API Reference</i>.
- *             The Amazon Kinesis Analytics Developer Guide provides additional information.
- *             </p>
+ * Amazon Kinesis Analytics
+ *
+ * **Overview**
+ *
+ * > **Note:** This documentation is for version 1 of the Amazon Kinesis Data Analytics API, which only supports SQL applications. Version
+ * > 2 of the API supports SQL and Java applications. For more information about version 2, see [Amazon Kinesis Data Analytics API V2
+ * > Documentation](/kinesisanalytics/latest/apiv2/Welcome.html).
+ *
+ *
+ *
+ * This is the *Amazon Kinesis Analytics v1 API Reference*. The Amazon Kinesis Analytics Developer Guide provides additional information.
+ *
  * @public
  */
 export class KinesisAnalyticsClient extends __Client<
@@ -391,7 +395,8 @@ export class KinesisAnalyticsClient extends __Client<
   KinesisAnalyticsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KinesisAnalyticsClient class. This is resolved and normalized from the {@link KinesisAnalyticsClientConfig | constructor configuration interface}.
+   * The resolved configuration of KinesisAnalyticsClient class. This is resolved and normalized from the
+   * {@link KinesisAnalyticsClientConfig | constructor configuration interface}.
    */
   readonly config: KinesisAnalyticsClientResolvedConfig;
 

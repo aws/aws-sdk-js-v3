@@ -345,7 +345,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -385,12 +386,14 @@ export type SchemasClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of SchemasClient class. This is resolved and normalized from the {@link SchemasClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SchemasClient class. This is resolved and normalized from the
+ *  {@link SchemasClientConfig | constructor configuration interface}.
  */
 export interface SchemasClientResolvedConfig extends SchemasClientResolvedConfigType {}
 
 /**
- * <p>Amazon EventBridge Schema Registry</p>
+ * Amazon EventBridge Schema Registry
+ *
  * @public
  */
 export class SchemasClient extends __Client<
@@ -400,7 +403,8 @@ export class SchemasClient extends __Client<
   SchemasClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SchemasClient class. This is resolved and normalized from the {@link SchemasClientConfig | constructor configuration interface}.
+   * The resolved configuration of SchemasClient class. This is resolved and normalized from the
+   * {@link SchemasClientConfig | constructor configuration interface}.
    */
   readonly config: SchemasClientResolvedConfig;
 

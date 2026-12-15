@@ -23,7 +23,15 @@ export interface PutControlStatusOverrideCommandInput extends PutControlStatusOv
 export interface PutControlStatusOverrideCommandOutput extends PutControlStatusOverrideOutput, __MetadataBearer {}
 
 /**
- * <p>Marks a control, or one of its requirements, as not applicable to a project, or makes it applicable again. The decision applies only to the specified project and framework version, which must be enabled in the project.</p> <note> <p>Marking a control or requirement not applicable cancels its open remediation tasks. Making it applicable again doesn't reopen them.</p> </note> <p>If another request changes the same control at the same time, you receive a <code>ConflictException</code>. Call <code>GetControlStatus</code> before you retry.</p>
+ * Marks a control, or one of its requirements, as not applicable to a project, or makes it applicable again. The decision applies only to
+ * the specified project and framework version, which must be enabled in the project.
+ *
+ * > **Note:** Marking a control or requirement not applicable cancels its open remediation tasks. Making it applicable again doesn't
+ * > reopen them.
+ *
+ * If another request changes the same control at the same time, you receive a `ConflictException`. Call `GetControlStatus` before you
+ * retry.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -62,26 +70,33 @@ export interface PutControlStatusOverrideCommandOutput extends PutControlStatusO
  * @see {@link AssuranceClientResolvedConfig | config} for AssuranceClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.</p>
+ *
+ * You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated
+ * but lacks permission to invoke the operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>A conflict occurred (for example, resource already exists).</p>
+ *
+ * A conflict occurred (for example, resource already exists).
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred.</p>
+ *
+ * An internal server error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled.</p>
+ *
+ * The request was throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation.</p>
+ *
+ * The request failed validation.
  *
  * @throws {@link AssuranceServiceException}
- * <p>Base exception class for all service exceptions from Assurance service.</p>
  *
+ * Base exception class for all service exceptions from Assurance service.
  *
  * @public
  */

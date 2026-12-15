@@ -768,7 +768,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   md5?: __ChecksumConstructor | __HashConstructor;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -810,12 +811,14 @@ export type S3ControlClientResolvedConfigType = __SmithyResolvedConfiguration<__
 /**
  * @public
  *
- *  The resolved configuration interface of S3ControlClient class. This is resolved and normalized from the {@link S3ControlClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of S3ControlClient class. This is resolved and normalized from the
+ *  {@link S3ControlClientConfig | constructor configuration interface}.
  */
 export interface S3ControlClientResolvedConfig extends S3ControlClientResolvedConfigType {}
 
 /**
- * <p> Amazon Web Services S3 Control provides access to Amazon S3 control plane actions. </p>
+ * Amazon Web Services S3 Control provides access to Amazon S3 control plane actions.
+ *
  * @public
  */
 export class S3ControlClient extends __Client<
@@ -825,7 +828,8 @@ export class S3ControlClient extends __Client<
   S3ControlClientResolvedConfig
 > {
   /**
-   * The resolved configuration of S3ControlClient class. This is resolved and normalized from the {@link S3ControlClientConfig | constructor configuration interface}.
+   * The resolved configuration of S3ControlClient class. This is resolved and normalized from the
+   * {@link S3ControlClientConfig | constructor configuration interface}.
    */
   readonly config: S3ControlClientResolvedConfig;
 

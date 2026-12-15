@@ -303,7 +303,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -352,14 +353,14 @@ export type TimestreamQueryClientResolvedConfigType = __SmithyResolvedConfigurat
 /**
  * @public
  *
- *  The resolved configuration interface of TimestreamQueryClient class. This is resolved and normalized from the {@link TimestreamQueryClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of TimestreamQueryClient class. This is resolved and normalized from the
+ *  {@link TimestreamQueryClientConfig | constructor configuration interface}.
  */
 export interface TimestreamQueryClientResolvedConfig extends TimestreamQueryClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Timestream Query
- *         </fullname>
- *          <p></p>
+ * Amazon Timestream Query
+ *
  * @public
  */
 export class TimestreamQueryClient extends __Client<
@@ -369,7 +370,8 @@ export class TimestreamQueryClient extends __Client<
   TimestreamQueryClientResolvedConfig
 > {
   /**
-   * The resolved configuration of TimestreamQueryClient class. This is resolved and normalized from the {@link TimestreamQueryClientConfig | constructor configuration interface}.
+   * The resolved configuration of TimestreamQueryClient class. This is resolved and normalized from the
+   * {@link TimestreamQueryClientConfig | constructor configuration interface}.
    */
   readonly config: TimestreamQueryClientResolvedConfig;
 

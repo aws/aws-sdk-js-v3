@@ -23,7 +23,12 @@ export interface ListClusterExtensionVersionsCommandInput extends ListClusterExt
 export interface ListClusterExtensionVersionsCommandOutput extends ListClusterExtensionVersionsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the versions of an extension that you can install on a SageMaker HyperPod cluster, from the highest version to the lowest. Use a version from this list as the <code>ExtensionVersion</code> in <code>CreateClusterExtension</code> or <code>UpdateClusterExtension</code>.</p> <p>The list contains only versions that you can install. Versions that SageMaker HyperPod no longer offers for new installations don't appear. If SageMaker HyperPod doesn't offer an extension with the name that you specify, the response contains an empty list.</p>
+ * Lists the versions of an extension that you can install on a SageMaker HyperPod cluster, from the highest version to the lowest. Use a
+ * version from this list as the `ExtensionVersion` in `CreateClusterExtension` or `UpdateClusterExtension`.
+ *
+ * The list contains only versions that you can install. Versions that SageMaker HyperPod no longer offers for new installations don't
+ * appear. If SageMaker HyperPod doesn't offer an extension with the name that you specify, the response contains an empty list.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -57,8 +62,8 @@ export interface ListClusterExtensionVersionsCommandOutput extends ListClusterEx
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

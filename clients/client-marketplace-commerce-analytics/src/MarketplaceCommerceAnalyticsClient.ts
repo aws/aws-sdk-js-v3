@@ -231,7 +231,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -251,7 +252,8 @@ export type MarketplaceCommerceAnalyticsClientConfigType = Partial<__SmithyConfi
 /**
  * @public
  *
- *  The configuration interface of MarketplaceCommerceAnalyticsClient class constructor that set the region, credentials and other options.
+ *  The configuration interface of MarketplaceCommerceAnalyticsClient class constructor that set the region, credentials and other
+ *  options.
  */
 export interface MarketplaceCommerceAnalyticsClientConfig extends MarketplaceCommerceAnalyticsClientConfigType {}
 
@@ -271,7 +273,8 @@ export type MarketplaceCommerceAnalyticsClientResolvedConfigType = __SmithyResol
 /**
  * @public
  *
- *  The resolved configuration interface of MarketplaceCommerceAnalyticsClient class. This is resolved and normalized from the {@link MarketplaceCommerceAnalyticsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MarketplaceCommerceAnalyticsClient class. This is resolved and normalized from the
+ *  {@link MarketplaceCommerceAnalyticsClientConfig | constructor configuration interface}.
  */
 export interface MarketplaceCommerceAnalyticsClientResolvedConfig extends MarketplaceCommerceAnalyticsClientResolvedConfigType {}
 
@@ -286,7 +289,8 @@ export class MarketplaceCommerceAnalyticsClient extends __Client<
   MarketplaceCommerceAnalyticsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MarketplaceCommerceAnalyticsClient class. This is resolved and normalized from the {@link MarketplaceCommerceAnalyticsClientConfig | constructor configuration interface}.
+   * The resolved configuration of MarketplaceCommerceAnalyticsClient class. This is resolved and normalized from the
+   * {@link MarketplaceCommerceAnalyticsClientConfig | constructor configuration interface}.
    */
   readonly config: MarketplaceCommerceAnalyticsClientResolvedConfig;
 

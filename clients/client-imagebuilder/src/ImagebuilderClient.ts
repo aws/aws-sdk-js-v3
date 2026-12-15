@@ -612,7 +612,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -652,19 +653,19 @@ export type ImagebuilderClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of ImagebuilderClient class. This is resolved and normalized from the {@link ImagebuilderClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ImagebuilderClient class. This is resolved and normalized from the
+ *  {@link ImagebuilderClientConfig | constructor configuration interface}.
  */
 export interface ImagebuilderClientResolvedConfig extends ImagebuilderClientResolvedConfigType {}
 
 /**
- * <p>EC2 Image Builder automates the
- * 			creation, management, and deployment of customized, secure, and up-to-date
- * 			server images. You can build Amazon Machine Images (AMIs) and container images
- * 			that are pre-installed and pre-configured with software and settings to meet
- * 			specific IT standards.</p>
- *          <p>For an introduction to the service concepts that these API operations work with,
- * 			see <a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/how-image-builder-works.html">How Image Builder
- * 				works</a> in the <i>EC2 Image Builder User Guide</i>.</p>
+ * EC2 Image Builder automates the creation, management, and deployment of customized, secure, and up-to-date server images. You can build
+ * Amazon Machine Images (AMIs) and container images that are pre-installed and pre-configured with software and settings to meet specific
+ * IT standards.
+ *
+ * For an introduction to the service concepts that these API operations work with, see [How Image Builder
+ * works](https://docs.aws.amazon.com/imagebuilder/latest/userguide/how-image-builder-works.html) in the *EC2 Image Builder User Guide*.
+ *
  * @public
  */
 export class ImagebuilderClient extends __Client<
@@ -674,7 +675,8 @@ export class ImagebuilderClient extends __Client<
   ImagebuilderClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ImagebuilderClient class. This is resolved and normalized from the {@link ImagebuilderClientConfig | constructor configuration interface}.
+   * The resolved configuration of ImagebuilderClient class. This is resolved and normalized from the
+   * {@link ImagebuilderClientConfig | constructor configuration interface}.
    */
   readonly config: ImagebuilderClientResolvedConfig;
 

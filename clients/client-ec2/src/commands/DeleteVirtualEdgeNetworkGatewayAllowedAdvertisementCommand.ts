@@ -26,9 +26,12 @@ export interface DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput
 export interface DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput extends DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult, __MetadataBearer {}
 
 /**
- * <p>Deletes an allowed advertisement from a virtual edge network gateway.</p>
- *          <p>An allowed advertisement is identified by the ID of the virtual edge network gateway and its CIDR block.</p>
- *          <p>An allowed advertisement must not be used by a secondary subnet, and must not cover an advertised route, prior to deletion.</p>
+ * Deletes an allowed advertisement from a virtual edge network gateway.
+ *
+ * An allowed advertisement is identified by the ID of the virtual edge network gateway and its CIDR block.
+ *
+ * An allowed advertisement must not be used by a secondary subnet, and must not cover an advertised route, prior to deletion.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,8 +72,8 @@ export interface DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutpu
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To delete an allowed advertisement
  * ```javascript

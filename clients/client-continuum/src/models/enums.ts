@@ -80,11 +80,11 @@ export type PentestCodeRemediationStrategy =
  */
 export const PentestSkillType = {
   /**
-   * <p>Finding personalization skill that learns from customer edits.</p>
+   * Finding personalization skill that learns from customer edits.
    */
   FINDING_PERSONALIZATION: "FINDING_PERSONALIZATION",
   /**
-   * <p>Login optimization skill that learns authentication patterns.</p>
+   * Login optimization skill that learns authentication patterns.
    */
   LOGIN_OPTIMIZATION: "LOGIN_OPTIMIZATION",
 } as const;
@@ -1553,27 +1553,27 @@ export type CollectorStatus = (typeof CollectorStatus)[keyof typeof CollectorSta
  */
 export const Operator = {
   /**
-   * <p>The severity is at least the value.</p>
+   * The severity is at least the value.
    */
   AT_LEAST: "AT_LEAST",
   /**
-   * <p>The signal equals the value.</p>
+   * The signal equals the value.
    */
   EQUALS: "EQUALS",
   /**
-   * <p>The signal is one of the values in the set.</p>
+   * The signal is one of the values in the set.
    */
   IN: "IN",
   /**
-   * <p>The package matches the package identity.</p>
+   * The package matches the package identity.
    */
   MATCHES: "MATCHES",
   /**
-   * <p>The signal doesn't equal the value.</p>
+   * The signal doesn't equal the value.
    */
   NOT_EQUALS: "NOT_EQUALS",
   /**
-   * <p>The signal is present. Takes no value.</p>
+   * The signal is present. Takes no value.
    */
   PRESENT: "PRESENT",
 } as const;
@@ -1588,19 +1588,19 @@ export type Operator = (typeof Operator)[keyof typeof Operator];
  */
 export const Signal = {
   /**
-   * <p>The Amazon Inspector severity of the package's known vulnerabilities.</p>
+   * The Amazon Inspector severity of the package's known vulnerabilities.
    */
   INSPECTOR_SEVERITY: "INSPECTOR_SEVERITY",
   /**
-   * <p>Whether the package has a vulnerability in the CISA Known Exploited Vulnerabilities catalog.</p>
+   * Whether the package has a vulnerability in the CISA Known Exploited Vulnerabilities catalog.
    */
   KEV: "KEV",
   /**
-   * <p>Whether Amazon Inspector identifies the package as malicious. Reserved for service-managed policies.</p>
+   * Whether Amazon Inspector identifies the package as malicious. Reserved for service-managed policies.
    */
   MALICIOUS: "MALICIOUS",
   /**
-   * <p>The ecosystem, name, and version of the package.</p>
+   * The ecosystem, name, and version of the package.
    */
   PACKAGE_IDENTITY: "PACKAGE_IDENTITY",
 } as const;
@@ -1615,23 +1615,23 @@ export type Signal = (typeof Signal)[keyof typeof Signal];
  */
 export const InspectorSeverity = {
   /**
-   * <p>Critical severity.</p>
+   * Critical severity.
    */
   CRITICAL: "CRITICAL",
   /**
-   * <p>High severity.</p>
+   * High severity.
    */
   HIGH: "HIGH",
   /**
-   * <p>Low severity.</p>
+   * Low severity.
    */
   LOW: "LOW",
   /**
-   * <p>Medium severity.</p>
+   * Medium severity.
    */
   MEDIUM: "MEDIUM",
   /**
-   * <p>Amazon Inspector hasn't assigned a severity yet.</p>
+   * Amazon Inspector hasn't assigned a severity yet.
    */
   UNTRIAGED: "UNTRIAGED",
 } as const;
@@ -1646,11 +1646,11 @@ export type InspectorSeverity = (typeof InspectorSeverity)[keyof typeof Inspecto
  */
 export const PackageAction = {
   /**
-   * <p>Allow the package.</p>
+   * Allow the package.
    */
   ALLOW: "ALLOW",
   /**
-   * <p>Deny the package.</p>
+   * Deny the package.
    */
   DENY: "DENY",
 } as const;
@@ -1665,15 +1665,15 @@ export type PackageAction = (typeof PackageAction)[keyof typeof PackageAction];
  */
 export const EnforcementMode = {
   /**
-   * <p>An audit-mode rule matched and no policy exception suppressed it. The match is recorded and the package is allowed.</p>
+   * An audit-mode rule matched and no policy exception suppressed it. The match is recorded and the package is allowed.
    */
   AUDIT: "AUDIT",
   /**
-   * <p>The malicious-package baseline or an enforced rule matched, and no policy exception suppressed it. The package is denied.</p>
+   * The malicious-package baseline or an enforced rule matched, and no policy exception suppressed it. The package is denied.
    */
   ENFORCE: "ENFORCE",
   /**
-   * <p>No match applied: nothing matched, or policy exceptions suppressed every match.</p>
+   * No match applied: nothing matched, or policy exceptions suppressed every match.
    */
   NONE: "NONE",
 } as const;
@@ -1688,15 +1688,15 @@ export type EnforcementMode = (typeof EnforcementMode)[keyof typeof EnforcementM
  */
 export const DecisionReason = {
   /**
-   * <p>The service-managed malicious-package baseline matched the package and no policy exception suppressed it.</p>
+   * The service-managed malicious-package baseline matched the package and no policy exception suppressed it.
    */
   MALICIOUS_PACKAGE: "MALICIOUS_PACKAGE",
   /**
-   * <p>No baseline or deny rule match applied to the package: nothing matched, or policy exceptions suppressed every match.</p>
+   * No baseline or deny rule match applied to the package: nothing matched, or policy exceptions suppressed every match.
    */
   NO_DENY_MATCH: "NO_DENY_MATCH",
   /**
-   * <p>A rule in one of your policies matched the package and no policy exception suppressed it.</p>
+   * A rule in one of your policies matched the package and no policy exception suppressed it.
    */
   POLICY_RULE_MATCHED: "POLICY_RULE_MATCHED",
 } as const;
@@ -1711,11 +1711,11 @@ export type DecisionReason = (typeof DecisionReason)[keyof typeof DecisionReason
  */
 export const PolicyEnforcementMode = {
   /**
-   * <p>Record the match and allow the package.</p>
+   * Record the match and allow the package.
    */
   AUDIT: "AUDIT",
   /**
-   * <p>Deny the package.</p>
+   * Deny the package.
    */
   ENFORCE: "ENFORCE",
 } as const;
@@ -1730,11 +1730,11 @@ export type PolicyEnforcementMode = (typeof PolicyEnforcementMode)[keyof typeof 
  */
 export const ExceptionStatus = {
   /**
-   * <p>The exception hasn't expired. It applies to a decision only when the package, policy, and rules of the decision match the exception.</p>
+   * The exception hasn't expired. It applies to a decision only when the package, policy, and rules of the decision match the exception.
    */
   ACTIVE: "ACTIVE",
   /**
-   * <p>The exception has expired and is no longer applied.</p>
+   * The exception has expired and is no longer applied.
    */
   EXPIRED: "EXPIRED",
 } as const;
@@ -1749,27 +1749,27 @@ export type ExceptionStatus = (typeof ExceptionStatus)[keyof typeof ExceptionSta
  */
 export const VulnerabilityAnalysisState = {
   /**
-   * <p>The vulnerability may be directly or indirectly exploitable.</p>
+   * The vulnerability may be directly or indirectly exploitable.
    */
   EXPLOITABLE: "EXPLOITABLE",
   /**
-   * <p>The vulnerability was falsely identified or isn't specific to the component.</p>
+   * The vulnerability was falsely identified or isn't specific to the component.
    */
   FALSE_POSITIVE: "FALSE_POSITIVE",
   /**
-   * <p>The vulnerability is being investigated.</p>
+   * The vulnerability is being investigated.
    */
   IN_TRIAGE: "IN_TRIAGE",
   /**
-   * <p>The component isn't affected by the vulnerability.</p>
+   * The component isn't affected by the vulnerability.
    */
   NOT_AFFECTED: "NOT_AFFECTED",
   /**
-   * <p>The vulnerability has been remediated.</p>
+   * The vulnerability has been remediated.
    */
   RESOLVED: "RESOLVED",
   /**
-   * <p>The vulnerability has been remediated, with evidence of the change in the component's pedigree.</p>
+   * The vulnerability has been remediated, with evidence of the change in the component's pedigree.
    */
   RESOLVED_WITH_PEDIGREE: "RESOLVED_WITH_PEDIGREE",
 } as const;
@@ -1784,31 +1784,31 @@ export type VulnerabilityAnalysisState = (typeof VulnerabilityAnalysisState)[key
  */
 export const VulnerabilitySeverity = {
   /**
-   * <p>Critical severity.</p>
+   * Critical severity.
    */
   CRITICAL: "CRITICAL",
   /**
-   * <p>High severity.</p>
+   * High severity.
    */
   HIGH: "HIGH",
   /**
-   * <p>Informational, with no direct security impact.</p>
+   * Informational, with no direct security impact.
    */
   INFO: "INFO",
   /**
-   * <p>Low severity.</p>
+   * Low severity.
    */
   LOW: "LOW",
   /**
-   * <p>Medium severity.</p>
+   * Medium severity.
    */
   MEDIUM: "MEDIUM",
   /**
-   * <p>No severity is assigned.</p>
+   * No severity is assigned.
    */
   NONE: "NONE",
   /**
-   * <p>The severity isn't known.</p>
+   * The severity isn't known.
    */
   UNKNOWN: "UNKNOWN",
 } as const;
@@ -1823,11 +1823,11 @@ export type VulnerabilitySeverity = (typeof VulnerabilitySeverity)[keyof typeof 
  */
 export const GitLabTargetType = {
   /**
-   * <p>The integration targets an entire GitLab group.</p>
+   * The integration targets an entire GitLab group.
    */
   GROUP: "GROUP",
   /**
-   * <p>The integration targets a single GitLab project.</p>
+   * The integration targets a single GitLab project.
    */
   PROJECT: "PROJECT",
 } as const;
@@ -1842,15 +1842,15 @@ export type GitLabTargetType = (typeof GitLabTargetType)[keyof typeof GitLabTarg
  */
 export const IntegrationType = {
   /**
-   * <p>A GitHub.com integration.</p>
+   * A GitHub.com integration.
    */
   GITHUB: "GITHUB",
   /**
-   * <p>A GitLab integration.</p>
+   * A GitLab integration.
    */
   GITLAB: "GITLAB",
   /**
-   * <p>A customer-managed Amazon S3 integration.</p>
+   * A customer-managed Amazon S3 integration.
    */
   S3: "S3",
 } as const;
@@ -1865,11 +1865,11 @@ export type IntegrationType = (typeof IntegrationType)[keyof typeof IntegrationT
  */
 export const GitLabTokenRotation = {
   /**
-   * <p>Continuum rotates the token before it expires.</p>
+   * Continuum rotates the token before it expires.
    */
   AUTOMATIC: "AUTOMATIC",
   /**
-   * <p>The token is not rotated and stops working at its expiry.</p>
+   * The token is not rotated and stops working at its expiry.
    */
   NONE: "NONE",
 } as const;
@@ -1896,11 +1896,11 @@ export type PentestResourceType = (typeof PentestResourceType)[keyof typeof Pent
  */
 export const PentestRepositoryAccessType = {
   /**
-   * <p>Resource is private and has restricted access.</p>
+   * Resource is private and has restricted access.
    */
   PRIVATE: "PRIVATE",
   /**
-   * <p>Resource is public and openly accessible.</p>
+   * Resource is public and openly accessible.
    */
   PUBLIC: "PUBLIC",
 } as const;
@@ -1916,11 +1916,11 @@ export type PentestRepositoryAccessType =
  */
 export const SupplyChainPolicyType = {
   /**
-   * <p>Policies that you create and manage.</p>
+   * Policies that you create and manage.
    */
   CUSTOMER_MANAGED: "CUSTOMER_MANAGED",
   /**
-   * <p>Policies that an AWS service creates and manages.</p>
+   * Policies that an AWS service creates and manages.
    */
   SERVICE_MANAGED: "SERVICE_MANAGED",
 } as const;
@@ -1935,7 +1935,7 @@ export type SupplyChainPolicyType = (typeof SupplyChainPolicyType)[keyof typeof 
  */
 export const IntegrationAuthorizationProviderType = {
   /**
-   * <p>GitHub.com. The authorization code is exchanged by a GitHub CreateIntegration.</p>
+   * GitHub.com. The authorization code is exchanged by a GitHub CreateIntegration.
    */
   GITHUB: "GITHUB",
 } as const;
@@ -1951,7 +1951,7 @@ export type IntegrationAuthorizationProviderType =
  */
 export const OAuthCodeChallengeMethod = {
   /**
-   * <p>The challenge is BASE64URL(SHA256(code verifier)), without padding.</p>
+   * The challenge is BASE64URL(SHA256(code verifier)), without padding.
    */
   S256: "S256",
 } as const;

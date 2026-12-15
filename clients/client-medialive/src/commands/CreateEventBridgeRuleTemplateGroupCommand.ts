@@ -26,7 +26,8 @@ export interface CreateEventBridgeRuleTemplateGroupCommandInput extends CreateEv
 export interface CreateEventBridgeRuleTemplateGroupCommandOutput extends CreateEventBridgeRuleTemplateGroupResponse, __MetadataBearer {}
 
 /**
- * Creates an eventbridge rule template group to group your eventbridge rule templates and to attach to signal maps for dynamically creating notification rules.
+ * Creates an eventbridge rule template group to group your eventbridge rule templates and to attach to signal maps for dynamically
+ * creating notification rules.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -84,8 +85,8 @@ export interface CreateEventBridgeRuleTemplateGroupCommandOutput extends CreateE
  *  Placeholder documentation for TooManyRequestsException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

@@ -321,7 +321,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -361,17 +362,17 @@ export type DAXClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of DAXClient class. This is resolved and normalized from the {@link DAXClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DAXClient class. This is resolved and normalized from the
+ *  {@link DAXClientConfig | constructor configuration interface}.
  */
 export interface DAXClientResolvedConfig extends DAXClientResolvedConfigType {}
 
 /**
- * <p>DAX is a managed caching service engineered for Amazon DynamoDB. DAX dramatically speeds up database reads by caching
- *             frequently-accessed data from DynamoDB, so applications can access that data
- *             with sub-millisecond latency. You can create a DAX cluster easily, using
- *             the Amazon Web Services Management Console. With a few simple modifications to your code, your
- *             application can begin taking advantage of the DAX cluster and realize
- *             significant improvements in read performance.</p>
+ * DAX is a managed caching service engineered for Amazon DynamoDB. DAX dramatically speeds up database reads by caching
+ * frequently-accessed data from DynamoDB, so applications can access that data with sub-millisecond latency. You can create a DAX cluster
+ * easily, using the Amazon Web Services Management Console. With a few simple modifications to your code, your application can begin
+ * taking advantage of the DAX cluster and realize significant improvements in read performance.
+ *
  * @public
  */
 export class DAXClient extends __Client<
@@ -381,7 +382,8 @@ export class DAXClient extends __Client<
   DAXClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DAXClient class. This is resolved and normalized from the {@link DAXClientConfig | constructor configuration interface}.
+   * The resolved configuration of DAXClient class. This is resolved and normalized from the
+   * {@link DAXClientConfig | constructor configuration interface}.
    */
   readonly config: DAXClientResolvedConfig;
 

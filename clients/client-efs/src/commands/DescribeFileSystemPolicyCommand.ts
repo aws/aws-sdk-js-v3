@@ -23,9 +23,10 @@ export interface DescribeFileSystemPolicyCommandInput extends DescribeFileSystem
 export interface DescribeFileSystemPolicyCommandOutput extends FileSystemPolicyDescription, __MetadataBearer {}
 
 /**
- * <p>Returns the <code>FileSystemPolicy</code> for the specified EFS file
- *       system.</p>
- *          <p>This operation requires permissions for the <code>elasticfilesystem:DescribeFileSystemPolicy</code> action.</p>
+ * Returns the `FileSystemPolicy` for the specified EFS file system.
+ *
+ * This operation requires permissions for the `elasticfilesystem:DescribeFileSystemPolicy` action.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -53,23 +54,25 @@ export interface DescribeFileSystemPolicyCommandOutput extends FileSystemPolicyD
  * @see {@link EFSClientResolvedConfig | config} for EFSClient's `config` shape.
  *
  * @throws {@link BadRequest} (client fault)
- *  <p>Returned if the request is malformed or contains an error such as an invalid
- *             parameter value or a missing required parameter.</p>
+ *
+ * Returned if the request is malformed or contains an error such as an invalid parameter value or a missing required parameter.
  *
  * @throws {@link FileSystemNotFound} (client fault)
- *  <p>Returned if the specified <code>FileSystemId</code> value doesn't exist in the
- *             requester's Amazon Web Services account.</p>
+ *
+ * Returned if the specified `FileSystemId` value doesn't exist in the requester's Amazon Web Services account.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>Returned if an error occurred on the server side.</p>
+ *
+ * Returned if an error occurred on the server side.
  *
  * @throws {@link PolicyNotFound} (client fault)
- *  <p>Returned if the specified IAM policy or resource policy cannot be located or accessed. Depending on the action being performed, the error may also be returned if the default file system policy
- *             is in effect for the EFS file system or if no backup policy is specified.</p>
+ *
+ * Returned if the specified IAM policy or resource policy cannot be located or accessed. Depending on the action being performed, the
+ * error may also be returned if the default file system policy is in effect for the EFS file system or if no backup policy is specified.
  *
  * @throws {@link EFSServiceException}
- * <p>Base exception class for all service exceptions from EFS service.</p>
  *
+ * Base exception class for all service exceptions from EFS service.
  *
  * @public
  */

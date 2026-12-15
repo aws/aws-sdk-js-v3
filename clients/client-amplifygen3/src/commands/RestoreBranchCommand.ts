@@ -23,7 +23,12 @@ export interface RestoreBranchCommandInput extends RestoreBranchRequest {}
 export interface RestoreBranchCommandOutput extends RestoreBranchResponse, __MetadataBearer {}
 
 /**
- * <p>Restores the data of the production branch to a point in time in a new branch of the Production environment. The production branch isn't changed, and no deployment uses the new branch. The name of the new branch is production- followed by the restore time in seconds since the epoch. The restore runs asynchronously. To connect to the new branch, call GetBranch with the returned branch ARN until it returns a DatabaseConnection. When you no longer need the branch, delete it with DeleteBranch. A request to restore to the same time as an earlier request returns the branch that the earlier request created.</p>
+ * Restores the data of the production branch to a point in time in a new branch of the Production environment. The production branch
+ * isn't changed, and no deployment uses the new branch. The name of the new branch is production- followed by the restore time in seconds
+ * since the epoch. The restore runs asynchronously. To connect to the new branch, call GetBranch with the returned branch ARN until it
+ * returns a DatabaseConnection. When you no longer need the branch, delete it with DeleteBranch. A request to restore to the same time as
+ * an earlier request returns the branch that the earlier request created.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -51,29 +56,36 @@ export interface RestoreBranchCommandOutput extends RestoreBranchResponse, __Met
  * @see {@link AmplifyGen3ClientResolvedConfig | config} for AmplifyGen3Client's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this action.</p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource.</p>
+ *
+ * The request conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal error occurred. Retry the request.</p>
+ *
+ * An internal error occurred. Retry the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota for your account.</p>
+ *
+ * The request would exceed a service quota for your account.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the request rate exceeds the allowed limit.</p>
+ *
+ * The request was denied because the request rate exceeds the allowed limit.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request contains invalid parameters or is otherwise malformed.</p>
+ *
+ * The request contains invalid parameters or is otherwise malformed.
  *
  * @throws {@link AmplifyGen3ServiceException}
- * <p>Base exception class for all service exceptions from AmplifyGen3 service.</p>
  *
+ * Base exception class for all service exceptions from AmplifyGen3 service.
  *
  * @public
  */

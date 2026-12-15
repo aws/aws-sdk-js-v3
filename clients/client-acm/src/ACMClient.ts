@@ -531,7 +531,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -571,12 +572,17 @@ export type ACMClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of ACMClient class. This is resolved and normalized from the {@link ACMClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ACMClient class. This is resolved and normalized from the
+ *  {@link ACMClientConfig | constructor configuration interface}.
  */
 export interface ACMClientResolvedConfig extends ACMClientResolvedConfigType {}
 
 /**
- * <fullname>Certificate Manager</fullname> <p>You can use Certificate Manager (ACM) to manage SSL/TLS certificates for your Amazon Web Services-based websites and applications. For more information about using ACM, see the <a href="https://docs.aws.amazon.com/acm/latest/userguide/">Certificate Manager User Guide</a>.</p>
+ * Certificate Manager
+ *
+ * You can use Certificate Manager (ACM) to manage SSL/TLS certificates for your Amazon Web Services-based websites and applications. For
+ * more information about using ACM, see the [Certificate Manager User Guide](https://docs.aws.amazon.com/acm/latest/userguide/).
+ *
  * @public
  */
 export class ACMClient extends __Client<
@@ -586,7 +592,8 @@ export class ACMClient extends __Client<
   ACMClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ACMClient class. This is resolved and normalized from the {@link ACMClientConfig | constructor configuration interface}.
+   * The resolved configuration of ACMClient class. This is resolved and normalized from the
+   * {@link ACMClientConfig | constructor configuration interface}.
    */
   readonly config: ACMClientResolvedConfig;
 

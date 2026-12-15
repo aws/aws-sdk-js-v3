@@ -23,10 +23,10 @@ export interface GetDelegatedAccessTokenCommandInput extends GetDelegatedAccessT
 export interface GetDelegatedAccessTokenCommandOutput extends GetDelegatedAccessTokenResponse, __MetadataBearer {}
 
 /**
- * <p>Exchanges a trade-in token for temporary Amazon Web Services credentials with the permissions
- *          associated with the assumed principal. This operation allows you to obtain credentials for
- *          a specific principal based on a trade-in token, enabling delegation of access to Amazon Web Services
- *          resources.</p>
+ * Exchanges a trade-in token for temporary Amazon Web Services credentials with the permissions associated with the assumed principal.
+ * This operation allows you to obtain credentials for a specific principal based on a trade-in token, enabling delegation of access to
+ * Amazon Web Services resources.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -60,29 +60,32 @@ export interface GetDelegatedAccessTokenCommandOutput extends GetDelegatedAccess
  * @see {@link STSClientResolvedConfig | config} for STSClient's `config` shape.
  *
  * @throws {@link ExpiredTradeInTokenException} (client fault)
- *  <p>The trade-in token provided in the request has expired and can no longer be exchanged
- *             for credentials. Request a new token and retry the operation.</p>
+ *
+ * The trade-in token provided in the request has expired and can no longer be exchanged for credentials. Request a new token and retry
+ * the operation.
  *
  * @throws {@link PackedPolicyTooLargeException} (client fault)
- *  <p>The request was rejected because the session token exceeded the maximum allowed size.
- *             The error message reports the session token size and the maximum allowed size, both in
- *             bytes. Session policies and session tags add to the session token size. For more
- *             information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html">Passing Session Tags in STS</a> in
- *             the <i>IAM User Guide</i>.</p>
- *          <p>You might receive this error even though you meet the individual session policy and
- *             session tag limits. Monitor <code>SessionTokenUtilization</code> to track how close the
- *             session token is to the maximum allowed size. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length">IAM and STS Entity Character Limits</a> in the <i>IAM User
- *                 Guide</i>.</p>
+ *
+ * The request was rejected because the session token exceeded the maximum allowed size. The error message reports the session token size
+ * and the maximum allowed size, both in bytes. Session policies and session tags add to the session token size. For more information, see
+ * [Passing Session Tags in STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html) in the *IAM User Guide*.
+ *
+ * You might receive this error even though you meet the individual session policy and session tag limits. Monitor
+ * `SessionTokenUtilization` to track how close the session token is to the maximum allowed size. For more information, see [IAM and STS
+ * Entity Character Limits](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_iam-quotas.html#reference_iam-limits-entity-length)
+ * in the *IAM User Guide*.
  *
  * @throws {@link RegionDisabledException} (client fault)
- *  <p>STS is not activated in the requested region for the account that is being asked to
- *             generate credentials. The account administrator must use the IAM console to activate
- *             STS in that region. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html#sts-regions-activate-deactivate">Activating and Deactivating STS in an Amazon Web Services Region</a> in the <i>IAM
- *                 User Guide</i>.</p>
+ *
+ * STS is not activated in the requested region for the account that is being asked to generate credentials. The account administrator
+ * must use the IAM console to activate STS in that region. For more information, see [Activating and Deactivating STS in an Amazon Web
+ * Services
+ * Region](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html#sts-regions-activate-deactivate) in
+ * the *IAM User Guide*.
  *
  * @throws {@link STSServiceException}
- * <p>Base exception class for all service exceptions from STS service.</p>
  *
+ * Base exception class for all service exceptions from STS service.
  *
  * @public
  */

@@ -225,7 +225,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -265,7 +266,8 @@ export type StartupsClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of StartupsClient class. This is resolved and normalized from the {@link StartupsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of StartupsClient class. This is resolved and normalized from the
+ *  {@link StartupsClientConfig | constructor configuration interface}.
  */
 export interface StartupsClientResolvedConfig extends StartupsClientResolvedConfigType {}
 
@@ -280,7 +282,8 @@ export class StartupsClient extends __Client<
   StartupsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of StartupsClient class. This is resolved and normalized from the {@link StartupsClientConfig | constructor configuration interface}.
+   * The resolved configuration of StartupsClient class. This is resolved and normalized from the
+   * {@link StartupsClientConfig | constructor configuration interface}.
    */
   readonly config: StartupsClientResolvedConfig;
 

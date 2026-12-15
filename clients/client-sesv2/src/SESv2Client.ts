@@ -843,7 +843,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -883,18 +884,20 @@ export type SESv2ClientResolvedConfigType = __SmithyResolvedConfiguration<__Http
 /**
  * @public
  *
- *  The resolved configuration interface of SESv2Client class. This is resolved and normalized from the {@link SESv2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SESv2Client class. This is resolved and normalized from the
+ *  {@link SESv2ClientConfig | constructor configuration interface}.
  */
 export interface SESv2ClientResolvedConfig extends SESv2ClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon SES API v2</fullname>
- *          <p>
- *             <a href="http://aws.amazon.com/ses">Amazon SES</a> is an Amazon Web Services service that
- *             you can use to send email messages to your customers.</p>
- *          <p>If you're new to Amazon SES API v2, you might find it helpful to review the <a href="https://docs.aws.amazon.com/ses/latest/DeveloperGuide/">Amazon Simple Email Service Developer
- *                 Guide</a>. The <i>Amazon SES Developer Guide</i> provides information
- *             and code samples that demonstrate how to use Amazon SES API v2 features programmatically.</p>
+ * Amazon SES API v2
+ *
+ * [Amazon SES](http://aws.amazon.com/ses) is an Amazon Web Services service that you can use to send email messages to your customers.
+ *
+ * If you're new to Amazon SES API v2, you might find it helpful to review the [Amazon Simple Email Service Developer
+ * Guide](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/). The *Amazon SES Developer Guide* provides information and code samples
+ * that demonstrate how to use Amazon SES API v2 features programmatically.
+ *
  * @public
  */
 export class SESv2Client extends __Client<
@@ -904,7 +907,8 @@ export class SESv2Client extends __Client<
   SESv2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SESv2Client class. This is resolved and normalized from the {@link SESv2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of SESv2Client class. This is resolved and normalized from the
+   * {@link SESv2ClientConfig | constructor configuration interface}.
    */
   readonly config: SESv2ClientResolvedConfig;
 

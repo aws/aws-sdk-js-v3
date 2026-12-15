@@ -6,7 +6,10 @@ import type { ValidationExceptionField } from "./models_0";
 import { OpenSearchMemoryServiceException as __BaseException } from "./OpenSearchMemoryServiceException";
 
 /**
- * <p>You don't have sufficient access to perform this operation. To use this operation, you must have AWS Identity and Access Management (IAM) permissions for the operation, and on the resource it acts on. If the space uses a customer managed AWS Key Management Service (AWS KMS) key, you must also have permission to use the key.</p>
+ * You don't have sufficient access to perform this operation. To use this operation, you must have AWS Identity and Access Management
+ * (IAM) permissions for the operation, and on the resource it acts on. If the space uses a customer managed AWS Key Management Service
+ * (AWS KMS) key, you must also have permission to use the key.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -27,7 +30,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The service couldn't process the request because of an internal error. Retry the request.</p>
+ * The service couldn't process the request because of an internal error. Retry the request.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -49,7 +53,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The specified resource doesn't exist. Check the IDs in the request.</p>
+ * The specified resource doesn't exist. Check the IDs in the request.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -57,13 +62,15 @@ export class ResourceNotFoundException extends __BaseException {
   readonly name = "ResourceNotFoundException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The ID of the resource that wasn't found.</p>
+   * The ID of the resource that wasn't found.
+   *
    * @public
    */
   resourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that wasn't found.</p>
+   * The type of the resource that wasn't found.
+   *
    * @public
    */
   resourceType?: string | undefined;
@@ -84,7 +91,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The service throttled the request. Retry the request with exponential backoff.</p>
+ * The service throttled the request. Retry the request with exponential backoff.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -95,7 +103,8 @@ export class ThrottlingException extends __BaseException {
     throttling: true,
   };
   /**
-   * <p>The number of seconds to wait before you retry the request.</p>
+   * The number of seconds to wait before you retry the request.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -115,7 +124,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request isn't valid. The <code>reason</code>, <code>message</code>, and <code>fieldList</code> members describe the problem. Fix the request, and then try again.</p>
+ * The request isn't valid. The `reason`, `message`, and `fieldList` members describe the problem. Fix the request, and then try again.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -123,13 +133,15 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The reason that the request failed validation.</p>
+   * The reason that the request failed validation.
+   *
    * @public
    */
   reason?: ValidationExceptionReason | undefined;
 
   /**
-   * <p>The fields that failed validation, if any.</p>
+   * The fields that failed validation, if any.
+   *
    * @public
    */
   fieldList?: ValidationExceptionField[] | undefined;
@@ -150,7 +162,10 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The request conflicts with the current state of the resource. For example, the space is being created, updated, or deleted, a space with the same name already exists, or you reused a client token with different parameters. Wait for the space to finish being created, updated, or deleted, or use a different name or client token, and then retry.</p>
+ * The request conflicts with the current state of the resource. For example, the space is being created, updated, or deleted, a space
+ * with the same name already exists, or you reused a client token with different parameters. Wait for the space to finish being created,
+ * updated, or deleted, or use a different name or client token, and then retry.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -158,13 +173,15 @@ export class ConflictException extends __BaseException {
   readonly name = "ConflictException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The ID of the resource that caused the conflict.</p>
+   * The ID of the resource that caused the conflict.
+   *
    * @public
    */
   resourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that caused the conflict.</p>
+   * The type of the resource that caused the conflict.
+   *
    * @public
    */
   resourceType?: string | undefined;
@@ -185,7 +202,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>The request would exceed a quota, such as the number of spaces in your account or the number of strategies in a space.</p>
+ * The request would exceed a quota, such as the number of spaces in your account or the number of strategies in a space.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -193,13 +211,15 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The Service Quotas code of the quota that the request would exceed. Not currently returned.</p>
+   * The Service Quotas code of the quota that the request would exceed. Not currently returned.
+   *
    * @public
    */
   quotaCode?: string | undefined;
 
   /**
-   * <p>The Service Quotas code of the service. Not currently returned.</p>
+   * The Service Quotas code of the service. Not currently returned.
+   *
    * @public
    */
   serviceCode?: string | undefined;

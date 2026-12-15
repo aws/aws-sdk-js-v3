@@ -26,7 +26,9 @@ export interface DeleteSseConnectTransitGatewayAttachmentCommandInput extends De
 export interface DeleteSseConnectTransitGatewayAttachmentCommandOutput extends DeleteSseConnectTransitGatewayAttachmentResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes an SSE connect transit gateway attachment. Before you delete the attachment, update the transit gateway route tables that direct traffic to it.</p>
+ * Deletes an SSE connect transit gateway attachment. Before you delete the attachment, update the transit gateway route tables that
+ * direct traffic to it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,30 +76,36 @@ export interface DeleteSseConnectTransitGatewayAttachmentCommandOutput extends D
  * @see {@link NetworkManagerClientResolvedConfig | config} for NetworkManagerClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict processing the request. Updating or deleting the resource can
- *             cause an inconsistent state.</p>
+ *
+ * There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.
  *
  * @throws {@link DryRunOperation} (client fault)
- *  <p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>
+ *
+ * You have the required permissions. You specified the `DryRun` parameter, so the request didn't run.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request has failed due to an internal error.</p>
+ *
+ * The request has failed due to an internal error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource could not be found.</p>
+ *
+ * The specified resource could not be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints.</p>
+ *
+ * The input fails to satisfy the constraints.
  *
  * @throws {@link NetworkManagerServiceException}
- * <p>Base exception class for all service exceptions from NetworkManager service.</p>
  *
+ * Base exception class for all service exceptions from NetworkManager service.
  *
  * @example To delete an SSE connect transit gateway attachment
  * ```javascript

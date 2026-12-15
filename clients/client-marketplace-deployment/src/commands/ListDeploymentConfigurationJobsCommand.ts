@@ -26,7 +26,11 @@ export interface ListDeploymentConfigurationJobsCommandInput extends ListDeploym
 export interface ListDeploymentConfigurationJobsCommandOutput extends ListDeploymentConfigurationJobsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the deployment configuration jobs that you started for a product and delivery option, ordered from newest to oldest. Results are paginated. Use the <code>nextToken</code> parameter to retrieve additional results.</p> <p>If you haven't started any jobs for the product and delivery option, the operation returns an empty <code>jobs</code> list.</p>
+ * Lists the deployment configuration jobs that you started for a product and delivery option, ordered from newest to oldest. Results are
+ * paginated. Use the `nextToken` parameter to retrieve additional results.
+ *
+ * If you haven't started any jobs for the product and delivery option, the operation returns an empty `jobs` list.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,20 +73,24 @@ export interface ListDeploymentConfigurationJobsCommandOutput extends ListDeploy
  * @see {@link MarketplaceDeploymentClientResolvedConfig | config} for MarketplaceDeploymentClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>There was an internal service exception.</p>
+ *
+ * There was an internal service exception.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Too many requests.</p>
+ *
+ * Too many requests.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>An error occurred during validation.</p>
+ *
+ * An error occurred during validation.
  *
  * @throws {@link MarketplaceDeploymentServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceDeployment service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceDeployment service.
  *
  * @example List jobs, newest first
  * ```javascript

@@ -23,7 +23,11 @@ export interface GetFindingMetricsCommandInput extends GetFindingMetricsRequest 
 export interface GetFindingMetricsCommandOutput extends GetFindingMetricsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.</p>
+ * Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that
+ * describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation,
+ * including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC
+ * date range.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,35 +69,34 @@ export interface GetFindingMetricsCommandOutput extends GetFindingMetricsRespons
  * @see {@link SecurityIRClientResolvedConfig | config} for SecurityIRClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p/>
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
+ *
+ * Returned when there is a conflict with the current state of the resource.
+ *
+ * For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p/>
  *
  * @throws {@link InvalidTokenException} (client fault)
- *  <p/>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p/>
  *
  * @throws {@link SecurityIncidentResponseNotActiveException} (client fault)
- *  <p/>
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p/>
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p/>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
+ *
+ * Returned when the request contains invalid parameters.
+ *
+ * For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.
  *
  * @throws {@link SecurityIRServiceException}
- * <p>Base exception class for all service exceptions from SecurityIR service.</p>
  *
+ * Base exception class for all service exceptions from SecurityIR service.
  *
  * @example Retrieve finding-lifecycle metrics for a membership
  * ```javascript

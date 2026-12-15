@@ -26,10 +26,11 @@ export interface RejectTransitGatewaySseConnectAttachmentCommandInput extends Re
 export interface RejectTransitGatewaySseConnectAttachmentCommandOutput extends RejectTransitGatewaySseConnectAttachmentResult, __MetadataBearer {}
 
 /**
- * <p>Rejects an SSE Connect attachment to a transit gateway. To use this operation, you must have ownership of the transit gateway
- *             and must have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).</p>
- *          <p>The attachment must be in the <code>pendingAcceptance</code> state. To accept the attachment, use
- *             <a>AcceptTransitGatewaySseConnectAttachment</a>.</p>
+ * Rejects an SSE Connect attachment to a transit gateway. To use this operation, you must have ownership of the transit gateway and must
+ * have shared it with the SSE Connect owner using Amazon Web Services Resource Access Manager (Amazon Web Services RAM).
+ *
+ * The attachment must be in the `pendingAcceptance` state. To accept the attachment, use AcceptTransitGatewaySseConnectAttachment.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -78,8 +79,8 @@ export interface RejectTransitGatewaySseConnectAttachmentCommandOutput extends R
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

@@ -23,7 +23,17 @@ export interface CreateBusinessPlanCommandInput extends CreateBusinessPlanReques
 export interface CreateBusinessPlanCommandOutput extends CreateBusinessPlanResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a business plan in <code>DRAFT</code> status. The UTC calendar year of <code>EndedAt</code> is the plan year, and it must be the current year or the next year. Plan names must be unique in your account for each catalog. If you don't provide an <code>AnalysisDocument</code>, the plan starts with a narrative template.</p> <p>The <i>Rate of business plans per account per year</i> quota limits how many business plans you can create each year. For more information, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html">Quotas for the AWS Partner Central Account API</a>. For more information about business plans, see <a href="https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html">Working with business plans</a> in the <i>AWS Partner Central Developer Guide</i>.</p>
+ * Creates a business plan in `DRAFT` status. The UTC calendar year of `EndedAt` is the plan year, and it must be the current year or the
+ * next year. Plan names must be unique in your account for each catalog. If you don't provide an `AnalysisDocument`, the plan starts with
+ * a narrative template.
+ *
+ * The *Rate of business plans per account per year* quota limits how many business plans you can create each year. For more information,
+ * see [Quotas for the AWS Partner Central Account
+ * API](https://docs.aws.amazon.com/partner-central/latest/developer-guide/account-quotas.html). For more information about business
+ * plans, see [Working with business
+ * plans](https://docs.aws.amazon.com/partner-central/latest/developer-guide/working-with-business-plans-api.html) in the *AWS Partner
+ * Central Developer Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -70,26 +80,35 @@ export interface CreateBusinessPlanCommandOutput extends CreateBusinessPlanRespo
  * @see {@link PartnerCentralAccountClientResolvedConfig | config} for PartnerCentralAccountClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.</p>
+ *
+ * The request was denied due to insufficient permissions. The caller does not have the required permissions to perform this operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request could not be completed due to a conflict with the current state of the resource. This typically occurs when trying to create a resource that already exists or modify a resource that has been changed by another process.</p>
+ *
+ * The request could not be completed due to a conflict with the current state of the resource. This typically occurs when trying to
+ * create a resource that already exists or modify a resource that has been changed by another process.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred while processing the request. This is typically a temporary condition and the request may be retried.</p>
+ *
+ * An internal server error occurred while processing the request. This is typically a temporary condition and the request may be retried.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request was rejected because it would exceed a service quota or limit. This may occur when trying to create more resources than allowed by the service limits.</p>
+ *
+ * The request was rejected because it would exceed a service quota or limit. This may occur when trying to create more resources than
+ * allowed by the service limits.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled due to too many requests being sent in a short period of time. The client should implement exponential backoff and retry the request.</p>
+ *
+ * The request was throttled due to too many requests being sent in a short period of time. The client should implement exponential
+ * backoff and retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation. One or more input parameters are invalid, missing, or do not meet the required format or constraints.</p>
+ *
+ * The request failed validation. One or more input parameters are invalid, missing, or do not meet the required format or constraints.
  *
  * @throws {@link PartnerCentralAccountServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralAccount service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralAccount service.
  *
  * @example Create a business plan
  * ```javascript

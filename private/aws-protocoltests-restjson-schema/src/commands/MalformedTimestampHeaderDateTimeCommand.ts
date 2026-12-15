@@ -49,9 +49,8 @@ export interface MalformedTimestampHeaderDateTimeCommandOutput extends __Metadat
  * @see {@link RestJsonProtocolClientResolvedConfig | config} for RestJsonProtocolClient's `config` shape.
  *
  * @throws {@link RestJsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestJsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestJsonProtocol service.
  */
 export class MalformedTimestampHeaderDateTimeCommand extends command<MalformedTimestampHeaderDateTimeCommandInput, MalformedTimestampHeaderDateTimeCommandOutput>(
   _ep0,

@@ -161,7 +161,7 @@ export const VerificationStatus = {
   ACTION_REQUIRED: "ACTION_REQUIRED",
   ACTIVE: "ACTIVE",
   /**
-   * <p>A delete is in progress.</p>
+   * A delete is in progress.
    */
   DELETING: "DELETING",
   FAILED: "FAILED",

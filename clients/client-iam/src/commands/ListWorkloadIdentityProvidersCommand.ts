@@ -23,14 +23,13 @@ export interface ListWorkloadIdentityProvidersCommandInput extends ListWorkloadI
 export interface ListWorkloadIdentityProvidersCommandOutput extends ListWorkloadIdentityProvidersResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the workload identity providers in one collection. If there are none, the
- *             operation returns an empty list.</p>
- *          <p>
- *             <code>ResourceScope</code> selects the collection and defaults to
- *             <code>ACCOUNT</code>, matching the create default, so you list an organization's
- *             providers by passing <code>ORGANIZATION</code>.</p>
- *          <p>You can paginate the results using the <code>MaxItems</code> and <code>Marker</code>
- *             parameters.</p>
+ * Lists the workload identity providers in one collection. If there are none, the operation returns an empty list.
+ *
+ * `ResourceScope` selects the collection and defaults to `ACCOUNT`, matching the create default, so you list an organization's providers
+ * by passing `ORGANIZATION`.
+ *
+ * You can paginate the results using the `MaxItems` and `Marker` parameters.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,16 +71,16 @@ export interface ListWorkloadIdentityProvidersCommandOutput extends ListWorkload
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

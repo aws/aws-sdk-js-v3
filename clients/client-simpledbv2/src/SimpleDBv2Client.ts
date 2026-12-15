@@ -234,7 +234,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -274,7 +275,8 @@ export type SimpleDBv2ClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of SimpleDBv2Client class. This is resolved and normalized from the {@link SimpleDBv2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SimpleDBv2Client class. This is resolved and normalized from the
+ *  {@link SimpleDBv2ClientConfig | constructor configuration interface}.
  */
 export interface SimpleDBv2ClientResolvedConfig extends SimpleDBv2ClientResolvedConfigType {}
 
@@ -298,7 +300,8 @@ export class SimpleDBv2Client extends __Client<
   SimpleDBv2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SimpleDBv2Client class. This is resolved and normalized from the {@link SimpleDBv2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of SimpleDBv2Client class. This is resolved and normalized from the
+   * {@link SimpleDBv2ClientConfig | constructor configuration interface}.
    */
   readonly config: SimpleDBv2ClientResolvedConfig;
 

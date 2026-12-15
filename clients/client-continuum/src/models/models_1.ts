@@ -28,252 +28,294 @@ import type {
 export interface UntagResourceOutput {}
 
 /**
- * <p>Input for updating an existing penetration test.</p>
+ * Input for updating an existing penetration test.
+ *
  * @public
  */
 export interface UpdatePentestInput {
   /**
-   * <p>Identifier of the pentest to update.</p>
+   * Identifier of the pentest to update.
+   *
    * @public
    */
   pentestId: string | undefined;
 
   /**
-   * <p>New title for the pentest.</p>
+   * New title for the pentest.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>Updated assets to be tested.</p>
+   * Updated assets to be tested.
+   *
    * @public
    */
   assets?: PentestAssets | undefined;
 
   /**
-   * <p>A list of risk types excluded from the pentest execution.</p>
+   * A list of risk types excluded from the pentest execution.
+   *
    * @public
    */
   excludeRiskTypes?: PentestRiskType[] | undefined;
 
   /**
-   * <p>Updated service role ARN for accessing customer resources.</p>
+   * Updated service role ARN for accessing customer resources.
+   *
    * @public
    */
   serviceRole?: string | undefined;
 
   /**
-   * <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
+   * CloudWatch log group and stream prefix where pentest execution logs are stored.
+   *
    * @public
    */
   logConfig?: PentestCloudWatchLog | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Configuration for network traffic filtering.</p>
+   * Configuration for network traffic filtering.
+   *
    * @public
    */
   networkTrafficConfig?: PentestNetworkTrafficConfig | undefined;
 
   /**
-   * <p>Strategy for code remediation on findings.</p>
+   * Strategy for code remediation on findings.
+   *
    * @public
    */
   codeRemediationStrategy?: PentestCodeRemediationStrategy | undefined;
 
   /**
-   * <p>Strategy for threat modeling when the pentest runs.</p>
+   * Strategy for threat modeling when the pentest runs.
+   *
    * @public
    */
   threatModelingStrategy?: PentestThreatModelingStrategy | undefined;
 
   /**
-   * <p>Strategy for cleaning up resources after pentest job completion.</p>
+   * Strategy for cleaning up resources after pentest job completion.
+   *
    * @public
    */
   cleanUpStrategy?: PentestCleanUpStrategy | undefined;
 
   /**
-   * <p>List of managed skills to disable for this pentest.</p>
+   * List of managed skills to disable for this pentest.
+   *
    * @public
    */
   disableManagedSkills?: PentestSkillType[] | undefined;
 
   /**
-   * <p>VPC configuration that the security testing environment accesses.</p>
+   * VPC configuration that the security testing environment accesses.
+   *
    * @public
    */
   vpcConfig?: PentestVpcConfig | undefined;
 
   /**
-   * <p>Max billable agent-hours for jobs created from this pentest.</p>
+   * Max billable agent-hours for jobs created from this pentest.
+   *
    * @public
    */
   maxTaskHours?: number | undefined;
 }
 
 /**
- * <p>Output for the UpdatePentest operation.</p>
+ * Output for the UpdatePentest operation.
+ *
  * @public
  */
 export interface UpdatePentestOutput {
   /**
-   * <p>Identifier of the updated pentest.</p>
+   * Identifier of the updated pentest.
+   *
    * @public
    */
   pentestId: string | undefined;
 
   /**
-   * <p>Title of the updated pentest.</p>
+   * Title of the updated pentest.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>Timestamp when the pentest was created.</p>
+   * Timestamp when the pentest was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the pentest was last updated.</p>
+   * Timestamp when the pentest was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Assets to be tested in the updated pentest.</p>
+   * Assets to be tested in the updated pentest.
+   *
    * @public
    */
   assets?: PentestAssets | undefined;
 
   /**
-   * <p>A list of risk types excluded from the pentest execution.</p>
+   * A list of risk types excluded from the pentest execution.
+   *
    * @public
    */
   excludeRiskTypes?: PentestRiskType[] | undefined;
 
   /**
-   * <p>CloudWatch log group and stream prefix where pentest execution logs are stored.</p>
+   * CloudWatch log group and stream prefix where pentest execution logs are stored.
+   *
    * @public
    */
   logConfig?: PentestCloudWatchLog | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId?: string | undefined;
 
   /**
-   * <p>Service role ARN for accessing customer resources.</p>
+   * Service role ARN for accessing customer resources.
+   *
    * @public
    */
   serviceRole?: string | undefined;
 
   /**
-   * <p>Strategy for cleaning up resources after pentest job completion.</p>
+   * Strategy for cleaning up resources after pentest job completion.
+   *
    * @public
    */
   cleanUpStrategy?: PentestCleanUpStrategy | undefined;
 
   /**
-   * <p>Max billable agent-hours for jobs created from this pentest.</p>
+   * Max billable agent-hours for jobs created from this pentest.
+   *
    * @public
    */
   maxTaskHours?: number | undefined;
 }
 
 /**
- * <p>Input for updating an existing security finding.</p>
+ * Input for updating an existing security finding.
+ *
  * @public
  */
 export interface UpdatePentestFindingInput {
   /**
-   * <p>Identifier of the finding to update.</p>
+   * Identifier of the finding to update.
+   *
    * @public
    */
   findingId: string | undefined;
 
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>Updated severity level of the identified risk.</p>
+   * Updated severity level of the identified risk.
+   *
    * @public
    */
   riskLevel?: PentestRiskLevel | undefined;
 
   /**
-   * <p>Updated status of the finding.</p>
+   * Updated status of the finding.
+   *
    * @public
    */
   status?: PentestFindingStatus | undefined;
 
   /**
-   * <p>Optional customer note for the finding.</p>
+   * Optional customer note for the finding.
+   *
    * @public
    */
   customerNote?: string | undefined;
 
   /**
-   * <p>Updated name or title of the finding.</p>
+   * Updated name or title of the finding.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Updated description of the security vulnerability.</p>
+   * Updated description of the security vulnerability.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>Updated type of security risk identified.</p>
+   * Updated type of security risk identified.
+   *
    * @public
    */
   riskType?: string | undefined;
 
   /**
-   * <p>Updated risk score associated with the finding.</p>
+   * Updated risk score associated with the finding.
+   *
    * @public
    */
   riskScore?: string | undefined;
 
   /**
-   * <p>Updated proof-of-concept code demonstrating the vulnerability.</p>
+   * Updated proof-of-concept code demonstrating the vulnerability.
+   *
    * @public
    */
   attackScript?: string | undefined;
 
   /**
-   * <p>Updated justification or evidence for the assigned risk score.</p>
+   * Updated justification or evidence for the assigned risk score.
+   *
    * @public
    */
   reasoning?: string | undefined;
 }
 
 /**
- * <p>Output for the UpdatePentestFinding operation.</p>
+ * Output for the UpdatePentestFinding operation.
+ *
  * @public
  */
 export interface UpdatePentestFindingOutput {}
 
 /**
- * <p>A GitHub repository to integrate as a resource.</p>
+ * A GitHub repository to integrate as a resource.
+ *
  * @public
  */
 export interface PentestGitHubRepositoryResource {
   /**
-   * <p>Name of the resource, such as the repository name.</p>
+   * Name of the resource, such as the repository name.
+   *
    * @public
    */
   name: string | undefined;
@@ -287,19 +329,22 @@ export interface PentestGitHubRepositoryResource {
   providerResourceId?: string | undefined;
 
   /**
-   * <p>Owner of the repository.</p>
+   * Owner of the repository.
+   *
    * @public
    */
   owner: string | undefined;
 }
 
 /**
- * <p>A GitLab project to integrate as a resource.</p>
+ * A GitLab project to integrate as a resource.
+ *
  * @public
  */
 export interface PentestGitLabRepositoryResource {
   /**
-   * <p>Name of the resource, such as the project name.</p>
+   * Name of the resource, such as the project name.
+   *
    * @public
    */
   name: string | undefined;
@@ -313,14 +358,16 @@ export interface PentestGitLabRepositoryResource {
   providerResourceId?: string | undefined;
 
   /**
-   * <p>Namespace (group or user path) that owns the project.</p>
+   * Namespace (group or user path) that owns the project.
+   *
    * @public
    */
   namespace: string | undefined;
 }
 
 /**
- * <p>A resource from a third-party provider. Set exactly one member, for the provider of the resource.</p>
+ * A resource from a third-party provider. Set exactly one member, for the provider of the resource.
+ *
  * @public
  */
 export type PentestIntegratedResource =
@@ -333,7 +380,8 @@ export type PentestIntegratedResource =
  */
 export namespace PentestIntegratedResource {
   /**
-   * <p>The GitHub repository resource information.</p>
+   * The GitHub repository resource information.
+   *
    * @public
    */
   export interface GithubRepositoryMember {
@@ -343,7 +391,8 @@ export namespace PentestIntegratedResource {
   }
 
   /**
-   * <p>The GitLab repository resource information.</p>
+   * The GitLab repository resource information.
+   *
    * @public
    */
   export interface GitlabRepositoryMember {
@@ -373,288 +422,336 @@ export namespace PentestIntegratedResource {
 }
 
 /**
- * <p>A resource to integrate, with the capabilities to enable for it.</p>
+ * A resource to integrate, with the capabilities to enable for it.
+ *
  * @public
  */
 export interface PentestIntegratedResourceInputItem {
   /**
-   * <p>Configuration of the resource.</p>
+   * Configuration of the resource.
+   *
    * @public
    */
   resource: PentestIntegratedResource | undefined;
 
   /**
-   * <p>Provider-specific capabilities for the resource.</p>
+   * Provider-specific capabilities for the resource.
+   *
    * @public
    */
   capabilities?: PentestProviderResourceCapabilities | undefined;
 }
 
 /**
- * <p>Specifies the Environment, the integration, and the resources to integrate.</p>
+ * Specifies the Environment, the integration, and the resources to integrate.
+ *
  * @public
  */
 export interface UpdatePentestIntegratedResourcesInput {
   /**
-   * <p>ID of the Continuum Environment.</p>
+   * ID of the Continuum Environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>ID of the integration.</p>
+   * ID of the integration.
+   *
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * <p>List of integrated resources.</p>
+   * List of integrated resources.
+   *
    * @public
    */
   items: PentestIntegratedResourceInputItem[] | undefined;
 }
 
 /**
- * <p>Contains no data. A successful response means that the integrated resources were updated.</p>
+ * Contains no data. A successful response means that the integrated resources were updated.
+ *
  * @public
  */
 export interface UpdatePentestIntegratedResourcesOutput {}
 
 /**
- * <p>Input for <code>UpdateSupplyChainPolicy</code>.</p>
+ * Input for `UpdateSupplyChainPolicy`.
+ *
  * @public
  */
 export interface UpdateSupplyChainPolicyRequest {
   /**
-   * <p>The ID of the policy to update.</p>
+   * The ID of the policy to update.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The updated policy. The name must match the existing name, and the rules must include every existing rule ID.</p>
+   * The updated policy. The name must match the existing name, and the rules must include every existing rule ID.
+   *
    * @public
    */
   policy: SupplyChainPolicy | undefined;
 }
 
 /**
- * <p>Output for <code>UpdateSupplyChainPolicy</code>.</p>
+ * Output for `UpdateSupplyChainPolicy`.
+ *
  * @public
  */
 export interface UpdateSupplyChainPolicyResponse {
   /**
-   * <p>The ID of the policy.</p>
+   * The ID of the policy.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The ARN of the policy.</p>
+   * The ARN of the policy.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The policy as stored after the update.</p>
+   * The policy as stored after the update.
+   *
    * @public
    */
   policy: SupplyChainPolicy | undefined;
 
   /**
-   * <p>The time the policy was created.</p>
+   * The time the policy was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time of this update.</p>
+   * The time of this update.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 }
 
 /**
- * <p>Input for <code>UpdateSupplyChainPolicyException</code>.</p>
+ * Input for `UpdateSupplyChainPolicyException`.
+ *
  * @public
  */
 export interface UpdateSupplyChainPolicyExceptionRequest {
   /**
-   * <p>The ID of the policy exception to update.</p>
+   * The ID of the policy exception to update.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The updated policy exception. The name and policyArn must match the existing exception.</p>
+   * The updated policy exception. The name and policyArn must match the existing exception.
+   *
    * @public
    */
   exception: SupplyChainPolicyException | undefined;
 }
 
 /**
- * <p>Output for <code>UpdateSupplyChainPolicyException</code>.</p>
+ * Output for `UpdateSupplyChainPolicyException`.
+ *
  * @public
  */
 export interface UpdateSupplyChainPolicyExceptionResponse {
   /**
-   * <p>The ID of the policy exception.</p>
+   * The ID of the policy exception.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The ARN of the policy exception.</p>
+   * The ARN of the policy exception.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The policy exception as stored after the update.</p>
+   * The policy exception as stored after the update.
+   *
    * @public
    */
   exception: SupplyChainPolicyException | undefined;
 
   /**
-   * <p>Computed from expiresAt at read time.</p>
+   * Computed from expiresAt at read time.
+   *
    * @public
    */
   status: ExceptionStatus | undefined;
 
   /**
-   * <p>The time the policy exception was created.</p>
+   * The time the policy exception was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time of this update.</p>
+   * The time of this update.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 }
 
 /**
- * <p>Input for updating a target domain.</p>
+ * Input for updating a target domain.
+ *
  * @public
  */
 export interface UpdateTargetDomainInput {
   /**
-   * <p>Unique identifier of the created target domain.</p>
+   * Unique identifier of the created target domain.
+   *
    * @public
    */
   targetDomainId: string | undefined;
 
   /**
-   * <p>Verification method for the target domain.</p>
+   * Verification method for the target domain.
+   *
    * @public
    */
   verificationMethod: DomainVerificationMethod | undefined;
 }
 
 /**
- * <p>Output for the UpdateTargetDomain operation.</p>
+ * Output for the UpdateTargetDomain operation.
+ *
  * @public
  */
 export interface UpdateTargetDomainOutput {
   /**
-   * <p>Unique identifier of the target domain.</p>
+   * Unique identifier of the target domain.
+   *
    * @public
    */
   targetDomainId: string | undefined;
 
   /**
-   * <p>Name of the target domain.</p>
+   * Name of the target domain.
+   *
    * @public
    */
   domainName: string | undefined;
 
   /**
-   * <p>Current verification status of the registered target domain.</p>
+   * Current verification status of the registered target domain.
+   *
    * @public
    */
   verificationStatus: TargetDomainStatus | undefined;
 
   /**
-   * <p>Reason for the current target domain verification status.</p>
+   * Reason for the current target domain verification status.
+   *
    * @public
    */
   verificationStatusReason?: string | undefined;
 
   /**
-   * <p>Verification details to verify registered target domain.</p>
+   * Verification details to verify registered target domain.
+   *
    * @public
    */
   verificationDetails?: TargetDomainVerificationDetails | undefined;
 
   /**
-   * <p>Timestamp when the target domain was registered.</p>
+   * Timestamp when the target domain was registered.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the target domain was last successfully verified.</p>
+   * Timestamp when the target domain was last successfully verified.
+   *
    * @public
    */
   verifiedAt?: Date | undefined;
 }
 
 /**
- * <p>Input for verifying ownership for a registered target domain.</p>
+ * Input for verifying ownership for a registered target domain.
+ *
  * @public
  */
 export interface VerifyTargetDomainInput {
   /**
-   * <p>Unique identifier of the target domain.</p>
+   * Unique identifier of the target domain.
+   *
    * @public
    */
   targetDomainId: string | undefined;
 }
 
 /**
- * <p>Output for verifying ownership for a registered target domain.</p>
+ * Output for verifying ownership for a registered target domain.
+ *
  * @public
  */
 export interface VerifyTargetDomainOutput {
   /**
-   * <p>Unique identifier of the target domain.</p>
+   * Unique identifier of the target domain.
+   *
    * @public
    */
   targetDomainId?: string | undefined;
 
   /**
-   * <p>Name of the registered target domain.</p>
+   * Name of the registered target domain.
+   *
    * @public
    */
   domainName?: string | undefined;
 
   /**
-   * <p>Timestamp when the target domain was registered.</p>
+   * Timestamp when the target domain was registered.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the target domain was last updated.</p>
+   * Timestamp when the target domain was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>Timestamp when the target domain was last successfully verified.</p>
+   * Timestamp when the target domain was last successfully verified.
+   *
    * @public
    */
   verifiedAt?: Date | undefined;
 
   /**
-   * <p>Current verification status of the registered target domain.</p>
+   * Current verification status of the registered target domain.
+   *
    * @public
    */
   status?: TargetDomainStatus | undefined;
 
   /**
-   * <p>Reason for the current target domain verification status.</p>
+   * Reason for the current target domain verification status.
+   *
    * @public
    */
   verificationStatusReason?: string | undefined;

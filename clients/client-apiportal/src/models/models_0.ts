@@ -44,7 +44,8 @@ export interface ACMManaged {
   domainName: string | undefined;
 
   /**
-   * The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain name.
+   * The ARN of the ACM certificate for the domain. The certificate must be in us-east-1, issued, not private, and must cover the domain
+   * name.
    * @public
    */
   certificateArn: string | undefined;
@@ -120,11 +121,11 @@ export interface ApiInventoryItem {
   /**
    * A discovered API's front-door hostname (e.g. an ALB, CloudFront, or API Gateway DNS name),
    * bounded by the DNS name limit (RFC 1035). Usually literal, but may contain placeholders:
-   *   <*>  - stands for one dot-separated part of the hostname. When 10 or more hosts differ only
+   *   &lt;*&gt;  - stands for one dot-separated part of the hostname. When 10 or more hosts differ only
    *          in that part, they fold into one, e.g. a.example.com, b.example.com, ... become
-   *          "<*>.example.com". Deeper levels fold the same way ("<*>.<*>.example.com").
+   *          "&lt;*&gt;.example.com". Deeper levels fold the same way ("&lt;*&gt;.&lt;*&gt;.example.com").
    *          The registrable domain never folds.
-   *   <ip> - an IP-literal host.
+   *   &lt;ip&gt; - an IP-literal host.
    * @public
    */
   host: string | undefined;
@@ -240,11 +241,11 @@ export interface ApiInventoryItemDetail {
   /**
    * A discovered API's front-door hostname (e.g. an ALB, CloudFront, or API Gateway DNS name),
    * bounded by the DNS name limit (RFC 1035). Usually literal, but may contain placeholders:
-   *   <*>  - stands for one dot-separated part of the hostname. When 10 or more hosts differ only
+   *   &lt;*&gt;  - stands for one dot-separated part of the hostname. When 10 or more hosts differ only
    *          in that part, they fold into one, e.g. a.example.com, b.example.com, ... become
-   *          "<*>.example.com". Deeper levels fold the same way ("<*>.<*>.example.com").
+   *          "&lt;*&gt;.example.com". Deeper levels fold the same way ("&lt;*&gt;.&lt;*&gt;.example.com").
    *          The registrable domain never folds.
-   *   <ip> - an IP-literal host.
+   *   &lt;ip&gt; - an IP-literal host.
    * @public
    */
   host: string | undefined;
@@ -584,11 +585,11 @@ export interface GetApiInventoryItemRequest {
   /**
    * A discovered API's front-door hostname (e.g. an ALB, CloudFront, or API Gateway DNS name),
    * bounded by the DNS name limit (RFC 1035). Usually literal, but may contain placeholders:
-   *   <*>  - stands for one dot-separated part of the hostname. When 10 or more hosts differ only
+   *   &lt;*&gt;  - stands for one dot-separated part of the hostname. When 10 or more hosts differ only
    *          in that part, they fold into one, e.g. a.example.com, b.example.com, ... become
-   *          "<*>.example.com". Deeper levels fold the same way ("<*>.<*>.example.com").
+   *          "&lt;*&gt;.example.com". Deeper levels fold the same way ("&lt;*&gt;.&lt;*&gt;.example.com").
    *          The registrable domain never folds.
-   *   <ip> - an IP-literal host.
+   *   &lt;ip&gt; - an IP-literal host.
    * @public
    */
   host: string | undefined;
@@ -1226,7 +1227,8 @@ export interface DiscoveryInclusionFilters {
 }
 
 /**
- * Limits organization-scoped discovery. Set exactly one member: `inclusionFilters` to discover only the matching targets, or `exclusionFilters` to discover everything except them.
+ * Limits organization-scoped discovery. Set exactly one member: `inclusionFilters` to discover only the matching targets, or
+ * `exclusionFilters` to discover everything except them.
  * @public
  */
 export type OrganizationDiscoveryFilters =
@@ -2136,7 +2138,8 @@ export interface UpdatePortalRequest {
   includedProductArns?: string[] | undefined;
 
   /**
-   * The new S3 location of the portal logo, in the form `s3://bucket/key`. An empty string removes the logo. Omit it to keep the current logo.
+   * The new S3 location of the portal logo, in the form `s3://bucket/key`. An empty string removes the logo. Omit it to keep the current
+   * logo.
    * @public
    */
   logoUri?: string | undefined;
@@ -2332,7 +2335,8 @@ export interface RuleFilter {
 }
 
 /**
- * How Managed APIs are selected for a product. With `CUSTOM`, you associate APIs yourself. With `RULE_BASED`, the APIs that match `ruleFilters` are selected.
+ * How Managed APIs are selected for a product. With `CUSTOM`, you associate APIs yourself. With `RULE_BASED`, the APIs that match
+ * `ruleFilters` are selected.
  * @public
  */
 export interface ApiSelectionConfiguration {
@@ -2549,7 +2553,8 @@ export interface GetProductRequest {
   productId: string | undefined;
 
   /**
-   * The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+   * The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your
+   * own account.
    * @public
    */
   resourceOwnerAccountId?: string | undefined;
@@ -2642,7 +2647,8 @@ export interface ListProductsRequest {
   nextToken?: string | undefined;
 
   /**
-   * Whose products to return: `SELF` for your own, `OTHER_ACCOUNTS` for products shared with you, or `ALL`. Defaults to `ALL`, or to `SELF` when `managedApiId` is supplied.
+   * Whose products to return: `SELF` for your own, `OTHER_ACCOUNTS` for products shared with you, or `ALL`. Defaults to `ALL`, or to `SELF`
+   * when `managedApiId` is supplied.
    * @public
    */
   resourceOwner?: ResourceOwner | undefined;
@@ -2755,7 +2761,8 @@ export interface CreateProductApiPageRequest {
   displayContent?: ApiPageDisplayContent | undefined;
 
   /**
-   * Whether readers can call the API from the page with Try-It. Defaults to `DISABLED`. To enable it, the page's API URL must use HTTPS on a domain that supports Try-It.
+   * Whether readers can call the API from the page with Try-It. Defaults to `DISABLED`. To enable it, the page's API URL must use HTTPS on
+   * a domain that supports Try-It.
    * @public
    */
   tryItState?: TryItState | undefined;
@@ -2880,7 +2887,8 @@ export interface GetProductApiPageRequest {
   productApiPageId: string | undefined;
 
   /**
-   * The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+   * The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your
+   * own account.
    * @public
    */
   resourceOwnerAccountId?: string | undefined;
@@ -2981,7 +2989,8 @@ export interface ListProductApiPagesRequest {
   maxResults?: number | undefined;
 
   /**
-   * The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+   * The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your
+   * own account.
    * @public
    */
   resourceOwnerAccountId?: string | undefined;
@@ -3089,7 +3098,8 @@ export interface UpdateProductApiPageRequest {
   displayContent?: ApiPageDisplayContent | undefined;
 
   /**
-   * The new Try-It setting. Omit it to keep the current setting. To enable it, the page's API URL must use HTTPS on a domain that supports Try-It.
+   * The new Try-It setting. Omit it to keep the current setting. To enable it, the page's API URL must use HTTPS on a domain that supports
+   * Try-It.
    * @public
    */
   tryItState?: TryItState | undefined;
@@ -3259,7 +3269,8 @@ export interface GetProductPageRequest {
   productPageId: string | undefined;
 
   /**
-   * The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+   * The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your
+   * own account.
    * @public
    */
   resourceOwnerAccountId?: string | undefined;
@@ -3323,7 +3334,8 @@ export interface ListProductPagesRequest {
   maxResults?: number | undefined;
 
   /**
-   * The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your own account.
+   * The AWS account ID that owns the product. Supply it to read a product shared with you by another account. Omit it for products in your
+   * own account.
    * @public
    */
   resourceOwnerAccountId?: string | undefined;
@@ -3525,7 +3537,8 @@ export interface UpdateProductRequest {
   displayOrder?: DisplayOrder | undefined;
 
   /**
-   * The new API selection settings. The selection mode must match the mode the product was created with. Omit it to keep the current settings.
+   * The new API selection settings. The selection mode must match the mode the product was created with. Omit it to keep the current
+   * settings.
    * @public
    */
   apiSelectionConfiguration?: ApiSelectionConfiguration | undefined;

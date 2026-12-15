@@ -357,7 +357,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -397,16 +398,16 @@ export type MigrationHubOrchestratorClientResolvedConfigType = __SmithyResolvedC
 /**
  * @public
  *
- *  The resolved configuration interface of MigrationHubOrchestratorClient class. This is resolved and normalized from the {@link MigrationHubOrchestratorClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MigrationHubOrchestratorClient class. This is resolved and normalized from the
+ *  {@link MigrationHubOrchestratorClientConfig | constructor configuration interface}.
  */
 export interface MigrationHubOrchestratorClientResolvedConfig extends MigrationHubOrchestratorClientResolvedConfigType {}
 
 /**
- * <p>This API reference provides descriptions, syntax, and other details about each of the
- *             actions and data types for AWS Migration Hub Orchestrator. The topic for each action shows the API
- *             request parameters and responses. Alternatively, you can use one of the AWS SDKs to
- *             access an API that is tailored to the programming language or platform that you're
- *             using.</p>
+ * This API reference provides descriptions, syntax, and other details about each of the actions and data types for AWS Migration Hub
+ * Orchestrator. The topic for each action shows the API request parameters and responses. Alternatively, you can use one of the AWS SDKs
+ * to access an API that is tailored to the programming language or platform that you're using.
+ *
  * @public
  */
 export class MigrationHubOrchestratorClient extends __Client<
@@ -416,7 +417,8 @@ export class MigrationHubOrchestratorClient extends __Client<
   MigrationHubOrchestratorClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MigrationHubOrchestratorClient class. This is resolved and normalized from the {@link MigrationHubOrchestratorClientConfig | constructor configuration interface}.
+   * The resolved configuration of MigrationHubOrchestratorClient class. This is resolved and normalized from the
+   * {@link MigrationHubOrchestratorClientConfig | constructor configuration interface}.
    */
   readonly config: MigrationHubOrchestratorClientResolvedConfig;
 

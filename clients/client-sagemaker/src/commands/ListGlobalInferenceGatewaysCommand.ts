@@ -23,7 +23,8 @@ export interface ListGlobalInferenceGatewaysCommandInput extends ListGlobalInfer
 export interface ListGlobalInferenceGatewaysCommandOutput extends ListGlobalInferenceGatewaysResponse, __MetadataBearer {}
 
 /**
- * <p>Lists summaries of the global inference gateways in your account. You can filter the results by status.</p>
+ * Lists summaries of the global inference gateways in your account. You can filter the results by status.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,8 +67,8 @@ export interface ListGlobalInferenceGatewaysCommandOutput extends ListGlobalInfe
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

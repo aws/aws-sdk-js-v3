@@ -23,7 +23,9 @@ export interface ConfigureTagsCommandInput extends ConfigureTagsRequest {}
 export interface ConfigureTagsCommandOutput extends ConfigureTagsResponse, __MetadataBearer {}
 
 /**
- * <p>Configures which resource tag keys are tracked by Health for your account. This operation replaces the existing configuration with the specified tag keys. Only configured tag keys will appear in Health event data.</p>
+ * Configures which resource tag keys are tracked by Health for your account. This operation replaces the existing configuration with the
+ * specified tag keys. Only configured tag keys will appear in Health event data.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,8 +63,8 @@ export interface ConfigureTagsCommandOutput extends ConfigureTagsResponse, __Met
  * @see {@link HealthClientResolvedConfig | config} for HealthClient's `config` shape.
  *
  * @throws {@link HealthServiceException}
- * <p>Base exception class for all service exceptions from Health service.</p>
  *
+ * Base exception class for all service exceptions from Health service.
  *
  * @public
  */

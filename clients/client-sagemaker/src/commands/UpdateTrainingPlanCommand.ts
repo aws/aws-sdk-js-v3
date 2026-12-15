@@ -23,7 +23,23 @@ export interface UpdateTrainingPlanCommandInput extends UpdateTrainingPlanReques
 export interface UpdateTrainingPlanCommandOutput extends UpdateTrainingPlanResponse, __MetadataBearer {}
 
 /**
- * <p>Use this operation to update a training plan. You can update the target resources that the plan is associated with: add a target resource so that more than one type of workload can use the plan's capacity, or remove one. Specify the complete list of target resources that you want the plan to have. Your list must differ from the plan's current list by exactly one target resource.</p> <p>When you add a target resource, the status of its association is <code>Pending</code> until the target resource can use the plan's capacity, and then <code>Active</code>. If the association fails, its status is <code>Failed</code>. To try again, call UpdateTrainingPlan with the same list. To check the status, call <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlan.html">DescribeTrainingPlan</a> and look at <code>ResourceAssociations</code>. To find which target resources a training plan offering supports, see <code>EligibleResources</code> in the response of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html">SearchTrainingPlanOfferings</a>.</p> <p>The following rules apply:</p> <ul> <li> <p>Only the account that owns the training plan can update it.</p> </li> <li> <p>The plan's status must be <code>Scheduled</code> (bought, and waiting for its start time) or <code>Active</code> (its capacity is available now).</p> </li> <li> <p>You can't remove the target resource that the plan was bought for.</p> </li> <li> <p>You can't change the target resources of an UltraServer plan.</p> </li> </ul>
+ * Use this operation to update a training plan. You can update the target resources that the plan is associated with: add a target
+ * resource so that more than one type of workload can use the plan's capacity, or remove one. Specify the complete list of target
+ * resources that you want the plan to have. Your list must differ from the plan's current list by exactly one target resource.
+ *
+ * When you add a target resource, the status of its association is `Pending` until the target resource can use the plan's capacity, and
+ * then `Active`. If the association fails, its status is `Failed`. To try again, call UpdateTrainingPlan with the same list. To check the
+ * status, call [DescribeTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeTrainingPlan.html) and look
+ * at `ResourceAssociations`. To find which target resources a training plan offering supports, see `EligibleResources` in the response of
+ * [SearchTrainingPlanOfferings](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html).
+ *
+ * The following rules apply:
+ *
+ * - Only the account that owns the training plan can update it.
+ * - The plan's status must be `Scheduled` (bought, and waiting for its start time) or `Active` (its capacity is available now).
+ * - You can't remove the target resource that the plan was bought for.
+ * - You can't change the target resources of an UltraServer plan.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -63,14 +79,16 @@ export interface UpdateTrainingPlanCommandOutput extends UpdateTrainingPlanRespo
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict when you attempted to modify a SageMaker entity such as an <code>Experiment</code> or <code>Artifact</code>.</p>
+ *
+ * There was a conflict when you attempted to modify a SageMaker entity such as an `Experiment` or `Artifact`.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

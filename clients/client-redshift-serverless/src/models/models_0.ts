@@ -21,66 +21,83 @@ import type {
 } from "./enums";
 
 /**
- * <p>An object that represents the custom domain name association.</p>
+ * An object that represents the custom domain name association.
+ *
  * @public
  */
 export interface Association {
   /**
-   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+   * The custom domain name’s certificate Amazon resource name (ARN).
+   *
    * @public
    */
   customDomainCertificateArn?: string | undefined;
 
   /**
-   * <p>The expiration time for the certificate.</p>
+   * The expiration time for the certificate.
+   *
    * @public
    */
   customDomainCertificateExpiryTime?: Date | undefined;
 
   /**
-   * <p>The custom domain name associated with the workgroup.</p>
+   * The custom domain name associated with the workgroup.
+   *
    * @public
    */
   customDomainName?: string | undefined;
 
   /**
-   * <p>The name of the workgroup associated with the database.</p>
+   * The name of the workgroup associated with the database.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 }
 
 /**
- * <p>An array of key-value pairs to set for advanced control over Amazon Redshift Serverless.</p>
+ * An array of key-value pairs to set for advanced control over Amazon Redshift Serverless.
+ *
  * @public
  */
 export interface ConfigParameter {
   /**
-   * <p>The key of the parameter. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless">Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+   * The key of the parameter. The options are `auto_mv`, `datestyle`, `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`,
+   * `enable_user_activity_logging`, `query_group`, `search_path`, `require_ssl`, `use_fips_ssl`, and either `wlm_json_configuration` or
+   * query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such
+   * as `max_scan_row_count`, `max_query_execution_time`) or use `wlm_json_configuration` to define query queues with rules, but not both.
+   * If you're using `wlm_json_configuration`, the maximum size of `parameterValue` is 8000 characters. For more information about query
+   * monitoring rules and available metrics, see [Query monitoring metrics for Amazon Redshift
+   * Serverless](https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless).
+   *
    * @public
    */
   parameterKey?: string | undefined;
 
   /**
-   * <p>The value of the parameter to set.</p>
+   * The value of the parameter to set.
+   *
    * @public
    */
   parameterValue?: string | undefined;
 }
 
 /**
- * <p>A map of key-value pairs.</p>
+ * A map of key-value pairs.
+ *
  * @public
  */
 export interface Tag {
   /**
-   * <p>The key to use in the tag.</p>
+   * The key to use in the tag.
+   *
    * @public
    */
   key: string | undefined;
 
   /**
-   * <p>The value of the tag.</p>
+   * The value of the tag.
+   *
    * @public
    */
   value: string | undefined;
@@ -91,163 +108,191 @@ export interface Tag {
  */
 export interface ConvertRecoveryPointToSnapshotRequest {
   /**
-   * <p>The unique identifier of the recovery point.</p>
+   * The unique identifier of the recovery point.
+   *
    * @public
    */
   recoveryPointId: string | undefined;
 
   /**
-   * <p>The name of the snapshot.</p>
+   * The name of the snapshot.
+   *
    * @public
    */
   snapshotName: string | undefined;
 
   /**
-   * <p>How long to retain the snapshot.</p>
+   * How long to retain the snapshot.
+   *
    * @public
    */
   retentionPeriod?: number | undefined;
 
   /**
-   * <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the created snapshot.</p>
+   * An array of [Tag objects](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html) to associate with the
+   * created snapshot.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
 }
 
 /**
- * <p>A snapshot object that contains databases.</p>
+ * A snapshot object that contains databases.
+ *
  * @public
  */
 export interface Snapshot {
   /**
-   * <p>The name of the namepsace.</p>
+   * The name of the namepsace.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the namespace the snapshot was created from.</p>
+   * The Amazon Resource Name (ARN) of the namespace the snapshot was created from.
+   *
    * @public
    */
   namespaceArn?: string | undefined;
 
   /**
-   * <p>The name of the snapshot.</p>
+   * The name of the snapshot.
+   *
    * @public
    */
   snapshotName?: string | undefined;
 
   /**
-   * <p>The timestamp of when the snapshot was created.</p>
+   * The timestamp of when the snapshot was created.
+   *
    * @public
    */
   snapshotCreateTime?: Date | undefined;
 
   /**
-   * <p>The username of the database within a snapshot.</p>
+   * The username of the database within a snapshot.
+   *
    * @public
    */
   adminUsername?: string | undefined;
 
   /**
-   * <p>The status of the snapshot.</p>
+   * The status of the snapshot.
+   *
    * @public
    */
   status?: SnapshotStatus | undefined;
 
   /**
-   * <p>The unique identifier of the KMS key used to encrypt the snapshot.</p>
+   * The unique identifier of the KMS key used to encrypt the snapshot.
+   *
    * @public
    */
   kmsKeyId?: string | undefined;
 
   /**
-   * <p>The owner Amazon Web Services; account of the snapshot.</p>
+   * The owner Amazon Web Services; account of the snapshot.
+   *
    * @public
    */
   ownerAccount?: string | undefined;
 
   /**
-   * <p>The total size, in megabytes, of how big the snapshot is.</p>
+   * The total size, in megabytes, of how big the snapshot is.
+   *
    * @public
    */
   totalBackupSizeInMegaBytes?: number | undefined;
 
   /**
-   * <p>The size of the incremental backup in megabytes.</p>
+   * The size of the incremental backup in megabytes.
+   *
    * @public
    */
   actualIncrementalBackupSizeInMegaBytes?: number | undefined;
 
   /**
-   * <p>The size in megabytes of the data that has been backed up to a snapshot.</p>
+   * The size in megabytes of the data that has been backed up to a snapshot.
+   *
    * @public
    */
   backupProgressInMegaBytes?: number | undefined;
 
   /**
-   * <p>The rate at which data is backed up into a snapshot in megabytes per second.</p>
+   * The rate at which data is backed up into a snapshot in megabytes per second.
+   *
    * @public
    */
   currentBackupRateInMegaBytesPerSecond?: number | undefined;
 
   /**
-   * <p>The estimated amount of seconds until the snapshot completes backup.</p>
+   * The estimated amount of seconds until the snapshot completes backup.
+   *
    * @public
    */
   estimatedSecondsToCompletion?: number | undefined;
 
   /**
-   * <p>The amount of time it took to back up data into a snapshot.</p>
+   * The amount of time it took to back up data into a snapshot.
+   *
    * @public
    */
   elapsedTimeInSeconds?: number | undefined;
 
   /**
-   * <p>The period of time, in days, of how long the snapshot is retained.</p>
+   * The period of time, in days, of how long the snapshot is retained.
+   *
    * @public
    */
   snapshotRetentionPeriod?: number | undefined;
 
   /**
-   * <p>The amount of days until the snapshot is deleted.</p>
+   * The amount of days until the snapshot is deleted.
+   *
    * @public
    */
   snapshotRemainingDays?: number | undefined;
 
   /**
-   * <p>The timestamp of when data within the snapshot started getting retained.</p>
+   * The timestamp of when data within the snapshot started getting retained.
+   *
    * @public
    */
   snapshotRetentionStartTime?: Date | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the snapshot.</p>
+   * The Amazon Resource Name (ARN) of the snapshot.
+   *
    * @public
    */
   snapshotArn?: string | undefined;
 
   /**
-   * <p>All of the Amazon Web Services accounts that have access to restore a snapshot to a namespace.</p>
+   * All of the Amazon Web Services accounts that have access to restore a snapshot to a namespace.
+   *
    * @public
    */
   accountsWithRestoreAccess?: string[] | undefined;
 
   /**
-   * <p>All of the Amazon Web Services accounts that have access to restore a snapshot to a provisioned cluster.</p>
+   * All of the Amazon Web Services accounts that have access to restore a snapshot to a provisioned cluster.
+   *
    * @public
    */
   accountsWithProvisionedRestoreAccess?: string[] | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.</p>
+   * The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.
+   *
    * @public
    */
   adminPasswordSecretArn?: string | undefined;
 
   /**
-   * <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>
+   * The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.
+   *
    * @public
    */
   adminPasswordSecretKmsKeyId?: string | undefined;
@@ -258,7 +303,8 @@ export interface Snapshot {
  */
 export interface ConvertRecoveryPointToSnapshotResponse {
   /**
-   * <p>The snapshot converted from the recovery point.</p>
+   * The snapshot converted from the recovery point.
+   *
    * @public
    */
   snapshot?: Snapshot | undefined;
@@ -269,19 +315,22 @@ export interface ConvertRecoveryPointToSnapshotResponse {
  */
 export interface CreateCustomDomainAssociationRequest {
   /**
-   * <p>The name of the workgroup associated with the database.</p>
+   * The name of the workgroup associated with the database.
+   *
    * @public
    */
   workgroupName: string | undefined;
 
   /**
-   * <p>The custom domain name to associate with the workgroup.</p>
+   * The custom domain name to associate with the workgroup.
+   *
    * @public
    */
   customDomainName: string | undefined;
 
   /**
-   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+   * The custom domain name’s certificate Amazon resource name (ARN).
+   *
    * @public
    */
   customDomainCertificateArn: string | undefined;
@@ -292,25 +341,29 @@ export interface CreateCustomDomainAssociationRequest {
  */
 export interface CreateCustomDomainAssociationResponse {
   /**
-   * <p>The custom domain name to associate with the workgroup.</p>
+   * The custom domain name to associate with the workgroup.
+   *
    * @public
    */
   customDomainName?: string | undefined;
 
   /**
-   * <p>The name of the workgroup associated with the database.</p>
+   * The name of the workgroup associated with the database.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 
   /**
-   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+   * The custom domain name’s certificate Amazon resource name (ARN).
+   *
    * @public
    */
   customDomainCertificateArn?: string | undefined;
 
   /**
-   * <p>The expiration time for the certificate.</p>
+   * The expiration time for the certificate.
+   *
    * @public
    */
   customDomainCertificateExpiryTime?: Date | undefined;
@@ -321,175 +374,206 @@ export interface CreateCustomDomainAssociationResponse {
  */
 export interface CreateEndpointAccessRequest {
   /**
-   * <p>The name of the VPC endpoint. An endpoint name must contain 1-30 characters. Valid characters are A-Z, a-z, 0-9, and hyphen(-). The first character must be a letter. The name can't contain two consecutive hyphens or end with a hyphen.</p>
+   * The name of the VPC endpoint. An endpoint name must contain 1-30 characters. Valid characters are A-Z, a-z, 0-9, and hyphen(-). The
+   * first character must be a letter. The name can't contain two consecutive hyphens or end with a hyphen.
+   *
    * @public
    */
   endpointName: string | undefined;
 
   /**
-   * <p>The unique identifers of subnets from which Amazon Redshift Serverless chooses one to deploy a VPC endpoint.</p>
+   * The unique identifers of subnets from which Amazon Redshift Serverless chooses one to deploy a VPC endpoint.
+   *
    * @public
    */
   subnetIds: string[] | undefined;
 
   /**
-   * <p>The name of the workgroup to associate with the VPC endpoint.</p>
+   * The name of the workgroup to associate with the VPC endpoint.
+   *
    * @public
    */
   workgroupName: string | undefined;
 
   /**
-   * <p>The unique identifiers of the security group that defines the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.</p>
+   * The unique identifiers of the security group that defines the ports, protocols, and sources for inbound traffic that you are
+   * authorizing into your endpoint.
+   *
    * @public
    */
   vpcSecurityGroupIds?: string[] | undefined;
 
   /**
-   * <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
+   * The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.
+   *
    * @public
    */
   ownerAccount?: string | undefined;
 }
 
 /**
- * <p>Contains information about a network interface in an Amazon Redshift Serverless managed VPC endpoint. </p>
+ * Contains information about a network interface in an Amazon Redshift Serverless managed VPC endpoint.
+ *
  * @public
  */
 export interface NetworkInterface {
   /**
-   * <p>The unique identifier of the network interface.</p>
+   * The unique identifier of the network interface.
+   *
    * @public
    */
   networkInterfaceId?: string | undefined;
 
   /**
-   * <p>The unique identifier of the subnet.</p>
+   * The unique identifier of the subnet.
+   *
    * @public
    */
   subnetId?: string | undefined;
 
   /**
-   * <p>The IPv4 address of the network interface within the subnet.</p>
+   * The IPv4 address of the network interface within the subnet.
+   *
    * @public
    */
   privateIpAddress?: string | undefined;
 
   /**
-   * <p>The availability Zone.</p>
+   * The availability Zone.
+   *
    * @public
    */
   availabilityZone?: string | undefined;
 
   /**
-   * <p>The IPv6 address of the network interface within the subnet.</p>
+   * The IPv6 address of the network interface within the subnet.
+   *
    * @public
    */
   ipv6Address?: string | undefined;
 }
 
 /**
- * <p>The connection endpoint for connecting to Amazon Redshift Serverless through the proxy.</p>
+ * The connection endpoint for connecting to Amazon Redshift Serverless through the proxy.
+ *
  * @public
  */
 export interface VpcEndpoint {
   /**
-   * <p>The connection endpoint ID for connecting to Amazon Redshift Serverless.</p>
+   * The connection endpoint ID for connecting to Amazon Redshift Serverless.
+   *
    * @public
    */
   vpcEndpointId?: string | undefined;
 
   /**
-   * <p>The VPC identifier that the endpoint is associated with.</p>
+   * The VPC identifier that the endpoint is associated with.
+   *
    * @public
    */
   vpcId?: string | undefined;
 
   /**
-   * <p>One or more network interfaces of the endpoint. Also known as an interface endpoint.</p>
+   * One or more network interfaces of the endpoint. Also known as an interface endpoint.
+   *
    * @public
    */
   networkInterfaces?: NetworkInterface[] | undefined;
 }
 
 /**
- * <p>Describes the members of a VPC security group.</p>
+ * Describes the members of a VPC security group.
+ *
  * @public
  */
 export interface VpcSecurityGroupMembership {
   /**
-   * <p>The unique identifier of the VPC security group.</p>
+   * The unique identifier of the VPC security group.
+   *
    * @public
    */
   vpcSecurityGroupId?: string | undefined;
 
   /**
-   * <p>The status of the VPC security group.</p>
+   * The status of the VPC security group.
+   *
    * @public
    */
   status?: string | undefined;
 }
 
 /**
- * <p>Information about an Amazon Redshift Serverless VPC endpoint.</p>
+ * Information about an Amazon Redshift Serverless VPC endpoint.
+ *
  * @public
  */
 export interface EndpointAccess {
   /**
-   * <p>The name of the VPC endpoint.</p>
+   * The name of the VPC endpoint.
+   *
    * @public
    */
   endpointName?: string | undefined;
 
   /**
-   * <p>The status of the VPC endpoint.</p>
+   * The status of the VPC endpoint.
+   *
    * @public
    */
   endpointStatus?: string | undefined;
 
   /**
-   * <p>The name of the workgroup associated with the endpoint.</p>
+   * The name of the workgroup associated with the endpoint.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 
   /**
-   * <p>The time that the endpoint was created.</p>
+   * The time that the endpoint was created.
+   *
    * @public
    */
   endpointCreateTime?: Date | undefined;
 
   /**
-   * <p>The port number on which Amazon Redshift Serverless accepts incoming connections.</p>
+   * The port number on which Amazon Redshift Serverless accepts incoming connections.
+   *
    * @public
    */
   port?: number | undefined;
 
   /**
-   * <p>The DNS address of the endpoint.</p>
+   * The DNS address of the endpoint.
+   *
    * @public
    */
   address?: string | undefined;
 
   /**
-   * <p>The unique identifier of subnets where Amazon Redshift Serverless choose to deploy the VPC endpoint.</p>
+   * The unique identifier of subnets where Amazon Redshift Serverless choose to deploy the VPC endpoint.
+   *
    * @public
    */
   subnetIds?: string[] | undefined;
 
   /**
-   * <p>The security groups associated with the endpoint.</p>
+   * The security groups associated with the endpoint.
+   *
    * @public
    */
   vpcSecurityGroups?: VpcSecurityGroupMembership[] | undefined;
 
   /**
-   * <p>The connection endpoint for connecting to Amazon Redshift Serverless.</p>
+   * The connection endpoint for connecting to Amazon Redshift Serverless.
+   *
    * @public
    */
   vpcEndpoint?: VpcEndpoint | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the VPC endpoint.</p>
+   * The Amazon Resource Name (ARN) of the VPC endpoint.
+   *
    * @public
    */
   endpointArn?: string | undefined;
@@ -500,61 +584,89 @@ export interface EndpointAccess {
  */
 export interface CreateEndpointAccessResponse {
   /**
-   * <p>The created VPC endpoint.</p>
+   * The created VPC endpoint.
+   *
    * @public
    */
   endpoint?: EndpointAccess | undefined;
 }
 
 /**
- * <p>The identity federation setting for a namespace, which controls how a TIP for IAM federated user's login is handled, and whether it is inherited from the account.</p>
+ * The identity federation setting for a namespace, which controls how a TIP for IAM federated user's login is handled, and whether it is
+ * inherited from the account.
+ *
  * @public
  */
 export interface IdentityFederationSetting {
   /**
-   * <p>The identity federation mode for the namespace, which determines how a TIP for IAM federated user's login is handled.</p> <p>Valid values are:</p> <ul> <li> <p> <code>DEFAULT</code> – Preserves existing IAM role-based access and records the IAM federated user's subject in <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html">STL_CONNECTION_LOG</a>. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED</code> – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED_WITH_GROUPS</code> – Everything in <code>FEDERATED</code>. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.</p> </li> </ul>
+   * The identity federation mode for the namespace, which determines how a TIP for IAM federated user's login is handled.
+   *
+   * Valid values are:
+   *
+   * - `DEFAULT` – Preserves existing IAM role-based access and records the IAM federated user's subject in
+   *   [STL_CONNECTION_LOG](https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html). If the IAM role has no database user,
+   *   the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that
+   *   database user exists but is not enabled for federation. Does not associate IdP groups with database roles.
+   * - `FEDERATED` – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not
+   *   associate IdP groups with database roles.
+   * - `FEDERATED_WITH_GROUPS` – Everything in `FEDERATED`. In addition, associates each IdP group with the existing database role with the
+   *   same name. Associates a group with a system-defined role only if the system roles federation setting allows it.
+   *
    * @public
    */
   mode?: IdentityFederationMode | undefined;
 
   /**
-   * <p>Whether the identity federation mode is inherited from the account. If <code>false</code>, the account-level mode is overridden for this namespace.</p>
+   * Whether the identity federation mode is inherited from the account. If `false`, the account-level mode is overridden for this
+   * namespace.
+   *
    * @public
    */
   inherited?: boolean | undefined;
 }
 
 /**
- * <p>The system roles federation setting for a namespace, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups, and whether it is inherited from the account.</p>
+ * The system roles federation setting for a namespace, which controls the Amazon Redshift system-defined roles that an identity provider
+ * (IdP) group can grant to a TIP for IAM federated user with groups, and whether it is inherited from the account.
+ *
  * @public
  */
 export interface SystemRolesFederationSetting {
   /**
-   * <p>The Amazon Redshift system-defined roles that an IdP group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html">System-defined roles</a> in the Amazon Redshift Database Developer Guide.</p>
+   * The Amazon Redshift system-defined roles that an IdP group can grant to a TIP for IAM federated user with groups. An empty list means
+   * no system-defined roles. For the available roles, see [System-defined
+   * roles](https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html) in the Amazon Redshift Database Developer Guide.
+   *
    * @public
    */
   roles?: string[] | undefined;
 
   /**
-   * <p>Whether the system roles federation setting is inherited from the account. If <code>false</code>, the account-level setting is overridden for this namespace.</p>
+   * Whether the system roles federation setting is inherited from the account. If `false`, the account-level setting is overridden for this
+   * namespace.
+   *
    * @public
    */
   inherited?: boolean | undefined;
 }
 
 /**
- * <p>The identity configuration of a namespace.</p>
+ * The identity configuration of a namespace.
+ *
  * @public
  */
 export interface IdentityConfiguration {
   /**
-   * <p>The identity federation setting for the namespace, which controls how a TIP for IAM federated user's login is handled.</p>
+   * The identity federation setting for the namespace, which controls how a TIP for IAM federated user's login is handled.
+   *
    * @public
    */
   identityFederation?: IdentityFederationSetting | undefined;
 
   /**
-   * <p>The system roles federation setting for the namespace, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.</p>
+   * The system roles federation setting for the namespace, which controls the Amazon Redshift system-defined roles that an identity
+   * provider (IdP) group can grant.
+   *
    * @public
    */
   systemRolesFederation?: SystemRolesFederationSetting | undefined;
@@ -565,223 +677,271 @@ export interface IdentityConfiguration {
  */
 export interface CreateNamespaceRequest {
   /**
-   * <p>The name of the namespace.</p>
+   * The name of the namespace.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>The username of the administrator for the first database created in the namespace.</p>
+   * The username of the administrator for the first database created in the namespace.
+   *
    * @public
    */
   adminUsername?: string | undefined;
 
   /**
-   * <p>The password of the administrator for the first database created in the namespace.</p> <p>You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. </p>
+   * The password of the administrator for the first database created in the namespace.
+   *
+   * You can't use `adminUserPassword` if `manageAdminPassword` is true.
+   *
    * @public
    */
   adminUserPassword?: string | undefined;
 
   /**
-   * <p>The name of the first database created in the namespace.</p>
+   * The name of the first database created in the namespace.
+   *
    * @public
    */
   dbName?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>
+   * The ID of the Amazon Web Services Key Management Service key used to encrypt your data.
+   *
    * @public
    */
   kmsKeyId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.</p>
+   * The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.
+   *
    * @public
    */
   defaultIamRoleArn?: string | undefined;
 
   /**
-   * <p>A list of IAM roles to associate with the namespace.</p>
+   * A list of IAM roles to associate with the namespace.
+   *
    * @public
    */
   iamRoles?: string[] | undefined;
 
   /**
-   * <p>The types of logs the namespace can export. Available export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>.</p>
+   * The types of logs the namespace can export. Available export types are `userlog`, `connectionlog`, and `useractivitylog`.
+   *
    * @public
    */
   logExports?: LogExport[] | undefined;
 
   /**
-   * <p>A list of tag instances.</p>
+   * A list of tag instances.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
 
   /**
-   * <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>
+   * If `true`, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use `adminUserPassword` if
+   * `manageAdminPassword` is true. If `manageAdminPassword` is false or not set, Amazon Redshift uses `adminUserPassword` for the admin
+   * user account's password.
+   *
    * @public
    */
   manageAdminPassword?: boolean | undefined;
 
   /**
-   * <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>
+   * The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use
+   * this parameter if `manageAdminPassword` is true.
+   *
    * @public
    */
   adminPasswordSecretKmsKeyId?: string | undefined;
 
   /**
-   * <p>The ARN for the Redshift application that integrates with IAM Identity Center.</p>
+   * The ARN for the Redshift application that integrates with IAM Identity Center.
+   *
    * @public
    */
   redshiftIdcApplicationArn?: string | undefined;
 
   /**
-   * <p>The identity configuration for the namespace.</p>
+   * The identity configuration for the namespace.
+   *
    * @public
    */
   identityConfiguration?: IdentityConfiguration | undefined;
 }
 
 /**
- * <p>Describes the state of Amazon S3 Tables system-table log publishing for a namespace.</p>
+ * Describes the state of Amazon S3 Tables system-table log publishing for a namespace.
+ *
  * @public
  */
 export interface S3TablePublishStatus {
   /**
-   * <p>The system tables currently being published.</p>
+   * The system tables currently being published.
+   *
    * @public
    */
   s3Tables?: string[] | undefined;
 
   /**
-   * <p>The identifier of the namespace in the S3 table bucket that holds the published tables.</p>
+   * The identifier of the namespace in the S3 table bucket that holds the published tables.
+   *
    * @public
    */
   s3TableNamespace?: string | undefined;
 
   /**
-   * <p>The scope currently in effect. Values are <code>namespace</code> or <code>account</code>.</p>
+   * The scope currently in effect. Values are `namespace` or `account`.
+   *
    * @public
    */
   s3TableGranularity?: S3TableGranularity | undefined;
 
   /**
-   * <p> <code>true</code> when the namespace is enrolled in every current and future system table rather than an explicit list of tables.</p>
+   * `true` when the namespace is enrolled in every current and future system table rather than an explicit list of tables.
+   *
    * @public
    */
   enabledAll?: boolean | undefined;
 
   /**
-   * <p>A map of system table name to the time that table last received data, as an ISO-8601 timestamp. A table that has not yet been ingested is absent from the map. Use it to judge data freshness.</p>
+   * A map of system table name to the time that table last received data, as an ISO-8601 timestamp. A table that has not yet been ingested
+   * is absent from the map. Use it to judge data freshness.
+   *
    * @public
    */
   lastIngestionTimes?: Record<string, string> | undefined;
 }
 
 /**
- * <p>A collection of database objects and users.</p>
+ * A collection of database objects and users.
+ *
  * @public
  */
 export interface Namespace {
   /**
-   * <p>The Amazon Resource Name (ARN) associated with a namespace.</p>
+   * The Amazon Resource Name (ARN) associated with a namespace.
+   *
    * @public
    */
   namespaceArn?: string | undefined;
 
   /**
-   * <p>The unique identifier of a namespace.</p>
+   * The unique identifier of a namespace.
+   *
    * @public
    */
   namespaceId?: string | undefined;
 
   /**
-   * <p>The name of the namespace. Must be between 3-64 alphanumeric characters in lowercase, and it cannot be a reserved word. A list of reserved words can be found in <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html">Reserved Words</a> in the Amazon Redshift Database Developer Guide.</p>
+   * The name of the namespace. Must be between 3-64 alphanumeric characters in lowercase, and it cannot be a reserved word. A list of
+   * reserved words can be found in [Reserved Words](https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html) in the Amazon
+   * Redshift Database Developer Guide.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The username of the administrator for the first database created in the namespace.</p>
+   * The username of the administrator for the first database created in the namespace.
+   *
    * @public
    */
   adminUsername?: string | undefined;
 
   /**
-   * <p>The name of the first database created in the namespace.</p>
+   * The name of the first database created in the namespace.
+   *
    * @public
    */
   dbName?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>
+   * The ID of the Amazon Web Services Key Management Service key used to encrypt your data.
+   *
    * @public
    */
   kmsKeyId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.</p>
+   * The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.
+   *
    * @public
    */
   defaultIamRoleArn?: string | undefined;
 
   /**
-   * <p>A list of IAM roles to associate with the namespace.</p>
+   * A list of IAM roles to associate with the namespace.
+   *
    * @public
    */
   iamRoles?: string[] | undefined;
 
   /**
-   * <p>The types of logs the namespace can export. Available export types are User log, Connection log, and User activity log.</p>
+   * The types of logs the namespace can export. Available export types are User log, Connection log, and User activity log.
+   *
    * @public
    */
   logExports?: LogExport[] | undefined;
 
   /**
-   * <p>The status of the namespace.</p>
+   * The status of the namespace.
+   *
    * @public
    */
   status?: NamespaceStatus | undefined;
 
   /**
-   * <p>The date of when the namespace was created.</p>
+   * The date of when the namespace was created.
+   *
    * @public
    */
   creationDate?: Date | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.</p>
+   * The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.
+   *
    * @public
    */
   adminPasswordSecretArn?: string | undefined;
 
   /**
-   * <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>
+   * The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.
+   *
    * @public
    */
   adminPasswordSecretKmsKeyId?: string | undefined;
 
   /**
-   * <p>The status of the lakehouse registration for the namespace. Indicates whether the namespace is successfully registered with Amazon Redshift federated permissions.</p>
+   * The status of the lakehouse registration for the namespace. Indicates whether the namespace is successfully registered with Amazon
+   * Redshift federated permissions.
+   *
    * @public
    */
   lakehouseRegistrationStatus?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Glue Data Catalog associated with the namespace enabled with Amazon Redshift federated permissions.</p>
+   * The Amazon Resource Name (ARN) of the Glue Data Catalog associated with the namespace enabled with Amazon Redshift federated
+   * permissions.
+   *
    * @public
    */
   catalogArn?: string | undefined;
 
   /**
-   * <p>The current Amazon S3 Tables log-publishing status for the namespace. Not returned when S3 Tables publishing has never been configured for the namespace.</p>
+   * The current Amazon S3 Tables log-publishing status for the namespace. Not returned when S3 Tables publishing has never been configured
+   * for the namespace.
+   *
    * @public
    */
   s3TablePublishStatus?: S3TablePublishStatus | undefined;
 
   /**
-   * <p>The identity configuration of the namespace.</p>
+   * The identity configuration of the namespace.
+   *
    * @public
    */
   identityConfiguration?: IdentityConfiguration | undefined;
@@ -792,7 +952,8 @@ export interface Namespace {
  */
 export interface CreateNamespaceResponse {
   /**
-   * <p>The created namespace object.</p>
+   * The created namespace object.
+   *
    * @public
    */
   namespace?: Namespace | undefined;
@@ -803,109 +964,135 @@ export interface CreateNamespaceResponse {
  */
 export interface CreateReservationRequest {
   /**
-   * <p>The number of Redshift Processing Units (RPUs) to reserve.</p>
+   * The number of Redshift Processing Units (RPUs) to reserve.
+   *
    * @public
    */
   capacity: number | undefined;
 
   /**
-   * <p>The ID of the offering associated with the reservation. The offering determines the payment schedule for the reservation.</p>
+   * The ID of the offering associated with the reservation. The offering determines the payment schedule for the reservation.
+   *
    * @public
    */
   offeringId: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. This token must be a valid UUIDv4 value. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/"> Making retries safe with idempotent APIs </a>.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. This token must be a valid UUIDv4 value. For more information about idempotency, see [Making retries safe
+   * with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * <p>The class of offering for the reservation. The offering class determines the payment schedule for the reservation.</p>
+ * The class of offering for the reservation. The offering class determines the payment schedule for the reservation.
+ *
  * @public
  */
 export interface ReservationOffering {
   /**
-   * <p>The offering identifier.</p>
+   * The offering identifier.
+   *
    * @public
    */
   offeringId?: string | undefined;
 
   /**
-   * <p>The duration, in seconds, for which the reservation reserves the RPUs.</p>
+   * The duration, in seconds, for which the reservation reserves the RPUs.
+   *
    * @public
    */
   duration?: number | undefined;
 
   /**
-   * <p>The up-front price you are charged for the reservation.</p>
+   * The up-front price you are charged for the reservation.
+   *
    * @public
    */
   upfrontCharge?: number | undefined;
 
   /**
-   * <p>The rate you are charged for each hour the reservation is active.</p>
+   * The rate you are charged for each hour the reservation is active.
+   *
    * @public
    */
   hourlyCharge?: number | undefined;
 
   /**
-   * <p>The currency code for the offering.</p>
+   * The currency code for the offering.
+   *
    * @public
    */
   currencyCode?: string | undefined;
 
   /**
-   * <p>Determines the payment schedule for the reservation.</p>
+   * Determines the payment schedule for the reservation.
+   *
    * @public
    */
   offeringType?: OfferingType | undefined;
 }
 
 /**
- * <p>Represents an Amazon Redshift Serverless reservation, which gives you the option to commit to a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.</p>
+ * Represents an Amazon Redshift Serverless reservation, which gives you the option to commit to a specified number of Redshift Processing
+ * Units (RPUs) for a year at a discount from Serverless on-demand (OD) rates.
+ *
  * @public
  */
 export interface Reservation {
   /**
-   * <p>The identifier that uniquely identifies the serverless reservation.</p>
+   * The identifier that uniquely identifies the serverless reservation.
+   *
    * @public
    */
   reservationId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies the serverless reservation.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies the serverless reservation.
+   *
    * @public
    */
   reservationArn?: string | undefined;
 
   /**
-   * <p>The start date for the serverless reservation. This is the date you created the reservation.</p>
+   * The start date for the serverless reservation. This is the date you created the reservation.
+   *
    * @public
    */
   startDate?: Date | undefined;
 
   /**
-   * <p>The end date for the serverless reservation. This date is one year after the start date that you specify.</p>
+   * The end date for the serverless reservation. This date is one year after the start date that you specify.
+   *
    * @public
    */
   endDate?: Date | undefined;
 
   /**
-   * <p>The number of Redshift Processing Units (RPUs) to reserve.</p>
+   * The number of Redshift Processing Units (RPUs) to reserve.
+   *
    * @public
    */
   capacity?: number | undefined;
 
   /**
-   * <p>The type of offering for the reservation. The offering class determines the payment schedule for the reservation.</p>
+   * The type of offering for the reservation. The offering class determines the payment schedule for the reservation.
+   *
    * @public
    */
   offering?: ReservationOffering | undefined;
 
   /**
-   * <p>The status of the reservation. Possible values include the following:</p> <ul> <li> <p> <code>payment-pending</code> </p> </li> <li> <p> <code>active</code> </p> </li> <li> <p> <code>payment-failed</code> </p> </li> <li> <p> <code>retired</code> </p> </li> </ul>
+   * The status of the reservation. Possible values include the following:
+   *
+   * - `payment-pending`
+   * - `active`
+   * - `payment-failed`
+   * - `retired`
+   *
    * @public
    */
   status?: string | undefined;
@@ -916,26 +1103,30 @@ export interface Reservation {
  */
 export interface CreateReservationResponse {
   /**
-   * <p>The reservation object that the <code>CreateReservation</code> action created.</p>
+   * The reservation object that the `CreateReservation` action created.
+   *
    * @public
    */
   reservation?: Reservation | undefined;
 }
 
 /**
- * <p>An IAM role or IAM user, identified by its ARN.</p>
+ * An IAM role or IAM user, identified by its ARN.
+ *
  * @public
  */
 export interface IamPrincipalInput {
   /**
-   * <p>The ARN of the IAM role or IAM user. The principal must be in the same account as the caller.</p>
+   * The ARN of the IAM role or IAM user. The principal must be in the same account as the caller.
+   *
    * @public
    */
   arn: string | undefined;
 }
 
 /**
- * <p>An identity principal to associate with or remove from a role type. Only IAM principals are supported.</p>
+ * An identity principal to associate with or remove from a role type. Only IAM principals are supported.
+ *
  * @public
  */
 export type PrincipalInput =
@@ -947,7 +1138,8 @@ export type PrincipalInput =
  */
 export namespace PrincipalInput {
   /**
-   * <p>An IAM role or IAM user.</p>
+   * An IAM role or IAM user.
+   *
    * @public
    */
   export interface IamMember {
@@ -978,44 +1170,60 @@ export namespace PrincipalInput {
  */
 export interface CreateRoleAssociationRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+   * The Amazon Resource Name (ARN) of the default endpoint. Only `express-default` is supported, and it must be in the same Amazon Web
+   * Services account as the caller. The ARN format is
+   * `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`, for example
+   * `arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default`.
+   *
    * @public
    */
   targetArn: string | undefined;
 
   /**
-   * <p>The case-sensitive system-defined role to associate the principal with. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. On the express configuration, <code>sys:operator</code>, <code>sys:dba</code>, and <code>sys:superuser</code> give the same permissions.</p>
+   * The case-sensitive system-defined role to associate the principal with. Valid values are `sys:superuser`, `sys:operator`, `sys:dba`,
+   * `sys:secadmin`, and `sys:monitor`. On the express configuration, `sys:operator`, `sys:dba`, and `sys:superuser` give the same
+   * permissions.
+   *
    * @public
    */
   roleType: string | undefined;
 
   /**
-   * <p>The IAM role or IAM user to associate with the role type, specified by its ARN. The principal must exist and must be in the same Amazon Web Services account as the caller.</p>
+   * The IAM role or IAM user to associate with the role type, specified by its ARN. The principal must exist and must be in the same Amazon
+   * Web Services account as the caller.
+   *
    * @public
    */
   principal: PrincipalInput | undefined;
 }
 
 /**
- * <p>An IAM role or IAM user in a role association.</p>
+ * An IAM role or IAM user in a role association.
+ *
  * @public
  */
 export interface IamPrincipalOutput {
   /**
-   * <p>The ARN of the IAM role or IAM user.</p>
+   * The ARN of the IAM role or IAM user.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The unique ID that IAM assigned to the principal. Amazon Redshift looks up this ID from the principal ARN when it creates the association. Role IDs begin with <code>AROA</code>, and user IDs begin with <code>AIDA</code>. The association is tied to this ID. A deleted and recreated IAM principal with the same ARN doesn't inherit the previous principal's association. The response omits this field when an idempotent <code>DeleteRoleAssociation</code> request finds no existing association.</p>
+   * The unique ID that IAM assigned to the principal. Amazon Redshift looks up this ID from the principal ARN when it creates the
+   * association. Role IDs begin with `AROA`, and user IDs begin with `AIDA`. The association is tied to this ID. A deleted and recreated
+   * IAM principal with the same ARN doesn't inherit the previous principal's association. The response omits this field when an idempotent
+   * `DeleteRoleAssociation` request finds no existing association.
+   *
    * @public
    */
   resolvedUniqueId?: string | undefined;
 }
 
 /**
- * <p>An identity principal returned in a role association.</p>
+ * An identity principal returned in a role association.
+ *
  * @public
  */
 export type PrincipalOutput =
@@ -1027,7 +1235,8 @@ export type PrincipalOutput =
  */
 export namespace PrincipalOutput {
   /**
-   * <p>An IAM role or IAM user.</p>
+   * An IAM role or IAM user.
+   *
    * @public
    */
   export interface IamMember {
@@ -1058,26 +1267,30 @@ export namespace PrincipalOutput {
  */
 export interface CreateRoleAssociationResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the default endpoint.</p>
+   * The Amazon Resource Name (ARN) of the default endpoint.
+   *
    * @public
    */
   targetArn?: string | undefined;
 
   /**
-   * <p>The system-defined role the principal is associated with.</p>
+   * The system-defined role the principal is associated with.
+   *
    * @public
    */
   roleType?: string | undefined;
 
   /**
-   * <p>The associated principal, including its resolved unique ID.</p>
+   * The associated principal, including its resolved unique ID.
+   *
    * @public
    */
   principal?: PrincipalOutput | undefined;
 }
 
 /**
- * <p>The schedule of when Amazon Redshift Serverless should run the scheduled action.</p>
+ * The schedule of when Amazon Redshift Serverless should run the scheduled action.
+ *
  * @public
  */
 export type Schedule =
@@ -1090,7 +1303,9 @@ export type Schedule =
  */
 export namespace Schedule {
   /**
-   * <p>The timestamp of when Amazon Redshift Serverless should run the scheduled action. Timestamp is in UTC. Format of at expression is <code>yyyy-mm-ddThh:mm:ss</code>. For example, <code>2016-03-04T17:27:00</code>.</p>
+   * The timestamp of when Amazon Redshift Serverless should run the scheduled action. Timestamp is in UTC. Format of at expression is
+   * `yyyy-mm-ddThh:mm:ss`. For example, `2016-03-04T17:27:00`.
+   *
    * @public
    */
   export interface AtMember {
@@ -1100,7 +1315,13 @@ export namespace Schedule {
   }
 
   /**
-   * <p>The cron expression to use to schedule a recurring scheduled action. Schedule invocations must be separated by at least one hour. Times are in UTC.</p> <p>Format of cron expressions is <code>(Minutes Hours Day-of-month Month Day-of-week Year)</code>. For example, <code>"(0 10 ? * MON *)"</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">Cron Expressions</a> in the <i>Amazon CloudWatch Events User Guide</i>.</p>
+   * The cron expression to use to schedule a recurring scheduled action. Schedule invocations must be separated by at least one hour. Times
+   * are in UTC.
+   *
+   * Format of cron expressions is `(Minutes Hours Day-of-month Month Day-of-week Year)`. For example, `"(0 10 ? * MON *)"`. For more
+   * information, see [Cron Expressions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions) in
+   * the *Amazon CloudWatch Events User Guide*.
+   *
    * @public
    */
   export interface CronMember {
@@ -1130,37 +1351,51 @@ export namespace Schedule {
 }
 
 /**
- * <p>The parameters that you can use to configure a <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateScheduledAction.html">scheduled action</a> to create a snapshot. For more information about creating a scheduled action, see <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateScheduledAction.html">CreateScheduledAction</a>.</p>
+ * The parameters that you can use to configure a [scheduled
+ * action](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateScheduledAction.html) to create a snapshot. For
+ * more information about creating a scheduled action, see
+ * [CreateScheduledAction](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateScheduledAction.html).
+ *
  * @public
  */
 export interface CreateSnapshotScheduleActionParameters {
   /**
-   * <p>The name of the namespace for which you want to configure a scheduled action to create a snapshot.</p>
+   * The name of the namespace for which you want to configure a scheduled action to create a snapshot.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>A string prefix that is attached to the name of the snapshot created by the scheduled action. The final name of the snapshot is the string prefix appended by the date and time of when the snapshot was created.</p>
+   * A string prefix that is attached to the name of the snapshot created by the scheduled action. The final name of the snapshot is the
+   * string prefix appended by the date and time of when the snapshot was created.
+   *
    * @public
    */
   snapshotNamePrefix: string | undefined;
 
   /**
-   * <p>The retention period of the snapshot created by the scheduled action.</p>
+   * The retention period of the snapshot created by the scheduled action.
+   *
    * @public
    */
   retentionPeriod?: number | undefined;
 
   /**
-   * <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the snapshot.</p>
+   * An array of [Tag objects](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html) to associate with the
+   * snapshot.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
 }
 
 /**
- * <p>A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target action.</p> <p> <code>"\{"CreateSnapshot": \{"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"\}\}"</code> </p>
+ * A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target
+ * action.
+ *
+ * `"\{"CreateSnapshot": \{"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"\}\}"`
+ *
  * @public
  */
 export type TargetAction =
@@ -1172,7 +1407,11 @@ export type TargetAction =
  */
 export namespace TargetAction {
   /**
-   * <p>The parameters that you can use to configure a <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateScheduledAction.html">scheduled action</a> to create a snapshot. For more information about creating a scheduled action, see <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateScheduledAction.html">CreateScheduledAction</a>.</p>
+   * The parameters that you can use to configure a [scheduled
+   * action](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateScheduledAction.html) to create a snapshot. For
+   * more information about creating a scheduled action, see
+   * [CreateScheduledAction](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateScheduledAction.html).
+   *
    * @public
    */
   export interface CreateSnapshotMember {
@@ -1203,127 +1442,177 @@ export namespace TargetAction {
  */
 export interface CreateScheduledActionRequest {
   /**
-   * <p>The name of the scheduled action.</p>
+   * The name of the scheduled action.
+   *
    * @public
    */
   scheduledActionName: string | undefined;
 
   /**
-   * <p>A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target action.</p> <p> <code>"\{"CreateSnapshot": \{"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"\}\}"</code> </p>
+   * A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target
+   * action.
+   *
+   * `"\{"CreateSnapshot": \{"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"\}\}"`
+   *
    * @public
    */
   targetAction: TargetAction | undefined;
 
   /**
-   * <p>The schedule for a one-time (at timestamp format) or recurring (cron format) scheduled action. Schedule invocations must be separated by at least one hour. Times are in UTC.</p> <ul> <li> <p>Format of at timestamp is <code>yyyy-mm-ddThh:mm:ss</code>. For example, <code>2016-03-04T17:27:00</code>.</p> </li> <li> <p>Format of cron expression is <code>(Minutes Hours Day-of-month Month Day-of-week Year)</code>. For example, <code>"(0 10 ? * MON *)"</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">Cron Expressions</a> in the <i>Amazon CloudWatch Events User Guide</i>.</p> </li> </ul>
+   * The schedule for a one-time (at timestamp format) or recurring (cron format) scheduled action. Schedule invocations must be separated
+   * by at least one hour. Times are in UTC.
+   *
+   * - Format of at timestamp is `yyyy-mm-ddThh:mm:ss`. For example, `2016-03-04T17:27:00`.
+   * - Format of cron expression is `(Minutes Hours Day-of-month Month Day-of-week Year)`. For example, `"(0 10 ? * MON *)"`. For more
+   *   information, see [Cron Expressions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions)
+   *   in the *Amazon CloudWatch Events User Guide*.
+   *
    * @public
    */
   schedule: Schedule | undefined;
 
   /**
-   * <p>The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots. (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift Management Guide</p>
+   * The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless
+   * API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots.
+   * (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with
+   * the Amazon Redshift scheduler, see [Using Identity-Based Policies for Amazon
+   * Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html) in the Amazon Redshift
+   * Management Guide
+   *
    * @public
    */
   roleArn: string | undefined;
 
   /**
-   * <p>The name of the namespace for which to create a scheduled action.</p>
+   * The name of the namespace for which to create a scheduled action.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>Indicates whether the schedule is enabled. If false, the scheduled action does not trigger. For more information about <code>state</code> of the scheduled action, see <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html">ScheduledAction</a>.</p>
+   * Indicates whether the schedule is enabled. If false, the scheduled action does not trigger. For more information about `state` of the
+   * scheduled action, see [ScheduledAction](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ScheduledAction.html).
+   *
    * @public
    */
   enabled?: boolean | undefined;
 
   /**
-   * <p>The description of the scheduled action.</p>
+   * The description of the scheduled action.
+   *
    * @public
    */
   scheduledActionDescription?: string | undefined;
 
   /**
-   * <p>The start time in UTC when the schedule is active. Before this time, the scheduled action does not trigger.</p>
+   * The start time in UTC when the schedule is active. Before this time, the scheduled action does not trigger.
+   *
    * @public
    */
   startTime?: Date | undefined;
 
   /**
-   * <p>The end time in UTC when the schedule is no longer active. After this time, the scheduled action does not trigger.</p>
+   * The end time in UTC when the schedule is no longer active. After this time, the scheduled action does not trigger.
+   *
    * @public
    */
   endTime?: Date | undefined;
 }
 
 /**
- * <p>The returned scheduled action object.</p>
+ * The returned scheduled action object.
+ *
  * @public
  */
 export interface ScheduledActionResponse {
   /**
-   * <p>The name of the scheduled action.</p>
+   * The name of the scheduled action.
+   *
    * @public
    */
   scheduledActionName?: string | undefined;
 
   /**
-   * <p>The schedule for a one-time (at timestamp format) or recurring (cron format) scheduled action. Schedule invocations must be separated by at least one hour. Times are in UTC.</p> <ul> <li> <p>Format of at timestamp is <code>yyyy-mm-ddThh:mm:ss</code>. For example, <code>2016-03-04T17:27:00</code>.</p> </li> <li> <p>Format of cron expression is <code>(Minutes Hours Day-of-month Month Day-of-week Year)</code>. For example, <code>"(0 10 ? * MON *)"</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">Cron Expressions</a> in the <i>Amazon CloudWatch Events User Guide</i>.</p> </li> </ul>
+   * The schedule for a one-time (at timestamp format) or recurring (cron format) scheduled action. Schedule invocations must be separated
+   * by at least one hour. Times are in UTC.
+   *
+   * - Format of at timestamp is `yyyy-mm-ddThh:mm:ss`. For example, `2016-03-04T17:27:00`.
+   * - Format of cron expression is `(Minutes Hours Day-of-month Month Day-of-week Year)`. For example, `"(0 10 ? * MON *)"`. For more
+   *   information, see [Cron Expressions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions)
+   *   in the *Amazon CloudWatch Events User Guide*.
+   *
    * @public
    */
   schedule?: Schedule | undefined;
 
   /**
-   * <p>The description of the scheduled action.</p>
+   * The description of the scheduled action.
+   *
    * @public
    */
   scheduledActionDescription?: string | undefined;
 
   /**
-   * <p>An array of timestamps of when the next scheduled actions will trigger.</p>
+   * An array of timestamps of when the next scheduled actions will trigger.
+   *
    * @public
    */
   nextInvocations?: Date[] | undefined;
 
   /**
-   * <p>The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots. (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift Management Guide</p>
+   * The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless
+   * API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots.
+   * (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with
+   * the Amazon Redshift scheduler, see [Using Identity-Based Policies for Amazon
+   * Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html) in the Amazon Redshift
+   * Management Guide
+   *
    * @public
    */
   roleArn?: string | undefined;
 
   /**
-   * <p>The state of the scheduled action.</p>
+   * The state of the scheduled action.
+   *
    * @public
    */
   state?: State | undefined;
 
   /**
-   * <p>The start time in UTC when the schedule is active. Before this time, the scheduled action does not trigger.</p>
+   * The start time in UTC when the schedule is active. Before this time, the scheduled action does not trigger.
+   *
    * @public
    */
   startTime?: Date | undefined;
 
   /**
-   * <p>The end time of </p>
+   * The end time of
+   *
    * @public
    */
   endTime?: Date | undefined;
 
   /**
-   * <p>A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target action.</p> <p> <code>"\{"CreateSnapshot": \{"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"\}\}"</code> </p>
+   * A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target
+   * action.
+   *
+   * `"\{"CreateSnapshot": \{"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"\}\}"`
+   *
    * @public
    */
   targetAction?: TargetAction | undefined;
 
   /**
-   * <p>The end time in UTC when the schedule is no longer active. After this time, the scheduled action does not trigger.</p>
+   * The end time in UTC when the schedule is no longer active. After this time, the scheduled action does not trigger.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The uuid of the scheduled action.</p>
+   * The uuid of the scheduled action.
+   *
    * @public
    */
   scheduledActionUuid?: string | undefined;
@@ -1334,7 +1623,8 @@ export interface ScheduledActionResponse {
  */
 export interface CreateScheduledActionResponse {
   /**
-   * <p>The returned <code>ScheduledAction</code> object that describes the properties of a scheduled action.</p>
+   * The returned `ScheduledAction` object that describes the properties of a scheduled action.
+   *
    * @public
    */
   scheduledAction?: ScheduledActionResponse | undefined;
@@ -1345,25 +1635,30 @@ export interface CreateScheduledActionResponse {
  */
 export interface CreateSnapshotRequest {
   /**
-   * <p>The namespace to create a snapshot for.</p>
+   * The namespace to create a snapshot for.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>The name of the snapshot.</p>
+   * The name of the snapshot.
+   *
    * @public
    */
   snapshotName: string | undefined;
 
   /**
-   * <p>How long to retain the created snapshot.</p>
+   * How long to retain the created snapshot.
+   *
    * @public
    */
   retentionPeriod?: number | undefined;
 
   /**
-   * <p>An array of <a href="https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html">Tag objects</a> to associate with the snapshot.</p>
+   * An array of [Tag objects](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_Tag.html) to associate with the
+   * snapshot.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
@@ -1374,7 +1669,8 @@ export interface CreateSnapshotRequest {
  */
 export interface CreateSnapshotResponse {
   /**
-   * <p>The created snapshot object.</p>
+   * The created snapshot object.
+   *
    * @public
    */
   snapshot?: Snapshot | undefined;
@@ -1385,67 +1681,78 @@ export interface CreateSnapshotResponse {
  */
 export interface CreateSnapshotCopyConfigurationRequest {
   /**
-   * <p>The name of the namespace to copy snapshots from.</p>
+   * The name of the namespace to copy snapshots from.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>The destination Amazon Web Services Region that you want to copy snapshots to.</p>
+   * The destination Amazon Web Services Region that you want to copy snapshots to.
+   *
    * @public
    */
   destinationRegion: string | undefined;
 
   /**
-   * <p>The retention period of the snapshots that you copy to the destination Amazon Web Services Region.</p>
+   * The retention period of the snapshots that you copy to the destination Amazon Web Services Region.
+   *
    * @public
    */
   snapshotRetentionPeriod?: number | undefined;
 
   /**
-   * <p>The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>
+   * The KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.
+   *
    * @public
    */
   destinationKmsKeyId?: string | undefined;
 }
 
 /**
- * <p>The object that you configure to copy snapshots from one namespace to a namespace in another Amazon Web Services Region.</p>
+ * The object that you configure to copy snapshots from one namespace to a namespace in another Amazon Web Services Region.
+ *
  * @public
  */
 export interface SnapshotCopyConfiguration {
   /**
-   * <p>The ID of the snapshot copy configuration object.</p>
+   * The ID of the snapshot copy configuration object.
+   *
    * @public
    */
   snapshotCopyConfigurationId?: string | undefined;
 
   /**
-   * <p>The ARN of the snapshot copy configuration object.</p>
+   * The ARN of the snapshot copy configuration object.
+   *
    * @public
    */
   snapshotCopyConfigurationArn?: string | undefined;
 
   /**
-   * <p>The name of the namespace to copy snapshots from in the source Amazon Web Services Region.</p>
+   * The name of the namespace to copy snapshots from in the source Amazon Web Services Region.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The destination Amazon Web Services Region to copy snapshots to.</p>
+   * The destination Amazon Web Services Region to copy snapshots to.
+   *
    * @public
    */
   destinationRegion?: string | undefined;
 
   /**
-   * <p>The retention period of snapshots that are copied to the destination Amazon Web Services Region.</p>
+   * The retention period of snapshots that are copied to the destination Amazon Web Services Region.
+   *
    * @public
    */
   snapshotRetentionPeriod?: number | undefined;
 
   /**
-   * <p>The ID of the KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.</p>
+   * The ID of the KMS key to use to encrypt your snapshots in the destination Amazon Web Services Region.
+   *
    * @public
    */
   destinationKmsKeyId?: string | undefined;
@@ -1456,7 +1763,8 @@ export interface SnapshotCopyConfiguration {
  */
 export interface CreateSnapshotCopyConfigurationResponse {
   /**
-   * <p>The snapshot copy configuration object that is returned.</p>
+   * The snapshot copy configuration object that is returned.
+   *
    * @public
    */
   snapshotCopyConfiguration: SnapshotCopyConfiguration | undefined;
@@ -1467,79 +1775,94 @@ export interface CreateSnapshotCopyConfigurationResponse {
  */
 export interface CreateUsageLimitRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Redshift Serverless resource to create the usage limit for.</p>
+   * The Amazon Resource Name (ARN) of the Amazon Redshift Serverless resource to create the usage limit for.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The type of Amazon Redshift Serverless usage to create a usage limit for.</p>
+   * The type of Amazon Redshift Serverless usage to create a usage limit for.
+   *
    * @public
    */
   usageType: UsageLimitUsageType | undefined;
 
   /**
-   * <p>The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
+   * The limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in
+   * terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.
+   *
    * @public
    */
   amount: number | undefined;
 
   /**
-   * <p>The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly.</p>
+   * The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly.
+   *
    * @public
    */
   period?: UsageLimitPeriod | undefined;
 
   /**
-   * <p>The action that Amazon Redshift Serverless takes when the limit is reached. The default is log.</p>
+   * The action that Amazon Redshift Serverless takes when the limit is reached. The default is log.
+   *
    * @public
    */
   breachAction?: UsageLimitBreachAction | undefined;
 }
 
 /**
- * <p>The usage limit object.</p>
+ * The usage limit object.
+ *
  * @public
  */
 export interface UsageLimit {
   /**
-   * <p>The identifier of the usage limit.</p>
+   * The identifier of the usage limit.
+   *
    * @public
    */
   usageLimitId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource associated with the usage limit.</p>
+   * The Amazon Resource Name (ARN) of the resource associated with the usage limit.
+   *
    * @public
    */
   usageLimitArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that identifies the Amazon Redshift Serverless resource.</p>
+   * The Amazon Resource Name (ARN) that identifies the Amazon Redshift Serverless resource.
+   *
    * @public
    */
   resourceArn?: string | undefined;
 
   /**
-   * <p>The Amazon Redshift Serverless feature to limit.</p>
+   * The Amazon Redshift Serverless feature to limit.
+   *
    * @public
    */
   usageType?: UsageLimitUsageType | undefined;
 
   /**
-   * <p>The limit amount. If time-based, this amount is in RPUs consumed per hour. If data-based, this amount is in terabytes (TB). The value must be a positive number.</p>
+   * The limit amount. If time-based, this amount is in RPUs consumed per hour. If data-based, this amount is in terabytes (TB). The value
+   * must be a positive number.
+   *
    * @public
    */
   amount?: number | undefined;
 
   /**
-   * <p>The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly.</p>
+   * The time period that the amount applies to. A weekly period begins on Sunday. The default is monthly.
+   *
    * @public
    */
   period?: UsageLimitPeriod | undefined;
 
   /**
-   * <p>The action that Amazon Redshift Serverless takes when the limit is reached.</p>
+   * The action that Amazon Redshift Serverless takes when the limit is reached.
+   *
    * @public
    */
   breachAction?: UsageLimitBreachAction | undefined;
@@ -1550,25 +1873,30 @@ export interface UsageLimit {
  */
 export interface CreateUsageLimitResponse {
   /**
-   * <p>The returned usage limit object.</p>
+   * The returned usage limit object.
+   *
    * @public
    */
   usageLimit?: UsageLimit | undefined;
 }
 
 /**
- * <p>An object that represents the price performance target settings for the workgroup.</p>
+ * An object that represents the price performance target settings for the workgroup.
+ *
  * @public
  */
 export interface PerformanceTarget {
   /**
-   * <p>Whether the price performance target is enabled for the workgroup.</p>
+   * Whether the price performance target is enabled for the workgroup.
+   *
    * @public
    */
   status?: PerformanceTargetStatus | undefined;
 
   /**
-   * <p>The target price performance level for the workgroup. Valid values include 1, 25, 50, 75, and 100. These correspond to the price performance levels LOW_COST, ECONOMICAL, BALANCED, RESOURCEFUL, and HIGH_PERFORMANCE.</p>
+   * The target price performance level for the workgroup. Valid values include 1, 25, 50, 75, and 100. These correspond to the price
+   * performance levels LOW_COST, ECONOMICAL, BALANCED, RESOURCEFUL, and HIGH_PERFORMANCE.
+   *
    * @public
    */
   level?: number | undefined;
@@ -1579,277 +1907,349 @@ export interface PerformanceTarget {
  */
 export interface CreateWorkgroupRequest {
   /**
-   * <p>The name of the created workgroup.</p>
+   * The name of the created workgroup.
+   *
    * @public
    */
   workgroupName: string | undefined;
 
   /**
-   * <p>The name of the namespace to associate with the workgroup.</p>
+   * The name of the namespace to associate with the workgroup.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).</p>
+   * The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).
+   *
    * @public
    */
   baseCapacity?: number | undefined;
 
   /**
-   * <p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC instead of over the internet.</p>
+   * The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to
+   * route traffic through your VPC instead of over the internet.
+   *
    * @public
    */
   enhancedVpcRouting?: boolean | undefined;
 
   /**
-   * <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+   * An array of parameters to set for advanced control over a database. The options are `auto_mv`, `datestyle`,
+   * `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`, `enable_user_activity_logging`, `query_group`, `search_path`,
+   * `require_ssl`, `use_fips_ssl`, and either `wlm_json_configuration` or query monitoring metrics that let you define performance
+   * boundaries. You can either specify individual query monitoring metrics (such as `max_scan_row_count`, `max_query_execution_time`) or
+   * use `wlm_json_configuration` to define query queues with rules, but not both. If you're using `wlm_json_configuration`, the maximum
+   * size of `parameterValue` is 8000 characters. For more information about query monitoring rules and available metrics, see [Query
+   * monitoring metrics for Amazon Redshift
+   * Serverless](https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless).
+   *
    * @public
    */
   configParameters?: ConfigParameter[] | undefined;
 
   /**
-   * <p>An array of security group IDs to associate with the workgroup.</p>
+   * An array of security group IDs to associate with the workgroup.
+   *
    * @public
    */
   securityGroupIds?: string[] | undefined;
 
   /**
-   * <p>An array of VPC subnet IDs to associate with the workgroup.</p>
+   * An array of VPC subnet IDs to associate with the workgroup.
+   *
    * @public
    */
   subnetIds?: string[] | undefined;
 
   /**
-   * <p>A value that specifies whether the workgroup can be accessed from a public network.</p>
+   * A value that specifies whether the workgroup can be accessed from a public network.
+   *
    * @public
    */
   publiclyAccessible?: boolean | undefined;
 
   /**
-   * <p>A array of tag instances.</p>
+   * A array of tag instances.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
 
   /**
-   * <p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>
+   * The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.
+   *
    * @public
    */
   port?: number | undefined;
 
   /**
-   * <p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>
+   * The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.
+   *
    * @public
    */
   maxCapacity?: number | undefined;
 
   /**
-   * <p>An object that represents the price performance target settings for the workgroup.</p>
+   * An object that represents the price performance target settings for the workgroup.
+   *
    * @public
    */
   pricePerformanceTarget?: PerformanceTarget | undefined;
 
   /**
-   * <p>The IP address type that the workgroup supports. Possible values are <code>ipv4</code> and <code>dualstack</code>.</p>
+   * The IP address type that the workgroup supports. Possible values are `ipv4` and `dualstack`.
+   *
    * @public
    */
   ipAddressType?: string | undefined;
 
   /**
-   * <p>An optional parameter for the name of the track for the workgroup. If you don't provide a track name, the workgroup is assigned to the <code>current</code> track.</p>
+   * An optional parameter for the name of the track for the workgroup. If you don't provide a track name, the workgroup is assigned to the
+   * `current` track.
+   *
    * @public
    */
   trackName?: string | undefined;
 
   /**
-   * <p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>
+   * If `true`, allocates additional compute resources for running automatic optimization operations.
+   *
+   * Default: false
+   *
    * @public
    */
   extraComputeForAutomaticOptimization?: boolean | undefined;
 }
 
 /**
- * <p>The VPC endpoint object.</p>
+ * The VPC endpoint object.
+ *
  * @public
  */
 export interface Endpoint {
   /**
-   * <p>The DNS address of the VPC endpoint.</p>
+   * The DNS address of the VPC endpoint.
+   *
    * @public
    */
   address?: string | undefined;
 
   /**
-   * <p>The port that Amazon Redshift Serverless listens on.</p>
+   * The port that Amazon Redshift Serverless listens on.
+   *
    * @public
    */
   port?: number | undefined;
 
   /**
-   * <p>An array of <code>VpcEndpoint</code> objects.</p>
+   * An array of `VpcEndpoint` objects.
+   *
    * @public
    */
   vpcEndpoints?: VpcEndpoint[] | undefined;
 }
 
 /**
- * <p>The collection of computing resources from which an endpoint is created.</p>
+ * The collection of computing resources from which an endpoint is created.
+ *
  * @public
  */
 export interface Workgroup {
   /**
-   * <p>The unique identifier of the workgroup.</p>
+   * The unique identifier of the workgroup.
+   *
    * @public
    */
   workgroupId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that links to the workgroup.</p>
+   * The Amazon Resource Name (ARN) that links to the workgroup.
+   *
    * @public
    */
   workgroupArn?: string | undefined;
 
   /**
-   * <p>The name of the workgroup.</p>
+   * The name of the workgroup.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 
   /**
-   * <p>The namespace the workgroup is associated with.</p>
+   * The namespace the workgroup is associated with.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).</p>
+   * The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).
+   *
    * @public
    */
   baseCapacity?: number | undefined;
 
   /**
-   * <p>The value that specifies whether to enable enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC.</p>
+   * The value that specifies whether to enable enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to
+   * route traffic through your VPC.
+   *
    * @public
    */
   enhancedVpcRouting?: boolean | undefined;
 
   /**
-   * <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+   * An array of parameters to set for advanced control over a database. The options are `auto_mv`, `datestyle`,
+   * `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`, `enable_user_activity_logging`, `query_group`, `search_path`,
+   * `require_ssl`, `use_fips_ssl`, and either `wlm_json_configuration` or query monitoring metrics that let you define performance
+   * boundaries. You can either specify individual query monitoring metrics (such as `max_scan_row_count`, `max_query_execution_time`) or
+   * use `wlm_json_configuration` to define query queues with rules, but not both. If you're using `wlm_json_configuration`, the maximum
+   * size of `parameterValue` is 8000 characters. For more information about query monitoring rules and available metrics, see [Query
+   * monitoring metrics for Amazon Redshift
+   * Serverless](https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless).
+   *
    * @public
    */
   configParameters?: ConfigParameter[] | undefined;
 
   /**
-   * <p>An array of security group IDs to associate with the workgroup.</p>
+   * An array of security group IDs to associate with the workgroup.
+   *
    * @public
    */
   securityGroupIds?: string[] | undefined;
 
   /**
-   * <p>An array of subnet IDs the workgroup is associated with.</p>
+   * An array of subnet IDs the workgroup is associated with.
+   *
    * @public
    */
   subnetIds?: string[] | undefined;
 
   /**
-   * <p>The status of the workgroup.</p>
+   * The status of the workgroup.
+   *
    * @public
    */
   status?: WorkgroupStatus | undefined;
 
   /**
-   * <p>The endpoint that is created from the workgroup.</p>
+   * The endpoint that is created from the workgroup.
+   *
    * @public
    */
   endpoint?: Endpoint | undefined;
 
   /**
-   * <p>A value that specifies whether the workgroup can be accessible from a public network.</p>
+   * A value that specifies whether the workgroup can be accessible from a public network.
+   *
    * @public
    */
   publiclyAccessible?: boolean | undefined;
 
   /**
-   * <p>The creation date of the workgroup.</p>
+   * The creation date of the workgroup.
+   *
    * @public
    */
   creationDate?: Date | undefined;
 
   /**
-   * <p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>
+   * The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.
+   *
    * @public
    */
   port?: number | undefined;
 
   /**
-   * <p>The custom domain name associated with the workgroup.</p>
+   * The custom domain name associated with the workgroup.
+   *
    * @public
    */
   customDomainName?: string | undefined;
 
   /**
-   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+   * The custom domain name’s certificate Amazon resource name (ARN).
+   *
    * @public
    */
   customDomainCertificateArn?: string | undefined;
 
   /**
-   * <p>The expiration time for the certificate.</p>
+   * The expiration time for the certificate.
+   *
    * @public
    */
   customDomainCertificateExpiryTime?: Date | undefined;
 
   /**
-   * <p>The Amazon Redshift Serverless version of your workgroup. For more information about Amazon Redshift Serverless versions, see<a href="https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html">Cluster versions for Amazon Redshift</a>.</p>
+   * The Amazon Redshift Serverless version of your workgroup. For more information about Amazon Redshift Serverless versions, see[Cluster
+   * versions for Amazon Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html).
+   *
    * @public
    */
   workgroupVersion?: string | undefined;
 
   /**
-   * <p>The patch version of your Amazon Redshift Serverless workgroup. For more information about patch versions, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html">Cluster versions for Amazon Redshift</a>.</p>
+   * The patch version of your Amazon Redshift Serverless workgroup. For more information about patch versions, see [Cluster versions for
+   * Amazon Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/cluster-versions.html).
+   *
    * @public
    */
   patchVersion?: string | undefined;
 
   /**
-   * <p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>
+   * The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.
+   *
    * @public
    */
   maxCapacity?: number | undefined;
 
   /**
-   * <p>A list of VPCs. Each entry is the unique identifier of a virtual private cloud with access to Amazon Redshift Serverless. If all of the VPCs for the grantee are allowed, it shows an asterisk.</p>
+   * A list of VPCs. Each entry is the unique identifier of a virtual private cloud with access to Amazon Redshift Serverless. If all of the
+   * VPCs for the grantee are allowed, it shows an asterisk.
+   *
    * @public
    */
   crossAccountVpcs?: string[] | undefined;
 
   /**
-   * <p>The IP address type that the workgroup supports. Possible values are <code>ipv4</code> and <code>dualstack</code>.</p>
+   * The IP address type that the workgroup supports. Possible values are `ipv4` and `dualstack`.
+   *
    * @public
    */
   ipAddressType?: string | undefined;
 
   /**
-   * <p>An object that represents the price performance target settings for the workgroup.</p>
+   * An object that represents the price performance target settings for the workgroup.
+   *
    * @public
    */
   pricePerformanceTarget?: PerformanceTarget | undefined;
 
   /**
-   * <p>The name of the track for the workgroup.</p>
+   * The name of the track for the workgroup.
+   *
    * @public
    */
   trackName?: string | undefined;
 
   /**
-   * <p>The name for the track that you want to assign to the workgroup. When the track changes, the workgroup is switched to the latest workgroup release available for the track. At this point, the track name is applied.</p>
+   * The name for the track that you want to assign to the workgroup. When the track changes, the workgroup is switched to the latest
+   * workgroup release available for the track. At this point, the track name is applied.
+   *
    * @public
    */
   pendingTrackName?: string | undefined;
 
   /**
-   * <p>A boolean value that, if <code>true</code>, indicates that the workgroup allocates additional compute resources to run automatic optimization operations.</p> <p>Default: false</p>
+   * A boolean value that, if `true`, indicates that the workgroup allocates additional compute resources to run automatic optimization
+   * operations.
+   *
+   * Default: false
+   *
    * @public
    */
   extraComputeForAutomaticOptimization?: boolean | undefined;
@@ -1860,7 +2260,8 @@ export interface Workgroup {
  */
 export interface CreateWorkgroupResponse {
   /**
-   * <p>The created workgroup object.</p>
+   * The created workgroup object.
+   *
    * @public
    */
   workgroup?: Workgroup | undefined;
@@ -1871,7 +2272,8 @@ export interface CreateWorkgroupResponse {
  */
 export interface DeleteEndpointAccessRequest {
   /**
-   * <p>The name of the VPC endpoint to delete.</p>
+   * The name of the VPC endpoint to delete.
+   *
    * @public
    */
   endpointName: string | undefined;
@@ -1882,7 +2284,8 @@ export interface DeleteEndpointAccessRequest {
  */
 export interface DeleteEndpointAccessResponse {
   /**
-   * <p>The deleted VPC endpoint.</p>
+   * The deleted VPC endpoint.
+   *
    * @public
    */
   endpoint?: EndpointAccess | undefined;
@@ -1893,7 +2296,8 @@ export interface DeleteEndpointAccessResponse {
  */
 export interface GetEndpointAccessRequest {
   /**
-   * <p>The name of the VPC endpoint to return information for.</p>
+   * The name of the VPC endpoint to return information for.
+   *
    * @public
    */
   endpointName: string | undefined;
@@ -1904,7 +2308,8 @@ export interface GetEndpointAccessRequest {
  */
 export interface GetEndpointAccessResponse {
   /**
-   * <p>The returned VPC endpoint.</p>
+   * The returned VPC endpoint.
+   *
    * @public
    */
   endpoint?: EndpointAccess | undefined;
@@ -1915,31 +2320,38 @@ export interface GetEndpointAccessResponse {
  */
 export interface ListEndpointAccessRequest {
   /**
-   * <p>If your initial <code>ListEndpointAccess</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListEndpointAccess</code> operations, which returns results in the next page.</p>
+   * If your initial `ListEndpointAccess` operation returns a `nextToken`, you can include the returned `nextToken` in following
+   * `ListEndpointAccess` operations, which returns results in the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use `nextToken` to display the next page of
+   * results.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The name of the workgroup associated with the VPC endpoint to return.</p>
+   * The name of the workgroup associated with the VPC endpoint to return.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 
   /**
-   * <p>The unique identifier of the virtual private cloud with access to Amazon Redshift Serverless.</p>
+   * The unique identifier of the virtual private cloud with access to Amazon Redshift Serverless.
+   *
    * @public
    */
   vpcId?: string | undefined;
 
   /**
-   * <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
+   * The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.
+   *
    * @public
    */
   ownerAccount?: string | undefined;
@@ -1950,13 +2362,16 @@ export interface ListEndpointAccessRequest {
  */
 export interface ListEndpointAccessResponse {
   /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * When `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page.
+   * Make the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The returned VPC endpoints.</p>
+   * The returned VPC endpoints.
+   *
    * @public
    */
   endpoints: EndpointAccess[] | undefined;
@@ -1967,13 +2382,15 @@ export interface ListEndpointAccessResponse {
  */
 export interface UpdateEndpointAccessRequest {
   /**
-   * <p>The name of the VPC endpoint to update.</p>
+   * The name of the VPC endpoint to update.
+   *
    * @public
    */
   endpointName: string | undefined;
 
   /**
-   * <p>The list of VPC security groups associated with the endpoint after the endpoint is modified.</p>
+   * The list of VPC security groups associated with the endpoint after the endpoint is modified.
+   *
    * @public
    */
   vpcSecurityGroupIds?: string[] | undefined;
@@ -1984,7 +2401,8 @@ export interface UpdateEndpointAccessRequest {
  */
 export interface UpdateEndpointAccessResponse {
   /**
-   * <p>The updated VPC endpoint.</p>
+   * The updated VPC endpoint.
+   *
    * @public
    */
   endpoint?: EndpointAccess | undefined;
@@ -1995,13 +2413,15 @@ export interface UpdateEndpointAccessResponse {
  */
 export interface DeleteCustomDomainAssociationRequest {
   /**
-   * <p>The name of the workgroup associated with the database.</p>
+   * The name of the workgroup associated with the database.
+   *
    * @public
    */
   workgroupName: string | undefined;
 
   /**
-   * <p>The custom domain name associated with the workgroup.</p>
+   * The custom domain name associated with the workgroup.
+   *
    * @public
    */
   customDomainName: string | undefined;
@@ -2017,19 +2437,22 @@ export interface DeleteCustomDomainAssociationResponse {}
  */
 export interface DeleteNamespaceRequest {
   /**
-   * <p>The name of the namespace to delete.</p>
+   * The name of the namespace to delete.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>The name of the snapshot to be created before the namespace is deleted.</p>
+   * The name of the snapshot to be created before the namespace is deleted.
+   *
    * @public
    */
   finalSnapshotName?: string | undefined;
 
   /**
-   * <p>How long to retain the final snapshot.</p>
+   * How long to retain the final snapshot.
+   *
    * @public
    */
   finalSnapshotRetentionPeriod?: number | undefined;
@@ -2040,7 +2463,8 @@ export interface DeleteNamespaceRequest {
  */
 export interface DeleteNamespaceResponse {
   /**
-   * <p>The deleted namespace object.</p>
+   * The deleted namespace object.
+   *
    * @public
    */
   namespace: Namespace | undefined;
@@ -2051,7 +2475,8 @@ export interface DeleteNamespaceResponse {
  */
 export interface DeleteResourcePolicyRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the policy to delete.</p>
+   * The Amazon Resource Name (ARN) of the policy to delete.
+   *
    * @public
    */
   resourceArn: string | undefined;
@@ -2067,19 +2492,27 @@ export interface DeleteResourcePolicyResponse {}
  */
 export interface DeleteRoleAssociationRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+   * The Amazon Resource Name (ARN) of the default endpoint. Only `express-default` is supported, and it must be in the same Amazon Web
+   * Services account as the caller. The ARN format is
+   * `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`, for example
+   * `arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default`.
+   *
    * @public
    */
   targetArn: string | undefined;
 
   /**
-   * <p>The case-sensitive system-defined role to remove the principal from. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>.</p>
+   * The case-sensitive system-defined role to remove the principal from. Valid values are `sys:superuser`, `sys:operator`, `sys:dba`,
+   * `sys:secadmin`, and `sys:monitor`.
+   *
    * @public
    */
   roleType: string | undefined;
 
   /**
-   * <p>The IAM role or IAM user to remove from the role type. Specify the ARN used to create the association. The IAM principal doesn't need to exist when you delete the association.</p>
+   * The IAM role or IAM user to remove from the role type. Specify the ARN used to create the association. The IAM principal doesn't need
+   * to exist when you delete the association.
+   *
    * @public
    */
   principal: PrincipalInput | undefined;
@@ -2090,19 +2523,23 @@ export interface DeleteRoleAssociationRequest {
  */
 export interface DeleteRoleAssociationResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the default endpoint.</p>
+   * The Amazon Resource Name (ARN) of the default endpoint.
+   *
    * @public
    */
   targetArn?: string | undefined;
 
   /**
-   * <p>The system-defined role specified in the request.</p>
+   * The system-defined role specified in the request.
+   *
    * @public
    */
   roleType?: string | undefined;
 
   /**
-   * <p>The principal from the request. If the request removed an existing association, the response includes its resolved unique ID. If no association existed, the response omits the resolved unique ID.</p>
+   * The principal from the request. If the request removed an existing association, the response includes its resolved unique ID. If no
+   * association existed, the response omits the resolved unique ID.
+   *
    * @public
    */
   principal?: PrincipalOutput | undefined;
@@ -2113,7 +2550,8 @@ export interface DeleteRoleAssociationResponse {
  */
 export interface DeleteScheduledActionRequest {
   /**
-   * <p>The name of the scheduled action to delete.</p>
+   * The name of the scheduled action to delete.
+   *
    * @public
    */
   scheduledActionName: string | undefined;
@@ -2124,7 +2562,8 @@ export interface DeleteScheduledActionRequest {
  */
 export interface DeleteScheduledActionResponse {
   /**
-   * <p>The deleted scheduled action object.</p>
+   * The deleted scheduled action object.
+   *
    * @public
    */
   scheduledAction?: ScheduledActionResponse | undefined;
@@ -2135,7 +2574,8 @@ export interface DeleteScheduledActionResponse {
  */
 export interface DeleteSnapshotRequest {
   /**
-   * <p>The name of the snapshot to be deleted.</p>
+   * The name of the snapshot to be deleted.
+   *
    * @public
    */
   snapshotName: string | undefined;
@@ -2146,7 +2586,8 @@ export interface DeleteSnapshotRequest {
  */
 export interface DeleteSnapshotResponse {
   /**
-   * <p>The deleted snapshot object.</p>
+   * The deleted snapshot object.
+   *
    * @public
    */
   snapshot?: Snapshot | undefined;
@@ -2157,7 +2598,8 @@ export interface DeleteSnapshotResponse {
  */
 export interface DeleteSnapshotCopyConfigurationRequest {
   /**
-   * <p>The ID of the snapshot copy configuration to delete.</p>
+   * The ID of the snapshot copy configuration to delete.
+   *
    * @public
    */
   snapshotCopyConfigurationId: string | undefined;
@@ -2168,7 +2610,8 @@ export interface DeleteSnapshotCopyConfigurationRequest {
  */
 export interface DeleteSnapshotCopyConfigurationResponse {
   /**
-   * <p>The deleted snapshot copy configuration object.</p>
+   * The deleted snapshot copy configuration object.
+   *
    * @public
    */
   snapshotCopyConfiguration: SnapshotCopyConfiguration | undefined;
@@ -2179,7 +2622,8 @@ export interface DeleteSnapshotCopyConfigurationResponse {
  */
 export interface DeleteUsageLimitRequest {
   /**
-   * <p>The unique identifier of the usage limit to delete.</p>
+   * The unique identifier of the usage limit to delete.
+   *
    * @public
    */
   usageLimitId: string | undefined;
@@ -2190,7 +2634,8 @@ export interface DeleteUsageLimitRequest {
  */
 export interface DeleteUsageLimitResponse {
   /**
-   * <p>The deleted usage limit object.</p>
+   * The deleted usage limit object.
+   *
    * @public
    */
   usageLimit?: UsageLimit | undefined;
@@ -2201,7 +2646,8 @@ export interface DeleteUsageLimitResponse {
  */
 export interface DeleteWorkgroupRequest {
   /**
-   * <p>The name of the workgroup to be deleted.</p>
+   * The name of the workgroup to be deleted.
+   *
    * @public
    */
   workgroupName: string | undefined;
@@ -2212,109 +2658,138 @@ export interface DeleteWorkgroupRequest {
  */
 export interface DeleteWorkgroupResponse {
   /**
-   * <p>The deleted workgroup object.</p>
+   * The deleted workgroup object.
+   *
    * @public
    */
   workgroup: Workgroup | undefined;
 }
 
 /**
- * <p>Describes the state of publishing system tables to Amazon S3 Tables for Amazon Redshift Serverless with express configuration.</p>
+ * Describes the state of publishing system tables to Amazon S3 Tables for Amazon Redshift Serverless with express configuration.
+ *
  * @public
  */
 export interface ExpressS3TablePublishStatus {
   /**
-   * <p>The system tables currently being published.</p>
+   * The system tables currently being published.
+   *
    * @public
    */
   s3Tables?: string[] | undefined;
 
   /**
-   * <p>The identifier of the namespace in the S3 table bucket that holds the published tables.</p>
+   * The identifier of the namespace in the S3 table bucket that holds the published tables.
+   *
    * @public
    */
   s3TableNamespace?: string | undefined;
 
   /**
-   * <p>The scope currently in effect: <code>workgroup</code> (Amazon Redshift Serverless with express configuration) or <code>account</code> (the Amazon Web Services account).</p>
+   * The scope currently in effect: `workgroup` (Amazon Redshift Serverless with express configuration) or `account` (the Amazon Web
+   * Services account).
+   *
    * @public
    */
   s3TableGranularity?: ExpressS3TableGranularity | undefined;
 
   /**
-   * <p> <code>true</code> when every current and future system table is published, rather than an explicit list of tables.</p>
+   * `true` when every current and future system table is published, rather than an explicit list of tables.
+   *
    * @public
    */
   enabledAll?: boolean | undefined;
 
   /**
-   * <p>A map of system table name to the time that table last received data, as an ISO-8601 timestamp. A table that hasn't been ingested yet is absent from the map. Use it to judge data freshness.</p>
+   * A map of system table name to the time that table last received data, as an ISO-8601 timestamp. A table that hasn't been ingested yet
+   * is absent from the map. Use it to judge data freshness.
+   *
    * @public
    */
   lastIngestionTimes?: Record<string, string> | undefined;
 }
 
 /**
- * <p>The current logging configuration of Amazon Redshift Serverless with express configuration.</p>
+ * The current logging configuration of Amazon Redshift Serverless with express configuration.
+ *
  * @public
  */
 export interface LoggingConfigurationStatus {
   /**
-   * <p>The types of logs exported to Amazon CloudWatch for Amazon Redshift Serverless with express configuration. An empty list means no logs are exported.</p>
+   * The types of logs exported to Amazon CloudWatch for Amazon Redshift Serverless with express configuration. An empty list means no logs
+   * are exported.
+   *
    * @public
    */
   logExports?: LogExport[] | undefined;
 
   /**
-   * <p>The current status of publishing system tables to Amazon S3 Tables. This field is present only when publishing to S3 Tables is configured. An <code>UpdateExpressConfiguration</code> response includes it only when the request enables publishing to S3 Tables. To read the status after any other update, call <code>GetExpressConfiguration</code>.</p>
+   * The current status of publishing system tables to Amazon S3 Tables. This field is present only when publishing to S3 Tables is
+   * configured. An `UpdateExpressConfiguration` response includes it only when the request enables publishing to S3 Tables. To read the
+   * status after any other update, call `GetExpressConfiguration`.
+   *
    * @public
    */
   s3TablePublishStatus?: ExpressS3TablePublishStatus | undefined;
 }
 
 /**
- * <p>The configuration of Amazon Redshift Serverless with express configuration.</p>
+ * The configuration of Amazon Redshift Serverless with express configuration.
+ *
  * @public
  */
 export interface ExpressConfiguration {
   /**
-   * <p>The Amazon Resource Name (ARN) of the default endpoint, in the form <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>.</p>
+   * The Amazon Resource Name (ARN) of the default endpoint, in the form
+   * `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`.
+   *
    * @public
    */
   workgroupArn?: string | undefined;
 
   /**
-   * <p>The name of the default endpoint. The value is always <code>express-default</code>.</p>
+   * The name of the default endpoint. The value is always `express-default`.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 
   /**
-   * <p>An array of parameters that are set for Amazon Redshift Serverless with express configuration. The response includes default values for parameters that you haven't set. Query monitoring rule parameters such as <code>max_join_row_count</code> are not returned when they are not set or are set to <code>-1</code>. The exception is <code>max_query_execution_time</code>, which defaults to <code>14400</code>.</p>
+   * An array of parameters that are set for Amazon Redshift Serverless with express configuration. The response includes default values for
+   * parameters that you haven't set. Query monitoring rule parameters such as `max_join_row_count` are not returned when they are not set
+   * or are set to `-1`. The exception is `max_query_execution_time`, which defaults to `14400`.
+   *
    * @public
    */
   configParameters?: ConfigParameter[] | undefined;
 
   /**
-   * <p>The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). The response omits this field when no maximum capacity is set. In that case, capacity scales up to 512 RPUs.</p>
+   * The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units
+   * (RPUs). The response omits this field when no maximum capacity is set. In that case, capacity scales up to 512 RPUs.
+   *
    * @public
    */
   maxCapacity?: number | undefined;
 
   /**
-   * <p>The service-managed regional endpoint that you run queries against, in the form <code>express-default.express.region.redshift-serverless.amazonaws.com</code>. The port is always <code>5439</code>.</p>
+   * The service-managed regional endpoint that you run queries against, in the form
+   * `express-default.express.region.redshift-serverless.amazonaws.com`. The port is always `5439`.
+   *
    * @public
    */
   endpoint?: Endpoint | undefined;
 
   /**
-   * <p>The name of the database. The value is always <code>dev</code>.</p>
+   * The name of the database. The value is always `dev`.
+   *
    * @public
    */
   dbName?: string | undefined;
 
   /**
-   * <p>The logging configuration of Amazon Redshift Serverless with express configuration: the audit logs exported to Amazon CloudWatch and the status of publishing system tables to Amazon S3 Tables.</p>
+   * The logging configuration of Amazon Redshift Serverless with express configuration: the audit logs exported to Amazon CloudWatch and
+   * the status of publishing system tables to Amazon S3 Tables.
+   *
    * @public
    */
   loggingConfiguration?: LoggingConfigurationStatus | undefined;
@@ -2330,49 +2805,72 @@ export interface GetExpressConfigurationRequest {}
  */
 export interface GetExpressConfigurationResponse {
   /**
-   * <p>The configuration of Amazon Redshift Serverless with express configuration.</p>
+   * The configuration of Amazon Redshift Serverless with express configuration.
+   *
    * @public
    */
   expressConfiguration: ExpressConfiguration | undefined;
 }
 
 /**
- * <p>Specifies a change to the logging configuration of Amazon Redshift Serverless with express configuration. <code>logDestinationType</code> selects the destination. When it is <code>s3table</code>, the S3 Tables members apply. Omit <code>logExports</code> in this case. When it is <code>cloudwatch</code> or omitted, <code>logExports</code> is required. Omit the S3 Tables members in this case.</p>
+ * Specifies a change to the logging configuration of Amazon Redshift Serverless with express configuration. `logDestinationType` selects
+ * the destination. When it is `s3table`, the S3 Tables members apply. Omit `logExports` in this case. When it is `cloudwatch` or omitted,
+ * `logExports` is required. Omit the S3 Tables members in this case.
+ *
  * @public
  */
 export interface LoggingConfiguration {
   /**
-   * <p>The types of logs to export to Amazon CloudWatch. Available export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>. Specify an empty list to stop exporting logs. Required when <code>logDestinationType</code> is <code>cloudwatch</code> or omitted. Can't be specified when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * The types of logs to export to Amazon CloudWatch. Available export types are `userlog`, `connectionlog`, and `useractivitylog`. Specify
+   * an empty list to stop exporting logs. Required when `logDestinationType` is `cloudwatch` or omitted. Can't be specified when
+   * `logDestinationType` is `s3table`.
+   *
    * @public
    */
   logExports?: LogExport[] | undefined;
 
   /**
-   * <p>The destination for the log data. Valid values:</p> <ul> <li> <p> <code>cloudwatch</code> - Exports audit logs to Amazon CloudWatch. This is the default.</p> </li> <li> <p> <code>s3table</code> - Publishes system tables to Amazon S3 Tables.</p> </li> </ul>
+   * The destination for the log data. Valid values:
+   *
+   * - `cloudwatch` - Exports audit logs to Amazon CloudWatch. This is the default.
+   * - `s3table` - Publishes system tables to Amazon S3 Tables.
+   *
    * @public
    */
   logDestinationType?: LogDestinationType | undefined;
 
   /**
-   * <p>Whether to enable or disable publishing system tables to Amazon S3 Tables. Valid values are <code>Enable</code> and <code>Disable</code>, and they are case-sensitive. When omitted, defaults to <code>Enable</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * Whether to enable or disable publishing system tables to Amazon S3 Tables. Valid values are `Enable` and `Disable`, and they are
+   * case-sensitive. When omitted, defaults to `Enable`. Valid only when `logDestinationType` is `s3table`.
+   *
    * @public
    */
   s3TableAction?: S3TableAction | undefined;
 
   /**
-   * <p>The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with <code>sys_</code> or the keyword <code>all</code>, in lowercase. Omitting this field, passing an empty list, or including <code>all</code> each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins
+   * with `sys_` or the keyword `all`, in lowercase. Omitting this field, passing an empty list, or including `all` each select every
+   * current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names. Valid only when
+   * `logDestinationType` is `s3table`.
+   *
    * @public
    */
   s3TableNames?: string[] | undefined;
 
   /**
-   * <p>The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys). Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is
+   * encrypted with SSE-S3 (Amazon S3 managed keys). Valid only when `logDestinationType` is `s3table`.
+   *
    * @public
    */
   s3TableKmsKeyId?: string | undefined;
 
   /**
-   * <p>The scope of the Amazon S3 Tables destination. Valid only when <code>logDestinationType</code> is <code>s3table</code>. Valid values are case-sensitive:</p> <ul> <li> <p> <code>workgroup</code> - Scopes the published tables to Amazon Redshift Serverless with express configuration. This is the default.</p> </li> <li> <p> <code>account</code> - Scopes the published tables to the Amazon Web Services account.</p> </li> </ul>
+   * The scope of the Amazon S3 Tables destination. Valid only when `logDestinationType` is `s3table`. Valid values are case-sensitive:
+   *
+   * - `workgroup` - Scopes the published tables to Amazon Redshift Serverless with express configuration. This is the default.
+   * - `account` - Scopes the published tables to the Amazon Web Services account.
+   *
    * @public
    */
   s3TableGranularity?: ExpressS3TableGranularity | undefined;
@@ -2383,19 +2881,45 @@ export interface LoggingConfiguration {
  */
 export interface UpdateExpressConfigurationRequest {
   /**
-   * <p>An array of parameters to set for advanced control over a database. The update merges with the current parameters: a parameter that you leave out of the request keeps its current value. You can set the following parameters:</p> <ul> <li> <p> <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, and <code>use_fips_ssl</code>.</p> </li> <li> <p>Query monitoring rules. To remove a rule, set its value to <code>-1</code>. Setting <code>max_query_execution_time</code> to <code>-1</code> also removes its default limit. The rules and their valid ranges are as follows:</p> <ul> <li> <p> <code>max_io_skew</code> – 0–99</p> </li> <li> <p> <code>max_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_nested_loop_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_query_blocks_read</code> – 0–1,048,575 (1 MB blocks)</p> </li> <li> <p> <code>max_query_execution_time</code> – 0–86,399 seconds (default <code>14400</code>)</p> </li> <li> <p> <code>max_query_queue_time</code> – 0–86,399 seconds</p> </li> <li> <p> <code>max_query_temp_blocks_to_disk</code> – 0–319,815,679 (1 MB blocks)</p> </li> <li> <p> <code>max_return_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_scan_row_count</code> – 0–999,999,999,999,999</p> </li> </ul> </li> </ul> <p>The following parameters, which Amazon Redshift Serverless supports, aren't supported on the express configuration: <code>wlm_json_configuration</code>, <code>require_ssl</code>, <code>max_query_cpu_time</code>, <code>max_query_cpu_usage_percent</code>, and <code>max_cpu_skew</code>. TLS is always required.</p>
+   * An array of parameters to set for advanced control over a database. The update merges with the current parameters: a parameter that you
+   * leave out of the request keeps its current value. You can set the following parameters:
+   *
+   * - `datestyle`, `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`, `enable_user_activity_logging`, `query_group`,
+   *   `search_path`, and `use_fips_ssl`.
+   * - Query monitoring rules. To remove a rule, set its value to `-1`. Setting `max_query_execution_time` to `-1` also removes its default
+   *   limit. The rules and their valid ranges are as follows:
+   *
+   *   - `max_io_skew` – 0–99
+   *   - `max_join_row_count` – 0–999,999,999,999,999
+   *   - `max_nested_loop_join_row_count` – 0–999,999,999,999,999
+   *   - `max_query_blocks_read` – 0–1,048,575 (1 MB blocks)
+   *   - `max_query_execution_time` – 0–86,399 seconds (default `14400`)
+   *   - `max_query_queue_time` – 0–86,399 seconds
+   *   - `max_query_temp_blocks_to_disk` – 0–319,815,679 (1 MB blocks)
+   *   - `max_return_row_count` – 0–999,999,999,999,999
+   *   - `max_scan_row_count` – 0–999,999,999,999,999
+   *
+   * The following parameters, which Amazon Redshift Serverless supports, aren't supported on the express configuration:
+   * `wlm_json_configuration`, `require_ssl`, `max_query_cpu_time`, `max_query_cpu_usage_percent`, and `max_cpu_skew`. TLS is always
+   * required.
+   *
    * @public
    */
   configParameters?: ConfigParameter[] | undefined;
 
   /**
-   * <p>The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). Valid values are 64–1024, in multiples of 8. To remove a previously set maximum capacity, specify <code>-1</code>. Without a maximum capacity, capacity scales up to 512 RPUs.</p>
+   * The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units
+   * (RPUs). Valid values are 64–1024, in multiples of 8. To remove a previously set maximum capacity, specify `-1`. Without a maximum
+   * capacity, capacity scales up to 512 RPUs.
+   *
    * @public
    */
   maxCapacity?: number | undefined;
 
   /**
-   * <p>The logging configuration to update: either the audit logs exported to Amazon CloudWatch, or publishing system tables to Amazon S3 Tables. You can change only one of the two in a single request.</p>
+   * The logging configuration to update: either the audit logs exported to Amazon CloudWatch, or publishing system tables to Amazon S3
+   * Tables. You can change only one of the two in a single request.
+   *
    * @public
    */
   loggingConfiguration?: LoggingConfiguration | undefined;
@@ -2406,7 +2930,8 @@ export interface UpdateExpressConfigurationRequest {
  */
 export interface UpdateExpressConfigurationResponse {
   /**
-   * <p>The updated configuration of Amazon Redshift Serverless with express configuration.</p>
+   * The updated configuration of Amazon Redshift Serverless with express configuration.
+   *
    * @public
    */
   expressConfiguration: ExpressConfiguration | undefined;
@@ -2417,25 +2942,38 @@ export interface UpdateExpressConfigurationResponse {
  */
 export interface GetCredentialsRequest {
   /**
-   * <p>The name of the database to get temporary authorization to log on to.</p> <p>Constraints:</p> <ul> <li> <p>Must be 1 to 64 alphanumeric characters or hyphens.</p> </li> <li> <p>Must contain only uppercase or lowercase letters, numbers, underscore, plus sign, period (dot), at symbol (@), or hyphen.</p> </li> <li> <p>The first character must be a letter.</p> </li> <li> <p>Must not contain a colon ( : ) or slash ( / ).</p> </li> <li> <p>Cannot be a reserved word. A list of reserved words can be found in <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html">Reserved Words </a> in the Amazon Redshift Database Developer Guide</p> </li> </ul>
+   * The name of the database to get temporary authorization to log on to.
+   *
+   * Constraints:
+   *
+   * - Must be 1 to 64 alphanumeric characters or hyphens.
+   * - Must contain only uppercase or lowercase letters, numbers, underscore, plus sign, period (dot), at symbol (@), or hyphen.
+   * - The first character must be a letter.
+   * - Must not contain a colon ( : ) or slash ( / ).
+   * - Cannot be a reserved word. A list of reserved words can be found in [Reserved
+   *   Words](https://docs.aws.amazon.com/redshift/latest/dg/r_pg_keywords.html) in the Amazon Redshift Database Developer Guide
+   *
    * @public
    */
   dbName?: string | undefined;
 
   /**
-   * <p>The number of seconds until the returned temporary password expires. The minimum is 900 seconds, and the maximum is 3600 seconds.</p>
+   * The number of seconds until the returned temporary password expires. The minimum is 900 seconds, and the maximum is 3600 seconds.
+   *
    * @public
    */
   durationSeconds?: number | undefined;
 
   /**
-   * <p>The name of the workgroup associated with the database.</p>
+   * The name of the workgroup associated with the database.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 
   /**
-   * <p>The custom domain name associated with the workgroup. The custom domain name or the workgroup name must be included in the request.</p>
+   * The custom domain name associated with the workgroup. The custom domain name or the workgroup name must be included in the request.
+   *
    * @public
    */
   customDomainName?: string | undefined;
@@ -2446,25 +2984,31 @@ export interface GetCredentialsRequest {
  */
 export interface GetCredentialsResponse {
   /**
-   * <p>A database user name that is authorized to log on to the database <code>DbName</code> using the password <code>DbPassword</code>. If the specified <code>DbUser</code> exists in the database, the new user name has the same database privileges as the the user named in <code>DbUser</code>. By default, the user is added to PUBLIC.</p>
+   * A database user name that is authorized to log on to the database `DbName` using the password `DbPassword`. If the specified `DbUser`
+   * exists in the database, the new user name has the same database privileges as the the user named in `DbUser`. By default, the user is
+   * added to PUBLIC.
+   *
    * @public
    */
   dbUser?: string | undefined;
 
   /**
-   * <p>A temporary password that authorizes the user name returned by <code>DbUser</code> to log on to the database <code>DbName</code>.</p>
+   * A temporary password that authorizes the user name returned by `DbUser` to log on to the database `DbName`.
+   *
    * @public
    */
   dbPassword?: string | undefined;
 
   /**
-   * <p>The date and time the password in <code>DbPassword</code> expires.</p>
+   * The date and time the password in `DbPassword` expires.
+   *
    * @public
    */
   expiration?: Date | undefined;
 
   /**
-   * <p>The date and time of when the <code>DbUser</code> and <code>DbPassword</code> authorization refreshes.</p>
+   * The date and time of when the `DbUser` and `DbPassword` authorization refreshes.
+   *
    * @public
    */
   nextRefreshTime?: Date | undefined;
@@ -2475,13 +3019,15 @@ export interface GetCredentialsResponse {
  */
 export interface GetCustomDomainAssociationRequest {
   /**
-   * <p>The custom domain name associated with the workgroup.</p>
+   * The custom domain name associated with the workgroup.
+   *
    * @public
    */
   customDomainName: string | undefined;
 
   /**
-   * <p>The name of the workgroup associated with the database.</p>
+   * The name of the workgroup associated with the database.
+   *
    * @public
    */
   workgroupName: string | undefined;
@@ -2492,25 +3038,29 @@ export interface GetCustomDomainAssociationRequest {
  */
 export interface GetCustomDomainAssociationResponse {
   /**
-   * <p>The custom domain name associated with the workgroup.</p>
+   * The custom domain name associated with the workgroup.
+   *
    * @public
    */
   customDomainName?: string | undefined;
 
   /**
-   * <p>The name of the workgroup associated with the database.</p>
+   * The name of the workgroup associated with the database.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 
   /**
-   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+   * The custom domain name’s certificate Amazon resource name (ARN).
+   *
    * @public
    */
   customDomainCertificateArn?: string | undefined;
 
   /**
-   * <p>The expiration time for the certificate.</p>
+   * The expiration time for the certificate.
+   *
    * @public
    */
   customDomainCertificateExpiryTime?: Date | undefined;
@@ -2521,7 +3071,14 @@ export interface GetCustomDomainAssociationResponse {
  */
 export interface GetIdentityCenterAuthTokenRequest {
   /**
-   * <p>A list of workgroup names for which to generate the Identity Center authentication token.</p> <p>Constraints:</p> <ul> <li> <p>Must contain between 1 and 20 workgroup names.</p> </li> <li> <p>Each workgroup name must be a valid Amazon Redshift Serverless workgroup identifier.</p> </li> <li> <p>All specified workgroups must have Identity Center integration enabled.</p> </li> </ul>
+   * A list of workgroup names for which to generate the Identity Center authentication token.
+   *
+   * Constraints:
+   *
+   * - Must contain between 1 and 20 workgroup names.
+   * - Each workgroup name must be a valid Amazon Redshift Serverless workgroup identifier.
+   * - All specified workgroups must have Identity Center integration enabled.
+   *
    * @public
    */
   workgroupNames: string[] | undefined;
@@ -2532,13 +3089,19 @@ export interface GetIdentityCenterAuthTokenRequest {
  */
 export interface GetIdentityCenterAuthTokenResponse {
   /**
-   * <p>The Identity Center authentication token that can be used to access data in the specified workgroups.</p> <p>This token contains the Identity Center identity information and is encrypted for secure transmission.</p>
+   * The Identity Center authentication token that can be used to access data in the specified workgroups.
+   *
+   * This token contains the Identity Center identity information and is encrypted for secure transmission.
+   *
    * @public
    */
   token?: string | undefined;
 
   /**
-   * <p>The date and time when the Identity Center authentication token expires.</p> <p>After this time, a new token must be requested for continued access.</p>
+   * The date and time when the Identity Center authentication token expires.
+   *
+   * After this time, a new token must be requested for continued access.
+   *
    * @public
    */
   expirationTime?: Date | undefined;
@@ -2549,7 +3112,8 @@ export interface GetIdentityCenterAuthTokenResponse {
  */
 export interface GetNamespaceRequest {
   /**
-   * <p>The name of the namespace to retrieve information for.</p>
+   * The name of the namespace to retrieve information for.
+   *
    * @public
    */
   namespaceName: string | undefined;
@@ -2560,7 +3124,8 @@ export interface GetNamespaceRequest {
  */
 export interface GetNamespaceResponse {
   /**
-   * <p>The returned namespace object.</p>
+   * The returned namespace object.
+   *
    * @public
    */
   namespace: Namespace | undefined;
@@ -2571,49 +3136,57 @@ export interface GetNamespaceResponse {
  */
 export interface GetRecoveryPointRequest {
   /**
-   * <p>The unique identifier of the recovery point to return information for.</p>
+   * The unique identifier of the recovery point to return information for.
+   *
    * @public
    */
   recoveryPointId: string | undefined;
 }
 
 /**
- * <p>The automatically created recovery point of a namespace. Recovery points are created every 30 minutes and kept for 24 hours.</p>
+ * The automatically created recovery point of a namespace. Recovery points are created every 30 minutes and kept for 24 hours.
+ *
  * @public
  */
 export interface RecoveryPoint {
   /**
-   * <p>The unique identifier of the recovery point.</p>
+   * The unique identifier of the recovery point.
+   *
    * @public
    */
   recoveryPointId?: string | undefined;
 
   /**
-   * <p>The time the recovery point is created.</p>
+   * The time the recovery point is created.
+   *
    * @public
    */
   recoveryPointCreateTime?: Date | undefined;
 
   /**
-   * <p>The total size of the data in the recovery point in megabytes.</p>
+   * The total size of the data in the recovery point in megabytes.
+   *
    * @public
    */
   totalSizeInMegaBytes?: number | undefined;
 
   /**
-   * <p>The name of the namespace the recovery point is associated with.</p>
+   * The name of the namespace the recovery point is associated with.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The name of the workgroup the recovery point is associated with.</p>
+   * The name of the workgroup the recovery point is associated with.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the namespace the recovery point is associated with.</p>
+   * The Amazon Resource Name (ARN) of the namespace the recovery point is associated with.
+   *
    * @public
    */
   namespaceArn?: string | undefined;
@@ -2624,7 +3197,8 @@ export interface RecoveryPoint {
  */
 export interface GetRecoveryPointResponse {
   /**
-   * <p>The returned recovery point object.</p>
+   * The returned recovery point object.
+   *
    * @public
    */
   recoveryPoint?: RecoveryPoint | undefined;
@@ -2635,7 +3209,8 @@ export interface GetRecoveryPointResponse {
  */
 export interface GetReservationRequest {
   /**
-   * <p>The ID of the reservation to retrieve.</p>
+   * The ID of the reservation to retrieve.
+   *
    * @public
    */
   reservationId: string | undefined;
@@ -2646,7 +3221,8 @@ export interface GetReservationRequest {
  */
 export interface GetReservationResponse {
   /**
-   * <p>The returned reservation object.</p>
+   * The returned reservation object.
+   *
    * @public
    */
   reservation: Reservation | undefined;
@@ -2657,7 +3233,8 @@ export interface GetReservationResponse {
  */
 export interface GetReservationOfferingRequest {
   /**
-   * <p>The identifier for the offering..</p>
+   * The identifier for the offering..
+   *
    * @public
    */
   offeringId: string | undefined;
@@ -2668,7 +3245,8 @@ export interface GetReservationOfferingRequest {
  */
 export interface GetReservationOfferingResponse {
   /**
-   * <p>The returned reservation offering. The offering determines the payment schedule for the reservation.</p>
+   * The returned reservation offering. The offering determines the payment schedule for the reservation.
+   *
    * @public
    */
   reservationOffering: ReservationOffering | undefined;
@@ -2679,25 +3257,29 @@ export interface GetReservationOfferingResponse {
  */
 export interface GetResourcePolicyRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource to return.</p>
+   * The Amazon Resource Name (ARN) of the resource to return.
+   *
    * @public
    */
   resourceArn: string | undefined;
 }
 
 /**
- * <p>The resource policy object. Currently, you can use policies to share snapshots across Amazon Web Services accounts.</p>
+ * The resource policy object. Currently, you can use policies to share snapshots across Amazon Web Services accounts.
+ *
  * @public
  */
 export interface ResourcePolicy {
   /**
-   * <p>The Amazon Resource Name (ARN) of the policy.</p>
+   * The Amazon Resource Name (ARN) of the policy.
+   *
    * @public
    */
   resourceArn?: string | undefined;
 
   /**
-   * <p>The resource policy.</p>
+   * The resource policy.
+   *
    * @public
    */
   policy?: string | undefined;
@@ -2708,7 +3290,8 @@ export interface ResourcePolicy {
  */
 export interface GetResourcePolicyResponse {
   /**
-   * <p>The returned resource policy.</p>
+   * The returned resource policy.
+   *
    * @public
    */
   resourcePolicy?: ResourcePolicy | undefined;
@@ -2719,7 +3302,8 @@ export interface GetResourcePolicyResponse {
  */
 export interface GetScheduledActionRequest {
   /**
-   * <p>The name of the scheduled action.</p>
+   * The name of the scheduled action.
+   *
    * @public
    */
   scheduledActionName: string | undefined;
@@ -2730,7 +3314,8 @@ export interface GetScheduledActionRequest {
  */
 export interface GetScheduledActionResponse {
   /**
-   * <p>The returned scheduled action object.</p>
+   * The returned scheduled action object.
+   *
    * @public
    */
   scheduledAction?: ScheduledActionResponse | undefined;
@@ -2741,19 +3326,22 @@ export interface GetScheduledActionResponse {
  */
 export interface GetSnapshotRequest {
   /**
-   * <p>The name of the snapshot to return.</p>
+   * The name of the snapshot to return.
+   *
    * @public
    */
   snapshotName?: string | undefined;
 
   /**
-   * <p>The owner Amazon Web Services account of a snapshot shared with another user.</p>
+   * The owner Amazon Web Services account of a snapshot shared with another user.
+   *
    * @public
    */
   ownerAccount?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the snapshot to return.</p>
+   * The Amazon Resource Name (ARN) of the snapshot to return.
+   *
    * @public
    */
   snapshotArn?: string | undefined;
@@ -2764,7 +3352,8 @@ export interface GetSnapshotRequest {
  */
 export interface GetSnapshotResponse {
   /**
-   * <p>The returned snapshot object.</p>
+   * The returned snapshot object.
+   *
    * @public
    */
   snapshot?: Snapshot | undefined;
@@ -2775,109 +3364,129 @@ export interface GetSnapshotResponse {
  */
 export interface GetTableRestoreStatusRequest {
   /**
-   * <p>The ID of the <code>RestoreTableFromSnapshot</code> request to return status for.</p>
+   * The ID of the `RestoreTableFromSnapshot` request to return status for.
+   *
    * @public
    */
   tableRestoreRequestId: string | undefined;
 }
 
 /**
- * <p>Contains information about a table restore request.</p>
+ * Contains information about a table restore request.
+ *
  * @public
  */
 export interface TableRestoreStatus {
   /**
-   * <p>The ID of the RestoreTableFromSnapshot request.</p>
+   * The ID of the RestoreTableFromSnapshot request.
+   *
    * @public
    */
   tableRestoreRequestId?: string | undefined;
 
   /**
-   * <p>A value that describes the current state of the table restore request. Possible values are <code>SUCCEEDED</code>, <code>FAILED</code>, <code>CANCELED</code>, <code>PENDING</code>, and <code>IN_PROGRESS</code>.</p>
+   * A value that describes the current state of the table restore request. Possible values are `SUCCEEDED`, `FAILED`, `CANCELED`,
+   * `PENDING`, and `IN_PROGRESS`.
+   *
    * @public
    */
   status?: string | undefined;
 
   /**
-   * <p>A message that explains the returned status. For example, if the status of the operation is <code>FAILED</code>, the message explains why the operation failed.</p>
+   * A message that explains the returned status. For example, if the status of the operation is `FAILED`, the message explains why the
+   * operation failed.
+   *
    * @public
    */
   message?: string | undefined;
 
   /**
-   * <p>The time that the table restore request was made, in Universal Coordinated Time (UTC).</p>
+   * The time that the table restore request was made, in Universal Coordinated Time (UTC).
+   *
    * @public
    */
   requestTime?: Date | undefined;
 
   /**
-   * <p>The namespace of the table being restored from.</p>
+   * The namespace of the table being restored from.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The name of the workgroup being restored from.</p>
+   * The name of the workgroup being restored from.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 
   /**
-   * <p>The name of the snapshot being restored from.</p>
+   * The name of the snapshot being restored from.
+   *
    * @public
    */
   snapshotName?: string | undefined;
 
   /**
-   * <p>The amount of data restored to the new table so far, in megabytes (MB).</p>
+   * The amount of data restored to the new table so far, in megabytes (MB).
+   *
    * @public
    */
   progressInMegaBytes?: number | undefined;
 
   /**
-   * <p>The total amount of data to restore to the new table, in megabytes (MB).</p>
+   * The total amount of data to restore to the new table, in megabytes (MB).
+   *
    * @public
    */
   totalDataInMegaBytes?: number | undefined;
 
   /**
-   * <p>The name of the source database being restored from.</p>
+   * The name of the source database being restored from.
+   *
    * @public
    */
   sourceDatabaseName?: string | undefined;
 
   /**
-   * <p>The name of the source schema being restored from.</p>
+   * The name of the source schema being restored from.
+   *
    * @public
    */
   sourceSchemaName?: string | undefined;
 
   /**
-   * <p>The name of the source table being restored from.</p>
+   * The name of the source table being restored from.
+   *
    * @public
    */
   sourceTableName?: string | undefined;
 
   /**
-   * <p>The name of the database to restore to.</p>
+   * The name of the database to restore to.
+   *
    * @public
    */
   targetDatabaseName?: string | undefined;
 
   /**
-   * <p>The name of the schema to restore to.</p>
+   * The name of the schema to restore to.
+   *
    * @public
    */
   targetSchemaName?: string | undefined;
 
   /**
-   * <p>The name of the table to create from the restore operation.</p>
+   * The name of the table to create from the restore operation.
+   *
    * @public
    */
   newTableName?: string | undefined;
 
   /**
-   * <p>The ID of the recovery point being restored from.</p>
+   * The ID of the recovery point being restored from.
+   *
    * @public
    */
   recoveryPointId?: string | undefined;
@@ -2888,7 +3497,8 @@ export interface TableRestoreStatus {
  */
 export interface GetTableRestoreStatusResponse {
   /**
-   * <p>The returned <code>TableRestoreStatus</code> object that contains information about the status of your <code>RestoreTableFromSnapshot</code> request.</p>
+   * The returned `TableRestoreStatus` object that contains information about the status of your `RestoreTableFromSnapshot` request.
+   *
    * @public
    */
   tableRestoreStatus?: TableRestoreStatus | undefined;
@@ -2899,49 +3509,59 @@ export interface GetTableRestoreStatusResponse {
  */
 export interface GetTrackRequest {
   /**
-   * <p>The name of the track of which its version is fetched.</p>
+   * The name of the track of which its version is fetched.
+   *
    * @public
    */
   trackName: string | undefined;
 }
 
 /**
- * <p>A track that you can switch the current track to.</p>
+ * A track that you can switch the current track to.
+ *
  * @public
  */
 export interface UpdateTarget {
   /**
-   * <p>The name of the new track.</p>
+   * The name of the new track.
+   *
    * @public
    */
   trackName?: string | undefined;
 
   /**
-   * <p>The workgroup version for the new track.</p>
+   * The workgroup version for the new track.
+   *
    * @public
    */
   workgroupVersion?: string | undefined;
 }
 
 /**
- * <p>Defines a track that determines which Amazon Redshift version to apply after a new version is released. If the value for <code>ServerlessTrack</code> is <code>current</code>, the workgroup is updated to the most recently certified release. If the value is <code>trailing</code>, the workgroup is updated to the previously certified release.</p>
+ * Defines a track that determines which Amazon Redshift version to apply after a new version is released. If the value for
+ * `ServerlessTrack` is `current`, the workgroup is updated to the most recently certified release. If the value is `trailing`, the
+ * workgroup is updated to the previously certified release.
+ *
  * @public
  */
 export interface ServerlessTrack {
   /**
-   * <p>The name of the track. Valid values are <code>current</code> and <code>trailing</code>.</p>
+   * The name of the track. Valid values are `current` and `trailing`.
+   *
    * @public
    */
   trackName?: string | undefined;
 
   /**
-   * <p>The workgroup version number for the workgroup release.</p>
+   * The workgroup version number for the workgroup release.
+   *
    * @public
    */
   workgroupVersion?: string | undefined;
 
   /**
-   * <p>An array of <code>UpdateTarget</code> objects to update with the track.</p>
+   * An array of `UpdateTarget` objects to update with the track.
+   *
    * @public
    */
   updateTargets?: UpdateTarget[] | undefined;
@@ -2952,7 +3572,8 @@ export interface ServerlessTrack {
  */
 export interface GetTrackResponse {
   /**
-   * <p>The version of the specified track.</p>
+   * The version of the specified track.
+   *
    * @public
    */
   track?: ServerlessTrack | undefined;
@@ -2963,7 +3584,8 @@ export interface GetTrackResponse {
  */
 export interface GetUsageLimitRequest {
   /**
-   * <p>The unique identifier of the usage limit to return information for.</p>
+   * The unique identifier of the usage limit to return information for.
+   *
    * @public
    */
   usageLimitId: string | undefined;
@@ -2974,7 +3596,8 @@ export interface GetUsageLimitRequest {
  */
 export interface GetUsageLimitResponse {
   /**
-   * <p>The returned usage limit object.</p>
+   * The returned usage limit object.
+   *
    * @public
    */
   usageLimit?: UsageLimit | undefined;
@@ -2985,7 +3608,8 @@ export interface GetUsageLimitResponse {
  */
 export interface GetWorkgroupRequest {
   /**
-   * <p>The name of the workgroup to return information for.</p>
+   * The name of the workgroup to return information for.
+   *
    * @public
    */
   workgroupName: string | undefined;
@@ -2996,7 +3620,8 @@ export interface GetWorkgroupRequest {
  */
 export interface GetWorkgroupResponse {
   /**
-   * <p>The returned workgroup object.</p>
+   * The returned workgroup object.
+   *
    * @public
    */
   workgroup: Workgroup | undefined;
@@ -3007,25 +3632,31 @@ export interface GetWorkgroupResponse {
  */
 export interface ListCustomDomainAssociationsRequest {
   /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * When `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page.
+   * Make the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use `nextToken` to display the next page of
+   * results.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The custom domain name associated with the workgroup.</p>
+   * The custom domain name associated with the workgroup.
+   *
    * @public
    */
   customDomainName?: string | undefined;
 
   /**
-   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+   * The custom domain name’s certificate Amazon resource name (ARN).
+   *
    * @public
    */
   customDomainCertificateArn?: string | undefined;
@@ -3036,13 +3667,16 @@ export interface ListCustomDomainAssociationsRequest {
  */
 export interface ListCustomDomainAssociationsResponse {
   /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * When `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page.
+   * Make the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>A list of Association objects.</p>
+   * A list of Association objects.
+   *
    * @public
    */
   associations?: Association[] | undefined;
@@ -3053,55 +3687,66 @@ export interface ListCustomDomainAssociationsResponse {
  */
 export interface ListManagedWorkgroupsRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog.</p>
+   * The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog.
+   *
    * @public
    */
   sourceArn?: string | undefined;
 
   /**
-   * <p>If your initial ListManagedWorkgroups operation returns a nextToken, you can include the returned nextToken in following ListManagedWorkgroups operations, which returns results in the next page.</p>
+   * If your initial ListManagedWorkgroups operation returns a nextToken, you can include the returned nextToken in following
+   * ListManagedWorkgroups operations, which returns results in the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of
+   * results.
+   *
    * @public
    */
   maxResults?: number | undefined;
 }
 
 /**
- * <p>A collection of Amazon Redshift compute resources managed by Glue.</p>
+ * A collection of Amazon Redshift compute resources managed by Glue.
+ *
  * @public
  */
 export interface ManagedWorkgroupListItem {
   /**
-   * <p>The name of the managed workgroup.</p>
+   * The name of the managed workgroup.
+   *
    * @public
    */
   managedWorkgroupName?: string | undefined;
 
   /**
-   * <p>The unique identifier of the managed workgroup.</p>
+   * The unique identifier of the managed workgroup.
+   *
    * @public
    */
   managedWorkgroupId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog.</p>
+   * The Amazon Resource Name (ARN) for the managed workgroup in the Glue Data Catalog.
+   *
    * @public
    */
   sourceArn?: string | undefined;
 
   /**
-   * <p>The status of the managed workgroup.</p>
+   * The status of the managed workgroup.
+   *
    * @public
    */
   status?: ManagedWorkgroupStatus | undefined;
 
   /**
-   * <p>The creation date of the managed workgroup.</p>
+   * The creation date of the managed workgroup.
+   *
    * @public
    */
   creationDate?: Date | undefined;
@@ -3112,13 +3757,16 @@ export interface ManagedWorkgroupListItem {
  */
 export interface ListManagedWorkgroupsResponse {
   /**
-   * <p>If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token.</p>
+   * If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. To
+   * retrieve the next page, make the call again using the returned token.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The returned array of managed workgroups.</p>
+   * The returned array of managed workgroups.
+   *
    * @public
    */
   managedWorkgroups?: ManagedWorkgroupListItem[] | undefined;
@@ -3129,13 +3777,17 @@ export interface ListManagedWorkgroupsResponse {
  */
 export interface ListNamespacesRequest {
   /**
-   * <p>If your initial <code>ListNamespaces</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListNamespaces</code> operations, which returns results in the next page.</p>
+   * If your initial `ListNamespaces` operation returns a `nextToken`, you can include the returned `nextToken` in following
+   * `ListNamespaces` operations, which returns results in the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use `nextToken` to display the next page of
+   * results.
+   *
    * @public
    */
   maxResults?: number | undefined;
@@ -3146,13 +3798,16 @@ export interface ListNamespacesRequest {
  */
 export interface ListNamespacesResponse {
   /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * When `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page.
+   * Make the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The list of returned namespaces.</p>
+   * The list of returned namespaces.
+   *
    * @public
    */
   namespaces: Namespace[] | undefined;
@@ -3163,37 +3818,45 @@ export interface ListNamespacesResponse {
  */
 export interface ListRecoveryPointsRequest {
   /**
-   * <p>If your initial <code>ListRecoveryPoints</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListRecoveryPoints</code> operations, which returns results in the next page.</p>
+   * If your initial `ListRecoveryPoints` operation returns a `nextToken`, you can include the returned `nextToken` in following
+   * `ListRecoveryPoints` operations, which returns results in the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use `nextToken` to display the next page of
+   * results.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The time when the recovery point's creation was initiated.</p>
+   * The time when the recovery point's creation was initiated.
+   *
    * @public
    */
   startTime?: Date | undefined;
 
   /**
-   * <p>The time when creation of the recovery point finished.</p>
+   * The time when creation of the recovery point finished.
+   *
    * @public
    */
   endTime?: Date | undefined;
 
   /**
-   * <p>The name of the namespace to list recovery points for.</p>
+   * The name of the namespace to list recovery points for.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the namespace from which to list recovery points.</p>
+   * The Amazon Resource Name (ARN) of the namespace from which to list recovery points.
+   *
    * @public
    */
   namespaceArn?: string | undefined;
@@ -3204,13 +3867,16 @@ export interface ListRecoveryPointsRequest {
  */
 export interface ListRecoveryPointsResponse {
   /**
-   * <p>The returned recovery point objects.</p>
+   * The returned recovery point objects.
+   *
    * @public
    */
   recoveryPoints?: RecoveryPoint[] | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3221,13 +3887,16 @@ export interface ListRecoveryPointsResponse {
  */
 export interface ListReservationOfferingsRequest {
   /**
-   * <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+   * The token for the next set of items to return. (You received this token from a previous call.)
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+   * The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the
+   * next set of results.
+   *
    * @public
    */
   maxResults?: number | undefined;
@@ -3238,13 +3907,15 @@ export interface ListReservationOfferingsRequest {
  */
 export interface ListReservationOfferingsResponse {
   /**
-   * <p>The returned list of reservation offerings.</p>
+   * The returned list of reservation offerings.
+   *
    * @public
    */
   reservationOfferingsList: ReservationOffering[] | undefined;
 
   /**
-   * <p>The token to use when requesting the next set of items.</p>
+   * The token to use when requesting the next set of items.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3255,13 +3926,16 @@ export interface ListReservationOfferingsResponse {
  */
 export interface ListReservationsRequest {
   /**
-   * <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
+   * The token for the next set of items to return. (You received this token from a previous call.)
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the next set of results.</p>
+   * The maximum number of items to return for this call. The call also returns a token that you can specify in a subsequent call to get the
+   * next set of results.
+   *
    * @public
    */
   maxResults?: number | undefined;
@@ -3272,13 +3946,15 @@ export interface ListReservationsRequest {
  */
 export interface ListReservationsResponse {
   /**
-   * <p>The serverless reservations returned by the request.</p>
+   * The serverless reservations returned by the request.
+   *
    * @public
    */
   reservationsList: Reservation[] | undefined;
 
   /**
-   * <p>The token to use when requesting the next set of items.</p>
+   * The token to use when requesting the next set of items.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3289,31 +3965,40 @@ export interface ListReservationsResponse {
  */
 export interface ListRoleAssociationsRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+   * The Amazon Resource Name (ARN) of the default endpoint. Only `express-default` is supported, and it must be in the same Amazon Web
+   * Services account as the caller. The ARN format is
+   * `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`, for example
+   * `arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default`.
+   *
    * @public
    */
   targetArn: string | undefined;
 
   /**
-   * <p>The case-sensitive system-defined role to list principals for. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. When omitted, returns all existing role associations for the target, grouped by role type.</p>
+   * The case-sensitive system-defined role to list principals for. Valid values are `sys:superuser`, `sys:operator`, `sys:dba`,
+   * `sys:secadmin`, and `sys:monitor`. When omitted, returns all existing role associations for the target, grouped by role type.
+   *
    * @public
    */
   roleType?: string | undefined;
 }
 
 /**
- * <p>A system-defined role and the principals associated with it.</p>
+ * A system-defined role and the principals associated with it.
+ *
  * @public
  */
 export interface RoleAssociationEntry {
   /**
-   * <p>The system-defined role.</p>
+   * The system-defined role.
+   *
    * @public
    */
   roleType: string | undefined;
 
   /**
-   * <p>The principals associated with the role type.</p>
+   * The principals associated with the role type.
+   *
    * @public
    */
   principals: PrincipalOutput[] | undefined;
@@ -3324,13 +4009,15 @@ export interface RoleAssociationEntry {
  */
 export interface ListRoleAssociationsResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the default endpoint.</p>
+   * The Amazon Resource Name (ARN) of the default endpoint.
+   *
    * @public
    */
   targetArn?: string | undefined;
 
   /**
-   * <p>The existing role associations, grouped by role type. The list is empty when no associations match the request.</p>
+   * The existing role associations, grouped by role type. The list is empty when no associations match the request.
+   *
    * @public
    */
   roleAssociations: RoleAssociationEntry[] | undefined;
@@ -3341,37 +4028,44 @@ export interface ListRoleAssociationsResponse {
  */
 export interface ListScheduledActionsRequest {
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. Use <code>nextToken</code> to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. Use `nextToken` to display the next page of results.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The name of namespace associated with the scheduled action to retrieve.</p>
+   * The name of namespace associated with the scheduled action to retrieve.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 }
 
 /**
- * <p>Contains names of objects associated with a scheduled action.</p>
+ * Contains names of objects associated with a scheduled action.
+ *
  * @public
  */
 export interface ScheduledActionAssociation {
   /**
-   * <p>Name of associated Amazon Redshift Serverless namespace.</p>
+   * Name of associated Amazon Redshift Serverless namespace.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>Name of associated scheduled action.</p>
+   * Name of associated scheduled action.
+   *
    * @public
    */
   scheduledActionName?: string | undefined;
@@ -3382,13 +4076,16 @@ export interface ScheduledActionAssociation {
  */
 export interface ListScheduledActionsResponse {
   /**
-   * <p>If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. Make the
+   * call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>All of the returned scheduled action association objects.</p>
+   * All of the returned scheduled action association objects.
+   *
    * @public
    */
   scheduledActions?: ScheduledActionAssociation[] | undefined;
@@ -3399,19 +4096,24 @@ export interface ListScheduledActionsResponse {
  */
 export interface ListSnapshotCopyConfigurationsRequest {
   /**
-   * <p>The namespace from which to list all snapshot copy configurations.</p>
+   * The namespace from which to list all snapshot copy configurations.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use `nextToken` to display the next page of
+   * results.
+   *
    * @public
    */
   maxResults?: number | undefined;
@@ -3422,13 +4124,16 @@ export interface ListSnapshotCopyConfigurationsRequest {
  */
 export interface ListSnapshotCopyConfigurationsResponse {
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>All of the returned snapshot copy configurations.</p>
+   * All of the returned snapshot copy configurations.
+   *
    * @public
    */
   snapshotCopyConfigurations: SnapshotCopyConfiguration[] | undefined;
@@ -3439,43 +4144,52 @@ export interface ListSnapshotCopyConfigurationsResponse {
  */
 export interface ListSnapshotsRequest {
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use `nextToken` to display the next page of
+   * results.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The namespace from which to list all snapshots.</p>
+   * The namespace from which to list all snapshots.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the namespace from which to list all snapshots.</p>
+   * The Amazon Resource Name (ARN) of the namespace from which to list all snapshots.
+   *
    * @public
    */
   namespaceArn?: string | undefined;
 
   /**
-   * <p>The owner Amazon Web Services account of the snapshot.</p>
+   * The owner Amazon Web Services account of the snapshot.
+   *
    * @public
    */
   ownerAccount?: string | undefined;
 
   /**
-   * <p>The time when the creation of the snapshot was initiated.</p>
+   * The time when the creation of the snapshot was initiated.
+   *
    * @public
    */
   startTime?: Date | undefined;
 
   /**
-   * <p>The timestamp showing when the snapshot creation finished.</p>
+   * The timestamp showing when the snapshot creation finished.
+   *
    * @public
    */
   endTime?: Date | undefined;
@@ -3486,13 +4200,16 @@ export interface ListSnapshotsRequest {
  */
 export interface ListSnapshotsResponse {
   /**
-   * <p>If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make
+   * the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>All of the returned snapshot objects.</p>
+   * All of the returned snapshot objects.
+   *
    * @public
    */
   snapshots?: Snapshot[] | undefined;
@@ -3503,25 +4220,31 @@ export interface ListSnapshotsResponse {
  */
 export interface ListTableRestoreStatusRequest {
   /**
-   * <p>If your initial <code>ListTableRestoreStatus</code> operation returns a nextToken, you can include the returned <code>nextToken</code> in following <code>ListTableRestoreStatus</code> operations. This will return results on the next page.</p>
+   * If your initial `ListTableRestoreStatus` operation returns a nextToken, you can include the returned `nextToken` in following
+   * `ListTableRestoreStatus` operations. This will return results on the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of
+   * results.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The namespace from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations .</p>
+   * The namespace from which to list all of the statuses of `RestoreTableFromSnapshot` operations .
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The workgroup from which to list all of the statuses of <code>RestoreTableFromSnapshot</code> operations.</p>
+   * The workgroup from which to list all of the statuses of `RestoreTableFromSnapshot` operations.
+   *
    * @public
    */
   workgroupName?: string | undefined;
@@ -3532,13 +4255,16 @@ export interface ListTableRestoreStatusRequest {
  */
 export interface ListTableRestoreStatusResponse {
   /**
-   * <p>If your initial <code>ListTableRestoreStatus</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListTableRestoreStatus</code> operations. This will returns results on the next page.</p>
+   * If your initial `ListTableRestoreStatus` operation returns a `nextToken`, you can include the returned `nextToken` in following
+   * `ListTableRestoreStatus` operations. This will returns results on the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The array of returned <code>TableRestoreStatus</code> objects.</p>
+   * The array of returned `TableRestoreStatus` objects.
+   *
    * @public
    */
   tableRestoreStatuses?: TableRestoreStatus[] | undefined;
@@ -3549,7 +4275,8 @@ export interface ListTableRestoreStatusResponse {
  */
 export interface ListTagsForResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
+   * The Amazon Resource Name (ARN) of the resource to list tags for.
+   *
    * @public
    */
   resourceArn: string | undefined;
@@ -3560,7 +4287,8 @@ export interface ListTagsForResourceRequest {
  */
 export interface ListTagsForResourceResponse {
   /**
-   * <p>A map of the key-value pairs assigned to the resource.</p>
+   * A map of the key-value pairs assigned to the resource.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
@@ -3571,13 +4299,18 @@ export interface ListTagsForResourceResponse {
  */
 export interface ListTracksRequest {
   /**
-   * <p>If your initial <code>ListTracksRequest</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListTracksRequest</code> operations, which returns results in the next page.</p>
+   * If your initial `ListTracksRequest` operation returns a `nextToken`, you can include the returned `nextToken` in following
+   * `ListTracksRequest` operations, which returns results in the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of response records to return in each call. If the number of remaining response records exceeds the specified MaxRecords value, a value is returned in a marker field of the response. You can retrieve the next set of records by retrying the command with the returned marker value.</p>
+   * The maximum number of response records to return in each call. If the number of remaining response records exceeds the specified
+   * MaxRecords value, a value is returned in a marker field of the response. You can retrieve the next set of records by retrying the
+   * command with the returned marker value.
+   *
    * @public
    */
   maxResults?: number | undefined;
@@ -3588,13 +4321,16 @@ export interface ListTracksRequest {
  */
 export interface ListTracksResponse {
   /**
-   * <p>The returned tracks.</p>
+   * The returned tracks.
+   *
    * @public
    */
   tracks?: ServerlessTrack[] | undefined;
 
   /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * When `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page.
+   * Make the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3605,25 +4341,31 @@ export interface ListTracksResponse {
  */
 export interface ListUsageLimitsRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) associated with the resource whose usage limits you want to list.</p>
+   * The Amazon Resource Name (ARN) associated with the resource whose usage limits you want to list.
+   *
    * @public
    */
   resourceArn?: string | undefined;
 
   /**
-   * <p>The Amazon Redshift Serverless feature whose limits you want to see.</p>
+   * The Amazon Redshift Serverless feature whose limits you want to see.
+   *
    * @public
    */
   usageType?: UsageLimitUsageType | undefined;
 
   /**
-   * <p>If your initial <code>ListUsageLimits</code> operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following <code>ListUsageLimits</code> operations, which returns results in the next page. </p>
+   * If your initial `ListUsageLimits` operation returns a `nextToken`, you can include the returned `nextToken` in following
+   * `ListUsageLimits` operations, which returns results in the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to get the next page of results. The default is 100.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use `nextToken` to get the next page of results.
+   * The default is 100.
+   *
    * @public
    */
   maxResults?: number | undefined;
@@ -3634,13 +4376,16 @@ export interface ListUsageLimitsRequest {
  */
 export interface ListUsageLimitsResponse {
   /**
-   * <p>An array of returned usage limit objects.</p>
+   * An array of returned usage limit objects.
+   *
    * @public
    */
   usageLimits?: UsageLimit[] | undefined;
 
   /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page.</p>
+   * When `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page.
+   * Make the call again using the returned token to retrieve the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -3651,19 +4396,24 @@ export interface ListUsageLimitsResponse {
  */
 export interface ListWorkgroupsRequest {
   /**
-   * <p>If your initial ListWorkgroups operation returns a <code>nextToken</code>, you can include the returned <code>nextToken</code> in following ListNamespaces operations, which returns results in the next page.</p>
+   * If your initial ListWorkgroups operation returns a `nextToken`, you can include the returned `nextToken` in following ListNamespaces
+   * operations, which returns results in the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use <code>nextToken</code> to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use `nextToken` to display the next page of
+   * results.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.</p>
+   * The owner Amazon Web Services account for the Amazon Redshift Serverless workgroup.
+   *
    * @public
    */
   ownerAccount?: string | undefined;
@@ -3674,13 +4424,16 @@ export interface ListWorkgroupsRequest {
  */
 export interface ListWorkgroupsResponse {
   /**
-   * <p> If <code>nextToken</code> is returned, there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token.</p>
+   * If `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. To
+   * retrieve the next page, make the call again using the returned token.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The returned array of workgroups.</p>
+   * The returned array of workgroups.
+   *
    * @public
    */
   workgroups: Workgroup[] | undefined;
@@ -3691,37 +4444,49 @@ export interface ListWorkgroupsResponse {
  */
 export interface UpdateLakehouseConfigurationRequest {
   /**
-   * <p>The name of the namespace whose lakehouse configuration you want to modify.</p>
+   * The name of the namespace whose lakehouse configuration you want to modify.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>Specifies whether to register or deregister the namespace with Amazon Redshift federated permissions. Valid values are <code>Register</code> or <code>Deregister</code>.</p>
+   * Specifies whether to register or deregister the namespace with Amazon Redshift federated permissions. Valid values are `Register` or
+   * `Deregister`.
+   *
    * @public
    */
   lakehouseRegistration?: LakehouseRegistration | undefined;
 
   /**
-   * <p>The name of the Glue Data Catalog that will be associated with the namespace enabled with Amazon Redshift federated permissions.</p> <p>Pattern: <code>^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$</code> </p>
+   * The name of the Glue Data Catalog that will be associated with the namespace enabled with Amazon Redshift federated permissions.
+   *
+   * Pattern: `^[a-z0-9_-]*[a-z]+[a-z0-9_-]*$`
+   *
    * @public
    */
   catalogName?: string | undefined;
 
   /**
-   * <p>Modifies the Amazon Web Services IAM Identity Center trusted identity propagation on a namespace enabled with Amazon Redshift federated permissions. Valid values are <code>Associate</code> or <code>Disassociate</code>.</p>
+   * Modifies the Amazon Web Services IAM Identity Center trusted identity propagation on a namespace enabled with Amazon Redshift federated
+   * permissions. Valid values are `Associate` or `Disassociate`.
+   *
    * @public
    */
   lakehouseIdcRegistration?: LakehouseIdcRegistration | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation on a namespace enabled with Amazon Redshift federated permissions.</p>
+   * The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted
+   * identity propagation on a namespace enabled with Amazon Redshift federated permissions.
+   *
    * @public
    */
   lakehouseIdcApplicationArn?: string | undefined;
 
   /**
-   * <p>A boolean value that, if <code>true</code>, validates the request without actually updating the lakehouse configuration. Use this to check for errors before making changes.</p>
+   * A boolean value that, if `true`, validates the request without actually updating the lakehouse configuration. Use this to check for
+   * errors before making changes.
+   *
    * @public
    */
   dryRun?: boolean | undefined;
@@ -3732,25 +4497,31 @@ export interface UpdateLakehouseConfigurationRequest {
  */
 export interface UpdateLakehouseConfigurationResponse {
   /**
-   * <p>The name of the namespace.</p>
+   * The name of the namespace.
+   *
    * @public
    */
   namespaceName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation.</p>
+   * The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted
+   * identity propagation.
+   *
    * @public
    */
   lakehouseIdcApplicationArn?: string | undefined;
 
   /**
-   * <p>The current status of the lakehouse registration. Indicates whether the namespace is successfully registered with Amazon Redshift federated permissions.</p>
+   * The current status of the lakehouse registration. Indicates whether the namespace is successfully registered with Amazon Redshift
+   * federated permissions.
+   *
    * @public
    */
   lakehouseRegistrationStatus?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Glue Data Catalog associated with the lakehouse configuration.</p>
+   * The Amazon Resource Name (ARN) of the Glue Data Catalog associated with the lakehouse configuration.
+   *
    * @public
    */
   catalogArn?: string | undefined;
@@ -3761,91 +4532,134 @@ export interface UpdateLakehouseConfigurationResponse {
  */
 export interface UpdateNamespaceRequest {
   /**
-   * <p>The name of the namespace to update. You can't update the name of a namespace once it is created.</p>
+   * The name of the namespace to update. You can't update the name of a namespace once it is created.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>The password of the administrator for the first database created in the namespace. This parameter must be updated together with <code>adminUsername</code>.</p> <p>You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. </p> <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the namespace.</p>
+   * The password of the administrator for the first database created in the namespace. This parameter must be updated together with
+   * `adminUsername`.
+   *
+   * You can't use `adminUserPassword` if `manageAdminPassword` is true.
+   *
+   * If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is
+   * available only when account lockout security is enabled for the namespace.
+   *
    * @public
    */
   adminUserPassword?: string | undefined;
 
   /**
-   * <p>The username of the administrator for the first database created in the namespace. This parameter must be updated together with <code>adminUserPassword</code>.</p>
+   * The username of the administrator for the first database created in the namespace. This parameter must be updated together with
+   * `adminUserPassword`.
+   *
    * @public
    */
   adminUsername?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services Key Management Service key used to encrypt your data.</p>
+   * The ID of the Amazon Web Services Key Management Service key used to encrypt your data.
+   *
    * @public
    */
   kmsKeyId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace. This parameter must be updated together with <code>iamRoles</code>.</p>
+   * The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace. This parameter must be updated together with
+   * `iamRoles`.
+   *
    * @public
    */
   defaultIamRoleArn?: string | undefined;
 
   /**
-   * <p>A list of IAM roles to associate with the namespace. This parameter must be updated together with <code>defaultIamRoleArn</code>.</p>
+   * A list of IAM roles to associate with the namespace. This parameter must be updated together with `defaultIamRoleArn`.
+   *
    * @public
    */
   iamRoles?: string[] | undefined;
 
   /**
-   * <p>The types of logs the namespace can export. The export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>.</p>
+   * The types of logs the namespace can export. The export types are `userlog`, `connectionlog`, and `useractivitylog`.
+   *
    * @public
    */
   logExports?: LogExport[] | undefined;
 
   /**
-   * <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use <code>adminUserPassword</code> if <code>manageAdminPassword</code> is true. If <code>manageAdminPassword</code> is false or not set, Amazon Redshift uses <code>adminUserPassword</code> for the admin user account's password. </p>
+   * If `true`, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use `adminUserPassword` if
+   * `manageAdminPassword` is true. If `manageAdminPassword` is false or not set, Amazon Redshift uses `adminUserPassword` for the admin
+   * user account's password.
+   *
    * @public
    */
   manageAdminPassword?: boolean | undefined;
 
   /**
-   * <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use this parameter if <code>manageAdminPassword</code> is true.</p>
+   * The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret. You can only use
+   * this parameter if `manageAdminPassword` is true.
+   *
    * @public
    */
   adminPasswordSecretKmsKeyId?: string | undefined;
 
   /**
-   * <p>The destination for the log data. Valid values are <code>s3table</code> and <code>cloudwatch</code>.</p> <p>Set this to <code>s3table</code> to manage Amazon S3 Tables system-table publishing for the namespace.</p>
+   * The destination for the log data. Valid values are `s3table` and `cloudwatch`.
+   *
+   * Set this to `s3table` to manage Amazon S3 Tables system-table publishing for the namespace.
+   *
    * @public
    */
   logDestinationType?: LogDestinationType | undefined;
 
   /**
-   * <p>Whether to enable or disable Amazon S3 Tables publishing. Valid values are <code>Enable</code> and <code>Disable</code>, matched case-insensitively.</p> <p>When omitted, defaults to <code>Enable</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * Whether to enable or disable Amazon S3 Tables publishing. Valid values are `Enable` and `Disable`, matched case-insensitively.
+   *
+   * When omitted, defaults to `Enable`. Valid only when `logDestinationType` is `s3table`.
+   *
    * @public
    */
   s3TableAction?: S3TableAction | undefined;
 
   /**
-   * <p>The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with <code>sys_</code> or the keyword <code>all</code>.</p> <p>Omitting this parameter, passing an empty list, or including <code>all</code> each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names.</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins
+   * with `sys_` or the keyword `all`.
+   *
+   * Omitting this parameter, passing an empty list, or including `all` each select every current and future system table. Each name must be
+   * 1-128 characters, and the list can contain up to 256 names.
+   *
+   * Valid only when `logDestinationType` is `s3table`.
+   *
    * @public
    */
   s3TableNames?: string[] | undefined;
 
   /**
-   * <p>The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys).</p> <p>Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is
+   * encrypted with SSE-S3 (Amazon S3 managed keys).
+   *
+   * Valid only when `logDestinationType` is `s3table`.
+   *
    * @public
    */
   s3TableKmsKeyId?: string | undefined;
 
   /**
-   * <p>The scope of the Amazon S3 Tables destination. Valid values are <code>namespace</code> and <code>account</code>, matched case-insensitively. <code>namespace</code> scopes the published tables to this namespace; <code>account</code> scopes them to the Amazon Web Services account.</p> <p>Required when enabling. Omitting this parameter or passing a blank value fails with <code>ValidationException</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * The scope of the Amazon S3 Tables destination. Valid values are `namespace` and `account`, matched case-insensitively. `namespace`
+   * scopes the published tables to this namespace; `account` scopes them to the Amazon Web Services account.
+   *
+   * Required when enabling. Omitting this parameter or passing a blank value fails with `ValidationException`. Valid only when
+   * `logDestinationType` is `s3table`.
+   *
    * @public
    */
   s3TableGranularity?: S3TableGranularity | undefined;
 
   /**
-   * <p>The identity configuration for the namespace.</p>
+   * The identity configuration for the namespace.
+   *
    * @public
    */
   identityConfiguration?: IdentityConfiguration | undefined;
@@ -3856,7 +4670,8 @@ export interface UpdateNamespaceRequest {
  */
 export interface UpdateNamespaceResponse {
   /**
-   * <p>A list of tag instances.</p>
+   * A list of tag instances.
+   *
    * @public
    */
   namespace: Namespace | undefined;
@@ -3867,13 +4682,17 @@ export interface UpdateNamespaceResponse {
  */
 export interface PutResourcePolicyRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the account to create or update a resource policy for.</p>
+   * The Amazon Resource Name (ARN) of the account to create or update a resource policy for.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The policy to create or update. For example, the following policy grants a user authorization to restore a snapshot.</p> <p> <code>"\{\"Version\": \"2012-10-17\", \"Statement\" : [\{ \"Sid\": \"AllowUserRestoreFromSnapshot\", \"Principal\":\{\"AWS\": [\"739247239426\"]\}, \"Action\": [\"redshift-serverless:RestoreFromSnapshot\"] , \"Effect\": \"Allow\" \}]\}"</code> </p>
+   * The policy to create or update. For example, the following policy grants a user authorization to restore a snapshot.
+   *
+   * `"\{\"Version\": \"2012-10-17\", \"Statement\" : [\{ \"Sid\": \"AllowUserRestoreFromSnapshot\", \"Principal\":\{\"AWS\": [\"739247239426\"]\}, \"Action\": [\"redshift-serverless:RestoreFromSnapshot\"] , \"Effect\": \"Allow\" \}]\}"`
+   *
    * @public
    */
   policy: string | undefined;
@@ -3884,7 +4703,8 @@ export interface PutResourcePolicyRequest {
  */
 export interface PutResourcePolicyResponse {
   /**
-   * <p>The policy that was created or updated.</p>
+   * The policy that was created or updated.
+   *
    * @public
    */
   resourcePolicy?: ResourcePolicy | undefined;
@@ -3895,25 +4715,32 @@ export interface PutResourcePolicyResponse {
  */
 export interface RestoreFromRecoveryPointRequest {
   /**
-   * <p>The unique identifier of the recovery point to restore from.</p>
+   * The unique identifier of the recovery point to restore from.
+   *
    * @public
    */
   recoveryPointId: string | undefined;
 
   /**
-   * <p>The name of the namespace to restore data into.</p>
+   * The name of the namespace to restore data into.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>The name of the workgroup used to restore data.</p>
+   * The name of the workgroup used to restore data.
+   *
    * @public
    */
   workgroupName: string | undefined;
 
   /**
-   * <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>
+   * If `true`, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be
+   * maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.
+   *
+   * Default: true
+   *
    * @public
    */
   maintainIntegration?: boolean | undefined;
@@ -3924,13 +4751,15 @@ export interface RestoreFromRecoveryPointRequest {
  */
 export interface RestoreFromRecoveryPointResponse {
   /**
-   * <p>The unique identifier of the recovery point used for the restore.</p>
+   * The unique identifier of the recovery point used for the restore.
+   *
    * @public
    */
   recoveryPointId?: string | undefined;
 
   /**
-   * <p>The namespace that data was restored into.</p>
+   * The namespace that data was restored into.
+   *
    * @public
    */
   namespace?: Namespace | undefined;
@@ -3941,61 +4770,72 @@ export interface RestoreFromRecoveryPointResponse {
  */
 export interface RestoreTableFromRecoveryPointRequest {
   /**
-   * <p>Namespace of the recovery point to restore from.</p>
+   * Namespace of the recovery point to restore from.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>The workgroup to restore the table to.</p>
+   * The workgroup to restore the table to.
+   *
    * @public
    */
   workgroupName: string | undefined;
 
   /**
-   * <p>The ID of the recovery point to restore the table from.</p>
+   * The ID of the recovery point to restore the table from.
+   *
    * @public
    */
   recoveryPointId: string | undefined;
 
   /**
-   * <p>The name of the source database that contains the table being restored.</p>
+   * The name of the source database that contains the table being restored.
+   *
    * @public
    */
   sourceDatabaseName: string | undefined;
 
   /**
-   * <p>The name of the source schema that contains the table being restored.</p>
+   * The name of the source schema that contains the table being restored.
+   *
    * @public
    */
   sourceSchemaName?: string | undefined;
 
   /**
-   * <p>The name of the source table being restored.</p>
+   * The name of the source table being restored.
+   *
    * @public
    */
   sourceTableName: string | undefined;
 
   /**
-   * <p>The name of the database to restore the table to.</p>
+   * The name of the database to restore the table to.
+   *
    * @public
    */
   targetDatabaseName?: string | undefined;
 
   /**
-   * <p>The name of the schema to restore the table to.</p>
+   * The name of the schema to restore the table to.
+   *
    * @public
    */
   targetSchemaName?: string | undefined;
 
   /**
-   * <p>The name of the table to create from the restore operation.</p>
+   * The name of the table to create from the restore operation.
+   *
    * @public
    */
   newTableName: string | undefined;
 
   /**
-   * <p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>
+   * Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false,
+   * the names are not case sensitive. The default is false.
+   *
    * @public
    */
   activateCaseSensitiveIdentifier?: boolean | undefined;
@@ -4006,7 +4846,8 @@ export interface RestoreTableFromRecoveryPointRequest {
  */
 export interface RestoreTableFromRecoveryPointResponse {
   /**
-   * <p>Contains information about a table restore request.</p>
+   * Contains information about a table restore request.
+   *
    * @public
    */
   tableRestoreStatus?: TableRestoreStatus | undefined;
@@ -4017,49 +4858,71 @@ export interface RestoreTableFromRecoveryPointResponse {
  */
 export interface UpdateScheduledActionRequest {
   /**
-   * <p>The name of the scheduled action to update to.</p>
+   * The name of the scheduled action to update to.
+   *
    * @public
    */
   scheduledActionName: string | undefined;
 
   /**
-   * <p>A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target action.</p> <p> <code>"\{"CreateSnapshot": \{"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"\}\}"</code> </p>
+   * A JSON format string of the Amazon Redshift Serverless API operation with input parameters. The following is an example of a target
+   * action.
+   *
+   * `"\{"CreateSnapshot": \{"NamespaceName": "sampleNamespace","SnapshotName": "sampleSnapshot", "retentionPeriod": "1"\}\}"`
+   *
    * @public
    */
   targetAction?: TargetAction | undefined;
 
   /**
-   * <p>The schedule for a one-time (at timestamp format) or recurring (cron format) scheduled action. Schedule invocations must be separated by at least one hour. Times are in UTC.</p> <ul> <li> <p>Format of at timestamp is <code>yyyy-mm-ddThh:mm:ss</code>. For example, <code>2016-03-04T17:27:00</code>.</p> </li> <li> <p>Format of cron expression is <code>(Minutes Hours Day-of-month Month Day-of-week Year)</code>. For example, <code>"(0 10 ? * MON *)"</code>. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions">Cron Expressions</a> in the <i>Amazon CloudWatch Events User Guide</i>.</p> </li> </ul>
+   * The schedule for a one-time (at timestamp format) or recurring (cron format) scheduled action. Schedule invocations must be separated
+   * by at least one hour. Times are in UTC.
+   *
+   * - Format of at timestamp is `yyyy-mm-ddThh:mm:ss`. For example, `2016-03-04T17:27:00`.
+   * - Format of cron expression is `(Minutes Hours Day-of-month Month Day-of-week Year)`. For example, `"(0 10 ? * MON *)"`. For more
+   *   information, see [Cron Expressions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/ScheduledEvents.html#CronExpressions)
+   *   in the *Amazon CloudWatch Events User Guide*.
+   *
    * @public
    */
   schedule?: Schedule | undefined;
 
   /**
-   * <p>The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots (Principal scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon Redshift scheduler, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html">Using Identity-Based Policies for Amazon Redshift</a> in the Amazon Redshift Management Guide</p>
+   * The ARN of the IAM role to assume to run the scheduled action. This IAM role must have permission to run the Amazon Redshift Serverless
+   * API operation in the scheduled action. This IAM role must allow the Amazon Redshift scheduler to schedule creating snapshots (Principal
+   * scheduler.redshift.amazonaws.com) to assume permissions on your behalf. For more information about the IAM role to use with the Amazon
+   * Redshift scheduler, see [Using Identity-Based Policies for Amazon
+   * Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html) in the Amazon Redshift
+   * Management Guide
+   *
    * @public
    */
   roleArn?: string | undefined;
 
   /**
-   * <p>Specifies whether to enable the scheduled action.</p>
+   * Specifies whether to enable the scheduled action.
+   *
    * @public
    */
   enabled?: boolean | undefined;
 
   /**
-   * <p>The descripion of the scheduled action to update to.</p>
+   * The descripion of the scheduled action to update to.
+   *
    * @public
    */
   scheduledActionDescription?: string | undefined;
 
   /**
-   * <p>The start time in UTC of the scheduled action to update to.</p>
+   * The start time in UTC of the scheduled action to update to.
+   *
    * @public
    */
   startTime?: Date | undefined;
 
   /**
-   * <p>The end time in UTC of the scheduled action to update.</p>
+   * The end time in UTC of the scheduled action to update.
+   *
    * @public
    */
   endTime?: Date | undefined;
@@ -4070,7 +4933,8 @@ export interface UpdateScheduledActionRequest {
  */
 export interface UpdateScheduledActionResponse {
   /**
-   * <p>The ScheduledAction object that was updated.</p>
+   * The ScheduledAction object that was updated.
+   *
    * @public
    */
   scheduledAction?: ScheduledActionResponse | undefined;
@@ -4081,49 +4945,65 @@ export interface UpdateScheduledActionResponse {
  */
 export interface RestoreFromSnapshotRequest {
   /**
-   * <p>The name of the namespace to restore the snapshot to.</p>
+   * The name of the namespace to restore the snapshot to.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>The name of the workgroup used to restore the snapshot.</p>
+   * The name of the workgroup used to restore the snapshot.
+   *
    * @public
    */
   workgroupName: string | undefined;
 
   /**
-   * <p>The name of the snapshot to restore from. Must not be specified at the same time as <code>snapshotArn</code>.</p>
+   * The name of the snapshot to restore from. Must not be specified at the same time as `snapshotArn`.
+   *
    * @public
    */
   snapshotName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift Serverless. Must not be specified at the same time as <code>snapshotName</code>.</p> <p>The format of the ARN is arn:aws:redshift:&lt;region&gt;:&lt;account_id&gt;:snapshot:&lt;cluster_identifier&gt;/&lt;snapshot_identifier&gt;.</p>
+   * The Amazon Resource Name (ARN) of the snapshot to restore from. Required if restoring from a provisioned cluster to Amazon Redshift
+   * Serverless. Must not be specified at the same time as `snapshotName`.
+   *
+   * The format of the ARN is
+   * arn:aws:redshift:&lt;region&gt;:&lt;account_id&gt;:snapshot:&lt;cluster_identifier&gt;/&lt;snapshot_identifier&gt;.
+   *
    * @public
    */
   snapshotArn?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account that owns the snapshot.</p>
+   * The Amazon Web Services account that owns the snapshot.
+   *
    * @public
    */
   ownerAccount?: string | undefined;
 
   /**
-   * <p>If <code>true</code>, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If <code>MmanageAdminPassword</code> is false or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken.</p>
+   * If `true`, Amazon Redshift uses Secrets Manager to manage the restored snapshot's admin credentials. If `MmanageAdminPassword` is false
+   * or not set, Amazon Redshift uses the admin credentials that the namespace or cluster had at the time the snapshot was taken.
+   *
    * @public
    */
   manageAdminPassword?: boolean | undefined;
 
   /**
-   * <p>The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.</p>
+   * The ID of the Key Management Service (KMS) key used to encrypt and store the namespace's admin credentials secret.
+   *
    * @public
    */
   adminPasswordSecretKmsKeyId?: string | undefined;
 
   /**
-   * <p>If <code>true</code>, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.</p> <p>Default: true</p>
+   * If `true`, maintain existing data sharing, zero-ETL and S3 event integrations when restoring. Otherwise, integrations will not be
+   * maintained after the restore operation. Integrations are only maintained when restored to the same serverless namespace.
+   *
+   * Default: true
+   *
    * @public
    */
   maintainIntegration?: boolean | undefined;
@@ -4134,19 +5014,22 @@ export interface RestoreFromSnapshotRequest {
  */
 export interface RestoreFromSnapshotResponse {
   /**
-   * <p>The name of the snapshot used to restore the namespace.</p>
+   * The name of the snapshot used to restore the namespace.
+   *
    * @public
    */
   snapshotName?: string | undefined;
 
   /**
-   * <p>The owner Amazon Web Services; account of the snapshot that was restored.</p>
+   * The owner Amazon Web Services; account of the snapshot that was restored.
+   *
    * @public
    */
   ownerAccount?: string | undefined;
 
   /**
-   * <p>A collection of database objects and users.</p>
+   * A collection of database objects and users.
+   *
    * @public
    */
   namespace?: Namespace | undefined;
@@ -4157,61 +5040,72 @@ export interface RestoreFromSnapshotResponse {
  */
 export interface RestoreTableFromSnapshotRequest {
   /**
-   * <p>The namespace of the snapshot to restore from.</p>
+   * The namespace of the snapshot to restore from.
+   *
    * @public
    */
   namespaceName: string | undefined;
 
   /**
-   * <p>The workgroup to restore the table to.</p>
+   * The workgroup to restore the table to.
+   *
    * @public
    */
   workgroupName: string | undefined;
 
   /**
-   * <p>The name of the snapshot to restore the table from.</p>
+   * The name of the snapshot to restore the table from.
+   *
    * @public
    */
   snapshotName: string | undefined;
 
   /**
-   * <p>The name of the source database that contains the table being restored.</p>
+   * The name of the source database that contains the table being restored.
+   *
    * @public
    */
   sourceDatabaseName: string | undefined;
 
   /**
-   * <p>The name of the source schema that contains the table being restored.</p>
+   * The name of the source schema that contains the table being restored.
+   *
    * @public
    */
   sourceSchemaName?: string | undefined;
 
   /**
-   * <p>The name of the source table being restored.</p>
+   * The name of the source table being restored.
+   *
    * @public
    */
   sourceTableName: string | undefined;
 
   /**
-   * <p>The name of the database to restore the table to.</p>
+   * The name of the database to restore the table to.
+   *
    * @public
    */
   targetDatabaseName?: string | undefined;
 
   /**
-   * <p>The name of the schema to restore the table to.</p>
+   * The name of the schema to restore the table to.
+   *
    * @public
    */
   targetSchemaName?: string | undefined;
 
   /**
-   * <p>The name of the table to create from the restore operation.</p>
+   * The name of the table to create from the restore operation.
+   *
    * @public
    */
   newTableName: string | undefined;
 
   /**
-   * <p>Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false, the names are not case sensitive. The default is false.</p>
+   * Indicates whether name identifiers for database, schema, and table are case sensitive. If true, the names are case sensitive. If false,
+   * the names are not case sensitive. The default is false.
+   *
    * @public
    */
   activateCaseSensitiveIdentifier?: boolean | undefined;
@@ -4222,7 +5116,8 @@ export interface RestoreTableFromSnapshotRequest {
  */
 export interface RestoreTableFromSnapshotResponse {
   /**
-   * <p>The TableRestoreStatus object that contains the status of the restore operation.</p>
+   * The TableRestoreStatus object that contains the status of the restore operation.
+   *
    * @public
    */
   tableRestoreStatus?: TableRestoreStatus | undefined;
@@ -4233,13 +5128,15 @@ export interface RestoreTableFromSnapshotResponse {
  */
 export interface UpdateSnapshotRequest {
   /**
-   * <p>The name of the snapshot.</p>
+   * The name of the snapshot.
+   *
    * @public
    */
   snapshotName: string | undefined;
 
   /**
-   * <p>The new retention period of the snapshot.</p>
+   * The new retention period of the snapshot.
+   *
    * @public
    */
   retentionPeriod?: number | undefined;
@@ -4250,7 +5147,8 @@ export interface UpdateSnapshotRequest {
  */
 export interface UpdateSnapshotResponse {
   /**
-   * <p>The updated snapshot object.</p>
+   * The updated snapshot object.
+   *
    * @public
    */
   snapshot?: Snapshot | undefined;
@@ -4261,13 +5159,15 @@ export interface UpdateSnapshotResponse {
  */
 export interface UpdateSnapshotCopyConfigurationRequest {
   /**
-   * <p>The ID of the snapshot copy configuration to update.</p>
+   * The ID of the snapshot copy configuration to update.
+   *
    * @public
    */
   snapshotCopyConfigurationId: string | undefined;
 
   /**
-   * <p>The new retention period of how long to keep a snapshot in the destination Amazon Web Services Region.</p>
+   * The new retention period of how long to keep a snapshot in the destination Amazon Web Services Region.
+   *
    * @public
    */
   snapshotRetentionPeriod?: number | undefined;
@@ -4278,7 +5178,8 @@ export interface UpdateSnapshotCopyConfigurationRequest {
  */
 export interface UpdateSnapshotCopyConfigurationResponse {
   /**
-   * <p>The updated snapshot copy configuration object.</p>
+   * The updated snapshot copy configuration object.
+   *
    * @public
    */
   snapshotCopyConfiguration: SnapshotCopyConfiguration | undefined;
@@ -4289,13 +5190,15 @@ export interface UpdateSnapshotCopyConfigurationResponse {
  */
 export interface TagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+   * The Amazon Resource Name (ARN) of the resource to tag.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The map of the key-value pairs used to tag the resource.</p>
+   * The map of the key-value pairs used to tag the resource.
+   *
    * @public
    */
   tags: Tag[] | undefined;
@@ -4311,13 +5214,15 @@ export interface TagResourceResponse {}
  */
 export interface UntagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+   * The Amazon Resource Name (ARN) of the resource to remove tags from.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The tag or set of tags to remove from the resource.</p>
+   * The tag or set of tags to remove from the resource.
+   *
    * @public
    */
   tagKeys: string[] | undefined;
@@ -4333,19 +5238,22 @@ export interface UntagResourceResponse {}
  */
 export interface UpdateCustomDomainAssociationRequest {
   /**
-   * <p>The name of the workgroup associated with the database.</p>
+   * The name of the workgroup associated with the database.
+   *
    * @public
    */
   workgroupName: string | undefined;
 
   /**
-   * <p>The custom domain name associated with the workgroup.</p>
+   * The custom domain name associated with the workgroup.
+   *
    * @public
    */
   customDomainName: string | undefined;
 
   /**
-   * <p>The custom domain name’s certificate Amazon resource name (ARN). This is optional.</p>
+   * The custom domain name’s certificate Amazon resource name (ARN). This is optional.
+   *
    * @public
    */
   customDomainCertificateArn: string | undefined;
@@ -4356,25 +5264,29 @@ export interface UpdateCustomDomainAssociationRequest {
  */
 export interface UpdateCustomDomainAssociationResponse {
   /**
-   * <p>The custom domain name associated with the workgroup.</p>
+   * The custom domain name associated with the workgroup.
+   *
    * @public
    */
   customDomainName?: string | undefined;
 
   /**
-   * <p>The name of the workgroup associated with the database.</p>
+   * The name of the workgroup associated with the database.
+   *
    * @public
    */
   workgroupName?: string | undefined;
 
   /**
-   * <p>The custom domain name’s certificate Amazon resource name (ARN).</p>
+   * The custom domain name’s certificate Amazon resource name (ARN).
+   *
    * @public
    */
   customDomainCertificateArn?: string | undefined;
 
   /**
-   * <p>The expiration time for the certificate.</p>
+   * The expiration time for the certificate.
+   *
    * @public
    */
   customDomainCertificateExpiryTime?: Date | undefined;
@@ -4385,19 +5297,23 @@ export interface UpdateCustomDomainAssociationResponse {
  */
 export interface UpdateUsageLimitRequest {
   /**
-   * <p>The identifier of the usage limit to update.</p>
+   * The identifier of the usage limit to update.
+   *
    * @public
    */
   usageLimitId: string | undefined;
 
   /**
-   * <p>The new limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.</p>
+   * The new limit amount. If time-based, this amount is in Redshift Processing Units (RPU) consumed per hour. If data-based, this amount is
+   * in terabytes (TB) of data transferred between Regions in cross-account sharing. The value must be a positive number.
+   *
    * @public
    */
   amount?: number | undefined;
 
   /**
-   * <p>The new action that Amazon Redshift Serverless takes when the limit is reached.</p>
+   * The new action that Amazon Redshift Serverless takes when the limit is reached.
+   *
    * @public
    */
   breachAction?: UsageLimitBreachAction | undefined;
@@ -4408,7 +5324,8 @@ export interface UpdateUsageLimitRequest {
  */
 export interface UpdateUsageLimitResponse {
   /**
-   * <p>The updated usage limit object.</p>
+   * The updated usage limit object.
+   *
    * @public
    */
   usageLimit?: UsageLimit | undefined;
@@ -4419,79 +5336,103 @@ export interface UpdateUsageLimitResponse {
  */
 export interface UpdateWorkgroupRequest {
   /**
-   * <p>The name of the workgroup to update. You can't update the name of a workgroup once it is created.</p>
+   * The name of the workgroup to update. You can't update the name of a workgroup once it is created.
+   *
    * @public
    */
   workgroupName: string | undefined;
 
   /**
-   * <p>The new base data warehouse capacity in Redshift Processing Units (RPUs).</p>
+   * The new base data warehouse capacity in Redshift Processing Units (RPUs).
+   *
    * @public
    */
   baseCapacity?: number | undefined;
 
   /**
-   * <p>The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC.</p>
+   * The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to
+   * route traffic through your VPC.
+   *
    * @public
    */
   enhancedVpcRouting?: boolean | undefined;
 
   /**
-   * <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+   * An array of parameters to set for advanced control over a database. The options are `auto_mv`, `datestyle`,
+   * `enable_case_sensitive_identifier`, `enable_large_strings_opt_in`, `enable_user_activity_logging`, `query_group`, `search_path`,
+   * `require_ssl`, `use_fips_ssl`, and either `wlm_json_configuration` or query monitoring metrics that let you define performance
+   * boundaries. You can either specify individual query monitoring metrics (such as `max_scan_row_count`, `max_query_execution_time`) or
+   * use `wlm_json_configuration` to define query queues with rules, but not both. If you're using `wlm_json_configuration`, the maximum
+   * size of `parameterValue` is 8000 characters. For more information about query monitoring rules and available metrics, see [Query
+   * monitoring metrics for Amazon Redshift
+   * Serverless](https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless).
+   *
    * @public
    */
   configParameters?: ConfigParameter[] | undefined;
 
   /**
-   * <p>A value that specifies whether the workgroup can be accessible from a public network.</p>
+   * A value that specifies whether the workgroup can be accessible from a public network.
+   *
    * @public
    */
   publiclyAccessible?: boolean | undefined;
 
   /**
-   * <p>An array of VPC subnet IDs to associate with the workgroup.</p>
+   * An array of VPC subnet IDs to associate with the workgroup.
+   *
    * @public
    */
   subnetIds?: string[] | undefined;
 
   /**
-   * <p>An array of security group IDs to associate with the workgroup.</p>
+   * An array of security group IDs to associate with the workgroup.
+   *
    * @public
    */
   securityGroupIds?: string[] | undefined;
 
   /**
-   * <p>The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.</p>
+   * The custom port to use when connecting to a workgroup. Valid port ranges are 5431-5455 and 8191-8215. The default is 5439.
+   *
    * @public
    */
   port?: number | undefined;
 
   /**
-   * <p>The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.</p>
+   * The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries. The max capacity is specified in RPUs.
+   *
    * @public
    */
   maxCapacity?: number | undefined;
 
   /**
-   * <p>The IP address type that the workgroup supports. Possible values are <code>ipv4</code> and <code>dualstack</code>.</p>
+   * The IP address type that the workgroup supports. Possible values are `ipv4` and `dualstack`.
+   *
    * @public
    */
   ipAddressType?: string | undefined;
 
   /**
-   * <p>An object that represents the price performance target settings for the workgroup.</p>
+   * An object that represents the price performance target settings for the workgroup.
+   *
    * @public
    */
   pricePerformanceTarget?: PerformanceTarget | undefined;
 
   /**
-   * <p>An optional parameter for the name of the track for the workgroup. If you don't provide a track name, the workgroup is assigned to the <code>current</code> track.</p>
+   * An optional parameter for the name of the track for the workgroup. If you don't provide a track name, the workgroup is assigned to the
+   * `current` track.
+   *
    * @public
    */
   trackName?: string | undefined;
 
   /**
-   * <p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p> <p>Default: false</p>
+   * If `true`, allocates additional compute resources for running automatic optimization operations.
+   *
+   * Default: false
+   *
    * @public
    */
   extraComputeForAutomaticOptimization?: boolean | undefined;
@@ -4502,7 +5443,8 @@ export interface UpdateWorkgroupRequest {
  */
 export interface UpdateWorkgroupResponse {
   /**
-   * <p>The updated workgroup object.</p>
+   * The updated workgroup object.
+   *
    * @public
    */
   workgroup: Workgroup | undefined;

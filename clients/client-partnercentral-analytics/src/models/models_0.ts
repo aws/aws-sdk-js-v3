@@ -36,13 +36,16 @@ export interface CreateDataSubscriptionInput {
   kmsKeyArn: string | undefined;
 
   /**
-   * A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
+   * A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same
+   * parameters returns the original subscription; reusing it with different parameters is rejected.
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * Optional tags to apply to the subscription at creation (tag-on-create). Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected. The backend authorizes the tags (aws:RequestTag / aws:TagKeys) and registers them with Tagris as part of the create.
+   * Optional tags to apply to the subscription at creation (tag-on-create). Up to 50 tags; key length 1-128, value length 0-256; keys
+   * beginning with the reserved `aws:` prefix are rejected. The backend authorizes the tags (aws:RequestTag / aws:TagKeys) and registers
+   * them with Tagris as part of the create.
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -99,7 +102,8 @@ export interface GetDataSubscriptionInput {
 }
 
 /**
- * Progress of the initial delivery, which is the first fill of the dataset's history. Present while deliveryState is INITIAL_DELIVERY. Delivery is complete when daysDelivered equals daysTotal.
+ * Progress of the initial delivery, which is the first fill of the dataset's history. Present while deliveryState is INITIAL_DELIVERY.
+ * Delivery is complete when daysDelivered equals daysTotal.
  * @public
  */
 export interface InitialDeliveryProgress {
@@ -110,7 +114,8 @@ export interface InitialDeliveryProgress {
   daysDelivered?: number | undefined;
 
   /**
-   * The total number of days of history the initial delivery covers, from the dataset's first available date up to the most recent complete day.
+   * The total number of days of history the initial delivery covers, from the dataset's first available date up to the most recent complete
+   * day.
    * @public
    */
   daysTotal?: number | undefined;
@@ -187,13 +192,15 @@ export interface GetDataSubscriptionOutput {
   deleteTimestamp?: Date | undefined;
 
   /**
-   * The delivery state of the subscription, summarizing whether data is arriving in your bucket as expected. See DeliveryState for what each value means. Absent when the service cannot determine it.
+   * The delivery state of the subscription, summarizing whether data is arriving in your bucket as expected. See DeliveryState for what
+   * each value means. Absent when the service cannot determine it.
    * @public
    */
   deliveryState?: DeliveryState | undefined;
 
   /**
-   * The extract date through which data has been delivered to your bucket. Same value as deliveryCompleteness; prefer this member. Absent until the first successful delivery.
+   * The extract date through which data has been delivered to your bucket. Same value as deliveryCompleteness; prefer this member. Absent
+   * until the first successful delivery.
    * @public
    */
   deliveredThrough?: Date | undefined;
@@ -205,7 +212,8 @@ export interface GetDataSubscriptionOutput {
   lastDeliveryTime?: Date | undefined;
 
   /**
-   * A message that explains the delivery state. Present when deliveryState is ACTION_NEEDED, where it describes why the last write to your bucket was refused so you can fix the bucket policy or KMS key.
+   * A message that explains the delivery state. Present when deliveryState is ACTION_NEEDED, where it describes why the last write to your
+   * bucket was refused so you can fix the bucket policy or KMS key.
    * @public
    */
   deliveryStateMessage?: string | undefined;
@@ -258,13 +266,15 @@ export interface DataSubscriptionSummary {
   datasetName: string | undefined;
 
   /**
-   * The delivery state of the subscription, summarizing whether data is arriving in your bucket as expected. See DeliveryState for what each value means. Absent when the service cannot determine it.
+   * The delivery state of the subscription, summarizing whether data is arriving in your bucket as expected. See DeliveryState for what
+   * each value means. Absent when the service cannot determine it.
    * @public
    */
   deliveryState?: DeliveryState | undefined;
 
   /**
-   * The extract date through which data has been delivered to your bucket. Same value as deliveryCompleteness; prefer this member. Absent until the first successful delivery.
+   * The extract date through which data has been delivered to your bucket. Same value as deliveryCompleteness; prefer this member. Absent
+   * until the first successful delivery.
    * @public
    */
   deliveredThrough?: Date | undefined;
@@ -276,7 +286,8 @@ export interface DataSubscriptionSummary {
   lastDeliveryTime?: Date | undefined;
 
   /**
-   * A message that explains the delivery state. Present when deliveryState is ACTION_NEEDED, where it describes why the last write to your bucket was refused so you can fix the bucket policy or KMS key.
+   * A message that explains the delivery state. Present when deliveryState is ACTION_NEEDED, where it describes why the last write to your
+   * bucket was refused so you can fix the bucket policy or KMS key.
    * @public
    */
   deliveryStateMessage?: string | undefined;
@@ -293,7 +304,8 @@ export interface DataSubscriptionSummary {
  */
 export interface ListDataSubscriptionsOutput {
   /**
-   * The data subscriptions owned by the caller, as summaries. Empty when the caller has no subscriptions. Call GetDataSubscription for the full detail of an entry.
+   * The data subscriptions owned by the caller, as summaries. Empty when the caller has no subscriptions. Call GetDataSubscription for the
+   * full detail of an entry.
    * @public
    */
   dataSubscriptions: DataSubscriptionSummary[] | undefined;
@@ -350,7 +362,8 @@ export interface TagResourceInput {
   catalog: string | undefined;
 
   /**
-   * The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+   * The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are
+   * rejected.
    * @public
    */
   tags: Record<string, string> | undefined;

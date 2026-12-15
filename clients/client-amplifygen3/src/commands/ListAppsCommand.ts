@@ -23,7 +23,8 @@ export interface ListAppsCommandInput extends ListAppsRequest {}
 export interface ListAppsCommandOutput extends ListAppsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns a list of the existing Gen 3 apps.</p>
+ * Returns a list of the existing Gen 3 apps.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -68,20 +69,24 @@ export interface ListAppsCommandOutput extends ListAppsResponse, __MetadataBeare
  * @see {@link AmplifyGen3ClientResolvedConfig | config} for AmplifyGen3Client's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this action.</p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal error occurred. Retry the request.</p>
+ *
+ * An internal error occurred. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the request rate exceeds the allowed limit.</p>
+ *
+ * The request was denied because the request rate exceeds the allowed limit.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request contains invalid parameters or is otherwise malformed.</p>
+ *
+ * The request contains invalid parameters or is otherwise malformed.
  *
  * @throws {@link AmplifyGen3ServiceException}
- * <p>Base exception class for all service exceptions from AmplifyGen3 service.</p>
  *
+ * Base exception class for all service exceptions from AmplifyGen3 service.
  *
  * @public
  */

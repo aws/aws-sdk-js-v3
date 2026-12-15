@@ -23,7 +23,8 @@ export interface CreateNodeCommandInput extends CreateNodeRequest {}
 export interface CreateNodeCommandOutput extends CreateNodeResponse, __MetadataBearer {}
 
 /**
- * Create a Node in the specified Cluster. You can also create Nodes using the CreateNodeRegistrationScript. Note that you can't move a Node to another Cluster.
+ * Create a Node in the specified Cluster. You can also create Nodes using the CreateNodeRegistrationScript. Note that you can't move a
+ * Node to another Cluster.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -111,8 +112,8 @@ export interface CreateNodeCommandOutput extends CreateNodeResponse, __MetadataB
  *  Placeholder documentation for UnprocessableEntityException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

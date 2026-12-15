@@ -438,7 +438,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -478,24 +479,25 @@ export type SWFClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of SWFClient class. This is resolved and normalized from the {@link SWFClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SWFClient class. This is resolved and normalized from the
+ *  {@link SWFClientConfig | constructor configuration interface}.
  */
 export interface SWFClientResolvedConfig extends SWFClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Simple Workflow Service</fullname>
- *          <p>The Amazon Simple Workflow Service (Amazon SWF) makes it easy to build applications that use Amazon's cloud to
- *       coordinate work across distributed components. In Amazon SWF, a <i>task</i>
- *       represents a logical unit of work that is performed by a component of your workflow.
- *       Coordinating tasks in a workflow involves managing intertask dependencies, scheduling, and
- *       concurrency in accordance with the logical flow of the application.</p>
- *          <p>Amazon SWF gives you full control over implementing tasks and coordinating them without
- *       worrying about underlying complexities such as tracking their progress and maintaining their
- *       state.</p>
- *          <p>This documentation serves as reference only. For a broader overview of the Amazon SWF
- *       programming model, see the <i>
- *                <a href="https://docs.aws.amazon.com/amazonswf/latest/developerguide/">Amazon SWF Developer Guide</a>
- *             </i>.</p>
+ * Amazon Simple Workflow Service
+ *
+ * The Amazon Simple Workflow Service (Amazon SWF) makes it easy to build applications that use Amazon's cloud to coordinate work across
+ * distributed components. In Amazon SWF, a *task* represents a logical unit of work that is performed by a component of your workflow.
+ * Coordinating tasks in a workflow involves managing intertask dependencies, scheduling, and concurrency in accordance with the logical
+ * flow of the application.
+ *
+ * Amazon SWF gives you full control over implementing tasks and coordinating them without worrying about underlying complexities such as
+ * tracking their progress and maintaining their state.
+ *
+ * This documentation serves as reference only. For a broader overview of the Amazon SWF programming model, see the *[Amazon SWF Developer
+ * Guide](https://docs.aws.amazon.com/amazonswf/latest/developerguide/)* .
+ *
  * @public
  */
 export class SWFClient extends __Client<
@@ -505,7 +507,8 @@ export class SWFClient extends __Client<
   SWFClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SWFClient class. This is resolved and normalized from the {@link SWFClientConfig | constructor configuration interface}.
+   * The resolved configuration of SWFClient class. This is resolved and normalized from the
+   * {@link SWFClientConfig | constructor configuration interface}.
    */
   readonly config: SWFClientResolvedConfig;
 

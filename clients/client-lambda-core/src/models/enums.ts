@@ -202,7 +202,8 @@ export const RuntimeAliasState = {
    */
   DELETING: "DELETING",
   /**
-   * The runtime alias is scheduled for deletion. It can be restored to ACTIVE state until the date and time specified in PendingDeletionAt. Function invokes fail for functions using the alias, and functions cannot be assigned to the alias.
+   * The runtime alias is scheduled for deletion. It can be restored to ACTIVE state until the date and time specified in PendingDeletionAt.
+   * Function invokes fail for functions using the alias, and functions cannot be assigned to the alias.
    */
   PENDING_DELETION: "PENDING_DELETION",
   /**
@@ -237,7 +238,9 @@ export const RuntimeVersionState = {
    */
   FAILED: "FAILED",
   /**
-   * The runtime version is scheduled for deletion. It can be restored to ACTIVE state until the date and time specified in PendingDeletionAt. Function invokes fail for functions using the runtime version, and functions cannot be assigned to the runtime version.
+   * The runtime version is scheduled for deletion. It can be restored to ACTIVE state until the date and time specified in
+   * PendingDeletionAt. Function invokes fail for functions using the runtime version, and functions cannot be assigned to the runtime
+   * version.
    */
   PENDING_DELETION: "PENDING_DELETION",
 } as const;
@@ -317,7 +320,8 @@ export const RuntimeState = {
    */
   DELETING: "DELETING",
   /**
-   * The runtime deletion failed to complete because the runtime's versions were not removed in time. The runtime is no longer scheduled for deletion.
+   * The runtime deletion failed to complete because the runtime's versions were not removed in time. The runtime is no longer scheduled for
+   * deletion.
    */
   FAILED: "FAILED",
   /**

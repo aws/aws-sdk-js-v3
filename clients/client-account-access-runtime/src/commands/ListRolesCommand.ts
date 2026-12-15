@@ -23,7 +23,9 @@ export interface ListRolesCommandInput extends ListRolesRequest {}
 export interface ListRolesCommandOutput extends ListRolesResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the roles that you are entitled to access within a tenant. The results are paginated. Use a returned role with <code>GetRoleCredentials</code> to obtain temporary credentials.</p>
+ * Returns the roles that you are entitled to access within a tenant. The results are paginated. Use a returned role with
+ * `GetRoleCredentials` to obtain temporary credentials.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,20 +61,28 @@ export interface ListRolesCommandOutput extends ListRolesResponse, __MetadataBea
  * @see {@link AccountAccessRuntimeClientResolvedConfig | config} for AccountAccessRuntimeClient's `config` shape.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred. Retry the request. If the problem persists, contact Amazon Web Services Support. This error returns an HTTP 500 status code.</p>
+ *
+ * An internal server error occurred. Retry the request. If the problem persists, contact Amazon Web Services Support. This error returns
+ * an HTTP 500 status code.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request rate exceeded the allowed limit. Reduce your request rate, and then retry the request. This error returns an HTTP 429 status code.</p>
+ *
+ * The request rate exceeded the allowed limit. Reduce your request rate, and then retry the request. This error returns an HTTP 429
+ * status code.
  *
  * @throws {@link UnauthorizedException} (client fault)
- *  <p>The bearer token is missing, invalid, or expired. Obtain a new token, and then retry the request. This error returns an HTTP 401 status code.</p>
+ *
+ * The bearer token is missing, invalid, or expired. Obtain a new token, and then retry the request. This error returns an HTTP 401 status
+ * code.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request is missing a required parameter, or a parameter value doesn't satisfy its constraints, such as its length or pattern. Correct the input, and then retry the request. This error returns an HTTP 400 status code.</p>
+ *
+ * The request is missing a required parameter, or a parameter value doesn't satisfy its constraints, such as its length or pattern.
+ * Correct the input, and then retry the request. This error returns an HTTP 400 status code.
  *
  * @throws {@link AccountAccessRuntimeServiceException}
- * <p>Base exception class for all service exceptions from AccountAccessRuntime service.</p>
  *
+ * Base exception class for all service exceptions from AccountAccessRuntime service.
  *
  * @public
  */

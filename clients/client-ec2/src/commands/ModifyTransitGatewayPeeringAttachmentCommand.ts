@@ -26,15 +26,14 @@ export interface ModifyTransitGatewayPeeringAttachmentCommandInput extends Modif
 export interface ModifyTransitGatewayPeeringAttachmentCommandOutput extends ModifyTransitGatewayPeeringAttachmentResult, __MetadataBearer {}
 
 /**
- * <p>Modifies the options for a transit gateway peering attachment. The peering attachment must be in the <code>available</code> state.</p>
- *          <p>You can allow multipath resilience for your side of an inter-Region transit gateway peering attachment between
- *             supported Regions.
- *             Multipath resilience isn't supported for transit gateway peering attachments in the same Region. It takes
- *             effect only when both the requester and the accepter allow it. To modify the requester side, send the
- *             request in the Region of the requester transit gateway. To modify the accepter side, send the request in the
- *             Region of the accepter transit gateway. To check whether multipath resilience is in effect, use
- *             <a>DescribeTransitGatewayPeeringAttachments</a> and check
- *             <code>multipathResilienceStatus</code>.</p>
+ * Modifies the options for a transit gateway peering attachment. The peering attachment must be in the `available` state.
+ *
+ * You can allow multipath resilience for your side of an inter-Region transit gateway peering attachment between supported Regions.
+ * Multipath resilience isn't supported for transit gateway peering attachments in the same Region. It takes effect only when both the
+ * requester and the accepter allow it. To modify the requester side, send the request in the Region of the requester transit gateway. To
+ * modify the accepter side, send the request in the Region of the accepter transit gateway. To check whether multipath resilience is in
+ * effect, use DescribeTransitGatewayPeeringAttachments and check `multipathResilienceStatus`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -101,8 +100,8 @@ export interface ModifyTransitGatewayPeeringAttachmentCommandOutput extends Modi
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

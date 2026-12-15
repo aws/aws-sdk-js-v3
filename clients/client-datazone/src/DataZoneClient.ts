@@ -1149,7 +1149,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -1189,12 +1190,17 @@ export type DataZoneClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of DataZoneClient class. This is resolved and normalized from the {@link DataZoneClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DataZoneClient class. This is resolved and normalized from the
+ *  {@link DataZoneClientConfig | constructor configuration interface}.
  */
 export interface DataZoneClientResolvedConfig extends DataZoneClientResolvedConfigType {}
 
 /**
- * <p>Amazon DataZone is a data management service that enables you to catalog, discover, govern, share, and analyze your data. With Amazon DataZone, you can share and access your data across accounts and supported regions. Amazon DataZone simplifies your experience across Amazon Web Services services, including, but not limited to, Amazon Redshift, Amazon Athena, Amazon Web Services Glue, and Amazon Web Services Lake Formation.</p>
+ * Amazon DataZone is a data management service that enables you to catalog, discover, govern, share, and analyze your data. With Amazon
+ * DataZone, you can share and access your data across accounts and supported regions. Amazon DataZone simplifies your experience across
+ * Amazon Web Services services, including, but not limited to, Amazon Redshift, Amazon Athena, Amazon Web Services Glue, and Amazon Web
+ * Services Lake Formation.
+ *
  * @public
  */
 export class DataZoneClient extends __Client<
@@ -1204,7 +1210,8 @@ export class DataZoneClient extends __Client<
   DataZoneClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DataZoneClient class. This is resolved and normalized from the {@link DataZoneClientConfig | constructor configuration interface}.
+   * The resolved configuration of DataZoneClient class. This is resolved and normalized from the
+   * {@link DataZoneClientConfig | constructor configuration interface}.
    */
   readonly config: DataZoneClientResolvedConfig;
 

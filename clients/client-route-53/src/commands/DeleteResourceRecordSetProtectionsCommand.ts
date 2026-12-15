@@ -26,9 +26,15 @@ export interface DeleteResourceRecordSetProtectionsCommandInput extends DeleteRe
 export interface DeleteResourceRecordSetProtectionsCommandOutput extends DeleteResourceRecordSetProtectionsResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes one or more resource record set protections from a hosted zone. After a protection is deleted, you can change the resource record sets that have that name and type by using <code>ChangeResourceRecordSets</code>.</p>
- *          <p>The request is atomic. Route 53 either deletes all of the protections in the request or none of them. If one or more entries fail, for example because no protection exists for the specified name and type, Route 53 returns an <code>InvalidResourceRecordSetProtectionBatch</code> error that lists the failing entries and the reason that each one failed.</p>
- *          <p>You can specify up to 100 protections in one request.</p>
+ * Deletes one or more resource record set protections from a hosted zone. After a protection is deleted, you can change the resource
+ * record sets that have that name and type by using `ChangeResourceRecordSets`.
+ *
+ * The request is atomic. Route 53 either deletes all of the protections in the request or none of them. If one or more entries fail, for
+ * example because no protection exists for the specified name and type, Route 53 returns an `InvalidResourceRecordSetProtectionBatch`
+ * error that lists the failing entries and the reason that each one failed.
+ *
+ * You can specify up to 100 protections in one request.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,24 +65,27 @@ export interface DeleteResourceRecordSetProtectionsCommandOutput extends DeleteR
  * @see {@link Route53ClientResolvedConfig | config} for Route53Client's `config` shape.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The input is not valid.</p>
+ *
+ * The input is not valid.
  *
  * @throws {@link InvalidResourceRecordSetProtectionBatch} (client fault)
- *  <p>One or more entries in the request couldn't be processed, so Route 53 didn't create or delete any of the protections in the request. The <code>Errors</code> element lists the failing entries and the reason that each one failed.</p>
+ *
+ * One or more entries in the request couldn't be processed, so Route 53 didn't create or delete any of the protections in the request.
+ * The `Errors` element lists the failing entries and the reason that each one failed.
  *
  * @throws {@link NoSuchHostedZone} (client fault)
- *  <p>No hosted zone exists with the ID that you specified.</p>
+ *
+ * No hosted zone exists with the ID that you specified.
  *
  * @throws {@link PriorRequestNotComplete} (client fault)
- *  <p>If Amazon Route 53 can't process a request before the next request arrives, it will
- * 			reject subsequent requests for the same hosted zone and return an <code>HTTP 400
- * 				error</code> (<code>Bad request</code>). If Route 53 returns this error repeatedly
- * 			for the same request, we recommend that you wait, in intervals of increasing duration,
- * 			before you try the request again.</p>
+ *
+ * If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same hosted zone
+ * and return an `HTTP 400 error` (`Bad request`). If Route 53 returns this error repeatedly for the same request, we recommend that you
+ * wait, in intervals of increasing duration, before you try the request again.
  *
  * @throws {@link Route53ServiceException}
- * <p>Base exception class for all service exceptions from Route53 service.</p>
  *
+ * Base exception class for all service exceptions from Route53 service.
  *
  * @public
  */

@@ -4,10 +4,9 @@ import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/
 import { ECRPUBLICServiceException as __BaseException } from "./ECRPUBLICServiceException";
 
 /**
- * <p>One of the specified repositories is already associated with another repository. A
- *          repository can have only one associated repository. Use
- *          <code>DisassociateRepositories</code> to remove the existing association, then try
- *          again.</p>
+ * One of the specified repositories is already associated with another repository. A repository can have only one associated repository.
+ * Use `DisassociateRepositories` to remove the existing association, then try again.
+ *
  * @public
  */
 export class AssociationAlreadyExistsException extends __BaseException {
@@ -28,8 +27,8 @@ export class AssociationAlreadyExistsException extends __BaseException {
 }
 
 /**
- * <p>The specified parameter is invalid. Review the available parameters for the API
- *          request.</p>
+ * The specified parameter is invalid. Review the available parameters for the API request.
+ *
  * @public
  */
 export class InvalidParameterException extends __BaseException {
@@ -50,9 +49,10 @@ export class InvalidParameterException extends __BaseException {
 }
 
 /**
- * <p>The operation didn't succeed because it would have exceeded a service limit for your
- *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service
- *             quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
+ * The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see [Amazon ECR
+ * Public service quotas](https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html) in the Amazon Elastic Container
+ * Registry Public User Guide.
+ *
  * @public
  */
 export class LimitExceededException extends __BaseException {
@@ -73,8 +73,9 @@ export class LimitExceededException extends __BaseException {
 }
 
 /**
- * <p>The specified repository can't be found. Check the spelling of the specified repository
- *          and ensure that you're performing operations on the correct registry.</p>
+ * The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on
+ * the correct registry.
+ *
  * @public
  */
 export class RepositoryNotFoundException extends __BaseException {
@@ -95,8 +96,9 @@ export class RepositoryNotFoundException extends __BaseException {
 }
 
 /**
- * <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
+ *
  * @public
  */
 export class ServerException extends __BaseException {
@@ -117,8 +119,9 @@ export class ServerException extends __BaseException {
 }
 
 /**
- * <p>The action isn't supported in this Region. Check that the action is available in the
- *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ * The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and
+ * try again in a supported Region.
+ *
  * @public
  */
 export class UnsupportedCommandException extends __BaseException {
@@ -139,9 +142,9 @@ export class UnsupportedCommandException extends __BaseException {
 }
 
 /**
- * <p>The specified repositories aren't associated. Check the repository names and types, and
- *          use <code>DescribePremiumRepositories</code> or <code>DescribeRepositories</code> to check
- *          the current association.</p>
+ * The specified repositories aren't associated. Check the repository names and types, and use `DescribePremiumRepositories` or
+ * `DescribeRepositories` to check the current association.
+ *
  * @public
  */
 export class AssociationNotFoundException extends __BaseException {
@@ -162,7 +165,8 @@ export class AssociationNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The registry doesn't exist.</p>
+ * The registry doesn't exist.
+ *
  * @public
  */
 export class RegistryNotFoundException extends __BaseException {
@@ -183,9 +187,9 @@ export class RegistryNotFoundException extends __BaseException {
 }
 
 /**
- * <p>You can't delete this image directly because the premium repository is no longer in the
- *          <code>DRAFT</code> state. To remove the image, use <code>SetImageStatus</code> to deprecate
- *          it.</p>
+ * You can't delete this image directly because the premium repository is no longer in the `DRAFT` state. To remove the image, use
+ * `SetImageStatus` to deprecate it.
+ *
  * @public
  */
 export class DeletionNotAllowedException extends __BaseException {
@@ -206,7 +210,8 @@ export class DeletionNotAllowedException extends __BaseException {
 }
 
 /**
- * <p>The specified layer upload doesn't contain any layer parts.</p>
+ * The specified layer upload doesn't contain any layer parts.
+ *
  * @public
  */
 export class EmptyUploadException extends __BaseException {
@@ -227,8 +232,8 @@ export class EmptyUploadException extends __BaseException {
 }
 
 /**
- * <p>The layer digest calculation performed by Amazon ECR when the image layer doesn't match the
- *          digest specified.</p>
+ * The layer digest calculation performed by Amazon ECR when the image layer doesn't match the digest specified.
+ *
  * @public
  */
 export class InvalidLayerException extends __BaseException {
@@ -249,7 +254,8 @@ export class InvalidLayerException extends __BaseException {
 }
 
 /**
- * <p>The image layer already exists in the associated repository.</p>
+ * The image layer already exists in the associated repository.
+ *
  * @public
  */
 export class LayerAlreadyExistsException extends __BaseException {
@@ -270,7 +276,8 @@ export class LayerAlreadyExistsException extends __BaseException {
 }
 
 /**
- * <p>Layer parts must be at least 5 MiB in size.</p>
+ * Layer parts must be at least 5 MiB in size.
+ *
  * @public
  */
 export class LayerPartTooSmallException extends __BaseException {
@@ -291,8 +298,8 @@ export class LayerPartTooSmallException extends __BaseException {
 }
 
 /**
- * <p>The upload can't be found, or the specified upload ID isn't valid for this
- *          repository.</p>
+ * The upload can't be found, or the specified upload ID isn't valid for this repository.
+ *
  * @public
  */
 export class UploadNotFoundException extends __BaseException {
@@ -313,8 +320,8 @@ export class UploadNotFoundException extends __BaseException {
 }
 
 /**
- * <p>Another operation is in progress on the same resource. Wait and then retry the
- *          request.</p>
+ * Another operation is in progress on the same resource. Wait and then retry the request.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -335,7 +342,9 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>An invalid parameter has been specified. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
+ * An invalid parameter has been specified. Tag keys can have a maximum character length of 128 characters, and tag values can have a
+ * maximum length of 256 characters.
+ *
  * @public
  */
 export class InvalidTagParameterException extends __BaseException {
@@ -356,8 +365,8 @@ export class InvalidTagParameterException extends __BaseException {
 }
 
 /**
- * <p>The specified repository already exists in the specified registry. Choose a different
- *          repository name, or use the existing repository.</p>
+ * The specified repository already exists in the specified registry. Choose a different repository name, or use the existing repository.
+ *
  * @public
  */
 export class RepositoryAlreadyExistsException extends __BaseException {
@@ -378,9 +387,9 @@ export class RepositoryAlreadyExistsException extends __BaseException {
 }
 
 /**
- * <p>The list of tags on the repository is over the limit. A repository can have up to
- *          50 tags. Remove tags with <code>UntagResource</code>, or specify fewer tags, then
- *          try again.</p>
+ * The list of tags on the repository is over the limit. A repository can have up to 50 tags. Remove tags with `UntagResource`, or specify
+ * fewer tags, then try again.
+ *
  * @public
  */
 export class TooManyTagsException extends __BaseException {
@@ -401,8 +410,8 @@ export class TooManyTagsException extends __BaseException {
 }
 
 /**
- * <p>There was an error validating the request. Check the request parameters and try
- *          again.</p>
+ * There was an error validating the request. Check the request parameters and try again.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -423,10 +432,10 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The specified repository contains images. Remove the images from the repository, then
- *          try again. For a free repository, you can also delete the repository and its images with
- *          the <code>force</code> parameter of <code>DeleteRepository</code>.
- *          <code>DeletePremiumRepository</code> doesn't support <code>force</code>.</p>
+ * The specified repository contains images. Remove the images from the repository, then try again. For a free repository, you can also
+ * delete the repository and its images with the `force` parameter of `DeleteRepository`. `DeletePremiumRepository` doesn't support
+ * `force`.
+ *
  * @public
  */
 export class RepositoryNotEmptyException extends __BaseException {
@@ -447,9 +456,9 @@ export class RepositoryNotEmptyException extends __BaseException {
 }
 
 /**
- * <p>The specified repository and registry combination doesn't have an associated repository
- *          policy. Use <code>SetRepositoryPolicy</code> or <code>SetPremiumRepositoryPolicy</code> to
- *          set a policy on the repository.</p>
+ * The specified repository and registry combination doesn't have an associated repository policy. Use `SetRepositoryPolicy` or
+ * `SetPremiumRepositoryPolicy` to set a policy on the repository.
+ *
  * @public
  */
 export class RepositoryPolicyNotFoundException extends __BaseException {
@@ -470,10 +479,10 @@ export class RepositoryPolicyNotFoundException extends __BaseException {
 }
 
 /**
- * <p>You don't have an active Amazon Web Services Marketplace entitlement for the specified premium repository, the
- *          repository doesn't exist, or the repository isn't available yet. Check the registry alias
- *          and repository name, and use <code>DescribeEntitledRepositories</code> to list the premium
- *          repositories that you're entitled to.</p>
+ * You don't have an active Amazon Web Services Marketplace entitlement for the specified premium repository, the repository doesn't
+ * exist, or the repository isn't available yet. Check the registry alias and repository name, and use `DescribeEntitledRepositories` to
+ * list the premium repositories that you're entitled to.
+ *
  * @public
  */
 export class EntitlementNotFoundException extends __BaseException {
@@ -494,10 +503,10 @@ export class EntitlementNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The image requested doesn't exist in the specified repository. Check the image tag or
- *          digest. To list the images in a repository, use <code>DescribeImages</code> or
- *          <code>DescribeImageTags</code>, or for a premium repository that you're entitled to,
- *          <code>DescribeEntitledImages</code> or <code>DescribeEntitledImageTags</code>.</p>
+ * The image requested doesn't exist in the specified repository. Check the image tag or digest. To list the images in a repository, use
+ * `DescribeImages` or `DescribeImageTags`, or for a premium repository that you're entitled to, `DescribeEntitledImages` or
+ * `DescribeEntitledImageTags`.
+ *
  * @public
  */
 export class ImageNotFoundException extends __BaseException {
@@ -518,8 +527,8 @@ export class ImageNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The specified image scan can't be found. Make sure that the image has been
- *          scanned.</p>
+ * The specified image scan can't be found. Make sure that the image has been scanned.
+ *
  * @public
  */
 export class ScanNotFoundException extends __BaseException {
@@ -540,8 +549,8 @@ export class ScanNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The specified publisher report can't be found. Check the report ID, and use
- *          <code>ListPublisherReports</code> to list the available reports.</p>
+ * The specified publisher report can't be found. Check the report ID, and use `ListPublisherReports` to list the available reports.
+ *
  * @public
  */
 export class PublisherReportNotFoundException extends __BaseException {
@@ -562,9 +571,9 @@ export class PublisherReportNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The repository catalog data doesn't exist. Use <code>PutRepositoryCatalogData</code> or
- *          <code>PutPremiumRepositoryCatalogData</code> to set the catalog data for the
- *          repository.</p>
+ * The repository catalog data doesn't exist. Use `PutRepositoryCatalogData` or `PutPremiumRepositoryCatalogData` to set the catalog data
+ * for the repository.
+ *
  * @public
  */
 export class RepositoryCatalogDataNotFoundException extends __BaseException {
@@ -585,8 +594,8 @@ export class RepositoryCatalogDataNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The specified image has already been pushed, and there were no changes to the manifest
- *          or image tag after the last push.</p>
+ * The specified image has already been pushed, and there were no changes to the manifest or image tag after the last push.
+ *
  * @public
  */
 export class ImageAlreadyExistsException extends __BaseException {
@@ -607,8 +616,8 @@ export class ImageAlreadyExistsException extends __BaseException {
 }
 
 /**
- * <p>The specified image digest doesn't match the digest that Amazon ECR calculated for the
- *          image.</p>
+ * The specified image digest doesn't match the digest that Amazon ECR calculated for the image.
+ *
  * @public
  */
 export class ImageDigestDoesNotMatchException extends __BaseException {
@@ -629,8 +638,8 @@ export class ImageDigestDoesNotMatchException extends __BaseException {
 }
 
 /**
- * <p>The specified image is tagged with a tag that already exists. The repository is
- *          configured for tag immutability.</p>
+ * The specified image is tagged with a tag that already exists. The repository is configured for tag immutability.
+ *
  * @public
  */
 export class ImageTagAlreadyExistsException extends __BaseException {
@@ -651,8 +660,8 @@ export class ImageTagAlreadyExistsException extends __BaseException {
 }
 
 /**
- * <p>The layer part size isn't valid, or the first byte specified isn't consecutive to the
- *          last byte of a previous layer part upload.</p>
+ * The layer part size isn't valid, or the first byte specified isn't consecutive to the last byte of a previous layer part upload.
+ *
  * @public
  */
 export class InvalidLayerPartException extends __BaseException {
@@ -660,25 +669,29 @@ export class InvalidLayerPartException extends __BaseException {
   readonly name = "InvalidLayerPartException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The Amazon Web Services account ID that's associated with the layer part.</p>
+   * The Amazon Web Services account ID that's associated with the layer part.
+   *
    * @public
    */
   registryId?: string | undefined;
 
   /**
-   * <p>The name of the repository.</p>
+   * The name of the repository.
+   *
    * @public
    */
   repositoryName?: string | undefined;
 
   /**
-   * <p>The upload ID that's associated with the layer part.</p>
+   * The upload ID that's associated with the layer part.
+   *
    * @public
    */
   uploadId?: string | undefined;
 
   /**
-   * <p>The position of the last byte of the layer part.</p>
+   * The position of the last byte of the layer part.
+   *
    * @public
    */
   lastValidByteReceived?: number | undefined;
@@ -701,8 +714,8 @@ export class InvalidLayerPartException extends __BaseException {
 }
 
 /**
- * <p>The specified layers can't be found, or the specified layer isn't valid for this
- *          repository.</p>
+ * The specified layers can't be found, or the specified layer isn't valid for this repository.
+ *
  * @public
  */
 export class LayersNotFoundException extends __BaseException {
@@ -723,7 +736,8 @@ export class LayersNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The manifest list is referencing an image that doesn't exist.</p>
+ * The manifest list is referencing an image that doesn't exist.
+ *
  * @public
  */
 export class ReferencedImagesNotFoundException extends __BaseException {

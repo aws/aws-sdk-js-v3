@@ -258,7 +258,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -298,7 +299,8 @@ export type PartnerCentralAnalyticsClientResolvedConfigType = __SmithyResolvedCo
 /**
  * @public
  *
- *  The resolved configuration interface of PartnerCentralAnalyticsClient class. This is resolved and normalized from the {@link PartnerCentralAnalyticsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PartnerCentralAnalyticsClient class. This is resolved and normalized from the
+ *  {@link PartnerCentralAnalyticsClientConfig | constructor configuration interface}.
  */
 export interface PartnerCentralAnalyticsClientResolvedConfig extends PartnerCentralAnalyticsClientResolvedConfigType {}
 
@@ -313,7 +315,8 @@ export class PartnerCentralAnalyticsClient extends __Client<
   PartnerCentralAnalyticsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PartnerCentralAnalyticsClient class. This is resolved and normalized from the {@link PartnerCentralAnalyticsClientConfig | constructor configuration interface}.
+   * The resolved configuration of PartnerCentralAnalyticsClient class. This is resolved and normalized from the
+   * {@link PartnerCentralAnalyticsClientConfig | constructor configuration interface}.
    */
   readonly config: PartnerCentralAnalyticsClientResolvedConfig;
 

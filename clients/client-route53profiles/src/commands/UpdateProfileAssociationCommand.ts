@@ -23,7 +23,19 @@ export interface UpdateProfileAssociationCommandInput extends UpdateProfileAssoc
 export interface UpdateProfileAssociationCommandOutput extends UpdateProfileAssociationResponse, __MetadataBearer {}
 
 /**
- * <p> Updates the name or priority of the specified Route 53 Profile association with a VPC. Route 53 VPC Resolver evaluates the Profile associations for a VPC in priority order, starting with the lowest value. Only the account that created the association can update it. </p> <p> When you change the priority, the association status is <code>UPDATING</code> until the change propagates, and then <code>COMPLETE</code>. While the status is <code>UPDATING</code>, Route 53 VPC Resolver might still use the previous priority for some queries. When the status is <code>COMPLETE</code>, the new priority applies to all queries from the VPC. </p> <p> The request fails with a <code>ValidationException</code> if another Profile association for the VPC already uses the priority that you specify, or if the priority is outside the range 100–9900. </p> <p> You can update an association whose status is <code>CREATING</code>, <code>UPDATING</code>, or <code>COMPLETE</code>. The request fails with a <code>ConflictException</code> if the association status is <code>DELETING</code>, <code>DELETED</code>, or <code>FAILED</code>, or if the account that owns the association is inactive. </p>
+ * Updates the name or priority of the specified Route 53 Profile association with a VPC. Route 53 VPC Resolver evaluates the Profile
+ * associations for a VPC in priority order, starting with the lowest value. Only the account that created the association can update it.
+ *
+ * When you change the priority, the association status is `UPDATING` until the change propagates, and then `COMPLETE`. While the status
+ * is `UPDATING`, Route 53 VPC Resolver might still use the previous priority for some queries. When the status is `COMPLETE`, the new
+ * priority applies to all queries from the VPC.
+ *
+ * The request fails with a `ValidationException` if another Profile association for the VPC already uses the priority that you specify,
+ * or if the priority is outside the range 100–9900.
+ *
+ * You can update an association whose status is `CREATING`, `UPDATING`, or `COMPLETE`. The request fails with a `ConflictException` if
+ * the association status is `DELETING`, `DELETED`, or `FAILED`, or if the account that owns the association is inactive.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -63,32 +75,40 @@ export interface UpdateProfileAssociationCommandOutput extends UpdateProfileAsso
  * @see {@link Route53ProfilesClientResolvedConfig | config} for Route53ProfilesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
+ *
+ * The current account doesn't have the IAM permissions required to perform the specified operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p> The request you submitted conflicts with an existing request. </p>
+ *
+ * The request you submitted conflicts with an existing request.
  *
  * @throws {@link InternalServiceErrorException} (client fault)
- *  <p> An internal server error occured. Retry your request. </p>
+ *
+ * An internal server error occured. Retry your request.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p> One or more parameters in this request are not valid. </p>
+ *
+ * One or more parameters in this request are not valid.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p> The request caused one or more limits to be exceeded. </p>
+ *
+ * The request caused one or more limits to be exceeded.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p> The resource you are associating is not found. </p>
+ *
+ * The resource you are associating is not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p> The request was throttled. Try again in a few minutes. </p>
+ *
+ * The request was throttled. Try again in a few minutes.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p> You have provided an invalid command. </p>
+ *
+ * You have provided an invalid command.
  *
  * @throws {@link Route53ProfilesServiceException}
- * <p>Base exception class for all service exceptions from Route53Profiles service.</p>
  *
+ * Base exception class for all service exceptions from Route53Profiles service.
  *
  * @public
  */

@@ -369,7 +369,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -409,12 +410,23 @@ export type GameLiftStreamsClientResolvedConfigType = __SmithyResolvedConfigurat
 /**
  * @public
  *
- *  The resolved configuration interface of GameLiftStreamsClient class. This is resolved and normalized from the {@link GameLiftStreamsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of GameLiftStreamsClient class. This is resolved and normalized from the
+ *  {@link GameLiftStreamsClientConfig | constructor configuration interface}.
  */
 export interface GameLiftStreamsClientResolvedConfig extends GameLiftStreamsClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon GameLift Streams</fullname> <p>Amazon GameLift Streams provides a global cloud solution for content streaming experiences. Use Amazon GameLift Streams tools to upload and configure content for streaming, deploy and scale computing resources to host streams, and manage stream session placement to meet customer demand.</p> <p>This Reference Guide describes the Amazon GameLift Streams service API. You can use the API through the Amazon Web Services SDK, the Command Line Interface (CLI), or by making direct REST calls through HTTPS.</p> <p>See the <i>Amazon GameLift Streams Developer Guide</i> for more information on how Amazon GameLift Streams works and how to work with it.</p>
+ * Amazon GameLift Streams
+ *
+ * Amazon GameLift Streams provides a global cloud solution for content streaming experiences. Use Amazon GameLift Streams tools to upload
+ * and configure content for streaming, deploy and scale computing resources to host streams, and manage stream session placement to meet
+ * customer demand.
+ *
+ * This Reference Guide describes the Amazon GameLift Streams service API. You can use the API through the Amazon Web Services SDK, the
+ * Command Line Interface (CLI), or by making direct REST calls through HTTPS.
+ *
+ * See the *Amazon GameLift Streams Developer Guide* for more information on how Amazon GameLift Streams works and how to work with it.
+ *
  * @public
  */
 export class GameLiftStreamsClient extends __Client<
@@ -424,7 +436,8 @@ export class GameLiftStreamsClient extends __Client<
   GameLiftStreamsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of GameLiftStreamsClient class. This is resolved and normalized from the {@link GameLiftStreamsClientConfig | constructor configuration interface}.
+   * The resolved configuration of GameLiftStreamsClient class. This is resolved and normalized from the
+   * {@link GameLiftStreamsClientConfig | constructor configuration interface}.
    */
   readonly config: GameLiftStreamsClientResolvedConfig;
 

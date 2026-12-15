@@ -23,7 +23,14 @@ export interface DeleteCredentialProviderPoolCommandInput extends DeleteCredenti
 export interface DeleteCredentialProviderPoolCommandOutput extends DeleteCredentialProviderPoolResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes a CredentialProviderPool. Deletion is asynchronous; the pool transitions to DELETING.</p> <p>The operation is idempotent. Poll <code>GetCredentialProviderPool</code> until it returns a resource-not-found error to observe that deletion has finished.</p> <p> <b>Required permissions:</b> in addition to permission for this operation, the service performs <code>sso:DeleteApplication</code> on your behalf, but only when the pool is associated with an IAM Identity Center instance.</p>
+ * Deletes a CredentialProviderPool. Deletion is asynchronous; the pool transitions to DELETING.
+ *
+ * The operation is idempotent. Poll `GetCredentialProviderPool` until it returns a resource-not-found error to observe that deletion has
+ * finished.
+ *
+ * **Required permissions:** in addition to permission for this operation, the service performs `sso:DeleteApplication` on your behalf,
+ * but only when the pool is associated with an IAM Identity Center instance.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,26 +59,39 @@ export interface DeleteCredentialProviderPoolCommandOutput extends DeleteCredent
  * @see {@link CredentialBrokerControlClientResolvedConfig | config} for CredentialBrokerControlClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>
+ *
+ * The caller is not authorized to perform the request, or a resource the request depends on refused access. `reason` distinguishes a
+ * denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or
+ * external identity provider, which usually points at a permission or configuration fix outside this API.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Nothing was changed. Depending on <code>reason</code>, the request may succeed if retried once the resource reaches a settled state, or it may require different input (for example a name that is not already taken).</p>
+ *
+ * The request conflicts with the current state of the resource. Nothing was changed. Depending on `reason`, the request may succeed if
+ * retried once the resource reaches a settled state, or it may require different input (for example a name that is not already taken).
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or update, read the resource back before retrying. Retryable: the same request may succeed later.</p>
+ *
+ * The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or
+ * update, read the resource back before retrying. Retryable: the same request may succeed later.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is still being created, can also be reported this way.</p>
+ *
+ * The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is
+ * still being created, can also be reported this way.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring <code>retryAfterSeconds</code> when it is present.</p>
+ *
+ * The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring
+ * `retryAfterSeconds` when it is present.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use <code>reason</code> to branch in code and <code>message</code> for the human-readable detail of which field or combination of fields was at fault.</p>
+ *
+ * The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use
+ * `reason` to branch in code and `message` for the human-readable detail of which field or combination of fields was at fault.
  *
  * @throws {@link CredentialBrokerControlServiceException}
- * <p>Base exception class for all service exceptions from CredentialBrokerControl service.</p>
  *
+ * Base exception class for all service exceptions from CredentialBrokerControl service.
  *
  * @public
  */

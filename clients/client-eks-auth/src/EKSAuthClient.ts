@@ -228,7 +228,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -268,12 +269,14 @@ export type EKSAuthClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of EKSAuthClient class. This is resolved and normalized from the {@link EKSAuthClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of EKSAuthClient class. This is resolved and normalized from the
+ *  {@link EKSAuthClientConfig | constructor configuration interface}.
  */
 export interface EKSAuthClientResolvedConfig extends EKSAuthClientResolvedConfigType {}
 
 /**
- * <p>The Amazon EKS Auth API and the <code>AssumeRoleForPodIdentity</code> action are only used by the EKS Pod Identity Agent.</p>
+ * The Amazon EKS Auth API and the `AssumeRoleForPodIdentity` action are only used by the EKS Pod Identity Agent.
+ *
  * @public
  */
 export class EKSAuthClient extends __Client<
@@ -283,7 +286,8 @@ export class EKSAuthClient extends __Client<
   EKSAuthClientResolvedConfig
 > {
   /**
-   * The resolved configuration of EKSAuthClient class. This is resolved and normalized from the {@link EKSAuthClientConfig | constructor configuration interface}.
+   * The resolved configuration of EKSAuthClient class. This is resolved and normalized from the
+   * {@link EKSAuthClientConfig | constructor configuration interface}.
    */
   readonly config: EKSAuthClientResolvedConfig;
 

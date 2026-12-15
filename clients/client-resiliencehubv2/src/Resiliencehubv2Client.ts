@@ -579,7 +579,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -619,12 +620,16 @@ export type Resiliencehubv2ClientResolvedConfigType = __SmithyResolvedConfigurat
 /**
  * @public
  *
- *  The resolved configuration interface of Resiliencehubv2Client class. This is resolved and normalized from the {@link Resiliencehubv2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of Resiliencehubv2Client class. This is resolved and normalized from the
+ *  {@link Resiliencehubv2ClientConfig | constructor configuration interface}.
  */
 export interface Resiliencehubv2ClientResolvedConfig extends Resiliencehubv2ClientResolvedConfigType {}
 
 /**
- * <p>The next generation of AWS Resilience Hub is the single location in AWS where you assess and improve the resilience of your critical applications. It helps Site Reliability Engineers (SREs) and development teams proactively reason about resilience at scale — identifying failure modes, discovering hidden dependencies, and report on progress across the enterprise. </p>
+ * The next generation of AWS Resilience Hub is the single location in AWS where you assess and improve the resilience of your critical
+ * applications. It helps Site Reliability Engineers (SREs) and development teams proactively reason about resilience at scale —
+ * identifying failure modes, discovering hidden dependencies, and report on progress across the enterprise.
+ *
  * @public
  */
 export class Resiliencehubv2Client extends __Client<
@@ -634,7 +639,8 @@ export class Resiliencehubv2Client extends __Client<
   Resiliencehubv2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of Resiliencehubv2Client class. This is resolved and normalized from the {@link Resiliencehubv2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of Resiliencehubv2Client class. This is resolved and normalized from the
+   * {@link Resiliencehubv2ClientConfig | constructor configuration interface}.
    */
   readonly config: Resiliencehubv2ClientResolvedConfig;
 

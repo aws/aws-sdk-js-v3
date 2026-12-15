@@ -26,8 +26,12 @@ export interface CreateSecondaryNetworkAclEntriesCommandInput extends CreateSeco
 export interface CreateSecondaryNetworkAclEntriesCommandOutput extends CreateSecondaryNetworkAclEntriesResult, __MetadataBearer {}
 
 /**
- * <p>Creates one or more entries in a secondary network ACL.</p>
- *          <p>Each secondary network ACL has a set of numbered ingress entries and a separate set of numbered egress entries. When determining whether a packet is allowed in or out of a secondary subnet that is associated with the secondary network ACL, we process the entries in ascending order by rule number. Each entry must have a unique combination of direction and rule number in the secondary network ACL.</p>
+ * Creates one or more entries in a secondary network ACL.
+ *
+ * Each secondary network ACL has a set of numbered ingress entries and a separate set of numbered egress entries. When determining
+ * whether a packet is allowed in or out of a secondary subnet that is associated with the secondary network ACL, we process the entries
+ * in ascending order by rule number. Each entry must have a unique combination of direction and rule number in the secondary network ACL.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -92,8 +96,8 @@ export interface CreateSecondaryNetworkAclEntriesCommandOutput extends CreateSec
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To create entries in a secondary network ACL
  * ```javascript

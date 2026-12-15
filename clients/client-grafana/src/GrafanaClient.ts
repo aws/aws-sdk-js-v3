@@ -345,7 +345,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -385,12 +386,20 @@ export type GrafanaClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of GrafanaClient class. This is resolved and normalized from the {@link GrafanaClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of GrafanaClient class. This is resolved and normalized from the
+ *  {@link GrafanaClientConfig | constructor configuration interface}.
  */
 export interface GrafanaClientResolvedConfig extends GrafanaClientResolvedConfigType {}
 
 /**
- * <p> Amazon Managed Grafana is a fully managed and secure data visualization service that you can use to instantly query, correlate, and visualize operational metrics, logs, and traces from multiple sources. Amazon Managed Grafana makes it easy to deploy, operate, and scale Grafana, a widely deployed data visualization tool that is popular for its extensible data support.</p> <p>With Amazon Managed Grafana, you create logically isolated Grafana servers called <i>workspaces</i>. In a workspace, you can create Grafana dashboards and visualizations to analyze your metrics, logs, and traces without having to build, package, or deploy any hardware to run Grafana servers. </p>
+ * Amazon Managed Grafana is a fully managed and secure data visualization service that you can use to instantly query, correlate, and
+ * visualize operational metrics, logs, and traces from multiple sources. Amazon Managed Grafana makes it easy to deploy, operate, and
+ * scale Grafana, a widely deployed data visualization tool that is popular for its extensible data support.
+ *
+ * With Amazon Managed Grafana, you create logically isolated Grafana servers called *workspaces*. In a workspace, you can create Grafana
+ * dashboards and visualizations to analyze your metrics, logs, and traces without having to build, package, or deploy any hardware to run
+ * Grafana servers.
+ *
  * @public
  */
 export class GrafanaClient extends __Client<
@@ -400,7 +409,8 @@ export class GrafanaClient extends __Client<
   GrafanaClientResolvedConfig
 > {
   /**
-   * The resolved configuration of GrafanaClient class. This is resolved and normalized from the {@link GrafanaClientConfig | constructor configuration interface}.
+   * The resolved configuration of GrafanaClient class. This is resolved and normalized from the
+   * {@link GrafanaClientConfig | constructor configuration interface}.
    */
   readonly config: GrafanaClientResolvedConfig;
 

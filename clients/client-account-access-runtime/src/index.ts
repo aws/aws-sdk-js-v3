@@ -1,7 +1,8 @@
 // smithy-typescript generated code
 /* eslint-disable */
 /**
- * <p>Use the Account Access Runtime API to list the roles that you can access and retrieve temporary Amazon Web Services credentials for those roles. You authenticate with a bearer token from IAM Identity Center. Each request is scoped to a tenant.</p>
+ * Use the Account Access Runtime API to list the roles that you can access and retrieve temporary Amazon Web Services credentials for
+ * those roles. You authenticate with a bearer token from IAM Identity Center. Each request is scoped to a tenant.
  *
  * @packageDocumentation
  */

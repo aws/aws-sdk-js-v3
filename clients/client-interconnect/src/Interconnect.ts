@@ -475,7 +475,8 @@ export interface Interconnect {
 }
 
 /**
- * <p>Provides managed connections between your Amazon Web Services network resources and select partner network resources.</p>
+ * Provides managed connections between your Amazon Web Services network resources and select partner network resources.
+ *
  * @public
  */
 export class Interconnect extends InterconnectClient implements Interconnect {}

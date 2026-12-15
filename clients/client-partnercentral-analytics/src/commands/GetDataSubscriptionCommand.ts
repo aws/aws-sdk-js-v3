@@ -23,7 +23,8 @@ export interface GetDataSubscriptionCommandInput extends GetDataSubscriptionInpu
 export interface GetDataSubscriptionCommandOutput extends GetDataSubscriptionOutput, __MetadataBearer {}
 
 /**
- * Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
+ * Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has
+ * progressed.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -84,8 +85,8 @@ export interface GetDataSubscriptionCommandOutput extends GetDataSubscriptionOut
  *  The request was denied due to request throttling. Reduce your request rate and retry with exponential backoff.
  *
  * @throws {@link PartnerCentralAnalyticsServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralAnalytics service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralAnalytics service.
  *
  * @example Getting a data subscription
  * ```javascript

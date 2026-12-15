@@ -38,13 +38,17 @@ export interface UpdateMultiplexProgramResponse {
  */
 export interface UpdateNetworkRequest {
   /**
-   * Include this parameter only if you want to change the pool of IP addresses in the network. An array of IpPoolCreateRequests that identify a collection of IP addresses in this network that you want to reserve for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPoolUpdateRequest specifies one CIDR block.
+   * Include this parameter only if you want to change the pool of IP addresses in the network. An array of IpPoolCreateRequests that
+   * identify a collection of IP addresses in this network that you want to reserve for use in MediaLive Anywhere. MediaLive Anywhere uses
+   * these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each
+   * IpPoolUpdateRequest specifies one CIDR block.
    * @public
    */
   IpPools?: IpPoolUpdateRequest[] | undefined;
 
   /**
-   * Include this parameter only if you want to change the name of the Network. Specify a name that is unique in the AWS account. Names are case-sensitive.
+   * Include this parameter only if you want to change the name of the Network. Specify a name that is unique in the AWS account. Names are
+   * case-sensitive.
    * @public
    */
   Name?: string | undefined;
@@ -56,7 +60,8 @@ export interface UpdateNetworkRequest {
   NetworkId: string | undefined;
 
   /**
-   * Include this parameter only if you want to change or add routes in the Network. An array of Routes that MediaLive Anywhere needs to know about in order to route encoding traffic.
+   * Include this parameter only if you want to change or add routes in the Network. An array of Routes that MediaLive Anywhere needs to
+   * know about in order to route encoding traffic.
    * @public
    */
   Routes?: RouteUpdateRequest[] | undefined;
@@ -86,7 +91,9 @@ export interface UpdateNetworkResponse {
   Id?: string | undefined;
 
   /**
-   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
+   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use
+   * in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output
+   * destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
    * @public
    */
   IpPools?: IpPool[] | undefined;
@@ -111,18 +118,21 @@ export interface UpdateNetworkResponse {
 }
 
 /**
- * Used in SdiSourceMappingsUpdateRequest. One SDI source mapping. It connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses. You must specify all three parameters in this object.
+ * Used in SdiSourceMappingsUpdateRequest. One SDI source mapping. It connects one logical SdiSource to the physical SDI card and port
+ * that the physical SDI source uses. You must specify all three parameters in this object.
  * @public
  */
 export interface SdiSourceMappingUpdateRequest {
   /**
-   * A number that uniquely identifies the SDI card on the node hardware. For information about how physical cards are identified on your node hardware, see the documentation for your node hardware. The numbering always starts at 1.
+   * A number that uniquely identifies the SDI card on the node hardware. For information about how physical cards are identified on your
+   * node hardware, see the documentation for your node hardware. The numbering always starts at 1.
    * @public
    */
   CardNumber?: number | undefined;
 
   /**
-   * A number that uniquely identifies a port on the card. This must be an SDI port (not a timecode port, for example). For information about how ports are identified on physical cards, see the documentation for your node hardware.
+   * A number that uniquely identifies a port on the card. This must be an SDI port (not a timecode port, for example). For information
+   * about how ports are identified on physical cards, see the documentation for your node hardware.
    * @public
    */
   ChannelNumber?: number | undefined;
@@ -146,7 +156,8 @@ export interface UpdateNodeRequest {
   ClusterId: string | undefined;
 
   /**
-   * Include this parameter only if you want to change the current name of the Node. Specify a name that is unique in the Cluster. You can't change the name. Names are case-sensitive.
+   * Include this parameter only if you want to change the current name of the Node. Specify a name that is unique in the Cluster. You can't
+   * change the name. Names are case-sensitive.
    * @public
    */
   Name?: string | undefined;
@@ -158,7 +169,8 @@ export interface UpdateNodeRequest {
   NodeId: string | undefined;
 
   /**
-   * The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+   * The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node
+   * and might get used if an ACTIVE Node fails.
    * @public
    */
   Role?: NodeRole | undefined;
@@ -182,7 +194,8 @@ export interface UpdateNodeResponse {
   Arn?: string | undefined;
 
   /**
-   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with any groups.
+   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with
+   * any groups.
    * @public
    */
   ChannelPlacementGroups?: string[] | undefined;
@@ -224,7 +237,8 @@ export interface UpdateNodeResponse {
   NodeInterfaceMappings?: NodeInterfaceMapping[] | undefined;
 
   /**
-   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a
+   * redundant Node and might get used if an ACTIVE Node fails.
    * @public
    */
   Role?: NodeRole | undefined;
@@ -236,7 +250,8 @@ export interface UpdateNodeResponse {
   State?: NodeState | undefined;
 
   /**
-   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses.
+   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI
+   * source uses.
    * @public
    */
   SdiSourceMappings?: SdiSourceMapping[] | undefined;
@@ -260,7 +275,9 @@ export interface UpdateNodeStateRequest {
   NodeId: string | undefined;
 
   /**
-   * The state to apply to the Node. Set to ACTIVE (COMMISSIONED) to indicate that the Node is deployable. MediaLive Anywhere will consider this node it needs a Node to run a Channel on, or when it needs a Node to promote from a backup node to an active node. Set to DRAINING to isolate the Node so that MediaLive Anywhere won't use it.
+   * The state to apply to the Node. Set to ACTIVE (COMMISSIONED) to indicate that the Node is deployable. MediaLive Anywhere will consider
+   * this node it needs a Node to run a Channel on, or when it needs a Node to promote from a backup node to an active node. Set to DRAINING
+   * to isolate the Node so that MediaLive Anywhere won't use it.
    * @public
    */
   State?: UpdateNodeStateShape | undefined;
@@ -278,7 +295,8 @@ export interface UpdateNodeStateResponse {
   Arn?: string | undefined;
 
   /**
-   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with any groups.
+   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with
+   * any groups.
    * @public
    */
   ChannelPlacementGroups?: string[] | undefined;
@@ -320,7 +338,8 @@ export interface UpdateNodeStateResponse {
   NodeInterfaceMappings?: NodeInterfaceMapping[] | undefined;
 
   /**
-   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
+   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a
+   * redundant Node and might get used if an ACTIVE Node fails.
    * @public
    */
   Role?: NodeRole | undefined;
@@ -332,7 +351,8 @@ export interface UpdateNodeStateResponse {
   State?: NodeState | undefined;
 
   /**
-   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses.
+   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI
+   * source uses.
    * @public
    */
   SdiSourceMappings?: SdiSourceMapping[] | undefined;
@@ -380,13 +400,15 @@ export interface UpdateReservationResponse {
  */
 export interface UpdateSdiSourceRequest {
   /**
-   * Include this parameter only if you want to change the name of the SdiSource. Specify a name that is unique in the AWS account. We recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
+   * Include this parameter only if you want to change the name of the SdiSource. Specify a name that is unique in the AWS account. We
+   * recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
    * @public
    */
   Mode?: SdiSourceMode | undefined;
 
   /**
-   * Include this parameter only if you want to change the name of the SdiSource. Specify a name that is unique in the AWS account. We recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
+   * Include this parameter only if you want to change the name of the SdiSource. Specify a name that is unique in the AWS account. We
+   * recommend you assign a name that describes the source, for example curling-cameraA. Names are case-sensitive.
    * @public
    */
   Name?: string | undefined;
@@ -398,7 +420,8 @@ export interface UpdateSdiSourceRequest {
   SdiSourceId: string | undefined;
 
   /**
-   * Include this parameter only if you want to change the mode. Specify the type of the SDI source: SINGLE: The source is a single-link source. QUAD: The source is one part of a quad-link source.
+   * Include this parameter only if you want to change the mode. Specify the type of the SDI source: SINGLE: The source is a single-link
+   * source. QUAD: The source is one part of a quad-link source.
    * @public
    */
   Type?: SdiSourceType | undefined;

@@ -387,7 +387,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -427,12 +428,26 @@ export type QAppsClientResolvedConfigType = __SmithyResolvedConfiguration<__Http
 /**
  * @public
  *
- *  The resolved configuration interface of QAppsClient class. This is resolved and normalized from the {@link QAppsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of QAppsClient class. This is resolved and normalized from the
+ *  {@link QAppsClientConfig | constructor configuration interface}.
  */
 export interface QAppsClientResolvedConfig extends QAppsClientResolvedConfigType {}
 
 /**
- * <p>The Amazon Q Apps feature capability within Amazon Q Business allows web experience users to create lightweight, purpose-built AI apps to fulfill specific tasks from within their web experience. For example, users can create a Q App that exclusively generates marketing-related content to improve your marketing team's productivity or a Q App for writing customer emails and creating promotional content using a certain style of voice, tone, and branding. For more information on the capabilities, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-experience-iam-role.html#q-apps-actions">Amazon Q Apps capabilities</a> in the <i>Amazon Q Business User Guide</i>. </p> <p>For an overview of the Amazon Q App APIs, see <a href="https://docs.aws.amazon.com/amazonq/latest/api-reference/API_Operations_QApps.html">Overview of Amazon Q Apps API operations</a>.</p> <p>For information about the IAM access control permissions you need to use the Amazon Q Apps API, see <a href="https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-experience-iam-role.html"> IAM role for the Amazon Q Business web experience including Amazon Q Apps</a> in the <i>Amazon Q Business User Guide</i>.</p>
+ * The Amazon Q Apps feature capability within Amazon Q Business allows web experience users to create lightweight, purpose-built AI apps
+ * to fulfill specific tasks from within their web experience. For example, users can create a Q App that exclusively generates
+ * marketing-related content to improve your marketing team's productivity or a Q App for writing customer emails and creating promotional
+ * content using a certain style of voice, tone, and branding. For more information on the capabilities, see [Amazon Q Apps
+ * capabilities](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-experience-iam-role.html#q-apps-actions) in the *Amazon Q
+ * Business User Guide*.
+ *
+ * For an overview of the Amazon Q App APIs, see [Overview of Amazon Q Apps API
+ * operations](https://docs.aws.amazon.com/amazonq/latest/api-reference/API_Operations_QApps.html).
+ *
+ * For information about the IAM access control permissions you need to use the Amazon Q Apps API, see [IAM role for the Amazon Q Business
+ * web experience including Amazon Q Apps](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/deploy-experience-iam-role.html) in
+ * the *Amazon Q Business User Guide*.
+ *
  * @public
  */
 export class QAppsClient extends __Client<
@@ -442,7 +457,8 @@ export class QAppsClient extends __Client<
   QAppsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of QAppsClient class. This is resolved and normalized from the {@link QAppsClientConfig | constructor configuration interface}.
+   * The resolved configuration of QAppsClient class. This is resolved and normalized from the
+   * {@link QAppsClientConfig | constructor configuration interface}.
    */
   readonly config: QAppsClientResolvedConfig;
 

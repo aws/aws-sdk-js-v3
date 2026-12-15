@@ -23,7 +23,9 @@ export interface GetOfferSetCommandInput extends GetOfferSetInput {}
 export interface GetOfferSetCommandOutput extends GetOfferSetOutput, __MetadataBearer {}
 
 /**
- * <p>Provides details about an offer set, which is a bundle of offers across multiple products. Includes the seller, availability dates, buyer notes, and associated product-offer pairs.</p>
+ * Provides details about an offer set, which is a bundle of offers across multiple products. Includes the seller, availability dates,
+ * buyer notes, and associated product-offer pairs.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -87,23 +89,30 @@ export interface GetOfferSetCommandOutput extends GetOfferSetOutput, __MetadataB
  * @see {@link MarketplaceDiscoveryClientResolvedConfig | config} for MarketplaceDiscoveryClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
+ *
+ * The specified resource doesn't exist. Verify that the identifier is correct.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+ *
+ * You don't have sufficient access to perform this operation. For the permissions that each operation requires, see [Access control for
+ * the AWS Marketplace Discovery API](https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html) in
+ * the *AWS Marketplace Developer Guide*.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Unexpected error during processing of the request.</p>
+ *
+ * Unexpected error during processing of the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+ *
+ * The request was denied due to request throttling. Reduce the frequency of your requests and retry.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service. Check the `reason` field for the constraint that failed.
  *
  * @throws {@link MarketplaceDiscoveryServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceDiscovery service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceDiscovery service.
  *
  * @example Get offer set with multiple products
  * ```javascript

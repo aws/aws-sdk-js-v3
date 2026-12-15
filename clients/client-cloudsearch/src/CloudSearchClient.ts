@@ -342,7 +342,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -382,18 +383,22 @@ export type CloudSearchClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of CloudSearchClient class. This is resolved and normalized from the {@link CloudSearchClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudSearchClient class. This is resolved and normalized from the
+ *  {@link CloudSearchClientConfig | constructor configuration interface}.
  */
 export interface CloudSearchClientResolvedConfig extends CloudSearchClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon CloudSearch Configuration Service</fullname>
- *     <p>You use the Amazon CloudSearch configuration service to create, configure, and manage search domains.
- *       Configuration service  requests are submitted using the AWS Query protocol. AWS Query requests
- *       are HTTP or HTTPS requests submitted via HTTP GET or POST with a query parameter named Action.</p>
- *     <p>The endpoint for configuration service requests is region-specific: cloudsearch.<i>region</i>.amazonaws.com.
- *       For example, cloudsearch.us-east-1.amazonaws.com. For a current list of supported regions and endpoints,
- *       see <a href="http://docs.aws.amazon.com/general/latest/gr/rande.html#cloudsearch_region" target="_blank">Regions and Endpoints</a>.</p>
+ * Amazon CloudSearch Configuration Service
+ *
+ * You use the Amazon CloudSearch configuration service to create, configure, and manage search domains. Configuration service requests
+ * are submitted using the AWS Query protocol. AWS Query requests are HTTP or HTTPS requests submitted via HTTP GET or POST with a query
+ * parameter named Action.
+ *
+ * The endpoint for configuration service requests is region-specific: cloudsearch.*region*.amazonaws.com. For example,
+ * cloudsearch.us-east-1.amazonaws.com. For a current list of supported regions and endpoints, see [Regions and
+ * Endpoints](http://docs.aws.amazon.com/general/latest/gr/rande.html#cloudsearch_region).
+ *
  * @public
  */
 export class CloudSearchClient extends __Client<
@@ -403,7 +408,8 @@ export class CloudSearchClient extends __Client<
   CloudSearchClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudSearchClient class. This is resolved and normalized from the {@link CloudSearchClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudSearchClient class. This is resolved and normalized from the
+   * {@link CloudSearchClientConfig | constructor configuration interface}.
    */
   readonly config: CloudSearchClientResolvedConfig;
 

@@ -374,7 +374,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -418,7 +419,8 @@ export type QueryProtocolClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of QueryProtocolClient class. This is resolved and normalized from the {@link QueryProtocolClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of QueryProtocolClient class. This is resolved and normalized from the
+ *  {@link QueryProtocolClientConfig | constructor configuration interface}.
  */
 export interface QueryProtocolClientResolvedConfig extends QueryProtocolClientResolvedConfigType {}
 
@@ -433,7 +435,8 @@ export class QueryProtocolClient extends __Client<
   QueryProtocolClientResolvedConfig
 > {
   /**
-   * The resolved configuration of QueryProtocolClient class. This is resolved and normalized from the {@link QueryProtocolClientConfig | constructor configuration interface}.
+   * The resolved configuration of QueryProtocolClient class. This is resolved and normalized from the
+   * {@link QueryProtocolClientConfig | constructor configuration interface}.
    */
   readonly config: QueryProtocolClientResolvedConfig;
 

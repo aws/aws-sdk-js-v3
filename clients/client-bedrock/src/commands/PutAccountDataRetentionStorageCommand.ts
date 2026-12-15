@@ -23,7 +23,13 @@ export interface PutAccountDataRetentionStorageCommandInput extends PutAccountDa
 export interface PutAccountDataRetentionStorageCommandOutput extends PutAccountDataRetentionStorageResponse, __MetadataBearer {}
 
 /**
- * <p>Creates or replaces the calling account's retention storage record for a model provider. Amazon Bedrock identifies the account from your authenticated request. Requires resolved trusted access eligibility for a storage-capable program of the provider at a covering scope; otherwise returns ConflictException. Writes replace the whole record; the last write wins.</p> <p>For <code>customer_managed</code> destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.</p>
+ * Creates or replaces the calling account's retention storage record for a model provider. Amazon Bedrock identifies the account from
+ * your authenticated request. Requires resolved trusted access eligibility for a storage-capable program of the provider at a covering
+ * scope; otherwise returns ConflictException. Writes replace the whole record; the last write wins.
+ *
+ * For `customer_managed` destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the
+ * configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,23 +72,28 @@ export interface PutAccountDataRetentionStorageCommandOutput extends PutAccountD
  * @see {@link BedrockClientResolvedConfig | config} for BedrockClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request is denied because of missing access permissions.</p>
+ *
+ * The request is denied because of missing access permissions.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Error occurred because of a conflict while performing an operation.</p>
+ *
+ * Error occurred because of a conflict while performing an operation.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred. Retry your request.</p>
+ *
+ * An internal server error occurred. Retry your request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The number of requests exceeds the limit. Resubmit your request later.</p>
+ *
+ * The number of requests exceeds the limit. Resubmit your request later.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Input validation failed. Check your request parameters and retry the request.</p>
+ *
+ * Input validation failed. Check your request parameters and retry the request.
  *
  * @throws {@link BedrockServiceException}
- * <p>Base exception class for all service exceptions from Bedrock service.</p>
  *
+ * Base exception class for all service exceptions from Bedrock service.
  *
  * @public
  */

@@ -23,9 +23,15 @@ export interface BatchGetIntentForProfileCommandInput extends BatchGetIntentForP
 export interface BatchGetIntentForProfileCommandOutput extends BatchGetIntentForProfileResponse, __MetadataBearer {}
 
 /**
- * <p>Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested intents. The profile is identified using a search key, which consists of a <code>KeyName</code> and a <code>KeyValues</code> list.</p>
- *          <p>The search key must match exactly one profile. If no profile matches the search key, the operation returns a <code>ResourceNotFoundException</code>. If more than one profile matches the search key, the operation returns a <code>BadRequestException</code>.</p>
- *          <p>The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the intent definition or the profile doesn't have enough recent activity, are returned in <code>Errors</code>.</p>
+ * Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested
+ * intents. The profile is identified using a search key, which consists of a `KeyName` and a `KeyValues` list.
+ *
+ * The search key must match exactly one profile. If no profile matches the search key, the operation returns a
+ * `ResourceNotFoundException`. If more than one profile matches the search key, the operation returns a `BadRequestException`.
+ *
+ * The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the
+ * intent definition or the profile doesn't have enough recent activity, are returned in `Errors`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,23 +79,28 @@ export interface BatchGetIntentForProfileCommandOutput extends BatchGetIntentFor
  * @see {@link CustomerProfilesClientResolvedConfig | config} for CustomerProfilesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The input you provided is invalid.</p>
+ *
+ * The input you provided is invalid.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource does not exist, or access was denied.</p>
+ *
+ * The requested resource does not exist, or access was denied.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>You exceeded the maximum number of requests.</p>
+ *
+ * You exceeded the maximum number of requests.
  *
  * @throws {@link CustomerProfilesServiceException}
- * <p>Base exception class for all service exceptions from CustomerProfiles service.</p>
  *
+ * Base exception class for all service exceptions from CustomerProfiles service.
  *
  * @public
  */

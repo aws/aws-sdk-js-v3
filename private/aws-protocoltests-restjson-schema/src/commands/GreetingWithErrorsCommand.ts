@@ -67,8 +67,8 @@ export interface GreetingWithErrorsCommandOutput extends GreetingWithErrorsOutpu
  * framework history. It should only be implemented by clients.
  *
  * @throws {@link RestJsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestJsonProtocol service.</p>
  *
+ * Base exception class for all service exceptions from RestJsonProtocol service.
  *
  * @public
  */

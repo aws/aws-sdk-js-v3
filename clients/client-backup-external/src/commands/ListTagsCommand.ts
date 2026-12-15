@@ -70,8 +70,8 @@ export interface ListTagsCommandOutput extends ListTagsOutput, __MetadataBearer 
  *  The request contains invalid parameters.
  *
  * @throws {@link BackupExternalServiceException}
- * <p>Base exception class for all service exceptions from BackupExternal service.</p>
  *
+ * Base exception class for all service exceptions from BackupExternal service.
  *
  * @public
  */

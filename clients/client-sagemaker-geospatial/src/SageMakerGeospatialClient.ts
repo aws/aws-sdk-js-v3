@@ -328,7 +328,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -374,12 +375,14 @@ export type SageMakerGeospatialClientResolvedConfigType = __SmithyResolvedConfig
 /**
  * @public
  *
- *  The resolved configuration interface of SageMakerGeospatialClient class. This is resolved and normalized from the {@link SageMakerGeospatialClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SageMakerGeospatialClient class. This is resolved and normalized from the
+ *  {@link SageMakerGeospatialClientConfig | constructor configuration interface}.
  */
 export interface SageMakerGeospatialClientResolvedConfig extends SageMakerGeospatialClientResolvedConfigType {}
 
 /**
- * <p>Provides APIs for creating and managing SageMaker geospatial resources.</p>
+ * Provides APIs for creating and managing SageMaker geospatial resources.
+ *
  * @public
  */
 export class SageMakerGeospatialClient extends __Client<
@@ -389,7 +392,8 @@ export class SageMakerGeospatialClient extends __Client<
   SageMakerGeospatialClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SageMakerGeospatialClient class. This is resolved and normalized from the {@link SageMakerGeospatialClientConfig | constructor configuration interface}.
+   * The resolved configuration of SageMakerGeospatialClient class. This is resolved and normalized from the
+   * {@link SageMakerGeospatialClientConfig | constructor configuration interface}.
    */
   readonly config: SageMakerGeospatialClientResolvedConfig;
 

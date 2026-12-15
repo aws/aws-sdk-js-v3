@@ -23,7 +23,20 @@ export interface GetRequestAuthorizationPolicyCommandInput extends GetRequestAut
 export interface GetRequestAuthorizationPolicyCommandOutput extends GetRequestAuthorizationPolicyOutput, __MetadataBearer {}
 
 /**
- * <p>Retrieves a policy that was evaluated for a specific access denied request. The operation returns the structured JSON document of the policy that was captured with the original authorization request. It doesn't retrieve the current version of the policy.</p> <p>For some AWS services and policy types, the returned policy document includes all actions relevant to the service that processed the denied request, but might omit actions for other services.</p> <p>Specify the authorization ID from the access denied error message and the policy URI returned by <code>GetRequestAuthorizationDetails</code> for the same authorization ID.</p> <p>Access depends on the account and organization recorded for the principal that made the denied request. If an organization was recorded, the calling principal must belong to that organization. Otherwise, the calling principal must belong to the recorded account.</p> <p>To use this operation, you must have the <code>iam:GetRequestAuthorizationPolicy</code> permission.</p>
+ * Retrieves a policy that was evaluated for a specific access denied request. The operation returns the structured JSON document of the
+ * policy that was captured with the original authorization request. It doesn't retrieve the current version of the policy.
+ *
+ * For some AWS services and policy types, the returned policy document includes all actions relevant to the service that processed the
+ * denied request, but might omit actions for other services.
+ *
+ * Specify the authorization ID from the access denied error message and the policy URI returned by `GetRequestAuthorizationDetails` for
+ * the same authorization ID.
+ *
+ * Access depends on the account and organization recorded for the principal that made the denied request. If an organization was
+ * recorded, the calling principal must belong to that organization. Otherwise, the calling principal must belong to the recorded account.
+ *
+ * To use this operation, you must have the `iam:GetRequestAuthorizationPolicy` permission.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -51,20 +64,27 @@ export interface GetRequestAuthorizationPolicyCommandOutput extends GetRequestAu
  * @see {@link IAMToolboxClientResolvedConfig | config} for IAMToolboxClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller does not have sufficient access to perform this action.</p>
+ *
+ * The caller does not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An unexpected error occurred while processing the request. Try again.</p>
+ *
+ * An unexpected error occurred while processing the request. Try again.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested policy or authorization details do not exist in this region or have expired. Verify that the authorization ID from the access denied error message is correct and the call is made in the region where the denial occurred. Ensure that the calling principal belongs to the same account or organization as the original denied request. If you specified a policy URI, verify that it is from the <code>policies</code> list that <code>GetRequestAuthorizationDetails</code> returns for the same authorization ID.</p>
+ *
+ * The requested policy or authorization details do not exist in this region or have expired. Verify that the authorization ID from the
+ * access denied error message is correct and the call is made in the region where the denial occurred. Ensure that the calling principal
+ * belongs to the same account or organization as the original denied request. If you specified a policy URI, verify that it is from the
+ * `policies` list that `GetRequestAuthorizationDetails` returns for the same authorization ID.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request is malformed or is missing one or more required parameters. Check the request parameters and try again.</p>
+ *
+ * The request is malformed or is missing one or more required parameters. Check the request parameters and try again.
  *
  * @throws {@link IAMToolboxServiceException}
- * <p>Base exception class for all service exceptions from IAMToolbox service.</p>
  *
+ * Base exception class for all service exceptions from IAMToolbox service.
  *
  * @example Retrieve the policy for an explicitly denied request
  * ```javascript

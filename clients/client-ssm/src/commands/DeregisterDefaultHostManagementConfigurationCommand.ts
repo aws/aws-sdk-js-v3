@@ -26,19 +26,17 @@ export interface DeregisterDefaultHostManagementConfigurationCommandInput extend
 export interface DeregisterDefaultHostManagementConfigurationCommandOutput extends DeregisterDefaultHostManagementConfigurationResult, __MetadataBearer {}
 
 /**
- * <p>Removes the Default Host Management Configuration (DHMC) for an Amazon Web Services account and
- *    Amazon Web Services Region. After you deregister DHMC, Amazon EC2 instances are no longer automatically managed as
- *    managed nodes by Amazon Web Services Systems Manager.</p>
- *          <p>To use this operation, you must have the following permissions:</p>
- *          <ul>
- *             <li>
- *                <p>You need the <code>ssm:GetServiceSetting</code> and <code>ssm:ResetServiceSetting</code>
- *       permissions for the <code>/ssm/managed-instance/default-ec2-instance-management-role</code>
- *       service setting.</p>
- *             </li>
- *          </ul>
- *          <p>If the registered role is service-managed, you also need the <code>iam:DeleteRole</code>
- *    permission so that Amazon Web Services Systems Manager can remove the role it created.</p>
+ * Removes the Default Host Management Configuration (DHMC) for an Amazon Web Services account and Amazon Web Services Region. After you
+ * deregister DHMC, Amazon EC2 instances are no longer automatically managed as managed nodes by Amazon Web Services Systems Manager.
+ *
+ * To use this operation, you must have the following permissions:
+ *
+ * - You need the `ssm:GetServiceSetting` and `ssm:ResetServiceSetting` permissions for the
+ *   `/ssm/managed-instance/default-ec2-instance-management-role` service setting.
+ *
+ * If the registered role is service-managed, you also need the `iam:DeleteRole` permission so that Amazon Web Services Systems Manager
+ * can remove the role it created.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,11 +59,12 @@ export interface DeregisterDefaultHostManagementConfigurationCommandOutput exten
  * @see {@link SSMClientResolvedConfig | config} for SSMClient's `config` shape.
  *
  * @throws {@link InternalServerError} (server fault)
- *  <p>An error occurred on the server side.</p>
+ *
+ * An error occurred on the server side.
  *
  * @throws {@link SSMServiceException}
- * <p>Base exception class for all service exceptions from SSM service.</p>
  *
+ * Base exception class for all service exceptions from SSM service.
  *
  * @public
  */

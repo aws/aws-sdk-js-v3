@@ -1,7 +1,10 @@
 // smithy-typescript generated code
 /* eslint-disable */
 /**
- * <fullname>AWS IAM CredentialBroker Control</fullname> <p>AWS IAM CredentialBroker obtains, refreshes, authorizes and vaults credentials issued by external identity providers and authorization servers on behalf of your workloads, so the workloads never handle long-lived secrets directly.</p>
+ * AWS IAM CredentialBroker Control
+ *
+ * AWS IAM CredentialBroker obtains, refreshes, authorizes and vaults credentials issued by external identity providers and authorization
+ * servers on behalf of your workloads, so the workloads never handle long-lived secrets directly.
  *
  * @packageDocumentation
  */

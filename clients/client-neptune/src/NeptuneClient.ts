@@ -618,7 +618,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -658,28 +659,27 @@ export type NeptuneClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of NeptuneClient class. This is resolved and normalized from the {@link NeptuneClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of NeptuneClient class. This is resolved and normalized from the
+ *  {@link NeptuneClientConfig | constructor configuration interface}.
  */
 export interface NeptuneClientResolvedConfig extends NeptuneClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Neptune</fullname>
- *          <p>Amazon Neptune is a fast, reliable, fully-managed graph database service that makes it
- *       easy to build and run applications that work with highly connected datasets. The core of
- *       Amazon Neptune is a purpose-built, high-performance graph database engine optimized for
- *       storing billions of relationships and querying the graph with milliseconds latency. Amazon
- *       Neptune supports popular graph models Property Graph and W3C's RDF, and their respective query
- *       languages Apache TinkerPop Gremlin and SPARQL, allowing you to easily build queries that
- *       efficiently navigate highly connected datasets. Neptune powers graph use cases such as
- *       recommendation engines, fraud detection, knowledge graphs, drug discovery, and network
- *       security.</p>
- *          <p>This interface reference for Amazon Neptune contains documentation for a programming or
- *       command line interface you can use to manage Amazon Neptune. Note that Amazon Neptune is
- *       asynchronous, which means that some interfaces might require techniques such as polling or
- *       callback functions to determine when a command has been applied. In this reference, the
- *       parameter descriptions indicate whether a command is applied immediately, on the next instance
- *       reboot, or during the maintenance window. The reference structure is as follows, and we list
- *       following some related topics from the user guide.</p>
+ * Amazon Neptune
+ *
+ * Amazon Neptune is a fast, reliable, fully-managed graph database service that makes it easy to build and run applications that work
+ * with highly connected datasets. The core of Amazon Neptune is a purpose-built, high-performance graph database engine optimized for
+ * storing billions of relationships and querying the graph with milliseconds latency. Amazon Neptune supports popular graph models
+ * Property Graph and W3C's RDF, and their respective query languages Apache TinkerPop Gremlin and SPARQL, allowing you to easily build
+ * queries that efficiently navigate highly connected datasets. Neptune powers graph use cases such as recommendation engines, fraud
+ * detection, knowledge graphs, drug discovery, and network security.
+ *
+ * This interface reference for Amazon Neptune contains documentation for a programming or command line interface you can use to manage
+ * Amazon Neptune. Note that Amazon Neptune is asynchronous, which means that some interfaces might require techniques such as polling or
+ * callback functions to determine when a command has been applied. In this reference, the parameter descriptions indicate whether a
+ * command is applied immediately, on the next instance reboot, or during the maintenance window. The reference structure is as follows,
+ * and we list following some related topics from the user guide.
+ *
  * @public
  */
 export class NeptuneClient extends __Client<
@@ -689,7 +689,8 @@ export class NeptuneClient extends __Client<
   NeptuneClientResolvedConfig
 > {
   /**
-   * The resolved configuration of NeptuneClient class. This is resolved and normalized from the {@link NeptuneClientConfig | constructor configuration interface}.
+   * The resolved configuration of NeptuneClient class. This is resolved and normalized from the
+   * {@link NeptuneClientConfig | constructor configuration interface}.
    */
   readonly config: NeptuneClientResolvedConfig;
 

@@ -297,7 +297,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -337,14 +338,15 @@ export type SSMQuickSetupClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of SSMQuickSetupClient class. This is resolved and normalized from the {@link SSMQuickSetupClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SSMQuickSetupClient class. This is resolved and normalized from the
+ *  {@link SSMQuickSetupClientConfig | constructor configuration interface}.
  */
 export interface SSMQuickSetupClientResolvedConfig extends SSMQuickSetupClientResolvedConfigType {}
 
 /**
- * <p>Quick Setup helps you quickly configure frequently used services and features with
- *                   recommended best practices. Quick Setup simplifies setting up services, including
- *                         Systems Manager, by automating common or recommended tasks.</p>
+ * Quick Setup helps you quickly configure frequently used services and features with recommended best practices. Quick Setup simplifies
+ * setting up services, including Systems Manager, by automating common or recommended tasks.
+ *
  * @public
  */
 export class SSMQuickSetupClient extends __Client<
@@ -354,7 +356,8 @@ export class SSMQuickSetupClient extends __Client<
   SSMQuickSetupClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SSMQuickSetupClient class. This is resolved and normalized from the {@link SSMQuickSetupClientConfig | constructor configuration interface}.
+   * The resolved configuration of SSMQuickSetupClient class. This is resolved and normalized from the
+   * {@link SSMQuickSetupClientConfig | constructor configuration interface}.
    */
   readonly config: SSMQuickSetupClientResolvedConfig;
 

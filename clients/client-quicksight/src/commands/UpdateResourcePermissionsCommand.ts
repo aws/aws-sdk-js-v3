@@ -23,14 +23,13 @@ export interface UpdateResourcePermissionsCommandInput extends UpdateResourcePer
 export interface UpdateResourcePermissionsCommandOutput extends UpdateResourcePermissionsResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the service role configuration that Amazon Quick Sight uses to access resources in your
- *             Amazon Web Services account. To use this operation, you must have the
- *             <code>quicksight:UpdateResourcePermissions</code> and <code>iam:PassRole</code>
- *             permissions.</p>
- *          <p>Call this operation in the Amazon Web Services Region where your Amazon Quick Sight account is
- *             registered (the home Region). You can switch from a role managed by Amazon Quick Sight to a
- *             customer-managed role, or replace one customer-managed role with another. You can't use
- *             this operation to switch back to a role managed by Amazon Quick Sight.</p>
+ * Updates the service role configuration that Amazon Quick Sight uses to access resources in your Amazon Web Services account. To use
+ * this operation, you must have the `quicksight:UpdateResourcePermissions` and `iam:PassRole` permissions.
+ *
+ * Call this operation in the Amazon Web Services Region where your Amazon Quick Sight account is registered (the home Region). You can
+ * switch from a role managed by Amazon Quick Sight to a customer-managed role, or replace one customer-managed role with another. You
+ * can't use this operation to switch back to a role managed by Amazon Quick Sight.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -62,26 +61,30 @@ export interface UpdateResourcePermissionsCommandOutput extends UpdateResourcePe
  * @see {@link QuickSightClientResolvedConfig | config} for QuickSightClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have access to this item. The provided credentials couldn't be
- * 			validated. You might not be authorized to carry out the request. Make sure that your
- * 			account is authorized to use the Amazon Quick Sight service, that your policies have the
- * 			correct permissions, and that you are using the correct credentials.</p>
+ *
+ * You don't have access to this item. The provided credentials couldn't be validated. You might not be authorized to carry out the
+ * request. Make sure that your account is authorized to use the Amazon Quick Sight service, that your policies have the correct
+ * permissions, and that you are using the correct credentials.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>An internal failure occurred.</p>
+ *
+ * An internal failure occurred.
  *
  * @throws {@link InvalidParameterValueException} (client fault)
- *  <p>One or more parameters has a value that isn't valid.</p>
+ *
+ * One or more parameters has a value that isn't valid.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>One or more resources can't be found.</p>
+ *
+ * One or more resources can't be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Access is throttled.</p>
+ *
+ * Access is throttled.
  *
  * @throws {@link QuickSightServiceException}
- * <p>Base exception class for all service exceptions from QuickSight service.</p>
  *
+ * Base exception class for all service exceptions from QuickSight service.
  *
  * @public
  */

@@ -74,8 +74,8 @@ export interface ListAppsCommandOutput extends ListAppsResponse, __MetadataBeare
  *  The request failed input validation.
  *
  * @throws {@link AppMonetizationServiceException}
- * <p>Base exception class for all service exceptions from AppMonetization service.</p>
  *
+ * Base exception class for all service exceptions from AppMonetization service.
  *
  * @public
  */

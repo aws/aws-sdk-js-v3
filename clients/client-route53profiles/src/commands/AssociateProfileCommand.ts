@@ -23,7 +23,25 @@ export interface AssociateProfileCommandInput extends AssociateProfileRequest {}
 export interface AssociateProfileCommandOutput extends AssociateProfileResponse, __MetadataBearer {}
 
 /**
- * <p> Associates a Route 53 Profiles profile with a VPC. A VPC can have up to two Profile associations. A Profile can be associated with up to 1,000 VPCs, and you can request a higher quota for the number of VPCs. For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html#limits-api-entities-route53-profiles">Quotas on Route 53 Profiles</a>. </p> <p> Route 53 VPC Resolver evaluates the Profile associations for a VPC in priority order, starting with the lowest <code>Priority</code> value. If the VPC has no other Profile associations, you can omit <code>Priority</code>, and the association gets priority 100. When the VPC already has a Profile association, you must specify a <code>Priority</code>, and each Profile association for the VPC must have a unique priority. To change the priority of an existing association, use <code>UpdateProfileAssociation</code>. </p> <p>The request fails with a <code>ValidationException</code> in these cases:</p> <ul> <li> <p>You omit <code>Priority</code>, and the VPC already has a Profile association.</p> </li> <li> <p>Another Profile association for the VPC already uses the priority that you specify.</p> </li> <li> <p>The priority is outside the range 100–9900.</p> </li> <li> <p>The Profile is already associated with the VPC, and you specify a different <code>Name</code> or <code>Priority</code>. To change the priority, use <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53profiles_UpdateProfileAssociation.html">UpdateProfileAssociation</a>.</p> </li> </ul> <p> The request fails with a <code>LimitExceededException</code> if the VPC already has the maximum number of Profile associations. </p>
+ * Associates a Route 53 Profiles profile with a VPC. A VPC can have up to two Profile associations. A Profile can be associated with up
+ * to 1,000 VPCs, and you can request a higher quota for the number of VPCs. For more information, see [Quotas on Route 53
+ * Profiles](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html#limits-api-entities-route53-profiles).
+ *
+ * Route 53 VPC Resolver evaluates the Profile associations for a VPC in priority order, starting with the lowest `Priority` value. If the
+ * VPC has no other Profile associations, you can omit `Priority`, and the association gets priority 100. When the VPC already has a
+ * Profile association, you must specify a `Priority`, and each Profile association for the VPC must have a unique priority. To change the
+ * priority of an existing association, use `UpdateProfileAssociation`.
+ *
+ * The request fails with a `ValidationException` in these cases:
+ *
+ * - You omit `Priority`, and the VPC already has a Profile association.
+ * - Another Profile association for the VPC already uses the priority that you specify.
+ * - The priority is outside the range 100–9900.
+ * - The Profile is already associated with the VPC, and you specify a different `Name` or `Priority`. To change the priority, use
+ *   [UpdateProfileAssociation](https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53profiles_UpdateProfileAssociation.html).
+ *
+ * The request fails with a `LimitExceededException` if the VPC already has the maximum number of Profile associations.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -70,32 +88,40 @@ export interface AssociateProfileCommandOutput extends AssociateProfileResponse,
  * @see {@link Route53ProfilesClientResolvedConfig | config} for Route53ProfilesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p> The current account doesn't have the IAM permissions required to perform the specified operation. </p>
+ *
+ * The current account doesn't have the IAM permissions required to perform the specified operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p> The request you submitted conflicts with an existing request. </p>
+ *
+ * The request you submitted conflicts with an existing request.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p> One or more parameters in this request are not valid. </p>
+ *
+ * One or more parameters in this request are not valid.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p> The request caused one or more limits to be exceeded. </p>
+ *
+ * The request caused one or more limits to be exceeded.
  *
  * @throws {@link ResourceExistsException} (client fault)
- *  <p> The resource you are trying to associate, has already been associated. </p>
+ *
+ * The resource you are trying to associate, has already been associated.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p> The resource you are associating is not found. </p>
+ *
+ * The resource you are associating is not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p> The request was throttled. Try again in a few minutes. </p>
+ *
+ * The request was throttled. Try again in a few minutes.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p> You have provided an invalid command. </p>
+ *
+ * You have provided an invalid command.
  *
  * @throws {@link Route53ProfilesServiceException}
- * <p>Base exception class for all service exceptions from Route53Profiles service.</p>
  *
+ * Base exception class for all service exceptions from Route53Profiles service.
  *
  * @public
  */

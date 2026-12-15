@@ -270,7 +270,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -310,12 +311,16 @@ export type SchedulerClientResolvedConfigType = __SmithyResolvedConfiguration<__
 /**
  * @public
  *
- *  The resolved configuration interface of SchedulerClient class. This is resolved and normalized from the {@link SchedulerClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SchedulerClient class. This is resolved and normalized from the
+ *  {@link SchedulerClientConfig | constructor configuration interface}.
  */
 export interface SchedulerClientResolvedConfig extends SchedulerClientResolvedConfigType {}
 
 /**
- * <p> Amazon EventBridge Scheduler is a serverless scheduler that allows you to create, run, and manage tasks from one central, managed service. EventBridge Scheduler delivers your tasks reliably, with built-in mechanisms that adjust your schedules based on the availability of downstream targets. The following reference lists the available API actions, and data types for EventBridge Scheduler. </p>
+ * Amazon EventBridge Scheduler is a serverless scheduler that allows you to create, run, and manage tasks from one central, managed
+ * service. EventBridge Scheduler delivers your tasks reliably, with built-in mechanisms that adjust your schedules based on the
+ * availability of downstream targets. The following reference lists the available API actions, and data types for EventBridge Scheduler.
+ *
  * @public
  */
 export class SchedulerClient extends __Client<
@@ -325,7 +330,8 @@ export class SchedulerClient extends __Client<
   SchedulerClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SchedulerClient class. This is resolved and normalized from the {@link SchedulerClientConfig | constructor configuration interface}.
+   * The resolved configuration of SchedulerClient class. This is resolved and normalized from the
+   * {@link SchedulerClientConfig | constructor configuration interface}.
    */
   readonly config: SchedulerClientResolvedConfig;
 

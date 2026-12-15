@@ -502,7 +502,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -546,14 +547,17 @@ export type KinesisClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 /**
  * @public
  *
- *  The resolved configuration interface of KinesisClient class. This is resolved and normalized from the {@link KinesisClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KinesisClient class. This is resolved and normalized from the
+ *  {@link KinesisClientConfig | constructor configuration interface}.
  */
 export interface KinesisClientResolvedConfig extends KinesisClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Kinesis Data Streams Service API Reference</fullname>
- *          <p>Amazon Kinesis Data Streams is a serverless data streaming service that ingests data
- *             once and fans it out to multiple consumer applications for real-time processing.</p>
+ * Amazon Kinesis Data Streams Service API Reference
+ *
+ * Amazon Kinesis Data Streams is a serverless data streaming service that ingests data once and fans it out to multiple consumer
+ * applications for real-time processing.
+ *
  * @public
  */
 export class KinesisClient extends __Client<
@@ -563,7 +567,8 @@ export class KinesisClient extends __Client<
   KinesisClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KinesisClient class. This is resolved and normalized from the {@link KinesisClientConfig | constructor configuration interface}.
+   * The resolved configuration of KinesisClient class. This is resolved and normalized from the
+   * {@link KinesisClientConfig | constructor configuration interface}.
    */
   readonly config: KinesisClientResolvedConfig;
 

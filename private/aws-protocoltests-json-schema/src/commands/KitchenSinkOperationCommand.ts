@@ -271,9 +271,8 @@ export interface KitchenSinkOperationCommandOutput extends KitchenSink, __Metada
  * @throws {@link ErrorWithoutMembers} (server fault)
  *
  * @throws {@link JsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from JsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from JsonProtocol service.
  */
 export class KitchenSinkOperationCommand extends command<KitchenSinkOperationCommandInput, KitchenSinkOperationCommandOutput>(
   _ep0,

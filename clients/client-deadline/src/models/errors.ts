@@ -105,7 +105,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * You exceeded your service quota. Service quotas, also referred to as limits, are the maximum number of service resources or operations for your Amazon Web Services account.
+ * You exceeded your service quota. Service quotas, also referred to as limits, are the maximum number of service resources or operations
+ * for your Amazon Web Services account.
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -262,7 +263,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the same time.
+ * Your request has conflicting operations. This can occur if you're trying to perform more than one operation on the same resource at the
+ * same time.
  * @public
  */
 export class ConflictException extends __BaseException {

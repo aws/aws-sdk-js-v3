@@ -250,7 +250,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -296,12 +297,12 @@ export type KinesisVideoArchivedMediaClientResolvedConfigType = __SmithyResolved
 /**
  * @public
  *
- *  The resolved configuration interface of KinesisVideoArchivedMediaClient class. This is resolved and normalized from the {@link KinesisVideoArchivedMediaClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KinesisVideoArchivedMediaClient class. This is resolved and normalized from the
+ *  {@link KinesisVideoArchivedMediaClientConfig | constructor configuration interface}.
  */
 export interface KinesisVideoArchivedMediaClientResolvedConfig extends KinesisVideoArchivedMediaClientResolvedConfigType {}
 
 /**
- * <p></p>
  * @public
  */
 export class KinesisVideoArchivedMediaClient extends __Client<
@@ -311,7 +312,8 @@ export class KinesisVideoArchivedMediaClient extends __Client<
   KinesisVideoArchivedMediaClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KinesisVideoArchivedMediaClient class. This is resolved and normalized from the {@link KinesisVideoArchivedMediaClientConfig | constructor configuration interface}.
+   * The resolved configuration of KinesisVideoArchivedMediaClient class. This is resolved and normalized from the
+   * {@link KinesisVideoArchivedMediaClientConfig | constructor configuration interface}.
    */
   readonly config: KinesisVideoArchivedMediaClientResolvedConfig;
 

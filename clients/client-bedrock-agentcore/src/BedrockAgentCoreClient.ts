@@ -663,7 +663,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -711,12 +712,15 @@ export type BedrockAgentCoreClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of BedrockAgentCoreClient class. This is resolved and normalized from the {@link BedrockAgentCoreClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BedrockAgentCoreClient class. This is resolved and normalized from the
+ *  {@link BedrockAgentCoreClientConfig | constructor configuration interface}.
  */
 export interface BedrockAgentCoreClientResolvedConfig extends BedrockAgentCoreClientResolvedConfigType {}
 
 /**
- * <p>Welcome to the Amazon Bedrock AgentCore Data Plane API reference. Data Plane actions process and handle data or workloads within Amazon Web Services services. </p>
+ * Welcome to the Amazon Bedrock AgentCore Data Plane API reference. Data Plane actions process and handle data or workloads within Amazon
+ * Web Services services.
+ *
  * @public
  */
 export class BedrockAgentCoreClient extends __Client<
@@ -726,7 +730,8 @@ export class BedrockAgentCoreClient extends __Client<
   BedrockAgentCoreClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BedrockAgentCoreClient class. This is resolved and normalized from the {@link BedrockAgentCoreClientConfig | constructor configuration interface}.
+   * The resolved configuration of BedrockAgentCoreClient class. This is resolved and normalized from the
+   * {@link BedrockAgentCoreClientConfig | constructor configuration interface}.
    */
   readonly config: BedrockAgentCoreClientResolvedConfig;
 

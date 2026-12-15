@@ -23,7 +23,14 @@ export interface BatchGetFinancialRecordCommandInput extends BatchGetFinancialRe
 export interface BatchGetFinancialRecordCommandOutput extends BatchGetFinancialRecordResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves up to 100 financial records in one request, including the details that are specific to each record's type. Identify each record by its ID or by its invoice ID. Results can be partial: each key that you request appears once in the response, either as a record in <code>financialRecords</code> or as an error in <code>errors</code>. A key that matches no record on your account is returned in <code>errors</code> and doesn't fail the request. This operation provides strongly consistent reads.</p> <p>To use this operation, you must have Amazon Web Services Identity and Access Management (IAM) permission for both <code>payments:BatchGetFinancialRecord</code> and <code>payments:GetPaymentStatus</code>.</p>
+ * Retrieves up to 100 financial records in one request, including the details that are specific to each record's type. Identify each
+ * record by its ID or by its invoice ID. Results can be partial: each key that you request appears once in the response, either as a
+ * record in `financialRecords` or as an error in `errors`. A key that matches no record on your account is returned in `errors` and
+ * doesn't fail the request. This operation provides strongly consistent reads.
+ *
+ * To use this operation, you must have Amazon Web Services Identity and Access Management (IAM) permission for both
+ * `payments:BatchGetFinancialRecord` and `payments:GetPaymentStatus`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -120,20 +127,26 @@ export interface BatchGetFinancialRecordCommandOutput extends BatchGetFinancialR
  * @see {@link PaymentsClientResolvedConfig | config} for PaymentsClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request is denied because you don't have sufficient access to perform this operation. Verify that you have the required permissions and try again. This error is also returned, instead of <code>ResourceNotFoundException</code>, when you aren't authorized for the resource, so the response doesn't reveal whether the resource exists.</p>
+ *
+ * The request is denied because you don't have sufficient access to perform this operation. Verify that you have the required permissions
+ * and try again. This error is also returned, instead of `ResourceNotFoundException`, when you aren't authorized for the resource, so the
+ * response doesn't reveal whether the resource exists.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing failed because of an unknown error, exception, or failure. Retry your request.</p>
+ *
+ * The request processing failed because of an unknown error, exception, or failure. Retry your request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
+ *
+ * The request was denied due to request throttling. Reduce the frequency of your requests and try again.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. Check <code>reason</code> and <code>fieldList</code> for the cause, correct the request, and try again.</p>
+ *
+ * The request isn't valid. Check `reason` and `fieldList` for the cause, correct the request, and try again.
  *
  * @throws {@link PaymentsServiceException}
- * <p>Base exception class for all service exceptions from Payments service.</p>
  *
+ * Base exception class for all service exceptions from Payments service.
  *
  * @example Invoke BatchGetFinancialRecord
  * ```javascript

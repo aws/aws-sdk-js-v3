@@ -136,1854 +136,2202 @@ import type {
 } from "./models_0";
 
 /**
- * <p>Contains the time range of the data that GuardDuty requested. The range is defined by a start time and a duration.</p>
+ * Contains the time range of the data that GuardDuty requested. The range is defined by a start time and a duration.
+ *
  * @public
  */
 export interface FetchTimeWindow {
   /**
-   * <p>The timestamp at which the time range starts.</p>
+   * The timestamp at which the time range starts.
+   *
    * @public
    */
   StartedAt?: Date | undefined;
 
   /**
-   * <p>The length of the time range, in minutes. Valid values are 1 to 120.</p>
+   * The length of the time range, in minutes. Valid values are 1 to 120.
+   *
    * @public
    */
   DurationInMinutes?: number | undefined;
 }
 
 /**
- * <p>Contains the parameters of a request that GuardDuty made to retrieve data during an investigation. The members that are set depend on the <code>FetchType</code> of the record.</p>
+ * Contains the parameters of a request that GuardDuty made to retrieve data during an investigation. The members that are set depend on
+ * the `FetchType` of the record.
+ *
  * @public
  */
 export interface FetchQuery {
   /**
-   * <p>The filter criteria that GuardDuty applied to the request.</p>
+   * The filter criteria that GuardDuty applied to the request.
+   *
    * @public
    */
   Criteria?: FetchCriterion[] | undefined;
 
   /**
-   * <p>The time range of the data that GuardDuty requested.</p>
+   * The time range of the data that GuardDuty requested.
+   *
    * @public
    */
   TimeWindow?: FetchTimeWindow | undefined;
 
   /**
-   * <p>The maximum number of rows that GuardDuty requested. Valid values are 1 to 1,000.</p>
+   * The maximum number of rows that GuardDuty requested. Valid values are 1 to 1,000.
+   *
    * @public
    */
   RowLimit?: number | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID that the request was made for.</p>
+   * The Amazon Web Services account ID that the request was made for.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The threat indicator that GuardDuty looked up, such as an IP address, a domain, or a file hash.</p>
+   * The threat indicator that GuardDuty looked up, such as an IP address, a domain, or a file hash.
+   *
    * @public
    */
   Indicator?: string | undefined;
 
   /**
-   * <p>The type of the threat indicator. Possible values are <code>IP</code>, <code>DOMAIN</code>, and <code>FILE</code>.</p>
+   * The type of the threat indicator. Possible values are `IP`, `DOMAIN`, and `FILE`.
+   *
    * @public
    */
   IndicatorType?: InvestigationIndicatorType | undefined;
 
   /**
-   * <p>The finding type whose documentation GuardDuty retrieved.</p>
+   * The finding type whose documentation GuardDuty retrieved.
+   *
    * @public
    */
   FindingType?: string | undefined;
 
   /**
-   * <p>The ID of the finding that GuardDuty retrieved.</p>
+   * The ID of the finding that GuardDuty retrieved.
+   *
    * @public
    */
   FindingId?: string | undefined;
 }
 
 /**
- * <p>Contains information about a finding type from the GuardDuty documentation.</p>
+ * Contains information about a finding type from the GuardDuty documentation.
+ *
  * @public
  */
 export interface FindingTypeDocumentation {
   /**
-   * <p>A short description of the finding type.</p>
+   * A short description of the finding type.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The severity of the finding type, as stated in the documentation.</p>
+   * The severity of the finding type, as stated in the documentation.
+   *
    * @public
    */
   Severity?: string | undefined;
 
   /**
-   * <p>The label that the documentation uses for the GuardDuty capability associated with the finding type. This value isn't a detector feature name.</p>
+   * The label that the documentation uses for the GuardDuty capability associated with the finding type. This value isn't a detector
+   * feature name.
+   *
    * @public
    */
   Feature?: string | undefined;
 
   /**
-   * <p>The full description of the finding type.</p>
+   * The full description of the finding type.
+   *
    * @public
    */
   FullDescription?: string | undefined;
 
   /**
-   * <p>The recommended steps to remediate the finding type.</p>
+   * The recommended steps to remediate the finding type.
+   *
    * @public
    */
   Remediation?: string | undefined;
 
   /**
-   * <p>Links to more information about the finding type.</p>
+   * Links to more information about the finding type.
+   *
    * @public
    */
   LearnMoreLinks?: string[] | undefined;
 }
 
 /**
- * <p>Contains the data that GuardDuty received in response to a request during an investigation. The members that are set depend on the <code>FetchType</code> of the record.</p>
+ * Contains the data that GuardDuty received in response to a request during an investigation. The members that are set depend on the
+ * `FetchType` of the record.
+ *
  * @public
  */
 export interface FetchResult {
   /**
-   * <p>The identifiers of the items that were returned, such as finding IDs, event IDs, signal IDs, or account IDs, depending on <code>FetchType</code>. The list contains at most 50 identifiers; <code>TotalCount</code> can be larger.</p>
+   * The identifiers of the items that were returned, such as finding IDs, event IDs, signal IDs, or account IDs, depending on `FetchType`.
+   * The list contains at most 50 identifiers; `TotalCount` can be larger.
+   *
    * @public
    */
   ItemIds?: string[] | undefined;
 
   /**
-   * <p>The total number of items that were returned. This value can be greater than the number of identifiers in <code>ItemIds</code>.</p>
+   * The total number of items that were returned. This value can be greater than the number of identifiers in `ItemIds`.
+   *
    * @public
    */
   TotalCount?: number | undefined;
 
   /**
-   * <p>The configuration of the detector features that GuardDuty retrieved.</p>
+   * The configuration of the detector features that GuardDuty retrieved.
+   *
    * @public
    */
   Features?: InvestigationDetectorFeatureConfiguration[] | undefined;
 
   /**
-   * <p>The reputation verdict for the threat indicator. Possible values are <code>THREAT</code>, <code>BENIGN</code>, and <code>NEUTRAL</code>. If the lookup returned more than one result, the verdict describes the first result.</p>
+   * The reputation verdict for the threat indicator. Possible values are `THREAT`, `BENIGN`, and `NEUTRAL`. If the lookup returned more
+   * than one result, the verdict describes the first result.
+   *
    * @public
    */
   Verdict?: FetchVerdict | undefined;
 
   /**
-   * <p>The documentation for the finding type that GuardDuty retrieved.</p>
+   * The documentation for the finding type that GuardDuty retrieved.
+   *
    * @public
    */
   Documentation?: FindingTypeDocumentation | undefined;
 }
 
 /**
- * <p>Contains information about data that GuardDuty retrieved during an investigation, including what GuardDuty requested and what it received.</p>
+ * Contains information about data that GuardDuty retrieved during an investigation, including what GuardDuty requested and what it
+ * received.
+ *
  * @public
  */
 export interface FetchRecord {
   /**
-   * <p>The kind of data that GuardDuty retrieved. The value determines which members of <code>Query</code> and <code>Result</code> can be set. Possible values:</p> <ul> <li> <p> <code>FINDINGS</code> – GuardDuty findings.</p> </li> <li> <p> <code>DETECTOR</code> – The configuration of a GuardDuty detector.</p> </li> <li> <p> <code>REPUTATION</code> – Reputation information about a threat indicator, such as an IP address, a domain, or a file hash.</p> </li> <li> <p> <code>FINDING_TYPE_DOCUMENTATION</code> – The documentation for a finding type.</p> </li> <li> <p> <code>CLOUD_TRAIL_RAW_EVENTS</code> – Amazon Web Services CloudTrail events.</p> </li> <li> <p> <code>RUNTIME_SIGNALS</code> – Runtime signals.</p> </li> <li> <p> <code>MEMBER_ACCOUNTS</code> – A list of member accounts.</p> </li> </ul>
+   * The kind of data that GuardDuty retrieved. The value determines which members of `Query` and `Result` can be set. Possible values:
+   *
+   * - `FINDINGS` – GuardDuty findings.
+   * - `DETECTOR` – The configuration of a GuardDuty detector.
+   * - `REPUTATION` – Reputation information about a threat indicator, such as an IP address, a domain, or a file hash.
+   * - `FINDING_TYPE_DOCUMENTATION` – The documentation for a finding type.
+   * - `CLOUD_TRAIL_RAW_EVENTS` – Amazon Web Services CloudTrail events.
+   * - `RUNTIME_SIGNALS` – Runtime signals.
+   * - `MEMBER_ACCOUNTS` – A list of member accounts.
+   *
    * @public
    */
   FetchType: FetchType | undefined;
 
   /**
-   * <p>The request that GuardDuty made. Not every record includes a query.</p>
+   * The request that GuardDuty made. Not every record includes a query.
+   *
    * @public
    */
   Query?: FetchQuery | undefined;
 
   /**
-   * <p>The data that GuardDuty received in response to the request. Not every record includes a result.</p>
+   * The data that GuardDuty received in response to the request. Not every record includes a result.
+   *
    * @public
    */
   Result?: FetchResult | undefined;
 }
 
 /**
- * <p>Contains information about the elastic network interface of the EC2 instance.</p>
+ * Contains information about the elastic network interface of the EC2 instance.
+ *
  * @public
  */
 export interface NetworkInterface {
   /**
-   * <p>A list of IPv6 addresses for the EC2 instance.</p>
+   * A list of IPv6 addresses for the EC2 instance.
+   *
    * @public
    */
   Ipv6Addresses?: string[] | undefined;
 
   /**
-   * <p>The ID of the network interface.</p>
+   * The ID of the network interface.
+   *
    * @public
    */
   NetworkInterfaceId?: string | undefined;
 
   /**
-   * <p>The private DNS name of the EC2 instance.</p>
+   * The private DNS name of the EC2 instance.
+   *
    * @public
    */
   PrivateDnsName?: string | undefined;
 
   /**
-   * <p>The private IP address of the EC2 instance.</p>
+   * The private IP address of the EC2 instance.
+   *
    * @public
    */
   PrivateIpAddress?: string | undefined;
 
   /**
-   * <p>Other private IP address information of the EC2 instance.</p>
+   * Other private IP address information of the EC2 instance.
+   *
    * @public
    */
   PrivateIpAddresses?: PrivateIpAddressDetails[] | undefined;
 
   /**
-   * <p>The public DNS name of the EC2 instance.</p>
+   * The public DNS name of the EC2 instance.
+   *
    * @public
    */
   PublicDnsName?: string | undefined;
 
   /**
-   * <p>The public IP address of the EC2 instance.</p>
+   * The public IP address of the EC2 instance.
+   *
    * @public
    */
   PublicIp?: string | undefined;
 
   /**
-   * <p>The security groups associated with the EC2 instance.</p>
+   * The security groups associated with the EC2 instance.
+   *
    * @public
    */
   SecurityGroups?: SecurityGroup[] | undefined;
 
   /**
-   * <p>The subnet ID of the EC2 instance.</p>
+   * The subnet ID of the EC2 instance.
+   *
    * @public
    */
   SubnetId?: string | undefined;
 
   /**
-   * <p>The VPC ID of the EC2 instance.</p>
+   * The VPC ID of the EC2 instance.
+   *
    * @public
    */
   VpcId?: string | undefined;
 }
 
 /**
- * <p>Contains information about the details of an instance.</p>
+ * Contains information about the details of an instance.
+ *
  * @public
  */
 export interface InstanceDetails {
   /**
-   * <p>The Availability Zone of the EC2 instance.</p>
+   * The Availability Zone of the EC2 instance.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The profile information of the EC2 instance.</p>
+   * The profile information of the EC2 instance.
+   *
    * @public
    */
   IamInstanceProfile?: IamInstanceProfile | undefined;
 
   /**
-   * <p>The image description of the EC2 instance.</p>
+   * The image description of the EC2 instance.
+   *
    * @public
    */
   ImageDescription?: string | undefined;
 
   /**
-   * <p>The image ID of the EC2 instance.</p>
+   * The image ID of the EC2 instance.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The ID of the EC2 instance.</p>
+   * The ID of the EC2 instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The state of the EC2 instance.</p>
+   * The state of the EC2 instance.
+   *
    * @public
    */
   InstanceState?: string | undefined;
 
   /**
-   * <p>The type of the EC2 instance.</p>
+   * The type of the EC2 instance.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Outpost. Only applicable to Amazon Web Services Outposts instances.</p>
+   * The Amazon Resource Name (ARN) of the Amazon Web Services Outpost. Only applicable to Amazon Web Services Outposts instances.
+   *
    * @public
    */
   OutpostArn?: string | undefined;
 
   /**
-   * <p>The launch time of the EC2 instance.</p>
+   * The launch time of the EC2 instance.
+   *
    * @public
    */
   LaunchTime?: string | undefined;
 
   /**
-   * <p>The elastic network interface information of the EC2 instance.</p>
+   * The elastic network interface information of the EC2 instance.
+   *
    * @public
    */
   NetworkInterfaces?: NetworkInterface[] | undefined;
 
   /**
-   * <p>The platform of the EC2 instance.</p>
+   * The platform of the EC2 instance.
+   *
    * @public
    */
   Platform?: string | undefined;
 
   /**
-   * <p>The product code of the EC2 instance.</p>
+   * The product code of the EC2 instance.
+   *
    * @public
    */
   ProductCodes?: ProductCode[] | undefined;
 
   /**
-   * <p>The tags of the EC2 instance.</p>
+   * The tags of the EC2 instance.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Contains information about the impersonated user.</p>
+ * Contains information about the impersonated user.
+ *
  * @public
  */
 export interface ImpersonatedUser {
   /**
-   * <p>Information about the <code>username</code> that was being impersonated.</p>
+   * Information about the `username` that was being impersonated.
+   *
    * @public
    */
   Username?: string | undefined;
 
   /**
-   * <p>The <code>group</code> to which the user name belongs.</p>
+   * The `group` to which the user name belongs.
+   *
    * @public
    */
   Groups?: string[] | undefined;
 }
 
 /**
- * <p>Details about the Kubernetes user involved in a Kubernetes finding.</p>
+ * Details about the Kubernetes user involved in a Kubernetes finding.
+ *
  * @public
  */
 export interface KubernetesUserDetails {
   /**
-   * <p>The username of the user who called the Kubernetes API.</p>
+   * The username of the user who called the Kubernetes API.
+   *
    * @public
    */
   Username?: string | undefined;
 
   /**
-   * <p>The user ID of the user who called the Kubernetes API.</p>
+   * The user ID of the user who called the Kubernetes API.
+   *
    * @public
    */
   Uid?: string | undefined;
 
   /**
-   * <p>The groups that include the user who called the Kubernetes API.</p>
+   * The groups that include the user who called the Kubernetes API.
+   *
    * @public
    */
   Groups?: string[] | undefined;
 
   /**
-   * <p>Entity that assumes the IAM role when Kubernetes RBAC permissions are assigned to that role.</p>
+   * Entity that assumes the IAM role when Kubernetes RBAC permissions are assigned to that role.
+   *
    * @public
    */
   SessionName?: string[] | undefined;
 
   /**
-   * <p>Information about the impersonated user.</p>
+   * Information about the impersonated user.
+   *
    * @public
    */
   ImpersonatedUser?: ImpersonatedUser | undefined;
 }
 
 /**
- * <p>Details about the Kubernetes workload involved in a Kubernetes finding.</p>
+ * Details about the Kubernetes workload involved in a Kubernetes finding.
+ *
  * @public
  */
 export interface KubernetesWorkloadDetails {
   /**
-   * <p>Kubernetes workload name.</p>
+   * Kubernetes workload name.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>Kubernetes workload type (e.g. Pod, Deployment, etc.).</p>
+   * Kubernetes workload type (e.g. Pod, Deployment, etc.).
+   *
    * @public
    */
   Type?: string | undefined;
 
   /**
-   * <p>Kubernetes workload ID.</p>
+   * Kubernetes workload ID.
+   *
    * @public
    */
   Uid?: string | undefined;
 
   /**
-   * <p>Kubernetes namespace that the workload is part of.</p>
+   * Kubernetes namespace that the workload is part of.
+   *
    * @public
    */
   Namespace?: string | undefined;
 
   /**
-   * <p>Whether the hostNetwork flag is enabled for the pods included in the workload.</p>
+   * Whether the hostNetwork flag is enabled for the pods included in the workload.
+   *
    * @public
    */
   HostNetwork?: boolean | undefined;
 
   /**
-   * <p>The service account name that is associated with a Kubernetes workload.</p>
+   * The service account name that is associated with a Kubernetes workload.
+   *
    * @public
    */
   ServiceAccountName?: string | undefined;
 
   /**
-   * <p>Containers running as part of the Kubernetes workload.</p>
+   * Containers running as part of the Kubernetes workload.
+   *
    * @public
    */
   Containers?: Container[] | undefined;
 
   /**
-   * <p>Volumes used by the Kubernetes workload.</p>
+   * Volumes used by the Kubernetes workload.
+   *
    * @public
    */
   Volumes?: Volume[] | undefined;
 
   /**
-   * <p>Whether the host IPC flag is enabled for the pods in the workload.</p>
+   * Whether the host IPC flag is enabled for the pods in the workload.
+   *
    * @public
    */
   HostIPC?: boolean | undefined;
 
   /**
-   * <p>Whether the host PID flag is enabled for the pods in the workload. </p>
+   * Whether the host PID flag is enabled for the pods in the workload.
+   *
    * @public
    */
   HostPID?: boolean | undefined;
 }
 
 /**
- * <p>Details about Kubernetes resources such as a Kubernetes user or workload resource involved in a Kubernetes finding.</p>
+ * Details about Kubernetes resources such as a Kubernetes user or workload resource involved in a Kubernetes finding.
+ *
  * @public
  */
 export interface KubernetesDetails {
   /**
-   * <p>Details about the Kubernetes user involved in a Kubernetes finding.</p>
+   * Details about the Kubernetes user involved in a Kubernetes finding.
+   *
    * @public
    */
   KubernetesUserDetails?: KubernetesUserDetails | undefined;
 
   /**
-   * <p>Details about the Kubernetes workload involved in a Kubernetes finding.</p>
+   * Details about the Kubernetes workload involved in a Kubernetes finding.
+   *
    * @public
    */
   KubernetesWorkloadDetails?: KubernetesWorkloadDetails | undefined;
 }
 
 /**
- * <p>Amazon Virtual Private Cloud configuration details associated with your Lambda function.</p>
+ * Amazon Virtual Private Cloud configuration details associated with your Lambda function.
+ *
  * @public
  */
 export interface VpcConfig {
   /**
-   * <p>The identifiers of the subnets that are associated with your Lambda function.</p>
+   * The identifiers of the subnets that are associated with your Lambda function.
+   *
    * @public
    */
   SubnetIds?: string[] | undefined;
 
   /**
-   * <p>The identifier of the Amazon Virtual Private Cloud.</p>
+   * The identifier of the Amazon Virtual Private Cloud.
+   *
    * @public
    */
   VpcId?: string | undefined;
 
   /**
-   * <p>The identifier of the security group attached to the Lambda function.</p>
+   * The identifier of the security group attached to the Lambda function.
+   *
    * @public
    */
   SecurityGroups?: SecurityGroup[] | undefined;
 }
 
 /**
- * <p>Information about the Lambda function involved in the finding.</p>
+ * Information about the Lambda function involved in the finding.
+ *
  * @public
  */
 export interface LambdaDetails {
   /**
-   * <p>Amazon Resource Name (ARN) of the Lambda function.</p>
+   * Amazon Resource Name (ARN) of the Lambda function.
+   *
    * @public
    */
   FunctionArn?: string | undefined;
 
   /**
-   * <p>Name of the Lambda function.</p>
+   * Name of the Lambda function.
+   *
    * @public
    */
   FunctionName?: string | undefined;
 
   /**
-   * <p>Description of the Lambda function.</p>
+   * Description of the Lambda function.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The timestamp when the Lambda function was last modified. This field is in the UTC date string format <code>(2023-03-22T19:37:20.168Z)</code>.</p>
+   * The timestamp when the Lambda function was last modified. This field is in the UTC date string format `(2023-03-22T19:37:20.168Z)`.
+   *
    * @public
    */
   LastModifiedAt?: Date | undefined;
 
   /**
-   * <p>The revision ID of the Lambda function version.</p>
+   * The revision ID of the Lambda function version.
+   *
    * @public
    */
   RevisionId?: string | undefined;
 
   /**
-   * <p>The version of the Lambda function.</p>
+   * The version of the Lambda function.
+   *
    * @public
    */
   FunctionVersion?: string | undefined;
 
   /**
-   * <p>The execution role of the Lambda function.</p>
+   * The execution role of the Lambda function.
+   *
    * @public
    */
   Role?: string | undefined;
 
   /**
-   * <p>Amazon Virtual Private Cloud configuration details associated with your Lambda function.</p>
+   * Amazon Virtual Private Cloud configuration details associated with your Lambda function.
+   *
    * @public
    */
   VpcConfig?: VpcConfig | undefined;
 
   /**
-   * <p>A list of tags attached to this resource, listed in the format of <code>key</code>:<code>value</code> pair.</p>
+   * A list of tags attached to this resource, listed in the format of `key`:`value` pair.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Contains information about the AI model involved in a finding.</p>
+ * Contains information about the AI model involved in a finding.
+ *
  * @public
  */
 export interface ModelDetail {
   /**
-   * <p>The identifier of the AI model.</p>
+   * The identifier of the AI model.
+   *
    * @public
    */
   ModelId?: string | undefined;
 }
 
 /**
- * <p>Contains information about the resource type <code>RDSDBInstance</code> involved in a GuardDuty finding.</p>
+ * Contains information about the resource type `RDSDBInstance` involved in a GuardDuty finding.
+ *
  * @public
  */
 export interface RdsDbInstanceDetails {
   /**
-   * <p>The identifier associated to the database instance that was involved in the finding.</p>
+   * The identifier associated to the database instance that was involved in the finding.
+   *
    * @public
    */
   DbInstanceIdentifier?: string | undefined;
 
   /**
-   * <p>The database engine of the database instance involved in the finding.</p>
+   * The database engine of the database instance involved in the finding.
+   *
    * @public
    */
   Engine?: string | undefined;
 
   /**
-   * <p>The version of the database engine that was involved in the finding.</p>
+   * The version of the database engine that was involved in the finding.
+   *
    * @public
    */
   EngineVersion?: string | undefined;
 
   /**
-   * <p>The identifier of the database cluster that contains the database instance ID involved in the finding.</p>
+   * The identifier of the database cluster that contains the database instance ID involved in the finding.
+   *
    * @public
    */
   DbClusterIdentifier?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that identifies the database instance involved in the finding.</p>
+   * The Amazon Resource Name (ARN) that identifies the database instance involved in the finding.
+   *
    * @public
    */
   DbInstanceArn?: string | undefined;
 
   /**
-   * <p>The unique ID of the database resource involved in the activity that prompted GuardDuty to generate the finding.</p>
+   * The unique ID of the database resource involved in the activity that prompted GuardDuty to generate the finding.
+   *
    * @public
    */
   DbiResourceId?: string | undefined;
 
   /**
-   * <p>Information about the tag key-value pairs.</p>
+   * Information about the tag key-value pairs.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Contains information about the user and authentication details for a database instance involved in the finding.</p>
+ * Contains information about the user and authentication details for a database instance involved in the finding.
+ *
  * @public
  */
 export interface RdsDbUserDetails {
   /**
-   * <p>The user name used in the anomalous login attempt.</p>
+   * The user name used in the anomalous login attempt.
+   *
    * @public
    */
   User?: string | undefined;
 
   /**
-   * <p>The application name used in the anomalous login attempt.</p>
+   * The application name used in the anomalous login attempt.
+   *
    * @public
    */
   Application?: string | undefined;
 
   /**
-   * <p>The name of the database instance involved in the anomalous login attempt.</p>
+   * The name of the database instance involved in the anomalous login attempt.
+   *
    * @public
    */
   Database?: string | undefined;
 
   /**
-   * <p>The version of the Secure Socket Layer (SSL) used for the network.</p>
+   * The version of the Secure Socket Layer (SSL) used for the network.
+   *
    * @public
    */
   Ssl?: string | undefined;
 
   /**
-   * <p>The authentication method used by the user involved in the finding.</p>
+   * The authentication method used by the user involved in the finding.
+   *
    * @public
    */
   AuthMethod?: string | undefined;
 }
 
 /**
- * <p>Contains information about the resource type <code>RDSLimitlessDB</code> that is involved in a GuardDuty finding.</p>
+ * Contains information about the resource type `RDSLimitlessDB` that is involved in a GuardDuty finding.
+ *
  * @public
  */
 export interface RdsLimitlessDbDetails {
   /**
-   * <p>The name associated with the Limitless DB shard group.</p>
+   * The name associated with the Limitless DB shard group.
+   *
    * @public
    */
   DbShardGroupIdentifier?: string | undefined;
 
   /**
-   * <p>The resource identifier of the DB shard group within the Limitless Database.</p>
+   * The resource identifier of the DB shard group within the Limitless Database.
+   *
    * @public
    */
   DbShardGroupResourceId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that identifies the DB shard group.</p>
+   * The Amazon Resource Name (ARN) that identifies the DB shard group.
+   *
    * @public
    */
   DbShardGroupArn?: string | undefined;
 
   /**
-   * <p>The database engine of the database instance involved in the finding.</p>
+   * The database engine of the database instance involved in the finding.
+   *
    * @public
    */
   Engine?: string | undefined;
 
   /**
-   * <p>The version of the database engine.</p>
+   * The version of the database engine.
+   *
    * @public
    */
   EngineVersion?: string | undefined;
 
   /**
-   * <p>The name of the database cluster that is a part of the Limitless Database.</p>
+   * The name of the database cluster that is a part of the Limitless Database.
+   *
    * @public
    */
   DbClusterIdentifier?: string | undefined;
 
   /**
-   * <p>Information about the tag key-value pair.</p>
+   * Information about the tag key-value pair.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Contains information about the time range within the continuous backup in Amazon Web Services Backup that was scanned for a point-in-time recovery resource.</p>
+ * Contains information about the time range within the continuous backup in Amazon Web Services Backup that was scanned for a
+ * point-in-time recovery resource.
+ *
  * @public
  */
 export interface ScanConfigurationContinuousScanDetails {
   /**
-   * <p>The timestamp representing the start of the time range that was scanned.</p>
+   * The timestamp representing the start of the time range that was scanned.
+   *
    * @public
    */
   StartTime?: Date | undefined;
 
   /**
-   * <p>The timestamp representing the end of the time range that was scanned.</p>
+   * The timestamp representing the end of the time range that was scanned.
+   *
    * @public
    */
   EndTime: Date | undefined;
 }
 
 /**
- * <p>Contains details about the backup recovery point.</p>
+ * Contains details about the backup recovery point.
+ *
  * @public
  */
 export interface RecoveryPointDetails {
   /**
-   * <p>The Amazon Resource Name (ARN) of the recovery point.</p>
+   * The Amazon Resource Name (ARN) of the recovery point.
+   *
    * @public
    */
   RecoveryPointArn?: string | undefined;
 
   /**
-   * <p>The name of the backup vault containing the recovery point.</p>
+   * The name of the backup vault containing the recovery point.
+   *
    * @public
    */
   BackupVaultName?: string | undefined;
 
   /**
-   * <p>Contains information about the time range within the continuous backup in Amazon Web Services Backup that was scanned for a point-in-time recovery resource.</p>
+   * Contains information about the time range within the continuous backup in Amazon Web Services Backup that was scanned for a
+   * point-in-time recovery resource.
+   *
    * @public
    */
   ContinuousScanDetails?: ScanConfigurationContinuousScanDetails | undefined;
 }
 
 /**
- * <p>Contains information on the owner of the bucket.</p>
+ * Contains information on the owner of the bucket.
+ *
  * @public
  */
 export interface Owner {
   /**
-   * <p>The canonical user ID of the bucket owner. For information about locating your canonical user ID see <a href="https://docs.aws.amazon.com/general/latest/gr/acct-identifiers.html#FindingCanonicalId">Finding Your Account Canonical User ID.</a> </p>
+   * The canonical user ID of the bucket owner. For information about locating your canonical user ID see [Finding Your Account Canonical
+   * User ID.](https://docs.aws.amazon.com/general/latest/gr/acct-identifiers.html#FindingCanonicalId)
+   *
    * @public
    */
   Id?: string | undefined;
 }
 
 /**
- * <p>Contains information about how permissions are configured for the S3 bucket.</p>
+ * Contains information about how permissions are configured for the S3 bucket.
+ *
  * @public
  */
 export interface PermissionConfiguration {
   /**
-   * <p>Contains information about the bucket level permissions for the S3 bucket.</p>
+   * Contains information about the bucket level permissions for the S3 bucket.
+   *
    * @public
    */
   BucketLevelPermissions?: BucketLevelPermissions | undefined;
 
   /**
-   * <p>Contains information about the account level permissions on the S3 bucket.</p>
+   * Contains information about the account level permissions on the S3 bucket.
+   *
    * @public
    */
   AccountLevelPermissions?: AccountLevelPermissions | undefined;
 }
 
 /**
- * <p>Describes the public access policies that apply to the S3 bucket.</p>
+ * Describes the public access policies that apply to the S3 bucket.
+ *
  * @public
  */
 export interface PublicAccess {
   /**
-   * <p>Contains information about how permissions are configured for the S3 bucket.</p>
+   * Contains information about how permissions are configured for the S3 bucket.
+   *
    * @public
    */
   PermissionConfiguration?: PermissionConfiguration | undefined;
 
   /**
-   * <p>Describes the effective permission on this bucket after factoring all attached policies.</p>
+   * Describes the effective permission on this bucket after factoring all attached policies.
+   *
    * @public
    */
   EffectivePermission?: string | undefined;
 }
 
 /**
- * <p>Information about the S3 object that was scanned</p>
+ * Information about the S3 object that was scanned
+ *
  * @public
  */
 export interface S3ObjectDetail {
   /**
-   * <p>Amazon Resource Name (ARN) of the S3 object.</p>
+   * Amazon Resource Name (ARN) of the S3 object.
+   *
    * @public
    */
   ObjectArn?: string | undefined;
 
   /**
-   * <p>Key of the S3 object.</p>
+   * Key of the S3 object.
+   *
    * @public
    */
   Key?: string | undefined;
 
   /**
-   * <p>The entity tag is a hash of the S3 object. The ETag reflects changes only to the contents of an object, and not its metadata.</p>
+   * The entity tag is a hash of the S3 object. The ETag reflects changes only to the contents of an object, and not its metadata.
+   *
    * @public
    */
   ETag?: string | undefined;
 
   /**
-   * <p>Hash of the threat detected in this finding.</p>
+   * Hash of the threat detected in this finding.
+   *
    * @public
    */
   Hash?: string | undefined;
 
   /**
-   * <p>Version ID of the object.</p>
+   * Version ID of the object.
+   *
    * @public
    */
   VersionId?: string | undefined;
 }
 
 /**
- * <p>Contains information on the S3 bucket.</p>
+ * Contains information on the S3 bucket.
+ *
  * @public
  */
 export interface S3BucketDetail {
   /**
-   * <p>The Amazon Resource Name (ARN) of the S3 bucket.</p>
+   * The Amazon Resource Name (ARN) of the S3 bucket.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The name of the S3 bucket.</p>
+   * The name of the S3 bucket.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>Describes whether the bucket is a source or destination bucket.</p>
+   * Describes whether the bucket is a source or destination bucket.
+   *
    * @public
    */
   Type?: string | undefined;
 
   /**
-   * <p>The date and time the bucket was created at.</p>
+   * The date and time the bucket was created at.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The owner of the S3 bucket.</p>
+   * The owner of the S3 bucket.
+   *
    * @public
    */
   Owner?: Owner | undefined;
 
   /**
-   * <p>All tags attached to the S3 bucket</p>
+   * All tags attached to the S3 bucket
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>Describes the server side encryption method used in the S3 bucket.</p>
+   * Describes the server side encryption method used in the S3 bucket.
+   *
    * @public
    */
   DefaultServerSideEncryption?: DefaultServerSideEncryption | undefined;
 
   /**
-   * <p>Describes the public access policies that apply to the S3 bucket.</p>
+   * Describes the public access policies that apply to the S3 bucket.
+   *
    * @public
    */
   PublicAccess?: PublicAccess | undefined;
 
   /**
-   * <p>Information about the S3 object that was scanned.</p>
+   * Information about the S3 object that was scanned.
+   *
    * @public
    */
   S3ObjectDetails?: S3ObjectDetail[] | undefined;
 }
 
 /**
- * <p>Contains information about the Amazon Web Services resource associated with the activity that prompted GuardDuty to generate a finding.</p>
+ * Contains information about the Amazon Web Services resource associated with the activity that prompted GuardDuty to generate a finding.
+ *
  * @public
  */
 export interface Resource {
   /**
-   * <p>The IAM access key details (user information) of a user that engaged in the activity that prompted GuardDuty to generate a finding.</p>
+   * The IAM access key details (user information) of a user that engaged in the activity that prompted GuardDuty to generate a finding.
+   *
    * @public
    */
   AccessKeyDetails?: AccessKeyDetails | undefined;
 
   /**
-   * <p>Contains information on the S3 bucket.</p>
+   * Contains information on the S3 bucket.
+   *
    * @public
    */
   S3BucketDetails?: S3BucketDetail[] | undefined;
 
   /**
-   * <p>The information about the EC2 instance associated with the activity that prompted GuardDuty to generate a finding.</p>
+   * The information about the EC2 instance associated with the activity that prompted GuardDuty to generate a finding.
+   *
    * @public
    */
   InstanceDetails?: InstanceDetails | undefined;
 
   /**
-   * <p>Details about the EKS cluster involved in a Kubernetes finding.</p>
+   * Details about the EKS cluster involved in a Kubernetes finding.
+   *
    * @public
    */
   EksClusterDetails?: EksClusterDetails | undefined;
 
   /**
-   * <p>Details about the Kubernetes user and workload involved in a Kubernetes finding.</p>
+   * Details about the Kubernetes user and workload involved in a Kubernetes finding.
+   *
    * @public
    */
   KubernetesDetails?: KubernetesDetails | undefined;
 
   /**
-   * <p>The type of Amazon Web Services resource.</p>
+   * The type of Amazon Web Services resource.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>Contains list of scanned and skipped EBS volumes with details.</p>
+   * Contains list of scanned and skipped EBS volumes with details.
+   *
    * @public
    */
   EbsVolumeDetails?: EbsVolumeDetails | undefined;
 
   /**
-   * <p>Contains information about the details of the ECS Cluster.</p>
+   * Contains information about the details of the ECS Cluster.
+   *
    * @public
    */
   EcsClusterDetails?: EcsClusterDetails | undefined;
 
   /**
-   * <p>Details of a container.</p>
+   * Details of a container.
+   *
    * @public
    */
   ContainerDetails?: Container | undefined;
 
   /**
-   * <p>Contains information about the Lambda function that was involved in a finding.</p>
+   * Contains information about the Lambda function that was involved in a finding.
+   *
    * @public
    */
   LambdaDetails?: LambdaDetails | undefined;
 
   /**
-   * <p>Contains information about the database instance to which an anomalous login attempt was made.</p>
+   * Contains information about the database instance to which an anomalous login attempt was made.
+   *
    * @public
    */
   RdsDbInstanceDetails?: RdsDbInstanceDetails | undefined;
 
   /**
-   * <p>Contains information about the RDS Limitless database that was involved in a GuardDuty finding.</p>
+   * Contains information about the RDS Limitless database that was involved in a GuardDuty finding.
+   *
    * @public
    */
   RdsLimitlessDbDetails?: RdsLimitlessDbDetails | undefined;
 
   /**
-   * <p>Contains information about the user details through which anomalous login attempt was made.</p>
+   * Contains information about the user details through which anomalous login attempt was made.
+   *
    * @public
    */
   RdsDbUserDetails?: RdsDbUserDetails | undefined;
 
   /**
-   * <p>Contains details about the EBS snapshot that was scanned.</p>
+   * Contains details about the EBS snapshot that was scanned.
+   *
    * @public
    */
   EbsSnapshotDetails?: EbsSnapshotDetails | undefined;
 
   /**
-   * <p>Contains details about the EC2 image that was scanned.</p>
+   * Contains details about the EC2 image that was scanned.
+   *
    * @public
    */
   Ec2ImageDetails?: Ec2ImageDetails | undefined;
 
   /**
-   * <p>Contains details about the backup recovery point that was scanned.</p>
+   * Contains details about the backup recovery point that was scanned.
+   *
    * @public
    */
   RecoveryPointDetails?: RecoveryPointDetails | undefined;
 
   /**
-   * <p>Contains information about the Bedrock guardrail that was involved in a finding.</p>
+   * Contains information about the Bedrock guardrail that was involved in a finding.
+   *
    * @public
    */
   BedrockGuardrailDetails?: BedrockGuardrailDetails | undefined;
 
   /**
-   * <p>Contains information about the AI models involved in a finding.</p>
+   * Contains information about the AI models involved in a finding.
+   *
    * @public
    */
   ModelDetails?: ModelDetail[] | undefined;
 }
 
 /**
- * <p>Additional information about the generated finding.</p>
+ * Additional information about the generated finding.
+ *
  * @public
  */
 export interface ServiceAdditionalInfo {
   /**
-   * <p>This field specifies the value of the additional information.</p>
+   * This field specifies the value of the additional information.
+   *
    * @public
    */
   Value?: string | undefined;
 
   /**
-   * <p>Describes the type of the additional information.</p>
+   * Describes the type of the additional information.
+   *
    * @public
    */
   Type?: string | undefined;
 }
 
 /**
- * <p>Contains information about the incremental scan configuration.</p>
+ * Contains information about the incremental scan configuration.
+ *
  * @public
  */
 export interface IncrementalScanDetails {
   /**
-   * <p>Amazon Resource Name (ARN) of the baseline resource used for incremental scanning. The scan will only process changes since this baseline resource was created.</p>
+   * Amazon Resource Name (ARN) of the baseline resource used for incremental scanning. The scan will only process changes since this
+   * baseline resource was created.
+   *
    * @public
    */
   BaselineResourceArn: string | undefined;
 }
 
 /**
- * <p>Contains finding configuration details about the malware scan.</p>
+ * Contains finding configuration details about the malware scan.
+ *
  * @public
  */
 export interface MalwareProtectionFindingsScanConfiguration {
   /**
-   * <p>The event that triggered the malware scan.</p>
+   * The event that triggered the malware scan.
+   *
    * @public
    */
   TriggerType?: TriggerType | undefined;
 
   /**
-   * <p>Contains information about the incremental scan configuration.</p>
+   * Contains information about the incremental scan configuration.
+   *
    * @public
    */
   IncrementalScanDetails?: IncrementalScanDetails | undefined;
 }
 
 /**
- * <p>Contains detailed information about where a threat was detected.</p>
+ * Contains detailed information about where a threat was detected.
+ *
  * @public
  */
 export interface ItemDetails {
   /**
-   * <p>Amazon Resource Name (ARN) of the resource where the threat was detected.</p>
+   * Amazon Resource Name (ARN) of the resource where the threat was detected.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The path where the threat was detected.</p>
+   * The path where the threat was detected.
+   *
    * @public
    */
   ItemPath?: string | undefined;
 
   /**
-   * <p>The hash value of the infected item.</p>
+   * The hash value of the infected item.
+   *
    * @public
    */
   Hash?: string | undefined;
 
   /**
-   * <p>Additional information about the detected threat item.</p>
+   * Additional information about the detected threat item.
+   *
    * @public
    */
   AdditionalInfo?: AdditionalInfo | undefined;
 }
 
 /**
- * <p>Information about the nested item path and hash of the protected resource.</p>
+ * Information about the nested item path and hash of the protected resource.
+ *
  * @public
  */
 export interface ItemPath {
   /**
-   * <p>The nested item path where the infected file was found.</p>
+   * The nested item path where the infected file was found.
+   *
    * @public
    */
   NestedItemPath?: string | undefined;
 
   /**
-   * <p>The hash value of the infected resource.</p>
+   * The hash value of the infected resource.
+   *
    * @public
    */
   Hash?: string | undefined;
 }
 
 /**
- * <p>Information about the detected threats associated with the generated finding.</p>
+ * Information about the detected threats associated with the generated finding.
+ *
  * @public
  */
 export interface Threat {
   /**
-   * <p>Name of the detected threat that caused GuardDuty to generate this finding.</p>
+   * Name of the detected threat that caused GuardDuty to generate this finding.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>Source of the threat that generated this finding.</p>
+   * Source of the threat that generated this finding.
+   *
    * @public
    */
   Source?: string | undefined;
 
   /**
-   * <p>Information about the nested item path and hash of the protected resource.</p>
+   * Information about the nested item path and hash of the protected resource.
+   *
    * @public
    */
   ItemPaths?: ItemPath[] | undefined;
 
   /**
-   * <p>The number of occurrences of this specific threat detected during the scan.</p>
+   * The number of occurrences of this specific threat detected during the scan.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>The hash identifier of the detected malware threat.</p>
+   * The hash identifier of the detected malware threat.
+   *
    * @public
    */
   Hash?: string | undefined;
 
   /**
-   * <p>Detailed information about the detected malware threat.</p>
+   * Detailed information about the detected malware threat.
+   *
    * @public
    */
   ItemDetails?: ItemDetails[] | undefined;
 }
 
 /**
- * <p>Information about the malware scan that generated a GuardDuty finding.</p>
+ * Information about the malware scan that generated a GuardDuty finding.
+ *
  * @public
  */
 export interface MalwareScanDetails {
   /**
-   * <p>Information about the detected threats associated with the generated GuardDuty finding.</p>
+   * Information about the detected threats associated with the generated GuardDuty finding.
+   *
    * @public
    */
   Threats?: Threat[] | undefined;
 
   /**
-   * <p>The unique identifier for the malware scan.</p>
+   * The unique identifier for the malware scan.
+   *
    * @public
    */
   ScanId?: string | undefined;
 
   /**
-   * <p>The type of malware scan performed.</p>
+   * The type of malware scan performed.
+   *
    * @public
    */
   ScanType?: MalwareProtectionScanType | undefined;
 
   /**
-   * <p>The category of the malware scan.</p>
+   * The category of the malware scan.
+   *
    * @public
    */
   ScanCategory?: ScanCategory | undefined;
 
   /**
-   * <p>The configuration settings used for the malware scan.</p>
+   * The configuration settings used for the malware scan.
+   *
    * @public
    */
   ScanConfiguration?: MalwareProtectionFindingsScanConfiguration | undefined;
 
   /**
-   * <p>The number of unique malware threats detected during the scan.</p>
+   * The number of unique malware threats detected during the scan.
+   *
    * @public
    */
   UniqueThreatCount?: number | undefined;
 }
 
 /**
- * <p>Information about the runtime process details.</p>
+ * Information about the runtime process details.
+ *
  * @public
  */
 export interface LineageObject {
   /**
-   * <p>The time when the process started. This is in UTC format.</p>
+   * The time when the process started. This is in UTC format.
+   *
    * @public
    */
   StartTime?: Date | undefined;
 
   /**
-   * <p>The process ID of the child process.</p>
+   * The process ID of the child process.
+   *
    * @public
    */
   NamespacePid?: number | undefined;
 
   /**
-   * <p>The user ID of the user that executed the process.</p>
+   * The user ID of the user that executed the process.
+   *
    * @public
    */
   UserId?: number | undefined;
 
   /**
-   * <p>The name of the process.</p>
+   * The name of the process.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The ID of the process.</p>
+   * The ID of the process.
+   *
    * @public
    */
   Pid?: number | undefined;
 
   /**
-   * <p>The unique ID assigned to the process by GuardDuty.</p>
+   * The unique ID assigned to the process by GuardDuty.
+   *
    * @public
    */
   Uuid?: string | undefined;
 
   /**
-   * <p>The absolute path of the process executable file.</p>
+   * The absolute path of the process executable file.
+   *
    * @public
    */
   ExecutablePath?: string | undefined;
 
   /**
-   * <p>The effective user ID that was used to execute the process.</p>
+   * The effective user ID that was used to execute the process.
+   *
    * @public
    */
   Euid?: number | undefined;
 
   /**
-   * <p>The unique ID of the parent process. This ID is assigned to the parent process by GuardDuty.</p>
+   * The unique ID of the parent process. This ID is assigned to the parent process by GuardDuty.
+   *
    * @public
    */
   ParentUuid?: string | undefined;
 }
 
 /**
- * <p>Information about the observed process.</p>
+ * Information about the observed process.
+ *
  * @public
  */
 export interface ProcessDetails {
   /**
-   * <p>The name of the process.</p>
+   * The name of the process.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The absolute path of the process executable file.</p>
+   * The absolute path of the process executable file.
+   *
    * @public
    */
   ExecutablePath?: string | undefined;
 
   /**
-   * <p>The <code>SHA256</code> hash of the process executable.</p>
+   * The `SHA256` hash of the process executable.
+   *
    * @public
    */
   ExecutableSha256?: string | undefined;
 
   /**
-   * <p>The ID of the child process.</p>
+   * The ID of the child process.
+   *
    * @public
    */
   NamespacePid?: number | undefined;
 
   /**
-   * <p>The present working directory of the process.</p>
+   * The present working directory of the process.
+   *
    * @public
    */
   Pwd?: string | undefined;
 
   /**
-   * <p>The ID of the process.</p>
+   * The ID of the process.
+   *
    * @public
    */
   Pid?: number | undefined;
 
   /**
-   * <p>The time when the process started. This is in UTC format.</p>
+   * The time when the process started. This is in UTC format.
+   *
    * @public
    */
   StartTime?: Date | undefined;
 
   /**
-   * <p>The unique ID assigned to the process by GuardDuty.</p>
+   * The unique ID assigned to the process by GuardDuty.
+   *
    * @public
    */
   Uuid?: string | undefined;
 
   /**
-   * <p>The unique ID of the parent process. This ID is assigned to the parent process by GuardDuty.</p>
+   * The unique ID of the parent process. This ID is assigned to the parent process by GuardDuty.
+   *
    * @public
    */
   ParentUuid?: string | undefined;
 
   /**
-   * <p>The user that executed the process.</p>
+   * The user that executed the process.
+   *
    * @public
    */
   User?: string | undefined;
 
   /**
-   * <p>The unique ID of the user that executed the process.</p>
+   * The unique ID of the user that executed the process.
+   *
    * @public
    */
   UserId?: number | undefined;
 
   /**
-   * <p>The effective user ID of the user that executed the process.</p>
+   * The effective user ID of the user that executed the process.
+   *
    * @public
    */
   Euid?: number | undefined;
 
   /**
-   * <p>Information about the process's lineage.</p>
+   * Information about the process's lineage.
+   *
    * @public
    */
   Lineage?: LineageObject[] | undefined;
 }
 
 /**
- * <p>Additional information about the suspicious activity.</p>
+ * Additional information about the suspicious activity.
+ *
  * @public
  */
 export interface RuntimeContext {
   /**
-   * <p>Information about the process that modified the current process. This is available for multiple finding types.</p>
+   * Information about the process that modified the current process. This is available for multiple finding types.
+   *
    * @public
    */
   ModifyingProcess?: ProcessDetails | undefined;
 
   /**
-   * <p>The timestamp at which the process modified the current process. The timestamp is in UTC date string format.</p>
+   * The timestamp at which the process modified the current process. The timestamp is in UTC date string format.
+   *
    * @public
    */
   ModifiedAt?: Date | undefined;
 
   /**
-   * <p>The path to the script that was executed.</p>
+   * The path to the script that was executed.
+   *
    * @public
    */
   ScriptPath?: string | undefined;
 
   /**
-   * <p>The path to the new library that was loaded.</p>
+   * The path to the new library that was loaded.
+   *
    * @public
    */
   LibraryPath?: string | undefined;
 
   /**
-   * <p>The value of the LD_PRELOAD environment variable.</p>
+   * The value of the LD_PRELOAD environment variable.
+   *
    * @public
    */
   LdPreloadValue?: string | undefined;
 
   /**
-   * <p>The path to the docket socket that was accessed.</p>
+   * The path to the docket socket that was accessed.
+   *
    * @public
    */
   SocketPath?: string | undefined;
 
   /**
-   * <p>The path to the leveraged <code>runc</code> implementation.</p>
+   * The path to the leveraged `runc` implementation.
+   *
    * @public
    */
   RuncBinaryPath?: string | undefined;
 
   /**
-   * <p>The path in the container that modified the release agent file.</p>
+   * The path in the container that modified the release agent file.
+   *
    * @public
    */
   ReleaseAgentPath?: string | undefined;
 
   /**
-   * <p>The path on the host that is mounted by the container.</p>
+   * The path on the host that is mounted by the container.
+   *
    * @public
    */
   MountSource?: string | undefined;
 
   /**
-   * <p>The path in the container that is mapped to the host directory.</p>
+   * The path in the container that is mapped to the host directory.
+   *
    * @public
    */
   MountTarget?: string | undefined;
 
   /**
-   * <p>Represents the type of mounted fileSystem.</p>
+   * Represents the type of mounted fileSystem.
+   *
    * @public
    */
   FileSystemType?: string | undefined;
 
   /**
-   * <p>Represents options that control the behavior of a runtime operation or action. For example, a filesystem mount operation may contain a read-only flag.</p>
+   * Represents options that control the behavior of a runtime operation or action. For example, a filesystem mount operation may contain a
+   * read-only flag.
+   *
    * @public
    */
   Flags?: string[] | undefined;
 
   /**
-   * <p>The name of the module loaded into the kernel.</p>
+   * The name of the module loaded into the kernel.
+   *
    * @public
    */
   ModuleName?: string | undefined;
 
   /**
-   * <p>The path to the module loaded into the kernel.</p>
+   * The path to the module loaded into the kernel.
+   *
    * @public
    */
   ModuleFilePath?: string | undefined;
 
   /**
-   * <p>The <code>SHA256</code> hash of the module.</p>
+   * The `SHA256` hash of the module.
+   *
    * @public
    */
   ModuleSha256?: string | undefined;
 
   /**
-   * <p>The path to the modified shell history file.</p>
+   * The path to the modified shell history file.
+   *
    * @public
    */
   ShellHistoryFilePath?: string | undefined;
 
   /**
-   * <p>Information about the process that had its memory overwritten by the current process.</p>
+   * Information about the process that had its memory overwritten by the current process.
+   *
    * @public
    */
   TargetProcess?: ProcessDetails | undefined;
 
   /**
-   * <p>Represents the communication protocol associated with the address. For example, the address family <code>AF_INET</code> is used for IP version of 4 protocol.</p>
+   * Represents the communication protocol associated with the address. For example, the address family `AF_INET` is used for IP version of
+   * 4 protocol.
+   *
    * @public
    */
   AddressFamily?: string | undefined;
 
   /**
-   * <p>Specifies a particular protocol within the address family. Usually there is a single protocol in address families. For example, the address family <code>AF_INET</code> only has the IP protocol.</p>
+   * Specifies a particular protocol within the address family. Usually there is a single protocol in address families. For example, the
+   * address family `AF_INET` only has the IP protocol.
+   *
    * @public
    */
   IanaProtocolNumber?: number | undefined;
 
   /**
-   * <p>Specifies the Region of a process's address space such as stack and heap.</p>
+   * Specifies the Region of a process's address space such as stack and heap.
+   *
    * @public
    */
   MemoryRegions?: string[] | undefined;
 
   /**
-   * <p>Name of the potentially suspicious tool.</p>
+   * Name of the potentially suspicious tool.
+   *
    * @public
    */
   ToolName?: string | undefined;
 
   /**
-   * <p>Category that the tool belongs to. Some of the examples are Backdoor Tool, Pentest Tool, Network Scanner, and Network Sniffer.</p>
+   * Category that the tool belongs to. Some of the examples are Backdoor Tool, Pentest Tool, Network Scanner, and Network Sniffer.
+   *
    * @public
    */
   ToolCategory?: string | undefined;
 
   /**
-   * <p>Name of the security service that has been potentially disabled.</p>
+   * Name of the security service that has been potentially disabled.
+   *
    * @public
    */
   ServiceName?: string | undefined;
 
   /**
-   * <p>Example of the command line involved in the suspicious activity.</p>
+   * Example of the command line involved in the suspicious activity.
+   *
    * @public
    */
   CommandLineExample?: string | undefined;
 
   /**
-   * <p>The suspicious file path for which the threat intelligence details were found.</p>
+   * The suspicious file path for which the threat intelligence details were found.
+   *
    * @public
    */
   ThreatFilePath?: string | undefined;
 
   /**
-   * <p>Represents the type of file operation that triggered the finding, such as Write, Delete, Rename, Link, or Symlink.</p>
+   * Represents the type of file operation that triggered the finding, such as Write, Delete, Rename, Link, or Symlink.
+   *
    * @public
    */
   FileOperation?: string | undefined;
 
   /**
-   * <p>The path of the sensitive file that was modified. Modification includes write, delete, rename, link, or symlink operations. This field is indexed for filtering.</p>
+   * The path of the sensitive file that was modified. Modification includes write, delete, rename, link, or symlink operations. This field
+   * is indexed for filtering.
+   *
    * @public
    */
   FilePath?: string | undefined;
 
   /**
-   * <p>All file paths modified by the same process that triggered the finding, up to a maximum of 25 paths.</p>
+   * All file paths modified by the same process that triggered the finding, up to a maximum of 25 paths.
+   *
    * @public
    */
   RelatedFilePaths?: string[] | undefined;
 }
 
 /**
- * <p>Information about the process and any required context values for a specific finding.</p>
+ * Information about the process and any required context values for a specific finding.
+ *
  * @public
  */
 export interface RuntimeDetails {
   /**
-   * <p>Information about the observed process.</p>
+   * Information about the observed process.
+   *
    * @public
    */
   Process?: ProcessDetails | undefined;
 
   /**
-   * <p>Additional information about the suspicious activity.</p>
+   * Additional information about the suspicious activity.
+   *
    * @public
    */
   Context?: RuntimeContext | undefined;
 }
 
 /**
- * <p>Contains additional information about the generated finding.</p>
+ * Contains additional information about the generated finding.
+ *
  * @public
  */
 export interface Service {
   /**
-   * <p>Information about the activity that is described in a finding.</p>
+   * Information about the activity that is described in a finding.
+   *
    * @public
    */
   Action?: Action | undefined;
 
   /**
-   * <p>An evidence object associated with the service.</p>
+   * An evidence object associated with the service.
+   *
    * @public
    */
   Evidence?: Evidence | undefined;
 
   /**
-   * <p>Indicates whether this finding is archived.</p>
+   * Indicates whether this finding is archived.
+   *
    * @public
    */
   Archived?: boolean | undefined;
 
   /**
-   * <p>The total count of the occurrences of this finding type.</p>
+   * The total count of the occurrences of this finding type.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>The detector ID for the GuardDuty service.</p>
+   * The detector ID for the GuardDuty service.
+   *
    * @public
    */
   DetectorId?: string | undefined;
 
   /**
-   * <p>The first-seen timestamp of the activity that prompted GuardDuty to generate this finding.</p>
+   * The first-seen timestamp of the activity that prompted GuardDuty to generate this finding.
+   *
    * @public
    */
   EventFirstSeen?: string | undefined;
 
   /**
-   * <p>The last-seen timestamp of the activity that prompted GuardDuty to generate this finding.</p>
+   * The last-seen timestamp of the activity that prompted GuardDuty to generate this finding.
+   *
    * @public
    */
   EventLastSeen?: string | undefined;
 
   /**
-   * <p>The resource role information for this finding.</p>
+   * The resource role information for this finding.
+   *
    * @public
    */
   ResourceRole?: string | undefined;
 
   /**
-   * <p>The name of the Amazon Web Services service (GuardDuty) that generated a finding.</p>
+   * The name of the Amazon Web Services service (GuardDuty) that generated a finding.
+   *
    * @public
    */
   ServiceName?: string | undefined;
 
   /**
-   * <p>Feedback that was submitted about the finding.</p>
+   * Feedback that was submitted about the finding.
+   *
    * @public
    */
   UserFeedback?: string | undefined;
 
   /**
-   * <p>Contains additional information about the generated finding.</p>
+   * Contains additional information about the generated finding.
+   *
    * @public
    */
   AdditionalInfo?: ServiceAdditionalInfo | undefined;
 
   /**
-   * <p>The name of the feature that generated a finding.</p>
+   * The name of the feature that generated a finding.
+   *
    * @public
    */
   FeatureName?: string | undefined;
 
   /**
-   * <p>Returns details from the malware scan that created a finding.</p>
+   * Returns details from the malware scan that created a finding.
+   *
    * @public
    */
   EbsVolumeScanDetails?: EbsVolumeScanDetails | undefined;
 
   /**
-   * <p>Information about the process and any required context values for a specific finding</p>
+   * Information about the process and any required context values for a specific finding
+   *
    * @public
    */
   RuntimeDetails?: RuntimeDetails | undefined;
 
   /**
-   * <p>Contains information about the detected unusual behavior.</p>
+   * Contains information about the detected unusual behavior.
+   *
    * @public
    */
   Detection?: Detection | undefined;
 
   /**
-   * <p>Returns details from the malware scan that generated a GuardDuty finding.</p>
+   * Returns details from the malware scan that generated a GuardDuty finding.
+   *
    * @public
    */
   MalwareScanDetails?: MalwareScanDetails | undefined;
 }
 
 /**
- * <p>Contains information about the finding that is generated when abnormal or suspicious activity is detected.</p>
+ * Contains information about the finding that is generated when abnormal or suspicious activity is detected.
+ *
  * @public
  */
 export interface Finding {
   /**
-   * <p>The ID of the account in which the finding was generated.</p>
+   * The ID of the account in which the finding was generated.
+   *
    * @public
    */
   AccountId: string | undefined;
 
   /**
-   * <p>The ARN of the finding.</p>
+   * The ARN of the finding.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The confidence score for the finding.</p>
+   * The confidence score for the finding.
+   *
    * @public
    */
   Confidence?: number | undefined;
 
   /**
-   * <p>The time and date when the finding was created.</p>
+   * The time and date when the finding was created.
+   *
    * @public
    */
   CreatedAt: string | undefined;
 
   /**
-   * <p>The description of the finding.</p>
+   * The description of the finding.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The ID of the finding.</p>
+   * The ID of the finding.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The partition associated with the finding.</p>
+   * The partition associated with the finding.
+   *
    * @public
    */
   Partition?: string | undefined;
 
   /**
-   * <p>The Region where the finding was generated. For findings generated from <a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html#cloudtrail-concepts-global-service-events">Global Service Events</a>, the Region value in the finding might differ from the Region where GuardDuty identifies the potential threat. For more information, see <a href="https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html#cloudtrail_global">How GuardDuty handles Amazon Web Services CloudTrail global events</a> in the <i>Amazon GuardDuty User Guide</i>.</p>
+   * The Region where the finding was generated. For findings generated from [Global Service
+   * Events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html#cloudtrail-concepts-global-service-events),
+   * the Region value in the finding might differ from the Region where GuardDuty identifies the potential threat. For more information, see
+   * [How GuardDuty handles Amazon Web Services CloudTrail global
+   * events](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html#cloudtrail_global) in the *Amazon GuardDuty User
+   * Guide*.
+   *
    * @public
    */
   Region: string | undefined;
 
   /**
-   * <p>Contains information about the Amazon Web Services resource associated with the activity that prompted GuardDuty to generate a finding.</p>
+   * Contains information about the Amazon Web Services resource associated with the activity that prompted GuardDuty to generate a finding.
+   *
    * @public
    */
   Resource: Resource | undefined;
 
   /**
-   * <p>The version of the schema used for the finding.</p>
+   * The version of the schema used for the finding.
+   *
    * @public
    */
   SchemaVersion: string | undefined;
 
   /**
-   * <p>Contains additional information about the generated finding.</p>
+   * Contains additional information about the generated finding.
+   *
    * @public
    */
   Service?: Service | undefined;
 
   /**
-   * <p>The severity of the finding.</p>
+   * The severity of the finding.
+   *
    * @public
    */
   Severity: number | undefined;
 
   /**
-   * <p>The title of the finding.</p>
+   * The title of the finding.
+   *
    * @public
    */
   Title?: string | undefined;
 
   /**
-   * <p>The type of finding.</p>
+   * The type of finding.
+   *
    * @public
    */
   Type: string | undefined;
 
   /**
-   * <p>The time and date when the finding was last updated.</p>
+   * The time and date when the finding was last updated.
+   *
    * @public
    */
   UpdatedAt: string | undefined;
 
   /**
-   * <p>Amazon Resource Name (ARN) associated with the attack sequence finding.</p>
+   * Amazon Resource Name (ARN) associated with the attack sequence finding.
+   *
    * @public
    */
   AssociatedAttackSequenceArn?: string | undefined;
 
   /**
-   * <p>The name of the custom detection rule that generated this finding.</p>
+   * The name of the custom detection rule that generated this finding.
+   *
    * @public
    */
   CustomDetectionRuleName?: string | undefined;
 }
 
 /**
- * <p>Contains details about a GuardDuty finding.</p>
+ * Contains details about a GuardDuty finding.
+ *
  * @public
  */
 export interface FindingDetail {
   /**
-   * <p>The ID of the finding.</p>
+   * The ID of the finding.
+   *
    * @public
    */
   FindingId?: string | undefined;
 
   /**
-   * <p>The type of the finding.</p>
+   * The type of the finding.
+   *
    * @public
    */
   FindingType?: string | undefined;
 
   /**
-   * <p>The severity of the finding.</p>
+   * The severity of the finding.
+   *
    * @public
    */
   Severity?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account in which the finding was generated.</p>
+   * The ID of the Amazon Web Services account in which the finding was generated.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services Region in which the finding was generated.</p>
+   * The Amazon Web Services Region in which the finding was generated.
+   *
    * @public
    */
   Region?: string | undefined;
 
   /**
-   * <p>The time range of the activity that the finding describes.</p>
+   * The time range of the activity that the finding describes.
+   *
    * @public
    */
   ActivityWindow?: ActivityWindow | undefined;
 }
 
 /**
- * <p>Information about each finding type associated with the <code>groupedByFindingType</code> statistics.</p>
+ * Information about each finding type associated with the `groupedByFindingType` statistics.
+ *
  * @public
  */
 export interface FindingTypeStatistics {
   /**
-   * <p>Name of the finding type.</p>
+   * Name of the finding type.
+   *
    * @public
    */
   FindingType?: string | undefined;
 
   /**
-   * <p>The timestamp at which this finding type was last generated in your environment.</p>
+   * The timestamp at which this finding type was last generated in your environment.
+   *
    * @public
    */
   LastGeneratedAt?: Date | undefined;
 
   /**
-   * <p>The total number of findings associated with generated for each distinct finding type.</p>
+   * The total number of findings associated with generated for each distinct finding type.
+   *
    * @public
    */
   TotalFindings?: number | undefined;
 }
 
 /**
- * <p>Information about each resource type associated with the <code>groupedByResource</code> statistics.</p>
+ * Information about each resource type associated with the `groupedByResource` statistics.
+ *
  * @public
  */
 export interface ResourceStatistics {
   /**
-   * <p>The ID of the Amazon Web Services account.</p>
+   * The ID of the Amazon Web Services account.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The timestamp at which the statistics for this resource was last generated.</p>
+   * The timestamp at which the statistics for this resource was last generated.
+   *
    * @public
    */
   LastGeneratedAt?: Date | undefined;
 
   /**
-   * <p>ID associated with each resource. The following list provides the mapping of the resource type and resource ID.</p> <p class="title"> <b>Mapping of resource and resource ID</b> </p> <ul> <li> <p>AccessKey - <code>resource.accessKeyDetails.accessKeyId</code> </p> </li> <li> <p>Container - <code>resource.containerDetails.id</code> </p> </li> <li> <p>ECSCluster - <code>resource.ecsClusterDetails.name</code> </p> </li> <li> <p>EKSCluster - <code>resource.eksClusterDetails.name</code> </p> </li> <li> <p>Instance - <code>resource.instanceDetails.instanceId</code> </p> </li> <li> <p>KubernetesCluster - <code>resource.kubernetesDetails.kubernetesWorkloadDetails.name</code> </p> </li> <li> <p>Lambda - <code>resource.lambdaDetails.functionName</code> </p> </li> <li> <p>RDSDBInstance - <code>resource.rdsDbInstanceDetails.dbInstanceIdentifier</code> </p> </li> <li> <p>S3Bucket - <code>resource.s3BucketDetails.name</code> </p> </li> <li> <p>S3Object - <code>resource.s3BucketDetails.name</code> </p> </li> </ul>
+   * ID associated with each resource. The following list provides the mapping of the resource type and resource ID.
+   *
+   * **Mapping of resource and resource ID**
+   *
+   * - AccessKey - `resource.accessKeyDetails.accessKeyId`
+   * - Container - `resource.containerDetails.id`
+   * - ECSCluster - `resource.ecsClusterDetails.name`
+   * - EKSCluster - `resource.eksClusterDetails.name`
+   * - Instance - `resource.instanceDetails.instanceId`
+   * - KubernetesCluster - `resource.kubernetesDetails.kubernetesWorkloadDetails.name`
+   * - Lambda - `resource.lambdaDetails.functionName`
+   * - RDSDBInstance - `resource.rdsDbInstanceDetails.dbInstanceIdentifier`
+   * - S3Bucket - `resource.s3BucketDetails.name`
+   * - S3Object - `resource.s3BucketDetails.name`
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The type of resource.</p>
+   * The type of resource.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The total number of findings associated with this resource.</p>
+   * The total number of findings associated with this resource.
+   *
    * @public
    */
   TotalFindings?: number | undefined;
 }
 
 /**
- * <p>Information about severity level for each finding type.</p>
+ * Information about severity level for each finding type.
+ *
  * @public
  */
 export interface SeverityStatistics {
   /**
-   * <p>The timestamp at which a finding type for a specific severity was last generated.</p>
+   * The timestamp at which a finding type for a specific severity was last generated.
+   *
    * @public
    */
   LastGeneratedAt?: Date | undefined;
 
   /**
-   * <p>The severity level associated with each finding type.</p>
+   * The severity level associated with each finding type.
+   *
    * @public
    */
   Severity?: number | undefined;
 
   /**
-   * <p>The total number of findings associated with this severity.</p>
+   * The total number of findings associated with this severity.
+   *
    * @public
    */
   TotalFindings?: number | undefined;
 }
 
 /**
- * <p>Contains information about finding statistics.</p>
+ * Contains information about finding statistics.
+ *
  * @public
  */
 export interface FindingStatistics {
   /**
-   * <p>Represents a list of map of severity to count statistics for a set of findings.</p>
+   * Represents a list of map of severity to count statistics for a set of findings.
    *
    * @deprecated This parameter is deprecated. Please set GroupBy to 'SEVERITY' to return GroupedBySeverity instead.
    * @public
@@ -1991,31 +2339,40 @@ export interface FindingStatistics {
   CountBySeverity?: Record<string, number> | undefined;
 
   /**
-   * <p>Represents a list of map of accounts with a findings count associated with each account.</p>
+   * Represents a list of map of accounts with a findings count associated with each account.
+   *
    * @public
    */
   GroupedByAccount?: AccountStatistics[] | undefined;
 
   /**
-   * <p>Represents a list of map of dates with a count of total findings generated on each date per severity level.</p>
+   * Represents a list of map of dates with a count of total findings generated on each date per severity level.
+   *
    * @public
    */
   GroupedByDate?: DateStatistics[] | undefined;
 
   /**
-   * <p>Represents a list of map of finding types with a count of total findings generated for each type. </p> <p>Based on the <code>orderBy</code> parameter, this request returns either the most occurring finding types or the least occurring finding types. If the <code>orderBy</code> parameter is <code>ASC</code>, this will represent the least occurring finding types in your account; otherwise, this will represent the most occurring finding types. The default value of <code>orderBy</code> is <code>DESC</code>.</p>
+   * Represents a list of map of finding types with a count of total findings generated for each type.
+   *
+   * Based on the `orderBy` parameter, this request returns either the most occurring finding types or the least occurring finding types. If
+   * the `orderBy` parameter is `ASC`, this will represent the least occurring finding types in your account; otherwise, this will represent
+   * the most occurring finding types. The default value of `orderBy` is `DESC`.
+   *
    * @public
    */
   GroupedByFindingType?: FindingTypeStatistics[] | undefined;
 
   /**
-   * <p>Represents a list of map of top resources with a count of total findings.</p>
+   * Represents a list of map of top resources with a count of total findings.
+   *
    * @public
    */
   GroupedByResource?: ResourceStatistics[] | undefined;
 
   /**
-   * <p>Represents a list of map of total findings for each severity level.</p>
+   * Represents a list of map of total findings for each severity level.
+   *
    * @public
    */
   GroupedBySeverity?: SeverityStatistics[] | undefined;
@@ -2026,7 +2383,8 @@ export interface FindingStatistics {
  */
 export interface GetAdministratorAccountRequest {
   /**
-   * <p>The unique ID of the detector of the GuardDuty member account.</p>
+   * The unique ID of the detector of the GuardDuty member account.
+   *
    * @public
    */
   DetectorId: string | undefined;
@@ -2037,7 +2395,8 @@ export interface GetAdministratorAccountRequest {
  */
 export interface GetAdministratorAccountResponse {
   /**
-   * <p>The administrator account details.</p>
+   * The administrator account details.
+   *
    * @public
    */
   Administrator: Administrator | undefined;
@@ -2048,19 +2407,25 @@ export interface GetAdministratorAccountResponse {
  */
 export interface GetCoverageStatisticsRequest {
   /**
-   * <p>The unique ID of the GuardDuty detector.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the GuardDuty detector.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>Represents the criteria used to filter the coverage statistics.</p>
+   * Represents the criteria used to filter the coverage statistics.
+   *
    * @public
    */
   FilterCriteria?: CoverageFilterCriteria | undefined;
 
   /**
-   * <p>Represents the statistics type used to aggregate the coverage details.</p>
+   * Represents the statistics type used to aggregate the coverage details.
+   *
    * @public
    */
   StatisticsType: CoverageStatisticsType[] | undefined;
@@ -2071,7 +2436,8 @@ export interface GetCoverageStatisticsRequest {
  */
 export interface GetCoverageStatisticsResponse {
   /**
-   * <p>Represents the count aggregated by the <code>statusCode</code> and <code>resourceType</code>.</p>
+   * Represents the count aggregated by the `statusCode` and `resourceType`.
+   *
    * @public
    */
   CoverageStatistics?: CoverageStatistics | undefined;
@@ -2082,115 +2448,135 @@ export interface GetCoverageStatisticsResponse {
  */
 export interface GetCustomDetectionRuleRequest {
   /**
-   * <p>The unique identifier for the custom detection rule.</p>
+   * The unique identifier for the custom detection rule.
+   *
    * @public
    */
   RuleId: string | undefined;
 }
 
 /**
- * <p>Contains the detection logic for a custom detection rule.</p>
+ * Contains the detection logic for a custom detection rule.
+ *
  * @public
  */
 export interface RuleDefinition {
   /**
-   * <p>The detection logic expression for the rule.</p>
+   * The detection logic expression for the rule.
+   *
    * @public
    */
   Expression: string | undefined;
 }
 
 /**
- * <p>Contains the full details of a custom detection rule, including its detection logic.</p>
+ * Contains the full details of a custom detection rule, including its detection logic.
+ *
  * @public
  */
 export interface RuleDetail {
   /**
-   * <p>The unique identifier for the rule.</p>
+   * The unique identifier for the rule.
+   *
    * @public
    */
   RuleId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the rule.</p>
+   * The Amazon Resource Name (ARN) of the rule.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The display name of the rule.</p>
+   * The display name of the rule.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>A description of what the rule detects.</p>
+   * A description of what the rule detects.
+   *
    * @public
    */
   Description: string | undefined;
 
   /**
-   * <p>The severity level assigned to findings generated by this rule.</p>
+   * The severity level assigned to findings generated by this rule.
+   *
    * @public
    */
   Severity: DetectionRuleSeverity | undefined;
 
   /**
-   * <p>The data source that the rule analyzes.</p>
+   * The data source that the rule analyzes.
+   *
    * @public
    */
   DataSource: DetectionRuleDataSource | undefined;
 
   /**
-   * <p>The MITRE ATT&amp;CK tactic associated with the rule.</p>
+   * The MITRE ATT&amp;CK tactic associated with the rule.
+   *
    * @public
    */
   Tactic: string | undefined;
 
   /**
-   * <p>The MITRE ATT&amp;CK technique associated with the rule.</p>
+   * The MITRE ATT&amp;CK technique associated with the rule.
+   *
    * @public
    */
   Technique: string | undefined;
 
   /**
-   * <p>The Amazon Web Services service associated with the rule.</p>
+   * The Amazon Web Services service associated with the rule.
+   *
    * @public
    */
   Service: string | undefined;
 
   /**
-   * <p>The detection logic definition for the rule.</p>
+   * The detection logic definition for the rule.
+   *
    * @public
    */
   Definition: RuleDefinition | undefined;
 
   /**
-   * <p>The language used for the detection logic expression.</p>
+   * The language used for the detection logic expression.
+   *
    * @public
    */
   Language?: RuleLanguage | undefined;
 
   /**
-   * <p>The schema version used by the rule definition.</p>
+   * The schema version used by the rule definition.
+   *
    * @public
    */
   Schema?: RuleSchema | undefined;
 
   /**
-   * <p>Runtime Monitoring-specific details for the rule, including the platforms on which the rule can run and the minimum GuardDuty agent version required on each.</p>
+   * Runtime Monitoring-specific details for the rule, including the platforms on which the rule can run and the minimum GuardDuty agent
+   * version required on each.
+   *
    * @public
    */
   RuntimeMonitoringDetails?: DetectionRuleRuntimeMonitoringDetails | undefined;
 
   /**
-   * <p>The timestamp when the rule was created.</p>
+   * The timestamp when the rule was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the rule was last updated.</p>
+   * The timestamp when the rule was last updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -2201,7 +2587,8 @@ export interface RuleDetail {
  */
 export interface GetCustomDetectionRuleResponse {
   /**
-   * <p>The details of the custom detection rule.</p>
+   * The details of the custom detection rule.
+   *
    * @public
    */
   Rule: RuleDetail | undefined;
@@ -2212,13 +2599,15 @@ export interface GetCustomDetectionRuleResponse {
  */
 export interface GetCustomDetectionRuleAssociationRequest {
   /**
-   * <p>The unique identifier for the custom detection rule.</p>
+   * The unique identifier for the custom detection rule.
+   *
    * @public
    */
   RuleId: string | undefined;
 
   /**
-   * <p>The unique identifier for the association.</p>
+   * The unique identifier for the association.
+   *
    * @public
    */
   AssociationId: string | undefined;
@@ -2229,13 +2618,15 @@ export interface GetCustomDetectionRuleAssociationRequest {
  */
 export interface GetCustomDetectionRuleAssociationResponse {
   /**
-   * <p>The details of the custom detection rule association.</p>
+   * The details of the custom detection rule association.
+   *
    * @public
    */
   RuleAssociation: AssociationDetail | undefined;
 
   /**
-   * <p>The tags associated with the custom detection rule association resource.</p>
+   * The tags associated with the custom detection rule association resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -2246,13 +2637,15 @@ export interface GetCustomDetectionRuleAssociationResponse {
  */
 export interface GetCustomDetectionRuleOrgConfigurationRequest {
   /**
-   * <p>The unique identifier for the custom detection rule.</p>
+   * The unique identifier for the custom detection rule.
+   *
    * @public
    */
   RuleId: string | undefined;
 
   /**
-   * <p>The execution mode of the organization configuration to retrieve. Valid values: <code>LIVE</code> | <code>DRY_RUN</code>.</p>
+   * The execution mode of the organization configuration to retrieve. Valid values: `LIVE` | `DRY_RUN`.
+   *
    * @public
    */
   Mode: AssociationMode | undefined;
@@ -2263,7 +2656,8 @@ export interface GetCustomDetectionRuleOrgConfigurationRequest {
  */
 export interface GetCustomDetectionRuleOrgConfigurationResponse {
   /**
-   * <p>The details of the organization configuration.</p>
+   * The details of the organization configuration.
+   *
    * @public
    */
   Configuration: DetectionRuleOrgConfiguration | undefined;
@@ -2274,7 +2668,11 @@ export interface GetCustomDetectionRuleOrgConfigurationResponse {
  */
 export interface GetDetectorRequest {
   /**
-   * <p>The unique ID of the detector that you want to get.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that you want to get.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
@@ -2285,37 +2683,42 @@ export interface GetDetectorRequest {
  */
 export interface GetDetectorResponse {
   /**
-   * <p>The timestamp of when the detector was created.</p>
+   * The timestamp of when the detector was created.
+   *
    * @public
    */
   CreatedAt?: string | undefined;
 
   /**
-   * <p>The publishing frequency of the finding.</p>
+   * The publishing frequency of the finding.
+   *
    * @public
    */
   FindingPublishingFrequency?: FindingPublishingFrequency | undefined;
 
   /**
-   * <p>The GuardDuty service role.</p>
+   * The GuardDuty service role.
+   *
    * @public
    */
   ServiceRole: string | undefined;
 
   /**
-   * <p>The detector status.</p>
+   * The detector status.
+   *
    * @public
    */
   Status: DetectorStatus | undefined;
 
   /**
-   * <p>The last-updated timestamp for the detector.</p>
+   * The last-updated timestamp for the detector.
+   *
    * @public
    */
   UpdatedAt?: string | undefined;
 
   /**
-   * <p>Describes which data sources are enabled for the detector.</p>
+   * Describes which data sources are enabled for the detector.
    *
    * @deprecated This parameter is deprecated, use Features instead.
    * @public
@@ -2323,13 +2726,15 @@ export interface GetDetectorResponse {
   DataSources?: DataSourceConfigurationsResult | undefined;
 
   /**
-   * <p>The tags of the detector resource.</p>
+   * The tags of the detector resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Describes the features that have been enabled for the detector.</p>
+   * Describes the features that have been enabled for the detector.
+   *
    * @public
    */
   Features?: DetectorFeatureConfigurationResult[] | undefined;
@@ -2340,13 +2745,18 @@ export interface GetDetectorResponse {
  */
 export interface GetFilterRequest {
   /**
-   * <p>The unique ID of the detector that is associated with this filter.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that is associated with this filter.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The name of the filter you want to get.</p>
+   * The name of the filter you want to get.
+   *
    * @public
    */
   FilterName: string | undefined;
@@ -2357,55 +2767,68 @@ export interface GetFilterRequest {
  */
 export interface GetFilterResponse {
   /**
-   * <p>The name of the filter.</p>
+   * The name of the filter.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The description of the filter.</p>
+   * The description of the filter.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Specifies the action that is to be applied to the findings that match the filter.</p>
+   * Specifies the action that is to be applied to the findings that match the filter.
+   *
    * @public
    */
   Action: FilterAction | undefined;
 
   /**
-   * <p>Specifies the position of the filter in the list of current filters. Also specifies the order in which this filter is applied to the findings.</p>
+   * Specifies the position of the filter in the list of current filters. Also specifies the order in which this filter is applied to the
+   * findings.
+   *
    * @public
    */
   Rank?: number | undefined;
 
   /**
-   * <p>Represents the criteria to be used in the filter for querying findings.</p>
+   * Represents the criteria to be used in the filter for querying findings.
+   *
    * @public
    */
   FindingCriteria: FindingCriteria | undefined;
 
   /**
-   * <p>The tags of the filter resource.</p>
+   * The tags of the filter resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The timestamp when the filter was created. This field is not available for filters that were created before the lifecycle metadata feature was enabled (legacy filters).</p>
+   * The timestamp when the filter was created. This field is not available for filters that were created before the lifecycle metadata
+   * feature was enabled (legacy filters).
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the filter was last updated. For legacy filters, this field is present only after the filter has been updated at least once since the lifecycle metadata feature was enabled.</p>
+   * The timestamp when the filter was last updated. For legacy filters, this field is present only after the filter has been updated at
+   * least once since the lifecycle metadata feature was enabled.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>The version of the filter. Every time the filter is updated, the version increments by 1. This field is not available for legacy filters that were created before the lifecycle metadata feature was enabled.</p>
+   * The version of the filter. Every time the filter is updated, the version increments by 1. This field is not available for legacy
+   * filters that were created before the lifecycle metadata feature was enabled.
+   *
    * @public
    */
   Version?: number | undefined;
@@ -2416,19 +2839,25 @@ export interface GetFilterResponse {
  */
 export interface GetFindingsRequest {
   /**
-   * <p>The ID of the detector that specifies the GuardDuty service whose findings you want to retrieve.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The ID of the detector that specifies the GuardDuty service whose findings you want to retrieve.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The IDs of the findings that you want to retrieve.</p>
+   * The IDs of the findings that you want to retrieve.
+   *
    * @public
    */
   FindingIds: string[] | undefined;
 
   /**
-   * <p>Represents the criteria used for sorting findings.</p>
+   * Represents the criteria used for sorting findings.
+   *
    * @public
    */
   SortCriteria?: SortCriteria | undefined;
@@ -2439,7 +2868,8 @@ export interface GetFindingsRequest {
  */
 export interface GetFindingsResponse {
   /**
-   * <p>A list of findings.</p>
+   * A list of findings.
+   *
    * @public
    */
   Findings: Finding[] | undefined;
@@ -2450,13 +2880,17 @@ export interface GetFindingsResponse {
  */
 export interface GetFindingsStatisticsRequest {
   /**
-   * <p>The ID of the detector whose findings statistics you want to retrieve.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The ID of the detector whose findings statistics you want to retrieve.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The types of finding statistics to retrieve.</p>
+   * The types of finding statistics to retrieve.
    *
    * @deprecated This parameter is deprecated, please use GroupBy instead.
    * @public
@@ -2464,25 +2898,33 @@ export interface GetFindingsStatisticsRequest {
   FindingStatisticTypes?: FindingStatisticType[] | undefined;
 
   /**
-   * <p>Represents the criteria that is used for querying findings.</p>
+   * Represents the criteria that is used for querying findings.
+   *
    * @public
    */
   FindingCriteria?: FindingCriteria | undefined;
 
   /**
-   * <p>Displays the findings statistics grouped by one of the listed valid values.</p>
+   * Displays the findings statistics grouped by one of the listed valid values.
+   *
    * @public
    */
   GroupBy?: GroupByType | undefined;
 
   /**
-   * <p>Displays the sorted findings in the requested order. The default value of <code>orderBy</code> is <code>DESC</code>.</p> <p>You can use this parameter only with the <code>groupBy</code> parameter.</p>
+   * Displays the sorted findings in the requested order. The default value of `orderBy` is `DESC`.
+   *
+   * You can use this parameter only with the `groupBy` parameter.
+   *
    * @public
    */
   OrderBy?: OrderBy | undefined;
 
   /**
-   * <p>The maximum number of results to be returned in the response. The default value is 25.</p> <p>You can use this parameter only with the <code>groupBy</code> parameter.</p>
+   * The maximum number of results to be returned in the response. The default value is 25.
+   *
+   * You can use this parameter only with the `groupBy` parameter.
+   *
    * @public
    */
   MaxResults?: number | undefined;
@@ -2493,13 +2935,17 @@ export interface GetFindingsStatisticsRequest {
  */
 export interface GetFindingsStatisticsResponse {
   /**
-   * <p>The finding statistics object.</p>
+   * The finding statistics object.
+   *
    * @public
    */
   FindingStatistics: FindingStatistics | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p> <p>This parameter is currently not supported.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
+   * This parameter is currently not supported.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2510,391 +2956,476 @@ export interface GetFindingsStatisticsResponse {
  */
 export interface GetInvestigationRequest {
   /**
-   * <p>The unique ID of the GuardDuty detector associated with the investigation.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the GuardDuty detector associated with the investigation.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The unique identifier of the investigation to retrieve.</p>
+   * The unique identifier of the investigation to retrieve.
+   *
    * @public
    */
   InvestigationId: string | undefined;
 
   /**
-   * <p>The format in which to return the investigation summary. Possible values:</p> <ul> <li> <p> <code>STRING</code> – (Default) Returns the summary as text in <code>Summary</code>.</p> </li> <li> <p> <code>STRUCTURED</code> – Returns a typed summary in <code>SummaryData</code>.</p> </li> </ul> <p>GuardDuty returns a summary only when the investigation status is <code>COMPLETED</code>.</p>
+   * The format in which to return the investigation summary. Possible values:
+   *
+   * - `STRING` – (Default) Returns the summary as text in `Summary`.
+   * - `STRUCTURED` – Returns a typed summary in `SummaryData`.
+   *
+   * GuardDuty returns a summary only when the investigation status is `COMPLETED`.
+   *
    * @public
    */
   SummaryFormat?: SummaryFormat | undefined;
 }
 
 /**
- * <p>Contains information about the product that produced an investigation.</p>
+ * Contains information about the product that produced an investigation.
+ *
  * @public
  */
 export interface Product {
   /**
-   * <p>The name of the product.</p>
+   * The name of the product.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The specific feature within the product that produced the investigation.</p>
+   * The specific feature within the product that produced the investigation.
+   *
    * @public
    */
   Feature?: string | undefined;
 }
 
 /**
- * <p>Contains metadata about the product and version that produced an investigation.</p>
+ * Contains metadata about the product and version that produced an investigation.
+ *
  * @public
  */
 export interface InvestigationMetadata {
   /**
-   * <p>The version of the investigation engine that produced the results.</p>
+   * The version of the investigation engine that produced the results.
+   *
    * @public
    */
   Version: string | undefined;
 
   /**
-   * <p>Information about the product that produced the investigation.</p>
+   * Information about the product that produced the investigation.
+   *
    * @public
    */
   Product: Product | undefined;
 }
 
 /**
- * <p>Contains the start and end of a time window.</p>
+ * Contains the start and end of a time window.
+ *
  * @public
  */
 export interface QueryTimeWindow {
   /**
-   * <p>The timestamp at which the time window starts.</p>
+   * The timestamp at which the time window starts.
+   *
    * @public
    */
   StartTime?: Date | undefined;
 
   /**
-   * <p>The timestamp at which the time window ends.</p>
+   * The timestamp at which the time window ends.
+   *
    * @public
    */
   EndTime?: Date | undefined;
 }
 
 /**
- * <p>Contains information about what an investigation analyzed. Only the identifier that matches <code>InvestigationType</code> is set.</p>
+ * Contains information about what an investigation analyzed. Only the identifier that matches `InvestigationType` is set.
+ *
  * @public
  */
 export interface InvestigationScope {
   /**
-   * <p>The type of investigation. Possible values:</p> <ul> <li> <p> <code>FINDING</code> – An investigation of a specific GuardDuty finding.</p> </li> <li> <p> <code>ACCOUNT</code> – An investigation of the threat posture of an Amazon Web Services account.</p> </li> <li> <p> <code>ORGANIZATION</code> – An investigation of your organization's threat posture.</p> </li> </ul>
+   * The type of investigation. Possible values:
+   *
+   * - `FINDING` – An investigation of a specific GuardDuty finding.
+   * - `ACCOUNT` – An investigation of the threat posture of an Amazon Web Services account.
+   * - `ORGANIZATION` – An investigation of your organization's threat posture.
+   *
    * @public
    */
   InvestigationType?: InvestigationType | undefined;
 
   /**
-   * <p>The ID of the finding that the investigation analyzed. Set only when <code>InvestigationType</code> is <code>FINDING</code>.</p>
+   * The ID of the finding that the investigation analyzed. Set only when `InvestigationType` is `FINDING`.
+   *
    * @public
    */
   FindingId?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Web Services account that the investigation analyzed. Set only when <code>InvestigationType</code> is <code>ACCOUNT</code>.</p>
+   * The ID of the Amazon Web Services account that the investigation analyzed. Set only when `InvestigationType` is `ACCOUNT`.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The ID of the administrator account of the organization that the investigation analyzed. Set only when <code>InvestigationType</code> is <code>ORGANIZATION</code>.</p>
+   * The ID of the administrator account of the organization that the investigation analyzed. Set only when `InvestigationType` is
+   * `ORGANIZATION`.
+   *
    * @public
    */
   AdminAccountId?: string | undefined;
 
   /**
-   * <p>The time window over which the investigation queried data, set only when <code>InvestigationType</code> is <code>ACCOUNT</code> or <code>ORGANIZATION</code>.</p>
+   * The time window over which the investigation queried data, set only when `InvestigationType` is `ACCOUNT` or `ORGANIZATION`.
+   *
    * @public
    */
   QueryTimeWindow?: QueryTimeWindow | undefined;
 }
 
 /**
- * <p>Contains the key observations of an investigation.</p>
+ * Contains the key observations of an investigation.
+ *
  * @public
  */
 export interface KeyObservations {
   /**
-   * <p>A short title for the key observations.</p>
+   * A short title for the key observations.
+   *
    * @public
    */
   Title?: string | undefined;
 
   /**
-   * <p>A narrative explanation of the key observations.</p>
+   * A narrative explanation of the key observations.
+   *
    * @public
    */
   Narrative?: string | undefined;
 
   /**
-   * <p>The individual key observations.</p>
+   * The individual key observations.
+   *
    * @public
    */
   Observations?: string[] | undefined;
 }
 
 /**
- * <p>Contains a summary of findings across an organization.</p>
+ * Contains a summary of findings across an organization.
+ *
  * @public
  */
 export interface OrganizationFindingsSummary {
   /**
-   * <p>The total number of findings across the organization.</p>
+   * The total number of findings across the organization.
+   *
    * @public
    */
   TotalFindings?: number | undefined;
 
   /**
-   * <p>The number of findings at each severity level across the organization.</p>
+   * The number of findings at each severity level across the organization.
+   *
    * @public
    */
   SeverityBreakdown?: SeverityBreakdown | undefined;
 
   /**
-   * <p>The finding types that have the most findings, with counts.</p>
+   * The finding types that have the most findings, with counts.
+   *
    * @public
    */
   TopFindingTypes?: FindingTypeCount[] | undefined;
 
   /**
-   * <p>The number of findings in each time window.</p>
+   * The number of findings in each time window.
+   *
    * @public
    */
   ByTimeWindow?: TimeWindowGroup[] | undefined;
 
   /**
-   * <p>The total number of accounts in the organization.</p>
+   * The total number of accounts in the organization.
+   *
    * @public
    */
   TotalAccountCount?: number | undefined;
 
   /**
-   * <p>The number of accounts that have findings.</p>
+   * The number of accounts that have findings.
+   *
    * @public
    */
   AffectedAccountCount?: number | undefined;
 }
 
 /**
- * <p>Contains an analysis of the findings across an organization.</p>
+ * Contains an analysis of the findings across an organization.
+ *
  * @public
  */
 export interface OrganizationAnalysis {
   /**
-   * <p>A summary of the findings across the organization.</p>
+   * A summary of the findings across the organization.
+   *
    * @public
    */
   FindingsSummary?: OrganizationFindingsSummary | undefined;
 
   /**
-   * <p>The accounts in the organization that have findings, with the number of findings in each.</p>
+   * The accounts in the organization that have findings, with the number of findings in each.
+   *
    * @public
    */
   AccountBreakdown?: AccountSummary[] | undefined;
 }
 
 /**
- * <p>Contains a recommended action.</p>
+ * Contains a recommended action.
+ *
  * @public
  */
 export interface Recommendation {
   /**
-   * <p>A short title for the recommendation.</p>
+   * A short title for the recommendation.
+   *
    * @public
    */
   Title?: string | undefined;
 
   /**
-   * <p>The reason for the recommendation.</p>
+   * The reason for the recommendation.
+   *
    * @public
    */
   Rationale?: string | undefined;
 
   /**
-   * <p>The category of the recommendation. Possible values are <code>ENABLE_PROTECTION</code>, <code>FURTHER_INVESTIGATION</code>, <code>SUPPRESSION_RULE</code>, <code>HARDENING</code>, and <code>MONITORING</code>.</p>
+   * The category of the recommendation. Possible values are `ENABLE_PROTECTION`, `FURTHER_INVESTIGATION`, `SUPPRESSION_RULE`, `HARDENING`,
+   * and `MONITORING`.
+   *
    * @public
    */
   Category?: RecommendationCategory | undefined;
 
   /**
-   * <p>The priority of the recommendation. Possible values are <code>IMMEDIATE</code>, <code>SHORT_TERM</code>, and <code>STRATEGIC</code>.</p>
+   * The priority of the recommendation. Possible values are `IMMEDIATE`, `SHORT_TERM`, and `STRATEGIC`.
+   *
    * @public
    */
   Priority?: ActionPriority | undefined;
 
   /**
-   * <p>CLI commands that you can run to carry out the recommendation.</p>
+   * CLI commands that you can run to carry out the recommendation.
+   *
    * @public
    */
   CliCommands?: string[] | undefined;
 }
 
 /**
- * <p>Contains an assessment of the threat that a <code>FINDING</code> investigation identified.</p>
+ * Contains an assessment of the threat that a `FINDING` investigation identified.
+ *
  * @public
  */
 export interface ThreatAssessment {
   /**
-   * <p>The phases of the attack, in terms of MITRE ATT&amp;CK tactics.</p>
+   * The phases of the attack, in terms of MITRE ATT&amp;CK tactics.
+   *
    * @public
    */
   AttackProgression?: AttackPhase[] | undefined;
 
   /**
-   * <p>A description of the likely threat actor.</p>
+   * A description of the likely threat actor.
+   *
    * @public
    */
   ThreatActorProfile?: string | undefined;
 }
 
 /**
- * <p>Contains the structured summary of a GuardDuty investigation. The fields that are present depend on the investigation type.</p>
+ * Contains the structured summary of a GuardDuty investigation. The fields that are present depend on the investigation type.
+ *
  * @public
  */
 export interface InvestigationSummaryData {
   /**
-   * <p>For a <code>FINDING</code> investigation, the type of the finding that the investigation analyzed.</p>
+   * For a `FINDING` investigation, the type of the finding that the investigation analyzed.
+   *
    * @public
    */
   FindingType?: string | undefined;
 
   /**
-   * <p>For a <code>FINDING</code> investigation, an assessment of the threat, including how the attack progressed.</p>
+   * For a `FINDING` investigation, an assessment of the threat, including how the attack progressed.
+   *
    * @public
    */
   ThreatAssessment?: ThreatAssessment | undefined;
 
   /**
-   * <p>For a <code>FINDING</code> investigation, actions that you can take to respond to the threat, grouped by defensive tactic.</p>
+   * For a `FINDING` investigation, actions that you can take to respond to the threat, grouped by defensive tactic.
+   *
    * @public
    */
   Countermeasures?: Countermeasure[] | undefined;
 
   /**
-   * <p>For an <code>ACCOUNT</code> investigation, an analysis of the findings in the investigated account.</p>
+   * For an `ACCOUNT` investigation, an analysis of the findings in the investigated account.
+   *
    * @public
    */
   AccountAnalysis?: AccountAnalysis | undefined;
 
   /**
-   * <p>For an <code>ORGANIZATION</code> investigation, an analysis of the findings across the organization.</p>
+   * For an `ORGANIZATION` investigation, an analysis of the findings across the organization.
+   *
    * @public
    */
   OrganizationAnalysis?: OrganizationAnalysis | undefined;
 
   /**
-   * <p>The key observations of the investigation.</p>
+   * The key observations of the investigation.
+   *
    * @public
    */
   KeyObservations?: KeyObservations | undefined;
 
   /**
-   * <p>For an <code>ACCOUNT</code> or <code>ORGANIZATION</code> investigation, the recommended actions.</p>
+   * For an `ACCOUNT` or `ORGANIZATION` investigation, the recommended actions.
+   *
    * @public
    */
   Recommendations?: Recommendation[] | undefined;
 }
 
 /**
- * <p>Contains the details and results of a GuardDuty investigation.</p>
+ * Contains the details and results of a GuardDuty investigation.
+ *
  * @public
  */
 export interface Investigation {
   /**
-   * <p>The unique identifier of the investigation.</p>
+   * The unique identifier of the investigation.
+   *
    * @public
    */
   InvestigationId: string | undefined;
 
   /**
-   * <p>The current status of the investigation. Possible values are <code>RUNNING</code>, <code>COMPLETED</code>, and <code>FAILED</code>.</p>
+   * The current status of the investigation. Possible values are `RUNNING`, `COMPLETED`, and `FAILED`.
+   *
    * @public
    */
   Status: InvestigationStatus | undefined;
 
   /**
-   * <p>The natural-language prompt that initiated this investigation.</p>
+   * The natural-language prompt that initiated this investigation.
+   *
    * @public
    */
   TriggerPrompt: string | undefined;
 
   /**
-   * <p>The account that initiated the investigation.</p>
+   * The account that initiated the investigation.
+   *
    * @public
    */
   TriggeredBy: string | undefined;
 
   /**
-   * <p>Metadata about the product and version that produced the investigation.</p>
+   * Metadata about the product and version that produced the investigation.
+   *
    * @public
    */
   Metadata?: InvestigationMetadata | undefined;
 
   /**
-   * <p>Details about the cloud environment in which the investigation was performed, including the provider, region, and account.</p>
+   * Details about the cloud environment in which the investigation was performed, including the provider, region, and account.
+   *
    * @public
    */
   Cloud?: CloudDetails | undefined;
 
   /**
-   * <p>The assessed risk level of the investigated threat. Possible values are <code>Info</code>, <code>Low</code>, <code>Medium</code>, <code>High</code>, and <code>Critical</code>.</p>
+   * The assessed risk level of the investigated threat. Possible values are `Info`, `Low`, `Medium`, `High`, and `Critical`.
+   *
    * @public
    */
   RiskLevel?: RiskLevel | undefined;
 
   /**
-   * <p>A human-readable description of the assessed risk.</p>
+   * A human-readable description of the assessed risk.
+   *
    * @public
    */
   Risk?: string | undefined;
 
   /**
-   * <p>The confidence level of the investigation's assessment. Possible values are <code>Unknown</code>, <code>Low</code>, <code>Medium</code>, and <code>High</code>.</p>
+   * The confidence level of the investigation's assessment. Possible values are `Unknown`, `Low`, `Medium`, and `High`.
+   *
    * @public
    */
   Confidence?: Confidence | undefined;
 
   /**
-   * <p>A summary of the investigation results as text, up to 262,144 characters. Returned only when the investigation status is <code>COMPLETED</code>. When you set <code>SummaryFormat</code> to <code>STRUCTURED</code>, the summary is returned in <code>SummaryData</code> instead, unless it isn't available in a structured form, in which case it's returned in this field.</p>
+   * A summary of the investigation results as text, up to 262,144 characters. Returned only when the investigation status is `COMPLETED`.
+   * When you set `SummaryFormat` to `STRUCTURED`, the summary is returned in `SummaryData` instead, unless it isn't available in a
+   * structured form, in which case it's returned in this field.
+   *
    * @public
    */
   Summary?: string | undefined;
 
   /**
-   * <p>A structured summary of the investigation results. GuardDuty returns this field only when you set <code>SummaryFormat</code> to <code>STRUCTURED</code>, the investigation status is <code>COMPLETED</code>, and the summary is available in a structured form. When this field is returned, <code>Summary</code> isn't returned.</p>
+   * A structured summary of the investigation results. GuardDuty returns this field only when you set `SummaryFormat` to `STRUCTURED`, the
+   * investigation status is `COMPLETED`, and the summary is available in a structured form. When this field is returned, `Summary` isn't
+   * returned.
+   *
    * @public
    */
   SummaryData?: InvestigationSummaryData | undefined;
 
   /**
-   * <p>Information about what the investigation analyzed, including the investigation type, the finding, account, or organization that was analyzed, and, for <code>ACCOUNT</code> and <code>ORGANIZATION</code> investigations, the time window over which the investigation queried data. Returned only when the investigation status is <code>COMPLETED</code>.</p>
+   * Information about what the investigation analyzed, including the investigation type, the finding, account, or organization that was
+   * analyzed, and, for `ACCOUNT` and `ORGANIZATION` investigations, the time window over which the investigation queried data. Returned
+   * only when the investigation status is `COMPLETED`.
+   *
    * @public
    */
   Scope?: InvestigationScope | undefined;
 
   /**
-   * <p>The timestamp at which the investigation started.</p>
+   * The timestamp at which the investigation started.
+   *
    * @public
    */
   StartTime?: Date | undefined;
 
   /**
-   * <p>The timestamp at which the investigation completed.</p>
+   * The timestamp at which the investigation completed.
+   *
    * @public
    */
   EndTime?: Date | undefined;
 
   /**
-   * <p>Details about the error if the investigation status is <code>FAILED</code>.</p>
+   * Details about the error if the investigation status is `FAILED`.
+   *
    * @public
    */
   Error?: string | undefined;
@@ -2905,7 +3436,8 @@ export interface Investigation {
  */
 export interface GetInvestigationResponse {
   /**
-   * <p>The details and results of the requested investigation.</p>
+   * The details and results of the requested investigation.
+   *
    * @public
    */
   Investigation: Investigation | undefined;
@@ -2921,7 +3453,8 @@ export interface GetInvitationsCountRequest {}
  */
 export interface GetInvitationsCountResponse {
   /**
-   * <p>The number of received invitations.</p>
+   * The number of received invitations.
+   *
    * @public
    */
   InvitationsCount?: number | undefined;
@@ -2932,13 +3465,18 @@ export interface GetInvitationsCountResponse {
  */
 export interface GetIPSetRequest {
   /**
-   * <p>The unique ID of the detector that is associated with the IPSet.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that is associated with the IPSet.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The unique ID of the IPSet to retrieve.</p>
+   * The unique ID of the IPSet to retrieve.
+   *
    * @public
    */
   IpSetId: string | undefined;
@@ -2949,37 +3487,44 @@ export interface GetIPSetRequest {
  */
 export interface GetIPSetResponse {
   /**
-   * <p>The user-friendly name for the IPSet.</p>
+   * The user-friendly name for the IPSet.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The format of the file that contains the IPSet.</p>
+   * The format of the file that contains the IPSet.
+   *
    * @public
    */
   Format: IpSetFormat | undefined;
 
   /**
-   * <p>The URI of the file that contains the IPSet.</p>
+   * The URI of the file that contains the IPSet.
+   *
    * @public
    */
   Location: string | undefined;
 
   /**
-   * <p>The status of IPSet file that was uploaded.</p>
+   * The status of IPSet file that was uploaded.
+   *
    * @public
    */
   Status: IpSetStatus | undefined;
 
   /**
-   * <p>The tags of the IPSet resource.</p>
+   * The tags of the IPSet resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the <b>location</b> parameter. This field appears in the response only if it was provided during IPSet creation or update.</p>
+   * The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the **location** parameter. This field appears in the
+   * response only if it was provided during IPSet creation or update.
+   *
    * @public
    */
   ExpectedBucketOwner?: string | undefined;
@@ -2990,25 +3535,31 @@ export interface GetIPSetResponse {
  */
 export interface GetMalwareProtectionPlanRequest {
   /**
-   * <p>A unique identifier associated with Malware Protection plan resource.</p>
+   * A unique identifier associated with Malware Protection plan resource.
+   *
    * @public
    */
   MalwareProtectionPlanId: string | undefined;
 }
 
 /**
- * <p>Information about the issue code and message associated to the status of your Malware Protection plan.</p>
+ * Information about the issue code and message associated to the status of your Malware Protection plan.
+ *
  * @public
  */
 export interface MalwareProtectionPlanStatusReason {
   /**
-   * <p>Issue code.</p>
+   * Issue code.
+   *
    * @public
    */
   Code?: string | undefined;
 
   /**
-   * <p>Issue message that specifies the reason. For information about potential troubleshooting steps, see <a href="https://docs.aws.amazon.com/guardduty/latest/ug/troubleshoot-s3-malware-protection-status-errors.html">Troubleshooting Malware Protection for S3 status issues</a> in the <i>Amazon GuardDuty User Guide</i>.</p>
+   * Issue message that specifies the reason. For information about potential troubleshooting steps, see [Troubleshooting Malware Protection
+   * for S3 status issues](https://docs.aws.amazon.com/guardduty/latest/ug/troubleshoot-s3-malware-protection-status-errors.html) in
+   * the *Amazon GuardDuty User Guide*.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -3019,49 +3570,58 @@ export interface MalwareProtectionPlanStatusReason {
  */
 export interface GetMalwareProtectionPlanResponse {
   /**
-   * <p>Amazon Resource Name (ARN) of the protected resource.</p>
+   * Amazon Resource Name (ARN) of the protected resource.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>Amazon Resource Name (ARN) of the IAM role that includes the permissions to scan and add tags to the associated protected resource.</p>
+   * Amazon Resource Name (ARN) of the IAM role that includes the permissions to scan and add tags to the associated protected resource.
+   *
    * @public
    */
   Role?: string | undefined;
 
   /**
-   * <p>Information about the protected resource that is associated with the created Malware Protection plan. Presently, <code>S3Bucket</code> is the only supported protected resource.</p>
+   * Information about the protected resource that is associated with the created Malware Protection plan. Presently, `S3Bucket` is the only
+   * supported protected resource.
+   *
    * @public
    */
   ProtectedResource?: CreateProtectedResource | undefined;
 
   /**
-   * <p>Information about whether the tags will be added to the S3 object after scanning.</p>
+   * Information about whether the tags will be added to the S3 object after scanning.
+   *
    * @public
    */
   Actions?: MalwareProtectionPlanActions | undefined;
 
   /**
-   * <p>The timestamp when the Malware Protection plan resource was created.</p>
+   * The timestamp when the Malware Protection plan resource was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>Malware Protection plan status.</p>
+   * Malware Protection plan status.
+   *
    * @public
    */
   Status?: MalwareProtectionPlanStatus | undefined;
 
   /**
-   * <p>Information about the issue code and message associated to the status of your Malware Protection plan.</p>
+   * Information about the issue code and message associated to the status of your Malware Protection plan.
+   *
    * @public
    */
   StatusReasons?: MalwareProtectionPlanStatusReason[] | undefined;
 
   /**
-   * <p>Tags added to the Malware Protection plan resource.</p>
+   * Tags added to the Malware Protection plan resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -3072,199 +3632,233 @@ export interface GetMalwareProtectionPlanResponse {
  */
 export interface GetMalwareScanRequest {
   /**
-   * <p>A unique identifier that gets generated when you invoke the API without any error. Each malware scan has a corresponding scan ID. Using this scan ID, you can monitor the status of your malware scan.</p>
+   * A unique identifier that gets generated when you invoke the API without any error. Each malware scan has a corresponding scan ID. Using
+   * this scan ID, you can monitor the status of your malware scan.
+   *
    * @public
    */
   ScanId: string | undefined;
 }
 
 /**
- * <p>Contains information about the recovery point configuration used in the scan.</p>
+ * Contains information about the recovery point configuration used in the scan.
+ *
  * @public
  */
 export interface ScanConfigurationRecoveryPoint {
   /**
-   * <p>The name of the Amazon Web Services Backup vault that contains the recovery point for the scanned.</p>
+   * The name of the Amazon Web Services Backup vault that contains the recovery point for the scanned.
+   *
    * @public
    */
   BackupVaultName?: string | undefined;
 
   /**
-   * <p>The time range within the continuous backup in Amazon Web Services Backup that was scanned for a point-in-time recovery resource.</p>
+   * The time range within the continuous backup in Amazon Web Services Backup that was scanned for a point-in-time recovery resource.
+   *
    * @public
    */
   ContinuousScanDetails?: ScanConfigurationContinuousScanDetails | undefined;
 }
 
 /**
- * <p>Contains information about the configuration used for the malware scan.</p>
+ * Contains information about the configuration used for the malware scan.
+ *
  * @public
  */
 export interface ScanConfiguration {
   /**
-   * <p>Amazon Resource Name (ARN) of the IAM role that should contain the required permissions for the scan.</p>
+   * Amazon Resource Name (ARN) of the IAM role that should contain the required permissions for the scan.
+   *
    * @public
    */
   Role?: string | undefined;
 
   /**
-   * <p>Information about the entity that triggered the malware scan.</p>
+   * Information about the entity that triggered the malware scan.
+   *
    * @public
    */
   TriggerDetails?: TriggerDetails | undefined;
 
   /**
-   * <p>Information about the incremental scan configuration, if applicable.</p>
+   * Information about the incremental scan configuration, if applicable.
+   *
    * @public
    */
   IncrementalScanDetails?: IncrementalScanDetails | undefined;
 
   /**
-   * <p>Information about the recovery point configuration used for the scan, if applicable.</p>
+   * Information about the recovery point configuration used for the scan, if applicable.
+   *
    * @public
    */
   RecoveryPoint?: ScanConfigurationRecoveryPoint | undefined;
 }
 
 /**
- * <p>Contains additional information about a resource that was scanned.</p>
+ * Contains additional information about a resource that was scanned.
+ *
  * @public
  */
 export interface ScannedResourceDetails {
   /**
-   * <p>Contains information about the EBS volume that was scanned.</p>
+   * Contains information about the EBS volume that was scanned.
+   *
    * @public
    */
   EbsVolume?: VolumeDetail | undefined;
 
   /**
-   * <p>Contains information about the EBS snapshot that was scanned.</p>
+   * Contains information about the EBS snapshot that was scanned.
+   *
    * @public
    */
   EbsSnapshot?: EbsSnapshot | undefined;
 }
 
 /**
- * <p>Contains information about a resource that was scanned as part of the malware scan operation.</p>
+ * Contains information about a resource that was scanned as part of the malware scan operation.
+ *
  * @public
  */
 export interface ScannedResource {
   /**
-   * <p>Amazon Resource Name (ARN) of the scanned resource.</p>
+   * Amazon Resource Name (ARN) of the scanned resource.
+   *
    * @public
    */
   ScannedResourceArn?: string | undefined;
 
   /**
-   * <p>The resource type of the scanned resource.</p>
+   * The resource type of the scanned resource.
+   *
    * @public
    */
   ScannedResourceType?: MalwareProtectionResourceType | undefined;
 
   /**
-   * <p>The status of the scanned resource.</p>
+   * The status of the scanned resource.
+   *
    * @public
    */
   ScannedResourceStatus?: MalwareProtectionScanStatus | undefined;
 
   /**
-   * <p>The reason for the scan status of this particular resource, if applicable.</p>
+   * The reason for the scan status of this particular resource, if applicable.
+   *
    * @public
    */
   ScanStatusReason?: ScanStatusReason | undefined;
 
   /**
-   * <p>Information about the scanned resource.</p>
+   * Information about the scanned resource.
+   *
    * @public
    */
   ResourceDetails?: ScannedResourceDetails | undefined;
 }
 
 /**
- * <p>Contains information about a specific threat that was detected during the malware scan.</p>
+ * Contains information about a specific threat that was detected during the malware scan.
+ *
  * @public
  */
 export interface ScanResultThreat {
   /**
-   * <p>The name of the detected threat.</p>
+   * The name of the detected threat.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The source that detected this threat.</p>
+   * The source that detected this threat.
+   *
    * @public
    */
   Source?: DetectionSource | undefined;
 
   /**
-   * <p>The number of instances of this threat that were detected.</p>
+   * The number of instances of this threat that were detected.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>The hash value associated with the detected threat.</p>
+   * The hash value associated with the detected threat.
+   *
    * @public
    */
   Hash?: string | undefined;
 
   /**
-   * <p>Additional information about where this threat was detected.</p>
+   * Additional information about where this threat was detected.
+   *
    * @public
    */
   ItemDetails?: ItemDetails[] | undefined;
 }
 
 /**
- * <p>Contains information about the results of the malware scan.</p>
+ * Contains information about the results of the malware scan.
+ *
  * @public
  */
 export interface GetMalwareScanResultDetails {
   /**
-   * <p>Status indicating whether threats were found for a completed scan.</p>
+   * Status indicating whether threats were found for a completed scan.
+   *
    * @public
    */
   ScanResultStatus?: ScanResultStatus | undefined;
 
   /**
-   * <p>The total number of files that were skipped during the scan.</p>
+   * The total number of files that were skipped during the scan.
+   *
    * @public
    */
   SkippedFileCount?: number | undefined;
 
   /**
-   * <p>The total number of files that failed to be scanned.</p>
+   * The total number of files that failed to be scanned.
+   *
    * @public
    */
   FailedFileCount?: number | undefined;
 
   /**
-   * <p>The total number of files in which threats were detected.</p>
+   * The total number of files in which threats were detected.
+   *
    * @public
    */
   ThreatFoundFileCount?: number | undefined;
 
   /**
-   * <p>The total number of files that were processed during the scan.</p>
+   * The total number of files that were processed during the scan.
+   *
    * @public
    */
   TotalFileCount?: number | undefined;
 
   /**
-   * <p>The total number of bytes that were scanned.</p>
+   * The total number of bytes that were scanned.
+   *
    * @public
    */
   TotalBytes?: number | undefined;
 
   /**
-   * <p>The total number of unique threats that were detected during the scan.</p>
+   * The total number of unique threats that were detected during the scan.
+   *
    * @public
    */
   UniqueThreatCount?: number | undefined;
 
   /**
-   * <p>The threats that were detected during the malware scan.</p>
+   * The threats that were detected during the malware scan.
+   *
    * @public
    */
   Threats?: ScanResultThreat[] | undefined;
@@ -3275,103 +3869,129 @@ export interface GetMalwareScanResultDetails {
  */
 export interface GetMalwareScanResponse {
   /**
-   * <p>A unique identifier associated with the malware scan. Each malware scan has a corresponding scan ID. Using this scan ID, you can monitor the status of your malware scan.</p>
+   * A unique identifier associated with the malware scan. Each malware scan has a corresponding scan ID. Using this scan ID, you can
+   * monitor the status of your malware scan.
+   *
    * @public
    */
   ScanId?: string | undefined;
 
   /**
-   * <p>The unique ID of the detector that is associated with the request, if it belongs to an account which is a GuardDuty customer.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that is associated with the request, if it belongs to an account which is a GuardDuty customer.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId?: string | undefined;
 
   /**
-   * <p>The unique detector ID of the administrator account that the request is associated with. If the account is an administrator, the <code>AdminDetectorId</code> will be the same as the one used for <code>DetectorId. If the customer is not a GuardDuty customer, this field will not be present.</code>.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique detector ID of the administrator account that the request is associated with. If the account is an administrator, the
+   * `AdminDetectorId` will be the same as the one used for
+   * `DetectorId. If the customer is not a GuardDuty customer, this field will not be present.`.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   AdminDetectorId?: string | undefined;
 
   /**
-   * <p>Amazon Resource Name (ARN) of the resource on which a malware scan was invoked.</p>
+   * Amazon Resource Name (ARN) of the resource on which a malware scan was invoked.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The type of resource that was scanned for malware.</p>
+   * The type of resource that was scanned for malware.
+   *
    * @public
    */
   ResourceType?: MalwareProtectionResourceType | undefined;
 
   /**
-   * <p>The total number of resources that were successfully scanned. This is dependent on the resource type.</p>
+   * The total number of resources that were successfully scanned. This is dependent on the resource type.
+   *
    * @public
    */
   ScannedResourcesCount?: number | undefined;
 
   /**
-   * <p>The total number of resources that were skipped during the scan.</p>
+   * The total number of resources that were skipped during the scan.
+   *
    * @public
    */
   SkippedResourcesCount?: number | undefined;
 
   /**
-   * <p>The total number of resources that failed to be scanned.</p>
+   * The total number of resources that failed to be scanned.
+   *
    * @public
    */
   FailedResourcesCount?: number | undefined;
 
   /**
-   * <p>A list of resources along with their metadata that were scanned as part of the malware scan operation.</p>
+   * A list of resources along with their metadata that were scanned as part of the malware scan operation.
+   *
    * @public
    */
   ScannedResources?: ScannedResource[] | undefined;
 
   /**
-   * <p>Information about the scan configuration used for the malware scan.</p>
+   * Information about the scan configuration used for the malware scan.
+   *
    * @public
    */
   ScanConfiguration?: ScanConfiguration | undefined;
 
   /**
-   * <p>The category of the malware scan, indicating the type of scan performed.</p>
+   * The category of the malware scan, indicating the type of scan performed.
+   *
    * @public
    */
   ScanCategory?: ScanCategory | undefined;
 
   /**
-   * <p>A value representing the current status of the malware scan.</p>
+   * A value representing the current status of the malware scan.
+   *
    * @public
    */
   ScanStatus?: MalwareProtectionScanStatus | undefined;
 
   /**
-   * <p>Represents the reason for the current scan status, if applicable.</p>
+   * Represents the reason for the current scan status, if applicable.
+   *
    * @public
    */
   ScanStatusReason?: ScanStatusReason | undefined;
 
   /**
-   * <p>A value representing the initiator of the scan.</p>
+   * A value representing the initiator of the scan.
+   *
    * @public
    */
   ScanType?: MalwareProtectionScanType | undefined;
 
   /**
-   * <p>The timestamp representing when the malware scan was started.</p>
+   * The timestamp representing when the malware scan was started.
+   *
    * @public
    */
   ScanStartedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp representing when the malware scan was completed.</p>
+   * The timestamp representing when the malware scan was completed.
+   *
    * @public
    */
   ScanCompletedAt?: Date | undefined;
 
   /**
-   * <p>Detailed information about the results of the malware scan, if the scan completed.</p>
+   * Detailed information about the results of the malware scan, if the scan completed.
+   *
    * @public
    */
   ScanResultDetails?: GetMalwareScanResultDetails | undefined;
@@ -3382,55 +4002,66 @@ export interface GetMalwareScanResponse {
  */
 export interface GetMalwareScanSettingsRequest {
   /**
-   * <p>The unique ID of the detector that is associated with this scan.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that is associated with this scan.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 }
 
 /**
- * <p>Represents the <code>key:value</code> pair to be matched against given resource property.</p>
+ * Represents the `key:value` pair to be matched against given resource property.
+ *
  * @public
  */
 export interface ScanConditionPair {
   /**
-   * <p>Represents the <b>key</b> in the map condition.</p>
+   * Represents the **key** in the map condition.
+   *
    * @public
    */
   Key: string | undefined;
 
   /**
-   * <p>Represents optional <b>value</b> in the map condition. If not specified, only the <b>key</b> will be matched.</p>
+   * Represents optional **value** in the map condition. If not specified, only the **key** will be matched.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>Contains information about the condition.</p>
+ * Contains information about the condition.
+ *
  * @public
  */
 export interface ScanCondition {
   /**
-   * <p>Represents an <i>mapEqual</i> <b/> condition to be applied to a single field when triggering for malware scan.</p>
+   * Represents an *mapEqual* **condition to be applied to a single field when triggering for malware scan.**
    * @public
    */
   MapEquals: ScanConditionPair[] | undefined;
 }
 
 /**
- * <p>Contains information about criteria used to filter resources before triggering malware scan.</p>
+ * Contains information about criteria used to filter resources before triggering malware scan.
+ *
  * @public
  */
 export interface ScanResourceCriteria {
   /**
-   * <p>Represents condition that when matched will allow a malware scan for a certain resource.</p>
+   * Represents condition that when matched will allow a malware scan for a certain resource.
+   *
    * @public
    */
   Include?: Partial<Record<ScanCriterionKey, ScanCondition>> | undefined;
 
   /**
-   * <p>Represents condition that when matched will prevent a malware scan for a certain resource.</p>
+   * Represents condition that when matched will prevent a malware scan for a certain resource.
+   *
    * @public
    */
   Exclude?: Partial<Record<ScanCriterionKey, ScanCondition>> | undefined;
@@ -3441,13 +4072,15 @@ export interface ScanResourceCriteria {
  */
 export interface GetMalwareScanSettingsResponse {
   /**
-   * <p>Represents the criteria to be used in the filter for scanning resources.</p>
+   * Represents the criteria to be used in the filter for scanning resources.
+   *
    * @public
    */
   ScanResourceCriteria?: ScanResourceCriteria | undefined;
 
   /**
-   * <p>An enum value representing possible snapshot preservation settings.</p>
+   * An enum value representing possible snapshot preservation settings.
+   *
    * @public
    */
   EbsSnapshotPreservation?: EbsSnapshotPreservation | undefined;
@@ -3459,37 +4092,46 @@ export interface GetMalwareScanSettingsResponse {
  */
 export interface GetMasterAccountRequest {
   /**
-   * <p>The unique ID of the detector of the GuardDuty member account.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector of the GuardDuty member account.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 }
 
 /**
- * <p>Contains information about the administrator account and invitation.</p>
+ * Contains information about the administrator account and invitation.
+ *
  * @public
  */
 export interface Master {
   /**
-   * <p>The ID of the account used as the administrator account.</p>
+   * The ID of the account used as the administrator account.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The value used to validate the administrator account to the member account.</p>
+   * The value used to validate the administrator account to the member account.
+   *
    * @public
    */
   InvitationId?: string | undefined;
 
   /**
-   * <p>The status of the relationship between the administrator and member accounts.</p>
+   * The status of the relationship between the administrator and member accounts.
+   *
    * @public
    */
   RelationshipStatus?: string | undefined;
 
   /**
-   * <p>The timestamp when the invitation was sent.</p>
+   * The timestamp when the invitation was sent.
+   *
    * @public
    */
   InvitedAt?: string | undefined;
@@ -3501,7 +4143,8 @@ export interface Master {
  */
 export interface GetMasterAccountResponse {
   /**
-   * <p>The administrator account details.</p>
+   * The administrator account details.
+   *
    * @public
    */
   Master: Master | undefined;
@@ -3512,97 +4155,116 @@ export interface GetMasterAccountResponse {
  */
 export interface GetMemberDetectorsRequest {
   /**
-   * <p>The detector ID for the administrator account.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The detector ID for the administrator account.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>A list of member account IDs.</p>
+   * A list of member account IDs.
+   *
    * @public
    */
   AccountIds: string[] | undefined;
 }
 
 /**
- * <p>Information about the additional configuration for the member account.</p>
+ * Information about the additional configuration for the member account.
+ *
  * @public
  */
 export interface MemberAdditionalConfigurationResult {
   /**
-   * <p>Indicates the name of the additional configuration that is set for the member account.</p>
+   * Indicates the name of the additional configuration that is set for the member account.
+   *
    * @public
    */
   Name?: OrgFeatureAdditionalConfiguration | undefined;
 
   /**
-   * <p>Indicates the status of the additional configuration that is set for the member account.</p>
+   * Indicates the status of the additional configuration that is set for the member account.
+   *
    * @public
    */
   Status?: FeatureStatus | undefined;
 
   /**
-   * <p>The timestamp at which the additional configuration was set for the member account. This is in UTC format.</p>
+   * The timestamp at which the additional configuration was set for the member account. This is in UTC format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>Indicates what manages the additional configuration. A value of <code>GUARDDUTY_POLICY</code> means a GuardDuty policy manages the additional configuration.</p>
+   * Indicates what manages the additional configuration. A value of `GUARDDUTY_POLICY` means a GuardDuty policy manages the additional
+   * configuration.
+   *
    * @public
    */
   ManagedBy?: ManagedBy | undefined;
 }
 
 /**
- * <p>Contains information about the features for the member account.</p>
+ * Contains information about the features for the member account.
+ *
  * @public
  */
 export interface MemberFeaturesConfigurationResult {
   /**
-   * <p>Indicates the name of the feature that is enabled for the detector.</p>
+   * Indicates the name of the feature that is enabled for the detector.
+   *
    * @public
    */
   Name?: OrgFeature | undefined;
 
   /**
-   * <p>Indicates the status of the feature that is enabled for the detector.</p>
+   * Indicates the status of the feature that is enabled for the detector.
+   *
    * @public
    */
   Status?: FeatureStatus | undefined;
 
   /**
-   * <p>The timestamp at which the feature object was updated.</p>
+   * The timestamp at which the feature object was updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>Indicates the additional configuration of the feature that is configured for the member account.</p>
+   * Indicates the additional configuration of the feature that is configured for the member account.
+   *
    * @public
    */
   AdditionalConfiguration?: MemberAdditionalConfigurationResult[] | undefined;
 
   /**
-   * <p>Indicates what manages the feature. A value of <code>GUARDDUTY_POLICY</code> means a GuardDuty policy manages the feature.</p>
+   * Indicates what manages the feature. A value of `GUARDDUTY_POLICY` means a GuardDuty policy manages the feature.
+   *
    * @public
    */
   ManagedBy?: ManagedBy | undefined;
 }
 
 /**
- * <p>Contains information on which data sources are enabled for a member account.</p>
+ * Contains information on which data sources are enabled for a member account.
+ *
  * @public
  */
 export interface MemberDataSourceConfiguration {
   /**
-   * <p>The account ID for the member account.</p>
+   * The account ID for the member account.
+   *
    * @public
    */
   AccountId: string | undefined;
 
   /**
-   * <p>Contains information on the status of data sources for the account.</p>
+   * Contains information on the status of data sources for the account.
    *
    * @deprecated This parameter is deprecated, use Features instead.
    * @public
@@ -3610,7 +4272,8 @@ export interface MemberDataSourceConfiguration {
   DataSources: DataSourceConfigurationsResult | undefined;
 
   /**
-   * <p>Contains information about the status of the features for the member account.</p>
+   * Contains information about the status of the features for the member account.
+   *
    * @public
    */
   Features?: MemberFeaturesConfigurationResult[] | undefined;
@@ -3621,13 +4284,15 @@ export interface MemberDataSourceConfiguration {
  */
 export interface GetMemberDetectorsResponse {
   /**
-   * <p>An object that describes which data sources are enabled for a member account.</p>
+   * An object that describes which data sources are enabled for a member account.
+   *
    * @public
    */
   MemberDataSourceConfigurations: MemberDataSourceConfiguration[] | undefined;
 
   /**
-   * <p>A list of member account IDs that were unable to be processed along with an explanation for why they were not processed.</p>
+   * A list of member account IDs that were unable to be processed along with an explanation for why they were not processed.
+   *
    * @public
    */
   UnprocessedAccounts: UnprocessedAccount[] | undefined;
@@ -3638,67 +4303,81 @@ export interface GetMemberDetectorsResponse {
  */
 export interface GetMembersRequest {
   /**
-   * <p>The unique ID of the detector of the GuardDuty account whose members you want to retrieve.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector of the GuardDuty account whose members you want to retrieve.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>A list of account IDs of the GuardDuty member accounts that you want to describe.</p>
+   * A list of account IDs of the GuardDuty member accounts that you want to describe.
+   *
    * @public
    */
   AccountIds: string[] | undefined;
 }
 
 /**
- * <p>Contains information about the member account. </p>
+ * Contains information about the member account.
+ *
  * @public
  */
 export interface Member {
   /**
-   * <p>The ID of the member account.</p>
+   * The ID of the member account.
+   *
    * @public
    */
   AccountId: string | undefined;
 
   /**
-   * <p>The detector ID of the member account.</p>
+   * The detector ID of the member account.
+   *
    * @public
    */
   DetectorId?: string | undefined;
 
   /**
-   * <p>The administrator account ID.</p>
+   * The administrator account ID.
+   *
    * @public
    */
   MasterId: string | undefined;
 
   /**
-   * <p>The email address of the member account.</p>
+   * The email address of the member account.
+   *
    * @public
    */
   Email: string | undefined;
 
   /**
-   * <p>The status of the relationship between the member and the administrator.</p>
+   * The status of the relationship between the member and the administrator.
+   *
    * @public
    */
   RelationshipStatus: string | undefined;
 
   /**
-   * <p>The timestamp when the invitation was sent.</p>
+   * The timestamp when the invitation was sent.
+   *
    * @public
    */
   InvitedAt?: string | undefined;
 
   /**
-   * <p>The last-updated timestamp of the member.</p>
+   * The last-updated timestamp of the member.
+   *
    * @public
    */
   UpdatedAt: string | undefined;
 
   /**
-   * <p>The administrator account ID.</p>
+   * The administrator account ID.
+   *
    * @public
    */
   AdministratorId?: string | undefined;
@@ -3709,109 +4388,130 @@ export interface Member {
  */
 export interface GetMembersResponse {
   /**
-   * <p>A list of members.</p>
+   * A list of members.
+   *
    * @public
    */
   Members: Member[] | undefined;
 
   /**
-   * <p>A list of objects that contain the unprocessed account and a result string that explains why it was unprocessed.</p>
+   * A list of objects that contain the unprocessed account and a result string that explains why it was unprocessed.
+   *
    * @public
    */
   UnprocessedAccounts: UnprocessedAccount[] | undefined;
 }
 
 /**
- * <p>Information about the coverage statistic for the additional configuration of the feature.</p>
+ * Information about the coverage statistic for the additional configuration of the feature.
+ *
  * @public
  */
 export interface OrganizationFeatureStatisticsAdditionalConfiguration {
   /**
-   * <p>Name of the additional configuration within a feature.</p>
+   * Name of the additional configuration within a feature.
+   *
    * @public
    */
   Name?: OrgFeatureAdditionalConfiguration | undefined;
 
   /**
-   * <p>Total number of accounts that have enabled the additional configuration.</p>
+   * Total number of accounts that have enabled the additional configuration.
+   *
    * @public
    */
   EnabledAccountsCount?: number | undefined;
 }
 
 /**
- * <p>Information about the number of accounts that have enabled a specific feature.</p>
+ * Information about the number of accounts that have enabled a specific feature.
+ *
  * @public
  */
 export interface OrganizationFeatureStatistics {
   /**
-   * <p>Name of the feature.</p>
+   * Name of the feature.
+   *
    * @public
    */
   Name?: OrgFeature | undefined;
 
   /**
-   * <p>Total number of accounts that have enabled a specific feature.</p>
+   * Total number of accounts that have enabled a specific feature.
+   *
    * @public
    */
   EnabledAccountsCount?: number | undefined;
 
   /**
-   * <p>Name of the additional configuration.</p>
+   * Name of the additional configuration.
+   *
    * @public
    */
   AdditionalConfiguration?: OrganizationFeatureStatisticsAdditionalConfiguration[] | undefined;
 }
 
 /**
- * <p>Information about the coverage statistics of the features for the entire Amazon Web Services organization.</p> <p>When you create a new Amazon Web Services organization, it might take up to 24 hours to generate the statistics summary for this organization.</p>
+ * Information about the coverage statistics of the features for the entire Amazon Web Services organization.
+ *
+ * When you create a new Amazon Web Services organization, it might take up to 24 hours to generate the statistics summary for this
+ * organization.
+ *
  * @public
  */
 export interface OrganizationStatistics {
   /**
-   * <p>Total number of accounts in your Amazon Web Services organization.</p>
+   * Total number of accounts in your Amazon Web Services organization.
+   *
    * @public
    */
   TotalAccountsCount?: number | undefined;
 
   /**
-   * <p>Total number of accounts in your Amazon Web Services organization that are associated with GuardDuty.</p>
+   * Total number of accounts in your Amazon Web Services organization that are associated with GuardDuty.
+   *
    * @public
    */
   MemberAccountsCount?: number | undefined;
 
   /**
-   * <p>Total number of active accounts in your Amazon Web Services organization that are associated with GuardDuty.</p>
+   * Total number of active accounts in your Amazon Web Services organization that are associated with GuardDuty.
+   *
    * @public
    */
   ActiveAccountsCount?: number | undefined;
 
   /**
-   * <p>Total number of accounts that have enabled GuardDuty.</p>
+   * Total number of accounts that have enabled GuardDuty.
+   *
    * @public
    */
   EnabledAccountsCount?: number | undefined;
 
   /**
-   * <p>Retrieves the coverage statistics for each feature.</p>
+   * Retrieves the coverage statistics for each feature.
+   *
    * @public
    */
   CountByFeature?: OrganizationFeatureStatistics[] | undefined;
 }
 
 /**
- * <p>Information about GuardDuty coverage statistics for members in your Amazon Web Services organization.</p>
+ * Information about GuardDuty coverage statistics for members in your Amazon Web Services organization.
+ *
  * @public
  */
 export interface OrganizationDetails {
   /**
-   * <p>The timestamp at which the organization statistics was last updated. This is in UTC format.</p>
+   * The timestamp at which the organization statistics was last updated. This is in UTC format.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>Information about the GuardDuty coverage statistics for members in your Amazon Web Services organization.</p>
+   * Information about the GuardDuty coverage statistics for members in your Amazon Web Services organization.
+   *
    * @public
    */
   OrganizationStatistics?: OrganizationStatistics | undefined;
@@ -3822,7 +4522,8 @@ export interface OrganizationDetails {
  */
 export interface GetOrganizationStatisticsResponse {
   /**
-   * <p>Information about the statistics report for your organization.</p>
+   * Information about the statistics report for your organization.
+   *
    * @public
    */
   OrganizationDetails?: OrganizationDetails | undefined;
@@ -3833,13 +4534,18 @@ export interface GetOrganizationStatisticsResponse {
  */
 export interface GetRemainingFreeTrialDaysRequest {
   /**
-   * <p>The unique ID of the detector of the GuardDuty member account.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector of the GuardDuty member account.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>A list of account identifiers of the GuardDuty member account.</p>
+   * A list of account identifiers of the GuardDuty member account.
+   *
    * @public
    */
   AccountIds: string[] | undefined;
@@ -3850,13 +4556,15 @@ export interface GetRemainingFreeTrialDaysRequest {
  */
 export interface GetRemainingFreeTrialDaysResponse {
   /**
-   * <p>The member accounts which were included in a request and were processed successfully.</p>
+   * The member accounts which were included in a request and were processed successfully.
+   *
    * @public
    */
   Accounts?: AccountFreeTrialInfo[] | undefined;
 
   /**
-   * <p>The member account that was included in a request but for which the request could not be processed.</p>
+   * The member account that was included in a request but for which the request could not be processed.
+   *
    * @public
    */
   UnprocessedAccounts?: UnprocessedAccount[] | undefined;
@@ -3867,13 +4575,18 @@ export interface GetRemainingFreeTrialDaysResponse {
  */
 export interface GetThreatEntitySetRequest {
   /**
-   * <p>The unique ID of the detector associated with the threat entity set resource.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector associated with the threat entity set resource.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The unique ID that helps GuardDuty identify the threat entity set.</p>
+   * The unique ID that helps GuardDuty identify the threat entity set.
+   *
    * @public
    */
   ThreatEntitySetId: string | undefined;
@@ -3884,55 +4597,64 @@ export interface GetThreatEntitySetRequest {
  */
 export interface GetThreatEntitySetResponse {
   /**
-   * <p>The name of the threat entity set associated with the specified <code>threatEntitySetId</code>.</p>
+   * The name of the threat entity set associated with the specified `threatEntitySetId`.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The format of the file that contains the threat entity set.</p>
+   * The format of the file that contains the threat entity set.
+   *
    * @public
    */
   Format: ThreatEntitySetFormat | undefined;
 
   /**
-   * <p>The URI of the file that contains the threat entity set.</p>
+   * The URI of the file that contains the threat entity set.
+   *
    * @public
    */
   Location: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the <b>location</b> parameter.</p>
+   * The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the **location** parameter.
+   *
    * @public
    */
   ExpectedBucketOwner?: string | undefined;
 
   /**
-   * <p>The status of the associated threat entity set.</p>
+   * The status of the associated threat entity set.
+   *
    * @public
    */
   Status: ThreatEntitySetStatus | undefined;
 
   /**
-   * <p>The tags associated with the threat entity set resource.</p>
+   * The tags associated with the threat entity set resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The timestamp when the associated threat entity set was created.</p>
+   * The timestamp when the associated threat entity set was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the associated threat entity set was updated.</p>
+   * The timestamp when the associated threat entity set was updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>The error details when the status is shown as <code>ERROR</code>.</p>
+   * The error details when the status is shown as `ERROR`.
+   *
    * @public
    */
   ErrorDetails?: string | undefined;
@@ -3943,13 +4665,18 @@ export interface GetThreatEntitySetResponse {
  */
 export interface GetThreatIntelSetRequest {
   /**
-   * <p>The unique ID of the detector that is associated with the threatIntelSet.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that is associated with the threatIntelSet.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The unique ID of the threatIntelSet that you want to get.</p>
+   * The unique ID of the threatIntelSet that you want to get.
+   *
    * @public
    */
   ThreatIntelSetId: string | undefined;
@@ -3960,37 +4687,45 @@ export interface GetThreatIntelSetRequest {
  */
 export interface GetThreatIntelSetResponse {
   /**
-   * <p>A user-friendly ThreatIntelSet name displayed in all findings that are generated by activity that involves IP addresses included in this ThreatIntelSet.</p>
+   * A user-friendly ThreatIntelSet name displayed in all findings that are generated by activity that involves IP addresses included in
+   * this ThreatIntelSet.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The format of the threatIntelSet.</p>
+   * The format of the threatIntelSet.
+   *
    * @public
    */
   Format: ThreatIntelSetFormat | undefined;
 
   /**
-   * <p>The URI of the file that contains the ThreatIntelSet. </p>
+   * The URI of the file that contains the ThreatIntelSet.
+   *
    * @public
    */
   Location: string | undefined;
 
   /**
-   * <p>The status of threatIntelSet file uploaded.</p>
+   * The status of threatIntelSet file uploaded.
+   *
    * @public
    */
   Status: ThreatIntelSetStatus | undefined;
 
   /**
-   * <p>The tags of the threat list resource.</p>
+   * The tags of the threat list resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the <b>location</b> parameter. This field appears in the response only if it was provided during ThreatIntelSet creation or update.</p>
+   * The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the **location** parameter. This field appears in the
+   * response only if it was provided during ThreatIntelSet creation or update.
+   *
    * @public
    */
   ExpectedBucketOwner?: string | undefined;
@@ -4001,13 +4736,15 @@ export interface GetThreatIntelSetResponse {
  */
 export interface GetTrustedEntitySetRequest {
   /**
-   * <p>The unique ID of the GuardDuty detector associated with this trusted entity set.</p>
+   * The unique ID of the GuardDuty detector associated with this trusted entity set.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The unique ID that helps GuardDuty identify the trusted entity set.</p>
+   * The unique ID that helps GuardDuty identify the trusted entity set.
+   *
    * @public
    */
   TrustedEntitySetId: string | undefined;
@@ -4018,73 +4755,84 @@ export interface GetTrustedEntitySetRequest {
  */
 export interface GetTrustedEntitySetResponse {
   /**
-   * <p>The name of the threat entity set associated with the specified <code>trustedEntitySetId</code>.</p>
+   * The name of the threat entity set associated with the specified `trustedEntitySetId`.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The format of the file that contains the trusted entity set.</p>
+   * The format of the file that contains the trusted entity set.
+   *
    * @public
    */
   Format: TrustedEntitySetFormat | undefined;
 
   /**
-   * <p>The URI of the file that contains the trusted entity set.</p>
+   * The URI of the file that contains the trusted entity set.
+   *
    * @public
    */
   Location: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the <b>location</b> parameter.</p>
+   * The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the **location** parameter.
+   *
    * @public
    */
   ExpectedBucketOwner?: string | undefined;
 
   /**
-   * <p>The status of the associated trusted entity set.</p>
+   * The status of the associated trusted entity set.
+   *
    * @public
    */
   Status: TrustedEntitySetStatus | undefined;
 
   /**
-   * <p>The tags associated with trusted entity set resource.</p>
+   * The tags associated with trusted entity set resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The timestamp when the associated trusted entity set was created.</p>
+   * The timestamp when the associated trusted entity set was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the associated trusted entity set was updated.</p>
+   * The timestamp when the associated trusted entity set was updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>The error details when the status is shown as <code>ERROR</code>.</p>
+   * The error details when the status is shown as `ERROR`.
+   *
    * @public
    */
   ErrorDetails?: string | undefined;
 }
 
 /**
- * <p>Contains information about the criteria used to query usage statistics.</p>
+ * Contains information about the criteria used to query usage statistics.
+ *
  * @public
  */
 export interface UsageCriteria {
   /**
-   * <p>The account IDs to aggregate usage statistics from.</p>
+   * The account IDs to aggregate usage statistics from.
+   *
    * @public
    */
   AccountIds?: string[] | undefined;
 
   /**
-   * <p>The data sources to aggregate usage statistics from.</p>
+   * The data sources to aggregate usage statistics from.
    *
    * @deprecated This parameter is deprecated, use Features instead.
    * @public
@@ -4092,13 +4840,15 @@ export interface UsageCriteria {
   DataSources?: DataSource[] | undefined;
 
   /**
-   * <p>The resources to aggregate usage statistics from. Only accepts exact resource names.</p>
+   * The resources to aggregate usage statistics from. Only accepts exact resource names.
+   *
    * @public
    */
   Resources?: string[] | undefined;
 
   /**
-   * <p>The features to aggregate usage statistics from.</p>
+   * The features to aggregate usage statistics from.
+   *
    * @public
    */
   Features?: UsageFeature[] | undefined;
@@ -4109,205 +4859,248 @@ export interface UsageCriteria {
  */
 export interface GetUsageStatisticsRequest {
   /**
-   * <p>The ID of the detector that specifies the GuardDuty service whose usage statistics you want to retrieve.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The ID of the detector that specifies the GuardDuty service whose usage statistics you want to retrieve.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The type of usage statistics to retrieve.</p>
+   * The type of usage statistics to retrieve.
+   *
    * @public
    */
   UsageStatisticType: UsageStatisticType | undefined;
 
   /**
-   * <p>Represents the criteria used for querying usage.</p>
+   * Represents the criteria used for querying usage.
+   *
    * @public
    */
   UsageCriteria: UsageCriteria | undefined;
 
   /**
-   * <p>The currency unit you would like to view your usage statistics in. Current valid values are USD.</p>
+   * The currency unit you would like to view your usage statistics in. Current valid values are USD.
+   *
    * @public
    */
   Unit?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in the response.</p>
+   * The maximum number of results to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after the first page.</p>
+   * A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request
+   * to a list action. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after
+   * the first page.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Contains the total usage with the corresponding currency unit for that value.</p>
+ * Contains the total usage with the corresponding currency unit for that value.
+ *
  * @public
  */
 export interface Total {
   /**
-   * <p>The total usage.</p>
+   * The total usage.
+   *
    * @public
    */
   Amount?: string | undefined;
 
   /**
-   * <p>The currency unit that the amount is given in.</p>
+   * The currency unit that the amount is given in.
+   *
    * @public
    */
   Unit?: string | undefined;
 }
 
 /**
- * <p>Contains information on the total of usage based on account IDs.</p>
+ * Contains information on the total of usage based on account IDs.
+ *
  * @public
  */
 export interface UsageAccountResult {
   /**
-   * <p>The Account ID that generated usage.</p>
+   * The Account ID that generated usage.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>Represents the total of usage for the Account ID.</p>
+   * Represents the total of usage for the Account ID.
+   *
    * @public
    */
   Total?: Total | undefined;
 }
 
 /**
- * <p>Contains information on the result of usage based on data source type.</p>
+ * Contains information on the result of usage based on data source type.
+ *
  * @public
  */
 export interface UsageDataSourceResult {
   /**
-   * <p>The data source type that generated usage.</p>
+   * The data source type that generated usage.
+   *
    * @public
    */
   DataSource?: DataSource | undefined;
 
   /**
-   * <p>Represents the total of usage for the specified data source.</p>
+   * Represents the total of usage for the specified data source.
+   *
    * @public
    */
   Total?: Total | undefined;
 }
 
 /**
- * <p>Contains information about the result of the total usage based on the feature.</p>
+ * Contains information about the result of the total usage based on the feature.
+ *
  * @public
  */
 export interface UsageFeatureResult {
   /**
-   * <p>The feature that generated the usage cost.</p>
+   * The feature that generated the usage cost.
+   *
    * @public
    */
   Feature?: UsageFeature | undefined;
 
   /**
-   * <p>Contains the total usage with the corresponding currency unit for that value.</p>
+   * Contains the total usage with the corresponding currency unit for that value.
+   *
    * @public
    */
   Total?: Total | undefined;
 }
 
 /**
- * <p>Contains information on the sum of usage based on an Amazon Web Services resource.</p>
+ * Contains information on the sum of usage based on an Amazon Web Services resource.
+ *
  * @public
  */
 export interface UsageResourceResult {
   /**
-   * <p>The Amazon Web Services resource that generated usage.</p>
+   * The Amazon Web Services resource that generated usage.
+   *
    * @public
    */
   Resource?: string | undefined;
 
   /**
-   * <p>Represents the sum total of usage for the specified resource type.</p>
+   * Represents the sum total of usage for the specified resource type.
+   *
    * @public
    */
   Total?: Total | undefined;
 }
 
 /**
- * <p>Contains information on the total of usage based on the topmost 50 account IDs.</p>
+ * Contains information on the total of usage based on the topmost 50 account IDs.
+ *
  * @public
  */
 export interface UsageTopAccountResult {
   /**
-   * <p>The unique account ID.</p>
+   * The unique account ID.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>Contains the total usage with the corresponding currency unit for that value.</p>
+   * Contains the total usage with the corresponding currency unit for that value.
+   *
    * @public
    */
   Total?: Total | undefined;
 }
 
 /**
- * <p>Information about the usage statistics, calculated by top accounts by feature.</p>
+ * Information about the usage statistics, calculated by top accounts by feature.
+ *
  * @public
  */
 export interface UsageTopAccountsResult {
   /**
-   * <p>Features by which you can generate the usage statistics.</p> <p> <code>RDS_LOGIN_EVENTS</code> is currently not supported with <code>topAccountsByFeature</code>.</p>
+   * Features by which you can generate the usage statistics.
+   *
+   * `RDS_LOGIN_EVENTS` is currently not supported with `topAccountsByFeature`.
+   *
    * @public
    */
   Feature?: UsageFeature | undefined;
 
   /**
-   * <p>The accounts that contributed to the total usage cost.</p>
+   * The accounts that contributed to the total usage cost.
+   *
    * @public
    */
   Accounts?: UsageTopAccountResult[] | undefined;
 }
 
 /**
- * <p>Contains the result of GuardDuty usage. If a UsageStatisticType is provided the result for other types will be null. </p>
+ * Contains the result of GuardDuty usage. If a UsageStatisticType is provided the result for other types will be null.
+ *
  * @public
  */
 export interface UsageStatistics {
   /**
-   * <p>The usage statistic sum organized by account ID.</p>
+   * The usage statistic sum organized by account ID.
+   *
    * @public
    */
   SumByAccount?: UsageAccountResult[] | undefined;
 
   /**
-   * <p>Lists the top 50 accounts by feature that have generated the most GuardDuty usage, in the order from most to least expensive.</p> <p>Currently, this doesn't support <code>RDS_LOGIN_EVENTS</code>.</p>
+   * Lists the top 50 accounts by feature that have generated the most GuardDuty usage, in the order from most to least expensive.
+   *
+   * Currently, this doesn't support `RDS_LOGIN_EVENTS`.
+   *
    * @public
    */
   TopAccountsByFeature?: UsageTopAccountsResult[] | undefined;
 
   /**
-   * <p>The usage statistic sum organized by on data source.</p>
+   * The usage statistic sum organized by on data source.
+   *
    * @public
    */
   SumByDataSource?: UsageDataSourceResult[] | undefined;
 
   /**
-   * <p>The usage statistic sum organized by resource.</p>
+   * The usage statistic sum organized by resource.
+   *
    * @public
    */
   SumByResource?: UsageResourceResult[] | undefined;
 
   /**
-   * <p>Lists the top 50 resources that have generated the most GuardDuty usage, in order from most to least expensive.</p>
+   * Lists the top 50 resources that have generated the most GuardDuty usage, in order from most to least expensive.
+   *
    * @public
    */
   TopResources?: UsageResourceResult[] | undefined;
 
   /**
-   * <p>The usage statistic sum organized by feature.</p>
+   * The usage statistic sum organized by feature.
+   *
    * @public
    */
   SumByFeature?: UsageFeatureResult[] | undefined;
@@ -4318,13 +5111,15 @@ export interface UsageStatistics {
  */
 export interface GetUsageStatisticsResponse {
   /**
-   * <p>The usage statistics object. If a UsageStatisticType was provided, the objects representing other types will be null.</p>
+   * The usage statistics object. If a UsageStatisticType was provided, the objects representing other types will be null.
+   *
    * @public
    */
   UsageStatistics?: UsageStatistics | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4335,25 +5130,33 @@ export interface GetUsageStatisticsResponse {
  */
 export interface InviteMembersRequest {
   /**
-   * <p>The unique ID of the detector of the GuardDuty account with which you want to invite members.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector of the GuardDuty account with which you want to invite members.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>A list of account IDs of the accounts that you want to invite to GuardDuty as members.</p>
+   * A list of account IDs of the accounts that you want to invite to GuardDuty as members.
+   *
    * @public
    */
   AccountIds: string[] | undefined;
 
   /**
-   * <p>A Boolean value that specifies whether you want to disable email notification to the accounts that you are inviting to GuardDuty as members.</p>
+   * A Boolean value that specifies whether you want to disable email notification to the accounts that you are inviting to GuardDuty as
+   * members.
+   *
    * @public
    */
   DisableEmailNotification?: boolean | undefined;
 
   /**
-   * <p>The invitation message that you want to send to the accounts that you're inviting to GuardDuty as members.</p>
+   * The invitation message that you want to send to the accounts that you're inviting to GuardDuty as members.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -4364,7 +5167,8 @@ export interface InviteMembersRequest {
  */
 export interface InviteMembersResponse {
   /**
-   * <p>A list of objects that contain the unprocessed account and a result string that explains why it was unprocessed.</p>
+   * A list of objects that contain the unprocessed account and a result string that explains why it was unprocessed.
+   *
    * @public
    */
   UnprocessedAccounts: UnprocessedAccount[] | undefined;
@@ -4375,31 +5179,41 @@ export interface InviteMembersResponse {
  */
 export interface ListCoverageRequest {
   /**
-   * <p>The unique ID of the detector whose coverage details you want to retrieve.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector whose coverage details you want to retrieve.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after the first page.</p>
+   * A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request
+   * to a list action. For subsequent calls, use the NextToken value returned from the previous request to continue listing results after
+   * the first page.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in the response.</p>
+   * The maximum number of results to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Represents the criteria used to filter the coverage details.</p>
+   * Represents the criteria used to filter the coverage details.
+   *
    * @public
    */
   FilterCriteria?: CoverageFilterCriteria | undefined;
 
   /**
-   * <p>Represents the criteria used to sort the coverage details.</p>
+   * Represents the criteria used to sort the coverage details.
+   *
    * @public
    */
   SortCriteria?: CoverageSortCriteria | undefined;
@@ -4410,13 +5224,15 @@ export interface ListCoverageRequest {
  */
 export interface ListCoverageResponse {
   /**
-   * <p>A list of resources and their attributes providing cluster details.</p>
+   * A list of resources and their attributes providing cluster details.
+   *
    * @public
    */
   Resources: CoverageResource[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4427,25 +5243,29 @@ export interface ListCoverageResponse {
  */
 export interface ListCustomDetectionRuleAssociationsRequest {
   /**
-   * <p>The maximum number of results to return in a single page. Minimum value of 1, maximum value of 100.</p>
+   * The maximum number of results to return in a single page. Minimum value of 1, maximum value of 100.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A pagination token from a previous response. Use this token to retrieve the next page of results.</p>
+   * A pagination token from a previous response. Use this token to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The unique identifier for the custom detection rule to filter associations by.</p>
+   * The unique identifier for the custom detection rule to filter associations by.
+   *
    * @public
    */
   RuleId?: string | undefined;
 
   /**
-   * <p>The rule execution mode to filter associations by.</p>
+   * The rule execution mode to filter associations by.
+   *
    * @public
    */
   Mode?: AssociationMode | undefined;
@@ -4456,13 +5276,15 @@ export interface ListCustomDetectionRuleAssociationsRequest {
  */
 export interface ListCustomDetectionRuleAssociationsResponse {
   /**
-   * <p>A list of custom detection rule association summaries.</p>
+   * A list of custom detection rule association summaries.
+   *
    * @public
    */
   RuleAssociations: AssociationSummary[] | undefined;
 
   /**
-   * <p>A pagination token to retrieve the next page of results. If this field is empty, there are no additional results.</p>
+   * A pagination token to retrieve the next page of results. If this field is empty, there are no additional results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4473,19 +5295,22 @@ export interface ListCustomDetectionRuleAssociationsResponse {
  */
 export interface ListCustomDetectionRuleOrgConfigurationsRequest {
   /**
-   * <p>The maximum number of results to return in a single page. Minimum value of 1, maximum value of 100.</p>
+   * The maximum number of results to return in a single page. Minimum value of 1, maximum value of 100.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A pagination token from a previous response. Use this token to retrieve the next page of results.</p>
+   * A pagination token from a previous response. Use this token to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The configuration status to filter by.</p>
+   * The configuration status to filter by.
+   *
    * @public
    */
   Status?: DetectionRuleConfigurationStatus | undefined;
@@ -4496,13 +5321,15 @@ export interface ListCustomDetectionRuleOrgConfigurationsRequest {
  */
 export interface ListCustomDetectionRuleOrgConfigurationsResponse {
   /**
-   * <p>A list of organization configurations for custom detection rules.</p>
+   * A list of organization configurations for custom detection rules.
+   *
    * @public
    */
   Configurations: DetectionRuleOrgConfigurationSummary[] | undefined;
 
   /**
-   * <p>A pagination token to retrieve the next page of results. If this field is empty, there are no additional results.</p>
+   * A pagination token to retrieve the next page of results. If this field is empty, there are no additional results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4513,103 +5340,120 @@ export interface ListCustomDetectionRuleOrgConfigurationsResponse {
  */
 export interface ListCustomDetectionRulesRequest {
   /**
-   * <p>The maximum number of results to return in a single page. Minimum value of 1, maximum value of 100.</p>
+   * The maximum number of results to return in a single page. Minimum value of 1, maximum value of 100.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A pagination token from a previous response. Use this token to retrieve the next page of results.</p>
+   * A pagination token from a previous response. Use this token to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>A list of filter criteria to apply when listing custom detection rules.</p>
+   * A list of filter criteria to apply when listing custom detection rules.
+   *
    * @public
    */
   Filters?: DetectionRuleFilter[] | undefined;
 }
 
 /**
- * <p>Contains summary information about a custom detection rule.</p>
+ * Contains summary information about a custom detection rule.
+ *
  * @public
  */
 export interface RuleSummary {
   /**
-   * <p>The unique identifier for the rule.</p>
+   * The unique identifier for the rule.
+   *
    * @public
    */
   RuleId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the rule.</p>
+   * The Amazon Resource Name (ARN) of the rule.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The display name of the rule.</p>
+   * The display name of the rule.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>A description of what the rule detects.</p>
+   * A description of what the rule detects.
+   *
    * @public
    */
   Description: string | undefined;
 
   /**
-   * <p>The severity level assigned to findings generated by this rule.</p>
+   * The severity level assigned to findings generated by this rule.
+   *
    * @public
    */
   Severity: DetectionRuleSeverity | undefined;
 
   /**
-   * <p>The data source that the rule analyzes.</p>
+   * The data source that the rule analyzes.
+   *
    * @public
    */
   DataSource: DetectionRuleDataSource | undefined;
 
   /**
-   * <p>The MITRE ATT&amp;CK tactic associated with the rule.</p>
+   * The MITRE ATT&amp;CK tactic associated with the rule.
+   *
    * @public
    */
   Tactic: string | undefined;
 
   /**
-   * <p>The MITRE ATT&amp;CK technique associated with the rule.</p>
+   * The MITRE ATT&amp;CK technique associated with the rule.
+   *
    * @public
    */
   Technique: string | undefined;
 
   /**
-   * <p>The Amazon Web Services service associated with the rule.</p>
+   * The Amazon Web Services service associated with the rule.
+   *
    * @public
    */
   Service: string | undefined;
 
   /**
-   * <p>The language used for the detection logic expression.</p>
+   * The language used for the detection logic expression.
+   *
    * @public
    */
   Language?: RuleLanguage | undefined;
 
   /**
-   * <p>The schema version used by the rule definition.</p>
+   * The schema version used by the rule definition.
+   *
    * @public
    */
   Schema?: RuleSchema | undefined;
 
   /**
-   * <p>The timestamp when the rule was created.</p>
+   * The timestamp when the rule was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the rule was last updated.</p>
+   * The timestamp when the rule was last updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -4620,13 +5464,15 @@ export interface RuleSummary {
  */
 export interface ListCustomDetectionRulesResponse {
   /**
-   * <p>A list of custom detection rule summaries.</p>
+   * A list of custom detection rule summaries.
+   *
    * @public
    */
   Rules: RuleSummary[] | undefined;
 
   /**
-   * <p>A pagination token to retrieve the next page of results. If this field is empty, there are no additional results.</p>
+   * A pagination token to retrieve the next page of results. If this field is empty, there are no additional results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4637,13 +5483,18 @@ export interface ListCustomDetectionRulesResponse {
  */
 export interface ListDetectorsRequest {
   /**
-   * <p>You can use this parameter to indicate the maximum number of items that you want in the response. The default value is 50. The maximum value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items that you want in the response. The default value is 50. The maximum
+   * value is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4654,13 +5505,15 @@ export interface ListDetectorsRequest {
  */
 export interface ListDetectorsResponse {
   /**
-   * <p>A list of detector IDs.</p>
+   * A list of detector IDs.
+   *
    * @public
    */
   DetectorIds: string[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4671,19 +5524,28 @@ export interface ListDetectorsResponse {
  */
 export interface ListFiltersRequest {
   /**
-   * <p>The unique ID of the detector that is associated with the filter.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that is associated with the filter.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>You can use this parameter to indicate the maximum number of items that you want in the response. The default value is 50. The maximum value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items that you want in the response. The default value is 50. The maximum
+   * value is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4694,13 +5556,15 @@ export interface ListFiltersRequest {
  */
 export interface ListFiltersResponse {
   /**
-   * <p>A list of filter names.</p>
+   * A list of filter names.
+   *
    * @public
    */
   FilterNames: string[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4711,31 +5575,98 @@ export interface ListFiltersResponse {
  */
 export interface ListFindingsRequest {
   /**
-   * <p>The ID of the detector that specifies the GuardDuty service whose findings you want to list.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The ID of the detector that specifies the GuardDuty service whose findings you want to list.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>Represents the criteria used for querying findings. Valid values include:</p> <ul> <li> <p>JSON field name</p> </li> <li> <p>accountId</p> </li> <li> <p>region</p> </li> <li> <p>confidence</p> </li> <li> <p>id</p> </li> <li> <p>resource.accessKeyDetails.accessKeyId</p> </li> <li> <p>resource.accessKeyDetails.principalId</p> </li> <li> <p>resource.accessKeyDetails.userName</p> </li> <li> <p>resource.accessKeyDetails.userType</p> </li> <li> <p>resource.instanceDetails.iamInstanceProfile.id</p> </li> <li> <p>resource.instanceDetails.imageId</p> </li> <li> <p>resource.instanceDetails.instanceId</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.ipv6Addresses</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.publicDnsName</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.publicIp</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.securityGroups.groupId</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.securityGroups.groupName</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.subnetId</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.vpcId</p> </li> <li> <p>resource.instanceDetails.tags.key</p> </li> <li> <p>resource.instanceDetails.tags.value</p> </li> <li> <p>resource.resourceType</p> </li> <li> <p>service.action.actionType</p> </li> <li> <p>service.action.awsApiCallAction.api</p> </li> <li> <p>service.action.awsApiCallAction.callerType</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.city.cityName</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.country.countryName</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.ipAddressV4</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.organization.asn</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.organization.asnOrg</p> </li> <li> <p>service.action.awsApiCallAction.serviceName</p> </li> <li> <p>service.action.dnsRequestAction.domain</p> </li> <li> <p>service.action.dnsRequestAction.domainWithSuffix</p> </li> <li> <p>service.action.networkConnectionAction.blocked</p> </li> <li> <p>service.action.networkConnectionAction.connectionDirection</p> </li> <li> <p>service.action.networkConnectionAction.localPortDetails.port</p> </li> <li> <p>service.action.networkConnectionAction.protocol</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.country.countryName</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.ipAddressV4</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.organization.asn</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg</p> </li> <li> <p>service.action.networkConnectionAction.remotePortDetails.port</p> </li> <li> <p>service.additionalInfo.threatListName</p> </li> <li> <p>service.archived</p> <p>When this attribute is set to 'true', only archived findings are listed. When it's set to 'false', only unarchived findings are listed. When this attribute is not set, all existing findings are listed.</p> </li> <li> <p>service.ebsVolumeScanDetails.scanId</p> </li> <li> <p>service.resourceRole</p> </li> <li> <p>severity</p> </li> <li> <p>type</p> </li> <li> <p>updatedAt</p> <p>Type: Timestamp in Unix Epoch millisecond format: 1486685375000</p> </li> </ul>
+   * Represents the criteria used for querying findings. Valid values include:
+   *
+   * - JSON field name
+   * - accountId
+   * - region
+   * - confidence
+   * - id
+   * - resource.accessKeyDetails.accessKeyId
+   * - resource.accessKeyDetails.principalId
+   * - resource.accessKeyDetails.userName
+   * - resource.accessKeyDetails.userType
+   * - resource.instanceDetails.iamInstanceProfile.id
+   * - resource.instanceDetails.imageId
+   * - resource.instanceDetails.instanceId
+   * - resource.instanceDetails.networkInterfaces.ipv6Addresses
+   * - resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress
+   * - resource.instanceDetails.networkInterfaces.publicDnsName
+   * - resource.instanceDetails.networkInterfaces.publicIp
+   * - resource.instanceDetails.networkInterfaces.securityGroups.groupId
+   * - resource.instanceDetails.networkInterfaces.securityGroups.groupName
+   * - resource.instanceDetails.networkInterfaces.subnetId
+   * - resource.instanceDetails.networkInterfaces.vpcId
+   * - resource.instanceDetails.tags.key
+   * - resource.instanceDetails.tags.value
+   * - resource.resourceType
+   * - service.action.actionType
+   * - service.action.awsApiCallAction.api
+   * - service.action.awsApiCallAction.callerType
+   * - service.action.awsApiCallAction.remoteIpDetails.city.cityName
+   * - service.action.awsApiCallAction.remoteIpDetails.country.countryName
+   * - service.action.awsApiCallAction.remoteIpDetails.ipAddressV4
+   * - service.action.awsApiCallAction.remoteIpDetails.organization.asn
+   * - service.action.awsApiCallAction.remoteIpDetails.organization.asnOrg
+   * - service.action.awsApiCallAction.serviceName
+   * - service.action.dnsRequestAction.domain
+   * - service.action.dnsRequestAction.domainWithSuffix
+   * - service.action.networkConnectionAction.blocked
+   * - service.action.networkConnectionAction.connectionDirection
+   * - service.action.networkConnectionAction.localPortDetails.port
+   * - service.action.networkConnectionAction.protocol
+   * - service.action.networkConnectionAction.remoteIpDetails.country.countryName
+   * - service.action.networkConnectionAction.remoteIpDetails.ipAddressV4
+   * - service.action.networkConnectionAction.remoteIpDetails.organization.asn
+   * - service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg
+   * - service.action.networkConnectionAction.remotePortDetails.port
+   * - service.additionalInfo.threatListName
+   * - service.archived
+   *
+   *   When this attribute is set to 'true', only archived findings are listed. When it's set to 'false', only unarchived findings are
+   *   listed. When this attribute is not set, all existing findings are listed.
+   * - service.ebsVolumeScanDetails.scanId
+   * - service.resourceRole
+   * - severity
+   * - type
+   * - updatedAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format: 1486685375000
+   *
    * @public
    */
   FindingCriteria?: FindingCriteria | undefined;
 
   /**
-   * <p>Represents the criteria used for sorting findings.</p>
+   * Represents the criteria used for sorting findings.
+   *
    * @public
    */
   SortCriteria?: SortCriteria | undefined;
 
   /**
-   * <p>You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50. The maximum value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50. The maximum value
+   * is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4746,13 +5677,15 @@ export interface ListFindingsRequest {
  */
 export interface ListFindingsResponse {
   /**
-   * <p>The IDs of the findings that you're listing.</p>
+   * The IDs of the findings that you're listing.
+   *
    * @public
    */
   FindingIds: string[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4763,1292 +5696,1529 @@ export interface ListFindingsResponse {
  */
 export interface ListInvestigationRecordsRequest {
   /**
-   * <p>The unique ID of the GuardDuty detector associated with the investigation.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the GuardDuty detector associated with the investigation.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The unique identifier of the investigation whose records you want to list.</p>
+   * The unique identifier of the investigation whose records you want to list.
+   *
    * @public
    */
   InvestigationId: string | undefined;
 
   /**
-   * <p>The types of records to return. Possible values are <code>UPDATE</code>, <code>FETCH</code>, <code>OBSERVATION</code>, <code>ANALYSIS</code>, and <code>METADATA</code>. If you don't specify this parameter, GuardDuty returns records of all types.</p>
+   * The types of records to return. Possible values are `UPDATE`, `FETCH`, `OBSERVATION`, `ANALYSIS`, and `METADATA`. If you don't specify
+   * this parameter, GuardDuty returns records of all types.
+   *
    * @public
    */
   RecordTypes?: RecordType[] | undefined;
 
   /**
-   * <p>The maximum number of records to return in a single response. Valid values are 1 to 50. The default value is 20. A response can contain fewer records than this value, or no records, and still include a <code>NextToken</code>.</p>
+   * The maximum number of records to return in a single response. Valid values are 1 to 50. The default value is 20. A response can contain
+   * fewer records than this value, or no records, and still include a `NextToken`.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data. Use the same <code>InvestigationId</code> and <code>RecordTypes</code> values that you used in the previous request.</p> <p>If you specify this parameter for an investigation whose status isn't <code>COMPLETED</code>, the operation returns a <code>BadRequestException</code>. A <code>NextToken</code> expires 24 hours after it's returned.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing data. Use the same `InvestigationId` and `RecordTypes` values that you used in the previous request.
+   *
+   * If you specify this parameter for an investigation whose status isn't `COMPLETED`, the operation returns a `BadRequestException`. A
+   * `NextToken` expires 24 hours after it's returned.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Contains operational details about an investigation, such as how long it took.</p>
+ * Contains operational details about an investigation, such as how long it took.
+ *
  * @public
  */
 export interface MetadataRecord {
   /**
-   * <p>The total time that the investigation took, in milliseconds.</p>
+   * The total time that the investigation took, in milliseconds.
+   *
    * @public
    */
   TotalTimeMilliseconds?: number | undefined;
 }
 
 /**
- * <p>Contains details about anomalous Kubernetes behavior.</p>
+ * Contains details about anomalous Kubernetes behavior.
+ *
  * @public
  */
 export interface KubernetesAnomaly {
   /**
-   * <p>A description of the unusual behavior.</p>
+   * A description of the unusual behavior.
+   *
    * @public
    */
   UnusualBehavior?: string | undefined;
 
   /**
-   * <p>A description of the normal behavior that the activity was compared against.</p>
+   * A description of the normal behavior that the activity was compared against.
+   *
    * @public
    */
   BaselineContext?: string | undefined;
 
   /**
-   * <p>The anomaly score of the behavior.</p>
+   * The anomaly score of the behavior.
+   *
    * @public
    */
   AnomalyScore?: string | undefined;
 
   /**
-   * <p>The period over which the normal behavior was established.</p>
+   * The period over which the normal behavior was established.
+   *
    * @public
    */
   TrainingPeriod?: string | undefined;
 }
 
 /**
- * <p>Contains details about a Kubernetes API call.</p>
+ * Contains details about a Kubernetes API call.
+ *
  * @public
  */
 export interface KubernetesApiCall {
   /**
-   * <p>The name of the cluster.</p>
+   * The name of the cluster.
+   *
    * @public
    */
   ClusterName?: string | undefined;
 
   /**
-   * <p>The Kubernetes user name of the caller.</p>
+   * The Kubernetes user name of the caller.
+   *
    * @public
    */
   Username?: string | undefined;
 
   /**
-   * <p>The Kubernetes groups of the caller.</p>
+   * The Kubernetes groups of the caller.
+   *
    * @public
    */
   UserGroups?: string | undefined;
 
   /**
-   * <p>The ID of the caller.</p>
+   * The ID of the caller.
+   *
    * @public
    */
   UserId?: string | undefined;
 
   /**
-   * <p>The Kubernetes API verb, such as <code>get</code> or <code>create</code>.</p>
+   * The Kubernetes API verb, such as `get` or `create`.
+   *
    * @public
    */
   Verb?: string | undefined;
 
   /**
-   * <p>The type of the Kubernetes resource.</p>
+   * The type of the Kubernetes resource.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The name of the Kubernetes resource.</p>
+   * The name of the Kubernetes resource.
+   *
    * @public
    */
   ResourceName?: string | undefined;
 
   /**
-   * <p>The Kubernetes namespace of the resource.</p>
+   * The Kubernetes namespace of the resource.
+   *
    * @public
    */
   Namespace?: string | undefined;
 
   /**
-   * <p>The URI of the request.</p>
+   * The URI of the request.
+   *
    * @public
    */
   RequestUri?: string | undefined;
 
   /**
-   * <p>The status code of the API call.</p>
+   * The status code of the API call.
+   *
    * @public
    */
   StatusCode?: number | undefined;
 
   /**
-   * <p>The source IP addresses of the API call.</p>
+   * The source IP addresses of the API call.
+   *
    * @public
    */
   SourceIps?: string | undefined;
 
   /**
-   * <p>The user agent of the caller.</p>
+   * The user agent of the caller.
+   *
    * @public
    */
   UserAgent?: string | undefined;
 
   /**
-   * <p>The number of matching API calls.</p>
+   * The number of matching API calls.
+   *
    * @public
    */
   EventCount?: number | undefined;
 }
 
 /**
- * <p>Contains details about a Kubernetes workload.</p>
+ * Contains details about a Kubernetes workload.
+ *
  * @public
  */
 export interface InvestigationKubernetesWorkload {
   /**
-   * <p>The type of the workload.</p>
+   * The type of the workload.
+   *
    * @public
    */
   WorkloadType?: string | undefined;
 
   /**
-   * <p>The name of the workload.</p>
+   * The name of the workload.
+   *
    * @public
    */
   WorkloadName?: string | undefined;
 
   /**
-   * <p>The containers in the workload.</p>
+   * The containers in the workload.
+   *
    * @public
    */
   Containers?: string | undefined;
 
   /**
-   * <p>The volumes of the workload.</p>
+   * The volumes of the workload.
+   *
    * @public
    */
   Volumes?: string | undefined;
 
   /**
-   * <p>The security context of the workload.</p>
+   * The security context of the workload.
+   *
    * @public
    */
   SecurityContext?: string | undefined;
 }
 
 /**
- * <p>Contains details about Kubernetes activity. A record contains either <code>ApiCall</code> and <code>Enrichment</code>, or <code>Anomaly</code> and <code>Workload</code>.</p>
+ * Contains details about Kubernetes activity. A record contains either `ApiCall` and `Enrichment`, or `Anomaly` and `Workload`.
+ *
  * @public
  */
 export interface KubernetesActivity {
   /**
-   * <p>Details about a Kubernetes API call.</p>
+   * Details about a Kubernetes API call.
+   *
    * @public
    */
   ApiCall?: KubernetesApiCall | undefined;
 
   /**
-   * <p>Details about anomalous Kubernetes behavior.</p>
+   * Details about anomalous Kubernetes behavior.
+   *
    * @public
    */
   Anomaly?: KubernetesAnomaly | undefined;
 
   /**
-   * <p>The Kubernetes workload that is associated with the anomaly.</p>
+   * The Kubernetes workload that is associated with the anomaly.
+   *
    * @public
    */
   Workload?: InvestigationKubernetesWorkload | undefined;
 
   /**
-   * <p>Additional context about the API call, such as geolocation information.</p>
+   * Additional context about the API call, such as geolocation information.
+   *
    * @public
    */
   Enrichment?: Enrichment | undefined;
 }
 
 /**
- * <p>Contains information about a threat that a malware scan detected.</p>
+ * Contains information about a threat that a malware scan detected.
+ *
  * @public
  */
 export interface MalwareThreat {
   /**
-   * <p>The name of the threat.</p>
+   * The name of the threat.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The severity of the threat.</p>
+   * The severity of the threat.
+   *
    * @public
    */
   Severity?: string | undefined;
 
   /**
-   * <p>The number of files that the threat infected.</p>
+   * The number of files that the threat infected.
+   *
    * @public
    */
   InfectedFileCount?: number | undefined;
 
   /**
-   * <p>Examples of files that the threat infected.</p>
+   * Examples of files that the threat infected.
+   *
    * @public
    */
   SampleFiles?: string | undefined;
 }
 
 /**
- * <p>Contains details about a malware scan.</p>
+ * Contains details about a malware scan.
+ *
  * @public
  */
 export interface InvestigationMalwareScan {
   /**
-   * <p>The ID of the scan.</p>
+   * The ID of the scan.
+   *
    * @public
    */
   ScanId?: string | undefined;
 
   /**
-   * <p>The type of the scan. Possible values are <code>BACKUP_INITIATED</code>, <code>ON_DEMAND</code>, and <code>GUARDDUTY_INITIATED</code>.</p>
+   * The type of the scan. Possible values are `BACKUP_INITIATED`, `ON_DEMAND`, and `GUARDDUTY_INITIATED`.
+   *
    * @public
    */
   ScanType?: MalwareProtectionScanType | undefined;
 
   /**
-   * <p>The category of the scan. Possible values are <code>FULL_SCAN</code> and <code>INCREMENTAL_SCAN</code>.</p>
+   * The category of the scan. Possible values are `FULL_SCAN` and `INCREMENTAL_SCAN`.
+   *
    * @public
    */
   ScanCategory?: ScanCategory | undefined;
 
   /**
-   * <p>The ID of the finding that initiated the scan.</p>
+   * The ID of the finding that initiated the scan.
+   *
    * @public
    */
   TriggerFindingId?: string | undefined;
 
   /**
-   * <p>The scan engines that the scan used.</p>
+   * The scan engines that the scan used.
+   *
    * @public
    */
   EngineSources?: string | undefined;
 
   /**
-   * <p>The timestamp at which the scan started.</p>
+   * The timestamp at which the scan started.
+   *
    * @public
    */
   ScanStartedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp at which the scan completed.</p>
+   * The timestamp at which the scan completed.
+   *
    * @public
    */
   ScanCompletedAt?: Date | undefined;
 
   /**
-   * <p>The number of files that the scan scanned.</p>
+   * The number of files that the scan scanned.
+   *
    * @public
    */
   FilesScanned?: number | undefined;
 
   /**
-   * <p>The amount of data that the scan scanned, in GB.</p>
+   * The amount of data that the scan scanned, in GB.
+   *
    * @public
    */
   GigabytesScanned?: number | undefined;
 
   /**
-   * <p>The number of volumes that the scan scanned.</p>
+   * The number of volumes that the scan scanned.
+   *
    * @public
    */
   VolumesScanned?: number | undefined;
 
   /**
-   * <p>The number of infected files.</p>
+   * The number of infected files.
+   *
    * @public
    */
   InfectedFileCount?: number | undefined;
 
   /**
-   * <p>The type of the scanned resource.</p>
+   * The type of the scanned resource.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The identifier of the scanned resource.</p>
+   * The identifier of the scanned resource.
+   *
    * @public
    */
   ResourceIdentifier?: string | undefined;
 
   /**
-   * <p>The highest severity among the threats that the scan detected.</p>
+   * The highest severity among the threats that the scan detected.
+   *
    * @public
    */
   HighestSeverity?: string | undefined;
 
   /**
-   * <p>The name of the threat that has the highest severity.</p>
+   * The name of the threat that has the highest severity.
+   *
    * @public
    */
   HighestSeverityThreatName?: string | undefined;
 
   /**
-   * <p>The number of unique threats that the scan detected.</p>
+   * The number of unique threats that the scan detected.
+   *
    * @public
    */
   UniqueThreatCount?: number | undefined;
 
   /**
-   * <p>The total number of infected items.</p>
+   * The total number of infected items.
+   *
    * @public
    */
   TotalInfectedItems?: number | undefined;
 
   /**
-   * <p>The threats that the scan detected.</p>
+   * The threats that the scan detected.
+   *
    * @public
    */
   Threats?: MalwareThreat[] | undefined;
 }
 
 /**
- * <p>Contains information about how network activity deviates from normal behavior.</p>
+ * Contains information about how network activity deviates from normal behavior.
+ *
  * @public
  */
 export interface NetworkAnomaly {
   /**
-   * <p>The amount of data that is typical for the normal behavior.</p>
+   * The amount of data that is typical for the normal behavior.
+   *
    * @public
    */
   BaselineBytes?: string | undefined;
 
   /**
-   * <p>How much the activity deviates from normal behavior.</p>
+   * How much the activity deviates from normal behavior.
+   *
    * @public
    */
   Deviation?: string | undefined;
 
   /**
-   * <p>The number of days of activity that the normal behavior is based on.</p>
+   * The number of days of activity that the normal behavior is based on.
+   *
    * @public
    */
   ProfileAgeDays?: number | undefined;
 
   /**
-   * <p>The remote service that the activity involved.</p>
+   * The remote service that the activity involved.
+   *
    * @public
    */
   RemoteService?: string | undefined;
 
   /**
-   * <p>The Region of the remote endpoint.</p>
+   * The Region of the remote endpoint.
+   *
    * @public
    */
   RemoteRegion?: string | undefined;
 
   /**
-   * <p>The duration of the activity.</p>
+   * The duration of the activity.
+   *
    * @public
    */
   Duration?: string | undefined;
 
   /**
-   * <p>The ratio of connection attempts that were reset.</p>
+   * The ratio of connection attempts that were reset.
+   *
    * @public
    */
   ResetRatio?: string | undefined;
 
   /**
-   * <p>The number of target hosts.</p>
+   * The number of target hosts.
+   *
    * @public
    */
   TargetHostCount?: number | undefined;
 }
 
 /**
- * <p>Contains counts that describe network activity, such as the number of requests or connection attempts.</p>
+ * Contains counts that describe network activity, such as the number of requests or connection attempts.
+ *
  * @public
  */
 export interface NetworkCounts {
   /**
-   * <p>The number of requests.</p>
+   * The number of requests.
+   *
    * @public
    */
   RequestCount?: number | undefined;
 
   /**
-   * <p>The total number of connection attempts.</p>
+   * The total number of connection attempts.
+   *
    * @public
    */
   TotalAttempts?: number | undefined;
 
   /**
-   * <p>The number of connection attempts that were suspicious.</p>
+   * The number of connection attempts that were suspicious.
+   *
    * @public
    */
   SuspiciousAttempts?: number | undefined;
 
   /**
-   * <p>The number of connection attempts that were reset.</p>
+   * The number of connection attempts that were reset.
+   *
    * @public
    */
   ResetAttempts?: number | undefined;
 }
 
 /**
- * <p>Contains information about the ports that network activity involved. A port value can be a single port, a range such as <code>51000-51010</code>, or a comma-separated list such as <code>443,8080</code>.</p>
+ * Contains information about the ports that network activity involved. A port value can be a single port, a range such as `51000-51010`,
+ * or a comma-separated list such as `443,8080`.
+ *
  * @public
  */
 export interface NetworkPorts {
   /**
-   * <p>The port on the target of the activity.</p>
+   * The port on the target of the activity.
+   *
    * @public
    */
   TargetPort?: string | undefined;
 
   /**
-   * <p>The port on the remote host.</p>
+   * The port on the remote host.
+   *
    * @public
    */
   RemotePort?: string | undefined;
 
   /**
-   * <p>The port of the DNS resolver.</p>
+   * The port of the DNS resolver.
+   *
    * @public
    */
   ResolverPort?: string | undefined;
 
   /**
-   * <p>The ports that the activity involved.</p>
+   * The ports that the activity involved.
+   *
    * @public
    */
   Ports?: string | undefined;
 
   /**
-   * <p>The ports that the activity used.</p>
+   * The ports that the activity used.
+   *
    * @public
    */
   PortsUsed?: string | undefined;
 
   /**
-   * <p>The number of ports that the activity involved.</p>
+   * The number of ports that the activity involved.
+   *
    * @public
    */
   PortCount?: number | undefined;
 }
 
 /**
- * <p>Contains the amount of data that network activity transferred.</p>
+ * Contains the amount of data that network activity transferred.
+ *
  * @public
  */
 export interface NetworkTraffic {
   /**
-   * <p>The number of bytes sent.</p>
+   * The number of bytes sent.
+   *
    * @public
    */
   BytesSent?: number | undefined;
 
   /**
-   * <p>The number of bytes received.</p>
+   * The number of bytes received.
+   *
    * @public
    */
   BytesReceived?: number | undefined;
 }
 
 /**
- * <p>Contains details about network activity.</p>
+ * Contains details about network activity.
+ *
  * @public
  */
 export interface NetworkActivity {
   /**
-   * <p>The network protocol of the activity.</p>
+   * The network protocol of the activity.
+   *
    * @public
    */
   Protocol?: string | undefined;
 
   /**
-   * <p>The direction of the network connection, such as inbound or outbound.</p>
+   * The direction of the network connection, such as inbound or outbound.
+   *
    * @public
    */
   Direction?: string | undefined;
 
   /**
-   * <p>The method that the network activity used.</p>
+   * The method that the network activity used.
+   *
    * @public
    */
   Method?: string | undefined;
 
   /**
-   * <p>Indicates whether the network connection was blocked.</p>
+   * Indicates whether the network connection was blocked.
+   *
    * @public
    */
   Blocked?: string | undefined;
 
   /**
-   * <p>The platform on which the network activity was observed.</p>
+   * The platform on which the network activity was observed.
+   *
    * @public
    */
   Platform?: string | undefined;
 
   /**
-   * <p>The ports that the network activity involved.</p>
+   * The ports that the network activity involved.
+   *
    * @public
    */
   Ports?: NetworkPorts | undefined;
 
   /**
-   * <p>The amount of data that the network activity transferred.</p>
+   * The amount of data that the network activity transferred.
+   *
    * @public
    */
   Traffic?: NetworkTraffic | undefined;
 
   /**
-   * <p>Details about how the network activity deviates from normal behavior.</p>
+   * Details about how the network activity deviates from normal behavior.
+   *
    * @public
    */
   Anomaly?: NetworkAnomaly | undefined;
 
   /**
-   * <p>DNS details about the network activity.</p>
+   * DNS details about the network activity.
+   *
    * @public
    */
   Dns?: DnsContext | undefined;
 
   /**
-   * <p>Counts that describe the network activity, such as the number of requests or connection attempts.</p>
+   * Counts that describe the network activity, such as the number of requests or connection attempts.
+   *
    * @public
    */
   Counts?: NetworkCounts | undefined;
 
   /**
-   * <p>Additional context about the network activity, such as geolocation and threat intelligence information.</p>
+   * Additional context about the network activity, such as geolocation and threat intelligence information.
+   *
    * @public
    */
   Enrichment?: Enrichment | undefined;
 }
 
 /**
- * <p>Contains details about login activity on an Amazon RDS database.</p>
+ * Contains details about login activity on an Amazon RDS database.
+ *
  * @public
  */
 export interface RdsLoginActivity {
   /**
-   * <p>The outcome of the login attempts.</p>
+   * The outcome of the login attempts.
+   *
    * @public
    */
   Outcome?: string | undefined;
 
   /**
-   * <p>The rate of the login attempts.</p>
+   * The rate of the login attempts.
+   *
    * @public
    */
   Rate?: string | undefined;
 
   /**
-   * <p>An explanation of how the login activity deviates from normal behavior.</p>
+   * An explanation of how the login activity deviates from normal behavior.
+   *
    * @public
    */
   AnomalyContext?: string | undefined;
 
   /**
-   * <p>The number of login attempts.</p>
+   * The number of login attempts.
+   *
    * @public
    */
   LoginCount?: number | undefined;
 
   /**
-   * <p>The time range of the login activity.</p>
+   * The time range of the login activity.
+   *
    * @public
    */
   ActivityWindow?: ActivityWindow | undefined;
 
   /**
-   * <p>Additional context about the login activity, such as geolocation information.</p>
+   * Additional context about the login activity, such as geolocation information.
+   *
    * @public
    */
   Enrichment?: Enrichment | undefined;
 }
 
 /**
- * <p>Contains information about a finding type that GuardDuty observed.</p>
+ * Contains information about a finding type that GuardDuty observed.
+ *
  * @public
  */
 export interface ObservedFindingType {
   /**
-   * <p>The finding type.</p>
+   * The finding type.
+   *
    * @public
    */
   FindingType?: string | undefined;
 
   /**
-   * <p>The number of findings of this type.</p>
+   * The number of findings of this type.
+   *
    * @public
    */
   Count?: number | undefined;
 
   /**
-   * <p>The highest severity score among the findings of this type, from 0 to 10.</p>
+   * The highest severity score among the findings of this type, from 0 to 10.
+   *
    * @public
    */
   SeverityMax?: number | undefined;
 
   /**
-   * <p>The resources that the findings of this type share with the investigated activity.</p>
+   * The resources that the findings of this type share with the investigated activity.
+   *
    * @public
    */
   SharedResources?: SharedResource[] | undefined;
 }
 
 /**
- * <p>Contains information about findings that are related to the investigated activity.</p>
+ * Contains information about findings that are related to the investigated activity.
+ *
  * @public
  */
 export interface RelatedFindings {
   /**
-   * <p>The findings that GuardDuty correlated with the investigated activity, grouped by finding type.</p>
+   * The findings that GuardDuty correlated with the investigated activity, grouped by finding type.
+   *
    * @public
    */
   Correlated?: CorrelatedFinding[] | undefined;
 
   /**
-   * <p>Other finding types that GuardDuty observed, with counts. These entries don't include finding IDs.</p>
+   * Other finding types that GuardDuty observed, with counts. These entries don't include finding IDs.
+   *
    * @public
    */
   Observed?: ObservedFindingType[] | undefined;
 }
 
 /**
- * <p>Contains a representative finding for an affected resource. GuardDuty selects one finding for each affected resource, based on severity.</p>
+ * Contains a representative finding for an affected resource. GuardDuty selects one finding for each affected resource, based on
+ * severity.
+ *
  * @public
  */
 export interface RepresentativeFinding {
   /**
-   * <p>The type of the affected resource.</p>
+   * The type of the affected resource.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The identifier of the affected resource.</p>
+   * The identifier of the affected resource.
+   *
    * @public
    */
   Identifier?: string | undefined;
 
   /**
-   * <p>The ID of the representative finding.</p>
+   * The ID of the representative finding.
+   *
    * @public
    */
   FindingId?: string | undefined;
 
   /**
-   * <p>The number of findings for the resource.</p>
+   * The number of findings for the resource.
+   *
    * @public
    */
   FindingCount?: number | undefined;
 
   /**
-   * <p>The assessed risk level of the resource. Possible values are <code>Info</code>, <code>Low</code>, <code>Medium</code>, <code>High</code>, and <code>Critical</code>.</p>
+   * The assessed risk level of the resource. Possible values are `Info`, `Low`, `Medium`, `High`, and `Critical`.
+   *
    * @public
    */
   RiskLevel?: RiskLevel | undefined;
 
   /**
-   * <p>The reason for the assessed risk level.</p>
+   * The reason for the assessed risk level.
+   *
    * @public
    */
   RiskRationale?: string | undefined;
 }
 
 /**
- * <p>Contains details about an Amazon EC2 instance.</p>
+ * Contains details about an Amazon EC2 instance.
+ *
  * @public
  */
 export interface InvestigationEc2Instance {
   /**
-   * <p>The ID of the instance.</p>
+   * The ID of the instance.
+   *
    * @public
    */
   InstanceId?: string | undefined;
 
   /**
-   * <p>The instance type.</p>
+   * The instance type.
+   *
    * @public
    */
   InstanceType?: string | undefined;
 
   /**
-   * <p>The state of the instance.</p>
+   * The state of the instance.
+   *
    * @public
    */
   InstanceState?: string | undefined;
 
   /**
-   * <p>The Availability Zone of the instance.</p>
+   * The Availability Zone of the instance.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The private IP address of the instance.</p>
+   * The private IP address of the instance.
+   *
    * @public
    */
   PrivateIpAddress?: string | undefined;
 
   /**
-   * <p>The public IP address of the instance.</p>
+   * The public IP address of the instance.
+   *
    * @public
    */
   PublicIp?: string | undefined;
 
   /**
-   * <p>The ID of the VPC in which the instance runs.</p>
+   * The ID of the VPC in which the instance runs.
+   *
    * @public
    */
   VpcId?: string | undefined;
 
   /**
-   * <p>The ID of the subnet in which the instance runs.</p>
+   * The ID of the subnet in which the instance runs.
+   *
    * @public
    */
   SubnetId?: string | undefined;
 
   /**
-   * <p>The ID of the Amazon Machine Image (AMI) that was used to launch the instance.</p>
+   * The ID of the Amazon Machine Image (AMI) that was used to launch the instance.
+   *
    * @public
    */
   ImageId?: string | undefined;
 
   /**
-   * <p>The timestamp at which the instance was launched.</p>
+   * The timestamp at which the instance was launched.
+   *
    * @public
    */
   LaunchedAt?: Date | undefined;
 }
 
 /**
- * <p>Contains details about an Amazon ECS cluster.</p>
+ * Contains details about an Amazon ECS cluster.
+ *
  * @public
  */
 export interface InvestigationEcsCluster {
   /**
-   * <p>The name of the cluster.</p>
+   * The name of the cluster.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the cluster.</p>
+   * The Amazon Resource Name (ARN) of the cluster.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The status of the cluster.</p>
+   * The status of the cluster.
+   *
    * @public
    */
   Status?: string | undefined;
 }
 
 /**
- * <p>Contains details about an Amazon EKS cluster.</p>
+ * Contains details about an Amazon EKS cluster.
+ *
  * @public
  */
 export interface InvestigationEksCluster {
   /**
-   * <p>The name of the cluster.</p>
+   * The name of the cluster.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the cluster.</p>
+   * The Amazon Resource Name (ARN) of the cluster.
+   *
    * @public
    */
   Arn?: string | undefined;
 
   /**
-   * <p>The status of the cluster.</p>
+   * The status of the cluster.
+   *
    * @public
    */
   Status?: string | undefined;
 
   /**
-   * <p>The ID of the VPC that is associated with the cluster.</p>
+   * The ID of the VPC that is associated with the cluster.
+   *
    * @public
    */
   VpcId?: string | undefined;
 }
 
 /**
- * <p>Contains details about an Lambda function.</p>
+ * Contains details about an Lambda function.
+ *
  * @public
  */
 export interface LambdaFunction {
   /**
-   * <p>The name of the function.</p>
+   * The name of the function.
+   *
    * @public
    */
   FunctionName?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the function.</p>
+   * The Amazon Resource Name (ARN) of the function.
+   *
    * @public
    */
   FunctionArn?: string | undefined;
 
   /**
-   * <p>The version of the function.</p>
+   * The version of the function.
+   *
    * @public
    */
   FunctionVersion?: string | undefined;
 
   /**
-   * <p>The execution role of the function.</p>
+   * The execution role of the function.
+   *
    * @public
    */
   Role?: string | undefined;
 
   /**
-   * <p>The description of the function.</p>
+   * The description of the function.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The revision ID of the function version.</p>
+   * The revision ID of the function version.
+   *
    * @public
    */
   RevisionId?: string | undefined;
 
   /**
-   * <p>The timestamp at which the function was last updated.</p>
+   * The timestamp at which the function was last updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>A summary of the VPC configuration of the function, as a single string.</p>
+   * A summary of the VPC configuration of the function, as a single string.
+   *
    * @public
    */
   VpcConfigurationSummary?: string | undefined;
 }
 
 /**
- * <p>Contains details about an Amazon RDS database instance.</p>
+ * Contains details about an Amazon RDS database instance.
+ *
  * @public
  */
 export interface RdsDbInstance {
   /**
-   * <p>The identifier of the database instance.</p>
+   * The identifier of the database instance.
+   *
    * @public
    */
   DbInstanceIdentifier?: string | undefined;
 
   /**
-   * <p>The identifier of the database cluster that contains the instance.</p>
+   * The identifier of the database cluster that contains the instance.
+   *
    * @public
    */
   DbClusterIdentifier?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the database instance.</p>
+   * The Amazon Resource Name (ARN) of the database instance.
+   *
    * @public
    */
   DbInstanceArn?: string | undefined;
 
   /**
-   * <p>The unique resource ID of the database instance.</p>
+   * The unique resource ID of the database instance.
+   *
    * @public
    */
   DbiResourceId?: string | undefined;
 
   /**
-   * <p>The database engine of the instance.</p>
+   * The database engine of the instance.
+   *
    * @public
    */
   Engine?: string | undefined;
 
   /**
-   * <p>The version of the database engine.</p>
+   * The version of the database engine.
+   *
    * @public
    */
   EngineVersion?: string | undefined;
 }
 
 /**
- * <p>Contains details about the user that logged in to an Amazon RDS database instance.</p>
+ * Contains details about the user that logged in to an Amazon RDS database instance.
+ *
  * @public
  */
 export interface RdsDbUser {
   /**
-   * <p>The user name that was used to log in.</p>
+   * The user name that was used to log in.
+   *
    * @public
    */
   User?: string | undefined;
 
   /**
-   * <p>The name of the application that was used to log in.</p>
+   * The name of the application that was used to log in.
+   *
    * @public
    */
   Application?: string | undefined;
 
   /**
-   * <p>The name of the database that the user logged in to.</p>
+   * The name of the database that the user logged in to.
+   *
    * @public
    */
   Database?: string | undefined;
 
   /**
-   * <p>The authentication method that the user used.</p>
+   * The authentication method that the user used.
+   *
    * @public
    */
   AuthMethod?: string | undefined;
 
   /**
-   * <p>The version of Secure Sockets Layer (SSL) that the connection used.</p>
+   * The version of Secure Sockets Layer (SSL) that the connection used.
+   *
    * @public
    */
   Ssl?: string | undefined;
 }
 
 /**
- * <p>Contains details that are specific to the type of a resource. The member that is set matches the <code>ResourceType</code> of the resource, except that <code>RdsDbInstance</code> and <code>RdsDbUser</code> can be set together.</p>
+ * Contains details that are specific to the type of a resource. The member that is set matches the `ResourceType` of the resource, except
+ * that `RdsDbInstance` and `RdsDbUser` can be set together.
+ *
  * @public
  */
 export interface InvestigationResourceData {
   /**
-   * <p>Details about an Amazon EC2 instance.</p>
+   * Details about an Amazon EC2 instance.
+   *
    * @public
    */
   Ec2Instance?: InvestigationEc2Instance | undefined;
 
   /**
-   * <p>Details about an Lambda function.</p>
+   * Details about an Lambda function.
+   *
    * @public
    */
   LambdaFunction?: LambdaFunction | undefined;
 
   /**
-   * <p>Details about an Amazon RDS database instance.</p>
+   * Details about an Amazon RDS database instance.
+   *
    * @public
    */
   RdsDbInstance?: RdsDbInstance | undefined;
 
   /**
-   * <p>Details about the user that logged in to an Amazon RDS database instance.</p>
+   * Details about the user that logged in to an Amazon RDS database instance.
+   *
    * @public
    */
   RdsDbUser?: RdsDbUser | undefined;
 
   /**
-   * <p>Details about an Amazon EKS cluster.</p>
+   * Details about an Amazon EKS cluster.
+   *
    * @public
    */
   EksCluster?: InvestigationEksCluster | undefined;
 
   /**
-   * <p>Details about an Amazon ECS cluster.</p>
+   * Details about an Amazon ECS cluster.
+   *
    * @public
    */
   EcsCluster?: InvestigationEcsCluster | undefined;
 }
 
 /**
- * <p>Contains information about an Amazon Web Services resource that is relevant to an investigation.</p>
+ * Contains information about an Amazon Web Services resource that is relevant to an investigation.
+ *
  * @public
  */
 export interface InvestigationResource {
   /**
-   * <p>The unique identifier of the resource. This is the Amazon Resource Name (ARN) of the resource when it's available. Otherwise, it's the name or ID of the resource.</p>
+   * The unique identifier of the resource. This is the Amazon Resource Name (ARN) of the resource when it's available. Otherwise, it's the
+   * name or ID of the resource.
+   *
    * @public
    */
   Uid: string | undefined;
 
   /**
-   * <p>The name of the resource.</p>
+   * The name of the resource.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The type of the resource. Possible values are <code>EC2_INSTANCE</code>, <code>EBS_VOLUME</code>, <code>S3_BUCKET</code>, <code>IAM_ROLE</code>, <code>IAM_USER</code>, <code>IAM_ACCESS_KEY</code>, <code>LAMBDA_FUNCTION</code>, <code>EKS_CLUSTER</code>, <code>ECS_CLUSTER</code>, <code>KUBERNETES_WORKLOAD</code>, <code>RDS_INSTANCE</code>, <code>RDS_DB_USER</code>, and <code>EC2_SECURITY_GROUP</code>.</p>
+   * The type of the resource. Possible values are `EC2_INSTANCE`, `EBS_VOLUME`, `S3_BUCKET`, `IAM_ROLE`, `IAM_USER`, `IAM_ACCESS_KEY`,
+   * `LAMBDA_FUNCTION`, `EKS_CLUSTER`, `ECS_CLUSTER`, `KUBERNETES_WORKLOAD`, `RDS_INSTANCE`, `RDS_DB_USER`, and `EC2_SECURITY_GROUP`.
+   *
    * @public
    */
   ResourceType: InvestigationResourceType | undefined;
 
   /**
-   * <p>Details that are specific to the type of the resource.</p>
+   * Details that are specific to the type of the resource.
+   *
    * @public
    */
   Data?: InvestigationResourceData | undefined;
 }
 
 /**
- * <p>Contains information about a group of runtime signals that have the same finding type.</p>
+ * Contains information about a group of runtime signals that have the same finding type.
+ *
  * @public
  */
 export interface SignalGroup {
   /**
-   * <p>The finding type of the group.</p>
+   * The finding type of the group.
+   *
    * @public
    */
   FindingType?: string | undefined;
 
   /**
-   * <p>The severity score of the signals in the group, from 0 to 10.</p>
+   * The severity score of the signals in the group, from 0 to 10.
+   *
    * @public
    */
   Severity?: number | undefined;
 
   /**
-   * <p>The number of signals in the group.</p>
+   * The number of signals in the group.
+   *
    * @public
    */
   Count?: number | undefined;
 }
 
 /**
- * <p>Contains a summary of runtime signals.</p>
+ * Contains a summary of runtime signals.
+ *
  * @public
  */
 export interface RuntimeSignals {
   /**
-   * <p>The runtime signals, grouped by finding type.</p>
+   * The runtime signals, grouped by finding type.
+   *
    * @public
    */
   SignalGroups?: SignalGroup[] | undefined;
 
   /**
-   * <p>A key observation about the runtime signals.</p>
+   * A key observation about the runtime signals.
+   *
    * @public
    */
   KeyObservation?: string | undefined;
 }
 
 /**
- * <p>Contains information about the identity that performed an activity.</p>
+ * Contains information about the identity that performed an activity.
+ *
  * @public
  */
 export interface InvestigationActor {
   /**
-   * <p>The access key ID that the identity used.</p>
+   * The access key ID that the identity used.
+   *
    * @public
    */
   AccessKeyId?: string | undefined;
 
   /**
-   * <p>The ID of the principal.</p>
+   * The ID of the principal.
+   *
    * @public
    */
   PrincipalId?: string | undefined;
 
   /**
-   * <p>The name of the user.</p>
+   * The name of the user.
+   *
    * @public
    */
   UserName?: string | undefined;
 
   /**
-   * <p>The type of the identity, such as <code>IAMUser</code>, <code>AssumedRole</code>, or <code>Root</code>.</p>
+   * The type of the identity, such as `IAMUser`, `AssumedRole`, or `Root`.
+   *
    * @public
    */
   UserType?: string | undefined;
 
   /**
-   * <p>The user agent that the identity used.</p>
+   * The user agent that the identity used.
+   *
    * @public
    */
   UserAgent?: string | undefined;
 }
 
 /**
- * <p>Contains details about Amazon S3 activity.</p>
+ * Contains details about Amazon S3 activity.
+ *
  * @public
  */
 export interface S3Activity {
   /**
-   * <p>The Amazon S3 API operation that was called.</p>
+   * The Amazon S3 API operation that was called.
+   *
    * @public
    */
   Api?: string | undefined;
 
   /**
-   * <p>The name of the affected bucket, or <code>account-wide</code> if the activity isn't limited to one bucket.</p>
+   * The name of the affected bucket, or `account-wide` if the activity isn't limited to one bucket.
+   *
    * @public
    */
   AffectedBucket?: string | undefined;
 
   /**
-   * <p>Other Amazon S3 activity that is related to the observation.</p>
+   * Other Amazon S3 activity that is related to the observation.
+   *
    * @public
    */
   OtherS3Activity?: string | undefined;
 
   /**
-   * <p>Related activity on Amazon Web Services services other than Amazon S3.</p>
+   * Related activity on Amazon Web Services services other than Amazon S3.
+   *
    * @public
    */
   NonS3Activity?: string | undefined;
 
   /**
-   * <p>An assessment of the session in which the activity occurred.</p>
+   * An assessment of the session in which the activity occurred.
+   *
    * @public
    */
   SessionAssessment?: string | undefined;
 
   /**
-   * <p>The number of events.</p>
+   * The number of events.
+   *
    * @public
    */
   EventCount?: number | undefined;
 
   /**
-   * <p>The identity that performed the activity.</p>
+   * The identity that performed the activity.
+   *
    * @public
    */
   Actor?: InvestigationActor | undefined;
 
   /**
-   * <p>The source address of the activity, or a description of the source.</p>
+   * The source address of the activity, or a description of the source.
+   *
    * @public
    */
   SourceIp?: string | undefined;
 
   /**
-   * <p>Additional context about the activity, such as geolocation information.</p>
+   * Additional context about the activity, such as geolocation information.
+   *
    * @public
    */
   Enrichment?: Enrichment | undefined;
 
   /**
-   * <p>The time range of the activity.</p>
+   * The time range of the activity.
+   *
    * @public
    */
   ActivityWindow?: ActivityWindow | undefined;
 }
 
 /**
- * <p>Contains a fact that GuardDuty noted about your environment during an investigation, such as the affected resource, the activity on that resource, or your detection coverage. The record contains at most one of the payload members, the one that matches <code>ObservationType</code>. <code>Indicators</code> can accompany any observation type.</p>
+ * Contains a fact that GuardDuty noted about your environment during an investigation, such as the affected resource, the activity on
+ * that resource, or your detection coverage. The record contains at most one of the payload members, the one that matches
+ * `ObservationType`. `Indicators` can accompany any observation type.
+ *
  * @public
  */
 export interface ObservationRecord {
   /**
-   * <p>The kind of observation. The value identifies the payload member that can be set: <code>FINDING_DETAIL</code> (<code>FindingDetail</code>), <code>RESOURCE</code> (<code>Resource</code>), <code>NETWORK_ACTIVITY</code> (<code>NetworkActivity</code>), <code>RDS_LOGIN_ACTIVITY</code> (<code>RdsLoginActivity</code>), <code>S3_ACTIVITY</code> (<code>S3Activity</code>), <code>KUBERNETES_ACTIVITY</code> (<code>KubernetesActivity</code>), <code>MALWARE_SCAN</code> (<code>MalwareScan</code>), <code>RELATED_FINDINGS</code> (<code>RelatedFindings</code>), <code>DETECTION_COVERAGE</code> (<code>DetectionCoverage</code>), <code>ACCOUNT_OVERVIEW</code> (<code>AccountOverview</code>), <code>RECOMMENDATION</code> (<code>Recommendations</code>), <code>RUNTIME_SIGNALS</code> (<code>RuntimeSignals</code>), <code>DISTRIBUTION</code> (<code>Distribution</code>), and <code>REPRESENTATIVE_RESOURCE</code> (<code>RepresentativeResources</code>).</p>
+   * The kind of observation. The value identifies the payload member that can be set: `FINDING_DETAIL` (`FindingDetail`), `RESOURCE`
+   * (`Resource`), `NETWORK_ACTIVITY` (`NetworkActivity`), `RDS_LOGIN_ACTIVITY` (`RdsLoginActivity`), `S3_ACTIVITY` (`S3Activity`),
+   * `KUBERNETES_ACTIVITY` (`KubernetesActivity`), `MALWARE_SCAN` (`MalwareScan`), `RELATED_FINDINGS` (`RelatedFindings`),
+   * `DETECTION_COVERAGE` (`DetectionCoverage`), `ACCOUNT_OVERVIEW` (`AccountOverview`), `RECOMMENDATION` (`Recommendations`),
+   * `RUNTIME_SIGNALS` (`RuntimeSignals`), `DISTRIBUTION` (`Distribution`), and `REPRESENTATIVE_RESOURCE` (`RepresentativeResources`).
+   *
    * @public
    */
   ObservationType: ObservationType | undefined;
 
   /**
-   * <p>Details about a GuardDuty finding. Set when <code>ObservationType</code> is <code>FINDING_DETAIL</code>.</p>
+   * Details about a GuardDuty finding. Set when `ObservationType` is `FINDING_DETAIL`.
+   *
    * @public
    */
   FindingDetail?: FindingDetail | undefined;
 
   /**
-   * <p>Details about an affected resource. Set when <code>ObservationType</code> is <code>RESOURCE</code>.</p>
+   * Details about an affected resource. Set when `ObservationType` is `RESOURCE`.
+   *
    * @public
    */
   Resource?: InvestigationResource | undefined;
 
   /**
-   * <p>Details about network activity. Set when <code>ObservationType</code> is <code>NETWORK_ACTIVITY</code>.</p>
+   * Details about network activity. Set when `ObservationType` is `NETWORK_ACTIVITY`.
+   *
    * @public
    */
   NetworkActivity?: NetworkActivity | undefined;
 
   /**
-   * <p>Details about login activity on an Amazon RDS database. Set when <code>ObservationType</code> is <code>RDS_LOGIN_ACTIVITY</code>.</p>
+   * Details about login activity on an Amazon RDS database. Set when `ObservationType` is `RDS_LOGIN_ACTIVITY`.
+   *
    * @public
    */
   RdsLoginActivity?: RdsLoginActivity | undefined;
 
   /**
-   * <p>Details about Amazon S3 activity. Set when <code>ObservationType</code> is <code>S3_ACTIVITY</code>.</p>
+   * Details about Amazon S3 activity. Set when `ObservationType` is `S3_ACTIVITY`.
+   *
    * @public
    */
   S3Activity?: S3Activity | undefined;
 
   /**
-   * <p>Details about Kubernetes activity. Set when <code>ObservationType</code> is <code>KUBERNETES_ACTIVITY</code>.</p>
+   * Details about Kubernetes activity. Set when `ObservationType` is `KUBERNETES_ACTIVITY`.
+   *
    * @public
    */
   KubernetesActivity?: KubernetesActivity | undefined;
 
   /**
-   * <p>Details about a malware scan. Set when <code>ObservationType</code> is <code>MALWARE_SCAN</code>.</p>
+   * Details about a malware scan. Set when `ObservationType` is `MALWARE_SCAN`.
+   *
    * @public
    */
   MalwareScan?: InvestigationMalwareScan | undefined;
 
   /**
-   * <p>Details about findings that are related to the investigated activity. Set when <code>ObservationType</code> is <code>RELATED_FINDINGS</code>.</p>
+   * Details about findings that are related to the investigated activity. Set when `ObservationType` is `RELATED_FINDINGS`.
+   *
    * @public
    */
   RelatedFindings?: RelatedFindings | undefined;
 
   /**
-   * <p>Details about your detection coverage. Set when <code>ObservationType</code> is <code>DETECTION_COVERAGE</code>.</p>
+   * Details about your detection coverage. Set when `ObservationType` is `DETECTION_COVERAGE`.
+   *
    * @public
    */
   DetectionCoverage?: DetectionCoverage | undefined;
 
   /**
-   * <p>Overview information about an account. Set when <code>ObservationType</code> is <code>ACCOUNT_OVERVIEW</code>.</p>
+   * Overview information about an account. Set when `ObservationType` is `ACCOUNT_OVERVIEW`.
+   *
    * @public
    */
   AccountOverview?: AccountOverview | undefined;
 
   /**
-   * <p>Recommended actions. Set when <code>ObservationType</code> is <code>RECOMMENDATION</code>.</p>
+   * Recommended actions. Set when `ObservationType` is `RECOMMENDATION`.
+   *
    * @public
    */
   Recommendations?: Recommendation[] | undefined;
 
   /**
-   * <p>A summary of runtime signals. Set when <code>ObservationType</code> is <code>RUNTIME_SIGNALS</code>.</p>
+   * A summary of runtime signals. Set when `ObservationType` is `RUNTIME_SIGNALS`.
+   *
    * @public
    */
   RuntimeSignals?: RuntimeSignals | undefined;
 
   /**
-   * <p>A breakdown of findings along one dimension. Set when <code>ObservationType</code> is <code>DISTRIBUTION</code>.</p>
+   * A breakdown of findings along one dimension. Set when `ObservationType` is `DISTRIBUTION`.
+   *
    * @public
    */
   Distribution?: Distribution | undefined;
 
   /**
-   * <p>Representative findings for the affected resources, one finding for each resource. Set when <code>ObservationType</code> is <code>REPRESENTATIVE_RESOURCE</code>.</p>
+   * Representative findings for the affected resources, one finding for each resource. Set when `ObservationType` is
+   * `REPRESENTATIVE_RESOURCE`.
+   *
    * @public
    */
   RepresentativeResources?: RepresentativeFinding[] | undefined;
 
   /**
-   * <p>The threat indicators associated with the observation, such as an IP address, a domain, or a file hash.</p>
+   * The threat indicators associated with the observation, such as an IP address, a domain, or a file hash.
+   *
    * @public
    */
   Indicators?: InvestigationIndicator[] | undefined;
 }
 
 /**
- * <p>Contains the structured details for an investigation record. Only the member that matches the record type is set.</p>
+ * Contains the structured details for an investigation record. Only the member that matches the record type is set.
+ *
  * @public
  */
 export type SupportingData =
@@ -6063,7 +7233,8 @@ export type SupportingData =
  */
 export namespace SupportingData {
   /**
-   * <p>Details about data that GuardDuty retrieved. Set for <code>FETCH</code> records.</p>
+   * Details about data that GuardDuty retrieved. Set for `FETCH` records.
+   *
    * @public
    */
   export interface FetchMember {
@@ -6075,7 +7246,8 @@ export namespace SupportingData {
   }
 
   /**
-   * <p>Details about an assessment that GuardDuty derived from the data. Set for <code>ANALYSIS</code> records.</p>
+   * Details about an assessment that GuardDuty derived from the data. Set for `ANALYSIS` records.
+   *
    * @public
    */
   export interface AnalysisMember {
@@ -6087,7 +7259,8 @@ export namespace SupportingData {
   }
 
   /**
-   * <p>Details about a fact that GuardDuty noted about your environment. Set for <code>OBSERVATION</code> records.</p>
+   * Details about a fact that GuardDuty noted about your environment. Set for `OBSERVATION` records.
+   *
    * @public
    */
   export interface ObservationMember {
@@ -6099,7 +7272,8 @@ export namespace SupportingData {
   }
 
   /**
-   * <p>Operational details about the investigation. Set for <code>METADATA</code> records.</p>
+   * Operational details about the investigation. Set for `METADATA` records.
+   *
    * @public
    */
   export interface MetadataMember {
@@ -6135,42 +7309,59 @@ export namespace SupportingData {
 }
 
 /**
- * <p>Contains information about one step in the reasoning that GuardDuty followed during an investigation.</p>
+ * Contains information about one step in the reasoning that GuardDuty followed during an investigation.
+ *
  * @public
  */
 export interface InvestigationRecord {
   /**
-   * <p>The unique identifier of the record.</p>
+   * The unique identifier of the record.
+   *
    * @public
    */
   RecordId: string | undefined;
 
   /**
-   * <p>The type of the record. Possible values:</p> <ul> <li> <p> <code>UPDATE</code> – A progress milestone, such as the request that started the investigation or a response from GuardDuty.</p> </li> <li> <p> <code>FETCH</code> – Data that GuardDuty retrieved for the investigation, such as a finding, a detector configuration, or a list of your member accounts. The record includes what GuardDuty requested and what it received.</p> </li> <li> <p> <code>OBSERVATION</code> – A fact that GuardDuty noted about your environment, such as the affected resource, the activity on that resource, or your detection coverage.</p> </li> <li> <p> <code>ANALYSIS</code> – An assessment that GuardDuty derived from the data, such as a threat assessment, a comparison against normal behavior, or a process lineage.</p> </li> <li> <p> <code>METADATA</code> – Operational details about the investigation itself, such as how long the investigation took.</p> </li> </ul>
+   * The type of the record. Possible values:
+   *
+   * - `UPDATE` – A progress milestone, such as the request that started the investigation or a response from GuardDuty.
+   * - `FETCH` – Data that GuardDuty retrieved for the investigation, such as a finding, a detector configuration, or a list of your member
+   *   accounts. The record includes what GuardDuty requested and what it received.
+   * - `OBSERVATION` – A fact that GuardDuty noted about your environment, such as the affected resource, the activity on that resource, or
+   *   your detection coverage.
+   * - `ANALYSIS` – An assessment that GuardDuty derived from the data, such as a threat assessment, a comparison against normal behavior,
+   *   or a process lineage.
+   * - `METADATA` – Operational details about the investigation itself, such as how long the investigation took.
+   *
    * @public
    */
   Type: RecordType | undefined;
 
   /**
-   * <p>A short title that describes the step.</p>
+   * A short title that describes the step.
+   *
    * @public
    */
   Title: string | undefined;
 
   /**
-   * <p>A plain-text explanation of the step. A narrative can span several paragraphs. Not every record includes a narrative.</p>
+   * A plain-text explanation of the step. A narrative can span several paragraphs. Not every record includes a narrative.
+   *
    * @public
    */
   Narrative?: string | undefined;
 
   /**
-   * <p>The timestamp at which GuardDuty created the record.</p>
+   * The timestamp at which GuardDuty created the record.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The structured details for the step. The member that is set matches the record type. <code>UPDATE</code> records never include supporting data, and records of other types don't always include it.</p>
+   * The structured details for the step. The member that is set matches the record type. `UPDATE` records never include supporting data,
+   * and records of other types don't always include it.
+   *
    * @public
    */
   SupportingData?: SupportingData | undefined;
@@ -6181,73 +7372,100 @@ export interface InvestigationRecord {
  */
 export interface ListInvestigationRecordsResponse {
   /**
-   * <p>The unique identifier of the investigation.</p>
+   * The unique identifier of the investigation.
+   *
    * @public
    */
   InvestigationId: string | undefined;
 
   /**
-   * <p>The current status of the investigation. Possible values are <code>RUNNING</code>, <code>COMPLETED</code>, and <code>FAILED</code>. Records are returned only when the status is <code>COMPLETED</code>. If the status is <code>RUNNING</code> or <code>FAILED</code>, the response contains an empty list of records and no <code>NextToken</code>.</p>
+   * The current status of the investigation. Possible values are `RUNNING`, `COMPLETED`, and `FAILED`. Records are returned only when the
+   * status is `COMPLETED`. If the status is `RUNNING` or `FAILED`, the response contains an empty list of records and no `NextToken`.
+   *
    * @public
    */
   Status: InvestigationStatus | undefined;
 
   /**
-   * <p>The records for the investigation, in the order that GuardDuty created them, oldest first. This list can contain fewer records than <code>MaxResults</code>, or no records, even when more records are available. To check for more records, use <code>NextToken</code>.</p>
+   * The records for the investigation, in the order that GuardDuty created them, oldest first. This list can contain fewer records than
+   * `MaxResults`, or no records, even when more records are available. To check for more records, use `NextToken`.
+   *
    * @public
    */
   Records: InvestigationRecord[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items. If this value is absent, there are no more records to retrieve.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items. If this value is absent, there are no more
+   * records to retrieve.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Contains the values that an investigation attribute must match. Specify <code>Equals</code>, <code>NotEquals</code>, or both, each with at least one value. If you specify both, an investigation must match both conditions.</p>
+ * Contains the values that an investigation attribute must match. Specify `Equals`, `NotEquals`, or both, each with at least one value.
+ * If you specify both, an investigation must match both conditions.
+ *
  * @public
  */
 export interface InvestigationFilterCondition {
   /**
-   * <p>The values to match. An investigation matches if its attribute value equals any of the specified values.</p>
+   * The values to match. An investigation matches if its attribute value equals any of the specified values.
+   *
    * @public
    */
   Equals?: string[] | undefined;
 
   /**
-   * <p>The values to exclude. An investigation matches only if its attribute value doesn't equal any of the specified values. An investigation that has no value for the attribute also matches.</p>
+   * The values to exclude. An investigation matches only if its attribute value doesn't equal any of the specified values. An investigation
+   * that has no value for the attribute also matches.
+   *
    * @public
    */
   NotEquals?: string[] | undefined;
 }
 
 /**
- * <p>Contains the criteria used to filter investigations.</p>
+ * Contains the criteria used to filter investigations.
+ *
  * @public
  */
 export interface InvestigationFilterCriteria {
   /**
-   * <p>A map of investigation attributes to the conditions that they must match. When you specify more than one attribute, an investigation must match the conditions for every attribute. Valid attributes and values:</p> <ul> <li> <p> <code>STATUS</code> – <code>RUNNING</code>, <code>COMPLETED</code>, and <code>FAILED</code>.</p> </li> <li> <p> <code>RISK_LEVEL</code> – <code>Info</code>, <code>Low</code>, <code>Medium</code>, <code>High</code>, and <code>Critical</code>.</p> </li> <li> <p> <code>CONFIDENCE</code> – <code>Unknown</code>, <code>Low</code>, <code>Medium</code>, and <code>High</code>.</p> </li> <li> <p> <code>FINDING_ID</code> – A finding ID, which is 32 lowercase hexadecimal characters.</p> </li> <li> <p> <code>INVESTIGATION_TYPE</code> – <code>FINDING</code>, <code>ACCOUNT</code>, and <code>ORGANIZATION</code>.</p> </li> </ul> <p>Values are case sensitive. GuardDuty sets the risk level, confidence, and investigation type of an investigation only when the investigation completes.</p>
+   * A map of investigation attributes to the conditions that they must match. When you specify more than one attribute, an investigation
+   * must match the conditions for every attribute. Valid attributes and values:
+   *
+   * - `STATUS` – `RUNNING`, `COMPLETED`, and `FAILED`.
+   * - `RISK_LEVEL` – `Info`, `Low`, `Medium`, `High`, and `Critical`.
+   * - `CONFIDENCE` – `Unknown`, `Low`, `Medium`, and `High`.
+   * - `FINDING_ID` – A finding ID, which is 32 lowercase hexadecimal characters.
+   * - `INVESTIGATION_TYPE` – `FINDING`, `ACCOUNT`, and `ORGANIZATION`.
+   *
+   * Values are case sensitive. GuardDuty sets the risk level, confidence, and investigation type of an investigation only when the
+   * investigation completes.
+   *
    * @public
    */
   Criterion?: Partial<Record<InvestigationFilterCriterionKey, InvestigationFilterCondition>> | undefined;
 }
 
 /**
- * <p>Contains information about the criteria used for sorting investigations.</p>
+ * Contains information about the criteria used for sorting investigations.
+ *
  * @public
  */
 export interface InvestigationSortCriteria {
   /**
-   * <p>The attribute by which to sort investigations.</p>
+   * The attribute by which to sort investigations.
+   *
    * @public
    */
   AttributeName?: InvestigationSortField | undefined;
 
   /**
-   * <p>The order in which the sorted results are to be displayed.</p>
+   * The order in which the sorted results are to be displayed.
+   *
    * @public
    */
   OrderBy?: OrderBy | undefined;
@@ -6258,109 +7476,135 @@ export interface InvestigationSortCriteria {
  */
 export interface ListInvestigationsRequest {
   /**
-   * <p>The unique ID of the GuardDuty detector whose investigations you want to list.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the GuardDuty detector whose investigations you want to list.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The criteria used to filter investigations. GuardDuty returns only the investigations that match all of the specified criteria.</p>
+   * The criteria used to filter investigations. GuardDuty returns only the investigations that match all of the specified criteria.
+   *
    * @public
    */
   FilterCriteria?: InvestigationFilterCriteria | undefined;
 
   /**
-   * <p>Represents the criteria used for sorting investigations.</p>
+   * Represents the criteria used for sorting investigations.
+   *
    * @public
    */
   SortCriteria?: InvestigationSortCriteria | undefined;
 
   /**
-   * <p>You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Contains summary information about a GuardDuty investigation.</p>
+ * Contains summary information about a GuardDuty investigation.
+ *
  * @public
  */
 export interface InvestigationSummary {
   /**
-   * <p>The unique identifier of the investigation.</p>
+   * The unique identifier of the investigation.
+   *
    * @public
    */
   InvestigationId?: string | undefined;
 
   /**
-   * <p>The current status of the investigation.</p>
+   * The current status of the investigation.
+   *
    * @public
    */
   Status?: InvestigationStatus | undefined;
 
   /**
-   * <p>The natural-language prompt that initiated this investigation.</p>
+   * The natural-language prompt that initiated this investigation.
+   *
    * @public
    */
   TriggerPrompt?: string | undefined;
 
   /**
-   * <p>The assessed risk level of the investigated threat.</p>
+   * The assessed risk level of the investigated threat.
+   *
    * @public
    */
   RiskLevel?: RiskLevel | undefined;
 
   /**
-   * <p>The confidence level of the investigation's assessment.</p>
+   * The confidence level of the investigation's assessment.
+   *
    * @public
    */
   Confidence?: Confidence | undefined;
 
   /**
-   * <p>A short title summarizing the investigation.</p>
+   * A short title summarizing the investigation.
+   *
    * @public
    */
   Title?: string | undefined;
 
   /**
-   * <p>The type of investigation. Possible values are <code>FINDING</code>, <code>ACCOUNT</code>, and <code>ORGANIZATION</code>. GuardDuty sets this field when the investigation completes.</p>
+   * The type of investigation. Possible values are `FINDING`, `ACCOUNT`, and `ORGANIZATION`. GuardDuty sets this field when the
+   * investigation completes.
+   *
    * @public
    */
   InvestigationType?: InvestigationType | undefined;
 
   /**
-   * <p>For a <code>FINDING</code> investigation, the ID of the finding that the investigation analyzed. GuardDuty sets this field when the investigation completes.</p>
+   * For a `FINDING` investigation, the ID of the finding that the investigation analyzed. GuardDuty sets this field when the investigation
+   * completes.
+   *
    * @public
    */
   FindingId?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID associated with the investigation.</p>
+   * The Amazon Web Services account ID associated with the investigation.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>For an <code>ORGANIZATION</code> investigation, the ID of the administrator account of the organization that the investigation analyzed. GuardDuty sets this field when the investigation completes.</p>
+   * For an `ORGANIZATION` investigation, the ID of the administrator account of the organization that the investigation analyzed. GuardDuty
+   * sets this field when the investigation completes.
+   *
    * @public
    */
   AdminAccountId?: string | undefined;
 
   /**
-   * <p>The timestamp at which the investigation started.</p>
+   * The timestamp at which the investigation started.
+   *
    * @public
    */
   StartTime?: Date | undefined;
 
   /**
-   * <p>The timestamp at which the investigation completed.</p>
+   * The timestamp at which the investigation completed.
+   *
    * @public
    */
   EndTime?: Date | undefined;
@@ -6371,13 +7615,15 @@ export interface InvestigationSummary {
  */
 export interface ListInvestigationsResponse {
   /**
-   * <p>A list of investigation summaries associated with the specified detector.</p>
+   * A list of investigation summaries associated with the specified detector.
+   *
    * @public
    */
   Investigations: InvestigationSummary[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6388,43 +7634,53 @@ export interface ListInvestigationsResponse {
  */
 export interface ListInvitationsRequest {
   /**
-   * <p>You can use this parameter to indicate the maximum number of items that you want in the response. The default value is 50. The maximum value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items that you want in the response. The default value is 50. The maximum
+   * value is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Contains information about the invitation to become a member account.</p>
+ * Contains information about the invitation to become a member account.
+ *
  * @public
  */
 export interface Invitation {
   /**
-   * <p>The ID of the account that the invitation was sent from.</p>
+   * The ID of the account that the invitation was sent from.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The ID of the invitation. This value is used to validate the inviter account to the member account.</p>
+   * The ID of the invitation. This value is used to validate the inviter account to the member account.
+   *
    * @public
    */
   InvitationId?: string | undefined;
 
   /**
-   * <p>The status of the relationship between the inviter and invitee accounts.</p>
+   * The status of the relationship between the inviter and invitee accounts.
+   *
    * @public
    */
   RelationshipStatus?: string | undefined;
 
   /**
-   * <p>The timestamp when the invitation was sent.</p>
+   * The timestamp when the invitation was sent.
+   *
    * @public
    */
   InvitedAt?: string | undefined;
@@ -6435,13 +7691,15 @@ export interface Invitation {
  */
 export interface ListInvitationsResponse {
   /**
-   * <p>A list of invitation descriptions.</p>
+   * A list of invitation descriptions.
+   *
    * @public
    */
   Invitations?: Invitation[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6452,19 +7710,28 @@ export interface ListInvitationsResponse {
  */
 export interface ListIPSetsRequest {
   /**
-   * <p>The unique ID of the detector that is associated with IPSet.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that is associated with IPSet.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50. The maximum value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50. The maximum value
+   * is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6475,13 +7742,15 @@ export interface ListIPSetsRequest {
  */
 export interface ListIPSetsResponse {
   /**
-   * <p>The IDs of the IPSet resources.</p>
+   * The IDs of the IPSet resources.
+   *
    * @public
    */
   IpSetIds: string[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6492,19 +7761,24 @@ export interface ListIPSetsResponse {
  */
 export interface ListMalwareProtectionPlansRequest {
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of <code>NextToken</code> from the previous response to continue listing data. The default page size is 100 plans.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of `NextToken` from the previous response to continue
+   * listing data. The default page size is 100 plans.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Information about the Malware Protection plan resource.</p>
+ * Information about the Malware Protection plan resource.
+ *
  * @public
  */
 export interface MalwareProtectionPlanSummary {
   /**
-   * <p>A unique identifier associated with Malware Protection plan.</p>
+   * A unique identifier associated with Malware Protection plan.
+   *
    * @public
    */
   MalwareProtectionPlanId?: string | undefined;
@@ -6515,43 +7789,54 @@ export interface MalwareProtectionPlanSummary {
  */
 export interface ListMalwareProtectionPlansResponse {
   /**
-   * <p>A list of unique identifiers associated with each Malware Protection plan.</p>
+   * A list of unique identifiers associated with each Malware Protection plan.
+   *
    * @public
    */
   MalwareProtectionPlans?: MalwareProtectionPlanSummary[] | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of <code>NextToken</code> from the previous response to continue listing data.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of `NextToken` from the previous response to continue
+   * listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Represents a condition that when matched will be added to the response of the operation. Irrespective of using any filter criteria, an administrator account can view the scan entries for all of its member accounts. However, each member account can view the scan entries only for their own account.</p>
+ * Represents a condition that when matched will be added to the response of the operation. Irrespective of using any filter criteria, an
+ * administrator account can view the scan entries for all of its member accounts. However, each member account can view the scan entries
+ * only for their own account.
+ *
  * @public
  */
 export interface ListMalwareScansFilterCriterion {
   /**
-   * <p>An enum value representing possible scan properties to match with given scan entries.</p>
+   * An enum value representing possible scan properties to match with given scan entries.
+   *
    * @public
    */
   ListMalwareScansCriterionKey?: ListMalwareScansCriterionKey | undefined;
 
   /**
-   * <p>Contains information about the condition.</p>
+   * Contains information about the condition.
+   *
    * @public
    */
   FilterCondition?: FilterCondition | undefined;
 }
 
 /**
- * <p>Represents the criteria used to filter the malware scan entries.</p>
+ * Represents the criteria used to filter the malware scan entries.
+ *
  * @public
  */
 export interface ListMalwareScansFilterCriteria {
   /**
-   * <p>Represents a condition that when matched will be added to the response of the operation.</p>
+   * Represents a condition that when matched will be added to the response of the operation.
+   *
    * @public
    */
   ListMalwareScansFilterCriterion?: ListMalwareScansFilterCriterion[] | undefined;
@@ -6562,79 +7847,96 @@ export interface ListMalwareScansFilterCriteria {
  */
 export interface ListMalwareScansRequest {
   /**
-   * <p>You can use this parameter to indicate the maximum number of items that you want in the response. The default value is 50. The maximum value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items that you want in the response. The default value is 50. The maximum
+   * value is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing results.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Represents the criteria used to filter the malware scan entries.</p>
+   * Represents the criteria used to filter the malware scan entries.
+   *
    * @public
    */
   FilterCriteria?: ListMalwareScansFilterCriteria | undefined;
 
   /**
-   * <p>Represents the criteria used for sorting malware scan entries.</p>
+   * Represents the criteria used for sorting malware scan entries.
+   *
    * @public
    */
   SortCriteria?: SortCriteria | undefined;
 }
 
 /**
- * <p>Contains information about a particular malware scan.</p>
+ * Contains information about a particular malware scan.
+ *
  * @public
  */
 export interface MalwareScan {
   /**
-   * <p>Amazon Resource Name (ARN) of the resource for the given malware scan.</p>
+   * Amazon Resource Name (ARN) of the resource for the given malware scan.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The type of resource that was scanned for malware.</p>
+   * The type of resource that was scanned for malware.
+   *
    * @public
    */
   ResourceType?: MalwareProtectionResourceType | undefined;
 
   /**
-   * <p>A unique identifier that gets generated when you invoke the API without any error. Each malware scan has a corresponding scan ID. Using this scan ID, you can monitor the status of your malware scan.</p>
+   * A unique identifier that gets generated when you invoke the API without any error. Each malware scan has a corresponding scan ID. Using
+   * this scan ID, you can monitor the status of your malware scan.
+   *
    * @public
    */
   ScanId?: string | undefined;
 
   /**
-   * <p>An enum value representing the current status of the malware scan.</p>
+   * An enum value representing the current status of the malware scan.
+   *
    * @public
    */
   ScanStatus?: MalwareProtectionScanStatus | undefined;
 
   /**
-   * <p>An enum value representing the result of the malware scan.</p>
+   * An enum value representing the result of the malware scan.
+   *
    * @public
    */
   ScanResultStatus?: ScanResultStatus | undefined;
 
   /**
-   * <p>An enum value representing the type of scan that was initiated.</p>
+   * An enum value representing the type of scan that was initiated.
+   *
    * @public
    */
   ScanType?: MalwareProtectionScanType | undefined;
 
   /**
-   * <p>The timestamp representing when the malware scan was started.</p>
+   * The timestamp representing when the malware scan was started.
+   *
    * @public
    */
   ScanStartedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp representing when the malware scan was completed.</p>
+   * The timestamp representing when the malware scan was completed.
+   *
    * @public
    */
   ScanCompletedAt?: Date | undefined;
@@ -6645,13 +7947,15 @@ export interface MalwareScan {
  */
 export interface ListMalwareScansResponse {
   /**
-   * <p>The list of malware scans associated with the provided input parameters.</p>
+   * The list of malware scans associated with the provided input parameters.
+   *
    * @public
    */
   Scans: MalwareScan[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more scans.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more scans.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6662,25 +7966,37 @@ export interface ListMalwareScansResponse {
  */
 export interface ListMembersRequest {
   /**
-   * <p>The unique ID of the detector that is associated with the member.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that is associated with the member.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50. The maximum value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50. The maximum value
+   * is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Specifies whether to only return associated members or to return all members (including members who haven't been invited yet or have been disassociated). Member accounts must have been previously associated with the GuardDuty administrator account using <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_CreateMembers.html"> <code>Create Members</code> </a>. </p>
+   * Specifies whether to only return associated members or to return all members (including members who haven't been invited yet or have
+   * been disassociated). Member accounts must have been previously associated with the GuardDuty administrator account using
+   * [`Create Members`](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_CreateMembers.html).
+   *
    * @public
    */
   OnlyAssociated?: string | undefined;
@@ -6691,13 +8007,17 @@ export interface ListMembersRequest {
  */
 export interface ListMembersResponse {
   /**
-   * <p>A list of members.</p> <note> <p>The values for <code>email</code> and <code>invitedAt</code> are available only if the member accounts are added by invitation.</p> </note>
+   * A list of members.
+   *
+   * > **Note:** The values for `email` and `invitedAt` are available only if the member accounts are added by invitation.
+   *
    * @public
    */
   Members?: Member[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6708,13 +8028,17 @@ export interface ListMembersResponse {
  */
 export interface ListOrganizationAdminAccountsRequest {
   /**
-   * <p>The maximum number of results to return in the response.</p>
+   * The maximum number of results to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the <code>NextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+   * A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request
+   * to a list action. For subsequent calls, use the `NextToken` value returned from the previous request to continue listing results after
+   * the first page.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6725,13 +8049,15 @@ export interface ListOrganizationAdminAccountsRequest {
  */
 export interface ListOrganizationAdminAccountsResponse {
   /**
-   * <p>A list of accounts configured as GuardDuty delegated administrators.</p>
+   * A list of accounts configured as GuardDuty delegated administrators.
+   *
    * @public
    */
   AdminAccounts?: AdminAccount[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6742,19 +8068,27 @@ export interface ListOrganizationAdminAccountsResponse {
  */
 export interface ListPublishingDestinationsRequest {
   /**
-   * <p>The detector ID for which you want to retrieve the publishing destination.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The detector ID for which you want to retrieve the publishing destination.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in the response.</p>
+   * The maximum number of results to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the <code>NextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+   * A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request
+   * to a list action. For subsequent calls, use the `NextToken` value returned from the previous request to continue listing results after
+   * the first page.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6765,13 +8099,17 @@ export interface ListPublishingDestinationsRequest {
  */
 export interface ListPublishingDestinationsResponse {
   /**
-   * <p>A <code>Destinations</code> object that includes information about each publishing destination returned.</p>
+   * A `Destinations` object that includes information about each publishing destination returned.
+   *
    * @public
    */
   Destinations: Destination[] | undefined;
 
   /**
-   * <p>A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request to a list action. For subsequent calls, use the <code>NextToken</code> value returned from the previous request to continue listing results after the first page.</p>
+   * A token to use for paginating results that are returned in the response. Set the value of this parameter to null for the first request
+   * to a list action. For subsequent calls, use the `NextToken` value returned from the previous request to continue listing results after
+   * the first page.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6782,7 +8120,8 @@ export interface ListPublishingDestinationsResponse {
  */
 export interface ListTagsForResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) for the given GuardDuty resource. </p>
+   * The Amazon Resource Name (ARN) for the given GuardDuty resource.
+   *
    * @public
    */
   ResourceArn: string | undefined;
@@ -6793,7 +8132,8 @@ export interface ListTagsForResourceRequest {
  */
 export interface ListTagsForResourceResponse {
   /**
-   * <p>The tags associated with the resource.</p>
+   * The tags associated with the resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -6804,19 +8144,27 @@ export interface ListTagsForResourceResponse {
  */
 export interface ListThreatEntitySetsRequest {
   /**
-   * <p>The unique ID of the GuardDuty detector that is associated with this threat entity set.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the GuardDuty detector that is associated with this threat entity set.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6827,13 +8175,15 @@ export interface ListThreatEntitySetsRequest {
  */
 export interface ListThreatEntitySetsResponse {
   /**
-   * <p>The IDs of the threat entity set resources.</p>
+   * The IDs of the threat entity set resources.
+   *
    * @public
    */
   ThreatEntitySetIds: string[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6844,19 +8194,28 @@ export interface ListThreatEntitySetsResponse {
  */
 export interface ListThreatIntelSetsRequest {
   /**
-   * <p>The unique ID of the detector that is associated with the threatIntelSet.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that is associated with the threatIntelSet.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>You can use this parameter to indicate the maximum number of items that you want in the response. The default value is 50. The maximum value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items that you want in the response. The default value is 50. The maximum
+   * value is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter to paginate results in the response. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data.</p>
+   * You can use this parameter to paginate results in the response. Set the value of this parameter to null on your first call to the list
+   * action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to
+   * continue listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6867,13 +8226,15 @@ export interface ListThreatIntelSetsRequest {
  */
 export interface ListThreatIntelSetsResponse {
   /**
-   * <p>The IDs of the ThreatIntelSet resources.</p>
+   * The IDs of the ThreatIntelSet resources.
+   *
    * @public
    */
   ThreatIntelSetIds: string[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6884,19 +8245,27 @@ export interface ListThreatIntelSetsResponse {
  */
 export interface ListTrustedEntitySetsRequest {
   /**
-   * <p>The unique ID of the GuardDuty detector that is associated with this threat entity set.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the GuardDuty detector that is associated with this threat entity set.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50.</p>
+   * You can use this parameter to indicate the maximum number of items you want in the response. The default value is 50.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue listing data.</p>
+   * You can use this parameter when paginating results. Set the value of this parameter to null on your first call to the list action. For
+   * subsequent calls to the action, fill nextToken in the request with the value of NextToken from the previous response to continue
+   * listing data.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6907,37 +8276,43 @@ export interface ListTrustedEntitySetsRequest {
  */
 export interface ListTrustedEntitySetsResponse {
   /**
-   * <p>The IDs of the trusted entity set resources.</p>
+   * The IDs of the trusted entity set resources.
+   *
    * @public
    */
   TrustedEntitySetIds: string[] | undefined;
 
   /**
-   * <p>The pagination parameter to be used on the next list operation to retrieve more items.</p>
+   * The pagination parameter to be used on the next list operation to retrieve more items.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>The S3 object path to initiate a scan, including bucket name, object key, and optional version ID.</p>
+ * The S3 object path to initiate a scan, including bucket name, object key, and optional version ID.
+ *
  * @public
  */
 export interface S3ObjectForSendObjectMalwareScan {
   /**
-   * <p>The name of the S3 bucket containing the object to scan. The bucket must have GuardDuty Malware Protection enabled.</p>
+   * The name of the S3 bucket containing the object to scan. The bucket must have GuardDuty Malware Protection enabled.
+   *
    * @public
    */
   Bucket?: string | undefined;
 
   /**
-   * <p>The key (name) of the S3 object to scan for malware. This must be the full key path of the object within the bucket.</p>
+   * The key (name) of the S3 object to scan for malware. This must be the full key path of the object within the bucket.
+   *
    * @public
    */
   Key?: string | undefined;
 
   /**
-   * <p>The version ID of the S3 object to scan. If not specified, the latest version of the object is scanned.</p>
+   * The version ID of the S3 object to scan. If not specified, the latest version of the object is scanned.
+   *
    * @public
    */
   VersionId?: string | undefined;
@@ -6948,7 +8323,8 @@ export interface S3ObjectForSendObjectMalwareScan {
  */
 export interface SendObjectMalwareScanRequest {
   /**
-   * <p>The S3 object information for the object you want to scan. The bucket must have a Malware Protection plan configured to use this API.</p>
+   * The S3 object information for the object you want to scan. The bucket must have a Malware Protection plan configured to use this API.
+   *
    * @public
    */
   S3Object?: S3ObjectForSendObjectMalwareScan | undefined;
@@ -6960,42 +8336,50 @@ export interface SendObjectMalwareScanRequest {
 export interface SendObjectMalwareScanResponse {}
 
 /**
- * <p>Contains information about the recovery point configuration for scanning backup data from Amazon Web Services Backup.</p>
+ * Contains information about the recovery point configuration for scanning backup data from Amazon Web Services Backup.
+ *
  * @public
  */
 export interface RecoveryPoint {
   /**
-   * <p>The name of the Amazon Web Services Backup vault that contains the name of the recovery point to be scanned.</p>
+   * The name of the Amazon Web Services Backup vault that contains the name of the recovery point to be scanned.
+   *
    * @public
    */
   BackupVaultName: string | undefined;
 
   /**
-   * <p>Contains information about the time range within the continuous backup in Amazon Web Services Backup to scan.</p>
+   * Contains information about the time range within the continuous backup in Amazon Web Services Backup to scan.
+   *
    * @public
    */
   ContinuousScanDetails?: ContinuousScanDetails | undefined;
 }
 
 /**
- * <p>Contains information about the configuration to be used for the malware scan.</p>
+ * Contains information about the configuration to be used for the malware scan.
+ *
  * @public
  */
 export interface StartMalwareScanConfiguration {
   /**
-   * <p>Amazon Resource Name (ARN) of the IAM role that is used for scanning the resource.</p>
+   * Amazon Resource Name (ARN) of the IAM role that is used for scanning the resource.
+   *
    * @public
    */
   Role: string | undefined;
 
   /**
-   * <p>Contains information about the incremental scan configuration. When specified, the scan will only process changes since the baseline resource.</p>
+   * Contains information about the incremental scan configuration. When specified, the scan will only process changes since the baseline
+   * resource.
+   *
    * @public
    */
   IncrementalScanDetails?: IncrementalScanDetails | undefined;
 
   /**
-   * <p>Contains information about the recovery point configuration for the requested scan.</p>
+   * Contains information about the recovery point configuration for the requested scan.
+   *
    * @public
    */
   RecoveryPoint?: RecoveryPoint | undefined;
@@ -7006,19 +8390,22 @@ export interface StartMalwareScanConfiguration {
  */
 export interface StartMalwareScanRequest {
   /**
-   * <p>Amazon Resource Name (ARN) of the resource for which you invoked the API.</p>
+   * Amazon Resource Name (ARN) of the resource for which you invoked the API.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>The idempotency token for the create request.</p>
+   * The idempotency token for the create request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>Contains information about the configuration to be used for the malware scan.</p>
+   * Contains information about the configuration to be used for the malware scan.
+   *
    * @public
    */
   ScanConfiguration?: StartMalwareScanConfiguration | undefined;
@@ -7029,7 +8416,9 @@ export interface StartMalwareScanRequest {
  */
 export interface StartMalwareScanResponse {
   /**
-   * <p>A unique identifier that gets generated when you invoke the API without any error. Each malware scan has a corresponding scan ID. Using this scan ID, you can monitor the status of your malware scan.</p>
+   * A unique identifier that gets generated when you invoke the API without any error. Each malware scan has a corresponding scan ID. Using
+   * this scan ID, you can monitor the status of your malware scan.
+   *
    * @public
    */
   ScanId?: string | undefined;
@@ -7040,13 +8429,18 @@ export interface StartMalwareScanResponse {
  */
 export interface StartMonitoringMembersRequest {
   /**
-   * <p>The unique ID of the detector of the GuardDuty administrator account associated with the member accounts to monitor.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector of the GuardDuty administrator account associated with the member accounts to monitor.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>A list of account IDs of the GuardDuty member accounts to start monitoring.</p>
+   * A list of account IDs of the GuardDuty member accounts to start monitoring.
+   *
    * @public
    */
   AccountIds: string[] | undefined;
@@ -7057,7 +8451,8 @@ export interface StartMonitoringMembersRequest {
  */
 export interface StartMonitoringMembersResponse {
   /**
-   * <p>A list of objects that contain the unprocessed account and a result string that explains why it was unprocessed.</p>
+   * A list of objects that contain the unprocessed account and a result string that explains why it was unprocessed.
+   *
    * @public
    */
   UnprocessedAccounts: UnprocessedAccount[] | undefined;
@@ -7068,13 +8463,18 @@ export interface StartMonitoringMembersResponse {
  */
 export interface StopMonitoringMembersRequest {
   /**
-   * <p>The unique ID of the detector associated with the GuardDuty administrator account that is monitoring member accounts.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector associated with the GuardDuty administrator account that is monitoring member accounts.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>A list of account IDs for the member accounts to stop monitoring.</p>
+   * A list of account IDs for the member accounts to stop monitoring.
+   *
    * @public
    */
   AccountIds: string[] | undefined;
@@ -7085,7 +8485,9 @@ export interface StopMonitoringMembersRequest {
  */
 export interface StopMonitoringMembersResponse {
   /**
-   * <p>A list of objects that contain an accountId for each account that could not be processed, and a result string that indicates why the account was not processed. </p>
+   * A list of objects that contain an accountId for each account that could not be processed, and a result string that indicates why the
+   * account was not processed.
+   *
    * @public
    */
   UnprocessedAccounts: UnprocessedAccount[] | undefined;
@@ -7096,13 +8498,15 @@ export interface StopMonitoringMembersResponse {
  */
 export interface TagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) for the GuardDuty resource to apply a tag to.</p>
+   * The Amazon Resource Name (ARN) for the GuardDuty resource to apply a tag to.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>The tags to be added to a resource.</p>
+   * The tags to be added to a resource.
+   *
    * @public
    */
   Tags: Record<string, string> | undefined;
@@ -7118,13 +8522,18 @@ export interface TagResourceResponse {}
  */
 export interface UnarchiveFindingsRequest {
   /**
-   * <p>The ID of the detector associated with the findings to unarchive.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The ID of the detector associated with the findings to unarchive.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The IDs of the findings to unarchive.</p>
+   * The IDs of the findings to unarchive.
+   *
    * @public
    */
   FindingIds: string[] | undefined;
@@ -7140,13 +8549,15 @@ export interface UnarchiveFindingsResponse {}
  */
 export interface UntagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) for the resource to remove tags from.</p>
+   * The Amazon Resource Name (ARN) for the resource to remove tags from.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>The tag keys to remove from the resource.</p>
+   * The tag keys to remove from the resource.
+   *
    * @public
    */
   TagKeys: string[] | undefined;
@@ -7162,19 +8573,22 @@ export interface UntagResourceResponse {}
  */
 export interface UpdateCustomDetectionRuleAssociationRequest {
   /**
-   * <p>The unique identifier for the custom detection rule.</p>
+   * The unique identifier for the custom detection rule.
+   *
    * @public
    */
   RuleId: string | undefined;
 
   /**
-   * <p>The unique identifier for the association to update.</p>
+   * The unique identifier for the association to update.
+   *
    * @public
    */
   AssociationId: string | undefined;
 
   /**
-   * <p>The rule execution mode. Valid values: <code>LIVE</code> | <code>DRY_RUN</code>.</p>
+   * The rule execution mode. Valid values: `LIVE` | `DRY_RUN`.
+   *
    * @public
    */
   Mode: AssociationMode | undefined;
@@ -7190,25 +8604,29 @@ export interface UpdateCustomDetectionRuleAssociationResponse {}
  */
 export interface UpdateCustomDetectionRuleOrgConfigurationRequest {
   /**
-   * <p>The unique identifier for the custom detection rule.</p>
+   * The unique identifier for the custom detection rule.
+   *
    * @public
    */
   RuleId: string | undefined;
 
   /**
-   * <p>The execution mode of the organization configuration. Valid values: <code>LIVE</code> | <code>DRY_RUN</code>.</p>
+   * The execution mode of the organization configuration. Valid values: `LIVE` | `DRY_RUN`.
+   *
    * @public
    */
   Mode: AssociationMode | undefined;
 
   /**
-   * <p>The account IDs to include in the organization configuration. Mutually exclusive with <code>ExcludeAccountIds</code>.</p>
+   * The account IDs to include in the organization configuration. Mutually exclusive with `ExcludeAccountIds`.
+   *
    * @public
    */
   IncludeAccountIds?: string[] | undefined;
 
   /**
-   * <p>The account IDs to exclude from the organization configuration. Mutually exclusive with <code>IncludeAccountIds</code>.</p>
+   * The account IDs to exclude from the organization configuration. Mutually exclusive with `IncludeAccountIds`.
+   *
    * @public
    */
   ExcludeAccountIds?: string[] | undefined;
@@ -7224,25 +8642,35 @@ export interface UpdateCustomDetectionRuleOrgConfigurationResponse {}
  */
 export interface UpdateDetectorRequest {
   /**
-   * <p>The unique ID of the detector to update.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector to update.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>Specifies whether the detector is enabled or not enabled.</p>
+   * Specifies whether the detector is enabled or not enabled.
+   *
    * @public
    */
   Enable?: boolean | undefined;
 
   /**
-   * <p>An enum value that specifies how frequently findings are exported, such as to CloudWatch Events.</p>
+   * An enum value that specifies how frequently findings are exported, such as to CloudWatch Events.
+   *
    * @public
    */
   FindingPublishingFrequency?: FindingPublishingFrequency | undefined;
 
   /**
-   * <p>Describes which data sources will be updated.</p> <p>There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where GuardDuty is presently supported. For more information, see <a href="https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_regions.html">Regions and endpoints</a>.</p>
+   * Describes which data sources will be updated.
+   *
+   * There might be regional differences because some data sources might not be available in all the Amazon Web Services Regions where
+   * GuardDuty is presently supported. For more information, see [Regions and
+   * endpoints](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_regions.html).
    *
    * @deprecated This parameter is deprecated, use Features instead.
    * @public
@@ -7250,7 +8678,8 @@ export interface UpdateDetectorRequest {
   DataSources?: DataSourceConfigurations | undefined;
 
   /**
-   * <p>Provides the features that will be updated for the detector.</p>
+   * Provides the features that will be updated for the detector.
+   *
    * @public
    */
   Features?: DetectorFeatureConfiguration[] | undefined;
@@ -7266,37 +8695,739 @@ export interface UpdateDetectorResponse {}
  */
 export interface UpdateFilterRequest {
   /**
-   * <p>The unique ID of the detector that specifies the GuardDuty service where you want to update a filter.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that specifies the GuardDuty service where you want to update a filter.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The name of the filter.</p>
+   * The name of the filter.
+   *
    * @public
    */
   FilterName: string | undefined;
 
   /**
-   * <p>The description of the filter. Valid characters include alphanumeric characters, and special characters such as hyphen, period, colon, underscore, parentheses (<code>\{ \}</code>, <code>[ ]</code>, and <code>( )</code>), forward slash, horizontal tab, vertical tab, newline, form feed, return, and whitespace.</p>
+   * The description of the filter. Valid characters include alphanumeric characters, and special characters such as hyphen, period, colon,
+   * underscore, parentheses (`\{ \}`, `[ ]`, and `( )`), forward slash, horizontal tab, vertical tab, newline, form feed, return, and
+   * whitespace.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Specifies the action that is to be applied to the findings that match the filter.</p> <p>Default: NOOP</p>
+   * Specifies the action that is to be applied to the findings that match the filter.
+   *
+   * Default: NOOP
+   *
    * @public
    */
   Action?: FilterAction | undefined;
 
   /**
-   * <p>Specifies the position of the filter in the list of current filters. Also specifies the order in which this filter is applied to the findings.</p>
+   * Specifies the position of the filter in the list of current filters. Also specifies the order in which this filter is applied to the
+   * findings.
+   *
    * @public
    */
   Rank?: number | undefined;
 
   /**
-   * <p>Represents the criteria to be used in the filter for querying findings. The following fields are available for filtering:</p> <ul> <li> <p>accountId</p> </li> <li> <p>arn</p> </li> <li> <p>associatedAttackSequenceArn</p> </li> <li> <p>confidence</p> </li> <li> <p>createdAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>id</p> </li> <li> <p>partition</p> </li> <li> <p>region</p> </li> <li> <p>resource.accessKeyDetails.accessKeyId</p> </li> <li> <p>resource.accessKeyDetails.principalId</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.accessKeyId</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.accountId</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.arn</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.principalId</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.attributes.mfaAuthenticated</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.ec2RoleDelivery</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.invokedBy</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.accountId</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.arn</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.principalId</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.type</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.userName</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.sourceIdentity</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.attributes</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.federatedProvider</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.type</p> </li> <li> <p>resource.accessKeyDetails.userIdentity.userName</p> </li> <li> <p>resource.accessKeyDetails.userName</p> </li> <li> <p>resource.accessKeyDetails.userType</p> </li> <li> <p>resource.bedrockGuardrailDetails.guardrailArn</p> </li> <li> <p>resource.bedrockGuardrailDetails.guardrailVersion</p> </li> <li> <p>resource.containerDetails.containerRuntime</p> </li> <li> <p>resource.containerDetails.id</p> </li> <li> <p>resource.containerDetails.image</p> </li> <li> <p>resource.containerDetails.imagePrefix</p> </li> <li> <p>resource.containerDetails.name</p> </li> <li> <p>resource.containerDetails.securityContext.allowPrivilegeEscalation</p> </li> <li> <p>resource.containerDetails.securityContext.privileged</p> </li> <li> <p>resource.containerDetails.volumeMounts.mountPath</p> </li> <li> <p>resource.containerDetails.volumeMounts.name</p> </li> <li> <p>resource.ebsSnapshotDetails.snapshotArn</p> </li> <li> <p>resource.ebsVolumeDetails.scannedVolumeDetails.deviceName</p> </li> <li> <p>resource.ebsVolumeDetails.scannedVolumeDetails.encryptionType</p> </li> <li> <p>resource.ebsVolumeDetails.scannedVolumeDetails.kmsKeyArn</p> </li> <li> <p>resource.ebsVolumeDetails.scannedVolumeDetails.snapshotArn</p> </li> <li> <p>resource.ebsVolumeDetails.scannedVolumeDetails.volumeArn</p> </li> <li> <p>resource.ebsVolumeDetails.scannedVolumeDetails.volumeSizeInGB</p> </li> <li> <p>resource.ebsVolumeDetails.scannedVolumeDetails.volumeType</p> </li> <li> <p>resource.ebsVolumeDetails.skippedVolumeDetails.deviceName</p> </li> <li> <p>resource.ebsVolumeDetails.skippedVolumeDetails.encryptionType</p> </li> <li> <p>resource.ebsVolumeDetails.skippedVolumeDetails.kmsKeyArn</p> </li> <li> <p>resource.ebsVolumeDetails.skippedVolumeDetails.snapshotArn</p> </li> <li> <p>resource.ebsVolumeDetails.skippedVolumeDetails.volumeArn</p> </li> <li> <p>resource.ebsVolumeDetails.skippedVolumeDetails.volumeSizeInGB</p> </li> <li> <p>resource.ebsVolumeDetails.skippedVolumeDetails.volumeType</p> </li> <li> <p>resource.ec2ImageDetails.imageArn</p> </li> <li> <p>resource.ecsClusterDetails.activeServicesCount</p> </li> <li> <p>resource.ecsClusterDetails.arn</p> </li> <li> <p>resource.ecsClusterDetails.name</p> </li> <li> <p>resource.ecsClusterDetails.registeredContainerInstancesCount</p> </li> <li> <p>resource.ecsClusterDetails.runningTasksCount</p> </li> <li> <p>resource.ecsClusterDetails.status</p> </li> <li> <p>resource.ecsClusterDetails.tags.key</p> </li> <li> <p>resource.ecsClusterDetails.tags.value</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.arn</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.containers.containerRuntime</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.containers.id</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.containers.image</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.containers.imagePrefix</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.containers.name</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.containers.securityContext.allowPrivilegeEscalation</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.containers.securityContext.privileged</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.containers.volumeMounts.mountPath</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.containers.volumeMounts.name</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.createdAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.definitionArn</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.group</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.launchType</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.startedAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.startedBy</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.tags.key</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.tags.value</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.version</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.volumes.hostPath.path</p> </li> <li> <p>resource.ecsClusterDetails.taskDetails.volumes.name</p> </li> <li> <p>resource.eksClusterDetails.arn</p> </li> <li> <p>resource.eksClusterDetails.createdAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>resource.eksClusterDetails.name</p> </li> <li> <p>resource.eksClusterDetails.status</p> </li> <li> <p>resource.eksClusterDetails.tags.key</p> </li> <li> <p>resource.eksClusterDetails.tags.value</p> </li> <li> <p>resource.eksClusterDetails.vpcId</p> </li> <li> <p>resource.instanceDetails.availabilityZone</p> </li> <li> <p>resource.instanceDetails.iamInstanceProfile.arn</p> </li> <li> <p>resource.instanceDetails.iamInstanceProfile.id</p> </li> <li> <p>resource.instanceDetails.imageDescription</p> </li> <li> <p>resource.instanceDetails.imageId</p> </li> <li> <p>resource.instanceDetails.instanceId</p> </li> <li> <p>resource.instanceDetails.instanceState</p> </li> <li> <p>resource.instanceDetails.instanceType</p> </li> <li> <p>resource.instanceDetails.launchTime</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.ipv6Addresses</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.networkInterfaceId</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.privateDnsName</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.privateIpAddress</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.privateIpAddresses.privateDnsName</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.publicDnsName</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.publicIp</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.securityGroups.groupId</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.securityGroups.groupName</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.subnetId</p> </li> <li> <p>resource.instanceDetails.networkInterfaces.vpcId</p> </li> <li> <p>resource.instanceDetails.outpostArn</p> </li> <li> <p>resource.instanceDetails.platform</p> </li> <li> <p>resource.instanceDetails.productCodes.productCodeId</p> </li> <li> <p>resource.instanceDetails.productCodes.productCodeType</p> </li> <li> <p>resource.instanceDetails.tags.key</p> </li> <li> <p>resource.instanceDetails.tags.value</p> </li> <li> <p>resource.kubernetesDetails.kubernetesUserDetails.groups</p> </li> <li> <p>resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.groups</p> </li> <li> <p>resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.username</p> </li> <li> <p>resource.kubernetesDetails.kubernetesUserDetails.sessionName</p> </li> <li> <p>resource.kubernetesDetails.kubernetesUserDetails.uid</p> </li> <li> <p>resource.kubernetesDetails.kubernetesUserDetails.username</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.containers.containerRuntime</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.containers.id</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.containers.image</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.containers.imagePrefix</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.containers.name</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.allowPrivilegeEscalation</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.privileged</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.mountPath</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.name</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.hostIpc</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.hostNetwork</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.hostPid</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.name</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.namespace</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.serviceAccountName</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.type</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.uid</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.volumes.hostPath.path</p> </li> <li> <p>resource.kubernetesDetails.kubernetesWorkloadDetails.volumes.name</p> </li> <li> <p>resource.lambdaDetails.description</p> </li> <li> <p>resource.lambdaDetails.functionArn</p> </li> <li> <p>resource.lambdaDetails.functionName</p> </li> <li> <p>resource.lambdaDetails.functionVersion</p> </li> <li> <p>resource.lambdaDetails.lastModifiedAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>resource.lambdaDetails.revisionId</p> </li> <li> <p>resource.lambdaDetails.role</p> </li> <li> <p>resource.lambdaDetails.tags.key</p> </li> <li> <p>resource.lambdaDetails.tags.value</p> </li> <li> <p>resource.lambdaDetails.vpcConfig.securityGroups.groupId</p> </li> <li> <p>resource.lambdaDetails.vpcConfig.securityGroups.groupName</p> </li> <li> <p>resource.lambdaDetails.vpcConfig.subnetIds</p> </li> <li> <p>resource.lambdaDetails.vpcConfig.vpcId</p> </li> <li> <p>resource.rdsDbInstanceDetails.dbClusterIdentifier</p> </li> <li> <p>resource.rdsDbInstanceDetails.dbInstanceArn</p> </li> <li> <p>resource.rdsDbInstanceDetails.dbInstanceIdentifier</p> </li> <li> <p>resource.rdsDbInstanceDetails.dbSecurityGroups.name</p> </li> <li> <p>resource.rdsDbInstanceDetails.dbSecurityGroups.status</p> </li> <li> <p>resource.rdsDbInstanceDetails.dbiResourceId</p> </li> <li> <p>resource.rdsDbInstanceDetails.engine</p> </li> <li> <p>resource.rdsDbInstanceDetails.engineVersion</p> </li> <li> <p>resource.rdsDbInstanceDetails.iamDatabaseAuthenticationEnabled</p> </li> <li> <p>resource.rdsDbInstanceDetails.publiclyAccessible</p> </li> <li> <p>resource.rdsDbInstanceDetails.vpcId</p> </li> <li> <p>resource.rdsDbInstanceDetails.vpcSecurityGroups.status</p> </li> <li> <p>resource.rdsDbInstanceDetails.vpcSecurityGroups.vpcSecurityGroupId</p> </li> <li> <p>resource.rdsDbUserDetails.application</p> </li> <li> <p>resource.rdsDbUserDetails.authMethod</p> </li> <li> <p>resource.rdsDbUserDetails.database</p> </li> <li> <p>resource.rdsDbUserDetails.ssl</p> </li> <li> <p>resource.rdsDbUserDetails.user</p> </li> <li> <p>resource.rdsLimitlessDbDetails.dbClusterIdentifier</p> </li> <li> <p>resource.rdsLimitlessDbDetails.dbShardGroupArn</p> </li> <li> <p>resource.rdsLimitlessDbDetails.dbShardGroupIdentifier</p> </li> <li> <p>resource.rdsLimitlessDbDetails.dbShardGroupResourceId</p> </li> <li> <p>resource.rdsLimitlessDbDetails.engine</p> </li> <li> <p>resource.rdsLimitlessDbDetails.engineVersion</p> </li> <li> <p>resource.rdsLimitlessDbDetails.tags.key</p> </li> <li> <p>resource.rdsLimitlessDbDetails.tags.value</p> </li> <li> <p>resource.recoveryPointDetails.backupVaultName</p> </li> <li> <p>resource.recoveryPointDetails.recoveryPointArn</p> </li> <li> <p>resource.resourceType</p> </li> <li> <p>resource.s3BucketDetails.arn</p> </li> <li> <p>resource.s3BucketDetails.createdAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>resource.s3BucketDetails.defaultServerSideEncryption.encryptionType</p> </li> <li> <p>resource.s3BucketDetails.defaultServerSideEncryption.kmsMasterKeyArn</p> </li> <li> <p>resource.s3BucketDetails.name</p> </li> <li> <p>resource.s3BucketDetails.owner.id</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.effectivePermission</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicAcls</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicPolicy</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.ignorePublicAcls</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.restrictPublicBuckets</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicReadAccess</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicWriteAccess</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicAcls</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicPolicy</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.ignorePublicAcls</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.restrictPublicBuckets</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicReadAccess</p> </li> <li> <p>resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicWriteAccess</p> </li> <li> <p>resource.s3BucketDetails.s3ObjectDetails.eTag</p> </li> <li> <p>resource.s3BucketDetails.s3ObjectDetails.hash</p> </li> <li> <p>resource.s3BucketDetails.s3ObjectDetails.key</p> </li> <li> <p>resource.s3BucketDetails.s3ObjectDetails.objectArn</p> </li> <li> <p>resource.s3BucketDetails.s3ObjectDetails.versionId</p> </li> <li> <p>resource.s3BucketDetails.tags.key</p> </li> <li> <p>resource.s3BucketDetails.tags.value</p> </li> <li> <p>resource.s3BucketDetails.type</p> </li> <li> <p>schemaVersion</p> </li> <li> <p>service.action.actionType</p> </li> <li> <p>service.action.awsApiCallAction.api</p> </li> <li> <p>service.action.awsApiCallAction.callerType</p> </li> <li> <p>service.action.awsApiCallAction.domainDetails.domain</p> </li> <li> <p>service.action.awsApiCallAction.errorCode</p> </li> <li> <p>service.action.awsApiCallAction.remoteAccountDetails.accountId</p> </li> <li> <p>service.action.awsApiCallAction.remoteAccountDetails.affiliated</p> </li> <li> <p>service.action.awsApiCallAction.remoteAccountDetails.awsServiceName</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.city.cityName</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.country.countryCode</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.country.countryName</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.geoLocation.lat</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.geoLocation.lon</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.ipAddressV4</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.ipAddressV6</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.organization.asn</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.organization.asnOrg</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.organization.isp</p> </li> <li> <p>service.action.awsApiCallAction.remoteIpDetails.organization.org</p> </li> <li> <p>service.action.awsApiCallAction.serviceName</p> </li> <li> <p>service.action.awsApiCallAction.userAgent</p> </li> <li> <p>service.action.dnsRequestAction.blocked</p> </li> <li> <p>service.action.dnsRequestAction.domain</p> </li> <li> <p>service.action.dnsRequestAction.domainWithSuffix</p> </li> <li> <p>service.action.dnsRequestAction.protocol</p> </li> <li> <p>service.action.dnsRequestAction.vpcOwnerAccountId</p> </li> <li> <p>service.action.kubernetesApiCallAction.namespace</p> </li> <li> <p>service.action.kubernetesApiCallAction.parameters</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.city.cityName</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.country.countryCode</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.country.countryName</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.geoLocation.lat</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.geoLocation.lon</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.ipAddressV4</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.ipAddressV6</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.organization.asn</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.organization.asnOrg</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.organization.isp</p> </li> <li> <p>service.action.kubernetesApiCallAction.remoteIpDetails.organization.org</p> </li> <li> <p>service.action.kubernetesApiCallAction.requestUri</p> </li> <li> <p>service.action.kubernetesApiCallAction.resource</p> </li> <li> <p>service.action.kubernetesApiCallAction.resourceName</p> </li> <li> <p>service.action.kubernetesApiCallAction.sourceIPs</p> </li> <li> <p>service.action.kubernetesApiCallAction.statusCode</p> </li> <li> <p>service.action.kubernetesApiCallAction.subresource</p> </li> <li> <p>service.action.kubernetesApiCallAction.userAgent</p> </li> <li> <p>service.action.kubernetesApiCallAction.verb</p> </li> <li> <p>service.action.kubernetesPermissionCheckedDetails.allowed</p> </li> <li> <p>service.action.kubernetesPermissionCheckedDetails.namespace</p> </li> <li> <p>service.action.kubernetesPermissionCheckedDetails.resource</p> </li> <li> <p>service.action.kubernetesPermissionCheckedDetails.verb</p> </li> <li> <p>service.action.kubernetesRoleBindingDetails.kind</p> </li> <li> <p>service.action.kubernetesRoleBindingDetails.name</p> </li> <li> <p>service.action.kubernetesRoleBindingDetails.roleRefKind</p> </li> <li> <p>service.action.kubernetesRoleBindingDetails.roleRefName</p> </li> <li> <p>service.action.kubernetesRoleBindingDetails.uid</p> </li> <li> <p>service.action.kubernetesRoleDetails.kind</p> </li> <li> <p>service.action.kubernetesRoleDetails.name</p> </li> <li> <p>service.action.kubernetesRoleDetails.uid</p> </li> <li> <p>service.action.networkConnectionAction.blocked</p> </li> <li> <p>service.action.networkConnectionAction.connectionDirection</p> </li> <li> <p>service.action.networkConnectionAction.localIpDetails.ipAddressV4</p> </li> <li> <p>service.action.networkConnectionAction.localIpDetails.ipAddressV6</p> </li> <li> <p>service.action.networkConnectionAction.localNetworkInterface</p> </li> <li> <p>service.action.networkConnectionAction.localPortDetails.port</p> </li> <li> <p>service.action.networkConnectionAction.localPortDetails.portName</p> </li> <li> <p>service.action.networkConnectionAction.protocol</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.city.cityName</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.country.countryCode</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.country.countryName</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.geoLocation.lat</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.geoLocation.lon</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.ipAddressV4</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.ipAddressV6</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.organization.asn</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.organization.isp</p> </li> <li> <p>service.action.networkConnectionAction.remoteIpDetails.organization.org</p> </li> <li> <p>service.action.networkConnectionAction.remotePortDetails.port</p> </li> <li> <p>service.action.networkConnectionAction.remotePortDetails.portName</p> </li> <li> <p>service.action.portProbeAction.blocked</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV4</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV6</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.localPortDetails.port</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.localPortDetails.portName</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.city.cityName</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryCode</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryName</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lat</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lon</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV4</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV6</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asn</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asnOrg</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.isp</p> </li> <li> <p>service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.org</p> </li> <li> <p>service.action.rdsLoginAttemptAction.loginAttributes.application</p> </li> <li> <p>service.action.rdsLoginAttemptAction.loginAttributes.failedLoginAttempts</p> </li> <li> <p>service.action.rdsLoginAttemptAction.loginAttributes.successfulLoginAttempts</p> </li> <li> <p>service.action.rdsLoginAttemptAction.loginAttributes.user</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.city.cityName</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryCode</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryName</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.geoLocation.lat</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.geoLocation.lon</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.ipAddressV4</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.ipAddressV6</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.organization.asn</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.organization.asnOrg</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.organization.isp</p> </li> <li> <p>service.action.rdsLoginAttemptAction.remoteIpDetails.organization.org</p> </li> <li> <p>service.additionalInfo.agentDetails.agentId</p> </li> <li> <p>service.additionalInfo.agentDetails.agentVersion</p> </li> <li> <p>service.additionalInfo.anomalies.anomalousAPIs</p> </li> <li> <p>service.additionalInfo.authenticationMethod</p> </li> <li> <p>service.additionalInfo.averagePacketSizeIn</p> </li> <li> <p>service.additionalInfo.averagePacketSizeOut</p> </li> <li> <p>service.additionalInfo.context</p> </li> <li> <p>service.additionalInfo.domain</p> </li> <li> <p>service.additionalInfo.inBytes</p> </li> <li> <p>service.additionalInfo.localNetworkInterfaceOwner</p> </li> <li> <p>service.additionalInfo.localPort</p> </li> <li> <p>service.additionalInfo.outBytes</p> </li> <li> <p>service.additionalInfo.packetsIn</p> </li> <li> <p>service.additionalInfo.packetsOut</p> </li> <li> <p>service.additionalInfo.policyArn</p> </li> <li> <p>service.additionalInfo.policyName</p> </li> <li> <p>service.additionalInfo.remotePort</p> </li> <li> <p>service.additionalInfo.sample</p> </li> <li> <p>service.additionalInfo.scannedPort</p> </li> <li> <p>service.additionalInfo.threatFileSha256</p> </li> <li> <p>service.additionalInfo.threatListName</p> </li> <li> <p>service.additionalInfo.threatName</p> </li> <li> <p>service.additionalInfo.totalBytesIn</p> </li> <li> <p>service.additionalInfo.totalBytesOut</p> </li> <li> <p>service.additionalInfo.type</p> </li> <li> <p>service.additionalInfo.unusual.asnOrg</p> </li> <li> <p>service.additionalInfo.unusual.port</p> </li> <li> <p>service.additionalInfo.unusualProtocol</p> </li> <li> <p>service.additionalInfo.userAgent.fullUserAgent</p> </li> <li> <p>service.additionalInfo.userAgent.userAgentCategory</p> </li> <li> <p>service.additionalInfo.value</p> </li> <li> <p>service.additionalInfo.vpcOwnerAccountId</p> </li> <li> <p>service.archived</p> </li> <li> <p>service.count</p> </li> <li> <p>service.detection.sequence.actors.id</p> </li> <li> <p>service.detection.sequence.actors.process.name</p> </li> <li> <p>service.detection.sequence.actors.process.path</p> </li> <li> <p>service.detection.sequence.actors.process.sha256</p> </li> <li> <p>service.detection.sequence.actors.session.createdTime</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.detection.sequence.actors.session.issuer</p> </li> <li> <p>service.detection.sequence.actors.session.mfaStatus</p> </li> <li> <p>service.detection.sequence.actors.session.uid</p> </li> <li> <p>service.detection.sequence.actors.user.account.account</p> </li> <li> <p>service.detection.sequence.actors.user.account.uid</p> </li> <li> <p>service.detection.sequence.actors.user.credentialUid</p> </li> <li> <p>service.detection.sequence.actors.user.name</p> </li> <li> <p>service.detection.sequence.actors.user.type</p> </li> <li> <p>service.detection.sequence.actors.user.uid</p> </li> <li> <p>service.detection.sequence.additionalSequenceTypes</p> </li> <li> <p>service.detection.sequence.description</p> </li> <li> <p>service.detection.sequence.endpoints.autonomousSystem.name</p> </li> <li> <p>service.detection.sequence.endpoints.autonomousSystem.number</p> </li> <li> <p>service.detection.sequence.endpoints.connection.direction</p> </li> <li> <p>service.detection.sequence.endpoints.domain</p> </li> <li> <p>service.detection.sequence.endpoints.id</p> </li> <li> <p>service.detection.sequence.endpoints.ip</p> </li> <li> <p>service.detection.sequence.endpoints.location.city</p> </li> <li> <p>service.detection.sequence.endpoints.location.country</p> </li> <li> <p>service.detection.sequence.endpoints.location.lat</p> </li> <li> <p>service.detection.sequence.endpoints.location.lon</p> </li> <li> <p>service.detection.sequence.endpoints.port</p> </li> <li> <p>service.detection.sequence.resources.accountId</p> </li> <li> <p>service.detection.sequence.resources.cloudPartition</p> </li> <li> <p>service.detection.sequence.resources.data.accessKey.principalId</p> </li> <li> <p>service.detection.sequence.resources.data.accessKey.userName</p> </li> <li> <p>service.detection.sequence.resources.data.accessKey.userType</p> </li> <li> <p>service.detection.sequence.resources.data.autoscalingAutoScalingGroup.ec2InstanceUids</p> </li> <li> <p>service.detection.sequence.resources.data.cloudformationStack.ec2InstanceUids</p> </li> <li> <p>service.detection.sequence.resources.data.container.image</p> </li> <li> <p>service.detection.sequence.resources.data.container.imageUid</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Image.ec2InstanceUids</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.availabilityZone</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.ec2NetworkInterfaceUids</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.arn</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.id</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.imageDescription</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.instanceState</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.instanceType</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.outpostArn</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.platform</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeId</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeType</p> </li> <li> <p>service.detection.sequence.resources.data.ec2LaunchTemplate.ec2InstanceUids</p> </li> <li> <p>service.detection.sequence.resources.data.ec2LaunchTemplate.version</p> </li> <li> <p>service.detection.sequence.resources.data.ec2NetworkInterface.ipv6Addresses</p> </li> <li> <p>service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateDnsName</p> </li> <li> <p>service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateIpAddress</p> </li> <li> <p>service.detection.sequence.resources.data.ec2NetworkInterface.publicIp</p> </li> <li> <p>service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupId</p> </li> <li> <p>service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupName</p> </li> <li> <p>service.detection.sequence.resources.data.ec2NetworkInterface.subNetId</p> </li> <li> <p>service.detection.sequence.resources.data.ec2NetworkInterface.vpcId</p> </li> <li> <p>service.detection.sequence.resources.data.ec2Vpc.ec2InstanceUids</p> </li> <li> <p>service.detection.sequence.resources.data.ecsCluster.ec2InstanceUids</p> </li> <li> <p>service.detection.sequence.resources.data.ecsCluster.status</p> </li> <li> <p>service.detection.sequence.resources.data.ecsTask.containerUids</p> </li> <li> <p>service.detection.sequence.resources.data.ecsTask.createdAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.detection.sequence.resources.data.ecsTask.launchType</p> </li> <li> <p>service.detection.sequence.resources.data.ecsTask.taskDefinitionArn</p> </li> <li> <p>service.detection.sequence.resources.data.eksCluster.arn</p> </li> <li> <p>service.detection.sequence.resources.data.eksCluster.createdAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.detection.sequence.resources.data.eksCluster.ec2InstanceUids</p> </li> <li> <p>service.detection.sequence.resources.data.eksCluster.status</p> </li> <li> <p>service.detection.sequence.resources.data.eksCluster.vpcId</p> </li> <li> <p>service.detection.sequence.resources.data.iamInstanceProfile.ec2InstanceUids</p> </li> <li> <p>service.detection.sequence.resources.data.iamInstanceProfile.id</p> </li> <li> <p>service.detection.sequence.resources.data.kubernetesWorkload.containerUids</p> </li> <li> <p>service.detection.sequence.resources.data.kubernetesWorkload.namespace</p> </li> <li> <p>service.detection.sequence.resources.data.kubernetesWorkload.type</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclAccess</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclIgnoreBehavior</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicBucketRestrictBehavior</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicPolicyAccess</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclAccess</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclIgnoreBehavior</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicBucketRestrictBehavior</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicPolicyAccess</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.createdAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.effectivePermission</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.encryptionKeyArn</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.encryptionType</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.ownerId</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.publicReadAccess</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.publicWriteAccess</p> </li> <li> <p>service.detection.sequence.resources.data.s3Bucket.s3ObjectUids</p> </li> <li> <p>service.detection.sequence.resources.data.s3Object.eTag</p> </li> <li> <p>service.detection.sequence.resources.data.s3Object.key</p> </li> <li> <p>service.detection.sequence.resources.data.s3Object.versionId</p> </li> <li> <p>service.detection.sequence.resources.name</p> </li> <li> <p>service.detection.sequence.resources.region</p> </li> <li> <p>service.detection.sequence.resources.resourceType</p> </li> <li> <p>service.detection.sequence.resources.service</p> </li> <li> <p>service.detection.sequence.resources.tags.key</p> </li> <li> <p>service.detection.sequence.resources.tags.value</p> </li> <li> <p>service.detection.sequence.resources.uid</p> </li> <li> <p>service.detection.sequence.sequenceIndicators.key</p> </li> <li> <p>service.detection.sequence.sequenceIndicators.title</p> </li> <li> <p>service.detection.sequence.sequenceIndicators.values</p> </li> <li> <p>service.detection.sequence.signals.actorIds</p> </li> <li> <p>service.detection.sequence.signals.count</p> </li> <li> <p>service.detection.sequence.signals.createdAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.detection.sequence.signals.description</p> </li> <li> <p>service.detection.sequence.signals.endpointIds</p> </li> <li> <p>service.detection.sequence.signals.firstSeenAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.detection.sequence.signals.lastSeenAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.detection.sequence.signals.name</p> </li> <li> <p>service.detection.sequence.signals.resourceUids</p> </li> <li> <p>service.detection.sequence.signals.severity</p> </li> <li> <p>service.detection.sequence.signals.signalIndicators.key</p> </li> <li> <p>service.detection.sequence.signals.signalIndicators.title</p> </li> <li> <p>service.detection.sequence.signals.signalIndicators.values</p> </li> <li> <p>service.detection.sequence.signals.type</p> </li> <li> <p>service.detection.sequence.signals.uid</p> </li> <li> <p>service.detection.sequence.signals.updatedAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.detection.sequence.uid</p> </li> <li> <p>service.detectorId</p> </li> <li> <p>service.ebsVolumeScanDetails.scanCompletedAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.count</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.severity</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.threatName</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.scannedItemCount.files</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.scannedItemCount.totalGb</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.scannedItemCount.volumes</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.itemCount</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.shortened</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.fileName</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.filePath</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.hash</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.volumeArn</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.itemCount</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.name</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.severity</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.uniqueThreatNameCount</p> </li> <li> <p>service.ebsVolumeScanDetails.scanDetections.threatsDetectedItemCount.files</p> </li> <li> <p>service.ebsVolumeScanDetails.scanId</p> </li> <li> <p>service.ebsVolumeScanDetails.scanStartedAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.ebsVolumeScanDetails.scanType</p> </li> <li> <p>service.ebsVolumeScanDetails.sources</p> </li> <li> <p>service.ebsVolumeScanDetails.triggerFindingId</p> </li> <li> <p>service.eventFirstSeen</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.eventLastSeen</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.evidence.threatIntelligenceDetails.threatFileSha256</p> </li> <li> <p>service.evidence.threatIntelligenceDetails.threatListName</p> </li> <li> <p>service.evidence.threatIntelligenceDetails.threatNames</p> </li> <li> <p>service.featureName</p> </li> <li> <p>service.malwareScanDetails.scanCategory</p> </li> <li> <p>service.malwareScanDetails.scanConfiguration.incrementalScanDetails.baselineResourceArn</p> </li> <li> <p>service.malwareScanDetails.scanConfiguration.triggerType</p> </li> <li> <p>service.malwareScanDetails.scanId</p> </li> <li> <p>service.malwareScanDetails.scanType</p> </li> <li> <p>service.malwareScanDetails.threats.count</p> </li> <li> <p>service.malwareScanDetails.threats.hash</p> </li> <li> <p>service.malwareScanDetails.threats.itemDetails.additionalInfo.deviceName</p> </li> <li> <p>service.malwareScanDetails.threats.itemDetails.additionalInfo.versionId</p> </li> <li> <p>service.malwareScanDetails.threats.itemDetails.hash</p> </li> <li> <p>service.malwareScanDetails.threats.itemDetails.itemPath</p> </li> <li> <p>service.malwareScanDetails.threats.itemDetails.resourceArn</p> </li> <li> <p>service.malwareScanDetails.threats.itemPaths.hash</p> </li> <li> <p>service.malwareScanDetails.threats.itemPaths.nestedItemPath</p> </li> <li> <p>service.malwareScanDetails.threats.name</p> </li> <li> <p>service.malwareScanDetails.threats.source</p> </li> <li> <p>service.malwareScanDetails.uniqueThreatCount</p> </li> <li> <p>service.resourceRole</p> </li> <li> <p>service.runtimeDetails.context.addressFamily</p> </li> <li> <p>service.runtimeDetails.context.commandLineExample</p> </li> <li> <p>service.runtimeDetails.context.fileOperation</p> </li> <li> <p>service.runtimeDetails.context.filePath</p> </li> <li> <p>service.runtimeDetails.context.fileSystemType</p> </li> <li> <p>service.runtimeDetails.context.flags</p> </li> <li> <p>service.runtimeDetails.context.ianaProtocolNumber</p> </li> <li> <p>service.runtimeDetails.context.ldPreloadValue</p> </li> <li> <p>service.runtimeDetails.context.libraryPath</p> </li> <li> <p>service.runtimeDetails.context.memoryRegions</p> </li> <li> <p>service.runtimeDetails.context.modifiedAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.euid</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.executablePath</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.executableSha256</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.lineage.euid</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.lineage.executablePath</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.lineage.name</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.lineage.namespacePid</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.lineage.parentUuid</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.lineage.pid</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.lineage.startTime</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.lineage.userId</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.lineage.uuid</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.name</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.namespacePid</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.parentUuid</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.pid</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.pwd</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.startTime</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.user</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.userId</p> </li> <li> <p>service.runtimeDetails.context.modifyingProcess.uuid</p> </li> <li> <p>service.runtimeDetails.context.moduleFilePath</p> </li> <li> <p>service.runtimeDetails.context.moduleName</p> </li> <li> <p>service.runtimeDetails.context.moduleSha256</p> </li> <li> <p>service.runtimeDetails.context.mountSource</p> </li> <li> <p>service.runtimeDetails.context.mountTarget</p> </li> <li> <p>service.runtimeDetails.context.relatedFilePaths</p> </li> <li> <p>service.runtimeDetails.context.releaseAgentPath</p> </li> <li> <p>service.runtimeDetails.context.runcBinaryPath</p> </li> <li> <p>service.runtimeDetails.context.scriptPath</p> </li> <li> <p>service.runtimeDetails.context.serviceName</p> </li> <li> <p>service.runtimeDetails.context.shellHistoryFilePath</p> </li> <li> <p>service.runtimeDetails.context.socketPath</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.euid</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.executablePath</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.executableSha256</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.lineage.euid</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.lineage.executablePath</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.lineage.name</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.lineage.namespacePid</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.lineage.parentUuid</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.lineage.pid</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.lineage.startTime</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.lineage.userId</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.lineage.uuid</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.name</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.namespacePid</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.parentUuid</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.pid</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.pwd</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.startTime</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.user</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.userId</p> </li> <li> <p>service.runtimeDetails.context.targetProcess.uuid</p> </li> <li> <p>service.runtimeDetails.context.threatFilePath</p> </li> <li> <p>service.runtimeDetails.context.toolCategory</p> </li> <li> <p>service.runtimeDetails.context.toolName</p> </li> <li> <p>service.runtimeDetails.process.euid</p> </li> <li> <p>service.runtimeDetails.process.executablePath</p> </li> <li> <p>service.runtimeDetails.process.executableSha256</p> </li> <li> <p>service.runtimeDetails.process.lineage.euid</p> </li> <li> <p>service.runtimeDetails.process.lineage.executablePath</p> </li> <li> <p>service.runtimeDetails.process.lineage.name</p> </li> <li> <p>service.runtimeDetails.process.lineage.namespacePid</p> </li> <li> <p>service.runtimeDetails.process.lineage.parentUuid</p> </li> <li> <p>service.runtimeDetails.process.lineage.pid</p> </li> <li> <p>service.runtimeDetails.process.lineage.startTime</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.runtimeDetails.process.lineage.userId</p> </li> <li> <p>service.runtimeDetails.process.lineage.uuid</p> </li> <li> <p>service.runtimeDetails.process.name</p> </li> <li> <p>service.runtimeDetails.process.namespacePid</p> </li> <li> <p>service.runtimeDetails.process.parentUuid</p> </li> <li> <p>service.runtimeDetails.process.pid</p> </li> <li> <p>service.runtimeDetails.process.pwd</p> </li> <li> <p>service.runtimeDetails.process.startTime</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> <li> <p>service.runtimeDetails.process.user</p> </li> <li> <p>service.runtimeDetails.process.userId</p> </li> <li> <p>service.runtimeDetails.process.uuid</p> </li> <li> <p>service.serviceName</p> </li> <li> <p>service.userFeedback</p> </li> <li> <p>severity</p> <p>To configure severity based filters, use the following for the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_FindingCriteria.html">FindingCriteria</a> condition:</p> <ul> <li> <p> <b>Low</b>: <code>["1", "2", "3"]</code> </p> </li> <li> <p> <b>Medium</b>: <code>["4", "5", "6"]</code> </p> </li> <li> <p> <b>High</b>: <code>["7", "8"]</code> </p> </li> <li> <p> <b>Critical</b>: <code>["9", "10"]</code> </p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings-severity.html">Findings severity levels</a> in the <i>Amazon GuardDuty User Guide</i>.</p> </li> <li> <p>type</p> </li> <li> <p>updatedAt</p> <p>Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000</p> </li> </ul>
+   * Represents the criteria to be used in the filter for querying findings. The following fields are available for filtering:
+   *
+   * - accountId
+   * - arn
+   * - associatedAttackSequenceArn
+   * - confidence
+   * - createdAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - id
+   * - partition
+   * - region
+   * - resource.accessKeyDetails.accessKeyId
+   * - resource.accessKeyDetails.principalId
+   * - resource.accessKeyDetails.userIdentity.accessKeyId
+   * - resource.accessKeyDetails.userIdentity.accountId
+   * - resource.accessKeyDetails.userIdentity.arn
+   * - resource.accessKeyDetails.userIdentity.principalId
+   * - resource.accessKeyDetails.userIdentity.sessionContext.attributes.mfaAuthenticated
+   * - resource.accessKeyDetails.userIdentity.sessionContext.ec2RoleDelivery
+   * - resource.accessKeyDetails.userIdentity.sessionContext.invokedBy
+   * - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.accountId
+   * - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.arn
+   * - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.principalId
+   * - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.type
+   * - resource.accessKeyDetails.userIdentity.sessionContext.sessionIssuer.userName
+   * - resource.accessKeyDetails.userIdentity.sessionContext.sourceIdentity
+   * - resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.attributes
+   * - resource.accessKeyDetails.userIdentity.sessionContext.webIdFederationData.federatedProvider
+   * - resource.accessKeyDetails.userIdentity.type
+   * - resource.accessKeyDetails.userIdentity.userName
+   * - resource.accessKeyDetails.userName
+   * - resource.accessKeyDetails.userType
+   * - resource.bedrockGuardrailDetails.guardrailArn
+   * - resource.bedrockGuardrailDetails.guardrailVersion
+   * - resource.containerDetails.containerRuntime
+   * - resource.containerDetails.id
+   * - resource.containerDetails.image
+   * - resource.containerDetails.imagePrefix
+   * - resource.containerDetails.name
+   * - resource.containerDetails.securityContext.allowPrivilegeEscalation
+   * - resource.containerDetails.securityContext.privileged
+   * - resource.containerDetails.volumeMounts.mountPath
+   * - resource.containerDetails.volumeMounts.name
+   * - resource.ebsSnapshotDetails.snapshotArn
+   * - resource.ebsVolumeDetails.scannedVolumeDetails.deviceName
+   * - resource.ebsVolumeDetails.scannedVolumeDetails.encryptionType
+   * - resource.ebsVolumeDetails.scannedVolumeDetails.kmsKeyArn
+   * - resource.ebsVolumeDetails.scannedVolumeDetails.snapshotArn
+   * - resource.ebsVolumeDetails.scannedVolumeDetails.volumeArn
+   * - resource.ebsVolumeDetails.scannedVolumeDetails.volumeSizeInGB
+   * - resource.ebsVolumeDetails.scannedVolumeDetails.volumeType
+   * - resource.ebsVolumeDetails.skippedVolumeDetails.deviceName
+   * - resource.ebsVolumeDetails.skippedVolumeDetails.encryptionType
+   * - resource.ebsVolumeDetails.skippedVolumeDetails.kmsKeyArn
+   * - resource.ebsVolumeDetails.skippedVolumeDetails.snapshotArn
+   * - resource.ebsVolumeDetails.skippedVolumeDetails.volumeArn
+   * - resource.ebsVolumeDetails.skippedVolumeDetails.volumeSizeInGB
+   * - resource.ebsVolumeDetails.skippedVolumeDetails.volumeType
+   * - resource.ec2ImageDetails.imageArn
+   * - resource.ecsClusterDetails.activeServicesCount
+   * - resource.ecsClusterDetails.arn
+   * - resource.ecsClusterDetails.name
+   * - resource.ecsClusterDetails.registeredContainerInstancesCount
+   * - resource.ecsClusterDetails.runningTasksCount
+   * - resource.ecsClusterDetails.status
+   * - resource.ecsClusterDetails.tags.key
+   * - resource.ecsClusterDetails.tags.value
+   * - resource.ecsClusterDetails.taskDetails.arn
+   * - resource.ecsClusterDetails.taskDetails.containers.containerRuntime
+   * - resource.ecsClusterDetails.taskDetails.containers.id
+   * - resource.ecsClusterDetails.taskDetails.containers.image
+   * - resource.ecsClusterDetails.taskDetails.containers.imagePrefix
+   * - resource.ecsClusterDetails.taskDetails.containers.name
+   * - resource.ecsClusterDetails.taskDetails.containers.securityContext.allowPrivilegeEscalation
+   * - resource.ecsClusterDetails.taskDetails.containers.securityContext.privileged
+   * - resource.ecsClusterDetails.taskDetails.containers.volumeMounts.mountPath
+   * - resource.ecsClusterDetails.taskDetails.containers.volumeMounts.name
+   * - resource.ecsClusterDetails.taskDetails.createdAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - resource.ecsClusterDetails.taskDetails.definitionArn
+   * - resource.ecsClusterDetails.taskDetails.group
+   * - resource.ecsClusterDetails.taskDetails.launchType
+   * - resource.ecsClusterDetails.taskDetails.startedAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - resource.ecsClusterDetails.taskDetails.startedBy
+   * - resource.ecsClusterDetails.taskDetails.tags.key
+   * - resource.ecsClusterDetails.taskDetails.tags.value
+   * - resource.ecsClusterDetails.taskDetails.version
+   * - resource.ecsClusterDetails.taskDetails.volumes.hostPath.path
+   * - resource.ecsClusterDetails.taskDetails.volumes.name
+   * - resource.eksClusterDetails.arn
+   * - resource.eksClusterDetails.createdAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - resource.eksClusterDetails.name
+   * - resource.eksClusterDetails.status
+   * - resource.eksClusterDetails.tags.key
+   * - resource.eksClusterDetails.tags.value
+   * - resource.eksClusterDetails.vpcId
+   * - resource.instanceDetails.availabilityZone
+   * - resource.instanceDetails.iamInstanceProfile.arn
+   * - resource.instanceDetails.iamInstanceProfile.id
+   * - resource.instanceDetails.imageDescription
+   * - resource.instanceDetails.imageId
+   * - resource.instanceDetails.instanceId
+   * - resource.instanceDetails.instanceState
+   * - resource.instanceDetails.instanceType
+   * - resource.instanceDetails.launchTime
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - resource.instanceDetails.networkInterfaces.ipv6Addresses
+   * - resource.instanceDetails.networkInterfaces.networkInterfaceId
+   * - resource.instanceDetails.networkInterfaces.privateDnsName
+   * - resource.instanceDetails.networkInterfaces.privateIpAddress
+   * - resource.instanceDetails.networkInterfaces.privateIpAddresses.privateDnsName
+   * - resource.instanceDetails.networkInterfaces.privateIpAddresses.privateIpAddress
+   * - resource.instanceDetails.networkInterfaces.publicDnsName
+   * - resource.instanceDetails.networkInterfaces.publicIp
+   * - resource.instanceDetails.networkInterfaces.securityGroups.groupId
+   * - resource.instanceDetails.networkInterfaces.securityGroups.groupName
+   * - resource.instanceDetails.networkInterfaces.subnetId
+   * - resource.instanceDetails.networkInterfaces.vpcId
+   * - resource.instanceDetails.outpostArn
+   * - resource.instanceDetails.platform
+   * - resource.instanceDetails.productCodes.productCodeId
+   * - resource.instanceDetails.productCodes.productCodeType
+   * - resource.instanceDetails.tags.key
+   * - resource.instanceDetails.tags.value
+   * - resource.kubernetesDetails.kubernetesUserDetails.groups
+   * - resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.groups
+   * - resource.kubernetesDetails.kubernetesUserDetails.impersonatedUser.username
+   * - resource.kubernetesDetails.kubernetesUserDetails.sessionName
+   * - resource.kubernetesDetails.kubernetesUserDetails.uid
+   * - resource.kubernetesDetails.kubernetesUserDetails.username
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.containerRuntime
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.id
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.image
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.imagePrefix
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.name
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.allowPrivilegeEscalation
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.securityContext.privileged
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.mountPath
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.containers.volumeMounts.name
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.hostIpc
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.hostNetwork
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.hostPid
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.name
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.namespace
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.serviceAccountName
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.type
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.uid
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.volumes.hostPath.path
+   * - resource.kubernetesDetails.kubernetesWorkloadDetails.volumes.name
+   * - resource.lambdaDetails.description
+   * - resource.lambdaDetails.functionArn
+   * - resource.lambdaDetails.functionName
+   * - resource.lambdaDetails.functionVersion
+   * - resource.lambdaDetails.lastModifiedAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - resource.lambdaDetails.revisionId
+   * - resource.lambdaDetails.role
+   * - resource.lambdaDetails.tags.key
+   * - resource.lambdaDetails.tags.value
+   * - resource.lambdaDetails.vpcConfig.securityGroups.groupId
+   * - resource.lambdaDetails.vpcConfig.securityGroups.groupName
+   * - resource.lambdaDetails.vpcConfig.subnetIds
+   * - resource.lambdaDetails.vpcConfig.vpcId
+   * - resource.rdsDbInstanceDetails.dbClusterIdentifier
+   * - resource.rdsDbInstanceDetails.dbInstanceArn
+   * - resource.rdsDbInstanceDetails.dbInstanceIdentifier
+   * - resource.rdsDbInstanceDetails.dbSecurityGroups.name
+   * - resource.rdsDbInstanceDetails.dbSecurityGroups.status
+   * - resource.rdsDbInstanceDetails.dbiResourceId
+   * - resource.rdsDbInstanceDetails.engine
+   * - resource.rdsDbInstanceDetails.engineVersion
+   * - resource.rdsDbInstanceDetails.iamDatabaseAuthenticationEnabled
+   * - resource.rdsDbInstanceDetails.publiclyAccessible
+   * - resource.rdsDbInstanceDetails.vpcId
+   * - resource.rdsDbInstanceDetails.vpcSecurityGroups.status
+   * - resource.rdsDbInstanceDetails.vpcSecurityGroups.vpcSecurityGroupId
+   * - resource.rdsDbUserDetails.application
+   * - resource.rdsDbUserDetails.authMethod
+   * - resource.rdsDbUserDetails.database
+   * - resource.rdsDbUserDetails.ssl
+   * - resource.rdsDbUserDetails.user
+   * - resource.rdsLimitlessDbDetails.dbClusterIdentifier
+   * - resource.rdsLimitlessDbDetails.dbShardGroupArn
+   * - resource.rdsLimitlessDbDetails.dbShardGroupIdentifier
+   * - resource.rdsLimitlessDbDetails.dbShardGroupResourceId
+   * - resource.rdsLimitlessDbDetails.engine
+   * - resource.rdsLimitlessDbDetails.engineVersion
+   * - resource.rdsLimitlessDbDetails.tags.key
+   * - resource.rdsLimitlessDbDetails.tags.value
+   * - resource.recoveryPointDetails.backupVaultName
+   * - resource.recoveryPointDetails.recoveryPointArn
+   * - resource.resourceType
+   * - resource.s3BucketDetails.arn
+   * - resource.s3BucketDetails.createdAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - resource.s3BucketDetails.defaultServerSideEncryption.encryptionType
+   * - resource.s3BucketDetails.defaultServerSideEncryption.kmsMasterKeyArn
+   * - resource.s3BucketDetails.name
+   * - resource.s3BucketDetails.owner.id
+   * - resource.s3BucketDetails.publicAccess.effectivePermission
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicAcls
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.blockPublicPolicy
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.ignorePublicAcls
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.accountLevelPermissions.blockPublicAccess.restrictPublicBuckets
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicReadAccess
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.accessControlList.allowsPublicWriteAccess
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicAcls
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.blockPublicPolicy
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.ignorePublicAcls
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.blockPublicAccess.restrictPublicBuckets
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicReadAccess
+   * - resource.s3BucketDetails.publicAccess.permissionConfiguration.bucketLevelPermissions.bucketPolicy.allowsPublicWriteAccess
+   * - resource.s3BucketDetails.s3ObjectDetails.eTag
+   * - resource.s3BucketDetails.s3ObjectDetails.hash
+   * - resource.s3BucketDetails.s3ObjectDetails.key
+   * - resource.s3BucketDetails.s3ObjectDetails.objectArn
+   * - resource.s3BucketDetails.s3ObjectDetails.versionId
+   * - resource.s3BucketDetails.tags.key
+   * - resource.s3BucketDetails.tags.value
+   * - resource.s3BucketDetails.type
+   * - schemaVersion
+   * - service.action.actionType
+   * - service.action.awsApiCallAction.api
+   * - service.action.awsApiCallAction.callerType
+   * - service.action.awsApiCallAction.domainDetails.domain
+   * - service.action.awsApiCallAction.errorCode
+   * - service.action.awsApiCallAction.remoteAccountDetails.accountId
+   * - service.action.awsApiCallAction.remoteAccountDetails.affiliated
+   * - service.action.awsApiCallAction.remoteAccountDetails.awsServiceName
+   * - service.action.awsApiCallAction.remoteIpDetails.city.cityName
+   * - service.action.awsApiCallAction.remoteIpDetails.country.countryCode
+   * - service.action.awsApiCallAction.remoteIpDetails.country.countryName
+   * - service.action.awsApiCallAction.remoteIpDetails.geoLocation.lat
+   * - service.action.awsApiCallAction.remoteIpDetails.geoLocation.lon
+   * - service.action.awsApiCallAction.remoteIpDetails.ipAddressV4
+   * - service.action.awsApiCallAction.remoteIpDetails.ipAddressV6
+   * - service.action.awsApiCallAction.remoteIpDetails.organization.asn
+   * - service.action.awsApiCallAction.remoteIpDetails.organization.asnOrg
+   * - service.action.awsApiCallAction.remoteIpDetails.organization.isp
+   * - service.action.awsApiCallAction.remoteIpDetails.organization.org
+   * - service.action.awsApiCallAction.serviceName
+   * - service.action.awsApiCallAction.userAgent
+   * - service.action.dnsRequestAction.blocked
+   * - service.action.dnsRequestAction.domain
+   * - service.action.dnsRequestAction.domainWithSuffix
+   * - service.action.dnsRequestAction.protocol
+   * - service.action.dnsRequestAction.vpcOwnerAccountId
+   * - service.action.kubernetesApiCallAction.namespace
+   * - service.action.kubernetesApiCallAction.parameters
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.city.cityName
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.country.countryCode
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.country.countryName
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.geoLocation.lat
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.geoLocation.lon
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.ipAddressV4
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.ipAddressV6
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.organization.asn
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.organization.asnOrg
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.organization.isp
+   * - service.action.kubernetesApiCallAction.remoteIpDetails.organization.org
+   * - service.action.kubernetesApiCallAction.requestUri
+   * - service.action.kubernetesApiCallAction.resource
+   * - service.action.kubernetesApiCallAction.resourceName
+   * - service.action.kubernetesApiCallAction.sourceIPs
+   * - service.action.kubernetesApiCallAction.statusCode
+   * - service.action.kubernetesApiCallAction.subresource
+   * - service.action.kubernetesApiCallAction.userAgent
+   * - service.action.kubernetesApiCallAction.verb
+   * - service.action.kubernetesPermissionCheckedDetails.allowed
+   * - service.action.kubernetesPermissionCheckedDetails.namespace
+   * - service.action.kubernetesPermissionCheckedDetails.resource
+   * - service.action.kubernetesPermissionCheckedDetails.verb
+   * - service.action.kubernetesRoleBindingDetails.kind
+   * - service.action.kubernetesRoleBindingDetails.name
+   * - service.action.kubernetesRoleBindingDetails.roleRefKind
+   * - service.action.kubernetesRoleBindingDetails.roleRefName
+   * - service.action.kubernetesRoleBindingDetails.uid
+   * - service.action.kubernetesRoleDetails.kind
+   * - service.action.kubernetesRoleDetails.name
+   * - service.action.kubernetesRoleDetails.uid
+   * - service.action.networkConnectionAction.blocked
+   * - service.action.networkConnectionAction.connectionDirection
+   * - service.action.networkConnectionAction.localIpDetails.ipAddressV4
+   * - service.action.networkConnectionAction.localIpDetails.ipAddressV6
+   * - service.action.networkConnectionAction.localNetworkInterface
+   * - service.action.networkConnectionAction.localPortDetails.port
+   * - service.action.networkConnectionAction.localPortDetails.portName
+   * - service.action.networkConnectionAction.protocol
+   * - service.action.networkConnectionAction.remoteIpDetails.city.cityName
+   * - service.action.networkConnectionAction.remoteIpDetails.country.countryCode
+   * - service.action.networkConnectionAction.remoteIpDetails.country.countryName
+   * - service.action.networkConnectionAction.remoteIpDetails.geoLocation.lat
+   * - service.action.networkConnectionAction.remoteIpDetails.geoLocation.lon
+   * - service.action.networkConnectionAction.remoteIpDetails.ipAddressV4
+   * - service.action.networkConnectionAction.remoteIpDetails.ipAddressV6
+   * - service.action.networkConnectionAction.remoteIpDetails.organization.asn
+   * - service.action.networkConnectionAction.remoteIpDetails.organization.asnOrg
+   * - service.action.networkConnectionAction.remoteIpDetails.organization.isp
+   * - service.action.networkConnectionAction.remoteIpDetails.organization.org
+   * - service.action.networkConnectionAction.remotePortDetails.port
+   * - service.action.networkConnectionAction.remotePortDetails.portName
+   * - service.action.portProbeAction.blocked
+   * - service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV4
+   * - service.action.portProbeAction.portProbeDetails.localIpDetails.ipAddressV6
+   * - service.action.portProbeAction.portProbeDetails.localPortDetails.port
+   * - service.action.portProbeAction.portProbeDetails.localPortDetails.portName
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.city.cityName
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryCode
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.country.countryName
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lat
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.geoLocation.lon
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV4
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.ipAddressV6
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asn
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.asnOrg
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.isp
+   * - service.action.portProbeAction.portProbeDetails.remoteIpDetails.organization.org
+   * - service.action.rdsLoginAttemptAction.loginAttributes.application
+   * - service.action.rdsLoginAttemptAction.loginAttributes.failedLoginAttempts
+   * - service.action.rdsLoginAttemptAction.loginAttributes.successfulLoginAttempts
+   * - service.action.rdsLoginAttemptAction.loginAttributes.user
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.city.cityName
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryCode
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.country.countryName
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.geoLocation.lat
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.geoLocation.lon
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.ipAddressV4
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.ipAddressV6
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.organization.asn
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.organization.asnOrg
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.organization.isp
+   * - service.action.rdsLoginAttemptAction.remoteIpDetails.organization.org
+   * - service.additionalInfo.agentDetails.agentId
+   * - service.additionalInfo.agentDetails.agentVersion
+   * - service.additionalInfo.anomalies.anomalousAPIs
+   * - service.additionalInfo.authenticationMethod
+   * - service.additionalInfo.averagePacketSizeIn
+   * - service.additionalInfo.averagePacketSizeOut
+   * - service.additionalInfo.context
+   * - service.additionalInfo.domain
+   * - service.additionalInfo.inBytes
+   * - service.additionalInfo.localNetworkInterfaceOwner
+   * - service.additionalInfo.localPort
+   * - service.additionalInfo.outBytes
+   * - service.additionalInfo.packetsIn
+   * - service.additionalInfo.packetsOut
+   * - service.additionalInfo.policyArn
+   * - service.additionalInfo.policyName
+   * - service.additionalInfo.remotePort
+   * - service.additionalInfo.sample
+   * - service.additionalInfo.scannedPort
+   * - service.additionalInfo.threatFileSha256
+   * - service.additionalInfo.threatListName
+   * - service.additionalInfo.threatName
+   * - service.additionalInfo.totalBytesIn
+   * - service.additionalInfo.totalBytesOut
+   * - service.additionalInfo.type
+   * - service.additionalInfo.unusual.asnOrg
+   * - service.additionalInfo.unusual.port
+   * - service.additionalInfo.unusualProtocol
+   * - service.additionalInfo.userAgent.fullUserAgent
+   * - service.additionalInfo.userAgent.userAgentCategory
+   * - service.additionalInfo.value
+   * - service.additionalInfo.vpcOwnerAccountId
+   * - service.archived
+   * - service.count
+   * - service.detection.sequence.actors.id
+   * - service.detection.sequence.actors.process.name
+   * - service.detection.sequence.actors.process.path
+   * - service.detection.sequence.actors.process.sha256
+   * - service.detection.sequence.actors.session.createdTime
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.detection.sequence.actors.session.issuer
+   * - service.detection.sequence.actors.session.mfaStatus
+   * - service.detection.sequence.actors.session.uid
+   * - service.detection.sequence.actors.user.account.account
+   * - service.detection.sequence.actors.user.account.uid
+   * - service.detection.sequence.actors.user.credentialUid
+   * - service.detection.sequence.actors.user.name
+   * - service.detection.sequence.actors.user.type
+   * - service.detection.sequence.actors.user.uid
+   * - service.detection.sequence.additionalSequenceTypes
+   * - service.detection.sequence.description
+   * - service.detection.sequence.endpoints.autonomousSystem.name
+   * - service.detection.sequence.endpoints.autonomousSystem.number
+   * - service.detection.sequence.endpoints.connection.direction
+   * - service.detection.sequence.endpoints.domain
+   * - service.detection.sequence.endpoints.id
+   * - service.detection.sequence.endpoints.ip
+   * - service.detection.sequence.endpoints.location.city
+   * - service.detection.sequence.endpoints.location.country
+   * - service.detection.sequence.endpoints.location.lat
+   * - service.detection.sequence.endpoints.location.lon
+   * - service.detection.sequence.endpoints.port
+   * - service.detection.sequence.resources.accountId
+   * - service.detection.sequence.resources.cloudPartition
+   * - service.detection.sequence.resources.data.accessKey.principalId
+   * - service.detection.sequence.resources.data.accessKey.userName
+   * - service.detection.sequence.resources.data.accessKey.userType
+   * - service.detection.sequence.resources.data.autoscalingAutoScalingGroup.ec2InstanceUids
+   * - service.detection.sequence.resources.data.cloudformationStack.ec2InstanceUids
+   * - service.detection.sequence.resources.data.container.image
+   * - service.detection.sequence.resources.data.container.imageUid
+   * - service.detection.sequence.resources.data.ec2Image.ec2InstanceUids
+   * - service.detection.sequence.resources.data.ec2Instance.availabilityZone
+   * - service.detection.sequence.resources.data.ec2Instance.ec2NetworkInterfaceUids
+   * - service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.arn
+   * - service.detection.sequence.resources.data.ec2Instance.iamInstanceProfile.id
+   * - service.detection.sequence.resources.data.ec2Instance.imageDescription
+   * - service.detection.sequence.resources.data.ec2Instance.instanceState
+   * - service.detection.sequence.resources.data.ec2Instance.instanceType
+   * - service.detection.sequence.resources.data.ec2Instance.outpostArn
+   * - service.detection.sequence.resources.data.ec2Instance.platform
+   * - service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeId
+   * - service.detection.sequence.resources.data.ec2Instance.productCodes.productCodeType
+   * - service.detection.sequence.resources.data.ec2LaunchTemplate.ec2InstanceUids
+   * - service.detection.sequence.resources.data.ec2LaunchTemplate.version
+   * - service.detection.sequence.resources.data.ec2NetworkInterface.ipv6Addresses
+   * - service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateDnsName
+   * - service.detection.sequence.resources.data.ec2NetworkInterface.privateIpAddresses.privateIpAddress
+   * - service.detection.sequence.resources.data.ec2NetworkInterface.publicIp
+   * - service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupId
+   * - service.detection.sequence.resources.data.ec2NetworkInterface.securityGroups.groupName
+   * - service.detection.sequence.resources.data.ec2NetworkInterface.subNetId
+   * - service.detection.sequence.resources.data.ec2NetworkInterface.vpcId
+   * - service.detection.sequence.resources.data.ec2Vpc.ec2InstanceUids
+   * - service.detection.sequence.resources.data.ecsCluster.ec2InstanceUids
+   * - service.detection.sequence.resources.data.ecsCluster.status
+   * - service.detection.sequence.resources.data.ecsTask.containerUids
+   * - service.detection.sequence.resources.data.ecsTask.createdAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.detection.sequence.resources.data.ecsTask.launchType
+   * - service.detection.sequence.resources.data.ecsTask.taskDefinitionArn
+   * - service.detection.sequence.resources.data.eksCluster.arn
+   * - service.detection.sequence.resources.data.eksCluster.createdAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.detection.sequence.resources.data.eksCluster.ec2InstanceUids
+   * - service.detection.sequence.resources.data.eksCluster.status
+   * - service.detection.sequence.resources.data.eksCluster.vpcId
+   * - service.detection.sequence.resources.data.iamInstanceProfile.ec2InstanceUids
+   * - service.detection.sequence.resources.data.iamInstanceProfile.id
+   * - service.detection.sequence.resources.data.kubernetesWorkload.containerUids
+   * - service.detection.sequence.resources.data.kubernetesWorkload.namespace
+   * - service.detection.sequence.resources.data.kubernetesWorkload.type
+   * - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclAccess
+   * - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicAclIgnoreBehavior
+   * - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicBucketRestrictBehavior
+   * - service.detection.sequence.resources.data.s3Bucket.accountPublicAccess.publicPolicyAccess
+   * - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclAccess
+   * - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicAclIgnoreBehavior
+   * - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicBucketRestrictBehavior
+   * - service.detection.sequence.resources.data.s3Bucket.bucketPublicAccess.publicPolicyAccess
+   * - service.detection.sequence.resources.data.s3Bucket.createdAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.detection.sequence.resources.data.s3Bucket.effectivePermission
+   * - service.detection.sequence.resources.data.s3Bucket.encryptionKeyArn
+   * - service.detection.sequence.resources.data.s3Bucket.encryptionType
+   * - service.detection.sequence.resources.data.s3Bucket.ownerId
+   * - service.detection.sequence.resources.data.s3Bucket.publicReadAccess
+   * - service.detection.sequence.resources.data.s3Bucket.publicWriteAccess
+   * - service.detection.sequence.resources.data.s3Bucket.s3ObjectUids
+   * - service.detection.sequence.resources.data.s3Object.eTag
+   * - service.detection.sequence.resources.data.s3Object.key
+   * - service.detection.sequence.resources.data.s3Object.versionId
+   * - service.detection.sequence.resources.name
+   * - service.detection.sequence.resources.region
+   * - service.detection.sequence.resources.resourceType
+   * - service.detection.sequence.resources.service
+   * - service.detection.sequence.resources.tags.key
+   * - service.detection.sequence.resources.tags.value
+   * - service.detection.sequence.resources.uid
+   * - service.detection.sequence.sequenceIndicators.key
+   * - service.detection.sequence.sequenceIndicators.title
+   * - service.detection.sequence.sequenceIndicators.values
+   * - service.detection.sequence.signals.actorIds
+   * - service.detection.sequence.signals.count
+   * - service.detection.sequence.signals.createdAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.detection.sequence.signals.description
+   * - service.detection.sequence.signals.endpointIds
+   * - service.detection.sequence.signals.firstSeenAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.detection.sequence.signals.lastSeenAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.detection.sequence.signals.name
+   * - service.detection.sequence.signals.resourceUids
+   * - service.detection.sequence.signals.severity
+   * - service.detection.sequence.signals.signalIndicators.key
+   * - service.detection.sequence.signals.signalIndicators.title
+   * - service.detection.sequence.signals.signalIndicators.values
+   * - service.detection.sequence.signals.type
+   * - service.detection.sequence.signals.uid
+   * - service.detection.sequence.signals.updatedAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.detection.sequence.uid
+   * - service.detectorId
+   * - service.ebsVolumeScanDetails.scanCompletedAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.count
+   * - service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.severity
+   * - service.ebsVolumeScanDetails.scanDetections.highestSeverityThreatDetails.threatName
+   * - service.ebsVolumeScanDetails.scanDetections.scannedItemCount.files
+   * - service.ebsVolumeScanDetails.scanDetections.scannedItemCount.totalGb
+   * - service.ebsVolumeScanDetails.scanDetections.scannedItemCount.volumes
+   * - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.itemCount
+   * - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.shortened
+   * - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.fileName
+   * - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.filePath
+   * - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.hash
+   * - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.filePaths.volumeArn
+   * - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.itemCount
+   * - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.name
+   * - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.threatNames.severity
+   * - service.ebsVolumeScanDetails.scanDetections.threatDetectedByName.uniqueThreatNameCount
+   * - service.ebsVolumeScanDetails.scanDetections.threatsDetectedItemCount.files
+   * - service.ebsVolumeScanDetails.scanId
+   * - service.ebsVolumeScanDetails.scanStartedAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.ebsVolumeScanDetails.scanType
+   * - service.ebsVolumeScanDetails.sources
+   * - service.ebsVolumeScanDetails.triggerFindingId
+   * - service.eventFirstSeen
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.eventLastSeen
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.evidence.threatIntelligenceDetails.threatFileSha256
+   * - service.evidence.threatIntelligenceDetails.threatListName
+   * - service.evidence.threatIntelligenceDetails.threatNames
+   * - service.featureName
+   * - service.malwareScanDetails.scanCategory
+   * - service.malwareScanDetails.scanConfiguration.incrementalScanDetails.baselineResourceArn
+   * - service.malwareScanDetails.scanConfiguration.triggerType
+   * - service.malwareScanDetails.scanId
+   * - service.malwareScanDetails.scanType
+   * - service.malwareScanDetails.threats.count
+   * - service.malwareScanDetails.threats.hash
+   * - service.malwareScanDetails.threats.itemDetails.additionalInfo.deviceName
+   * - service.malwareScanDetails.threats.itemDetails.additionalInfo.versionId
+   * - service.malwareScanDetails.threats.itemDetails.hash
+   * - service.malwareScanDetails.threats.itemDetails.itemPath
+   * - service.malwareScanDetails.threats.itemDetails.resourceArn
+   * - service.malwareScanDetails.threats.itemPaths.hash
+   * - service.malwareScanDetails.threats.itemPaths.nestedItemPath
+   * - service.malwareScanDetails.threats.name
+   * - service.malwareScanDetails.threats.source
+   * - service.malwareScanDetails.uniqueThreatCount
+   * - service.resourceRole
+   * - service.runtimeDetails.context.addressFamily
+   * - service.runtimeDetails.context.commandLineExample
+   * - service.runtimeDetails.context.fileOperation
+   * - service.runtimeDetails.context.filePath
+   * - service.runtimeDetails.context.fileSystemType
+   * - service.runtimeDetails.context.flags
+   * - service.runtimeDetails.context.ianaProtocolNumber
+   * - service.runtimeDetails.context.ldPreloadValue
+   * - service.runtimeDetails.context.libraryPath
+   * - service.runtimeDetails.context.memoryRegions
+   * - service.runtimeDetails.context.modifiedAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.runtimeDetails.context.modifyingProcess.euid
+   * - service.runtimeDetails.context.modifyingProcess.executablePath
+   * - service.runtimeDetails.context.modifyingProcess.executableSha256
+   * - service.runtimeDetails.context.modifyingProcess.lineage.euid
+   * - service.runtimeDetails.context.modifyingProcess.lineage.executablePath
+   * - service.runtimeDetails.context.modifyingProcess.lineage.name
+   * - service.runtimeDetails.context.modifyingProcess.lineage.namespacePid
+   * - service.runtimeDetails.context.modifyingProcess.lineage.parentUuid
+   * - service.runtimeDetails.context.modifyingProcess.lineage.pid
+   * - service.runtimeDetails.context.modifyingProcess.lineage.startTime
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.runtimeDetails.context.modifyingProcess.lineage.userId
+   * - service.runtimeDetails.context.modifyingProcess.lineage.uuid
+   * - service.runtimeDetails.context.modifyingProcess.name
+   * - service.runtimeDetails.context.modifyingProcess.namespacePid
+   * - service.runtimeDetails.context.modifyingProcess.parentUuid
+   * - service.runtimeDetails.context.modifyingProcess.pid
+   * - service.runtimeDetails.context.modifyingProcess.pwd
+   * - service.runtimeDetails.context.modifyingProcess.startTime
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.runtimeDetails.context.modifyingProcess.user
+   * - service.runtimeDetails.context.modifyingProcess.userId
+   * - service.runtimeDetails.context.modifyingProcess.uuid
+   * - service.runtimeDetails.context.moduleFilePath
+   * - service.runtimeDetails.context.moduleName
+   * - service.runtimeDetails.context.moduleSha256
+   * - service.runtimeDetails.context.mountSource
+   * - service.runtimeDetails.context.mountTarget
+   * - service.runtimeDetails.context.relatedFilePaths
+   * - service.runtimeDetails.context.releaseAgentPath
+   * - service.runtimeDetails.context.runcBinaryPath
+   * - service.runtimeDetails.context.scriptPath
+   * - service.runtimeDetails.context.serviceName
+   * - service.runtimeDetails.context.shellHistoryFilePath
+   * - service.runtimeDetails.context.socketPath
+   * - service.runtimeDetails.context.targetProcess.euid
+   * - service.runtimeDetails.context.targetProcess.executablePath
+   * - service.runtimeDetails.context.targetProcess.executableSha256
+   * - service.runtimeDetails.context.targetProcess.lineage.euid
+   * - service.runtimeDetails.context.targetProcess.lineage.executablePath
+   * - service.runtimeDetails.context.targetProcess.lineage.name
+   * - service.runtimeDetails.context.targetProcess.lineage.namespacePid
+   * - service.runtimeDetails.context.targetProcess.lineage.parentUuid
+   * - service.runtimeDetails.context.targetProcess.lineage.pid
+   * - service.runtimeDetails.context.targetProcess.lineage.startTime
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.runtimeDetails.context.targetProcess.lineage.userId
+   * - service.runtimeDetails.context.targetProcess.lineage.uuid
+   * - service.runtimeDetails.context.targetProcess.name
+   * - service.runtimeDetails.context.targetProcess.namespacePid
+   * - service.runtimeDetails.context.targetProcess.parentUuid
+   * - service.runtimeDetails.context.targetProcess.pid
+   * - service.runtimeDetails.context.targetProcess.pwd
+   * - service.runtimeDetails.context.targetProcess.startTime
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.runtimeDetails.context.targetProcess.user
+   * - service.runtimeDetails.context.targetProcess.userId
+   * - service.runtimeDetails.context.targetProcess.uuid
+   * - service.runtimeDetails.context.threatFilePath
+   * - service.runtimeDetails.context.toolCategory
+   * - service.runtimeDetails.context.toolName
+   * - service.runtimeDetails.process.euid
+   * - service.runtimeDetails.process.executablePath
+   * - service.runtimeDetails.process.executableSha256
+   * - service.runtimeDetails.process.lineage.euid
+   * - service.runtimeDetails.process.lineage.executablePath
+   * - service.runtimeDetails.process.lineage.name
+   * - service.runtimeDetails.process.lineage.namespacePid
+   * - service.runtimeDetails.process.lineage.parentUuid
+   * - service.runtimeDetails.process.lineage.pid
+   * - service.runtimeDetails.process.lineage.startTime
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.runtimeDetails.process.lineage.userId
+   * - service.runtimeDetails.process.lineage.uuid
+   * - service.runtimeDetails.process.name
+   * - service.runtimeDetails.process.namespacePid
+   * - service.runtimeDetails.process.parentUuid
+   * - service.runtimeDetails.process.pid
+   * - service.runtimeDetails.process.pwd
+   * - service.runtimeDetails.process.startTime
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   * - service.runtimeDetails.process.user
+   * - service.runtimeDetails.process.userId
+   * - service.runtimeDetails.process.uuid
+   * - service.serviceName
+   * - service.userFeedback
+   * - severity
+   *
+   *   To configure severity based filters, use the following for the
+   *   [FindingCriteria](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_FindingCriteria.html) condition:
+   *
+   *   - **Low**: `["1", "2", "3"]`
+   *   - **Medium**: `["4", "5", "6"]`
+   *   - **High**: `["7", "8"]`
+   *   - **Critical**: `["9", "10"]`
+   *
+   *   For more information, see [Findings severity
+   *   levels](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings-severity.html) in the *Amazon GuardDuty User Guide*.
+   * - type
+   * - updatedAt
+   *
+   *   Type: Timestamp in Unix Epoch millisecond format. Ex: 1486685375000
+   *
    * @public
    */
   FindingCriteria?: FindingCriteria | undefined;
@@ -7307,7 +9438,8 @@ export interface UpdateFilterRequest {
  */
 export interface UpdateFilterResponse {
   /**
-   * <p>The name of the filter.</p>
+   * The name of the filter.
+   *
    * @public
    */
   Name: string | undefined;
@@ -7318,25 +9450,32 @@ export interface UpdateFilterResponse {
  */
 export interface UpdateFindingsFeedbackRequest {
   /**
-   * <p>The ID of the detector that is associated with the findings for which you want to update the feedback.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The ID of the detector that is associated with the findings for which you want to update the feedback.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The IDs of the findings that you want to mark as useful or not useful.</p>
+   * The IDs of the findings that you want to mark as useful or not useful.
+   *
    * @public
    */
   FindingIds: string[] | undefined;
 
   /**
-   * <p>The feedback for the finding.</p>
+   * The feedback for the finding.
+   *
    * @public
    */
   Feedback: Feedback | undefined;
 
   /**
-   * <p>Additional feedback about the GuardDuty findings.</p>
+   * Additional feedback about the GuardDuty findings.
+   *
    * @public
    */
   Comments?: string | undefined;
@@ -7352,37 +9491,46 @@ export interface UpdateFindingsFeedbackResponse {}
  */
 export interface UpdateIPSetRequest {
   /**
-   * <p>The detectorID that specifies the GuardDuty service whose IPSet you want to update.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The detectorID that specifies the GuardDuty service whose IPSet you want to update.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The unique ID that specifies the IPSet that you want to update.</p>
+   * The unique ID that specifies the IPSet that you want to update.
+   *
    * @public
    */
   IpSetId: string | undefined;
 
   /**
-   * <p>The unique ID that specifies the IPSet that you want to update.</p>
+   * The unique ID that specifies the IPSet that you want to update.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The updated URI of the file that contains the IPSet. </p>
+   * The updated URI of the file that contains the IPSet.
+   *
    * @public
    */
   Location?: string | undefined;
 
   /**
-   * <p>The updated Boolean value that specifies whether the IPSet is active or not.</p>
+   * The updated Boolean value that specifies whether the IPSet is active or not.
+   *
    * @public
    */
   Activate?: boolean | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the <b>location</b> parameter.</p>
+   * The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the **location** parameter.
+   *
    * @public
    */
   ExpectedBucketOwner?: string | undefined;
@@ -7394,24 +9542,30 @@ export interface UpdateIPSetRequest {
 export interface UpdateIPSetResponse {}
 
 /**
- * <p>Information about the protected S3 bucket resource.</p>
+ * Information about the protected S3 bucket resource.
+ *
  * @public
  */
 export interface UpdateS3BucketResource {
   /**
-   * <p>Information about the specified object prefixes. The S3 object will be scanned only if it belongs to any of the specified object prefixes.</p>
+   * Information about the specified object prefixes. The S3 object will be scanned only if it belongs to any of the specified object
+   * prefixes.
+   *
    * @public
    */
   ObjectPrefixes?: string[] | undefined;
 }
 
 /**
- * <p>Information about the protected resource that is associated with the created Malware Protection plan. Presently, <code>S3Bucket</code> is the only supported protected resource.</p>
+ * Information about the protected resource that is associated with the created Malware Protection plan. Presently, `S3Bucket` is the only
+ * supported protected resource.
+ *
  * @public
  */
 export interface UpdateProtectedResource {
   /**
-   * <p>Information about the protected S3 bucket resource.</p>
+   * Information about the protected S3 bucket resource.
+   *
    * @public
    */
   S3Bucket?: UpdateS3BucketResource | undefined;
@@ -7422,25 +9576,30 @@ export interface UpdateProtectedResource {
  */
 export interface UpdateMalwareProtectionPlanRequest {
   /**
-   * <p>A unique identifier associated with the Malware Protection plan.</p>
+   * A unique identifier associated with the Malware Protection plan.
+   *
    * @public
    */
   MalwareProtectionPlanId: string | undefined;
 
   /**
-   * <p>Amazon Resource Name (ARN) of the IAM role with permissions to scan and add tags to the associated protected resource.</p>
+   * Amazon Resource Name (ARN) of the IAM role with permissions to scan and add tags to the associated protected resource.
+   *
    * @public
    */
   Role?: string | undefined;
 
   /**
-   * <p>Information about whether the tags will be added to the S3 object after scanning.</p>
+   * Information about whether the tags will be added to the S3 object after scanning.
+   *
    * @public
    */
   Actions?: MalwareProtectionPlanActions | undefined;
 
   /**
-   * <p>Information about the protected resource that is associated with the created Malware Protection plan. Presently, <code>S3Bucket</code> is the only supported protected resource.</p>
+   * Information about the protected resource that is associated with the created Malware Protection plan. Presently, `S3Bucket` is the only
+   * supported protected resource.
+   *
    * @public
    */
   ProtectedResource?: UpdateProtectedResource | undefined;
@@ -7451,19 +9610,25 @@ export interface UpdateMalwareProtectionPlanRequest {
  */
 export interface UpdateMalwareScanSettingsRequest {
   /**
-   * <p>The unique ID of the detector that specifies the GuardDuty service where you want to update scan settings.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the detector that specifies the GuardDuty service where you want to update scan settings.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>Represents the criteria to be used in the filter for selecting resources to scan.</p>
+   * Represents the criteria to be used in the filter for selecting resources to scan.
+   *
    * @public
    */
   ScanResourceCriteria?: ScanResourceCriteria | undefined;
 
   /**
-   * <p>An enum value representing possible snapshot preservation settings.</p>
+   * An enum value representing possible snapshot preservation settings.
+   *
    * @public
    */
   EbsSnapshotPreservation?: EbsSnapshotPreservation | undefined;
@@ -7475,42 +9640,49 @@ export interface UpdateMalwareScanSettingsRequest {
 export interface UpdateMalwareScanSettingsResponse {}
 
 /**
- * <p>Information about the additional configuration for the member account.</p>
+ * Information about the additional configuration for the member account.
+ *
  * @public
  */
 export interface MemberAdditionalConfiguration {
   /**
-   * <p>Name of the additional configuration.</p>
+   * Name of the additional configuration.
+   *
    * @public
    */
   Name?: OrgFeatureAdditionalConfiguration | undefined;
 
   /**
-   * <p>Status of the additional configuration.</p>
+   * Status of the additional configuration.
+   *
    * @public
    */
   Status?: FeatureStatus | undefined;
 }
 
 /**
- * <p>Contains information about the features for the member account.</p>
+ * Contains information about the features for the member account.
+ *
  * @public
  */
 export interface MemberFeaturesConfiguration {
   /**
-   * <p>The name of the feature.</p>
+   * The name of the feature.
+   *
    * @public
    */
   Name?: OrgFeature | undefined;
 
   /**
-   * <p>The status of the feature.</p>
+   * The status of the feature.
+   *
    * @public
    */
   Status?: FeatureStatus | undefined;
 
   /**
-   * <p>Additional configuration of the feature for the member account.</p>
+   * Additional configuration of the feature for the member account.
+   *
    * @public
    */
   AdditionalConfiguration?: MemberAdditionalConfiguration[] | undefined;
@@ -7521,19 +9693,24 @@ export interface MemberFeaturesConfiguration {
  */
 export interface UpdateMemberDetectorsRequest {
   /**
-   * <p>The detector ID of the administrator account.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The detector ID of the administrator account.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>A list of member account IDs to be updated.</p>
+   * A list of member account IDs to be updated.
+   *
    * @public
    */
   AccountIds: string[] | undefined;
 
   /**
-   * <p>Describes which data sources will be updated.</p>
+   * Describes which data sources will be updated.
    *
    * @deprecated This parameter is deprecated, use Features instead.
    * @public
@@ -7541,7 +9718,8 @@ export interface UpdateMemberDetectorsRequest {
   DataSources?: DataSourceConfigurations | undefined;
 
   /**
-   * <p>A list of features that will be updated for the specified member accounts.</p>
+   * A list of features that will be updated for the specified member accounts.
+   *
    * @public
    */
   Features?: MemberFeaturesConfiguration[] | undefined;
@@ -7552,145 +9730,192 @@ export interface UpdateMemberDetectorsRequest {
  */
 export interface UpdateMemberDetectorsResponse {
   /**
-   * <p>A list of member account IDs that were unable to be processed along with an explanation for why they were not processed.</p>
+   * A list of member account IDs that were unable to be processed along with an explanation for why they were not processed.
+   *
    * @public
    */
   UnprocessedAccounts: UnprocessedAccount[] | undefined;
 }
 
 /**
- * <p>Organization-wide Kubernetes audit logs configuration.</p>
+ * Organization-wide Kubernetes audit logs configuration.
+ *
  * @public
  */
 export interface OrganizationKubernetesAuditLogsConfiguration {
   /**
-   * <p>A value that contains information on whether Kubernetes audit logs should be enabled automatically as a data source for the organization.</p>
+   * A value that contains information on whether Kubernetes audit logs should be enabled automatically as a data source for the
+   * organization.
+   *
    * @public
    */
   AutoEnable: boolean | undefined;
 }
 
 /**
- * <p>Organization-wide Kubernetes data sources configurations.</p>
+ * Organization-wide Kubernetes data sources configurations.
+ *
  * @public
  */
 export interface OrganizationKubernetesConfiguration {
   /**
-   * <p>Whether Kubernetes audit logs data source should be auto-enabled for new members joining the organization.</p>
+   * Whether Kubernetes audit logs data source should be auto-enabled for new members joining the organization.
+   *
    * @public
    */
   AuditLogs: OrganizationKubernetesAuditLogsConfiguration | undefined;
 }
 
 /**
- * <p>Organization-wide EBS volumes scan configuration.</p>
+ * Organization-wide EBS volumes scan configuration.
+ *
  * @public
  */
 export interface OrganizationEbsVolumes {
   /**
-   * <p>Whether scanning EBS volumes should be auto-enabled for new members joining the organization.</p>
+   * Whether scanning EBS volumes should be auto-enabled for new members joining the organization.
+   *
    * @public
    */
   AutoEnable?: boolean | undefined;
 }
 
 /**
- * <p>Organization-wide EC2 instances with findings scan configuration.</p>
+ * Organization-wide EC2 instances with findings scan configuration.
+ *
  * @public
  */
 export interface OrganizationScanEc2InstanceWithFindings {
   /**
-   * <p>Whether scanning EBS volumes should be auto-enabled for new members joining the organization.</p>
+   * Whether scanning EBS volumes should be auto-enabled for new members joining the organization.
+   *
    * @public
    */
   EbsVolumes?: OrganizationEbsVolumes | undefined;
 }
 
 /**
- * <p>Organization-wide Malware Protection configurations.</p>
+ * Organization-wide Malware Protection configurations.
+ *
  * @public
  */
 export interface OrganizationMalwareProtectionConfiguration {
   /**
-   * <p>Whether Malware Protection for EC2 instances with findings should be auto-enabled for new members joining the organization.</p>
+   * Whether Malware Protection for EC2 instances with findings should be auto-enabled for new members joining the organization.
+   *
    * @public
    */
   ScanEc2InstanceWithFindings?: OrganizationScanEc2InstanceWithFindings | undefined;
 }
 
 /**
- * <p>Describes whether S3 data event logs will be automatically enabled for new members of the organization.</p>
+ * Describes whether S3 data event logs will be automatically enabled for new members of the organization.
+ *
  * @public
  */
 export interface OrganizationS3LogsConfiguration {
   /**
-   * <p>A value that contains information on whether S3 data event logs will be enabled automatically as a data source for the organization.</p>
+   * A value that contains information on whether S3 data event logs will be enabled automatically as a data source for the organization.
+   *
    * @public
    */
   AutoEnable: boolean | undefined;
 }
 
 /**
- * <p>An object that contains information on which data sources will be configured to be automatically enabled for new members within the organization.</p>
+ * An object that contains information on which data sources will be configured to be automatically enabled for new members within the
+ * organization.
+ *
  * @public
  */
 export interface OrganizationDataSourceConfigurations {
   /**
-   * <p>Describes whether S3 data event logs are enabled for new members of the organization.</p>
+   * Describes whether S3 data event logs are enabled for new members of the organization.
+   *
    * @public
    */
   S3Logs?: OrganizationS3LogsConfiguration | undefined;
 
   /**
-   * <p>Describes the configuration of Kubernetes data sources for new members of the organization.</p>
+   * Describes the configuration of Kubernetes data sources for new members of the organization.
+   *
    * @public
    */
   Kubernetes?: OrganizationKubernetesConfiguration | undefined;
 
   /**
-   * <p>Describes the configuration of Malware Protection for new members of the organization.</p>
+   * Describes the configuration of Malware Protection for new members of the organization.
+   *
    * @public
    */
   MalwareProtection?: OrganizationMalwareProtectionConfiguration | undefined;
 }
 
 /**
- * <p>A list of additional configurations which will be configured for the organization. </p> <p>Additional configuration applies to only GuardDuty Runtime Monitoring protection plan.</p>
+ * A list of additional configurations which will be configured for the organization.
+ *
+ * Additional configuration applies to only GuardDuty Runtime Monitoring protection plan.
+ *
  * @public
  */
 export interface OrganizationAdditionalConfiguration {
   /**
-   * <p>The name of the additional configuration that will be configured for the organization. These values are applicable to only Runtime Monitoring protection plan.</p>
+   * The name of the additional configuration that will be configured for the organization. These values are applicable to only Runtime
+   * Monitoring protection plan.
+   *
    * @public
    */
   Name?: OrgFeatureAdditionalConfiguration | undefined;
 
   /**
-   * <p>The status of the additional configuration that will be configured for the organization. Use one of the following values to configure the feature status for the entire organization:</p> <ul> <li> <p> <code>NEW</code>: Indicates that when a new account joins the organization, they will have the additional configuration enabled automatically. </p> </li> <li> <p> <code>ALL</code>: Indicates that all accounts in the organization have the additional configuration enabled automatically. This includes <code>NEW</code> accounts that join the organization and accounts that may have been suspended or removed from the organization in GuardDuty.</p> <p>It may take up to 24 hours to update the configuration for all the member accounts.</p> </li> <li> <p> <code>NONE</code>: Indicates that the additional configuration will not be automatically enabled for any account in the organization. The administrator must manage the additional configuration for each account individually.</p> </li> </ul>
+   * The status of the additional configuration that will be configured for the organization. Use one of the following values to configure
+   * the feature status for the entire organization:
+   *
+   * - `NEW`: Indicates that when a new account joins the organization, they will have the additional configuration enabled automatically.
+   * - `ALL`: Indicates that all accounts in the organization have the additional configuration enabled automatically. This includes `NEW`
+   *   accounts that join the organization and accounts that may have been suspended or removed from the organization in GuardDuty.
+   *
+   *   It may take up to 24 hours to update the configuration for all the member accounts.
+   * - `NONE`: Indicates that the additional configuration will not be automatically enabled for any account in the organization. The
+   *   administrator must manage the additional configuration for each account individually.
+   *
    * @public
    */
   AutoEnable?: OrgFeatureStatus | undefined;
 }
 
 /**
- * <p>A list of features which will be configured for the organization.</p>
+ * A list of features which will be configured for the organization.
+ *
  * @public
  */
 export interface OrganizationFeatureConfiguration {
   /**
-   * <p>The name of the feature that will be configured for the organization.</p>
+   * The name of the feature that will be configured for the organization.
+   *
    * @public
    */
   Name?: OrgFeature | undefined;
 
   /**
-   * <p>Describes the status of the feature that is configured for the member accounts within the organization. One of the following values is the status for the entire organization:</p> <ul> <li> <p> <code>NEW</code>: Indicates that when a new account joins the organization, they will have the feature enabled automatically. </p> </li> <li> <p> <code>ALL</code>: Indicates that all accounts in the organization have the feature enabled automatically. This includes <code>NEW</code> accounts that join the organization and accounts that may have been suspended or removed from the organization in GuardDuty.</p> <p>It may take up to 24 hours to update the configuration for all the member accounts.</p> </li> <li> <p> <code>NONE</code>: Indicates that the feature will not be automatically enabled for any account in the organization. The administrator must manage the feature for each account individually.</p> </li> </ul>
+   * Describes the status of the feature that is configured for the member accounts within the organization. One of the following values is
+   * the status for the entire organization:
+   *
+   * - `NEW`: Indicates that when a new account joins the organization, they will have the feature enabled automatically.
+   * - `ALL`: Indicates that all accounts in the organization have the feature enabled automatically. This includes `NEW` accounts that join
+   *   the organization and accounts that may have been suspended or removed from the organization in GuardDuty.
+   *
+   *   It may take up to 24 hours to update the configuration for all the member accounts.
+   * - `NONE`: Indicates that the feature will not be automatically enabled for any account in the organization. The administrator must
+   *   manage the feature for each account individually.
+   *
    * @public
    */
   AutoEnable?: OrgFeatureStatus | undefined;
 
   /**
-   * <p>The additional information that will be configured for the organization.</p>
+   * The additional information that will be configured for the organization.
+   *
    * @public
    */
   AdditionalConfiguration?: OrganizationAdditionalConfiguration[] | undefined;
@@ -7701,13 +9926,21 @@ export interface OrganizationFeatureConfiguration {
  */
 export interface UpdateOrganizationConfigurationRequest {
   /**
-   * <p>The ID of the detector that configures the delegated administrator.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The ID of the detector that configures the delegated administrator.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>Represents whether to automatically enable member accounts in the organization. This applies to only new member accounts, not the existing member accounts. When a new account joins the organization, the chosen features will be enabled for them by default.</p> <p>Even though this is still supported, we recommend using <code>AutoEnableOrganizationMembers</code> to achieve the similar results. You must provide a value for either <code>autoEnableOrganizationMembers</code> or <code>autoEnable</code>.</p>
+   * Represents whether to automatically enable member accounts in the organization. This applies to only new member accounts, not the
+   * existing member accounts. When a new account joins the organization, the chosen features will be enabled for them by default.
+   *
+   * Even though this is still supported, we recommend using `AutoEnableOrganizationMembers` to achieve the similar results. You must
+   * provide a value for either `autoEnableOrganizationMembers` or `autoEnable`.
    *
    * @deprecated This field is deprecated, use AutoEnableOrganizationMembers instead.
    * @public
@@ -7715,7 +9948,7 @@ export interface UpdateOrganizationConfigurationRequest {
   AutoEnable?: boolean | undefined;
 
   /**
-   * <p>Describes which data sources will be updated.</p>
+   * Describes which data sources will be updated.
    *
    * @deprecated This parameter is deprecated, use Features instead.
    * @public
@@ -7723,13 +9956,30 @@ export interface UpdateOrganizationConfigurationRequest {
   DataSources?: OrganizationDataSourceConfigurations | undefined;
 
   /**
-   * <p>A list of features that will be configured for the organization.</p>
+   * A list of features that will be configured for the organization.
+   *
    * @public
    */
   Features?: OrganizationFeatureConfiguration[] | undefined;
 
   /**
-   * <p>Indicates the auto-enablement configuration of GuardDuty for the member accounts in the organization. You must provide a value for either <code>autoEnableOrganizationMembers</code> or <code>autoEnable</code>. </p> <p>Use one of the following configuration values for <code>autoEnableOrganizationMembers</code>:</p> <ul> <li> <p> <code>NEW</code>: Indicates that when a new account joins the organization, they will have GuardDuty enabled automatically. </p> </li> <li> <p> <code>ALL</code>: Indicates that all accounts in the organization have GuardDuty enabled automatically. This includes <code>NEW</code> accounts that join the organization and accounts that may have been suspended or removed from the organization in GuardDuty.</p> <p>It may take up to 24 hours to update the configuration for all the member accounts.</p> </li> <li> <p> <code>NONE</code>: Indicates that GuardDuty will not be automatically enabled for any account in the organization. The administrator must manage GuardDuty for each account in the organization individually.</p> <p>When you update the auto-enable setting from <code>ALL</code> or <code>NEW</code> to <code>NONE</code>, this action doesn't disable the corresponding option for your existing accounts. This configuration will apply to the new accounts that join the organization. After you update the auto-enable settings, no new account will have the corresponding option as enabled.</p> </li> </ul>
+   * Indicates the auto-enablement configuration of GuardDuty for the member accounts in the organization. You must provide a value for
+   * either `autoEnableOrganizationMembers` or `autoEnable`.
+   *
+   * Use one of the following configuration values for `autoEnableOrganizationMembers`:
+   *
+   * - `NEW`: Indicates that when a new account joins the organization, they will have GuardDuty enabled automatically.
+   * - `ALL`: Indicates that all accounts in the organization have GuardDuty enabled automatically. This includes `NEW` accounts that join
+   *   the organization and accounts that may have been suspended or removed from the organization in GuardDuty.
+   *
+   *   It may take up to 24 hours to update the configuration for all the member accounts.
+   * - `NONE`: Indicates that GuardDuty will not be automatically enabled for any account in the organization. The administrator must manage
+   *   GuardDuty for each account in the organization individually.
+   *
+   *   When you update the auto-enable setting from `ALL` or `NEW` to `NONE`, this action doesn't disable the corresponding option for your
+   *   existing accounts. This configuration will apply to the new accounts that join the organization. After you update the auto-enable
+   *   settings, no new account will have the corresponding option as enabled.
+   *
    * @public
    */
   AutoEnableOrganizationMembers?: AutoEnableMembers | undefined;
@@ -7745,19 +9995,25 @@ export interface UpdateOrganizationConfigurationResponse {}
  */
 export interface UpdatePublishingDestinationRequest {
   /**
-   * <p>The ID of the detector associated with the publishing destinations to update.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The ID of the detector associated with the publishing destinations to update.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The ID of the publishing destination to update.</p>
+   * The ID of the publishing destination to update.
+   *
    * @public
    */
   DestinationId: string | undefined;
 
   /**
-   * <p>A <code>DestinationProperties</code> object that includes the <code>DestinationArn</code> and <code>KmsKeyArn</code> of the publishing destination.</p>
+   * A `DestinationProperties` object that includes the `DestinationArn` and `KmsKeyArn` of the publishing destination.
+   *
    * @public
    */
   DestinationProperties?: DestinationProperties | undefined;
@@ -7773,37 +10029,49 @@ export interface UpdatePublishingDestinationResponse {}
  */
 export interface UpdateThreatEntitySetRequest {
   /**
-   * <p>The unique ID of the GuardDuty detector associated with the threat entity set that you want to update.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the GuardDuty detector associated with the threat entity set that you want to update.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The ID returned by GuardDuty after updating the threat entity set resource.</p>
+   * The ID returned by GuardDuty after updating the threat entity set resource.
+   *
    * @public
    */
   ThreatEntitySetId: string | undefined;
 
   /**
-   * <p>A user-friendly name to identify the trusted entity set.</p> <p>The name of your list can include lowercase letters, uppercase letters, numbers, dash (-), and underscore (_).</p>
+   * A user-friendly name to identify the trusted entity set.
+   *
+   * The name of your list can include lowercase letters, uppercase letters, numbers, dash (-), and underscore (_).
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The URI of the file that contains the trusted entity set.</p>
+   * The URI of the file that contains the trusted entity set.
+   *
    * @public
    */
   Location?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the <b>location</b> parameter.</p>
+   * The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the **location** parameter.
+   *
    * @public
    */
   ExpectedBucketOwner?: string | undefined;
 
   /**
-   * <p>A boolean value that indicates whether GuardDuty is to start using this updated threat entity set. After you update an entity set, you will need to activate it again. It might take up to 15 minutes for the updated entity set to be effective.</p>
+   * A boolean value that indicates whether GuardDuty is to start using this updated threat entity set. After you update an entity set, you
+   * will need to activate it again. It might take up to 15 minutes for the updated entity set to be effective.
+   *
    * @public
    */
   Activate?: boolean | undefined;
@@ -7819,37 +10087,46 @@ export interface UpdateThreatEntitySetResponse {}
  */
 export interface UpdateThreatIntelSetRequest {
   /**
-   * <p>The detectorID that specifies the GuardDuty service whose ThreatIntelSet you want to update.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The detectorID that specifies the GuardDuty service whose ThreatIntelSet you want to update.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The unique ID that specifies the ThreatIntelSet that you want to update.</p>
+   * The unique ID that specifies the ThreatIntelSet that you want to update.
+   *
    * @public
    */
   ThreatIntelSetId: string | undefined;
 
   /**
-   * <p>The unique ID that specifies the ThreatIntelSet that you want to update.</p>
+   * The unique ID that specifies the ThreatIntelSet that you want to update.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The updated URI of the file that contains the ThreateIntelSet.</p>
+   * The updated URI of the file that contains the ThreateIntelSet.
+   *
    * @public
    */
   Location?: string | undefined;
 
   /**
-   * <p>The updated Boolean value that specifies whether the ThreateIntelSet is active or not.</p>
+   * The updated Boolean value that specifies whether the ThreateIntelSet is active or not.
+   *
    * @public
    */
   Activate?: boolean | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the <b>location</b> parameter.</p>
+   * The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the **location** parameter.
+   *
    * @public
    */
   ExpectedBucketOwner?: string | undefined;
@@ -7865,37 +10142,49 @@ export interface UpdateThreatIntelSetResponse {}
  */
 export interface UpdateTrustedEntitySetRequest {
   /**
-   * <p>The unique ID of the GuardDuty detector associated with the threat entity set that you want to update.</p> <p>To find the <code>detectorId</code> in the current Region, see the Settings page in the GuardDuty console, or run the <a href="https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html">ListDetectors</a> API.</p>
+   * The unique ID of the GuardDuty detector associated with the threat entity set that you want to update.
+   *
+   * To find the `detectorId` in the current Region, see the Settings page in the GuardDuty console, or run the
+   * [ListDetectors](https://docs.aws.amazon.com/guardduty/latest/APIReference/API_ListDetectors.html) API.
+   *
    * @public
    */
   DetectorId: string | undefined;
 
   /**
-   * <p>The ID returned by GuardDuty after updating the trusted entity set resource.</p>
+   * The ID returned by GuardDuty after updating the trusted entity set resource.
+   *
    * @public
    */
   TrustedEntitySetId: string | undefined;
 
   /**
-   * <p>A user-friendly name to identify the trusted entity set.</p> <p>The name of your list can include lowercase letters, uppercase letters, numbers, dash (-), and underscore (_).</p>
+   * A user-friendly name to identify the trusted entity set.
+   *
+   * The name of your list can include lowercase letters, uppercase letters, numbers, dash (-), and underscore (_).
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The URI of the file that contains the trusted entity set.</p>
+   * The URI of the file that contains the trusted entity set.
+   *
    * @public
    */
   Location?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the <b>location</b> parameter.</p>
+   * The Amazon Web Services account ID that owns the Amazon S3 bucket specified in the **location** parameter.
+   *
    * @public
    */
   ExpectedBucketOwner?: string | undefined;
 
   /**
-   * <p>A boolean value that indicates whether GuardDuty is to start using this updated trusted entity set. After you update an entity set, you will need to activate it again. It might take up to 15 minutes for the updated entity set to be effective.</p>
+   * A boolean value that indicates whether GuardDuty is to start using this updated trusted entity set. After you update an entity set, you
+   * will need to activate it again. It might take up to 15 minutes for the updated entity set to be effective.
+   *
    * @public
    */
   Activate?: boolean | undefined;

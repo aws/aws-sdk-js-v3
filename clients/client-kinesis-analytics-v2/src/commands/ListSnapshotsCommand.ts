@@ -23,9 +23,15 @@ export interface ListSnapshotsCommandInput extends ListSnapshotsRequest {}
 export interface ListSnapshotsCommandOutput extends ListSnapshotsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the enhanced snapshots in your account. Snapshots are not scoped to an application. To list the snapshots that were created from a specific application, use the <code>SourceApplicationName</code> parameter.</p>
- *          <p>You can specify only one of the following filters in a request: <code>SourceApplicationName</code>, <code>SnapshotInitiator</code>, <code>SnapshotInitiatorOperation</code>, or <code>SnapshotStatus</code>. If you specify more than one filter, <code>InvalidArgumentException</code> is returned.</p>
- *          <p>The results are sorted in descending order of snapshot creation timestamp. To get detailed information about a specific snapshot, use <code>DescribeSnapshot</code>.</p>
+ * Lists the enhanced snapshots in your account. Snapshots are not scoped to an application. To list the snapshots that were created from
+ * a specific application, use the `SourceApplicationName` parameter.
+ *
+ * You can specify only one of the following filters in a request: `SourceApplicationName`, `SnapshotInitiator`,
+ * `SnapshotInitiatorOperation`, or `SnapshotStatus`. If you specify more than one filter, `InvalidArgumentException` is returned.
+ *
+ * The results are sorted in descending order of snapshot creation timestamp. To get detailed information about a specific snapshot, use
+ * `DescribeSnapshot`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,15 +75,16 @@ export interface ListSnapshotsCommandOutput extends ListSnapshotsResponse, __Met
  * @see {@link KinesisAnalyticsV2ClientResolvedConfig | config} for KinesisAnalyticsV2Client's `config` shape.
  *
  * @throws {@link InvalidArgumentException} (client fault)
- *  <p>The specified input parameter value is not valid.</p>
+ *
+ * The specified input parameter value is not valid.
  *
  * @throws {@link UnsupportedOperationException} (client fault)
- *  <p>The request was rejected because a specified parameter is not supported or a specified resource is not valid for this
- *       operation. </p>
+ *
+ * The request was rejected because a specified parameter is not supported or a specified resource is not valid for this operation.
  *
  * @throws {@link KinesisAnalyticsV2ServiceException}
- * <p>Base exception class for all service exceptions from KinesisAnalyticsV2 service.</p>
  *
+ * Base exception class for all service exceptions from KinesisAnalyticsV2 service.
  *
  * @public
  */

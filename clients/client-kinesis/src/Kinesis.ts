@@ -1436,9 +1436,11 @@ export interface Kinesis {
 }
 
 /**
- * <fullname>Amazon Kinesis Data Streams Service API Reference</fullname>
- *          <p>Amazon Kinesis Data Streams is a serverless data streaming service that ingests data
- *             once and fans it out to multiple consumer applications for real-time processing.</p>
+ * Amazon Kinesis Data Streams Service API Reference
+ *
+ * Amazon Kinesis Data Streams is a serverless data streaming service that ingests data once and fans it out to multiple consumer
+ * applications for real-time processing.
+ *
  * @public
  */
 export class Kinesis extends KinesisClient implements Kinesis {}

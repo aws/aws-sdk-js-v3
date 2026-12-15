@@ -48,7 +48,8 @@ const checkState = async (client: Inspector2Client, input: ListConnectorsCommand
   return { state: WaiterState.RETRY, reason };
 };
 /**
- * Wait until a connector is no longer returned by ListConnectors. Caller MUST filter ListConnectors by the specific connector ARN; success is reached when the filtered result returns zero items. Failure when the deletion terminally fails (FAILED_TO_DELETE).
+ * Wait until a connector is no longer returned by ListConnectors. Caller MUST filter ListConnectors by the specific connector ARN;
+ * success is reached when the filtered result returns zero items. Failure when the deletion terminally fails (FAILED_TO_DELETE).
  *  @deprecated Use waitUntilConnectorDeleted instead. waitForConnectorDeleted does not throw error in non-success cases.
  */
 export const waitForConnectorDeleted = async (
@@ -59,7 +60,8 @@ export const waitForConnectorDeleted = async (
   return createWaiter({ ...serviceDefaults, ...params }, input, checkState);
 };
 /**
- * Wait until a connector is no longer returned by ListConnectors. Caller MUST filter ListConnectors by the specific connector ARN; success is reached when the filtered result returns zero items. Failure when the deletion terminally fails (FAILED_TO_DELETE).
+ * Wait until a connector is no longer returned by ListConnectors. Caller MUST filter ListConnectors by the specific connector ARN;
+ * success is reached when the filtered result returns zero items. Failure when the deletion terminally fails (FAILED_TO_DELETE).
  *  @param params - Waiter configuration options.
  *  @param input - The input to ListConnectorsCommand for polling.
  */

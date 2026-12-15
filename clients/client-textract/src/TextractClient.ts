@@ -390,7 +390,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -430,14 +431,15 @@ export type TextractClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of TextractClient class. This is resolved and normalized from the {@link TextractClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of TextractClient class. This is resolved and normalized from the
+ *  {@link TextractClientConfig | constructor configuration interface}.
  */
 export interface TextractClientResolvedConfig extends TextractClientResolvedConfigType {}
 
 /**
- * <p>Amazon Textract detects and analyzes text in documents and converts it
- *          into machine-readable text. This is the API reference documentation for
- *          Amazon Textract.</p>
+ * Amazon Textract detects and analyzes text in documents and converts it into machine-readable text. This is the API reference
+ * documentation for Amazon Textract.
+ *
  * @public
  */
 export class TextractClient extends __Client<
@@ -447,7 +449,8 @@ export class TextractClient extends __Client<
   TextractClientResolvedConfig
 > {
   /**
-   * The resolved configuration of TextractClient class. This is resolved and normalized from the {@link TextractClientConfig | constructor configuration interface}.
+   * The resolved configuration of TextractClient class. This is resolved and normalized from the
+   * {@link TextractClientConfig | constructor configuration interface}.
    */
   readonly config: TextractClientResolvedConfig;
 

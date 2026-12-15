@@ -585,7 +585,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -625,12 +626,17 @@ export type VPCLatticeClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of VPCLatticeClient class. This is resolved and normalized from the {@link VPCLatticeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of VPCLatticeClient class. This is resolved and normalized from the
+ *  {@link VPCLatticeClientConfig | constructor configuration interface}.
  */
 export interface VPCLatticeClientResolvedConfig extends VPCLatticeClientResolvedConfigType {}
 
 /**
- * <p>Amazon VPC Lattice is a fully managed application networking service that you use to connect, secure, and monitor all of your services across multiple accounts and virtual private clouds (VPCs). Amazon VPC Lattice interconnects your microservices and legacy services within a logical boundary, so that you can discover and manage them more efficiently. For more information, see the <a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/">Amazon VPC Lattice User Guide</a> </p>
+ * Amazon VPC Lattice is a fully managed application networking service that you use to connect, secure, and monitor all of your services
+ * across multiple accounts and virtual private clouds (VPCs). Amazon VPC Lattice interconnects your microservices and legacy services
+ * within a logical boundary, so that you can discover and manage them more efficiently. For more information, see the [Amazon VPC Lattice
+ * User Guide](https://docs.aws.amazon.com/vpc-lattice/latest/ug/)
+ *
  * @public
  */
 export class VPCLatticeClient extends __Client<
@@ -640,7 +646,8 @@ export class VPCLatticeClient extends __Client<
   VPCLatticeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of VPCLatticeClient class. This is resolved and normalized from the {@link VPCLatticeClientConfig | constructor configuration interface}.
+   * The resolved configuration of VPCLatticeClient class. This is resolved and normalized from the
+   * {@link VPCLatticeClientConfig | constructor configuration interface}.
    */
   readonly config: VPCLatticeClientResolvedConfig;
 

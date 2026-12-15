@@ -60,8 +60,8 @@ export interface GreetingWithErrorsCommandOutput extends GreetingWithErrorsOutpu
  * @throws {@link CustomCodeError} (client fault)
  *
  * @throws {@link QueryProtocolServiceException}
- * <p>Base exception class for all service exceptions from QueryProtocol service.</p>
  *
+ * Base exception class for all service exceptions from QueryProtocol service.
  *
  * @public
  */

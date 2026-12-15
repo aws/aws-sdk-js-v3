@@ -633,7 +633,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -673,12 +674,14 @@ export type ApiGatewayV2ClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of ApiGatewayV2Client class. This is resolved and normalized from the {@link ApiGatewayV2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ApiGatewayV2Client class. This is resolved and normalized from the
+ *  {@link ApiGatewayV2ClientConfig | constructor configuration interface}.
  */
 export interface ApiGatewayV2ClientResolvedConfig extends ApiGatewayV2ClientResolvedConfigType {}
 
 /**
- * <p>Amazon API Gateway V2</p>
+ * Amazon API Gateway V2
+ *
  * @public
  */
 export class ApiGatewayV2Client extends __Client<
@@ -688,7 +691,8 @@ export class ApiGatewayV2Client extends __Client<
   ApiGatewayV2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ApiGatewayV2Client class. This is resolved and normalized from the {@link ApiGatewayV2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of ApiGatewayV2Client class. This is resolved and normalized from the
+   * {@link ApiGatewayV2ClientConfig | constructor configuration interface}.
    */
   readonly config: ApiGatewayV2ClientResolvedConfig;
 

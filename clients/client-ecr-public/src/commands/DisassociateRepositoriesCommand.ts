@@ -23,8 +23,8 @@ export interface DisassociateRepositoriesCommandInput extends DisassociateReposi
 export interface DisassociateRepositoriesCommandOutput extends DisassociateRepositoriesResponse, __MetadataBearer {}
 
 /**
- * <p>Removes the association between two repositories in a public registry. One repository
- *          must be <code>FREE</code> and the other must be <code>PREMIUM</code>.</p>
+ * Removes the association between two repositories in a public registry. One repository must be `FREE` and the other must be `PREMIUM`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,34 +59,38 @@ export interface DisassociateRepositoriesCommandOutput extends DisassociateRepos
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link AssociationNotFoundException} (client fault)
- *  <p>The specified repositories aren't associated. Check the repository names and types, and
- *          use <code>DescribePremiumRepositories</code> or <code>DescribeRepositories</code> to check
- *          the current association.</p>
+ *
+ * The specified repositories aren't associated. Check the repository names and types, and use `DescribePremiumRepositories` or
+ * `DescribeRepositories` to check the current association.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>The specified parameter is invalid. Review the available parameters for the API
- *          request.</p>
+ *
+ * The specified parameter is invalid. Review the available parameters for the API request.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The operation didn't succeed because it would have exceeded a service limit for your
- *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service
- *             quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
+ *
+ * The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see [Amazon ECR
+ * Public service quotas](https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html) in the Amazon Elastic Container
+ * Registry Public User Guide.
  *
  * @throws {@link RepositoryNotFoundException} (client fault)
- *  <p>The specified repository can't be found. Check the spelling of the specified repository
- *          and ensure that you're performing operations on the correct registry.</p>
+ *
+ * The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on
+ * the correct registry.
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ *
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region. Check that the action is available in the
- *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ *
+ * The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and
+ * try again in a supported Region.
  *
  * @throws {@link ECRPUBLICServiceException}
- * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
  *
+ * Base exception class for all service exceptions from ECRPUBLIC service.
  *
  * @example To disassociate a free repository from a premium repository
  * ```javascript

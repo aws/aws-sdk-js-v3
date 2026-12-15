@@ -270,7 +270,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -310,12 +311,17 @@ export type PcaConnectorScepClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of PcaConnectorScepClient class. This is resolved and normalized from the {@link PcaConnectorScepClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PcaConnectorScepClient class. This is resolved and normalized from the
+ *  {@link PcaConnectorScepClientConfig | constructor configuration interface}.
  */
 export interface PcaConnectorScepClientResolvedConfig extends PcaConnectorScepClientResolvedConfigType {}
 
 /**
- * <p>Connector for SCEP creates a connector between Amazon Web Services Private CA and your SCEP-enabled clients and devices. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/scep-connector.htmlconnector-for-scep.html">Connector for SCEP</a> in the <i>Amazon Web Services Private CA User Guide</i>.</p>
+ * Connector for SCEP creates a connector between Amazon Web Services Private CA and your SCEP-enabled clients and devices. For more
+ * information, see [Connector for
+ * SCEP](https://docs.aws.amazon.com/privateca/latest/userguide/scep-connector.htmlconnector-for-scep.html) in the *Amazon Web Services
+ * Private CA User Guide*.
+ *
  * @public
  */
 export class PcaConnectorScepClient extends __Client<
@@ -325,7 +331,8 @@ export class PcaConnectorScepClient extends __Client<
   PcaConnectorScepClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PcaConnectorScepClient class. This is resolved and normalized from the {@link PcaConnectorScepClientConfig | constructor configuration interface}.
+   * The resolved configuration of PcaConnectorScepClient class. This is resolved and normalized from the
+   * {@link PcaConnectorScepClientConfig | constructor configuration interface}.
    */
   readonly config: PcaConnectorScepClientResolvedConfig;
 

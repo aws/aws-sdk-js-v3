@@ -23,7 +23,11 @@ export interface CancelTaskCommandInput extends CancelTaskRequest {}
 export interface CancelTaskCommandOutput extends CancelTaskResponse, __MetadataBearer {}
 
 /**
- * <p>Cancels a task that is <code>PENDING</code> or <code>IN_PROGRESS</code>. The task moves to <code>CANCELLING</code>, and then to <code>CANCELLED</code> when it stops. AWS Context keeps the change sets that the task already created. Canceling a <code>CANCELLED</code> task returns it unchanged. Canceling a <code>CANCELLING</code> task returns it unchanged, unless the task's work has already stopped, in which case the cancel completes and the task is returned as <code>CANCELLED</code>. Canceling a <code>COMPLETED</code> or <code>FAILED</code> task fails with <code>ConflictException</code>.</p>
+ * Cancels a task that is `PENDING` or `IN_PROGRESS`. The task moves to `CANCELLING`, and then to `CANCELLED` when it stops. AWS Context
+ * keeps the change sets that the task already created. Canceling a `CANCELLED` task returns it unchanged. Canceling a `CANCELLING` task
+ * returns it unchanged, unless the task's work has already stopped, in which case the cancel completes and the task is returned as
+ * `CANCELLED`. Canceling a `COMPLETED` or `FAILED` task fails with `ConflictException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -100,26 +104,32 @@ export interface CancelTaskCommandOutput extends CancelTaskResponse, __MetadataB
  * @see {@link ContextClientResolvedConfig | config} for ContextClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.</p>
+ *
+ * The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.</p>
+ *
+ * You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an internal error. Retry the request.</p>
+ *
+ * The request failed because of an internal error. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because it exceeded a request rate quota. Wait, then retry the request.</p>
+ *
+ * The request was denied because it exceeded a request rate quota. Wait, then retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.</p>
+ *
+ * The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.
  *
  * @throws {@link ContextServiceException}
- * <p>Base exception class for all service exceptions from Context service.</p>
  *
+ * Base exception class for all service exceptions from Context service.
  *
  * @example Cancel a running task
  * ```javascript

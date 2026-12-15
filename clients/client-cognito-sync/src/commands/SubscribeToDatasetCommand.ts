@@ -23,20 +23,25 @@ export interface SubscribeToDatasetCommandInput extends SubscribeToDatasetReques
 export interface SubscribeToDatasetCommandOutput extends SubscribeToDatasetResponse, __MetadataBearer {}
 
 /**
- * <p>Subscribes to receive notifications when a dataset is modified by another device.</p><p>This API can only be called with temporary credentials provided by Cognito Identity. You cannot call this API with developer credentials.</p>
- *       <examples>
- *          <example>
- *             <name>SubscribeToDataset</name>
- *             <description>The following examples have been edited for readability.</description>
- *             <request>
+ * Subscribes to receive notifications when a dataset is modified by another device.
+ *
+ * This API can only be called with temporary credentials provided by Cognito Identity. You cannot call this API with developer
+ * credentials.
+ *
+ *       &lt;examples&gt;
+ *          &lt;example&gt;
+ *             &lt;name&gt;SubscribeToDataset&lt;/name&gt;
+ *             &lt;description&gt;The following examples have been edited for readability.&lt;/description&gt;
+ *             &lt;request&gt;
  * POST / HTTP/1.1
  * CONTENT-TYPE: application/json
  * X-AMZN-REQUESTID: 8b9932b7-201d-4418-a960-0a470e11de9f
  * X-AMZ-TARGET: com.amazonaws.cognito.sync.model.AWSCognitoSyncService.SubscribeToDataset
  * HOST: cognito-sync.us-east-1.amazonaws.com
  * X-AMZ-DATE: 20141004T195350Z
- * X-AMZ-SECURITY-TOKEN: <securitytoken>
- * AUTHORIZATION: AWS4-HMAC-SHA256 Credential=<credential>, SignedHeaders=content-type;content-length;host;x-amz-date;x-amz-target, Signature=<signature>
+ * X-AMZ-SECURITY-TOKEN: &lt;securitytoken&gt;
+ * AUTHORIZATION: AWS4-HMAC-SHA256 Credential=&lt;credential&gt;, SignedHeaders=content-type;content-length;host;x-amz-date;x-amz-target,
+ * Signature=&lt;signature&gt;
  *
  * \{
  *     "Operation": "com.amazonaws.cognito.sync.model#SubscribeToDataset",
@@ -49,8 +54,8 @@ export interface SubscribeToDatasetCommandOutput extends SubscribeToDatasetRespo
  *         "DeviceId": "5cd28fbe-dd83-47ab-9f83-19093a5fb014"
  *     \}
  * \}
- *                </request>
- *             <response>
+ *                &lt;/request&gt;
+ *             &lt;response&gt;
  * 1.1 200 OK
  * x-amzn-requestid: 8b9932b7-201d-4418-a960-0a470e11de9f
  * date: Sat, 04 Oct 2014 19:53:50 GMT
@@ -64,9 +69,9 @@ export interface SubscribeToDatasetCommandOutput extends SubscribeToDatasetRespo
  *     \},
  *     "Version": "1.0"
  * \}
- *                </response>
- *          </example>
- *       </examples>
+ *                &lt;/response&gt;
+ *          &lt;/example&gt;
+ *       &lt;/examples&gt;
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -116,8 +121,8 @@ export interface SubscribeToDatasetCommandOutput extends SubscribeToDatasetRespo
  *       throttled.
  *
  * @throws {@link CognitoSyncServiceException}
- * <p>Base exception class for all service exceptions from CognitoSync service.</p>
  *
+ * Base exception class for all service exceptions from CognitoSync service.
  *
  * @public
  */

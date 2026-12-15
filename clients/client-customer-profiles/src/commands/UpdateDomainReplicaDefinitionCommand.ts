@@ -23,14 +23,15 @@ export interface UpdateDomainReplicaDefinitionCommandInput extends UpdateDomainR
 export interface UpdateDomainReplicaDefinitionCommandOutput extends UpdateDomainReplicaDefinitionResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the replica definition of a domain for the specified replica Region. Only
- *          <code>DeadLetterQueueUrl</code> can be updated. <code>Region</code> and <code>KmsKey</code>
- *          cannot be changed.</p>
- *          <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer
- *          instance, and the caller must have permission to call
- *          <code>connect:DescribeInstanceAttribute</code> on it.</p>
- *          <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect
- *          Global Resiliency, contact AWS Support.</p>
+ * Updates the replica definition of a domain for the specified replica Region. Only `DeadLetterQueueUrl` can be updated. `Region` and
+ * `KmsKey` cannot be changed.
+ *
+ * If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer instance, and the caller must have
+ * permission to call `connect:DescribeInstanceAttribute` on it.
+ *
+ * This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect Global
+ * Resiliency, contact AWS Support.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,23 +66,28 @@ export interface UpdateDomainReplicaDefinitionCommandOutput extends UpdateDomain
  * @see {@link CustomerProfilesClientResolvedConfig | config} for CustomerProfilesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>The input you provided is invalid.</p>
+ *
+ * The input you provided is invalid.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource does not exist, or access was denied.</p>
+ *
+ * The requested resource does not exist, or access was denied.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>You exceeded the maximum number of requests.</p>
+ *
+ * You exceeded the maximum number of requests.
  *
  * @throws {@link CustomerProfilesServiceException}
- * <p>Base exception class for all service exceptions from CustomerProfiles service.</p>
  *
+ * Base exception class for all service exceptions from CustomerProfiles service.
  *
  * @public
  */

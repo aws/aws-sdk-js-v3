@@ -342,7 +342,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -382,7 +383,8 @@ export type MachineLearningClientResolvedConfigType = __SmithyResolvedConfigurat
 /**
  * @public
  *
- *  The resolved configuration interface of MachineLearningClient class. This is resolved and normalized from the {@link MachineLearningClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MachineLearningClient class. This is resolved and normalized from the
+ *  {@link MachineLearningClientConfig | constructor configuration interface}.
  */
 export interface MachineLearningClientResolvedConfig extends MachineLearningClientResolvedConfigType {}
 
@@ -398,7 +400,8 @@ export class MachineLearningClient extends __Client<
   MachineLearningClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MachineLearningClient class. This is resolved and normalized from the {@link MachineLearningClientConfig | constructor configuration interface}.
+   * The resolved configuration of MachineLearningClient class. This is resolved and normalized from the
+   * {@link MachineLearningClientConfig | constructor configuration interface}.
    */
   readonly config: MachineLearningClientResolvedConfig;
 

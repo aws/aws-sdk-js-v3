@@ -92,9 +92,8 @@ export interface RpcV2CborSparseMapsCommandOutput extends RpcV2CborSparseMapsInp
  * falls outside of the modeled or documented constraints.
  *
  * @throws {@link RpcV2ProtocolServiceException}
- * <p>Base exception class for all service exceptions from RpcV2Protocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RpcV2Protocol service.
  */
 export class RpcV2CborSparseMapsCommand extends command<RpcV2CborSparseMapsCommandInput, RpcV2CborSparseMapsCommandOutput>(
   _ep0,

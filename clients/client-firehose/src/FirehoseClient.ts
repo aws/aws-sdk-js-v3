@@ -288,7 +288,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -328,18 +329,19 @@ export type FirehoseClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of FirehoseClient class. This is resolved and normalized from the {@link FirehoseClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of FirehoseClient class. This is resolved and normalized from the
+ *  {@link FirehoseClientConfig | constructor configuration interface}.
  */
 export interface FirehoseClientResolvedConfig extends FirehoseClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Data Firehose</fullname>
- *          <note>
- *             <p>Amazon Data Firehose was previously known as Amazon Kinesis Data Firehose.</p>
- *          </note>
- *          <p>Amazon Data Firehose is a fully managed service that delivers real-time streaming
- *          data to destinations such as Amazon Simple Storage Service (Amazon S3), Amazon OpenSearch
- *          Service, Amazon Redshift, Splunk, and various other supported destinations.</p>
+ * Amazon Data Firehose
+ *
+ * > **Note:** Amazon Data Firehose was previously known as Amazon Kinesis Data Firehose.
+ *
+ * Amazon Data Firehose is a fully managed service that delivers real-time streaming data to destinations such as Amazon Simple Storage
+ * Service (Amazon S3), Amazon OpenSearch Service, Amazon Redshift, Splunk, and various other supported destinations.
+ *
  * @public
  */
 export class FirehoseClient extends __Client<
@@ -349,7 +351,8 @@ export class FirehoseClient extends __Client<
   FirehoseClientResolvedConfig
 > {
   /**
-   * The resolved configuration of FirehoseClient class. This is resolved and normalized from the {@link FirehoseClientConfig | constructor configuration interface}.
+   * The resolved configuration of FirehoseClient class. This is resolved and normalized from the
+   * {@link FirehoseClientConfig | constructor configuration interface}.
    */
   readonly config: FirehoseClientResolvedConfig;
 

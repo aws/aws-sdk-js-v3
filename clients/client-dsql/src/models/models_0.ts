@@ -12,55 +12,68 @@ import type {
 } from "./enums";
 
 /**
- * <p>A metric group to enable for advanced monitoring.</p>
+ * A metric group to enable for advanced monitoring.
+ *
  * @public
  */
 export interface MetricGroupRequest {
   /**
-   * <p>The name of the metric group to enable.</p>
+   * The name of the metric group to enable.
+   *
    * @public
    */
   metricGroup: MetricGroup | undefined;
 }
 
 /**
- * <p>Defines the structure for multi-Region cluster configurations, containing the witness region and linked cluster settings.</p>
+ * Defines the structure for multi-Region cluster configurations, containing the witness region and linked cluster settings.
+ *
  * @public
  */
 export interface MultiRegionProperties {
   /**
-   * <p>The Amazon Web Services Region that serves as the witness region for a multi-Region cluster. The witness Region helps maintain cluster consistency and quorum.</p>
+   * The Amazon Web Services Region that serves as the witness region for a multi-Region cluster. The witness Region helps maintain cluster
+   * consistency and quorum.
+   *
    * @public
    */
   witnessRegion?: string | undefined;
 
   /**
-   * <p>The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Amazon Web Services Region.</p>
+   * The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a
+   * different Amazon Web Services Region.
+   *
    * @public
    */
   clusters?: string[] | undefined;
 }
 
 /**
- * <p>Specifies a point in time to nanosecond precision, as a number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z) plus a number of nanoseconds within that second. Use it when you need finer precision than a timestamp.</p>
+ * Specifies a point in time to nanosecond precision, as a number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z) plus a
+ * number of nanoseconds within that second. Use it when you need finer precision than a timestamp.
+ *
  * @public
  */
 export interface Timespec {
   /**
-   * <p>The number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z). The maximum value is 9999-12-31T23:59:59Z.</p>
+   * The number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z). The maximum value is 9999-12-31T23:59:59Z.
+   *
    * @public
    */
   seconds: number | undefined;
 
   /**
-   * <p>The number of nanoseconds after <code>seconds</code>. The default is 0.</p>
+   * The number of nanoseconds after `seconds`. The default is 0.
+   *
    * @public
    */
   nanoseconds?: number | undefined;
 }
 
 /**
- * <p>Specifies a point in a source cluster's history, either as a timestamp to millisecond precision or as a <code>Timespec</code> to nanosecond precision. Specify exactly one.</p>
+ * Specifies a point in a source cluster's history, either as a timestamp to millisecond precision or as a `Timespec` to nanosecond
+ * precision. Specify exactly one.
+ *
  * @public
  */
 export type PointInTimeTarget =
@@ -73,7 +86,8 @@ export type PointInTimeTarget =
  */
 export namespace PointInTimeTarget {
   /**
-   * <p>The point in time, to millisecond precision.</p>
+   * The point in time, to millisecond precision.
+   *
    * @public
    */
   export interface TimestampMember {
@@ -83,7 +97,8 @@ export namespace PointInTimeTarget {
   }
 
   /**
-   * <p>The point in time, to nanosecond precision.</p>
+   * The point in time, to nanosecond precision.
+   *
    * @public
    */
   export interface TimespecMember {
@@ -113,25 +128,37 @@ export namespace PointInTimeTarget {
 }
 
 /**
- * <p>Specifies the source cluster and the point in its history to create a new cluster from. The point in time must be within the source cluster's recovery window. Creating a cluster from a source doesn't change the source cluster.</p>
+ * Specifies the source cluster and the point in its history to create a new cluster from. The point in time must be within the source
+ * cluster's recovery window. Creating a cluster from a source doesn't change the source cluster.
+ *
  * @public
  */
 export interface PointInTimeSource {
   /**
-   * <p>The source cluster's ID or ARN. You can specify the source cluster as either of the following:</p> <ul> <li> <p>The source cluster ID.</p> </li> <li> <p>The source cluster ARN.</p> </li> </ul> <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster until its <code>recoverableUntil</code> time.</p>
+   * The source cluster's ID or ARN. You can specify the source cluster as either of the following:
+   *
+   * - The source cluster ID.
+   * - The source cluster ARN.
+   *
+   * The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted
+   * cluster until its `recoverableUntil` time.
+   *
    * @public
    */
   sourceClusterIdentifier: string | undefined;
 
   /**
-   * <p>The point in the source cluster's history to create the cluster from.</p>
+   * The point in the source cluster's history to create the cluster from.
+   *
    * @public
    */
   target: PointInTimeTarget | undefined;
 }
 
 /**
- * <p>Specifies where a new cluster's data comes from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you don't specify a source, the cluster is created empty.</p>
+ * Specifies where a new cluster's data comes from. To create a cluster from a source cluster's data at a point in time, specify
+ * `pointInTime`. If you don't specify a source, the cluster is created empty.
+ *
  * @public
  */
 export type ClusterSource =
@@ -143,7 +170,8 @@ export type ClusterSource =
  */
 export namespace ClusterSource {
   /**
-   * <p>Creates the cluster from a source cluster's data at a point in time.</p>
+   * Creates the cluster from a source cluster's data at a point in time.
+   *
    * @public
    */
   export interface PointInTimeMember {
@@ -174,140 +202,187 @@ export namespace ClusterSource {
  */
 export interface CreateClusterInput {
   /**
-   * <p>If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster.</p>
+   * If enabled, you can't delete your cluster. You must first disable this property before you can delete your cluster.
+   *
    * @public
    */
   deletionProtectionEnabled?: boolean | undefined;
 
   /**
-   * <p>The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.</p>
+   * The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have
+   * Amazon Web Services create a default key for you.
+   *
    * @public
    */
   kmsEncryptionKey?: string | undefined;
 
   /**
-   * <p>A map of key and value pairs to use to tag your cluster.</p>
+   * A map of key and value pairs to use to tag your cluster.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request
+   * completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same
+   * client token return the result from the original successful request and they have no additional effect.
+   *
+   * If you don't specify a client token, the Amazon Web Services SDK automatically generates one.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.</p>
+   * The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.
+   *
    * @public
    */
   multiRegionProperties?: MultiRegionProperties | undefined;
 
   /**
-   * <p>An optional resource-based policy document in JSON format that defines access permissions for the cluster.</p>
+   * An optional resource-based policy document in JSON format that defines access permissions for the cluster.
+   *
    * @public
    */
   policy?: string | undefined;
 
   /**
-   * <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p> <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+   * The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery,
+   * specify 0.
+   *
+   * If you don't specify `recoveryPeriodInDays` and you create a new cluster, it defaults to 0. If you create a cluster from a source and
+   * don't specify it, the new cluster copies the source cluster's recovery period.
+   *
    * @public
    */
   recoveryPeriodInDays?: number | undefined;
 
   /**
-   * <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p> <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p> <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
+   * The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify `pointInTime`. If you
+   * omit this parameter, the cluster is created empty.
+   *
+   * Creating a cluster from a source doesn't change the source cluster. The new cluster is `CREATING` until its data is restored. While it
+   * is, *GetCluster* returns its progress in `creationProgressPercent`.
+   *
+   * To create a multi-Region cluster from a multi-Region source, call *CreateCluster* in each Region with that Region's source cluster and
+   * the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer,
+   * and *GetCluster* returns the reason in `statusReason`.
+   *
    * @public
    */
   source?: ClusterSource | undefined;
 
   /**
-   * <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
+   * The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to
+   * help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.
+   *
    * @public
    */
   metricGroups?: MetricGroupRequest[] | undefined;
 
   /**
-   * <p>An optional field that controls whether to bypass the lockout prevention check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution.</p>
+   * An optional field that controls whether to bypass the lockout prevention check. When set to true, this parameter allows you to apply a
+   * policy that might lock you out of the cluster. Use with caution.
+   *
    * @public
    */
   bypassPolicyLockoutSafetyCheck?: boolean | undefined;
 }
 
 /**
- * <p>Configuration details about encryption for the cluster including the KMS key ARN, encryption type, and encryption status.</p>
+ * Configuration details about encryption for the cluster including the KMS key ARN, encryption type, and encryption status.
+ *
  * @public
  */
 export interface EncryptionDetails {
   /**
-   * <p>The type of encryption that protects the data on your cluster.</p>
+   * The type of encryption that protects the data on your cluster.
+   *
    * @public
    */
   encryptionType: EncryptionType | undefined;
 
   /**
-   * <p>The ARN of the KMS key that encrypts data in the cluster.</p>
+   * The ARN of the KMS key that encrypts data in the cluster.
+   *
    * @public
    */
   kmsKeyArn?: string | undefined;
 
   /**
-   * <p>The status of encryption for the cluster.</p>
+   * The status of encryption for the cluster.
+   *
    * @public
    */
   encryptionStatus: EncryptionStatus | undefined;
 }
 
 /**
- * <p>A metric group that you enabled for advanced monitoring on a cluster.</p>
+ * A metric group that you enabled for advanced monitoring on a cluster.
+ *
  * @public
  */
 export interface MetricGroupResponse {
   /**
-   * <p>The name of the metric group that you enabled.</p>
+   * The name of the metric group that you enabled.
+   *
    * @public
    */
   metricGroup: MetricGroup | undefined;
 }
 
 /**
- * <p>Contains a cluster's point-in-time recovery settings and recovery window. You can recover a cluster to any point from <code>earliestRecoverableTime</code> to the current time. For a <code>DELETING</code> or <code>DELETED</code> cluster, that range ends at <code>deletionTime</code>. After you delete a cluster, you can recover it until <code>recoverableUntil</code>.</p>
+ * Contains a cluster's point-in-time recovery settings and recovery window. You can recover a cluster to any point from
+ * `earliestRecoverableTime` to the current time. For a `DELETING` or `DELETED` cluster, that range ends at `deletionTime`. After you
+ * delete a cluster, you can recover it until `recoverableUntil`.
+ *
  * @public
  */
 export interface RecoveryDetails {
   /**
-   * <p>The earliest point in time that you can recover the cluster to. Absent when <code>recoveryPeriodInDays</code> is 0, and absent until the cluster first becomes <code>ACTIVE</code>.</p>
+   * The earliest point in time that you can recover the cluster to. Absent when `recoveryPeriodInDays` is 0, and absent until the cluster
+   * first becomes `ACTIVE`.
+   *
    * @public
    */
   earliestRecoverableTime?: Date | undefined;
 
   /**
-   * <p>The number of days that you can recover the cluster to an earlier point in time. A value of 0 means that the cluster is opted out of point-in-time recovery.</p>
+   * The number of days that you can recover the cluster to an earlier point in time. A value of 0 means that the cluster is opted out of
+   * point-in-time recovery.
+   *
    * @public
    */
   recoveryPeriodInDays: number | undefined;
 
   /**
-   * <p>The time until which you can restore a deleted cluster: its deletion time plus its recovery period. After this time, Aurora DSQL permanently deletes the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code> and the cluster can still be recovered.</p>
+   * The time until which you can restore a deleted cluster: its deletion time plus its recovery period. After this time, Aurora DSQL
+   * permanently deletes the cluster. Present only when the status is `DELETING` or `DELETED` and the cluster can still be recovered.
+   *
    * @public
    */
   recoverableUntil?: Date | undefined;
 }
 
 /**
- * <p>Contains information about the source cluster that you created a cluster from.</p>
+ * Contains information about the source cluster that you created a cluster from.
+ *
  * @public
  */
 export interface PointInTimeSourceDetails {
   /**
-   * <p>The ARN of the source cluster.</p>
+   * The ARN of the source cluster.
+   *
    * @public
    */
   sourceClusterArn: string | undefined;
 }
 
 /**
- * <p>Contains information about the source that you created a cluster from, including the source cluster's ARN.</p>
+ * Contains information about the source that you created a cluster from, including the source cluster's ARN.
+ *
  * @public
  */
 export type ClusterSourceDetails =
@@ -319,7 +394,8 @@ export type ClusterSourceDetails =
  */
 export namespace ClusterSourceDetails {
   /**
-   * <p>The source cluster that the cluster was created from.</p>
+   * The source cluster that the cluster was created from.
+   *
    * @public
    */
   export interface PointInTimeMember {
@@ -346,90 +422,106 @@ export namespace ClusterSourceDetails {
 }
 
 /**
- * <p>The output of a created cluster.</p>
+ * The output of a created cluster.
+ *
  * @public
  */
 export interface CreateClusterOutput {
   /**
-   * <p>The ID of the created cluster.</p>
+   * The ID of the created cluster.
+   *
    * @public
    */
   identifier: string | undefined;
 
   /**
-   * <p>The ARN of the created cluster.</p>
+   * The ARN of the created cluster.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The status of the created cluster.</p>
+   * The status of the created cluster.
+   *
    * @public
    */
   status: ClusterStatus | undefined;
 
   /**
-   * <p>The time when Aurora DSQL created the cluster.</p>
+   * The time when Aurora DSQL created the cluster.
+   *
    * @public
    */
   creationTime: Date | undefined;
 
   /**
-   * <p>The multi-Region cluster configuration details that were set during cluster creation</p>
+   * The multi-Region cluster configuration details that were set during cluster creation
+   *
    * @public
    */
   multiRegionProperties?: MultiRegionProperties | undefined;
 
   /**
-   * <p>The encryption configuration for the cluster that was specified during the creation process, including the KMS key identifier and encryption state.</p>
+   * The encryption configuration for the cluster that was specified during the creation process, including the KMS key identifier and
+   * encryption state.
+   *
    * @public
    */
   encryptionDetails?: EncryptionDetails | undefined;
 
   /**
-   * <p>Whether deletion protection is enabled on this cluster.</p>
+   * Whether deletion protection is enabled on this cluster.
+   *
    * @public
    */
   deletionProtectionEnabled: boolean | undefined;
 
   /**
-   * <p>The connection endpoint for the created cluster.</p>
+   * The connection endpoint for the created cluster.
+   *
    * @public
    */
   endpoint?: string | undefined;
 
   /**
-   * <p>The point-in-time recovery settings of the created cluster.</p>
+   * The point-in-time recovery settings of the created cluster.
+   *
    * @public
    */
   recoveryDetails?: RecoveryDetails | undefined;
 
   /**
-   * <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+   * The source cluster that you created the cluster from. Absent if you created an empty cluster.
+   *
    * @public
    */
   source?: ClusterSourceDetails | undefined;
 
   /**
-   * <p>The metric groups that you enabled for advanced monitoring on the created cluster.</p>
+   * The metric groups that you enabled for advanced monitoring on the created cluster.
+   *
    * @public
    */
   metricGroups?: MetricGroupResponse[] | undefined;
 }
 
 /**
- * <p>Stores information about a field passed inside a request that resulted in an validation error.</p>
+ * Stores information about a field passed inside a request that resulted in an validation error.
+ *
  * @public
  */
 export interface ValidationExceptionField {
   /**
-   * <p>The name of the field.</p>
+   * The name of the field.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>A message describing why this field failed validation.</p>
+   * A message describing why this field failed validation.
+   *
    * @public
    */
   message: string | undefined;
@@ -440,43 +532,54 @@ export interface ValidationExceptionField {
  */
 export interface DeleteClusterInput {
   /**
-   * <p>The ID of the cluster to delete.</p>
+   * The ID of the cluster to delete.
+   *
    * @public
    */
   identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully. The subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request
+   * completes only once. With an idempotent request, if the original request completes successfully. The subsequent retries with the same
+   * client token return the result from the original successful request and they have no additional effect.
+   *
+   * If you don't specify a client token, the Amazon Web Services SDK automatically generates one.
+   *
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * <p>The output from a deleted cluster.</p>
+ * The output from a deleted cluster.
+ *
  * @public
  */
 export interface DeleteClusterOutput {
   /**
-   * <p>The ID of the deleted cluster.</p>
+   * The ID of the deleted cluster.
+   *
    * @public
    */
   identifier: string | undefined;
 
   /**
-   * <p>The ARN of the deleted cluster.</p>
+   * The ARN of the deleted cluster.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The status of the cluster.</p>
+   * The status of the cluster.
+   *
    * @public
    */
   status: ClusterStatus | undefined;
 
   /**
-   * <p>The time of when the cluster was created.</p>
+   * The time of when the cluster was created.
+   *
    * @public
    */
   creationTime: Date | undefined;
@@ -487,19 +590,23 @@ export interface DeleteClusterOutput {
  */
 export interface DeleteClusterPolicyInput {
   /**
-   * <p>The ID of the cluster.</p>
+   * The ID of the cluster.
+   *
    * @public
    */
   identifier: string | undefined;
 
   /**
-   * <p>The expected version of the policy to delete. This parameter ensures that you're deleting the correct version of the policy and helps prevent accidental deletions.</p>
+   * The expected version of the policy to delete. This parameter ensures that you're deleting the correct version of the policy and helps
+   * prevent accidental deletions.
+   *
    * @public
    */
   expectedPolicyVersion?: string | undefined;
 
   /**
-   * <p>Idempotency token so a request is only processed once.</p>
+   * Idempotency token so a request is only processed once.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -510,7 +617,8 @@ export interface DeleteClusterPolicyInput {
  */
 export interface DeleteClusterPolicyOutput {
   /**
-   * <p>The version of the policy that was deleted.</p>
+   * The version of the policy that was deleted.
+   *
    * @public
    */
   policyVersion: string | undefined;
@@ -521,121 +629,147 @@ export interface DeleteClusterPolicyOutput {
  */
 export interface GetClusterInput {
   /**
-   * <p>The ID of the cluster to retrieve.</p>
+   * The ID of the cluster to retrieve.
+   *
    * @public
    */
   identifier: string | undefined;
 
   /**
-   * <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its <code>recoverableUntil</code> time. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+   * Specifies whether to return a deleted cluster that you can still recover. If `true`, a deleted cluster is returned with the status
+   * `DELETED` until its `recoverableUntil` time. If you omit this parameter or specify `false`, a deleted cluster isn't found.
+   *
    * @public
    */
   includeDeleted?: boolean | undefined;
 }
 
 /**
- * <p>Contains the reason that a cluster is in its current status. <i>GetCluster</i> returns it when the status is <code>FAILED</code>, for example when a cluster that you create from a source can't be restored.</p>
+ * Contains the reason that a cluster is in its current status. *GetCluster* returns it when the status is `FAILED`, for example when a
+ * cluster that you create from a source can't be restored.
+ *
  * @public
  */
 export interface ClusterStatusReason {
   /**
-   * <p>The reason code. For what each code means, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures">Troubleshooting point-in-time restore failures</a> in the <i>Aurora DSQL User Guide</i>.</p>
+   * The reason code. For what each code means, see [Troubleshooting point-in-time restore
+   * failures](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures) in the *Aurora
+   * DSQL User Guide*.
+   *
    * @public
    */
   error: ClusterStatusReasonCode | undefined;
 }
 
 /**
- * <p>The output of a cluster.</p>
+ * The output of a cluster.
+ *
  * @public
  */
 export interface GetClusterOutput {
   /**
-   * <p>The ID of the retrieved cluster.</p>
+   * The ID of the retrieved cluster.
+   *
    * @public
    */
   identifier: string | undefined;
 
   /**
-   * <p>The ARN of the retrieved cluster.</p>
+   * The ARN of the retrieved cluster.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The status of the retrieved cluster.</p>
+   * The status of the retrieved cluster.
+   *
    * @public
    */
   status: ClusterStatus | undefined;
 
   /**
-   * <p>The time of when the cluster was created.</p>
+   * The time of when the cluster was created.
+   *
    * @public
    */
   creationTime: Date | undefined;
 
   /**
-   * <p>Whether deletion protection is enabled in this cluster.</p>
+   * Whether deletion protection is enabled in this cluster.
+   *
    * @public
    */
   deletionProtectionEnabled: boolean | undefined;
 
   /**
-   * <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
+   * The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only
+   * when the status is `DELETING` or `DELETED`.
+   *
    * @public
    */
   deletionTime?: Date | undefined;
 
   /**
-   * <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
+   * Returns the current multi-Region cluster configuration, including witness region and linked cluster information.
+   *
    * @public
    */
   multiRegionProperties?: MultiRegionProperties | undefined;
 
   /**
-   * <p>Map of tags.</p>
+   * Map of tags.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>The current encryption configuration details for the cluster.</p>
+   * The current encryption configuration details for the cluster.
+   *
    * @public
    */
   encryptionDetails?: EncryptionDetails | undefined;
 
   /**
-   * <p>The connection endpoint for the cluster.</p>
+   * The connection endpoint for the cluster.
+   *
    * @public
    */
   endpoint?: string | undefined;
 
   /**
-   * <p>The point-in-time recovery settings and recovery window of the cluster.</p>
+   * The point-in-time recovery settings and recovery window of the cluster.
+   *
    * @public
    */
   recoveryDetails?: RecoveryDetails | undefined;
 
   /**
-   * <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+   * The source cluster that you created the cluster from. Absent if you created an empty cluster.
+   *
    * @public
    */
   source?: ClusterSourceDetails | undefined;
 
   /**
-   * <p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>
+   * The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you
+   * create from a source is `CREATING`.
+   *
    * @public
    */
   creationProgressPercent?: number | undefined;
 
   /**
-   * <p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>
+   * The reason that the cluster is in its current status. Present only when the status is `FAILED`.
+   *
    * @public
    */
   statusReason?: ClusterStatusReason | undefined;
 
   /**
-   * <p>The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.</p>
+   * The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.
+   *
    * @public
    */
   metricGroups?: MetricGroupResponse[] | undefined;
@@ -646,7 +780,8 @@ export interface GetClusterOutput {
  */
 export interface GetClusterPolicyInput {
   /**
-   * <p>The ID of the cluster to retrieve the policy from.</p>
+   * The ID of the cluster to retrieve the policy from.
+   *
    * @public
    */
   identifier: string | undefined;
@@ -657,13 +792,15 @@ export interface GetClusterPolicyInput {
  */
 export interface GetClusterPolicyOutput {
   /**
-   * <p>The resource-based policy document attached to the cluster, returned as a JSON string.</p>
+   * The resource-based policy document attached to the cluster, returned as a JSON string.
+   *
    * @public
    */
   policy: string | undefined;
 
   /**
-   * <p>The version of the policy document. This version number is incremented each time the policy is updated.</p>
+   * The version of the policy document. This version number is incremented each time the policy is updated.
+   *
    * @public
    */
   policyVersion: string | undefined;
@@ -674,7 +811,8 @@ export interface GetClusterPolicyOutput {
  */
 export interface GetVpcEndpointServiceNameInput {
   /**
-   * <p>The ID of the cluster to retrieve.</p>
+   * The ID of the cluster to retrieve.
+   *
    * @public
    */
   identifier: string | undefined;
@@ -685,13 +823,15 @@ export interface GetVpcEndpointServiceNameInput {
  */
 export interface GetVpcEndpointServiceNameOutput {
   /**
-   * <p>The VPC endpoint service name.</p>
+   * The VPC endpoint service name.
+   *
    * @public
    */
   serviceName: string | undefined;
 
   /**
-   * <p>The VPC connection endpoint for the cluster.</p>
+   * The VPC connection endpoint for the cluster.
+   *
    * @public
    */
   clusterVpcEndpoint?: string | undefined;
@@ -702,37 +842,46 @@ export interface GetVpcEndpointServiceNameOutput {
  */
 export interface ListClustersInput {
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of
+   * results.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>If your initial ListClusters operation returns a nextToken, you can include the returned nextToken in following ListClusters operations, which returns results in the next page.</p>
+   * If your initial ListClusters operation returns a nextToken, you can include the returned nextToken in following ListClusters
+   * operations, which returns results in the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose <code>recoverableUntil</code> time hasn't passed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+   * Specifies whether to include deleted clusters that you can still recover. If `true`, the list includes deleted clusters whose
+   * `recoverableUntil` time hasn't passed. If you omit this parameter or specify `false`, deleted clusters aren't listed.
+   *
    * @public
    */
   includeDeleted?: boolean | undefined;
 }
 
 /**
- * <p>A summary of the properties of a cluster.</p>
+ * A summary of the properties of a cluster.
+ *
  * @public
  */
 export interface ClusterSummary {
   /**
-   * <p>The ID of the cluster.</p>
+   * The ID of the cluster.
+   *
    * @public
    */
   identifier: string | undefined;
 
   /**
-   * <p>The ARN of the cluster.</p>
+   * The ARN of the cluster.
+   *
    * @public
    */
   arn: string | undefined;
@@ -743,13 +892,16 @@ export interface ClusterSummary {
  */
 export interface ListClustersOutput {
   /**
-   * <p>If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token.</p>
+   * If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. To
+   * retrieve the next page, make the call again using the returned token.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An array of the returned clusters.</p>
+   * An array of the returned clusters.
+   *
    * @public
    */
   clusters: ClusterSummary[] | undefined;
@@ -760,31 +912,39 @@ export interface ListClustersOutput {
  */
 export interface PutClusterPolicyInput {
   /**
-   * <p>The ID of the cluster.</p>
+   * The ID of the cluster.
+   *
    * @public
    */
   identifier: string | undefined;
 
   /**
-   * <p>The resource-based policy document to attach to the cluster. This should be a valid JSON policy document that defines permissions and conditions.</p>
+   * The resource-based policy document to attach to the cluster. This should be a valid JSON policy document that defines permissions and
+   * conditions.
+   *
    * @public
    */
   policy: string | undefined;
 
   /**
-   * <p>A flag that allows you to bypass the policy lockout safety check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution.</p>
+   * A flag that allows you to bypass the policy lockout safety check. When set to true, this parameter allows you to apply a policy that
+   * might lock you out of the cluster. Use with caution.
+   *
    * @public
    */
   bypassPolicyLockoutSafetyCheck?: boolean | undefined;
 
   /**
-   * <p>The expected version of the current policy. This parameter ensures that you're updating the correct version of the policy and helps prevent concurrent modification conflicts.</p>
+   * The expected version of the current policy. This parameter ensures that you're updating the correct version of the policy and helps
+   * prevent concurrent modification conflicts.
+   *
    * @public
    */
   expectedPolicyVersion?: string | undefined;
 
   /**
-   * <p>Idempotency token so a request is only processed once.</p>
+   * Idempotency token so a request is only processed once.
+   *
    * @public
    */
   clientToken?: string | undefined;
@@ -795,7 +955,8 @@ export interface PutClusterPolicyInput {
  */
 export interface PutClusterPolicyOutput {
   /**
-   * <p>The version of the policy after it has been updated or created.</p>
+   * The version of the policy after it has been updated or created.
+   *
    * @public
    */
   policyVersion: string | undefined;
@@ -806,98 +967,128 @@ export interface PutClusterPolicyOutput {
  */
 export interface UpdateClusterInput {
   /**
-   * <p>The ID of the cluster you want to update.</p>
+   * The ID of the cluster you want to update.
+   *
    * @public
    */
   identifier: string | undefined;
 
   /**
-   * <p>Specifies whether to enable deletion protection in your cluster.</p>
+   * Specifies whether to enable deletion protection in your cluster.
+   *
    * @public
    */
   deletionProtectionEnabled?: boolean | undefined;
 
   /**
-   * <p>The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.</p> <p>To switch to the key owned by Amazon Web Services, specify the reserved value <code>AWS_OWNED_KMS_KEY</code>.</p>
+   * The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have
+   * Amazon Web Services create a default key for you.
+   *
+   * To switch to the key owned by Amazon Web Services, specify the reserved value `AWS_OWNED_KMS_KEY`.
+   *
    * @public
    */
   kmsEncryptionKey?: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully. The subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request
+   * completes only once. With an idempotent request, if the original request completes successfully. The subsequent retries with the same
+   * client token return the result from the original successful request and they have no additional effect.
+   *
+   * If you don't specify a client token, the Amazon Web Services SDK automatically generates one.
+   *
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * <p>The new multi-Region cluster configuration settings to be applied during an update operation.</p>
+   * The new multi-Region cluster configuration settings to be applied during an update operation.
+   *
    * @public
    */
   multiRegionProperties?: MultiRegionProperties | undefined;
 
   /**
-   * <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+   * The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery,
+   * specify 0. If you omit this parameter, the recovery period doesn't change.
+   *
    * @public
    */
   recoveryPeriodInDays?: number | undefined;
 
   /**
-   * <p>The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list (<code>[]</code>). If you omit this parameter, the current setting doesn't change.</p> <p>To view the metric groups enabled on a cluster, use <i>GetCluster</i>.</p>
+   * The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric
+   * group that you don't include is disabled. To disable all metric groups, specify an empty list (`[]`). If you omit this parameter, the
+   * current setting doesn't change.
+   *
+   * To view the metric groups enabled on a cluster, use *GetCluster*.
+   *
    * @public
    */
   metricGroups?: MetricGroupRequest[] | undefined;
 }
 
 /**
- * <p>The details of the cluster after it has been updated.</p>
+ * The details of the cluster after it has been updated.
+ *
  * @public
  */
 export interface UpdateClusterOutput {
   /**
-   * <p>The ID of the cluster to update.</p>
+   * The ID of the cluster to update.
+   *
    * @public
    */
   identifier: string | undefined;
 
   /**
-   * <p>The ARN of the updated cluster.</p>
+   * The ARN of the updated cluster.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The status of the updated cluster.</p>
+   * The status of the updated cluster.
+   *
    * @public
    */
   status: ClusterStatus | undefined;
 
   /**
-   * <p>The time of when the cluster was created.</p>
+   * The time of when the cluster was created.
+   *
    * @public
    */
   creationTime: Date | undefined;
 }
 
 /**
- * <p>Kinesis stream target configuration.</p>
+ * Kinesis stream target configuration.
+ *
  * @public
  */
 export interface KinesisTargetDefinition {
   /**
-   * <p>The ARN of the Kinesis stream.</p>
+   * The ARN of the Kinesis stream.
+   *
    * @public
    */
   streamArn: string | undefined;
 
   /**
-   * <p>The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (<code>arn:aws:iam::account-id:role/role-name</code>) or a role with a path prefix (<code>arn:aws:iam::account-id:role/service-role/role-name</code>), such as roles auto-created by the console.</p>
+   * The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role
+   * (`arn:aws:iam::account-id:role/role-name`) or a role with a path prefix (`arn:aws:iam::account-id:role/service-role/role-name`), such
+   * as roles auto-created by the console.
+   *
    * @public
    */
   roleArn: string | undefined;
 }
 
 /**
- * <p>Target definition for stream destination.</p>
+ * Target definition for stream destination.
+ *
  * @public
  */
 export type TargetDefinition =
@@ -909,7 +1100,8 @@ export type TargetDefinition =
  */
 export namespace TargetDefinition {
   /**
-   * <p>Kinesis stream target configuration.</p>
+   * Kinesis stream target configuration.
+   *
    * @public
    */
   export interface KinesisMember {
@@ -940,85 +1132,103 @@ export namespace TargetDefinition {
  */
 export interface CreateStreamInput {
   /**
-   * <p>The ID of the cluster for which to create the stream.</p>
+   * The ID of the cluster for which to create the stream.
+   *
    * @public
    */
   clusterIdentifier: string | undefined;
 
   /**
-   * <p>The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.</p>
+   * The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.
+   *
    * @public
    */
   targetDefinition: TargetDefinition | undefined;
 
   /**
-   * <p>The ordering mode for the stream. Determines how change events are ordered when delivered to the target.</p>
+   * The ordering mode for the stream. Determines how change events are ordered when delivered to the target.
+   *
    * @public
    */
   ordering: StreamOrdering | undefined;
 
   /**
-   * <p>The format of the stream records.</p>
+   * The format of the stream records.
+   *
    * @public
    */
   format: StreamFormat | undefined;
 
   /**
-   * <p>A map of key and value pairs to use to tag your stream.</p>
+   * A map of key and value pairs to use to tag your stream.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request
+   * completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same
+   * client token return the result from the original successful request and they have no additional effect.
+   *
+   * If you don't specify a client token, the Amazon Web Services SDK automatically generates one.
+   *
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * <p>The output of a created stream.</p>
+ * The output of a created stream.
+ *
  * @public
  */
 export interface CreateStreamOutput {
   /**
-   * <p>The ID of the cluster for the created stream.</p>
+   * The ID of the cluster for the created stream.
+   *
    * @public
    */
   clusterIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the created stream.</p>
+   * The ID of the created stream.
+   *
    * @public
    */
   streamIdentifier: string | undefined;
 
   /**
-   * <p>The ARN of the created stream.</p>
+   * The ARN of the created stream.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The status of the created stream.</p>
+   * The status of the created stream.
+   *
    * @public
    */
   status: StreamStatus | undefined;
 
   /**
-   * <p>The time when Aurora DSQL created the stream.</p>
+   * The time when Aurora DSQL created the stream.
+   *
    * @public
    */
   creationTime: Date | undefined;
 
   /**
-   * <p>The ordering mode of the created stream.</p>
+   * The ordering mode of the created stream.
+   *
    * @public
    */
   ordering: StreamOrdering | undefined;
 
   /**
-   * <p>The format of the created stream records.</p>
+   * The format of the created stream records.
+   *
    * @public
    */
   format: StreamFormat | undefined;
@@ -1029,55 +1239,68 @@ export interface CreateStreamOutput {
  */
 export interface DeleteStreamInput {
   /**
-   * <p>The ID of the cluster containing the stream to delete.</p>
+   * The ID of the cluster containing the stream to delete.
+   *
    * @public
    */
   clusterIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the stream to delete.</p>
+   * The ID of the stream to delete.
+   *
    * @public
    */
   streamIdentifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.</p> <p>If you don't specify a client token, the Amazon Web Services SDK automatically generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request
+   * completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same
+   * client token return the result from the original successful request and they have no additional effect.
+   *
+   * If you don't specify a client token, the Amazon Web Services SDK automatically generates one.
+   *
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * <p>The output from a deleted stream.</p>
+ * The output from a deleted stream.
+ *
  * @public
  */
 export interface DeleteStreamOutput {
   /**
-   * <p>The ID of the cluster for the deleted stream.</p>
+   * The ID of the cluster for the deleted stream.
+   *
    * @public
    */
   clusterIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the deleted stream.</p>
+   * The ID of the deleted stream.
+   *
    * @public
    */
   streamIdentifier: string | undefined;
 
   /**
-   * <p>The ARN of the deleted stream.</p>
+   * The ARN of the deleted stream.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The status of the stream.</p>
+   * The status of the stream.
+   *
    * @public
    */
   status: StreamStatus | undefined;
 
   /**
-   * <p>The time when the stream was created.</p>
+   * The time when the stream was created.
+   *
    * @public
    */
   creationTime: Date | undefined;
@@ -1088,7 +1311,8 @@ export interface DeleteStreamOutput {
  */
 export interface ListTagsForResourceInput {
   /**
-   * <p>The ARN of the resource for which you want to list the tags.</p>
+   * The ARN of the resource for which you want to list the tags.
+   *
    * @public
    */
   resourceArn: string | undefined;
@@ -1099,7 +1323,8 @@ export interface ListTagsForResourceInput {
  */
 export interface ListTagsForResourceOutput {
   /**
-   * <p>A map of key and value pairs that you used to tag your resource.</p>
+   * A map of key and value pairs that you used to tag your resource.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -1110,97 +1335,113 @@ export interface ListTagsForResourceOutput {
  */
 export interface GetStreamInput {
   /**
-   * <p>The ID of the cluster containing the stream to retrieve.</p>
+   * The ID of the cluster containing the stream to retrieve.
+   *
    * @public
    */
   clusterIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the stream to retrieve.</p>
+   * The ID of the stream to retrieve.
+   *
    * @public
    */
   streamIdentifier: string | undefined;
 }
 
 /**
- * <p>Stream status reason with error and timestamp.</p>
+ * Stream status reason with error and timestamp.
+ *
  * @public
  */
 export interface StatusReason {
   /**
-   * <p>The error code for the stream failure.</p>
+   * The error code for the stream failure.
+   *
    * @public
    */
   error: StreamFailureErrorCode | undefined;
 
   /**
-   * <p>The timestamp when the status was updated.</p>
+   * The timestamp when the status was updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 }
 
 /**
- * <p>The output of a retrieved stream.</p>
+ * The output of a retrieved stream.
+ *
  * @public
  */
 export interface GetStreamOutput {
   /**
-   * <p>The ID of the cluster for the retrieved stream.</p>
+   * The ID of the cluster for the retrieved stream.
+   *
    * @public
    */
   clusterIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the retrieved stream.</p>
+   * The ID of the retrieved stream.
+   *
    * @public
    */
   streamIdentifier: string | undefined;
 
   /**
-   * <p>The ARN of the retrieved stream.</p>
+   * The ARN of the retrieved stream.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The current status of the retrieved stream.</p>
+   * The current status of the retrieved stream.
+   *
    * @public
    */
   status: StreamStatus | undefined;
 
   /**
-   * <p>The time when the stream was created.</p>
+   * The time when the stream was created.
+   *
    * @public
    */
   creationTime: Date | undefined;
 
   /**
-   * <p>The ordering mode of the stream.</p>
+   * The ordering mode of the stream.
+   *
    * @public
    */
   ordering: StreamOrdering | undefined;
 
   /**
-   * <p>The format of the stream records.</p>
+   * The format of the stream records.
+   *
    * @public
    */
   format: StreamFormat | undefined;
 
   /**
-   * <p>The target definition for the stream destination.</p>
+   * The target definition for the stream destination.
+   *
    * @public
    */
   targetDefinition?: TargetDefinition | undefined;
 
   /**
-   * <p>Stream status reason with error code and timestamp (if applicable).</p>
+   * Stream status reason with error code and timestamp (if applicable).
+   *
    * @public
    */
   statusReason?: StatusReason | undefined;
 
   /**
-   * <p>A map of tags associated with the stream.</p>
+   * A map of tags associated with the stream.
+   *
    * @public
    */
   tags?: Record<string, string> | undefined;
@@ -1211,55 +1452,66 @@ export interface GetStreamOutput {
  */
 export interface ListStreamsInput {
   /**
-   * <p>The ID of the cluster for which to list streams.</p>
+   * The ID of the cluster for which to list streams.
+   *
    * @public
    */
   clusterIdentifier: string | undefined;
 
   /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results. Default: 10.</p>
+   * An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of
+   * results. Default: 10.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>If your initial ListStreams operation returns a nextToken, you can include the returned nextToken in following ListStreams operations, which returns results in the next page.</p>
+   * If your initial ListStreams operation returns a nextToken, you can include the returned nextToken in following ListStreams operations,
+   * which returns results in the next page.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Summary information about a stream.</p>
+ * Summary information about a stream.
+ *
  * @public
  */
 export interface StreamSummary {
   /**
-   * <p>The ID of the cluster.</p>
+   * The ID of the cluster.
+   *
    * @public
    */
   clusterIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the stream.</p>
+   * The ID of the stream.
+   *
    * @public
    */
   streamIdentifier: string | undefined;
 
   /**
-   * <p>The ARN of the stream.</p>
+   * The ARN of the stream.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The timestamp when the stream was created.</p>
+   * The timestamp when the stream was created.
+   *
    * @public
    */
   creationTime: Date | undefined;
 
   /**
-   * <p>The current status of the stream.</p>
+   * The current status of the stream.
+   *
    * @public
    */
   status: StreamStatus | undefined;
@@ -1270,13 +1522,16 @@ export interface StreamSummary {
  */
 export interface ListStreamsOutput {
   /**
-   * <p>If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. To retrieve the next page, make the call again using the returned token.</p>
+   * If nextToken is returned, there are more results available. The value of nextToken is a unique pagination token for each page. To
+   * retrieve the next page, make the call again using the returned token.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>An array of the returned streams.</p>
+   * An array of the returned streams.
+   *
    * @public
    */
   streams: StreamSummary[] | undefined;
@@ -1287,13 +1542,15 @@ export interface ListStreamsOutput {
  */
 export interface TagResourceInput {
   /**
-   * <p>The ARN of the resource that you want to tag.</p>
+   * The ARN of the resource that you want to tag.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>A map of key and value pairs to use to tag your resource.</p>
+   * A map of key and value pairs to use to tag your resource.
+   *
    * @public
    */
   tags: Record<string, string> | undefined;
@@ -1304,13 +1561,15 @@ export interface TagResourceInput {
  */
 export interface UntagResourceInput {
   /**
-   * <p>The ARN of the resource from which to remove tags.</p>
+   * The ARN of the resource from which to remove tags.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The array of keys of the tags that you want to remove.</p>
+   * The array of keys of the tags that you want to remove.
+   *
    * @public
    */
   tagKeys: string[] | undefined;

@@ -51,7 +51,9 @@ import type {
  */
 export interface AcceptInvitationInput {
   /**
-   * <p>The ARN of the environment that sent the invitation. At most one active or pending invitation exists for a given account and environment at a time.</p>
+   * The ARN of the environment that sent the invitation. At most one active or pending invitation exists for a given account and
+   * environment at a time.
+   *
    * @public
    */
   environmentArn: string | undefined;
@@ -62,295 +64,351 @@ export interface AcceptInvitationInput {
  */
 export interface AcceptInvitationOutput {
   /**
-   * <p>The lifecycle state of the invitation. ACTIVE when the connection is live.</p>
+   * The lifecycle state of the invitation. ACTIVE when the connection is live.
+   *
    * @public
    */
   status: InvitationStatus | undefined;
 }
 
 /**
- * <p>The scored outcome of one member account in an organization assessment. Use it to find the accounts that need remediation.</p>
+ * The scored outcome of one member account in an organization assessment. Use it to find the accounts that need remediation.
+ *
  * @public
  */
 export interface AccountOutcome {
   /**
-   * <p>The AWS account the outcome belongs to.</p>
+   * The AWS account the outcome belongs to.
+   *
    * @public
    */
   accountId?: string | undefined;
 
   /**
-   * <p>The per-account compliance score.</p>
+   * The per-account compliance score.
+   *
    * @public
    */
   outcomePercentage?: number | undefined;
 
   /**
-   * <p>A summary of the findings.</p>
+   * A summary of the findings.
+   *
    * @public
    */
   findingsSummary?: string | undefined;
 }
 
 /**
- * <p>Shows how many calls the agent made to one API action of one AWS service, and how many of those calls succeeded and failed.</p>
+ * Shows how many calls the agent made to one API action of one AWS service, and how many of those calls succeeded and failed.
+ *
  * @public
  */
 export interface ActionCallDetail {
   /**
-   * <p>The endpoint name of the AWS service, such as <code>dynamodb.amazonaws.com</code>.</p>
+   * The endpoint name of the AWS service, such as `dynamodb.amazonaws.com`.
+   *
    * @public
    */
   service: string | undefined;
 
   /**
-   * <p>The name of the API action, such as <code>PutItem</code>.</p>
+   * The name of the API action, such as `PutItem`.
+   *
    * @public
    */
   api: string | undefined;
 
   /**
-   * <p>The number of calls to the API action that succeeded.</p>
+   * The number of calls to the API action that succeeded.
+   *
    * @public
    */
   successCount: number | undefined;
 
   /**
-   * <p>The number of calls to the API action that failed.</p>
+   * The number of calls to the API action that failed.
+   *
    * @public
    */
   failureCount: number | undefined;
 }
 
 /**
- * <p>Summary view of an annotation returned in list results.</p>
+ * Summary view of an annotation returned in list results.
+ *
  * @public
  */
 export interface AnnotationSummary {
   /**
-   * <p>The name of the governance environment the annotation belongs to.</p>
+   * The name of the governance environment the annotation belongs to.
+   *
    * @public
    */
   environment: string | undefined;
 
   /**
-   * <p>The identifier of the evidence the annotation applies to.</p>
+   * The identifier of the evidence the annotation applies to.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>The version number of the evidence the annotation applies to.</p>
+   * The version number of the evidence the annotation applies to.
+   *
    * @public
    */
   evidenceVersion: number | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the assessment.</p>
+   * The identifier of the assessment.
+   *
    * @public
    */
   assessmentId: string | undefined;
 }
 
 /**
- * <p>One <code>ListAssessments</code> filter criterion.</p> <p>A result matches if it equals any of the values you give for one attribute, and must match every attribute you name. Repeating an attribute name combines its value lists.</p>
+ * One `ListAssessments` filter criterion.
+ *
+ * A result matches if it equals any of the values you give for one attribute, and must match every attribute you name. Repeating an
+ * attribute name combines its value lists.
+ *
  * @public
  */
 export interface AssessmentFilter {
   /**
-   * <p>The assessment attribute to match on.</p>
+   * The assessment attribute to match on.
+   *
    * @public
    */
   name: AssessmentFilterName | undefined;
 
   /**
-   * <p>The values to match the attribute against, compared for exact equality.</p>
+   * The values to match the attribute against, compared for exact equality.
+   *
    * @public
    */
   values: string[] | undefined;
 }
 
 /**
- * <p>A single journal or audit record produced during an assessment run.</p>
+ * A single journal or audit record produced during an assessment run.
+ *
  * @public
  */
 export interface AssessmentJournalRecord {
   /**
-   * <p>The unique identifier of the journal record.</p>
+   * The unique identifier of the journal record.
+   *
    * @public
    */
   recordId: string | undefined;
 
   /**
-   * <p>The kind of journal record.</p>
+   * The kind of journal record.
+   *
    * @public
    */
   recordType?: JournalRecordType | undefined;
 
   /**
-   * <p>The assessment phase the record belongs to.</p>
+   * The assessment phase the record belongs to.
+   *
    * @public
    */
   phase?: AssessmentPhase | undefined;
 
   /**
-   * <p>The timestamp when the record was created.</p>
+   * The timestamp when the record was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The payload of the journal record.</p>
+   * The payload of the journal record.
+   *
    * @public
    */
   content?: string | undefined;
 
   /**
-   * <p>The identifier of the agent invocation that produced the record.</p>
+   * The identifier of the agent invocation that produced the record.
+   *
    * @public
    */
   invocationId?: string | undefined;
 }
 
 /**
- * <p>A compliance score in a time bucket.</p>
+ * A compliance score in a time bucket.
+ *
  * @public
  */
 export interface AssessmentOutcomeEntry {
   /**
-   * <p>The control this score is for. Absent at FRAMEWORK level, where the score spans the framework rather than any one control.</p>
+   * The control this score is for. Absent at FRAMEWORK level, where the score spans the framework rather than any one control.
+   *
    * @public
    */
   controlId?: string | undefined;
 
   /**
-   * <p>The compliance score, from 0 to 100.</p>
+   * The compliance score, from 0 to 100.
+   *
    * @public
    */
   outcomePercentage?: number | undefined;
 }
 
 /**
- * <p>The compliance scores for one time bucket.</p>
+ * The compliance scores for one time bucket.
+ *
  * @public
  */
 export interface AssessmentOutcomeDataPoint {
   /**
-   * <p>The start of the bucket that the point covers. When the response is the most recent score, this is the time of the assessment that produced the score.</p>
+   * The start of the bucket that the point covers. When the response is the most recent score, this is the time of the assessment that
+   * produced the score.
+   *
    * @public
    */
   timestamp: Date | undefined;
 
   /**
-   * <p>The scores in the bucket. At <code>FRAMEWORK</code> aggregation, this list contains one entry with no <code>controlId</code>. At <code>CONTROL</code> aggregation, it contains one entry for each control that has a score in the bucket, in ascending order of control ID. The list is never empty.</p>
+   * The scores in the bucket. At `FRAMEWORK` aggregation, this list contains one entry with no `controlId`. At `CONTROL` aggregation, it
+   * contains one entry for each control that has a score in the bucket, in ascending order of control ID. The list is never empty.
+   *
    * @public
    */
   outcomes: AssessmentOutcomeEntry[] | undefined;
 }
 
 /**
- * <p>Summary view of an assessment in list results.</p>
+ * Summary view of an assessment in list results.
+ *
  * @public
  */
 export interface AssessmentSummary {
   /**
-   * <p>The identifier of the assessment.</p>
+   * The identifier of the assessment.
+   *
    * @public
    */
   assessmentId: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The canonical state of the assessment.</p>
+   * The canonical state of the assessment.
+   *
    * @public
    */
   status?: AssessmentStatus | undefined;
 
   /**
-   * <p>The numeric percentage score of the assessment outcome.</p>
+   * The numeric percentage score of the assessment outcome.
+   *
    * @public
    */
   outcomePercentage?: number | undefined;
 
   /**
-   * <p>The timestamp when the assessment was created.</p>
+   * The timestamp when the assessment was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the assessment was last updated.</p>
+   * The timestamp when the assessment was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>The event that started the assessment: <code>SCHEDULE</code>, <code>DETECTED_CHANGE</code>, or <code>USER_ACTION</code>. This field is empty for assessments that ran before this value was available, or if the value isn't available for your account.</p>
+   * The event that started the assessment: `SCHEDULE`, `DETECTED_CHANGE`, or `USER_ACTION`. This field is empty for assessments that ran
+   * before this value was available, or if the value isn't available for your account.
+   *
    * @public
    */
   trigger?: AssessmentTrigger | undefined;
 }
 
 /**
- * <p>A scope entry for permission set assignment.</p>
+ * A scope entry for permission set assignment.
+ *
  * @public
  */
 export interface AssignmentScope {
   /**
-   * <p>The type of the scope entry. Only PROJECT is accepted; to assign across the whole environment, omit scopes rather than sending ENVIRONMENT.</p>
+   * The type of the scope entry. Only PROJECT is accepted; to assign across the whole environment, omit scopes rather than sending
+   * ENVIRONMENT.
+   *
    * @public
    */
   type: ScopeType | undefined;
 
   /**
-   * <p>The identifier of the scoped resource.</p>
+   * The identifier of the scoped resource.
+   *
    * @public
    */
   id: string | undefined;
@@ -361,31 +419,36 @@ export interface AssignmentScope {
  */
 export interface AssignPermissionSetInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The type of principal the permission set is assigned to.</p>
+   * The type of principal the permission set is assigned to.
+   *
    * @public
    */
   principalType: PrincipalType | undefined;
 
   /**
-   * <p>The unique identifier of the principal the permission set is assigned to.</p>
+   * The unique identifier of the principal the permission set is assigned to.
+   *
    * @public
    */
   principalId: string | undefined;
 
   /**
-   * <p>The identifier of the permission set.</p>
+   * The identifier of the permission set.
+   *
    * @public
    */
   permissionSetId: string | undefined;
 
   /**
-   * <p>The scopes the assignment applies to.</p>
+   * The scopes the assignment applies to.
+   *
    * @public
    */
   scopes?: AssignmentScope[] | undefined;
@@ -396,37 +459,43 @@ export interface AssignPermissionSetInput {
  */
 export interface AssignPermissionSetOutput {
   /**
-   * <p>The unique identifiers of the permission set assignments.</p>
+   * The unique identifiers of the permission set assignments.
+   *
    * @public
    */
   assignmentIds: string[] | undefined;
 }
 
 /**
- * <p>Identifying key for a single comment in a batch request (within the environment and project named in the request).</p>
+ * Identifying key for a single comment in a batch request (within the environment and project named in the request).
+ *
  * @public
  */
 export interface CommentKey {
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The unique identifier of the comment.</p>
+   * The unique identifier of the comment.
+   *
    * @public
    */
   commentId: string | undefined;
@@ -437,115 +506,135 @@ export interface CommentKey {
  */
 export interface BatchGetCommentInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The comments to retrieve, 1 to 100 per request. Keys must be unique within a request.</p>
+   * The comments to retrieve, 1 to 100 per request. Keys must be unique within a request.
+   *
    * @public
    */
   keys: CommentKey[] | undefined;
 }
 
 /**
- * <p>Full comment structure returned in responses.</p>
+ * Full comment structure returned in responses.
+ *
  * @public
  */
 export interface Comment {
   /**
-   * <p>The name of the governance environment the comment belongs to.</p>
+   * The name of the governance environment the comment belongs to.
+   *
    * @public
    */
   environment: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the task.</p>
+   * The identifier of the task.
+   *
    * @public
    */
   taskId?: string | undefined;
 
   /**
-   * <p>The unique identifier of the comment.</p>
+   * The unique identifier of the comment.
+   *
    * @public
    */
   commentId: string | undefined;
 
   /**
-   * <p>The free-text content of the comment.</p>
+   * The free-text content of the comment.
+   *
    * @public
    */
   content: string | undefined;
 
   /**
-   * <p>The identity of the principal who added the comment.</p>
+   * The identity of the principal who added the comment.
+   *
    * @public
    */
   addedBy?: string | undefined;
 
   /**
-   * <p>The timestamp when the comment was created.</p>
+   * The timestamp when the comment was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the comment was last updated.</p>
+   * The timestamp when the comment was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 }
 
 /**
- * <p>A requested comment that the operation could not return, along with the reason.</p>
+ * A requested comment that the operation could not return, along with the reason.
+ *
  * @public
  */
 export interface BatchGetCommentError {
   /**
-   * <p>The identifier of the comment that the operation could not retrieve.</p>
+   * The identifier of the comment that the operation could not retrieve.
+   *
    * @public
    */
   key: CommentKey | undefined;
 
   /**
-   * <p>The error code. Known values: NOT_FOUND, ACCESS_DENIED, THROTTLED, INTERNAL_ERROR.</p>
+   * The error code. Known values: NOT_FOUND, ACCESS_DENIED, THROTTLED, INTERNAL_ERROR.
+   *
    * @public
    */
   code: string | undefined;
 
   /**
-   * <p>A human-readable explanation of why the operation could not return this comment. Intended for display and logging; match on <code>code</code> for programmatic handling.</p>
+   * A human-readable explanation of why the operation could not return this comment. Intended for display and logging; match on `code` for
+   * programmatic handling.
+   *
    * @public
    */
   message: string | undefined;
@@ -556,37 +645,44 @@ export interface BatchGetCommentError {
  */
 export interface BatchGetCommentOutput {
   /**
-   * <p>The list of comments.</p>
+   * The list of comments.
+   *
    * @public
    */
   comments: Comment[] | undefined;
 
   /**
-   * <p>The entries for requested comments that the operation could not return. Empty when the operation returned all of them; a request in which every comment failed still succeeds.</p>
+   * The entries for requested comments that the operation could not return. Empty when the operation returned all of them; a request in
+   * which every comment failed still succeeds.
+   *
    * @public
    */
   errors: BatchGetCommentError[] | undefined;
 }
 
 /**
- * <p>Identifying key for a single control in a batch request (within the environment named in the request).</p>
+ * Identifying key for a single control in a batch request (within the environment named in the request).
+ *
  * @public
  */
 export interface ControlKey {
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
@@ -597,139 +693,169 @@ export interface ControlKey {
  */
 export interface BatchGetControlInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The controls to retrieve, 1 to 100 per request. Keys must be unique within a request.</p>
+   * The controls to retrieve, 1 to 100 per request. Keys must be unique within a request.
+   *
    * @public
    */
   keys: ControlKey[] | undefined;
 }
 
 /**
- * <p>A single check within a leaf control, scored independently during an assessment. For document-based controls, the description defines what the evaluation looks for. Findings, assessment results, and remediation tasks reference the requirement by <code>id</code>.</p>
+ * A single check within a leaf control, scored independently during an assessment. For document-based controls, the description defines
+ * what the evaluation looks for. Findings, assessment results, and remediation tasks reference the requirement by `id`.
+ *
  * @public
  */
 export interface Requirement {
   /**
-   * <p>The unique identifier of the requirement.</p>
+   * The unique identifier of the requirement.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>A description of the requirement.</p>
+   * A description of the requirement.
+   *
    * @public
    */
   description: string | undefined;
 }
 
 /**
- * <p>A leaf control within a framework version, with its full attributes including its requirements. To retrieve the attributes of the control group it belongs to, use <code>GetControlGroup</code>. To retrieve the other controls in that group, use <code>ListControls</code>.</p>
+ * A leaf control within a framework version, with its full attributes including its requirements. To retrieve the attributes of the
+ * control group it belongs to, use `GetControlGroup`. To retrieve the other controls in that group, use `ListControls`.
+ *
  * @public
  */
 export interface Control {
   /**
-   * <p>The type of the control.</p>
+   * The type of the control.
+   *
    * @public
    */
   type: ControlType | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework?: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId?: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion?: string | undefined;
 
   /**
-   * <p>The parent group ID (for example, "A.2" for control "A.2.2").</p>
+   * The parent group ID (for example, "A.2" for control "A.2.2").
+   *
    * @public
    */
   groupId?: string | undefined;
 
   /**
-   * <p>The human-readable title of the control.</p>
+   * The human-readable title of the control.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>A description of the control.</p>
+   * A description of the control.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The individual checks an assessment scores for this control. Absent when the control has none.</p>
+   * The individual checks an assessment scores for this control. Absent when the control has none.
+   *
    * @public
    */
   requirements?: Requirement[] | undefined;
 
   /**
-   * <p>The technical control intents classify how an assessment evaluates this leaf control. Leaf controls only.</p>
+   * The technical control intents classify how an assessment evaluates this leaf control. Leaf controls only.
+   *
    * @public
    */
   controlIntents?: string[] | undefined;
 
   /**
-   * <p>How AWS Assurance evaluates the control. Applies only to leaf controls. Valid values:</p> <ul> <li> <p> <code>automated-scan</code> – Evaluates the configuration of your AWS resources.</p> </li> <li> <p> <code>document</code> – Evaluates the evidence documents that you provide.</p> </li> <li> <p> <code>hybrid</code> – Evaluates both resource configuration and evidence documents.</p> </li> </ul>
+   * How AWS Assurance evaluates the control. Applies only to leaf controls. Valid values:
+   *
+   * - `automated-scan` – Evaluates the configuration of your AWS resources.
+   * - `document` – Evaluates the evidence documents that you provide.
+   * - `hybrid` – Evaluates both resource configuration and evidence documents.
+   *
    * @public
    */
   workflowType?: WorkflowType | undefined;
 
   /**
-   * <p>The lifecycle status of the control.</p>
+   * The lifecycle status of the control.
+   *
    * @public
    */
   status?: ReleaseStatus | undefined;
 
   /**
-   * <p>The time when you created the control. The response includes it only for controls in custom frameworks.</p>
+   * The time when you created the control. The response includes it only for controls in custom frameworks.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The time when the control was last modified. Returned for controls in custom frameworks only.</p>
+   * The time when the control was last modified. Returned for controls in custom frameworks only.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 }
 
 /**
- * <p>A requested control that the operation could not return, along with the reason.</p>
+ * A requested control that the operation could not return, along with the reason.
+ *
  * @public
  */
 export interface BatchGetControlError {
   /**
-   * <p>The identifier of the control that the operation could not retrieve.</p>
+   * The identifier of the control that the operation could not retrieve.
+   *
    * @public
    */
   key: ControlKey | undefined;
 
   /**
-   * <p>The error code. Known values: NOT_FOUND, ACCESS_DENIED, THROTTLED, INTERNAL_ERROR.</p>
+   * The error code. Known values: NOT_FOUND, ACCESS_DENIED, THROTTLED, INTERNAL_ERROR.
+   *
    * @public
    */
   code: string | undefined;
 
   /**
-   * <p>A human-readable explanation of why the operation could not return this control. Intended for display and logging; match on <code>code</code> for programmatic handling.</p>
+   * A human-readable explanation of why the operation could not return this control. Intended for display and logging; match on `code` for
+   * programmatic handling.
+   *
    * @public
    */
   message: string | undefined;
@@ -740,43 +866,51 @@ export interface BatchGetControlError {
  */
 export interface BatchGetControlOutput {
   /**
-   * <p>The controls that were successfully retrieved.</p>
+   * The controls that were successfully retrieved.
+   *
    * @public
    */
   controls: Control[] | undefined;
 
   /**
-   * <p>The entries for requested controls that the operation could not return. Empty when the operation returned all of them; a request in which every control failed still succeeds.</p>
+   * The entries for requested controls that the operation could not return. Empty when the operation returned all of them; a request in
+   * which every control failed still succeeds.
+   *
    * @public
    */
   errors: BatchGetControlError[] | undefined;
 }
 
 /**
- * <p>Identifying key for a single task in a batch request (within the environment and project named in the request).</p>
+ * Identifying key for a single task in a batch request (within the environment and project named in the request).
+ *
  * @public
  */
 export interface TaskKey {
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the task.</p>
+   * The identifier of the task.
+   *
    * @public
    */
   taskId: string | undefined;
@@ -787,133 +921,156 @@ export interface TaskKey {
  */
 export interface BatchGetTaskInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The tasks to retrieve, 1 to 100 per request. Keys must be unique within a request.</p>
+   * The tasks to retrieve, 1 to 100 per request. Keys must be unique within a request.
+   *
    * @public
    */
   keys: TaskKey[] | undefined;
 }
 
 /**
- * <p>A requested task that the operation could not return, along with the reason.</p>
+ * A requested task that the operation could not return, along with the reason.
+ *
  * @public
  */
 export interface BatchGetTaskError {
   /**
-   * <p>The identifier of the task that the operation could not retrieve.</p>
+   * The identifier of the task that the operation could not retrieve.
+   *
    * @public
    */
   key: TaskKey | undefined;
 
   /**
-   * <p>The error code. Known values: NOT_FOUND, ACCESS_DENIED, THROTTLED, INTERNAL_ERROR.</p>
+   * The error code. Known values: NOT_FOUND, ACCESS_DENIED, THROTTLED, INTERNAL_ERROR.
+   *
    * @public
    */
   code: string | undefined;
 
   /**
-   * <p>A human-readable explanation of why the operation could not return this task. Intended for display and logging; match on <code>code</code> for programmatic handling.</p>
+   * A human-readable explanation of why the operation could not return this task. Intended for display and logging; match on `code` for
+   * programmatic handling.
+   *
    * @public
    */
   message: string | undefined;
 }
 
 /**
- * <p>Full task structure returned in responses.</p>
+ * Full task structure returned in responses.
+ *
  * @public
  */
 export interface Task {
   /**
-   * <p>The name of the governance environment the task belongs to.</p>
+   * The name of the governance environment the task belongs to.
+   *
    * @public
    */
   environment: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the task.</p>
+   * The identifier of the task.
+   *
    * @public
    */
   taskId: string | undefined;
 
   /**
-   * <p>The human-readable title of the task.</p>
+   * The human-readable title of the task.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>A description of the task.</p>
+   * A description of the task.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The current lifecycle state of the task.</p>
+   * The current lifecycle state of the task.
+   *
    * @public
    */
   status: TaskStatus | undefined;
 
   /**
-   * <p>The identity of the principal who created the task.</p>
+   * The identity of the principal who created the task.
+   *
    * @public
    */
   createdBy?: string | undefined;
 
   /**
-   * <p>The deadline for the task.</p>
+   * The deadline for the task.
+   *
    * @public
    */
   dueAt?: Date | undefined;
 
   /**
-   * <p>The relative priority of the item.</p>
+   * The relative priority of the item.
+   *
    * @public
    */
   priority?: TaskPriority | undefined;
 
   /**
-   * <p>The timestamp when the task was created.</p>
+   * The timestamp when the task was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the task was last updated.</p>
+   * The timestamp when the task was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
@@ -924,13 +1081,16 @@ export interface Task {
  */
 export interface BatchGetTaskOutput {
   /**
-   * <p>The list of tasks.</p>
+   * The list of tasks.
+   *
    * @public
    */
   tasks: Task[] | undefined;
 
   /**
-   * <p>The entries for requested tasks that the operation could not return. Empty when the operation returned all of them; a request in which every task failed still succeeds.</p>
+   * The entries for requested tasks that the operation could not return. Empty when the operation returned all of them; a request in which
+   * every task failed still succeeds.
+   *
    * @public
    */
   errors: BatchGetTaskError[] | undefined;
@@ -941,80 +1101,96 @@ export interface BatchGetTaskOutput {
  */
 export interface ChatInput {
   /**
-   * <p>The chat message to send to the AWS Assurance agent.</p>
+   * The chat message to send to the AWS Assurance agent.
+   *
    * @public
    */
   message: string | undefined;
 
   /**
-   * <p>The session to continue. Pass the <code>sessionId</code> returned by a previous <code>Chat</code> call to continue that session. If you omit it, AWS Assurance starts a new session. If the session doesn't exist or has expired, the operation returns <code>ResourceNotFoundException</code>. If the format isn't valid, the operation returns <code>ValidationException</code>.</p>
+   * The session to continue. Pass the `sessionId` returned by a previous `Chat` call to continue that session. If you omit it, AWS
+   * Assurance starts a new session. If the session doesn't exist or has expired, the operation returns `ResourceNotFoundException`. If the
+   * format isn't valid, the operation returns `ValidationException`.
+   *
    * @public
    */
   sessionId?: string | undefined;
 
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The sequence number of the last message you received. If the service detects a more recent sequence number, the request fails with <code>ConflictException</code>, indicating a concurrent update.</p>
+   * The sequence number of the last message you received. If the service detects a more recent sequence number, the request fails with
+   * `ConflictException`, indicating a concurrent update.
+   *
    * @public
    */
   expectedSequenceNumber?: number | undefined;
 }
 
 /**
- * <p>A partial streamed chunk of assistant output.</p>
+ * A partial streamed chunk of assistant output.
+ *
  * @public
  */
 export interface ChatChunkEvent {
   /**
-   * <p>The chunk text content.</p>
+   * The chunk text content.
+   *
    * @public
    */
   message?: string | undefined;
 }
 
 /**
- * <p>Event carrying an error that occurred mid-stream.</p>
+ * Event carrying an error that occurred mid-stream.
+ *
  * @public
  */
 export interface ChatErrorEvent {
   /**
-   * <p>The error message text.</p>
+   * The error message text.
+   *
    * @public
    */
   message?: string | undefined;
 }
 
 /**
- * <p>Event marking completion of the assistant response.</p>
+ * Event marking completion of the assistant response.
+ *
  * @public
  */
 export interface ChatResponseEvent {}
 
 /**
- * <p>Event emitted when the agent calls a tool.</p>
+ * Event emitted when the agent calls a tool.
+ *
  * @public
  */
 export interface ChatToolCallEvent {
   /**
-   * <p>The tool call message content.</p>
+   * The tool call message content.
+   *
    * @public
    */
   message?: string | undefined;
 
   /**
-   * <p>A human-readable description of the tool invocation.</p>
+   * A human-readable description of the tool invocation.
+   *
    * @public
    */
   eventDescription?: string | undefined;
 }
 
 /**
- * <p>Streaming union of chat events emitted during a session.</p>
+ * Streaming union of chat events emitted during a session.
+ *
  * @public
  */
 export type ChatEventStream =
@@ -1029,7 +1205,8 @@ export type ChatEventStream =
  */
 export namespace ChatEventStream {
   /**
-   * <p>A partial streamed text chunk of the assistant response.</p>
+   * A partial streamed text chunk of the assistant response.
+   *
    * @public
    */
   export interface ChunkMember {
@@ -1041,7 +1218,8 @@ export namespace ChatEventStream {
   }
 
   /**
-   * <p>An event indicating the agent invoked a tool.</p>
+   * An event indicating the agent invoked a tool.
+   *
    * @public
    */
   export interface ToolCallMember {
@@ -1053,7 +1231,9 @@ export namespace ChatEventStream {
   }
 
   /**
-   * <p>An event marking the end of the assistant response. Receiving this event confirms that the stream completed successfully rather than being dropped.</p>
+   * An event marking the end of the assistant response. Receiving this event confirms that the stream completed successfully rather than
+   * being dropped.
+   *
    * @public
    */
   export interface ResponseMember {
@@ -1065,7 +1245,9 @@ export namespace ChatEventStream {
   }
 
   /**
-   * <p>An error event in the stream. The stream carries this event when an error occurs after the response has started; otherwise the operation returns a standard exception.</p>
+   * An error event in the stream. The stream carries this event when an error occurs after the response has started; otherwise the
+   * operation returns a standard exception.
+   *
    * @public
    */
   export interface ErrorMember {
@@ -1105,19 +1287,22 @@ export namespace ChatEventStream {
  */
 export interface ChatOutput {
   /**
-   * <p>The stream of chat events returned by the agent.</p>
+   * The stream of chat events returned by the agent.
+   *
    * @public
    */
   eventStream: AsyncIterable<ChatEventStream> | undefined;
 
   /**
-   * <p>The ID of the session. If you omitted <code>sessionId</code> in the request, use this value to continue the session in subsequent calls.</p>
+   * The ID of the session. If you omitted `sessionId` in the request, use this value to continue the session in subsequent calls.
+   *
    * @public
    */
   sessionId: string | undefined;
 
   /**
-   * <p>The updated sequence number for this session. Pass this value as <code>expectedSequenceNumber</code> on your next call.</p>
+   * The updated sequence number for this session. Pass this value as `expectedSequenceNumber` on your next call.
+   *
    * @public
    */
   sequenceNumber: number | undefined;
@@ -1128,43 +1313,50 @@ export interface ChatOutput {
  */
 export interface CreateCommentInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the task to scope the comment to. Optional.</p>
+   * The identifier of the task to scope the comment to. Optional.
+   *
    * @public
    */
   taskId?: string | undefined;
 
   /**
-   * <p>The free-text content of the comment.</p>
+   * The free-text content of the comment.
+   *
    * @public
    */
   content?: string | undefined;
@@ -1175,7 +1367,8 @@ export interface CreateCommentInput {
  */
 export interface CreateCommentOutput {
   /**
-   * <p>The unique identifier of the comment.</p>
+   * The unique identifier of the comment.
+   *
    * @public
    */
   commentId: string | undefined;
@@ -1186,67 +1379,81 @@ export interface CreateCommentOutput {
  */
 export interface CreateControlInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the parent control group.</p>
+   * The identifier of the parent control group.
+   *
    * @public
    */
   parentControlId: string | undefined;
 
   /**
-   * <p>The display name for the control.</p>
+   * The display name for the control.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>A description of the control.</p>
+   * A description of the control.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The individual checks an assessment scores for this control. Assign each one an <code>id</code> that findings, assessment results, and remediation tasks reference.</p>
+   * The individual checks an assessment scores for this control. Assign each one an `id` that findings, assessment results, and remediation
+   * tasks reference.
+   *
    * @public
    */
   requirements?: Requirement[] | undefined;
 
   /**
-   * <p>The ordering key that determines the display sequence within the framework.</p>
+   * The ordering key that determines the display sequence within the framework.
+   *
    * @public
    */
   displayOrder?: number | undefined;
 
   /**
-   * <p>The technical control intents that classify how an assessment evaluates this leaf control. Supplying at least one intent makes the control eligible for automated scanning. Leaf controls only.</p>
+   * The technical control intents that classify how an assessment evaluates this leaf control. Supplying at least one intent makes the
+   * control eligible for automated scanning. Leaf controls only.
+   *
    * @public
    */
   controlIntents?: string[] | undefined;
 
   /**
-   * <p>The optional evaluation workflow type. When omitted and controlIntents are present, the service defaults this to automated-scan. Leaf controls only.</p>
+   * The optional evaluation workflow type. When omitted and controlIntents are present, the service defaults this to automated-scan. Leaf
+   * controls only.
+   *
    * @public
    */
   workflowType?: WorkflowType | undefined;
@@ -1262,43 +1469,50 @@ export interface CreateControlOutput {}
  */
 export interface CreateControlGroupInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control group ID (for example, "A.1").</p>
+   * The control group ID (for example, "A.1").
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The display name for the control group.</p>
+   * The display name for the control group.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>A description of the control group.</p>
+   * A description of the control group.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The ordering key that determines the display sequence within the framework.</p>
+   * The ordering key that determines the display sequence within the framework.
+   *
    * @public
    */
   displayOrder?: number | undefined;
@@ -1310,36 +1524,44 @@ export interface CreateControlGroupInput {
 export interface CreateControlGroupOutput {}
 
 /**
- * <p>Identity store configuration you provide when creating or updating an environment. AWS Assurance creates and manages the IAM Identity Center application on your behalf.</p>
+ * Identity store configuration you provide when creating or updating an environment. AWS Assurance creates and manages the IAM Identity
+ * Center application on your behalf.
+ *
  * @public
  */
 export interface IdentityStoreConfig {
   /**
-   * <p>The ARN of your IAM Identity Center instance.</p>
+   * The ARN of your IAM Identity Center instance.
+   *
    * @public
    */
   instanceArn: string | undefined;
 
   /**
-   * <p>The IAM role assumed through Trusted Identity Propagation to issue temporary credentials for IAM Identity Center users. Trust policy must allow the AWS Assurance service principal to sts:AssumeRole and sts:SetContext.</p>
+   * The IAM role assumed through Trusted Identity Propagation to issue temporary credentials for IAM Identity Center users. Trust policy
+   * must allow the AWS Assurance service principal to sts:AssumeRole and sts:SetContext.
+   *
    * @public
    */
   identityCenterRole: string | undefined;
 }
 
 /**
- * <p>A key-value tag.</p>
+ * A key-value tag.
+ *
  * @public
  */
 export interface Tag {
   /**
-   * <p>The tag key.</p>
+   * The tag key.
+   *
    * @public
    */
   key: string | undefined;
 
   /**
-   * <p>The tag value.</p>
+   * The tag value.
+   *
    * @public
    */
   value: string | undefined;
@@ -1350,61 +1572,82 @@ export interface Tag {
  */
 export interface CreateEnvironmentInput {
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   environmentName: string | undefined;
 
   /**
-   * <p>A description of the environment.</p>
+   * A description of the environment.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The optional custom domain prefix for the environment portal URL. The prefix must be unique within the AWS Region. If you don't specify a prefix, AWS Assurance uses the environment ID. You can't change the prefix after you create the environment.</p>
+   * The optional custom domain prefix for the environment portal URL. The prefix must be unique within the AWS Region. If you don't specify
+   * a prefix, AWS Assurance uses the environment ID. You can't change the prefix after you create the environment.
+   *
    * @public
    */
   domainPrefix?: string | undefined;
 
   /**
-   * <p>The AWS Identity and Access Management (IAM) role that AWS Assurance assumes to issue temporary credentials to operators who use your application. You must specify this role to support operator sessions. The role's trust policy must allow the AWS Assurance service principal to call <code>sts:AssumeRole</code>.</p>
+   * The AWS Identity and Access Management (IAM) role that AWS Assurance assumes to issue temporary credentials to operators who use your
+   * application. You must specify this role to support operator sessions. The role's trust policy must allow the AWS Assurance service
+   * principal to call `sts:AssumeRole`.
+   *
    * @public
    */
   operatorRole?: string | undefined;
 
   /**
-   * <p>The identity store configuration.</p>
+   * The identity store configuration.
+   *
    * @public
    */
   identityStore?: IdentityStoreConfig | undefined;
 
   /**
-   * <p>The ARN of an optional AWS KMS key that encrypts evidence. The AWS Assurance service role must have <code>kms:Decrypt</code> and <code>kms:GenerateDataKey</code> permissions on this key.</p>
+   * The ARN of an optional AWS KMS key that encrypts evidence. The AWS Assurance service role must have `kms:Decrypt` and
+   * `kms:GenerateDataKey` permissions on this key.
+   *
    * @public
    */
   kmsKeyArn?: string | undefined;
 
   /**
-   * <p>The AWS Regions to evaluate across. When empty or omitted, the environment evaluates all generally available Regions in the partition. Applies to all accounts in scope.</p>
+   * The AWS Regions to evaluate across. When empty or omitted, the environment evaluates all generally available Regions in the partition.
+   * Applies to all accounts in scope.
+   *
    * @public
    */
   regions?: string[] | undefined;
 
   /**
-   * <p>The set of AWS accounts that the new environment evaluates. If you omit the scope, AWS Assurance uses <code>SINGLE_ACCOUNT</code>. Valid values:</p> <ul> <li> <p> <code>ORGANIZATION</code> – Evaluates the member accounts in your organization in AWS Organizations. Call this operation from the management account or a delegated administrator account, with trusted access for AWS Assurance turned on.</p> </li> <li> <p> <code>SINGLE_ACCOUNT</code> – Evaluates only the account where you create the environment.</p> </li> </ul>
+   * The set of AWS accounts that the new environment evaluates. If you omit the scope, AWS Assurance uses `SINGLE_ACCOUNT`. Valid values:
+   *
+   * - `ORGANIZATION` – Evaluates the member accounts in your organization in AWS Organizations. Call this operation from the management
+   *   account or a delegated administrator account, with trusted access for AWS Assurance turned on.
+   * - `SINGLE_ACCOUNT` – Evaluates only the account where you create the environment.
+   *
    * @public
    */
   environmentScope?: EnvironmentScope | undefined;
 
   /**
-   * <p>The organizational units to scope the organization environment's evaluation to. Only valid when the environment scope is ORGANIZATION. When omitted, the entire organization is in scope. Must contain at least one OU when provided. Accounts in nested OUs under a listed OU are included.</p>
+   * The organizational units to scope the organization environment's evaluation to. Only valid when the environment scope is ORGANIZATION.
+   * When omitted, the entire organization is in scope. Must contain at least one OU when provided. Accounts in nested OUs under a listed OU
+   * are included.
+   *
    * @public
    */
   organizationalUnitIds?: string[] | undefined;
 
   /**
-   * <p>The tags attached to the resource, as key-value pairs.</p>
+   * The tags attached to the resource, as key-value pairs.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
@@ -1415,62 +1658,77 @@ export interface CreateEnvironmentInput {
  */
 export interface CreateEnvironmentOutput {
   /**
-   * <p>The ARN of the newly created governance environment.</p>
+   * The ARN of the newly created governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 }
 
 /**
- * <p>The GitHub account to connect.</p>
+ * The GitHub account to connect.
+ *
  * @public
  */
 export interface GitHubConnectionConfig {
   /**
-   * <p>The name of the GitHub organization or user account to connect. You can omit it for the first connection to an account. Specify it if another environment already installed the AWS Assurance app on the account.</p>
+   * The name of the GitHub organization or user account to connect. You can omit it for the first connection to an account. Specify it if
+   * another environment already installed the AWS Assurance app on the account.
+   *
    * @public
    */
   account?: string | undefined;
 }
 
 /**
- * <p>The Amazon S3 location that a connection reads evidence from.</p>
+ * The Amazon S3 location that a connection reads evidence from.
+ *
  * @public
  */
 export interface S3ConnectionConfig {
   /**
-   * <p>The S3 URI of the bucket or prefix, for example <code>s3://amzn-s3-demo-bucket/compliance/</code>. The bucket must be in the same AWS Region as the governance environment.</p>
+   * The S3 URI of the bucket or prefix, for example `s3://amzn-s3-demo-bucket/compliance/`. The bucket must be in the same AWS Region as
+   * the governance environment.
+   *
    * @public
    */
   sourceUri: string | undefined;
 
   /**
-   * <p>The ID of the AWS account that must own the bucket. Required for a bucket in another account. AWS Assurance sends this value with each request to the bucket, and the request fails if a different account owns the bucket.</p>
+   * The ID of the AWS account that must own the bucket. Required for a bucket in another account. AWS Assurance sends this value with each
+   * request to the bucket, and the request fails if a different account owns the bucket.
+   *
    * @public
    */
   expectedBucketOwner?: string | undefined;
 }
 
 /**
- * <p>The Microsoft Entra tenant and the SharePoint Online sites to connect.</p>
+ * The Microsoft Entra tenant and the SharePoint Online sites to connect.
+ *
  * @public
  */
 export interface SharePointConnectionConfig {
   /**
-   * <p>The ID of the Microsoft Entra tenant, in globally unique identifier (GUID) format. If you specify it, your administrator approves access in one visit to Microsoft. If you omit it, your administrator approves access in two visits.</p>
+   * The ID of the Microsoft Entra tenant, in globally unique identifier (GUID) format. If you specify it, your administrator approves
+   * access in one visit to Microsoft. If you omit it, your administrator approves access in two visits.
+   *
    * @public
    */
   tenantId?: string | undefined;
 
   /**
-   * <p>The URLs of the SharePoint sites that the connection can read, from 1 to 50. Ask a SharePoint administrator to grant the AWS Assurance application read access to each site. The connection can't discover which sites your administrator granted, so list each one here.</p>
+   * The URLs of the SharePoint sites that the connection can read, from 1 to 50. Ask a SharePoint administrator to grant the AWS Assurance
+   * application read access to each site. The connection can't discover which sites your administrator granted, so list each one here.
+   *
    * @public
    */
   sites: string[] | undefined;
 }
 
 /**
- * <p>Specifies the evidence source of a connection. Set exactly one member.</p>
+ * Specifies the evidence source of a connection. Set exactly one member.
+ *
  * @public
  */
 export type ConnectionProviderConfig =
@@ -1484,7 +1742,8 @@ export type ConnectionProviderConfig =
  */
 export namespace ConnectionProviderConfig {
   /**
-   * <p>An Amazon S3 bucket, or a prefix within a bucket.</p>
+   * An Amazon S3 bucket, or a prefix within a bucket.
+   *
    * @public
    */
   export interface S3Member {
@@ -1495,7 +1754,8 @@ export namespace ConnectionProviderConfig {
   }
 
   /**
-   * <p>A GitHub organization or user account.</p>
+   * A GitHub organization or user account.
+   *
    * @public
    */
   export interface GithubMember {
@@ -1506,7 +1766,8 @@ export namespace ConnectionProviderConfig {
   }
 
   /**
-   * <p>A SharePoint Online tenant and the sites to read.</p>
+   * A SharePoint Online tenant and the sites to read.
+   *
    * @public
    */
   export interface SharepointMember {
@@ -1543,13 +1804,15 @@ export namespace ConnectionProviderConfig {
  */
 export interface CreateEnvironmentConnectionInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The evidence source to connect. Set exactly one member.</p>
+   * The evidence source to connect. Set exactly one member.
+   *
    * @public
    */
   providerConfig: ConnectionProviderConfig | undefined;
@@ -1560,13 +1823,18 @@ export interface CreateEnvironmentConnectionInput {
  */
 export interface CreateEnvironmentConnectionOutput {
   /**
-   * <p>The status of the connection. To get the other attributes of the connection, call <code>ListEnvironmentConnections</code>.</p>
+   * The status of the connection. To get the other attributes of the connection, call `ListEnvironmentConnections`.
+   *
    * @public
    */
   status: ConnectionStatus | undefined;
 
   /**
-   * <p>The URL to open in a browser to approve access at GitHub or Microsoft. The response includes this URL only for a <code>github</code> or <code>sharepoint</code> connection with a status of <code>PENDING</code>. The connection becomes <code>ACTIVE</code> after you approve access.</p> <p>The response includes this URL only once. If you lose it, call <code>CreateEnvironmentConnection</code> again.</p>
+   * The URL to open in a browser to approve access at GitHub or Microsoft. The response includes this URL only for a `github` or
+   * `sharepoint` connection with a status of `PENDING`. The connection becomes `ACTIVE` after you approve access.
+   *
+   * The response includes this URL only once. If you lose it, call `CreateEnvironmentConnection` again.
+   *
    * @public
    */
   authorizationUrl?: string | undefined;
@@ -1577,91 +1845,107 @@ export interface CreateEnvironmentConnectionOutput {
  */
 export interface CreateFrameworkInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the framework. The name must not start with <code>AWS:</code>.</p>
+   * The name of the framework. The name must not start with `AWS:`.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version that you assign to the framework.</p>
+   * The version that you assign to the framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The human-readable title of the framework.</p>
+   * The human-readable title of the framework.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>A description of the framework.</p>
+   * A description of the framework.
+   *
    * @public
    */
   description?: string | undefined;
 }
 
 /**
- * <p>Contains details about a compliance framework, including its name, version, type (MANAGED or CUSTOM), status, and the environment it belongs to.</p>
+ * Contains details about a compliance framework, including its name, version, type (MANAGED or CUSTOM), status, and the environment it
+ * belongs to.
+ *
  * @public
  */
 export interface Framework {
   /**
-   * <p>The type of the compliance framework.</p>
+   * The type of the compliance framework.
+   *
    * @public
    */
   type: FrameworkType | undefined;
 
   /**
-   * <p>The name of the framework. Names that begin with <code>AWS:</code> are reserved for AWS managed frameworks.</p>
+   * The name of the framework. Names that begin with `AWS:` are reserved for AWS managed frameworks.
+   *
    * @public
    */
   frameworkName?: string | undefined;
 
   /**
-   * <p>The governance environment the framework belongs to. Present for CUSTOM frameworks.</p>
+   * The governance environment the framework belongs to. Present for CUSTOM frameworks.
+   *
    * @public
    */
   environment?: string | undefined;
 
   /**
-   * <p>The version that you assigned to the framework.</p>
+   * The version that you assigned to the framework.
+   *
    * @public
    */
   frameworkVersion?: string | undefined;
 
   /**
-   * <p>The human-readable title of the framework.</p>
+   * The human-readable title of the framework.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The optional description of the framework.</p>
+   * The optional description of the framework.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The lifecycle status of the framework.</p>
+   * The lifecycle status of the framework.
+   *
    * @public
    */
   status?: ReleaseStatus | undefined;
 
   /**
-   * <p>The timestamp when the framework was created.</p>
+   * The timestamp when the framework was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the framework was last updated.</p>
+   * The timestamp when the framework was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
@@ -1672,7 +1956,8 @@ export interface Framework {
  */
 export interface CreateFrameworkOutput {
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: Framework | undefined;
@@ -1683,13 +1968,15 @@ export interface CreateFrameworkOutput {
  */
 export interface CreateInvitationInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The ID of the invited AWS account.</p>
+   * The ID of the invited AWS account.
+   *
    * @public
    */
   inviteeAccountId: string | undefined;
@@ -1700,13 +1987,16 @@ export interface CreateInvitationInput {
  */
 export interface CreateInvitationOutput {
   /**
-   * <p>The lifecycle state of the created invitation. PENDING for a freshly created invitation. If an active invitation already exists for the same environment and account, the operation returns the current state (for example, ACTIVE) unchanged.</p>
+   * The lifecycle state of the created invitation. PENDING for a freshly created invitation. If an active invitation already exists for the
+   * same environment and account, the operation returns the current state (for example, ACTIVE) unchanged.
+   *
    * @public
    */
   status: InvitationStatus | undefined;
 
   /**
-   * <p>The time when the invitation expires if not accepted.</p>
+   * The time when the invitation expires if not accepted.
+   *
    * @public
    */
   expiresAt?: Date | undefined;
@@ -1717,25 +2007,29 @@ export interface CreateInvitationOutput {
  */
 export interface CreatePermissionSetInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the permission set.</p>
+   * The name of the permission set.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>A description of the permission set.</p>
+   * A description of the permission set.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The permissions granted by the permission set.</p>
+   * The permissions granted by the permission set.
+   *
    * @public
    */
   permissions: string[] | undefined;
@@ -1746,7 +2040,8 @@ export interface CreatePermissionSetInput {
  */
 export interface CreatePermissionSetOutput {
   /**
-   * <p>The identifier of the newly created permission set.</p>
+   * The identifier of the newly created permission set.
+   *
    * @public
    */
   permissionSetId: string | undefined;
@@ -1757,19 +2052,22 @@ export interface CreatePermissionSetOutput {
  */
 export interface CreateProjectInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The filters that determine which resources are in scope.</p>
+   * The filters that determine which resources are in scope.
+   *
    * @public
    */
   resourceFilters?: string[] | undefined;
@@ -1780,13 +2078,15 @@ export interface CreateProjectInput {
  */
 export interface CreateProjectOutput {
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project?: string | undefined;
 
   /**
-   * <p>The filters that determine which resources are in scope.</p>
+   * The filters that determine which resources are in scope.
+   *
    * @public
    */
   resourceFilters?: string[] | undefined;
@@ -1797,37 +2097,43 @@ export interface CreateProjectOutput {
  */
 export interface DeleteCommentInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The unique identifier of the comment.</p>
+   * The unique identifier of the comment.
+   *
    * @public
    */
   commentId: string | undefined;
@@ -1843,25 +2149,29 @@ export interface DeleteCommentOutput {}
  */
 export interface DeleteControlInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
@@ -1877,25 +2187,29 @@ export interface DeleteControlOutput {}
  */
 export interface DeleteControlGroupInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
@@ -1911,7 +2225,8 @@ export interface DeleteControlGroupOutput {}
  */
 export interface DeleteEnvironmentInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
@@ -1923,43 +2238,50 @@ export interface DeleteEnvironmentInput {
 export interface DeleteEnvironmentOutput {}
 
 /**
- * <p>Identifies a GitHub connection by the account that it reads.</p>
+ * Identifies a GitHub connection by the account that it reads.
+ *
  * @public
  */
 export interface GitHubConnectionKey {
   /**
-   * <p>The name of the GitHub organization or user account. This is the <code>github.account</code> value in <code>ListEnvironmentConnections</code>.</p>
+   * The name of the GitHub organization or user account. This is the `github.account` value in `ListEnvironmentConnections`.
+   *
    * @public
    */
   account: string | undefined;
 }
 
 /**
- * <p>Identifies an Amazon S3 connection.</p>
+ * Identifies an Amazon S3 connection.
+ *
  * @public
  */
 export interface S3ConnectionKey {
   /**
-   * <p>The Amazon S3 URI of the connection. To find it, call <code>ListEnvironmentConnections</code> and read <code>s3.sourceUri</code>.</p>
+   * The Amazon S3 URI of the connection. To find it, call `ListEnvironmentConnections` and read `s3.sourceUri`.
+   *
    * @public
    */
   sourceUri: string | undefined;
 }
 
 /**
- * <p>Identifies a SharePoint connection by its Microsoft Entra tenant.</p>
+ * Identifies a SharePoint connection by its Microsoft Entra tenant.
+ *
  * @public
  */
 export interface SharePointConnectionKey {
   /**
-   * <p>The ID of the Microsoft Entra tenant. This is the <code>sharepoint.tenantId</code> value in <code>ListEnvironmentConnections</code>.</p>
+   * The ID of the Microsoft Entra tenant. This is the `sharepoint.tenantId` value in `ListEnvironmentConnections`.
+   *
    * @public
    */
   tenantId: string | undefined;
 }
 
 /**
- * <p>Identifies a connection by the source that it connects to. Exactly one member is set.</p>
+ * Identifies a connection by the source that it connects to. Exactly one member is set.
+ *
  * @public
  */
 export type ConnectionProviderKey =
@@ -1973,7 +2295,8 @@ export type ConnectionProviderKey =
  */
 export namespace ConnectionProviderKey {
   /**
-   * <p>An Amazon S3 connection, identified by its source URI.</p>
+   * An Amazon S3 connection, identified by its source URI.
+   *
    * @public
    */
   export interface S3Member {
@@ -1984,7 +2307,8 @@ export namespace ConnectionProviderKey {
   }
 
   /**
-   * <p>The account of a GitHub connection.</p>
+   * The account of a GitHub connection.
+   *
    * @public
    */
   export interface GithubMember {
@@ -1995,7 +2319,8 @@ export namespace ConnectionProviderKey {
   }
 
   /**
-   * <p>The tenant of a SharePoint connection.</p>
+   * The tenant of a SharePoint connection.
+   *
    * @public
    */
   export interface SharepointMember {
@@ -2032,19 +2357,25 @@ export namespace ConnectionProviderKey {
  */
 export interface DeleteEnvironmentConnectionInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The ID of the GitHub or SharePoint connection to delete, as returned by <code>ListEnvironmentConnections</code>. An Amazon S3 connection has no ID. To delete one, use <code>providerConfig</code>.</p> <p>Specify either <code>connectionId</code> or <code>providerConfig</code>, but not both.</p>
+   * The ID of the GitHub or SharePoint connection to delete, as returned by `ListEnvironmentConnections`. An Amazon S3 connection has no
+   * ID. To delete one, use `providerConfig`.
+   *
+   * Specify either `connectionId` or `providerConfig`, but not both.
+   *
    * @public
    */
   connectionId?: string | undefined;
 
   /**
-   * <p>The connection to delete, identified by the source that it connects to.</p>
+   * The connection to delete, identified by the source that it connects to.
+   *
    * @public
    */
   providerConfig?: ConnectionProviderKey | undefined;
@@ -2060,19 +2391,22 @@ export interface DeleteEnvironmentConnectionOutput {}
  */
 export interface DeleteEvidenceInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The unique identifier of the evidence item.</p>
+   * The unique identifier of the evidence item.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
@@ -2088,19 +2422,22 @@ export interface DeleteEvidenceOutput {}
  */
 export interface DeleteFrameworkInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
@@ -2116,13 +2453,15 @@ export interface DeleteFrameworkOutput {}
  */
 export interface DeleteInvitationInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The invited or connected account whose invitation or connection to delete.</p>
+   * The invited or connected account whose invitation or connection to delete.
+   *
    * @public
    */
   inviteeAccountId: string | undefined;
@@ -2138,13 +2477,15 @@ export interface DeleteInvitationOutput {}
  */
 export interface DeletePermissionSetInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The identifier of the permission set.</p>
+   * The identifier of the permission set.
+   *
    * @public
    */
   permissionSetId: string | undefined;
@@ -2160,13 +2501,15 @@ export interface DeletePermissionSetOutput {}
  */
 export interface DeleteProjectInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
@@ -2177,7 +2520,8 @@ export interface DeleteProjectInput {
  */
 export interface DeleteProjectOutput {
   /**
-   * <p>A human-readable confirmation message describing the deletion result.</p>
+   * A human-readable confirmation message describing the deletion result.
+   *
    * @public
    */
   message?: string | undefined;
@@ -2188,7 +2532,9 @@ export interface DeleteProjectOutput {
  */
 export interface DeregisterOrganizationDelegatedAdminInput {
   /**
-   * <p>The 12-digit AWS account ID of the delegated administrator to deregister. Must currently be registered as a delegated administrator for AWS Assurance in the caller's organization.</p>
+   * The 12-digit AWS account ID of the delegated administrator to deregister. Must currently be registered as a delegated administrator for
+   * AWS Assurance in the caller's organization.
+   *
    * @public
    */
   accountId: string | undefined;
@@ -2199,13 +2545,15 @@ export interface DeregisterOrganizationDelegatedAdminInput {
  */
 export interface DeregisterOrganizationDelegatedAdminOutput {
   /**
-   * <p>The account ID that was deregistered.</p>
+   * The account ID that was deregistered.
+   *
    * @public
    */
   accountId: string | undefined;
 
   /**
-   * <p>The ID of the organization that AWS Assurance removed the delegated administrator from.</p>
+   * The ID of the organization that AWS Assurance removed the delegated administrator from.
+   *
    * @public
    */
   organizationId: string | undefined;
@@ -2216,25 +2564,29 @@ export interface DeregisterOrganizationDelegatedAdminOutput {
  */
 export interface DisableFrameworkInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
@@ -2245,19 +2597,22 @@ export interface DisableFrameworkInput {
  */
 export interface DisableFrameworkOutput {
   /**
-   * <p>The name of the governance environment the framework belongs to.</p>
+   * The name of the governance environment the framework belongs to.
+   *
    * @public
    */
   environment: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The name of the project that the framework was disabled for.</p>
+   * The name of the project that the framework was disabled for.
+   *
    * @public
    */
   project: string | undefined;
@@ -2268,31 +2623,39 @@ export interface DisableFrameworkOutput {
  */
 export interface EnableFrameworkInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion?: string | undefined;
 
   /**
-   * <p>The way that assessments run for the framework. The default is <code>SCHEDULED</code>.</p> <ul> <li> <p> <code>CONTINUOUS</code> – Runs assessments when a relevant change occurs.</p> </li> <li> <p> <code>SCHEDULED</code> – Runs assessments on a recurring schedule.</p> </li> </ul>
+   * The way that assessments run for the framework. The default is `SCHEDULED`.
+   *
+   * - `CONTINUOUS` – Runs assessments when a relevant change occurs.
+   * - `SCHEDULED` – Runs assessments on a recurring schedule.
+   *
    * @public
    */
   assessmentMode?: AssessmentMode | undefined;
@@ -2303,37 +2666,43 @@ export interface EnableFrameworkInput {
  */
 export interface EnableFrameworkOutput {
   /**
-   * <p>The name of the governance environment the framework belongs to.</p>
+   * The name of the governance environment the framework belongs to.
+   *
    * @public
    */
   environment: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion?: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The type of the compliance framework.</p>
+   * The type of the compliance framework.
+   *
    * @public
    */
   type: FrameworkType | undefined;
 
   /**
-   * <p>The way that assessments run for the framework. This field is empty if assessment modes aren't available for your account.</p>
+   * The way that assessments run for the framework. This field is empty if assessment modes aren't available for your account.
+   *
    * @public
    */
   assessmentMode?: AssessmentMode | undefined;
@@ -2344,49 +2713,57 @@ export interface EnableFrameworkOutput {
  */
 export interface GetAnnotationInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the assessment.</p>
+   * The identifier of the assessment.
+   *
    * @public
    */
   assessmentId: string | undefined;
 
   /**
-   * <p>The identifier of the evidence the annotation applies to.</p>
+   * The identifier of the evidence the annotation applies to.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>The version number of the evidence the annotation applies to.</p>
+   * The version number of the evidence the annotation applies to.
+   *
    * @public
    */
   evidenceVersion: number | undefined;
@@ -2397,61 +2774,71 @@ export interface GetAnnotationInput {
  */
 export interface GetAnnotationOutput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the assessment.</p>
+   * The identifier of the assessment.
+   *
    * @public
    */
   assessmentId: string | undefined;
 
   /**
-   * <p>The identifier of the evidence the annotation applies to.</p>
+   * The identifier of the evidence the annotation applies to.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>The version number of the evidence the annotation applies to.</p>
+   * The version number of the evidence the annotation applies to.
+   *
    * @public
    */
   evidenceVersion: number | undefined;
 
   /**
-   * <p>The free-text reviewer note attached to the evidence.</p>
+   * The free-text reviewer note attached to the evidence.
+   *
    * @public
    */
   notes?: string | undefined;
 
   /**
-   * <p>The timestamp when the annotation was created.</p>
+   * The timestamp when the annotation was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
@@ -2462,91 +2849,112 @@ export interface GetAnnotationOutput {
  */
 export interface GetAssessmentInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The identifier of the assessment.</p>
+   * The identifier of the assessment.
+   *
    * @public
    */
   assessmentId: string | undefined;
 }
 
 /**
- * <p>A summary of a multi-account assessment across an organization.</p> <p>While the assessment is in progress, only <code>totalAccounts</code> and <code>evaluatedAccounts</code> are populated. When the assessment finishes, the remaining members are populated and <code>evaluatedAccounts</code> equals <code>totalAccounts</code>.</p> <p>Not present for single-account assessments.</p>
+ * A summary of a multi-account assessment across an organization.
+ *
+ * While the assessment is in progress, only `totalAccounts` and `evaluatedAccounts` are populated. When the assessment finishes, the
+ * remaining members are populated and `evaluatedAccounts` equals `totalAccounts`.
+ *
+ * Not present for single-account assessments.
+ *
  * @public
  */
 export interface OrganizationSummary {
   /**
-   * <p>The total number of member accounts included in the assessment.</p>
+   * The total number of member accounts included in the assessment.
+   *
    * @public
    */
   totalAccounts?: number | undefined;
 
   /**
-   * <p>The number of evaluated member accounts, whether they completed or failed. Together with <code>totalAccounts</code>, this value shows assessment progress. Equals <code>totalAccounts</code> when the assessment finalizes.</p>
+   * The number of evaluated member accounts, whether they completed or failed. Together with `totalAccounts`, this value shows assessment
+   * progress. Equals `totalAccounts` when the assessment finalizes.
+   *
    * @public
    */
   evaluatedAccounts?: number | undefined;
 
   /**
-   * <p>The accounts whose score was exactly 100.</p>
+   * The accounts whose score was exactly 100.
+   *
    * @public
    */
   passedCount?: number | undefined;
 
   /**
-   * <p>The accounts whose score was exactly 0.</p>
+   * The accounts whose score was exactly 0.
+   *
    * @public
    */
   failedCount?: number | undefined;
 
   /**
-   * <p>The accounts scoring strictly between 0 and 100.</p>
+   * The accounts scoring strictly between 0 and 100.
+   *
    * @public
    */
   partiallyPassedCount?: number | undefined;
 
   /**
-   * <p>The accounts excluded from the score because the control did not apply (no in-scope resources).</p>
+   * The accounts excluded from the score because the control did not apply (no in-scope resources).
+   *
    * @public
    */
   notApplicableCount?: number | undefined;
 
   /**
-   * <p>The accounts for which the assessment run failed before producing an outcome. These accounts are excluded from the score.</p>
+   * The accounts for which the assessment run failed before producing an outcome. These accounts are excluded from the score.
+   *
    * @public
    */
   failedRunCount?: number | undefined;
 
   /**
-   * <p>The lowest-scoring accounts, ascending by score, at most 5.</p>
+   * The lowest-scoring accounts, ascending by score, at most 5.
+   *
    * @public
    */
   lowestScoringAccounts?: AccountOutcome[] | undefined;
@@ -2557,211 +2965,263 @@ export interface OrganizationSummary {
  */
 export interface GetAssessmentOutput {
   /**
-   * <p>The identifier of the assessment.</p>
+   * The identifier of the assessment.
+   *
    * @public
    */
   assessmentId: string | undefined;
 
   /**
-   * <p>The name of the governance environment the assessment belongs to.</p>
+   * The name of the governance environment the assessment belongs to.
+   *
    * @public
    */
   environment: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The canonical state of the assessment.</p>
+   * The canonical state of the assessment.
+   *
    * @public
    */
   status: AssessmentStatus | undefined;
 
   /**
-   * <p>The detailed result of the assessment.</p>
+   * The detailed result of the assessment.
+   *
    * @public
    */
   result?: string | undefined;
 
   /**
-   * <p>The numeric percentage score of the assessment outcome.</p>
+   * The numeric percentage score of the assessment outcome.
+   *
    * @public
    */
   outcomePercentage?: number | undefined;
 
   /**
-   * <p>The optional user-provided context or guidance for the assessment evaluation.</p>
+   * The optional user-provided context or guidance for the assessment evaluation.
+   *
    * @public
    */
   context?: string | undefined;
 
   /**
-   * <p>The timestamp when the assessment was created.</p>
+   * The timestamp when the assessment was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the assessment was last updated.</p>
+   * The timestamp when the assessment was last updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>A summary of the assessment across an organization. While the assessment is IN_PROGRESS, <code>totalAccounts</code> and <code>evaluatedAccounts</code> report progress; the full summary is available once the assessment finalizes. Omitted for single-account assessments.</p>
+   * A summary of the assessment across an organization. While the assessment is IN_PROGRESS, `totalAccounts` and `evaluatedAccounts` report
+   * progress; the full summary is available once the assessment finalizes. Omitted for single-account assessments.
+   *
    * @public
    */
   organizationSummary?: OrganizationSummary | undefined;
 
   /**
-   * <p>The event that started the assessment. The <code>trigger</code> field of the <code>StartAssessment</code> event in your AWS CloudTrail logs has the same value.</p> <ul> <li> <p> <code>SCHEDULE</code> – The framework's assessment schedule.</p> </li> <li> <p> <code>DETECTED_CHANGE</code> – A relevant change to your resources.</p> </li> <li> <p> <code>USER_ACTION</code> – A <code>StartAssessment</code> call.</p> </li> </ul> <p>This field is empty for assessments that ran before this value was available, or if the value isn't available for your account.</p>
+   * The event that started the assessment. The `trigger` field of the `StartAssessment` event in your AWS CloudTrail logs has the same
+   * value.
+   *
+   * - `SCHEDULE` – The framework's assessment schedule.
+   * - `DETECTED_CHANGE` – A relevant change to your resources.
+   * - `USER_ACTION` – A `StartAssessment` call.
+   *
+   * This field is empty for assessments that ran before this value was available, or if the value isn't available for your account.
+   *
    * @public
    */
   trigger?: AssessmentTrigger | undefined;
 }
 
 /**
- * <p>Input for <code>GetAssessmentReportContent</code>.</p>
+ * Input for `GetAssessmentReportContent`.
+ *
  * @public
  */
 export interface GetAssessmentReportContentInput {
   /**
-   * <p>The ARN of the environment.</p>
+   * The ARN of the environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project the export belongs to.</p>
+   * The project the export belongs to.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The identifier of an export that has the status <code>COMPLETED</code>.</p>
+   * The identifier of an export that has the status `COMPLETED`.
+   *
    * @public
    */
   exportId: string | undefined;
 }
 
 /**
- * <p>Output of <code>GetAssessmentReportContent</code>: the prepared report.</p>
+ * Output of `GetAssessmentReportContent`: the prepared report.
+ *
  * @public
  */
 export interface GetAssessmentReportContentOutput {
   /**
-   * <p>The report file.</p>
+   * The report file.
+   *
    * @public
    */
   content: Uint8Array | undefined;
 
   /**
-   * <p>The media type of the report. The only value is <code>PDF</code>.</p>
+   * The media type of the report. The only value is `PDF`.
+   *
    * @public
    */
   contentType: AssessmentReportContentType | undefined;
 }
 
 /**
- * <p>Input for <code>GetAssessmentReportExport</code>.</p>
+ * Input for `GetAssessmentReportExport`.
+ *
  * @public
  */
 export interface GetAssessmentReportExportInput {
   /**
-   * <p>The ARN of the environment.</p>
+   * The ARN of the environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project the export belongs to.</p>
+   * The project the export belongs to.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The identifier of the export.</p>
+   * The identifier of the export.
+   *
    * @public
    */
   exportId: string | undefined;
 }
 
 /**
- * <p>Output of <code>GetAssessmentReportExport</code>: the state of one export.</p>
+ * Output of `GetAssessmentReportExport`: the state of one export.
+ *
  * @public
  */
 export interface GetAssessmentReportExportOutput {
   /**
-   * <p>The identifier of the export.</p>
+   * The identifier of the export.
+   *
    * @public
    */
   exportId: string | undefined;
 
   /**
-   * <p>The status of the export. The status is one of the following values:</p> <ul> <li> <p> <code>QUEUED</code> – The export is waiting to start.</p> </li> <li> <p> <code>IN_PROGRESS</code> – AWS Assurance is preparing the report.</p> </li> <li> <p> <code>COMPLETED</code> – The report is ready. Call <code>GetAssessmentReportContent</code> to get it.</p> </li> <li> <p> <code>FAILED</code> – AWS Assurance couldn't prepare the report. <code>failureReason</code> and <code>failureMessage</code> describe the failure.</p> </li> </ul>
+   * The status of the export. The status is one of the following values:
+   *
+   * - `QUEUED` – The export is waiting to start.
+   * - `IN_PROGRESS` – AWS Assurance is preparing the report.
+   * - `COMPLETED` – The report is ready. Call `GetAssessmentReportContent` to get it.
+   * - `FAILED` – AWS Assurance couldn't prepare the report. `failureReason` and `failureMessage` describe the failure.
+   *
    * @public
    */
   status: ExportStatus | undefined;
 
   /**
-   * <p>The name of the framework the report covers.</p>
+   * The name of the framework the report covers.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the framework.</p>
+   * The version of the framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The time when the export started.</p>
+   * The time when the export started.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time when the export status last changed.</p>
+   * The time when the export status last changed.
+   *
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * <p>The control that the report covers. This field is absent when the report covers the whole framework.</p>
+   * The control that the report covers. This field is absent when the report covers the whole framework.
+   *
    * @public
    */
   controlIds?: string[] | undefined;
 
   /**
-   * <p>The reason that the export failed. This field is present only when <code>status</code> is <code>FAILED</code>. The reason is one of the following values:</p> <ul> <li> <p> <code>ENCRYPTED_CONTENT_UNREADABLE</code> – AWS Assurance couldn't decrypt content that the report needs. Restore access to the environment's AWS KMS key, and then start a new export.</p> </li> <li> <p> <code>SYSTEM_ERROR</code> – AWS Assurance couldn't prepare the report. Start a new export to try again.</p> </li> </ul>
+   * The reason that the export failed. This field is present only when `status` is `FAILED`. The reason is one of the following values:
+   *
+   * - `ENCRYPTED_CONTENT_UNREADABLE` – AWS Assurance couldn't decrypt content that the report needs. Restore access to the environment's
+   *   AWS KMS key, and then start a new export.
+   * - `SYSTEM_ERROR` – AWS Assurance couldn't prepare the report. Start a new export to try again.
+   *
    * @public
    */
   failureReason?: ExportFailureReason | undefined;
 
   /**
-   * <p>A description of the failure. This field is present only when <code>status</code> is <code>FAILED</code>.</p>
+   * A description of the failure. This field is present only when `status` is `FAILED`.
+   *
    * @public
    */
   failureMessage?: string | undefined;
@@ -2772,55 +3232,66 @@ export interface GetAssessmentReportExportOutput {
  */
 export interface GetChatMessagesInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The identifier of the chat session.</p>
+   * The identifier of the chat session.
+   *
    * @public
    */
   sessionId: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A single message in a chat session.</p>
+ * A single message in a chat session.
+ *
  * @public
  */
 export interface ChatMessage {
   /**
-   * <p>The principal that authored the message.</p>
+   * The principal that authored the message.
+   *
    * @public
    */
   author: ChatAuthor | undefined;
 
   /**
-   * <p>The message text content.</p>
+   * The message text content.
+   *
    * @public
    */
   content: string | undefined;
 
   /**
-   * <p>The timestamp when the message was created.</p>
+   * The timestamp when the message was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The position of this message in the session's sequence.</p>
+   * The position of this message in the session's sequence.
+   *
    * @public
    */
   sequenceNumber: number | undefined;
@@ -2831,13 +3302,16 @@ export interface ChatMessage {
  */
 export interface GetChatMessagesOutput {
   /**
-   * <p>The list of chat messages in chronological order.</p>
+   * The list of chat messages in chronological order.
+   *
    * @public
    */
   messages: ChatMessage[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -2848,37 +3322,43 @@ export interface GetChatMessagesOutput {
  */
 export interface GetCommentInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The unique identifier of the comment.</p>
+   * The unique identifier of the comment.
+   *
    * @public
    */
   commentId: string | undefined;
@@ -2889,7 +3369,8 @@ export interface GetCommentInput {
  */
 export interface GetCommentOutput {
   /**
-   * <p>The comment.</p>
+   * The comment.
+   *
    * @public
    */
   comment: Comment | undefined;
@@ -2900,25 +3381,29 @@ export interface GetCommentOutput {
  */
 export interface GetControlInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
@@ -2929,7 +3414,8 @@ export interface GetControlInput {
  */
 export interface GetControlOutput {
   /**
-   * <p>The control.</p>
+   * The control.
+   *
    * @public
    */
   control: Control | undefined;
@@ -2940,73 +3426,86 @@ export interface GetControlOutput {
  */
 export interface GetControlGroupInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 }
 
 /**
- * <p>A control group's own attributes, without its child leaf controls. To retrieve the leaf controls within a group, use <code>ListControls</code> with the group's <code>controlId</code>.</p>
+ * A control group's own attributes, without its child leaf controls. To retrieve the leaf controls within a group, use `ListControls`
+ * with the group's `controlId`.
+ *
  * @public
  */
 export interface ControlGroup {
   /**
-   * <p>The type of the control group.</p>
+   * The type of the control group.
+   *
    * @public
    */
   type: ControlType | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework?: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId?: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion?: string | undefined;
 
   /**
-   * <p>The human-readable title of the control group.</p>
+   * The human-readable title of the control group.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>A description of the control group.</p>
+   * A description of the control group.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The lifecycle status of the control group.</p>
+   * The lifecycle status of the control group.
+   *
    * @public
    */
   status?: ReleaseStatus | undefined;
@@ -3017,194 +3516,238 @@ export interface ControlGroup {
  */
 export interface GetControlGroupOutput {
   /**
-   * <p>The control group.</p>
+   * The control group.
+   *
    * @public
    */
   controlGroup: ControlGroup | undefined;
 }
 
 /**
- * <p>Input for <code>GetControlStatus</code>.</p>
+ * Input for `GetControlStatus`.
+ *
  * @public
  */
 export interface GetControlStatusInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of this governance environment.</p>
+   * The Amazon Resource Name (ARN) of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The identifier of the control. The control must exist in the framework version.</p>
+   * The identifier of the control. The control must exist in the framework version.
+   *
    * @public
    */
   controlId: string | undefined;
 }
 
 /**
- * <p>A decision declared on a control or requirement in a project, with its justification and attribution.</p>
+ * A decision declared on a control or requirement in a project, with its justification and attribution.
+ *
  * @public
  */
 export interface StatusOverride {
   /**
-   * <p>The decision.</p>
+   * The decision.
+   *
    * @public
    */
   type: StatusOverrideType | undefined;
 
   /**
-   * <p>The justification supplied with the decision.</p>
+   * The justification supplied with the decision.
+   *
    * @public
    */
   justification: string | undefined;
 
   /**
-   * <p>The principal who declared the decision. If you sign in through AWS IAM Identity Center, this is your user identifier. Otherwise, it's the ARN of the AWS Identity and Access Management (IAM) principal that you used to make the request.</p>
+   * The principal who declared the decision. If you sign in through AWS IAM Identity Center, this is your user identifier. Otherwise, it's
+   * the ARN of the AWS Identity and Access Management (IAM) principal that you used to make the request.
+   *
    * @public
    */
   declaredBy: string | undefined;
 
   /**
-   * <p>The time when the decision was declared. AWS Assurance sets this value and updates it each time you declare the decision again.</p>
+   * The time when the decision was declared. AWS Assurance sets this value and updates it each time you declare the decision again.
+   *
    * @public
    */
   declaredAt: Date | undefined;
 }
 
 /**
- * <p>The effective status of a single requirement of a control in a project.</p>
+ * The effective status of a single requirement of a control in a project.
+ *
  * @public
  */
 export interface RequirementStatus {
   /**
-   * <p>The unique identifier of the requirement.</p>
+   * The unique identifier of the requirement.
+   *
    * @public
    */
   requirementId: string | undefined;
 
   /**
-   * <p>A description of the requirement.</p>
+   * A description of the requirement.
+   *
    * @public
    */
   description: string | undefined;
 
   /**
-   * <p>The effective outcome of the requirement. The outcome is <code>not_applicable</code> when the requirement or its control is declared not applicable, or when the most recent assessment determined that the requirement doesn't apply. It's <code>unable_to_assess</code> when no assessment produced an outcome for the requirement.</p>
+   * The effective outcome of the requirement. The outcome is `not_applicable` when the requirement or its control is declared not
+   * applicable, or when the most recent assessment determined that the requirement doesn't apply. It's `unable_to_assess` when no
+   * assessment produced an outcome for the requirement.
+   *
    * @public
    */
   status: RequirementComplianceStatus | undefined;
 
   /**
-   * <p>The decision declared directly on this requirement. Absent when no decision is declared on the requirement, including when the requirement is not applicable only because its control is declared not applicable.</p>
+   * The decision declared directly on this requirement. Absent when no decision is declared on the requirement, including when the
+   * requirement is not applicable only because its control is declared not applicable.
+   *
    * @public
    */
   statusOverride?: StatusOverride | undefined;
 
   /**
-   * <p>The evaluator's explanation of the outcome from the most recent assessment.</p>
+   * The evaluator's explanation of the outcome from the most recent assessment.
+   *
    * @public
    */
   rationale?: string | undefined;
 
   /**
-   * <p>The identifier of the remediation task for this requirement in the project, when one exists. The task can be in any state, including <code>CANCELLED</code>.</p>
+   * The identifier of the remediation task for this requirement in the project, when one exists. The task can be in any state, including
+   * `CANCELLED`.
+   *
    * @public
    */
   taskId?: string | undefined;
 }
 
 /**
- * <p>Output of <code>GetControlStatus</code>: the effective status of one control in a project.</p>
+ * Output of `GetControlStatus`: the effective status of one control in a project.
+ *
  * @public
  */
 export interface GetControlStatusOutput {
   /**
-   * <p>The identifier of the control.</p>
+   * The identifier of the control.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the control group that contains the control. Absent when the control isn't in a control group.</p>
+   * The identifier of the control group that contains the control. Absent when the control isn't in a control group.
+   *
    * @public
    */
   controlGroupId?: string | undefined;
 
   /**
-   * <p>The effective compliance status of the control. Valid values:</p> <ul> <li> <p> <code>COMPLIANT</code> or <code>NEEDS_ATTENTION</code> – Based on the compliance percentage that the most recent assessment calculated.</p> </li> <li> <p> <code>NOT_APPLICABLE</code> – The control, or every one of its requirements, is not applicable to the project.</p> </li> <li> <p> <code>NOT_ASSESSED</code> – The most recent assessment hasn't finished, ended in an error, or found no outcome for any applicable requirement.</p> </li> </ul>
+   * The effective compliance status of the control. Valid values:
+   *
+   * - `COMPLIANT` or `NEEDS_ATTENTION` – Based on the compliance percentage that the most recent assessment calculated.
+   * - `NOT_APPLICABLE` – The control, or every one of its requirements, is not applicable to the project.
+   * - `NOT_ASSESSED` – The most recent assessment hasn't finished, ended in an error, or found no outcome for any applicable requirement.
+   *
    * @public
    */
   status: ComplianceStatus | undefined;
 
   /**
-   * <p>The compliance percentage that the most recent assessment of the control calculated. A decision that you declare after that assessment doesn't change this value. The next assessment calculates a new percentage. Absent when <code>status</code> is <code>NOT_ASSESSED</code> or <code>NOT_APPLICABLE</code>.</p>
+   * The compliance percentage that the most recent assessment of the control calculated. A decision that you declare after that assessment
+   * doesn't change this value. The next assessment calculates a new percentage. Absent when `status` is `NOT_ASSESSED` or `NOT_APPLICABLE`.
+   *
    * @public
    */
   outcomePercentage?: number | undefined;
 
   /**
-   * <p>The number of the control's requirements that apply to the project.</p>
+   * The number of the control's requirements that apply to the project.
+   *
    * @public
    */
   applicableRequirementCount: number | undefined;
 
   /**
-   * <p>The number of the control's requirements whose status is <code>not_applicable</code>. The count includes requirements that you declare not applicable, directly or through the control. It also includes requirements that the assessment determines don't apply.</p>
+   * The number of the control's requirements whose status is `not_applicable`. The count includes requirements that you declare not
+   * applicable, directly or through the control. It also includes requirements that the assessment determines don't apply.
+   *
    * @public
    */
   excludedRequirementCount: number | undefined;
 
   /**
-   * <p>The decision declared on the control itself. Absent when no decision is declared on the control. Decisions on individual requirements are returned in <code>requirementStatuses</code>.</p>
+   * The decision declared on the control itself. Absent when no decision is declared on the control. Decisions on individual requirements
+   * are returned in `requirementStatuses`.
+   *
    * @public
    */
   statusOverride?: StatusOverride | undefined;
 
   /**
-   * <p>The identifier of the most recent assessment of the control in the project. Absent if no assessment has run for the control.</p>
+   * The identifier of the most recent assessment of the control in the project. Absent if no assessment has run for the control.
+   *
    * @public
    */
   lastAssessmentId?: string | undefined;
 
   /**
-   * <p>The time when the most recent assessment of the control was last updated.</p>
+   * The time when the most recent assessment of the control was last updated.
+   *
    * @public
    */
   lastAssessedAt?: Date | undefined;
 
   /**
-   * <p>The state of the most recent assessment of the control.</p>
+   * The state of the most recent assessment of the control.
+   *
    * @public
    */
   lastAssessmentStatus?: AssessmentStatus | undefined;
 
   /**
-   * <p>The effective status of each of the control's requirements, including requirements that are not applicable.</p>
+   * The effective status of each of the control's requirements, including requirements that are not applicable.
+   *
    * @public
    */
   requirementStatuses: RequirementStatus[] | undefined;
 }
 
 /**
- * <p>The criteria used to identify the environment. Provide exactly one of <code>environmentArn</code> or <code>domain</code>.</p>
+ * The criteria used to identify the environment. Provide exactly one of `environmentArn` or `domain`.
+ *
  * @public
  */
 export type EnvironmentLookup =
@@ -3217,7 +3760,8 @@ export type EnvironmentLookup =
  */
 export namespace EnvironmentLookup {
   /**
-   * <p>Specifies lookup by environment ARN.</p>
+   * Specifies lookup by environment ARN.
+   *
    * @public
    */
   export interface EnvironmentArnMember {
@@ -3227,7 +3771,8 @@ export namespace EnvironmentLookup {
   }
 
   /**
-   * <p>Specifies lookup by domain prefix or UUID.</p>
+   * Specifies lookup by domain prefix or UUID.
+   *
    * @public
    */
   export interface DomainMember {
@@ -3261,145 +3806,176 @@ export namespace EnvironmentLookup {
  */
 export interface GetEnvironmentInput {
   /**
-   * <p>The lookup criteria used to resolve the item.</p>
+   * The lookup criteria used to resolve the item.
+   *
    * @public
    */
   lookup: EnvironmentLookup | undefined;
 }
 
 /**
- * <p>Identity store information returned in responses, includes the service-created application ARN.</p>
+ * Identity store information returned in responses, includes the service-created application ARN.
+ *
  * @public
  */
 export interface IdentityStoreInfo {
   /**
-   * <p>The IAM Identity Center application ARN—created and managed by AWS Assurance.</p>
+   * The IAM Identity Center application ARN—created and managed by AWS Assurance.
+   *
    * @public
    */
   applicationArn?: string | undefined;
 
   /**
-   * <p>The ARN of your IAM Identity Center instance, as provided at create or update time.</p>
+   * The ARN of your IAM Identity Center instance, as provided at create or update time.
+   *
    * @public
    */
   instanceArn?: string | undefined;
 
   /**
-   * <p>The AWS Region of the IAM Identity Center instance.</p>
+   * The AWS Region of the IAM Identity Center instance.
+   *
    * @public
    */
   region?: string | undefined;
 
   /**
-   * <p>The IAM role assumed through Trusted Identity Propagation to issue temporary credentials for IAM Identity Center users.</p>
+   * The IAM role assumed through Trusted Identity Propagation to issue temporary credentials for IAM Identity Center users.
+   *
    * @public
    */
   identityCenterRole?: string | undefined;
 }
 
 /**
- * <p>Contains details about a governance environment, including its configuration, connected identity store, service role, evaluation scope, and lifecycle status.</p>
+ * Contains details about a governance environment, including its configuration, connected identity store, service role, evaluation scope,
+ * and lifecycle status.
+ *
  * @public
  */
 export interface Environment {
   /**
-   * <p>The unique identifier of the environment.</p>
+   * The unique identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   environmentName?: string | undefined;
 
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>A description of the environment.</p>
+   * A description of the environment.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The identity store configuration.</p>
+   * The identity store configuration.
+   *
    * @public
    */
   identityStore?: IdentityStoreInfo | undefined;
 
   /**
-   * <p>The optional custom domain prefix for the environment portal URL. The prefix must be unique within the AWS Region. If you don't specify a prefix, AWS Assurance uses the environment ID. You can't change the prefix after you create the environment.</p>
+   * The optional custom domain prefix for the environment portal URL. The prefix must be unique within the AWS Region. If you don't specify
+   * a prefix, AWS Assurance uses the environment ID. You can't change the prefix after you create the environment.
+   *
    * @public
    */
   domainPrefix?: string | undefined;
 
   /**
-   * <p>The IAM role AWS Assurance assumes to discover and evaluate the account's resources. Not set for ORGANIZATION environments, which always use the AWS Assurance service-linked role (AWSServiceRoleForAssurance) in each member account.</p>
+   * The IAM role AWS Assurance assumes to discover and evaluate the account's resources. Not set for ORGANIZATION environments, which
+   * always use the AWS Assurance service-linked role (AWSServiceRoleForAssurance) in each member account.
+   *
    * @public
    */
   serviceRole?: string | undefined;
 
   /**
-   * <p>The IAM role assumed to issue temporary credentials for operator application users (both IAM and IAM Identity Center flows). Trust policy must allow the AWS Assurance service principal to sts:AssumeRole.</p>
+   * The IAM role assumed to issue temporary credentials for operator application users (both IAM and IAM Identity Center flows). Trust
+   * policy must allow the AWS Assurance service principal to sts:AssumeRole.
+   *
    * @public
    */
   operatorRole?: string | undefined;
 
   /**
-   * <p>The ARN of a customer managed AWS KMS key used to encrypt evidence at rest. When set, the service encrypts new evidence uploads using this key.</p>
+   * The ARN of a customer managed AWS KMS key used to encrypt evidence at rest. When set, the service encrypts new evidence uploads using
+   * this key.
+   *
    * @public
    */
   kmsKeyArn?: string | undefined;
 
   /**
-   * <p>The current lifecycle state of the environment.</p>
+   * The current lifecycle state of the environment.
+   *
    * @public
    */
   status: EnvironmentStatus | undefined;
 
   /**
-   * <p>The AWS Regions in scope for evaluation. When empty or omitted, the environment evaluates all generally available Regions in the partition. Applies to all accounts.</p>
+   * The AWS Regions in scope for evaluation. When empty or omitted, the environment evaluates all generally available Regions in the
+   * partition. Applies to all accounts.
+   *
    * @public
    */
   regions?: string[] | undefined;
 
   /**
-   * <p>The set of AWS accounts this environment evaluates (read-only).</p>
+   * The set of AWS accounts this environment evaluates (read-only).
+   *
    * @public
    */
   environmentScope?: EnvironmentScope | undefined;
 
   /**
-   * <p>The organizational units this environment's evaluation is scoped to. Only present on organization environments. When absent, the entire organization is in scope. Accounts in nested OUs under a listed OU are included.</p>
+   * The organizational units this environment's evaluation is scoped to. Only present on organization environments. When absent, the entire
+   * organization is in scope. Accounts in nested OUs under a listed OU are included.
+   *
    * @public
    */
   organizationalUnitIds?: string[] | undefined;
 
   /**
-   * <p>The evidence bucket location. Read-only. To configure evidence sources, use <code>CreateEnvironmentConnection</code>.</p>
+   * The evidence bucket location. Read-only. To configure evidence sources, use `CreateEnvironmentConnection`.
+   *
    * @public
    */
   evidenceLocation?: string | undefined;
 
   /**
-   * <p>The tags attached to the resource, as key-value pairs.</p>
+   * The tags attached to the resource, as key-value pairs.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
 
   /**
-   * <p>The timestamp when the environment was created.</p>
+   * The timestamp when the environment was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the environment was last updated.</p>
+   * The timestamp when the environment was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
@@ -3410,7 +3986,8 @@ export interface Environment {
  */
 export interface GetEnvironmentOutput {
   /**
-   * <p>The governance environment that was retrieved.</p>
+   * The governance environment that was retrieved.
+   *
    * @public
    */
   environment: Environment | undefined;
@@ -3421,55 +3998,67 @@ export interface GetEnvironmentOutput {
  */
 export interface GetEvidenceInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The unique identifier of the evidence item.</p>
+   * The unique identifier of the evidence item.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>Specifies the version. Omit to get the latest version.</p>
+   * Specifies the version. Omit to get the latest version.
+   *
    * @public
    */
   evidenceVersion?: number | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 }
 
 /**
- * <p>A control that an evidence item is linked to, and how the link was created.</p>
+ * A control that an evidence item is linked to, and how the link was created.
+ *
  * @public
  */
 export interface ControlReferenceDetail {
   /**
-   * <p>The framework identifier.</p>
+   * The framework identifier.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The framework version.</p>
+   * The framework version.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier within the framework.</p>
+   * The control identifier within the framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The source of the link. The value is one of the following:</p> <ul> <li> <p> <code>AUTO</code> – AWS Assurance added the link based on the evidence content.</p> </li> <li> <p> <code>MANUAL</code> – You added the link.</p> </li> </ul>
+   * The source of the link. The value is one of the following:
+   *
+   * - `AUTO` – AWS Assurance added the link based on the evidence content.
+   * - `MANUAL` – You added the link.
+   *
    * @public
    */
   linkSource?: LinkSource | undefined;
@@ -3480,151 +4069,180 @@ export interface ControlReferenceDetail {
  */
 export interface GetEvidenceOutput {
   /**
-   * <p>The unique identifier of the evidence item.</p>
+   * The unique identifier of the evidence item.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>The version number of the evidence.</p>
+   * The version number of the evidence.
+   *
    * @public
    */
   version: number | undefined;
 
   /**
-   * <p>The human-readable title of the evidence.</p>
+   * The human-readable title of the evidence.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>The optional description of the evidence.</p>
+   * The optional description of the evidence.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The timestamp when the evidence was created.</p>
+   * The timestamp when the evidence was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the evidence was last updated.</p>
+   * The timestamp when the evidence was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>The lifecycle status of the evidence.</p>
+   * The lifecycle status of the evidence.
+   *
    * @public
    */
   status?: EvidenceStatus | undefined;
 
   /**
-   * <p>The checksum of the evidence content. Uploaded and Amazon S3 evidence use SHA-256. GitHub evidence uses SHA-1, because GitHub reports content hashes only in SHA-1.</p>
+   * The checksum of the evidence content. Uploaded and Amazon S3 evidence use SHA-256. GitHub evidence uses SHA-1, because GitHub reports
+   * content hashes only in SHA-1.
+   *
    * @public
    */
   checksum?: string | undefined;
 
   /**
-   * <p>The external reference URI if this is reference-based evidence.</p>
+   * The external reference URI if this is reference-based evidence.
+   *
    * @public
    */
   reference?: string | undefined;
 
   /**
-   * <p>The controls this evidence is linked to.</p>
+   * The controls this evidence is linked to.
+   *
    * @public
    */
   linkedControls?: ControlReferenceDetail[] | undefined;
 
   /**
-   * <p>The principal that supplied this evidence.</p>
+   * The principal that supplied this evidence.
+   *
    * @public
    */
   uploadedBy?: string | undefined;
 
   /**
-   * <p>The auto-linking mode in effect for the evidence. AWS Assurance sets it when you add the evidence, or sets it to <code>AUTO</code> when you start a new analysis with <code>UpdateEvidence</code>.</p>
+   * The auto-linking mode in effect for the evidence. AWS Assurance sets it when you add the evidence, or sets it to `AUTO` when you start
+   * a new analysis with `UpdateEvidence`.
+   *
    * @public
    */
   linkMode?: LinkMode | undefined;
 
   /**
-   * <p>What the evidence is for. AWS Assurance sets the purpose when you add the evidence.</p>
+   * What the evidence is for. AWS Assurance sets the purpose when you add the evidence.
+   *
    * @public
    */
   purpose?: EvidencePurpose | undefined;
 
   /**
-   * <p>The time when the most recent automatic linking analysis of this evidence version started. For the result, see <code>status</code>. This field is absent if no analysis of this version has started.</p>
+   * The time when the most recent automatic linking analysis of this evidence version started. For the result, see `status`. This field is
+   * absent if no analysis of this version has started.
+   *
    * @public
    */
   lastAutoAnalysisStartedAt?: Date | undefined;
 }
 
 /**
- * <p>Input for <code>GetEvidenceContent</code>.</p>
+ * Input for `GetEvidenceContent`.
+ *
  * @public
  */
 export interface GetEvidenceContentInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of this governance environment.</p>
+   * The Amazon Resource Name (ARN) of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The unique identifier of the evidence item.</p>
+   * The unique identifier of the evidence item.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>The version of the evidence to get. To get the latest version, omit this parameter.</p>
+   * The version of the evidence to get. To get the latest version, omit this parameter.
+   *
    * @public
    */
   evidenceVersion?: number | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 }
 
 /**
- * <p>Output of <code>GetEvidenceContent</code>: the content of one evidence version.</p>
+ * Output of `GetEvidenceContent`: the content of one evidence version.
+ *
  * @public
  */
 export interface GetEvidenceContentOutput {
   /**
-   * <p>The evidence file content.</p>
+   * The evidence file content.
+   *
    * @public
    */
   content: Uint8Array | undefined;
 
   /**
-   * <p>The MIME type of the content.</p>
+   * The MIME type of the content.
+   *
    * @public
    */
   contentType: string | undefined;
 
   /**
-   * <p>The title of the evidence.</p>
+   * The title of the evidence.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>The checksum of the evidence content. Uploaded and Amazon S3 evidence use SHA-256. GitHub evidence uses SHA-1, because GitHub reports content hashes only in SHA-1.</p>
+   * The checksum of the evidence content. Uploaded and Amazon S3 evidence use SHA-256. GitHub evidence uses SHA-1, because GitHub reports
+   * content hashes only in SHA-1.
+   *
    * @public
    */
   checksum?: string | undefined;
 
   /**
-   * <p>The version number of the evidence that the content belongs to.</p>
+   * The version number of the evidence that the content belongs to.
+   *
    * @public
    */
   version: number | undefined;
@@ -3635,19 +4253,22 @@ export interface GetEvidenceContentOutput {
  */
 export interface GetFrameworkInput {
   /**
-   * <p>The framework name.</p>
+   * The framework name.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The framework version.</p>
+   * The framework version.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
@@ -3658,7 +4279,8 @@ export interface GetFrameworkInput {
  */
 export interface GetFrameworkOutput {
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: Framework | undefined;
@@ -3669,13 +4291,16 @@ export interface GetFrameworkOutput {
  */
 export interface GetInvitationInput {
   /**
-   * <p>The ARN of the environment the invitation is for.</p>
+   * The ARN of the environment the invitation is for.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The AWS account ID of the invited account. Supply this value when you are the environment owner reading a specific invitee's invitation. Omit it when you are the invited account reading your own invitation for the environment.</p>
+   * The AWS account ID of the invited account. Supply this value when you are the environment owner reading a specific invitee's
+   * invitation. Omit it when you are the invited account reading your own invitation for the environment.
+   *
    * @public
    */
   inviteeAccountId?: string | undefined;
@@ -3686,43 +4311,52 @@ export interface GetInvitationInput {
  */
 export interface GetInvitationOutput {
   /**
-   * <p>The ARN of the environment that extended the invitation to you. Use this value to identify the environment or owner account inviting you.</p>
+   * The ARN of the environment that extended the invitation to you. Use this value to identify the environment or owner account inviting
+   * you.
+   *
    * @public
    */
   environmentArn?: string | undefined;
 
   /**
-   * <p>The ID of the invited AWS account.</p>
+   * The ID of the invited AWS account.
+   *
    * @public
    */
   inviteeAccountId: string | undefined;
 
   /**
-   * <p>The current lifecycle state of the invitation.</p>
+   * The current lifecycle state of the invitation.
+   *
    * @public
    */
   status: InvitationStatus | undefined;
 
   /**
-   * <p>The ARN of the role that AWS Assurance assumes in the invitee account. Present only when status is ACTIVE.</p>
+   * The ARN of the role that AWS Assurance assumes in the invitee account. Present only when status is ACTIVE.
+   *
    * @public
    */
   roleArn?: string | undefined;
 
   /**
-   * <p>The time when you created the invitation. If you called <code>CreateInvitation</code> again after the invitation was rejected, revoked, or expired, this is the time of your most recent call.</p>
+   * The time when you created the invitation. If you called `CreateInvitation` again after the invitation was rejected, revoked, or
+   * expired, this is the time of your most recent call.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The time when the invitation expires if not accepted.</p>
+   * The time when the invitation expires if not accepted.
+   *
    * @public
    */
   expiresAt?: Date | undefined;
 
   /**
-   * <p>The time when the invitation last changed state (accept, reject, or revoke).</p>
+   * The time when the invitation last changed state (accept, reject, or revoke).
+   *
    * @public
    */
   updatedAt?: Date | undefined;
@@ -3733,55 +4367,64 @@ export interface GetInvitationOutput {
  */
 export interface GetPermissionSetInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The identifier of the permission set.</p>
+   * The identifier of the permission set.
+   *
    * @public
    */
   permissionSetId: string | undefined;
 }
 
 /**
- * <p>Full detail of a permission set.</p>
+ * Full detail of a permission set.
+ *
  * @public
  */
 export interface PermissionSetDetail {
   /**
-   * <p>The identifier of the permission set.</p>
+   * The identifier of the permission set.
+   *
    * @public
    */
   permissionSetId: string | undefined;
 
   /**
-   * <p>The name of the permission set.</p>
+   * The name of the permission set.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>A description of the permission set.</p>
+   * A description of the permission set.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The permissions granted by the permission set.</p>
+   * The permissions granted by the permission set.
+   *
    * @public
    */
   permissions: string[] | undefined;
 
   /**
-   * <p>The timestamp when the permission set was created.</p>
+   * The timestamp when the permission set was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the permission set was last updated.</p>
+   * The timestamp when the permission set was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
@@ -3792,7 +4435,8 @@ export interface PermissionSetDetail {
  */
 export interface GetPermissionSetOutput {
   /**
-   * <p>The permission set.</p>
+   * The permission set.
+   *
    * @public
    */
   permissionSet: PermissionSetDetail | undefined;
@@ -3803,13 +4447,15 @@ export interface GetPermissionSetOutput {
  */
 export interface GetProjectInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
@@ -3820,13 +4466,15 @@ export interface GetProjectInput {
  */
 export interface GetProjectOutput {
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project?: string | undefined;
 
   /**
-   * <p>The filters that determine which resources are in scope.</p>
+   * The filters that determine which resources are in scope.
+   *
    * @public
    */
   resourceFilters?: string[] | undefined;
@@ -3837,86 +4485,105 @@ export interface GetProjectOutput {
  */
 export interface GetResourceActivitiesQueryResultsInput {
   /**
-   * <p>The ARN of the environment that the query ran in.</p>
+   * The ARN of the environment that the query ran in.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project that the query ran in.</p>
+   * The project that the query ran in.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The ID of the query, as returned by <code>StartResourceActivitiesQuery</code>.</p>
+   * The ID of the query, as returned by `StartResourceActivitiesQuery`.
+   *
    * @public
    */
   queryId: string | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request for the same <code>queryId</code>. Use it to retrieve the next page of results.</p>
+   * The pagination token returned by a previous request for the same `queryId`. Use it to retrieve the next page of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return on one page. The default is 50. If more results are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of results to return on one page. The default is 50. If more results are available, use the `nextToken` value from
+   * the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 }
 
 /**
- * <p>Shows how many calls the agent made to one AWS resource, the kind of access, and how many of those calls succeeded and failed.</p>
+ * Shows how many calls the agent made to one AWS resource, the kind of access, and how many of those calls succeeded and failed.
+ *
  * @public
  */
 export interface ResourceCallDetail {
   /**
-   * <p>The AWS CloudFormation resource type of the resource, such as <code>AWS::DynamoDB::Table</code>. The response omits this field when the type isn't known.</p>
+   * The AWS CloudFormation resource type of the resource, such as `AWS::DynamoDB::Table`. The response omits this field when the type isn't
+   * known.
+   *
    * @public
    */
   resourceType?: string | undefined;
 
   /**
-   * <p>The ARN of the resource.</p>
+   * The ARN of the resource.
+   *
    * @public
    */
   arn: string | undefined;
 
   /**
-   * <p>The kind of access that the agent had to the resource. Valid values:</p> <ul> <li> <p> <code>READ</code> – The agent only read the resource.</p> </li> <li> <p> <code>WRITE</code> – The agent made at least one call that changed the resource.</p> </li> </ul>
+   * The kind of access that the agent had to the resource. Valid values:
+   *
+   * - `READ` – The agent only read the resource.
+   * - `WRITE` – The agent made at least one call that changed the resource.
+   *
    * @public
    */
   accessType: ResourceAccessType | undefined;
 
   /**
-   * <p>The number of calls to the resource that succeeded.</p>
+   * The number of calls to the resource that succeeded.
+   *
    * @public
    */
   successCount: number | undefined;
 
   /**
-   * <p>The number of calls to the resource that failed.</p>
+   * The number of calls to the resource that failed.
+   *
    * @public
    */
   failureCount: number | undefined;
 }
 
 /**
- * <p>An agent session on Amazon Bedrock AgentCore Runtime.</p>
+ * An agent session on Amazon Bedrock AgentCore Runtime.
+ *
  * @public
  */
 export interface SessionDetail {
   /**
-   * <p>The ID of the session, as reported by Amazon Bedrock AgentCore Runtime.</p>
+   * The ID of the session, as reported by Amazon Bedrock AgentCore Runtime.
+   *
    * @public
    */
   sessionId: string | undefined;
 }
 
 /**
- * <p>One query result. The field that's set shows how the result is grouped.</p>
+ * One query result. The field that's set shows how the result is grouped.
+ *
  * @public
  */
 export type ResourceActivitiesEntry =
@@ -3930,7 +4597,8 @@ export type ResourceActivitiesEntry =
  */
 export namespace ResourceActivitiesEntry {
   /**
-   * <p>The calls that the agent made to one API action.</p>
+   * The calls that the agent made to one API action.
+   *
    * @public
    */
   export interface ActionDetailMember {
@@ -3941,7 +4609,8 @@ export namespace ResourceActivitiesEntry {
   }
 
   /**
-   * <p>The calls that the agent made to one resource.</p>
+   * The calls that the agent made to one resource.
+   *
    * @public
    */
   export interface ResourceDetailMember {
@@ -3952,7 +4621,8 @@ export namespace ResourceActivitiesEntry {
   }
 
   /**
-   * <p>An agent session in the time range of the query.</p>
+   * An agent session in the time range of the query.
+   *
    * @public
    */
   export interface SessionDetailMember {
@@ -3989,19 +4659,28 @@ export namespace ResourceActivitiesEntry {
  */
 export interface GetResourceActivitiesQueryResultsOutput {
   /**
-   * <p>The status of the query. Valid values:</p> <ul> <li> <p> <code>COMPLETE</code> – The query finished, and the results are available.</p> </li> <li> <p> <code>EXPIRED</code> – The query and its results are no longer available. Start a new query.</p> </li> <li> <p> <code>FAILED</code> – The query failed, and no results are available.</p> </li> <li> <p> <code>RUNNING</code> – The query is still running. Call the operation again later.</p> </li> </ul>
+   * The status of the query. Valid values:
+   *
+   * - `COMPLETE` – The query finished, and the results are available.
+   * - `EXPIRED` – The query and its results are no longer available. Start a new query.
+   * - `FAILED` – The query failed, and no results are available.
+   * - `RUNNING` – The query is still running. Call the operation again later.
+   *
    * @public
    */
   status: ResourceActivitiesQueryStatus | undefined;
 
   /**
-   * <p>A page of query results. The response includes this field only when <code>status</code> is <code>COMPLETE</code> and the query found activity.</p>
+   * A page of query results. The response includes this field only when `status` is `COMPLETE` and the query found activity.
+   *
    * @public
    */
   entries?: ResourceActivitiesEntry[] | undefined;
 
   /**
-   * <p>The pagination token for the next page of results. The response includes this field only when <code>status</code> is <code>COMPLETE</code> and more results are available.</p>
+   * The pagination token for the next page of results. The response includes this field only when `status` is `COMPLETE` and more results
+   * are available.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4012,37 +4691,43 @@ export interface GetResourceActivitiesQueryResultsOutput {
  */
 export interface GetTaskInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the task.</p>
+   * The identifier of the task.
+   *
    * @public
    */
   taskId: string | undefined;
@@ -4053,7 +4738,8 @@ export interface GetTaskInput {
  */
 export interface GetTaskOutput {
   /**
-   * <p>The task.</p>
+   * The task.
+   *
    * @public
    */
   task: Task | undefined;
@@ -4064,49 +4750,59 @@ export interface GetTaskOutput {
  */
 export interface ListAssessmentAnnotationsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project the assessment belongs to.</p>
+   * The project the assessment belongs to.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The assessment whose annotations are listed.</p>
+   * The assessment whose annotations are listed.
+   *
    * @public
    */
   assessmentId: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4117,13 +4813,16 @@ export interface ListAssessmentAnnotationsInput {
  */
 export interface ListAssessmentAnnotationsOutput {
   /**
-   * <p>The list of annotation summaries returned by the request.</p>
+   * The list of annotation summaries returned by the request.
+   *
    * @public
    */
   annotations: AnnotationSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4134,49 +4833,59 @@ export interface ListAssessmentAnnotationsOutput {
  */
 export interface ListAssessmentJournalRecordsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the assessment.</p>
+   * The identifier of the assessment.
+   *
    * @public
    */
   assessmentId: string | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
@@ -4187,115 +4896,154 @@ export interface ListAssessmentJournalRecordsInput {
  */
 export interface ListAssessmentJournalRecordsOutput {
   /**
-   * <p>The list of assessment journal records.</p>
+   * The list of assessment journal records.
+   *
    * @public
    */
   records: AssessmentJournalRecord[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Input for <code>ListAssessmentOutcomes</code>.</p>
+ * Input for `ListAssessmentOutcomes`.
+ *
  * @public
  */
 export interface ListAssessmentOutcomesInput {
   /**
-   * <p>The ARN of the environment.</p>
+   * The ARN of the environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project the request is scoped to.</p>
+   * The project the request is scoped to.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the framework.</p>
+   * The name of the framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the framework.</p>
+   * The version of the framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>Narrows the series to one control's score over time. Omit for the whole framework's score over time.</p>
+   * Narrows the series to one control's score over time. Omit for the whole framework's score over time.
+   *
    * @public
    */
   controlId?: string | undefined;
 
   /**
-   * <p>Use this parameter to narrow the series to one resource. Specify the resource identifier that <code>ListDiscoveredResources</code> returns, which is its ARN if one exists, or its AWS Config resource type and resource ID (separated by a slash) otherwise. If you omit this parameter, the series reports the score for the whole project.</p>
+   * Use this parameter to narrow the series to one resource. Specify the resource identifier that `ListDiscoveredResources` returns, which
+   * is its ARN if one exists, or its AWS Config resource type and resource ID (separated by a slash) otherwise. If you omit this parameter,
+   * the series reports the score for the whole project.
+   *
    * @public
    */
   resourceIdentifier?: string | undefined;
 
   /**
-   * <p>The level of the scores in each point. Specify one of the following values:</p> <ul> <li> <p> <code>FRAMEWORK</code> – One score for the framework. This is the default.</p> </li> <li> <p> <code>CONTROL</code> – One score for each control that has a score in the bucket. The controls can differ from one point to the next. Specify a window with <code>startTime</code> and <code>endTime</code>, or use the <code>MAX</code>, <code>MIN</code>, or <code>AVG</code> statistic.</p> </li> </ul> <p>You can specify this parameter only together with <code>resourceIdentifier</code>, and not together with <code>controlId</code>.</p>
+   * The level of the scores in each point. Specify one of the following values:
+   *
+   * - `FRAMEWORK` – One score for the framework. This is the default.
+   * - `CONTROL` – One score for each control that has a score in the bucket. The controls can differ from one point to the next. Specify a
+   *   window with `startTime` and `endTime`, or use the `MAX`, `MIN`, or `AVG` statistic.
+   *
+   * You can specify this parameter only together with `resourceIdentifier`, and not together with `controlId`.
+   *
    * @public
    */
   aggregationLevel?: AggregationLevel | undefined;
 
   /**
-   * <p>The start of the window, inclusive, in UTC. The default is 7 days before <code>endTime</code>. To get the most recent score instead of a series, omit both <code>startTime</code> and <code>endTime</code>.</p>
+   * The start of the window, inclusive, in UTC. The default is 7 days before `endTime`. To get the most recent score instead of a series,
+   * omit both `startTime` and `endTime`.
+   *
    * @public
    */
   startTime?: Date | undefined;
 
   /**
-   * <p>The end of the window, exclusive, in UTC. The default is the time of the request. <code>endTime</code> must be later than <code>startTime</code>. To get the most recent score instead of a series, omit both <code>startTime</code> and <code>endTime</code>.</p>
+   * The end of the window, exclusive, in UTC. The default is the time of the request. `endTime` must be later than `startTime`. To get the
+   * most recent score instead of a series, omit both `startTime` and `endTime`.
+   *
    * @public
    */
   endTime?: Date | undefined;
 
   /**
-   * <p>The width of each time bucket. Valid values are <code>ONE_HOUR</code> and <code>ONE_DAY</code>. The default is <code>ONE_DAY</code>. This parameter has no effect when the response is the most recent score.</p>
+   * The width of each time bucket. Valid values are `ONE_HOUR` and `ONE_DAY`. The default is `ONE_DAY`. This parameter has no effect when
+   * the response is the most recent score.
+   *
    * @public
    */
   period?: AssessmentOutcomePeriod | undefined;
 
   /**
-   * <p>How AWS Assurance combines the scores of the assessments in a bucket. Specify one of the following values:</p> <ul> <li> <p> <code>LAST</code> – The score of the most recent assessment in the bucket. If that assessment has no score, the bucket is left out. This is the default.</p> </li> <li> <p> <code>MAX</code> – The highest score in the bucket.</p> </li> <li> <p> <code>MIN</code> – The lowest score in the bucket.</p> </li> <li> <p> <code>AVG</code> – The average score in the bucket. Each assessment counts once, so assessments that run more often carry more weight.</p> </li> </ul> <p>At <code>CONTROL</code> aggregation, the statistic is applied to each control separately.</p>
+   * How AWS Assurance combines the scores of the assessments in a bucket. Specify one of the following values:
+   *
+   * - `LAST` – The score of the most recent assessment in the bucket. If that assessment has no score, the bucket is left out. This is the
+   *   default.
+   * - `MAX` – The highest score in the bucket.
+   * - `MIN` – The lowest score in the bucket.
+   * - `AVG` – The average score in the bucket. Each assessment counts once, so assessments that run more often carry more weight.
+   *
+   * At `CONTROL` aggregation, the statistic is applied to each control separately.
+   *
    * @public
    */
   statistic?: AssessmentOutcomeStat | undefined;
 
   /**
-   * <p>The maximum number of points to return on one page. If you omit it, the operation uses its default page size.</p>
+   * The maximum number of points to return on one page. If you omit it, the operation uses its default page size.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, from a previous response.</p>
+   * The token for the next page of results, from a previous response.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Output of <code>ListAssessmentOutcomes</code>.</p>
+ * Output of `ListAssessmentOutcomes`.
+ *
  * @public
  */
 export interface ListAssessmentOutcomesOutput {
   /**
-   * <p>The points in the window, newest first. Buckets that have no score aren't included.</p>
+   * The points in the window, newest first. Buckets that have no score aren't included.
+   *
    * @public
    */
   assessmentOutcomes: AssessmentOutcomeDataPoint[] | undefined;
 
   /**
-   * <p>The token to pass to get the next page of results. Absent on the last page.</p>
+   * The token to pass to get the next page of results. Absent on the last page.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4306,31 +5054,43 @@ export interface ListAssessmentOutcomesOutput {
  */
 export interface ListAssessmentsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project to list assessments for. Each request is scoped to one project.</p>
+   * The project to list assessments for. Each request is scoped to one project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The response filter criteria. Optional. See <code>AssessmentFilterName</code> for the filterable attributes. A result must match every attribute you name, and matches if it equals any of the values you give for that attribute. Omitting <code>filters</code> returns every assessment in the project.</p> <p>Each criterion is matched against response attributes for exact equality. Criteria are independent, so <code>control-id</code> is valid without <code>framework</code>.</p>
+   * The response filter criteria. Optional. See `AssessmentFilterName` for the filterable attributes. A result must match every attribute
+   * you name, and matches if it equals any of the values you give for that attribute. Omitting `filters` returns every assessment in the
+   * project.
+   *
+   * Each criterion is matched against response attributes for exact equality. Criteria are independent, so `control-id` is valid without
+   * `framework`.
+   *
    * @public
    */
   filters?: AssessmentFilter[] | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4341,13 +5101,16 @@ export interface ListAssessmentsInput {
  */
 export interface ListAssessmentsOutput {
   /**
-   * <p>The list of assessment summaries.</p>
+   * The list of assessment summaries.
+   *
    * @public
    */
   assessments: AssessmentSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4358,43 +5121,52 @@ export interface ListAssessmentsOutput {
  */
 export interface ListChatSessionsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Summary of a chat session in list results.</p>
+ * Summary of a chat session in list results.
+ *
  * @public
  */
 export interface ChatSessionSummary {
   /**
-   * <p>The identifier of the chat session.</p>
+   * The identifier of the chat session.
+   *
    * @public
    */
   sessionId: string | undefined;
 
   /**
-   * <p>The timestamp of the most recent message in the session.</p>
+   * The timestamp of the most recent message in the session.
+   *
    * @public
    */
   lastMessageAt: Date | undefined;
 
   /**
-   * <p>The current sequence number for the session.</p>
+   * The current sequence number for the session.
+   *
    * @public
    */
   sequenceNumber: number | undefined;
@@ -4405,31 +5177,40 @@ export interface ChatSessionSummary {
  */
 export interface ListChatSessionsOutput {
   /**
-   * <p>The list of chat session summaries.</p>
+   * The list of chat session summaries.
+   *
    * @public
    */
   sessions: ChatSessionSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>One <code>ListComments</code> filter criterion.</p> <p>A result matches if it equals any of the values you give for one attribute, and must match every attribute you name. Repeating an attribute name combines its value lists.</p>
+ * One `ListComments` filter criterion.
+ *
+ * A result matches if it equals any of the values you give for one attribute, and must match every attribute you name. Repeating an
+ * attribute name combines its value lists.
+ *
  * @public
  */
 export interface CommentFilter {
   /**
-   * <p>The comment attribute to match on.</p>
+   * The comment attribute to match on.
+   *
    * @public
    */
   name: CommentFilterName | undefined;
 
   /**
-   * <p>The values to match the attribute against, compared for exact equality.</p>
+   * The values to match the attribute against, compared for exact equality.
+   *
    * @public
    */
   values: string[] | undefined;
@@ -4440,97 +5221,116 @@ export interface CommentFilter {
  */
 export interface ListCommentsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The response filter criteria. Optional. See <code>CommentFilterName</code> for the filterable attributes. A result must match every attribute you name, and matches if it equals any of the values you give for that attribute. Omitting <code>filters</code> returns every comment in the control.</p>
+   * The response filter criteria. Optional. See `CommentFilterName` for the filterable attributes. A result must match every attribute you
+   * name, and matches if it equals any of the values you give for that attribute. Omitting `filters` returns every comment in the control.
+   *
    * @public
    */
   filters?: CommentFilter[] | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Contains a summary of a comment, without its content or author.</p>
+ * Contains a summary of a comment, without its content or author.
+ *
  * @public
  */
 export interface CommentSummary {
   /**
-   * <p>The name of the governance environment the comment belongs to.</p>
+   * The name of the governance environment the comment belongs to.
+   *
    * @public
    */
   environment: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the task.</p>
+   * The identifier of the task.
+   *
    * @public
    */
   taskId?: string | undefined;
 
   /**
-   * <p>The unique identifier of the comment.</p>
+   * The unique identifier of the comment.
+   *
    * @public
    */
   commentId: string | undefined;
@@ -4541,13 +5341,16 @@ export interface CommentSummary {
  */
 export interface ListCommentsOutput {
   /**
-   * <p>The list of comments.</p>
+   * The list of comments.
+   *
    * @public
    */
   comments: CommentSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4558,79 +5361,101 @@ export interface ListCommentsOutput {
  */
 export interface ListConnectionItemsInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of this governance environment.</p>
+   * The Amazon Resource Name (ARN) of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The ID of the GitHub or SharePoint connection to browse, as returned by <code>ListEnvironmentConnections</code>. An Amazon S3 connection has no ID. To browse one, use <code>providerConfig</code>.</p> <p>Specify either <code>connectionId</code> or <code>providerConfig</code>, but not both.</p>
+   * The ID of the GitHub or SharePoint connection to browse, as returned by `ListEnvironmentConnections`. An Amazon S3 connection has no
+   * ID. To browse one, use `providerConfig`.
+   *
+   * Specify either `connectionId` or `providerConfig`, but not both.
+   *
    * @public
    */
   connectionId?: string | undefined;
 
   /**
-   * <p>The connection to browse, identified by what it connects to.</p>
+   * The connection to browse, identified by what it connects to.
+   *
    * @public
    */
   providerConfig?: ConnectionProviderKey | undefined;
 
   /**
-   * <p>The ID of the item whose contents you want to list. To list the top level, omit this parameter.</p>
+   * The ID of the item whose contents you want to list. To list the top level, omit this parameter.
+   *
    * @public
    */
   parentId?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return on one page. If you omit it, the operation uses its default page size.</p>
+   * The maximum number of items to return on one page. If you omit it, the operation uses its default page size.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, from a previous response.</p>
+   * The token for the next page of results, from a previous response.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>An item that a connection can access, such as a folder or a file.</p>
+ * An item that a connection can access, such as a folder or a file.
+ *
  * @public
  */
 export interface ConnectionItem {
   /**
-   * <p>The identifier of the item. To list the contents of the item, pass this value as <code>parentId</code>. This doesn't apply to a <code>FILE</code>.</p>
+   * The identifier of the item. To list the contents of the item, pass this value as `parentId`. This doesn't apply to a `FILE`.
+   *
    * @public
    */
   id: string | undefined;
 
   /**
-   * <p>The type of item. Valid values:</p> <ul> <li> <p> <code>FILE</code> – A document that you can link as evidence.</p> </li> <li> <p> <code>FOLDER</code> – A folder that contains other items.</p> </li> <li> <p> <code>LIBRARY</code> – A SharePoint document library.</p> </li> <li> <p> <code>REPOSITORY</code> – A GitHub repository.</p> </li> <li> <p> <code>SITE</code> – A SharePoint site.</p> </li> </ul>
+   * The type of item. Valid values:
+   *
+   * - `FILE` – A document that you can link as evidence.
+   * - `FOLDER` – A folder that contains other items.
+   * - `LIBRARY` – A SharePoint document library.
+   * - `REPOSITORY` – A GitHub repository.
+   * - `SITE` – A SharePoint site.
+   *
    * @public
    */
   kind: ConnectionItemKind | undefined;
 
   /**
-   * <p>The display name of the item.</p>
+   * The display name of the item.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The URL of the item. This field is present for a <code>FILE</code>. To add the file as evidence, pass this value as <code>reference</code> to <code>PutEvidence</code>.</p>
+   * The URL of the item. This field is present for a `FILE`. To add the file as evidence, pass this value as `reference` to `PutEvidence`.
+   *
    * @public
    */
   url?: string | undefined;
 
   /**
-   * <p>The size of the item in bytes. This field is present for a <code>FILE</code>.</p>
+   * The size of the item in bytes. This field is present for a `FILE`.
+   *
    * @public
    */
   sizeBytes?: number | undefined;
 
   /**
-   * <p>The time when the provider last recorded a change to the item. This field is present for a <code>FILE</code>.</p>
+   * The time when the provider last recorded a change to the item. This field is present for a `FILE`.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
@@ -4641,13 +5466,15 @@ export interface ConnectionItem {
  */
 export interface ListConnectionItemsOutput {
   /**
-   * <p>The items at the requested level.</p>
+   * The items at the requested level.
+   *
    * @public
    */
   items: ConnectionItem[] | undefined;
 
   /**
-   * <p>The token to pass to get the next page of results. Absent on the last page.</p>
+   * The token to pass to get the next page of results. Absent on the last page.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4658,79 +5485,95 @@ export interface ListConnectionItemsOutput {
  */
 export interface ListControlGroupsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Summary view of a control group, without its child controls. Use ListControls with the group's controlId to retrieve the controls within a group.</p>
+ * Summary view of a control group, without its child controls. Use ListControls with the group's controlId to retrieve the controls
+ * within a group.
+ *
  * @public
  */
 export interface ControlGroupSummary {
   /**
-   * <p>The type of the control group.</p>
+   * The type of the control group.
+   *
    * @public
    */
   type: ControlType | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework?: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion?: string | undefined;
 
   /**
-   * <p>The human-readable title of the control group.</p>
+   * The human-readable title of the control group.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>A description of the control group.</p>
+   * A description of the control group.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The lifecycle status of the control group.</p>
+   * The lifecycle status of the control group.
+   *
    * @public
    */
   status?: ReleaseStatus | undefined;
@@ -4741,13 +5584,16 @@ export interface ControlGroupSummary {
  */
 export interface ListControlGroupsOutput {
   /**
-   * <p>The control groups in the framework version, for this page of results.</p>
+   * The control groups in the framework version, for this page of results.
+   *
    * @public
    */
   controlGroups: ControlGroupSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4758,73 +5604,88 @@ export interface ListControlGroupsOutput {
  */
 export interface ListControlResourcesInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of this governance environment.</p>
+   * The Amazon Resource Name (ARN) of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The identifier of the control.</p>
+   * The identifier of the control.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>Optional project scope. When provided, only resources that match the project's resource filters are considered. When omitted, all of the environment's resources are considered.</p>
+   * Optional project scope. When provided, only resources that match the project's resource filters are considered. When omitted, all of
+   * the environment's resources are considered.
+   *
    * @public
    */
   project?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return on one page. The default is 50. If more results are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of results to return on one page. The default is 50. If more results are available, use the `nextToken` value from
+   * the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A resource that is in scope for an environment, project, or control, as returned by <code>ListDiscoveredResources</code> and <code>ListControlResources</code>.</p>
+ * A resource that is in scope for an environment, project, or control, as returned by `ListDiscoveredResources` and
+ * `ListControlResources`.
+ *
  * @public
  */
 export interface DiscoveredResource {
   /**
-   * <p>The identifier (typically the ARN) of the resource.</p>
+   * The identifier (typically the ARN) of the resource.
+   *
    * @public
    */
   resourceIdentifier: string | undefined;
 
   /**
-   * <p>The resource type, in lowercase <code>service:type</code> form (for example, <code>s3:bucket</code>). This is the form that <code>resourcetype:</code> filters use.</p>
+   * The resource type, in lowercase `service:type` form (for example, `s3:bucket`). This is the form that `resourcetype:` filters use.
+   *
    * @public
    */
   resourceType: string | undefined;
 
   /**
-   * <p>The AWS account the resource belongs to.</p>
+   * The AWS account the resource belongs to.
+   *
    * @public
    */
   accountId?: string | undefined;
 
   /**
-   * <p>The AWS Region that the resource is in. The value is <code>global</code> for global resources such as IAM.</p>
+   * The AWS Region that the resource is in. The value is `global` for global resources such as IAM.
+   *
    * @public
    */
   region?: string | undefined;
@@ -4835,13 +5696,15 @@ export interface DiscoveredResource {
  */
 export interface ListControlResourcesOutput {
   /**
-   * <p>The discovered resources that are in scope for the control.</p>
+   * The discovered resources that are in scope for the control.
+   *
    * @public
    */
   resources: DiscoveredResource[] | undefined;
 
   /**
-   * <p>The pagination token for the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token for the next page of results. If the value is null, there are no more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4852,79 +5715,99 @@ export interface ListControlResourcesOutput {
  */
 export interface ListControlsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control group whose controls the operation returns.</p>
+   * The control group whose controls the operation returns.
+   *
    * @public
    */
   controlGroupId: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A summary of a leaf control returned by <code>ListControls</code>, including identity and display attributes. To retrieve requirements and control intents, use <code>GetControl</code> or <code>BatchGetControl</code>.</p>
+ * A summary of a leaf control returned by `ListControls`, including identity and display attributes. To retrieve requirements and control
+ * intents, use `GetControl` or `BatchGetControl`.
+ *
  * @public
  */
 export interface ControlSummary {
   /**
-   * <p>The type of the control.</p>
+   * The type of the control.
+   *
    * @public
    */
   type: ControlType | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId?: string | undefined;
 
   /**
-   * <p>The human-readable title of the control.</p>
+   * The human-readable title of the control.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>A description of the control.</p>
+   * A description of the control.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>How AWS Assurance evaluates the control. Applies only to leaf controls. Valid values:</p> <ul> <li> <p> <code>automated-scan</code> – Evaluates the configuration of your AWS resources.</p> </li> <li> <p> <code>document</code> – Evaluates the evidence documents that you provide.</p> </li> <li> <p> <code>hybrid</code> – Evaluates both resource configuration and evidence documents.</p> </li> </ul>
+   * How AWS Assurance evaluates the control. Applies only to leaf controls. Valid values:
+   *
+   * - `automated-scan` – Evaluates the configuration of your AWS resources.
+   * - `document` – Evaluates the evidence documents that you provide.
+   * - `hybrid` – Evaluates both resource configuration and evidence documents.
+   *
    * @public
    */
   workflowType?: WorkflowType | undefined;
 
   /**
-   * <p>The lifecycle status of the control.</p>
+   * The lifecycle status of the control.
+   *
    * @public
    */
   status?: ReleaseStatus | undefined;
@@ -4935,13 +5818,16 @@ export interface ControlSummary {
  */
 export interface ListControlsOutput {
   /**
-   * <p>The leaf controls in the requested control group, for this page of results.</p>
+   * The leaf controls in the requested control group, for this page of results.
+   *
    * @public
    */
   controls: ControlSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4952,31 +5838,38 @@ export interface ListControlsOutput {
  */
 export interface ListDiscoveredResourcesInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project?: string | undefined;
 
   /**
-   * <p>The AWS account whose resources the operation returns. When set, the operation returns only resources owned by this account.</p>
+   * The AWS account whose resources the operation returns. When set, the operation returns only resources owned by this account.
+   *
    * @public
    */
   accountId?: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -4987,37 +5880,52 @@ export interface ListDiscoveredResourcesInput {
  */
 export interface ListDiscoveredResourcesOutput {
   /**
-   * <p>The resources for this page of results.</p>
+   * The resources for this page of results.
+   *
    * @public
    */
   resourceIdentifiers: DiscoveredResource[] | undefined;
 
   /**
-   * <p>Specifies whether the environment's resource inventory has finished loading. When the value is absent, treat it as <code>COMPLETE</code>. Valid values:</p> <ul> <li> <p> <code>COMPLETE</code> – The inventory has finished loading.</p> </li> <li> <p> <code>PARTIAL</code> – The inventory is still loading after the environment was created, so the list can be missing resources that a later call returns.</p> </li> </ul>
+   * Specifies whether the environment's resource inventory has finished loading. When the value is absent, treat it as `COMPLETE`. Valid
+   * values:
+   *
+   * - `COMPLETE` – The inventory has finished loading.
+   * - `PARTIAL` – The inventory is still loading after the environment was created, so the list can be missing resources that a later call
+   *   returns.
+   *
    * @public
    */
   coverage?: CoverageStatus | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>One <code>ListEnabledFrameworks</code> filter criterion.</p> <p>A result matches if it equals any of the values you give for one attribute, and must match every attribute you name. Repeating an attribute name combines its value lists.</p>
+ * One `ListEnabledFrameworks` filter criterion.
+ *
+ * A result matches if it equals any of the values you give for one attribute, and must match every attribute you name. Repeating an
+ * attribute name combines its value lists.
+ *
  * @public
  */
 export interface EnabledFrameworkFilter {
   /**
-   * <p>The enabled-framework attribute to match on.</p>
+   * The enabled-framework attribute to match on.
+   *
    * @public
    */
   name: EnabledFrameworkFilterName | undefined;
 
   /**
-   * <p>The values to match the attribute against, compared for exact equality.</p>
+   * The values to match the attribute against, compared for exact equality.
+   *
    * @public
    */
   values: string[] | undefined;
@@ -5028,79 +5936,101 @@ export interface EnabledFrameworkFilter {
  */
 export interface ListEnabledFrameworksInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project to list enabled frameworks for. Each request is scoped to one project.</p>
+   * The project to list enabled frameworks for. Each request is scoped to one project.
+   *
    * @public
    */
   project?: string | undefined;
 
   /**
-   * <p>The response filter criteria. Optional. See <code>EnabledFrameworkFilterName</code> for the filterable attributes. A result must match every attribute you name, and matches if it equals any of the values you give for that attribute. Omitting <code>filters</code> returns every enabled framework in the environment.</p> <p>A criterion whose value matches nothing returns an empty page.</p> <p>When you supply a single-valued <code>project</code> criterion alongside the <code>project</code> parameter, both values must match. If they differ, the response is empty.</p>
+   * The response filter criteria. Optional. See `EnabledFrameworkFilterName` for the filterable attributes. A result must match every
+   * attribute you name, and matches if it equals any of the values you give for that attribute. Omitting `filters` returns every enabled
+   * framework in the environment.
+   *
+   * A criterion whose value matches nothing returns an empty page.
+   *
+   * When you supply a single-valued `project` criterion alongside the `project` parameter, both values must match. If they differ, the
+   * response is empty.
+   *
    * @public
    */
   filters?: EnabledFrameworkFilter[] | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Summary of an enabled framework record.</p>
+ * Summary of an enabled framework record.
+ *
  * @public
  */
 export interface EnabledFrameworkSummary {
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework?: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion?: string | undefined;
 
   /**
-   * <p>The way that assessments run for the framework. This field is empty if assessment modes aren't available for your account.</p>
+   * The way that assessments run for the framework. This field is empty if assessment modes aren't available for your account.
+   *
    * @public
    */
   assessmentMode?: AssessmentMode | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project?: string | undefined;
 
   /**
-   * <p>The type of the compliance framework.</p>
+   * The type of the compliance framework.
+   *
    * @public
    */
   type?: FrameworkType | undefined;
 
   /**
-   * <p>The timestamp when the framework was enabled.</p>
+   * The timestamp when the framework was enabled.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the enablement was last updated.</p>
+   * The timestamp when the enablement was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
@@ -5111,31 +6041,38 @@ export interface EnabledFrameworkSummary {
  */
 export interface ListEnabledFrameworksOutput {
   /**
-   * <p>The compliance frameworks that are enabled.</p>
+   * The compliance frameworks that are enabled.
+   *
    * @public
    */
   enabledFrameworks: EnabledFrameworkSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A filter criterion for <code>ListEnvironmentConnections</code>.</p>
+ * A filter criterion for `ListEnvironmentConnections`.
+ *
  * @public
  */
 export interface ConnectionFilter {
   /**
-   * <p>The connection attribute to match. The only valid value is <code>connection-type</code>, which matches the provider type of the connection, such as <code>s3</code>.</p>
+   * The connection attribute to match. The only valid value is `connection-type`, which matches the provider type of the connection, such
+   * as `s3`.
+   *
    * @public
    */
   name: ConnectionFilterName | undefined;
 
   /**
-   * <p>The values to match the attribute against. A connection matches if its attribute equals any of the values.</p>
+   * The values to match the attribute against. A connection matches if its attribute equals any of the values.
+   *
    * @public
    */
   values: string[] | undefined;
@@ -5146,127 +6083,155 @@ export interface ConnectionFilter {
  */
 export interface ListEnvironmentConnectionsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The criteria to filter connections by. Criteria for different attributes are combined with AND, and values within one criterion are combined with OR. If you omit this parameter, the response includes every connection in the environment.</p>
+   * The criteria to filter connections by. Criteria for different attributes are combined with AND, and values within one criterion are
+   * combined with OR. If you omit this parameter, the response includes every connection in the environment.
+   *
    * @public
    */
   filters?: ConnectionFilter[] | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>The GitHub account that a connection reads.</p>
+ * The GitHub account that a connection reads.
+ *
  * @public
  */
 export interface GitHubConnectionDetails {
   /**
-   * <p>The name of the GitHub organization or user account that has the AWS Assurance app installed.</p>
+   * The name of the GitHub organization or user account that has the AWS Assurance app installed.
+   *
    * @public
    */
   account: string | undefined;
 }
 
 /**
- * <p>Contains the source URI and, optionally, the expected bucket owner for an Amazon S3 connection.</p>
+ * Contains the source URI and, optionally, the expected bucket owner for an Amazon S3 connection.
+ *
  * @public
  */
 export interface S3ConnectionDetails {
   /**
-   * <p>The Amazon S3 URI of the connection. To delete the connection, pass this value to <code>DeleteEnvironmentConnection</code> in <code>providerConfig.s3.sourceUri</code>.</p>
+   * The Amazon S3 URI of the connection. To delete the connection, pass this value to `DeleteEnvironmentConnection` in
+   * `providerConfig.s3.sourceUri`.
+   *
    * @public
    */
   sourceUri: string | undefined;
 
   /**
-   * <p>The ID of the AWS account that must own the bucket. Absent if the connection doesn't specify an expected bucket owner.</p>
+   * The ID of the AWS account that must own the bucket. Absent if the connection doesn't specify an expected bucket owner.
+   *
    * @public
    */
   expectedBucketOwner?: string | undefined;
 }
 
 /**
- * <p>The Microsoft Entra tenant and SharePoint Online sites that a connection reads.</p>
+ * The Microsoft Entra tenant and SharePoint Online sites that a connection reads.
+ *
  * @public
  */
 export interface SharePointConnectionDetails {
   /**
-   * <p>The ID of the Microsoft Entra tenant that the administrator approved access in.</p>
+   * The ID of the Microsoft Entra tenant that the administrator approved access in.
+   *
    * @public
    */
   tenantId: string | undefined;
 
   /**
-   * <p>A site URL that the connection resolved. This field is empty if the connection didn't resolve a site URL.</p>
+   * A site URL that the connection resolved. This field is empty if the connection didn't resolve a site URL.
+   *
    * @public
    */
   siteUrl?: string | undefined;
 
   /**
-   * <p>The URLs of the SharePoint sites that the connection can read.</p>
+   * The URLs of the SharePoint sites that the connection can read.
+   *
    * @public
    */
   sites?: string[] | undefined;
 }
 
 /**
- * <p>Summary view of a single environment connection.</p>
+ * Summary view of a single environment connection.
+ *
  * @public
  */
 export interface EnvironmentConnectionSummary {
   /**
-   * <p>The type of provider for the connection.</p>
+   * The type of provider for the connection.
+   *
    * @public
    */
   connectionType: ConnectionType | undefined;
 
   /**
-   * <p>The current lifecycle state of the environment connection.</p>
+   * The current lifecycle state of the environment connection.
+   *
    * @public
    */
   status: ConnectionStatus | undefined;
 
   /**
-   * <p>The ID of the connection. Pass it as <code>connectionId</code> to <code>ListConnectionItems</code>, <code>PutEvidence</code>, and <code>DeleteEnvironmentConnection</code>. An environment can have more than one connection to the same provider, and this ID identifies one of them.</p> <p>An Amazon S3 connection doesn't have this value. To identify an Amazon S3 connection, use <code>s3.sourceUri</code>.</p>
+   * The ID of the connection. Pass it as `connectionId` to `ListConnectionItems`, `PutEvidence`, and `DeleteEnvironmentConnection`. An
+   * environment can have more than one connection to the same provider, and this ID identifies one of them.
+   *
+   * An Amazon S3 connection doesn't have this value. To identify an Amazon S3 connection, use `s3.sourceUri`.
+   *
    * @public
    */
   connectionId?: string | undefined;
 
   /**
-   * <p>The configuration of an Amazon S3 connection. Present when <code>connectionType</code> is <code>s3</code>.</p>
+   * The configuration of an Amazon S3 connection. Present when `connectionType` is `s3`.
+   *
    * @public
    */
   s3?: S3ConnectionDetails | undefined;
 
   /**
-   * <p>The configuration of a GitHub connection. The summary includes this field when <code>connectionType</code> is <code>github</code>.</p>
+   * The configuration of a GitHub connection. The summary includes this field when `connectionType` is `github`.
+   *
    * @public
    */
   github?: GitHubConnectionDetails | undefined;
 
   /**
-   * <p>The configuration of a SharePoint connection. The summary includes this field when <code>connectionType</code> is <code>sharepoint</code>.</p>
+   * The configuration of a SharePoint connection. The summary includes this field when `connectionType` is `sharepoint`.
+   *
    * @public
    */
   sharepoint?: SharePointConnectionDetails | undefined;
 
   /**
-   * <p>The timestamp when the connection was created.</p>
+   * The timestamp when the connection was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
@@ -5277,13 +6242,16 @@ export interface EnvironmentConnectionSummary {
  */
 export interface ListEnvironmentConnectionsOutput {
   /**
-   * <p>The connections in the environment that match the filters, for this page of results.</p>
+   * The connections in the environment that match the filters, for this page of results.
+   *
    * @public
    */
   items: EnvironmentConnectionSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -5294,43 +6262,52 @@ export interface ListEnvironmentConnectionsOutput {
  */
 export interface ListEnvironmentsInput {
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Summary of a governance environment, containing only limited information.</p>
+ * Summary of a governance environment, containing only limited information.
+ *
  * @public
  */
 export interface EnvironmentSummary {
   /**
-   * <p>The unique identifier of the environment.</p>
+   * The unique identifier of the environment.
+   *
    * @public
    */
   environmentId: string | undefined;
 
   /**
-   * <p>The name of the environment.</p>
+   * The name of the environment.
+   *
    * @public
    */
   environmentName: string | undefined;
 
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The current lifecycle state of the environment.</p>
+   * The current lifecycle state of the environment.
+   *
    * @public
    */
   status: EnvironmentStatus | undefined;
@@ -5341,31 +6318,40 @@ export interface EnvironmentSummary {
  */
 export interface ListEnvironmentsOutput {
   /**
-   * <p>The list of environments.</p>
+   * The list of environments.
+   *
    * @public
    */
   environments: EnvironmentSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>One <code>ListEvidence</code> filter criterion.</p> <p>A result matches if it equals any of the values you give for one attribute, and must match every attribute you name. Repeating an attribute name combines its value lists.</p>
+ * One `ListEvidence` filter criterion.
+ *
+ * A result matches if it equals any of the values you give for one attribute, and must match every attribute you name. Repeating an
+ * attribute name combines its value lists.
+ *
  * @public
  */
 export interface EvidenceFilter {
   /**
-   * <p>The evidence attribute to match on.</p>
+   * The evidence attribute to match on.
+   *
    * @public
    */
   name: EvidenceFilterName | undefined;
 
   /**
-   * <p>The values to match the attribute against, compared for exact equality.</p>
+   * The values to match the attribute against, compared for exact equality.
+   *
    * @public
    */
   values: string[] | undefined;
@@ -5376,115 +6362,142 @@ export interface EvidenceFilter {
  */
 export interface ListEvidenceInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>The project to list evidence for. Each request is scoped to one project.</p>
+   * The project to list evidence for. Each request is scoped to one project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The response filter criteria. Optional. See <code>EvidenceFilterName</code> for the filterable attributes. A result must match every attribute you name, and matches if it equals any of the values you give for that attribute. Omitting <code>filters</code> returns every evidence item in scope.</p> <p>The <code>framework</code>, <code>framework-version</code>, and <code>control-id</code> filters match an evidence item when one of its linked controls matches all of them.</p>
+   * The response filter criteria. Optional. See `EvidenceFilterName` for the filterable attributes. A result must match every attribute you
+   * name, and matches if it equals any of the values you give for that attribute. Omitting `filters` returns every evidence item in scope.
+   *
+   * The `framework`, `framework-version`, and `control-id` filters match an evidence item when one of its linked controls matches all of
+   * them.
+   *
    * @public
    */
   filters?: EvidenceFilter[] | undefined;
 }
 
 /**
- * <p>Summary view of an evidence item in list results.</p>
+ * Summary view of an evidence item in list results.
+ *
  * @public
  */
 export interface EvidenceSummary {
   /**
-   * <p>The unique identifier of the evidence item.</p>
+   * The unique identifier of the evidence item.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>The version number of the evidence.</p>
+   * The version number of the evidence.
+   *
    * @public
    */
   version: number | undefined;
 
   /**
-   * <p>The human-readable title of the evidence.</p>
+   * The human-readable title of the evidence.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project?: string | undefined;
 
   /**
-   * <p>The timestamp when the evidence was created.</p>
+   * The timestamp when the evidence was created.
+   *
    * @public
    */
   createdAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the evidence was last updated.</p>
+   * The timestamp when the evidence was last updated.
+   *
    * @public
    */
   updatedAt?: Date | undefined;
 
   /**
-   * <p>The current status of the evidence item.</p>
+   * The current status of the evidence item.
+   *
    * @public
    */
   status?: EvidenceStatus | undefined;
 
   /**
-   * <p>The controls this evidence is linked to.</p>
+   * The controls this evidence is linked to.
+   *
    * @public
    */
   linkedControls?: ControlReferenceDetail[] | undefined;
 
   /**
-   * <p>The principal that supplied this evidence.</p>
+   * The principal that supplied this evidence.
+   *
    * @public
    */
   uploadedBy?: string | undefined;
 
   /**
-   * <p>The environment connection type used to read this reference evidence. Absent for direct uploads.</p>
+   * The environment connection type used to read this reference evidence. Absent for direct uploads.
+   *
    * @public
    */
   connectionType?: ConnectionType | undefined;
 
   /**
-   * <p>The auto-linking mode in effect for the evidence. AWS Assurance sets it when you add the evidence, or sets it to <code>AUTO</code> when you start a new analysis with <code>UpdateEvidence</code>.</p>
+   * The auto-linking mode in effect for the evidence. AWS Assurance sets it when you add the evidence, or sets it to `AUTO` when you start
+   * a new analysis with `UpdateEvidence`.
+   *
    * @public
    */
   linkMode?: LinkMode | undefined;
 
   /**
-   * <p>What the evidence is for. AWS Assurance sets the purpose when you add the evidence.</p>
+   * What the evidence is for. AWS Assurance sets the purpose when you add the evidence.
+   *
    * @public
    */
   purpose?: EvidencePurpose | undefined;
 
   /**
-   * <p>The time when the most recent automatic linking analysis of this evidence version started. For the result, see <code>status</code>. This field is absent if no analysis of this version has started.</p>
+   * The time when the most recent automatic linking analysis of this evidence version started. For the result, see `status`. This field is
+   * absent if no analysis of this version has started.
+   *
    * @public
    */
   lastAutoAnalysisStartedAt?: Date | undefined;
@@ -5495,13 +6508,16 @@ export interface EvidenceSummary {
  */
 export interface ListEvidenceOutput {
   /**
-   * <p>The list of evidence summaries returned.</p>
+   * The list of evidence summaries returned.
+   *
    * @public
    */
   evidence: EvidenceSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -5512,37 +6528,47 @@ export interface ListEvidenceOutput {
  */
 export interface ListEvidenceAnnotationsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project scope for the annotation list. Each request is scoped to one project.</p>
+   * The project scope for the annotation list. Each request is scoped to one project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The identifier of the evidence whose annotations are listed.</p>
+   * The identifier of the evidence whose annotations are listed.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>The version number of the evidence whose annotations are listed. Required. The operation returns annotations for exactly one version. To retrieve annotations across all versions, call <code>ListEvidence</code> to get the available versions, then call this operation once for each version.</p>
+   * The version number of the evidence whose annotations are listed. Required. The operation returns annotations for exactly one version.
+   * To retrieve annotations across all versions, call `ListEvidence` to get the available versions, then call this operation once for each
+   * version.
+   *
    * @public
    */
   evidenceVersion: number | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -5553,13 +6579,16 @@ export interface ListEvidenceAnnotationsInput {
  */
 export interface ListEvidenceAnnotationsOutput {
   /**
-   * <p>The list of annotation summaries returned by the request.</p>
+   * The list of annotation summaries returned by the request.
+   *
    * @public
    */
   annotations: AnnotationSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -5570,67 +6599,80 @@ export interface ListEvidenceAnnotationsOutput {
  */
 export interface ListFrameworksInput {
   /**
-   * <p>The optional filter. Values are MANAGED, CUSTOM, or omit for both.</p>
+   * The optional filter. Values are MANAGED, CUSTOM, or omit for both.
+   *
    * @public
    */
   type?: FrameworkType | undefined;
 
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Summary of a framework resource.</p>
+ * Summary of a framework resource.
+ *
  * @public
  */
 export interface FrameworkSummary {
   /**
-   * <p>The type of the compliance framework.</p>
+   * The type of the compliance framework.
+   *
    * @public
    */
   type: FrameworkType | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework?: string | undefined;
 
   /**
-   * <p>The name of the governance environment the framework belongs to.</p>
+   * The name of the governance environment the framework belongs to.
+   *
    * @public
    */
   environment?: string | undefined;
 
   /**
-   * <p>The framework version.</p>
+   * The framework version.
+   *
    * @public
    */
   frameworkVersion?: string | undefined;
 
   /**
-   * <p>The human-readable title of the framework.</p>
+   * The human-readable title of the framework.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The lifecycle status of the framework.</p>
+   * The lifecycle status of the framework.
+   *
    * @public
    */
   status?: ReleaseStatus | undefined;
@@ -5641,13 +6683,16 @@ export interface FrameworkSummary {
  */
 export interface ListFrameworksOutput {
   /**
-   * <p>The list of compliance frameworks.</p>
+   * The list of compliance frameworks.
+   *
    * @public
    */
   frameworks: FrameworkSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -5658,43 +6703,53 @@ export interface ListFrameworksOutput {
  */
 export interface ListInboundInvitationsInput {
   /**
-   * <p>The lifecycle state to filter results by. When specified, the operation returns only invitations in this state.</p>
+   * The lifecycle state to filter results by. When specified, the operation returns only invitations in this state.
+   *
    * @public
    */
   status?: InvitationStatus | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A summary of an inbound invitation as returned by <code>ListInboundInvitations</code>. Because the operation returns only your own invitations, the invitee account ID is omitted.</p>
+ * A summary of an inbound invitation as returned by `ListInboundInvitations`. Because the operation returns only your own invitations,
+ * the invitee account ID is omitted.
+ *
  * @public
  */
 export interface InboundInvitationSummary {
   /**
-   * <p>The full ARN of the environment that extended the invitation to you.</p>
+   * The full ARN of the environment that extended the invitation to you.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The current lifecycle state of the invitation.</p>
+   * The current lifecycle state of the invitation.
+   *
    * @public
    */
   status: InvitationStatus | undefined;
 
   /**
-   * <p>The time when the invitation expires if not accepted. Present only while the invitation is PENDING.</p>
+   * The time when the invitation expires if not accepted. Present only while the invitation is PENDING.
+   *
    * @public
    */
   expiresAt?: Date | undefined;
@@ -5705,13 +6760,16 @@ export interface InboundInvitationSummary {
  */
 export interface ListInboundInvitationsOutput {
   /**
-   * <p>The invitations addressed to your account, for this page of results.</p>
+   * The invitations addressed to your account, for this page of results.
+   *
    * @public
    */
   invitationSummaries: InboundInvitationSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -5722,49 +6780,60 @@ export interface ListInboundInvitationsOutput {
  */
 export interface ListOutboundInvitationsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The lifecycle state to filter results by. When specified, the operation returns only invitations in this state.</p>
+   * The lifecycle state to filter results by. When specified, the operation returns only invitations in this state.
+   *
    * @public
    */
   status?: InvitationStatus | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A summary view of an invitation returned in list responses. Additional fields (such as <code>roleArn</code> and <code>updatedAt</code>) are available through <code>GetInvitation</code>.</p>
+ * A summary view of an invitation returned in list responses. Additional fields (such as `roleArn` and `updatedAt`) are available through
+ * `GetInvitation`.
+ *
  * @public
  */
 export interface InvitationSummary {
   /**
-   * <p>The ID of the invited AWS account.</p>
+   * The ID of the invited AWS account.
+   *
    * @public
    */
   inviteeAccountId: string | undefined;
 
   /**
-   * <p>The current lifecycle state of the invitation.</p>
+   * The current lifecycle state of the invitation.
+   *
    * @public
    */
   status: InvitationStatus | undefined;
 
   /**
-   * <p>The time when the invitation expires if not accepted. Present only while the invitation is PENDING.</p>
+   * The time when the invitation expires if not accepted. Present only while the invitation is PENDING.
+   *
    * @public
    */
   expiresAt?: Date | undefined;
@@ -5775,13 +6844,16 @@ export interface InvitationSummary {
  */
 export interface ListOutboundInvitationsOutput {
   /**
-   * <p>The invitations extended from the environment, for this page of results.</p>
+   * The invitations extended from the environment, for this page of results.
+   *
    * @public
    */
   invitationSummaries: InvitationSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -5792,67 +6864,81 @@ export interface ListOutboundInvitationsOutput {
  */
 export interface ListPermissionSetAssignmentsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A permission set assignment record.</p>
+ * A permission set assignment record.
+ *
  * @public
  */
 export interface PermissionSetAssignment {
   /**
-   * <p>The unique identifier of the permission set assignment.</p>
+   * The unique identifier of the permission set assignment.
+   *
    * @public
    */
   assignmentId: string | undefined;
 
   /**
-   * <p>The type of principal the permission set is assigned to.</p>
+   * The type of principal the permission set is assigned to.
+   *
    * @public
    */
   principalType: PrincipalType | undefined;
 
   /**
-   * <p>The unique identifier of the principal the permission set is assigned to.</p>
+   * The unique identifier of the principal the permission set is assigned to.
+   *
    * @public
    */
   principalId: string | undefined;
 
   /**
-   * <p>The identifier of the permission set.</p>
+   * The identifier of the permission set.
+   *
    * @public
    */
   permissionSetId: string | undefined;
 
   /**
-   * <p>The type of the assignment scope. ENVIRONMENT for an environment-wide assignment, PROJECT when the assignment is scoped to the project named by scopeId.</p>
+   * The type of the assignment scope. ENVIRONMENT for an environment-wide assignment, PROJECT when the assignment is scoped to the project
+   * named by scopeId.
+   *
    * @public
    */
   scopeType?: ScopeType | undefined;
 
   /**
-   * <p>The identifier of the scoped resource. Omitted for environment-wide assignments.</p>
+   * The identifier of the scoped resource. Omitted for environment-wide assignments.
+   *
    * @public
    */
   scopeId?: string | undefined;
 
   /**
-   * <p>The timestamp when the assignment was created.</p>
+   * The timestamp when the assignment was created.
+   *
    * @public
    */
   createdAt: Date | undefined;
@@ -5863,13 +6949,16 @@ export interface PermissionSetAssignment {
  */
 export interface ListPermissionSetAssignmentsOutput {
   /**
-   * <p>The list of permission set assignments.</p>
+   * The list of permission set assignments.
+   *
    * @public
    */
   assignments: PermissionSetAssignment[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -5880,43 +6969,52 @@ export interface ListPermissionSetAssignmentsOutput {
  */
 export interface ListPermissionSetsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Summary of a permission set for list operations.</p>
+ * Summary of a permission set for list operations.
+ *
  * @public
  */
 export interface PermissionSetSummary {
   /**
-   * <p>The identifier of the permission set.</p>
+   * The identifier of the permission set.
+   *
    * @public
    */
   permissionSetId: string | undefined;
 
   /**
-   * <p>The name of the permission set.</p>
+   * The name of the permission set.
+   *
    * @public
    */
   name: string | undefined;
 
   /**
-   * <p>The number of permissions in the permission set.</p>
+   * The number of permissions in the permission set.
+   *
    * @public
    */
   permissionCount: number | undefined;
@@ -5927,13 +7025,16 @@ export interface PermissionSetSummary {
  */
 export interface ListPermissionSetsOutput {
   /**
-   * <p>The list of permission sets.</p>
+   * The list of permission sets.
+   *
    * @public
    */
   permissionSets: PermissionSetSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -5944,31 +7045,38 @@ export interface ListPermissionSetsOutput {
  */
 export interface ListProjectsInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Summary of a project.</p>
+ * Summary of a project.
+ *
  * @public
  */
 export interface ProjectSummary {
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
@@ -5979,13 +7087,16 @@ export interface ProjectSummary {
  */
 export interface ListProjectsOutput {
   /**
-   * <p>The list of projects.</p>
+   * The list of projects.
+   *
    * @public
    */
   projects?: ProjectSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -5996,7 +7107,8 @@ export interface ListProjectsOutput {
  */
 export interface ListTagsForResourceInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   * The Amazon Resource Name (ARN) of the resource.
+   *
    * @public
    */
   resourceArn: string | undefined;
@@ -6007,7 +7119,8 @@ export interface ListTagsForResourceInput {
  */
 export interface ListTagsForResourceOutput {
   /**
-   * <p>The tags attached to the resource, as key-value pairs.</p>
+   * The tags attached to the resource, as key-value pairs.
+   *
    * @public
    */
   tags?: Tag[] | undefined;
@@ -6018,73 +7131,87 @@ export interface ListTagsForResourceOutput {
  */
 export interface ListTaskHistoryInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the task.</p>
+   * The identifier of the task.
+   *
    * @public
    */
   taskId: string | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Entry in task history.</p>
+ * Entry in task history.
+ *
  * @public
  */
 export interface TaskHistoryEntry {
   /**
-   * <p>The comment.</p>
+   * The comment.
+   *
    * @public
    */
   comment: string | undefined;
 
   /**
-   * <p>The identity of the principal who made this historical change.</p>
+   * The identity of the principal who made this historical change.
+   *
    * @public
    */
   modifiedBy: string | undefined;
 
   /**
-   * <p>The timestamp when this historical change was made.</p>
+   * The timestamp when this historical change was made.
+   *
    * @public
    */
   updatedAt: Date | undefined;
@@ -6095,31 +7222,38 @@ export interface TaskHistoryEntry {
  */
 export interface ListTaskHistoryOutput {
   /**
-   * <p>The list of task history entries returned.</p>
+   * The list of task history entries returned.
+   *
    * @public
    */
   history: TaskHistoryEntry[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A single <code>ListTasks</code> filter criterion. Values within one criterion are combined with OR; criteria naming different attributes are combined with AND. Repeating an attribute name unions its value lists. Every criterion matches on exact equality.</p>
+ * A single `ListTasks` filter criterion. Values within one criterion are combined with OR; criteria naming different attributes are
+ * combined with AND. Repeating an attribute name unions its value lists. Every criterion matches on exact equality.
+ *
  * @public
  */
 export interface TaskFilter {
   /**
-   * <p>The task attribute to match on.</p>
+   * The task attribute to match on.
+   *
    * @public
    */
   name: TaskFilterName | undefined;
 
   /**
-   * <p>The values to match the attribute against, compared for exact equality.</p>
+   * The values to match the attribute against, compared for exact equality.
+   *
    * @public
    */
   values: string[] | undefined;
@@ -6130,109 +7264,136 @@ export interface TaskFilter {
  */
 export interface ListTasksInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project to list tasks for. Each request is scoped to one project.</p>
+   * The project to list tasks for. Each request is scoped to one project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The response filter criteria. Optional. See <code>TaskFilterName</code> for the filterable attributes. A result must match every attribute you name, and matches if it equals any of the values you give for that attribute. Omitting <code>filters</code> returns every task in the project.</p> <p>A single-valued criterion for <code>framework</code>, <code>framework-version</code>, or <code>control-id</code> narrows the results when every broader component is also supplied. When a broader component is absent, the criterion is applied to the returned results.</p> <p>An <code>assessment-id</code> criterion returns the task history for that assessment. It accepts one value and requires single-valued <code>framework</code>, <code>framework-version</code>, and <code>control-id</code> criteria alongside it.</p>
+   * The response filter criteria. Optional. See `TaskFilterName` for the filterable attributes. A result must match every attribute you
+   * name, and matches if it equals any of the values you give for that attribute. Omitting `filters` returns every task in the project.
+   *
+   * A single-valued criterion for `framework`, `framework-version`, or `control-id` narrows the results when every broader component is
+   * also supplied. When a broader component is absent, the criterion is applied to the returned results.
+   *
+   * An `assessment-id` criterion returns the task history for that assessment. It accepts one value and requires single-valued `framework`,
+   * `framework-version`, and `control-id` criteria alongside it.
+   *
    * @public
    */
   filters?: TaskFilter[] | undefined;
 
   /**
-   * <p>The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are available, use the <code>nextToken</code> value from the response to get the next page.</p>
+   * The maximum number of records to return on one page. If you omit it, the operation uses its default page size. If more records are
+   * available, use the `nextToken` value from the response to get the next page.
+   *
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>Contains a summary of a task.</p>
+ * Contains a summary of a task.
+ *
  * @public
  */
 export interface TaskSummary {
   /**
-   * <p>The name of the governance environment the task belongs to.</p>
+   * The name of the governance environment the task belongs to.
+   *
    * @public
    */
   environment: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the task.</p>
+   * The identifier of the task.
+   *
    * @public
    */
   taskId: string | undefined;
 
   /**
-   * <p>The human-readable title of the task.</p>
+   * The human-readable title of the task.
+   *
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>The current lifecycle state of the task.</p>
+   * The current lifecycle state of the task.
+   *
    * @public
    */
   status: TaskStatus | undefined;
 
   /**
-   * <p>The identity of the principal who created the task.</p>
+   * The identity of the principal who created the task.
+   *
    * @public
    */
   createdBy?: string | undefined;
 
   /**
-   * <p>The assessment whose task history this task was reached through. Present when the request selected an assessment.</p>
+   * The assessment whose task history this task was reached through. Present when the request selected an assessment.
+   *
    * @public
    */
   assessmentId?: string | undefined;
 
   /**
-   * <p>The deadline for the task.</p>
+   * The deadline for the task.
+   *
    * @public
    */
   dueAt?: Date | undefined;
 
   /**
-   * <p>The relative priority of the item.</p>
+   * The relative priority of the item.
+   *
    * @public
    */
   priority?: TaskPriority | undefined;
@@ -6243,13 +7404,16 @@ export interface TaskSummary {
  */
 export interface ListTasksOutput {
   /**
-   * <p>The list of tasks.</p>
+   * The list of tasks.
+   *
    * @public
    */
   tasks: TaskSummary[] | undefined;
 
   /**
-   * <p>The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no more results to return.</p>
+   * The pagination token returned by a previous request. Use it to retrieve the next page of results. If the value is null, there are no
+   * more results to return.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -6260,19 +7424,22 @@ export interface ListTasksOutput {
  */
 export interface PublishFrameworkInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
@@ -6283,193 +7450,264 @@ export interface PublishFrameworkInput {
  */
 export interface PublishFrameworkOutput {
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: Framework | undefined;
 }
 
 /**
- * <p>Input for <code>PutControlStatusOverride</code>.</p>
+ * Input for `PutControlStatusOverride`.
+ *
  * @public
  */
 export interface PutControlStatusOverrideInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of this governance environment.</p>
+   * The Amazon Resource Name (ARN) of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The identifier of the control. The control must exist in the framework version.</p>
+   * The identifier of the control. The control must exist in the framework version.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of a requirement of the control. Specify it to declare or remove a decision on that requirement only. Omit it to apply the decision to the whole control. If the requirement doesn't belong to the control, AWS Assurance returns a <code>ValidationException</code>.</p>
+   * The identifier of a requirement of the control. Specify it to declare or remove a decision on that requirement only. Omit it to apply
+   * the decision to the whole control. If the requirement doesn't belong to the control, AWS Assurance returns a `ValidationException`.
+   *
    * @public
    */
   requirementId?: string | undefined;
 
   /**
-   * <p>The decision to declare. Specify one of the following values:</p> <ul> <li> <p> <code>NOT_APPLICABLE</code> – Excludes the control or requirement from the project's outcome. Requires a <code>justification</code>. If a decision already exists, the new justification replaces it, and AWS Assurance updates <code>declaredBy</code> and <code>declaredAt</code>.</p> </li> <li> <p> <code>NONE</code> – Removes the current decision on the specified control or requirement. If you remove the decision on a control, the decisions on its individual requirements stay in place. A requirement stays not applicable while its control is not applicable.</p> </li> </ul>
+   * The decision to declare. Specify one of the following values:
+   *
+   * - `NOT_APPLICABLE` – Excludes the control or requirement from the project's outcome. Requires a `justification`. If a decision already
+   *   exists, the new justification replaces it, and AWS Assurance updates `declaredBy` and `declaredAt`.
+   * - `NONE` – Removes the current decision on the specified control or requirement. If you remove the decision on a control, the decisions
+   *   on its individual requirements stay in place. A requirement stays not applicable while its control is not applicable.
+   *
    * @public
    */
   type: StatusOverrideType | undefined;
 
   /**
-   * <p>The reason that the control or requirement doesn't apply to the project. AWS Assurance keeps it as evidence for the decision. Required when <code>type</code> is <code>NOT_APPLICABLE</code>, and must contain 1–1,024 characters that aren't all whitespace. Omit it when <code>type</code> is <code>NONE</code>.</p>
+   * The reason that the control or requirement doesn't apply to the project. AWS Assurance keeps it as evidence for the decision. Required
+   * when `type` is `NOT_APPLICABLE`, and must contain 1–1,024 characters that aren't all whitespace. Omit it when `type` is `NONE`.
+   *
    * @public
    */
   justification?: string | undefined;
 }
 
 /**
- * <p>Output of <code>PutControlStatusOverride</code>.</p>
+ * Output of `PutControlStatusOverride`.
+ *
  * @public
  */
 export interface PutControlStatusOverrideOutput {
   /**
-   * <p>The decision that now applies to the specified control or requirement. Absent when <code>type</code> is <code>NONE</code>.</p>
+   * The decision that now applies to the specified control or requirement. Absent when `type` is `NONE`.
+   *
    * @public
    */
   statusOverride?: StatusOverride | undefined;
 }
 
 /**
- * <p>Reference to a specific control within a framework version.</p>
+ * Reference to a specific control within a framework version.
+ *
  * @public
  */
 export interface ControlReference {
   /**
-   * <p>The framework identifier.</p>
+   * The framework identifier.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The framework version.</p>
+   * The framework version.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier within the framework.</p>
+   * The control identifier within the framework.
+   *
    * @public
    */
   controlId: string | undefined;
 }
 
 /**
- * <p>Input for <code>PutEvidence</code>.</p>
+ * Input for `PutEvidence`.
+ *
  * @public
  */
 export interface PutEvidenceInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of this governance environment.</p>
+   * The Amazon Resource Name (ARN) of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The file content. Required for a direct upload. You can't specify both <code>content</code> and <code>reference</code>.</p>
+   * The file content. Required for a direct upload. You can't specify both `content` and `reference`.
+   *
    * @public
    */
   content?: Uint8Array | undefined;
 
   /**
-   * <p>The title of the evidence. When you create new evidence, AWS Assurance derives the evidence ID from the title, in the form <code>assurance://\{sanitized-title\}</code>.</p> <p>Required when you specify <code>content</code>. Optional when you specify <code>reference</code>. If you omit it, AWS Assurance uses the name of the referenced document.</p>
+   * The title of the evidence. When you create new evidence, AWS Assurance derives the evidence ID from the title, in the form
+   * `assurance://\{sanitized-title\}`.
+   *
+   * Required when you specify `content`. Optional when you specify `reference`. If you omit it, AWS Assurance uses the name of the
+   * referenced document.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The optional description of the evidence.</p>
+   * The optional description of the evidence.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The ID of existing evidence. Specify it to add a new version of that evidence. Omit it to create new evidence.</p>
+   * The ID of existing evidence. Specify it to add a new version of that evidence. Omit it to create new evidence.
+   *
    * @public
    */
   evidenceId?: string | undefined;
 
   /**
-   * <p>The declared Multipurpose Internet Mail Extensions (MIME) type of the file, for example <code>application/pdf</code>. AWS Assurance checks the declared type against the actual file content. For the list of registered types, see <a href="https://www.iana.org/assignments/media-types/media-types.xhtml">Media Types</a> on the IANA website.</p>
+   * The declared Multipurpose Internet Mail Extensions (MIME) type of the file, for example `application/pdf`. AWS Assurance checks the
+   * declared type against the actual file content. For the list of registered types, see [Media
+   * Types](https://www.iana.org/assignments/media-types/media-types.xhtml) on the IANA website.
+   *
    * @public
    */
   contentMIMEType?: string | undefined;
 
   /**
-   * <p>Project scope for the evidence.</p>
+   * Project scope for the evidence.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>A link to the document. You can't specify both <code>reference</code> and <code>content</code>. Supported formats:</p> <ul> <li> <p>For a file in GitHub, a link in the form https://github.com/\{owner\}/\{repo\}/blob/\{ref\}/\{path\}.</p> </li> <li> <p>For a document in SharePoint, any link to the document in the form https://\{tenant\}.sharepoint.com/\{path\}, including a sharing link.</p> </li> <li> <p>For an object in Amazon S3, a URI in the form s3://\{bucket\}/\{key\}. The bucket must be the evidence bucket configured for the environment.</p> </li> </ul>
+   * A link to the document. You can't specify both `reference` and `content`. Supported formats:
+   *
+   * - For a file in GitHub, a link in the form https://github.com/\{owner\}/\{repo\}/blob/\{ref\}/\{path\}.
+   * - For a document in SharePoint, any link to the document in the form https://\{tenant\}.sharepoint.com/\{path\}, including a sharing
+   *   link.
+   * - For an object in Amazon S3, a URI in the form s3://\{bucket\}/\{key\}. The bucket must be the evidence bucket configured for the
+   *   environment.
+   *
    * @public
    */
   reference?: string | undefined;
 
   /**
-   * <p>The ID of the connection to read <code>reference</code> through, as returned by <code>ListEnvironmentConnections</code>. Each new version of the document uses this connection too.</p> <p>Use this parameter only with <code>reference</code>.</p> <p>If you omit this parameter, the operation uses the single connection that can read the document. If the environment has more than one connection to the same provider, specify this parameter.</p>
+   * The ID of the connection to read `reference` through, as returned by `ListEnvironmentConnections`. Each new version of the document
+   * uses this connection too.
+   *
+   * Use this parameter only with `reference`.
+   *
+   * If you omit this parameter, the operation uses the single connection that can read the document. If the environment has more than one
+   * connection to the same provider, specify this parameter.
+   *
    * @public
    */
   connectionId?: string | undefined;
 
   /**
-   * <p>The controls to link the evidence to when you add it. You can specify control links only when <code>purpose</code> is <code>CONTROL_EVIDENCE</code>.</p>
+   * The controls to link the evidence to when you add it. You can specify control links only when `purpose` is `CONTROL_EVIDENCE`.
+   *
    * @public
    */
   controlReferences?: ControlReference[] | undefined;
 
   /**
-   * <p>Specifies whether AWS Assurance analyzes the evidence and links it to relevant controls. A link shows that the evidence is relevant to a control, not that you meet the control. An assessment determines whether you meet the control. Specify one of the following values:</p> <ul> <li> <p> <code>AUTO</code> – AWS Assurance analyzes the evidence and adds control links.</p> </li> <li> <p> <code>MANUAL</code> – AWS Assurance doesn't analyze the evidence. You add control links yourself.</p> </li> </ul> <p>Automatic linking is available only to some accounts during the preview. If you omit this parameter, the default is <code>AUTO</code> for those accounts and <code>MANUAL</code> for all other accounts. Evidence whose <code>purpose</code> isn't <code>CONTROL_EVIDENCE</code> always has the mode <code>DISABLED</code>, which means that it can't be linked to controls. You can't specify <code>AUTO</code> for that evidence.</p>
+   * Specifies whether AWS Assurance analyzes the evidence and links it to relevant controls. A link shows that the evidence is relevant to
+   * a control, not that you meet the control. An assessment determines whether you meet the control. Specify one of the following values:
+   *
+   * - `AUTO` – AWS Assurance analyzes the evidence and adds control links.
+   * - `MANUAL` – AWS Assurance doesn't analyze the evidence. You add control links yourself.
+   *
+   * Automatic linking is available only to some accounts during the preview. If you omit this parameter, the default is `AUTO` for those
+   * accounts and `MANUAL` for all other accounts. Evidence whose `purpose` isn't `CONTROL_EVIDENCE` always has the mode `DISABLED`, which
+   * means that it can't be linked to controls. You can't specify `AUTO` for that evidence.
+   *
    * @public
    */
   linkMode?: LinkMode | undefined;
 
   /**
-   * <p>What the evidence is for. Specify one of the following values:</p> <ul> <li> <p> <code>CONTROL_EVIDENCE</code> – Evidence that supports controls.</p> </li> <li> <p> <code>FRAMEWORK_SOURCE</code> – The document that you create a custom framework from. AWS Assurance never links this evidence to controls.</p> </li> </ul> <p>You can't specify <code>SCAN_EVIDENCE</code>. If you omit this parameter, a new version keeps the purpose of the existing evidence, and new evidence uses <code>CONTROL_EVIDENCE</code>. You can't change the purpose in a new version.</p>
+   * What the evidence is for. Specify one of the following values:
+   *
+   * - `CONTROL_EVIDENCE` – Evidence that supports controls.
+   * - `FRAMEWORK_SOURCE` – The document that you create a custom framework from. AWS Assurance never links this evidence to controls.
+   *
+   * You can't specify `SCAN_EVIDENCE`. If you omit this parameter, a new version keeps the purpose of the existing evidence, and new
+   * evidence uses `CONTROL_EVIDENCE`. You can't change the purpose in a new version.
+   *
    * @public
    */
   purpose?: EvidencePurpose | undefined;
 }
 
 /**
- * <p>Output of <code>PutEvidence</code>: the evidence item and its version.</p>
+ * Output of `PutEvidence`: the evidence item and its version.
+ *
  * @public
  */
 export interface PutEvidenceOutput {
   /**
-   * <p>The unique identifier of the evidence item.</p>
+   * The unique identifier of the evidence item.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>The version number of the evidence.</p>
+   * The version number of the evidence.
+   *
    * @public
    */
   version: number | undefined;
@@ -6480,7 +7718,9 @@ export interface PutEvidenceOutput {
  */
 export interface RegisterOrganizationDelegatedAdminInput {
   /**
-   * <p>The 12-digit AWS account ID of the member account to register as the delegated administrator. The account must be an active member of the caller's organization.</p>
+   * The 12-digit AWS account ID of the member account to register as the delegated administrator. The account must be an active member of
+   * the caller's organization.
+   *
    * @public
    */
   accountId: string | undefined;
@@ -6491,13 +7731,15 @@ export interface RegisterOrganizationDelegatedAdminInput {
  */
 export interface RegisterOrganizationDelegatedAdminOutput {
   /**
-   * <p>The account ID that was registered as delegated administrator.</p>
+   * The account ID that was registered as delegated administrator.
+   *
    * @public
    */
   accountId: string | undefined;
 
   /**
-   * <p>The ID of the organization in which AWS Assurance registered the delegated administrator.</p>
+   * The ID of the organization in which AWS Assurance registered the delegated administrator.
+   *
    * @public
    */
   organizationId: string | undefined;
@@ -6508,7 +7750,8 @@ export interface RegisterOrganizationDelegatedAdminOutput {
  */
 export interface RejectInvitationInput {
   /**
-   * <p>The ARN of the environment that sent the invitation.</p>
+   * The ARN of the environment that sent the invitation.
+   *
    * @public
    */
   environmentArn: string | undefined;
@@ -6524,13 +7767,15 @@ export interface RejectInvitationOutput {}
  */
 export interface RevokePermissionSetInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The unique identifier of the permission set assignment.</p>
+   * The unique identifier of the permission set assignment.
+   *
    * @public
    */
   assignmentId: string | undefined;
@@ -6546,37 +7791,43 @@ export interface RevokePermissionSetOutput {}
  */
 export interface StartAssessmentInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId?: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The optional user-provided context or guidance for the assessment evaluation.</p>
+   * The optional user-provided context or guidance for the assessment evaluation.
+   *
    * @public
    */
   context?: string | undefined;
@@ -6587,73 +7838,85 @@ export interface StartAssessmentInput {
  */
 export interface StartAssessmentOutput {
   /**
-   * <p>The identifier of the newly started assessment.</p>
+   * The identifier of the newly started assessment.
+   *
    * @public
    */
   assessmentId?: string | undefined;
 }
 
 /**
- * <p>Input for <code>StartAssessmentReportExport</code>.</p>
+ * Input for `StartAssessmentReportExport`.
+ *
  * @public
  */
 export interface StartAssessmentReportExportInput {
   /**
-   * <p>The ARN of the environment.</p>
+   * The ARN of the environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project the request is scoped to.</p>
+   * The project the request is scoped to.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the framework to report on.</p>
+   * The name of the framework to report on.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the framework.</p>
+   * The version of the framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control to include in the report. To report on the whole framework, omit this parameter.</p>
+   * The control to include in the report. To report on the whole framework, omit this parameter.
+   *
    * @public
    */
   controlIds?: string[] | undefined;
 }
 
 /**
- * <p>Output of <code>StartAssessmentReportExport</code>.</p>
+ * Output of `StartAssessmentReportExport`.
+ *
  * @public
  */
 export interface StartAssessmentReportExportOutput {
   /**
-   * <p>The identifier of the export. Use it to check the export status and to get the report.</p>
+   * The identifier of the export. Use it to check the export status and to get the report.
+   *
    * @public
    */
   exportId: string | undefined;
 }
 
 /**
- * <p>A filter for the results of a resource activities query.</p>
+ * A filter for the results of a resource activities query.
+ *
  * @public
  */
 export interface ResourceActivitiesFilter {
   /**
-   * <p>The field to filter on. The only supported value is <code>sessionId</code>.</p>
+   * The field to filter on. The only supported value is `sessionId`.
+   *
    * @public
    */
   name: ResourceActivitiesFilterName | undefined;
 
   /**
-   * <p>The values to match exactly. A result matches the filter if it matches any of these values.</p>
+   * The values to match exactly. A result matches the filter if it matches any of these values.
+   *
    * @public
    */
   values: string[] | undefined;
@@ -6664,43 +7927,55 @@ export interface ResourceActivitiesFilter {
  */
 export interface StartResourceActivitiesQueryInput {
   /**
-   * <p>The ARN of the environment to query in.</p>
+   * The ARN of the environment to query in.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The project to query in.</p>
+   * The project to query in.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The ARN of the agent runtime whose activity to query. The agent runtime must be in your AWS account.</p>
+   * The ARN of the agent runtime whose activity to query. The agent runtime must be in your AWS account.
+   *
    * @public
    */
   actorArn: string | undefined;
 
   /**
-   * <p>The start of the time range to query, inclusive. The default is 24 hours before the request.</p>
+   * The start of the time range to query, inclusive. The default is 24 hours before the request.
+   *
    * @public
    */
   startTime?: Date | undefined;
 
   /**
-   * <p>The end of the time range to query, exclusive. The default is the time of the request.</p>
+   * The end of the time range to query, exclusive. The default is the time of the request.
+   *
    * @public
    */
   endTime?: Date | undefined;
 
   /**
-   * <p>The ways to group the results. By default, the results include every grouping. Valid values:</p> <ul> <li> <p> <code>ACTION</code> – Call counts for each AWS service and API action.</p> </li> <li> <p> <code>RESOURCE</code> – Call counts for each resource.</p> </li> <li> <p> <code>SESSION</code> – The agent sessions in the time range.</p> </li> </ul>
+   * The ways to group the results. By default, the results include every grouping. Valid values:
+   *
+   * - `ACTION` – Call counts for each AWS service and API action.
+   * - `RESOURCE` – Call counts for each resource.
+   * - `SESSION` – The agent sessions in the time range.
+   *
    * @public
    */
   aggregationLevels?: ActivityAggregationLevel[] | undefined;
 
   /**
-   * <p>The filters to apply to the results. A result must match every filter. Within one filter, a result must match at least one of the values. If you don't specify any filters, the query returns all activity in the time range.</p>
+   * The filters to apply to the results. A result must match every filter. Within one filter, a result must match at least one of the
+   * values. If you don't specify any filters, the query returns all activity in the time range.
+   *
    * @public
    */
   filters?: ResourceActivitiesFilter[] | undefined;
@@ -6711,7 +7986,9 @@ export interface StartResourceActivitiesQueryInput {
  */
 export interface StartResourceActivitiesQueryOutput {
   /**
-   * <p>The ID of the query. Pass it to <code>GetResourceActivitiesQueryResults</code> to get the status and results of the query. The ID doesn't give access to the results.</p>
+   * The ID of the query. Pass it to `GetResourceActivitiesQueryResults` to get the status and results of the query. The ID doesn't give
+   * access to the results.
+   *
    * @public
    */
   queryId: string | undefined;
@@ -6722,13 +7999,15 @@ export interface StartResourceActivitiesQueryOutput {
  */
 export interface TagResourceInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   * The Amazon Resource Name (ARN) of the resource.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The tags attached to the resource, as key-value pairs.</p>
+   * The tags attached to the resource, as key-value pairs.
+   *
    * @public
    */
   tags: Tag[] | undefined;
@@ -6744,13 +8023,15 @@ export interface TagResourceOutput {}
  */
 export interface UntagResourceInput {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   * The Amazon Resource Name (ARN) of the resource.
+   *
    * @public
    */
   resourceArn: string | undefined;
 
   /**
-   * <p>The keys of the tags to remove from the resource.</p>
+   * The keys of the tags to remove from the resource.
+   *
    * @public
    */
   tagKeys: string[] | undefined;
@@ -6766,43 +8047,50 @@ export interface UntagResourceOutput {}
  */
 export interface UpdateCommentInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The unique identifier of the comment.</p>
+   * The unique identifier of the comment.
+   *
    * @public
    */
   commentId: string | undefined;
 
   /**
-   * <p>The replacement free-text content of the comment.</p>
+   * The replacement free-text content of the comment.
+   *
    * @public
    */
   content?: string | undefined;
@@ -6818,67 +8106,80 @@ export interface UpdateCommentOutput {}
  */
 export interface UpdateControlInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the parent control group.</p>
+   * The identifier of the parent control group.
+   *
    * @public
    */
   parentControlId?: string | undefined;
 
   /**
-   * <p>The new display name for the control. Omit to leave it unchanged.</p>
+   * The new display name for the control. Omit to leave it unchanged.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The new description for the control. Omit to leave it unchanged.</p>
+   * The new description for the control. Omit to leave it unchanged.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The replacement set of requirements. Supplying this replaces the control's existing requirements in full; omit to leave them unchanged.</p>
+   * The replacement set of requirements. Supplying this replaces the control's existing requirements in full; omit to leave them unchanged.
+   *
    * @public
    */
   requirements?: Requirement[] | undefined;
 
   /**
-   * <p>The ordering key that determines the display sequence within the framework.</p>
+   * The ordering key that determines the display sequence within the framework.
+   *
    * @public
    */
   displayOrder?: number | undefined;
 
   /**
-   * <p>The technical control intents that classify how an assessment evaluates this leaf control. Supplying at least one intent makes the control eligible for automated scanning. Leaf controls only.</p>
+   * The technical control intents that classify how an assessment evaluates this leaf control. Supplying at least one intent makes the
+   * control eligible for automated scanning. Leaf controls only.
+   *
    * @public
    */
   controlIntents?: string[] | undefined;
 
   /**
-   * <p>The optional evaluation workflow type. When omitted and controlIntents are present, the service defaults this to automated-scan. Leaf controls only.</p>
+   * The optional evaluation workflow type. When omitted and controlIntents are present, the service defaults this to automated-scan. Leaf
+   * controls only.
+   *
    * @public
    */
   workflowType?: WorkflowType | undefined;
@@ -6894,43 +8195,50 @@ export interface UpdateControlOutput {}
  */
 export interface UpdateControlGroupInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The new display name for the control group. Omit to leave it unchanged.</p>
+   * The new display name for the control group. Omit to leave it unchanged.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The new description for the control group. Omit to leave it unchanged.</p>
+   * The new description for the control group. Omit to leave it unchanged.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The ordering key that determines the display sequence within the framework.</p>
+   * The ordering key that determines the display sequence within the framework.
+   *
    * @public
    */
   displayOrder?: number | undefined;
@@ -6942,7 +8250,8 @@ export interface UpdateControlGroupInput {
 export interface UpdateControlGroupOutput {}
 
 /**
- * <p>Updates the identity store configuration. Provide a new configuration or set <code>disabled</code> to remove the current configuration.</p>
+ * Updates the identity store configuration. Provide a new configuration or set `disabled` to remove the current configuration.
+ *
  * @public
  */
 export type IdentityStoreUpdate =
@@ -6955,7 +8264,8 @@ export type IdentityStoreUpdate =
  */
 export namespace IdentityStoreUpdate {
   /**
-   * <p>The new identity store configuration to apply.</p>
+   * The new identity store configuration to apply.
+   *
    * @public
    */
   export interface ConfigMember {
@@ -6965,7 +8275,8 @@ export namespace IdentityStoreUpdate {
   }
 
   /**
-   * <p>Specifies whether to disable or remove identity store configuration.</p>
+   * Specifies whether to disable or remove identity store configuration.
+   *
    * @public
    */
   export interface DisabledMember {
@@ -6995,7 +8306,9 @@ export namespace IdentityStoreUpdate {
 }
 
 /**
- * <p>Updates the organizational unit scope for the environment. Provide a replacement OU list or set <code>cleared</code> to evaluate the entire organization.</p>
+ * Updates the organizational unit scope for the environment. Provide a replacement OU list or set `cleared` to evaluate the entire
+ * organization.
+ *
  * @public
  */
 export type OrganizationalUnitIdsUpdate =
@@ -7008,7 +8321,8 @@ export type OrganizationalUnitIdsUpdate =
  */
 export namespace OrganizationalUnitIdsUpdate {
   /**
-   * <p>The replacement list of organizational units. Accounts in nested organizational units under a listed organizational unit are included.</p>
+   * The replacement list of organizational units. Accounts in nested organizational units under a listed organizational unit are included.
+   *
    * @public
    */
   export interface OrganizationalUnitIdsMember {
@@ -7018,7 +8332,8 @@ export namespace OrganizationalUnitIdsUpdate {
   }
 
   /**
-   * <p>Specifies whether to clear OU scoping and evaluate the entire organization.</p>
+   * Specifies whether to clear OU scoping and evaluate the entire organization.
+   *
    * @public
    */
   export interface ClearedMember {
@@ -7052,49 +8367,70 @@ export namespace OrganizationalUnitIdsUpdate {
  */
 export interface UpdateEnvironmentInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>A description of the environment.</p>
+   * A description of the environment.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The update to the identity store configuration. You can provide a new configuration or disable the identity store.</p>
+   * The update to the identity store configuration. You can provide a new configuration or disable the identity store.
+   *
    * @public
    */
   identityStore?: IdentityStoreUpdate | undefined;
 
   /**
-   * <p>The IAM role that AWS Assurance assumes to issue temporary credentials to operators who use your application. The role's trust policy must allow the AWS Assurance service principal to call <code>sts:AssumeRole</code>.</p>
+   * The IAM role that AWS Assurance assumes to issue temporary credentials to operators who use your application. The role's trust policy
+   * must allow the AWS Assurance service principal to call `sts:AssumeRole`.
+   *
    * @public
    */
   operatorRole?: string | undefined;
 
   /**
-   * <p>The ARN of the AWS KMS key that encrypts evidence. To change the key, specify a new ARN. To remove the key, specify an empty string.</p>
+   * The ARN of the AWS KMS key that encrypts evidence. To change the key, specify a new ARN. To remove the key, specify an empty string.
+   *
    * @public
    */
   kmsKeyArn?: string | undefined;
 
   /**
-   * <p>The AWS Regions to evaluate across. Replaces existing list. Send empty list to revert to all generally available Regions in the partition.</p>
+   * The AWS Regions to evaluate across. Replaces existing list. Send empty list to revert to all generally available Regions in the
+   * partition.
+   *
    * @public
    */
   regions?: string[] | undefined;
 
   /**
-   * <p>The set of AWS accounts this environment evaluates.</p> <p>ORGANIZATION: convert the environment into an organization environment. Only valid when the environment is owned by the organization's management account and AWS Organizations trusted access for AWS Assurance is enabled; you must be in that organization. Idempotent when the scope is already ORGANIZATION.</p> <p>SINGLE_ACCOUNT: revert the environment to evaluating only its own account. This operation is idempotent when the scope is already SINGLE_ACCOUNT. After this change, the environment no longer evaluates organization member accounts.</p> <p>null or omitted: leaves the environment's scope unchanged.</p>
+   * The set of AWS accounts this environment evaluates.
+   *
+   * ORGANIZATION: convert the environment into an organization environment. Only valid when the environment is owned by the organization's
+   * management account and AWS Organizations trusted access for AWS Assurance is enabled; you must be in that organization. Idempotent when
+   * the scope is already ORGANIZATION.
+   *
+   * SINGLE_ACCOUNT: revert the environment to evaluating only its own account. This operation is idempotent when the scope is already
+   * SINGLE_ACCOUNT. After this change, the environment no longer evaluates organization member accounts.
+   *
+   * null or omitted: leaves the environment's scope unchanged.
+   *
    * @public
    */
   environmentScope?: EnvironmentScope | undefined;
 
   /**
-   * <p>The replacement organizational unit scope for the environment. Provide a replacement list of organizational units, or set cleared to evaluate the entire organization. Only valid on an organization environment, or together with a scope change to ORGANIZATION. Null or omitted leaves organizational unit scoping unchanged.</p>
+   * The replacement organizational unit scope for the environment. Provide a replacement list of organizational units, or set cleared to
+   * evaluate the entire organization. Only valid on an organization environment, or together with a scope change to ORGANIZATION. Null or
+   * omitted leaves organizational unit scoping unchanged.
+   *
    * @public
    */
   organizationalUnitIds?: OrganizationalUnitIdsUpdate | undefined;
@@ -7110,49 +8446,64 @@ export interface UpdateEnvironmentOutput {}
  */
 export interface UpdateEvidenceInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The unique identifier of the evidence item.</p>
+   * The unique identifier of the evidence item.
+   *
    * @public
    */
   evidenceId: string | undefined;
 
   /**
-   * <p>The optional new title.</p>
+   * The optional new title.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>The optional new description.</p>
+   * The optional new description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The control links to add.</p>
+   * The control links to add.
+   *
    * @public
    */
   addControlReferenceLinks?: ControlReference[] | undefined;
 
   /**
-   * <p>The control links to remove. AWS Assurance doesn't suggest removed links again.</p>
+   * The control links to remove. AWS Assurance doesn't suggest removed links again.
+   *
    * @public
    */
   removeControlReferenceLinks?: ControlReference[] | undefined;
 
   /**
-   * <p>Controls whether AWS Assurance analyzes the latest version of the evidence again and suggests new control links. Specify one of the following values:</p> <ul> <li> <p> <code>AUTO</code> – Starts an analysis. The analysis only adds links. It keeps existing links, and it doesn't suggest links that you removed.</p> </li> <li> <p> <code>MANUAL</code> – Doesn't run an analysis. This is the default if you omit this parameter.</p> </li> </ul> <p>You can't specify <code>DISABLED</code>. If an analysis that started less than 10 minutes ago is still running, AWS Assurance returns a <code>ConflictException</code>. Other changes in the same request might already be applied, so it's safe to retry.</p>
+   * Controls whether AWS Assurance analyzes the latest version of the evidence again and suggests new control links. Specify one of the
+   * following values:
+   *
+   * - `AUTO` – Starts an analysis. The analysis only adds links. It keeps existing links, and it doesn't suggest links that you removed.
+   * - `MANUAL` – Doesn't run an analysis. This is the default if you omit this parameter.
+   *
+   * You can't specify `DISABLED`. If an analysis that started less than 10 minutes ago is still running, AWS Assurance returns a
+   * `ConflictException`. Other changes in the same request might already be applied, so it's safe to retry.
+   *
    * @public
    */
   linkMode?: LinkMode | undefined;
@@ -7168,31 +8519,36 @@ export interface UpdateEvidenceOutput {}
  */
 export interface UpdateFrameworkInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The human-readable title of the framework.</p>
+   * The human-readable title of the framework.
+   *
    * @public
    */
   title?: string | undefined;
 
   /**
-   * <p>A description of the framework.</p>
+   * A description of the framework.
+   *
    * @public
    */
   description?: string | undefined;
@@ -7203,7 +8559,8 @@ export interface UpdateFrameworkInput {
  */
 export interface UpdateFrameworkOutput {
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: Framework | undefined;
@@ -7214,31 +8571,36 @@ export interface UpdateFrameworkOutput {
  */
 export interface UpdatePermissionSetInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The identifier of the permission set.</p>
+   * The identifier of the permission set.
+   *
    * @public
    */
   permissionSetId: string | undefined;
 
   /**
-   * <p>The name of the permission set.</p>
+   * The name of the permission set.
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>A description of the permission set.</p>
+   * A description of the permission set.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The permissions granted by the permission set.</p>
+   * The permissions granted by the permission set.
+   *
    * @public
    */
   permissions?: string[] | undefined;
@@ -7254,19 +8616,22 @@ export interface UpdatePermissionSetOutput {}
  */
 export interface UpdateProjectInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The filters that determine which resources are in scope.</p>
+   * The filters that determine which resources are in scope.
+   *
    * @public
    */
   resourceFilters?: string[] | undefined;
@@ -7277,13 +8642,15 @@ export interface UpdateProjectInput {
  */
 export interface UpdateProjectOutput {
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project?: string | undefined;
 
   /**
-   * <p>The filters that determine which resources are in scope.</p>
+   * The filters that determine which resources are in scope.
+   *
    * @public
    */
   resourceFilters?: string[] | undefined;
@@ -7294,61 +8661,71 @@ export interface UpdateProjectOutput {
  */
 export interface UpdateTaskInput {
   /**
-   * <p>The ARN of this governance environment.</p>
+   * The ARN of this governance environment.
+   *
    * @public
    */
   environmentArn: string | undefined;
 
   /**
-   * <p>The name of the project.</p>
+   * The name of the project.
+   *
    * @public
    */
   project: string | undefined;
 
   /**
-   * <p>The name of the compliance framework.</p>
+   * The name of the compliance framework.
+   *
    * @public
    */
   framework: string | undefined;
 
   /**
-   * <p>The version of the compliance framework.</p>
+   * The version of the compliance framework.
+   *
    * @public
    */
   frameworkVersion: string | undefined;
 
   /**
-   * <p>The control identifier. Optional. If omitted, the operation applies to the full framework.</p>
+   * The control identifier. Optional. If omitted, the operation applies to the full framework.
+   *
    * @public
    */
   controlId: string | undefined;
 
   /**
-   * <p>The identifier of the assessment.</p>
+   * The identifier of the assessment.
+   *
    * @public
    */
   assessmentId?: string | undefined;
 
   /**
-   * <p>The identifier of the task.</p>
+   * The identifier of the task.
+   *
    * @public
    */
   taskId: string | undefined;
 
   /**
-   * <p>The lifecycle state to set on the task.</p>
+   * The lifecycle state to set on the task.
+   *
    * @public
    */
   status?: TaskStatus | undefined;
 
   /**
-   * <p>The new deadline for the task.</p>
+   * The new deadline for the task.
+   *
    * @public
    */
   dueAt?: Date | undefined;
 
   /**
-   * <p>The relative priority of the item.</p>
+   * The relative priority of the item.
+   *
    * @public
    */
   priority?: TaskPriority | undefined;
@@ -7359,7 +8736,8 @@ export interface UpdateTaskInput {
  */
 export interface UpdateTaskOutput {
   /**
-   * <p>The remediation task after the update, including its status, priority and due date.</p>
+   * The remediation task after the update, including its status, priority and due date.
+   *
    * @public
    */
   task: Task | undefined;

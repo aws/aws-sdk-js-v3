@@ -23,7 +23,8 @@ export interface CreateRuntimeCommandInput extends CreateRuntimeRequest {}
 export interface CreateRuntimeCommandOutput extends CreateRuntimeResponse, __MetadataBearer {}
 
 /**
- * Creates a customer-managed runtime, a resource providing a centrally managed execution environment for your Lambda functions. The runtime resource is the parent of the runtime version and runtime alias child resources.
+ * Creates a customer-managed runtime, a resource providing a centrally managed execution environment for your Lambda functions. The
+ * runtime resource is the parent of the runtime version and runtime alias child resources.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,23 +73,30 @@ export interface CreateRuntimeCommandOutput extends CreateRuntimeResponse, __Met
  * @see {@link LambdaCoreClientResolvedConfig | config} for LambdaCoreClient's `config` shape.
  *
  * @throws {@link InvalidParameterValueException} (client fault)
- *  <p>One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.</p>
+ *
+ * One of the parameters in the request is not valid. Check the error message for details about which parameter failed validation.
  *
  * @throws {@link ResourceConflictException} (client fault)
- *  <p>The request could not be completed due to a conflict with the current state of the resource. For example, attempting to modify a resource that is not in a state that permits the operation.</p>
+ *
+ * The request could not be completed due to a conflict with the current state of the resource. For example, attempting to modify a
+ * resource that is not in a state that permits the operation.
  *
  * @throws {@link ServiceException} (server fault)
- *  <p>An internal service error occurred. Retry the request with exponential backoff.</p>
+ *
+ * An internal service error occurred. Retry the request with exponential backoff.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota for your account. Request a quota increase or reduce the number of resources in use, then retry the request.</p>
+ *
+ * The request would exceed a service quota for your account. Request a quota increase or reduce the number of resources in use, then
+ * retry the request.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>The request was throttled due to exceeding the allowed request rate. Retry the request after a brief wait using exponential backoff.</p>
+ *
+ * The request was throttled due to exceeding the allowed request rate. Retry the request after a brief wait using exponential backoff.
  *
  * @throws {@link LambdaCoreServiceException}
- * <p>Base exception class for all service exceptions from LambdaCore service.</p>
  *
+ * Base exception class for all service exceptions from LambdaCore service.
  *
  * @example Create a runtime
  * ```javascript

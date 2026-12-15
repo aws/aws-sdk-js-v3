@@ -26,7 +26,8 @@ export interface ListConnectorDefinitionVersionsCommandInput extends ListConnect
 export interface ListConnectorDefinitionVersionsCommandOutput extends ListConnectorDefinitionVersionsResponse, __MetadataBearer {}
 
 /**
- * Lists the versions of a connector definition, which are containers for connectors. Connectors run on the Greengrass core and contain built-in integration with local infrastructure, device protocols, AWS, and other cloud services.
+ * Lists the versions of a connector definition, which are containers for connectors. Connectors run on the Greengrass core and contain
+ * built-in integration with local infrastructure, device protocols, AWS, and other cloud services.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,8 +67,8 @@ export interface ListConnectorDefinitionVersionsCommandOutput extends ListConnec
  *  General error information.
  *
  * @throws {@link GreengrassServiceException}
- * <p>Base exception class for all service exceptions from Greengrass service.</p>
  *
+ * Base exception class for all service exceptions from Greengrass service.
  *
  * @public
  */

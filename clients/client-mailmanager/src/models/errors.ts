@@ -5,7 +5,8 @@ import type { ValidationExceptionReason } from "./enums";
 import { MailManagerServiceException as __BaseException } from "./MailManagerServiceException";
 
 /**
- * <p>Occurs when a user is denied access to a specific resource or action.</p>
+ * Occurs when a user is denied access to a specific resource or action.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -28,7 +29,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request configuration has conflicts. For details, see the accompanying error message.</p>
+ * The request configuration has conflicts. For details, see the accompanying error message.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -51,7 +53,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>Occurs when a requested resource is not found.</p>
+ * Occurs when a requested resource is not found.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -74,7 +77,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>Occurs when an operation exceeds a predefined service quota or limit.</p>
+ * Occurs when an operation exceeds a predefined service quota or limit.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -97,7 +101,8 @@ export class ServiceQuotaExceededException extends __BaseException {
 }
 
 /**
- * <p>The request validation has failed. For details, see the accompanying error message.</p>
+ * The request validation has failed. For details, see the accompanying error message.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -106,7 +111,13 @@ export class ValidationException extends __BaseException {
   readonly $fault = "client" as const;
   Message?: string | undefined;
   /**
-   * <p>The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:</p> <ul> <li> <p> <code>SECRET_NOT_FOUND</code> – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.</p> </li> <li> <p> <code>CANNOT_ACCESS_SECRET</code> – The resource policy of the secret does not allow access to the secret.</p> </li> <li> <p> <code>CANNOT_DECRYPT_SECRET</code> – The KMS key of the secret cannot decrypt the secret.</p> </li> <li> <p> <code>SECRET_HAS_INCORRECT_FORMAT</code> – The content of the secret is in a format that Amazon SES does not understand.</p> </li> </ul>
+   * The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:
+   *
+   * - `SECRET_NOT_FOUND` – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.
+   * - `CANNOT_ACCESS_SECRET` – The resource policy of the secret does not allow access to the secret.
+   * - `CANNOT_DECRYPT_SECRET` – The KMS key of the secret cannot decrypt the secret.
+   * - `SECRET_HAS_INCORRECT_FORMAT` – The content of the secret is in a format that Amazon SES does not understand.
+   *
    * @public
    */
   Reason?: ValidationExceptionReason | undefined;
@@ -126,7 +137,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>Occurs when a service's request rate limit is exceeded, resulting in throttling of further requests.</p>
+ * Occurs when a service's request rate limit is exceeded, resulting in throttling of further requests.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {

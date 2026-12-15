@@ -23,7 +23,8 @@ export interface UpdateMonitorSettingsCommandInput extends UpdateMonitorSettings
 export interface UpdateMonitorSettingsCommandOutput extends UpdateMonitorSettingsResponse, __MetadataBearer {}
 
 /**
- * Updates the settings for a Deadline Cloud monitor. Keys present in the request are upserted; keys absent are left unchanged. Send an empty string value to delete a key.
+ * Updates the settings for a Deadline Cloud monitor. Keys present in the request are upserted; keys absent are left unchanged. Send an
+ * empty string value to delete a key.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,8 +67,8 @@ export interface UpdateMonitorSettingsCommandOutput extends UpdateMonitorSetting
  *  The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters.
  *
  * @throws {@link DeadlineServiceException}
- * <p>Base exception class for all service exceptions from Deadline service.</p>
  *
+ * Base exception class for all service exceptions from Deadline service.
  *
  * @example Update monitor settings
  * ```javascript

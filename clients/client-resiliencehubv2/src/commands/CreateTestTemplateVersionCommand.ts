@@ -23,7 +23,13 @@ export interface CreateTestTemplateVersionCommandInput extends CreateTestTemplat
 export interface CreateTestTemplateVersionCommandOutput extends CreateTestTemplateVersionResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a new version of a custom test template. You must specify at least one of <code>evaluationCriteria</code>, <code>actions</code>, or <code>versionDescription</code>. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version.</p> <p>Tests that you pinned to an earlier version keep using that version until you update them. You can't create versions of recommended test templates.</p>
+ * Creates a new version of a custom test template. You must specify at least one of `evaluationCriteria`, `actions`, or
+ * `versionDescription`. Every request creates a new version, even if it matches the previous version. The new version becomes the latest
+ * version of the template, and fields that you don't specify keep their values from the previous latest version.
+ *
+ * Tests that you pinned to an earlier version keep using that version until you update them. You can't create versions of recommended
+ * test templates.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -106,26 +112,32 @@ export interface CreateTestTemplateVersionCommandOutput extends CreateTestTempla
  * @see {@link Resiliencehubv2ClientResolvedConfig | config} for Resiliencehubv2Client's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access denied — caller lacks required permissions.</p>
+ *
+ * Access denied — caller lacks required permissions.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Conflict — resource already exists.</p>
+ *
+ * Conflict — resource already exists.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Internal service error.</p>
+ *
+ * Internal service error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>Resource not found.</p>
+ *
+ * Resource not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Too many requests — rate limit exceeded.</p>
+ *
+ * Too many requests — rate limit exceeded.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Validation error — invalid input parameters.</p>
+ *
+ * Validation error — invalid input parameters.
  *
  * @throws {@link Resiliencehubv2ServiceException}
- * <p>Base exception class for all service exceptions from Resiliencehubv2 service.</p>
  *
+ * Base exception class for all service exceptions from Resiliencehubv2 service.
  *
  * @public
  */

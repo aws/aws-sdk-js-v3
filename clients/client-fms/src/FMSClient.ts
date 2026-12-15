@@ -420,7 +420,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -460,18 +461,19 @@ export type FMSClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of FMSClient class. This is resolved and normalized from the {@link FMSClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of FMSClient class. This is resolved and normalized from the
+ *  {@link FMSClientConfig | constructor configuration interface}.
  */
 export interface FMSClientResolvedConfig extends FMSClientResolvedConfigType {}
 
 /**
- * <p>This is the <i>Firewall Manager API Reference</i>. This guide is for
- *       developers who need detailed information about the Firewall Manager API actions, data
- *       types, and errors. For detailed information about Firewall Manager features, see the
- *         <a href="https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html">Firewall Manager Developer Guide</a>.</p>
- *          <p>Some API actions require explicit resource permissions. For information, see the developer guide topic
- *         <a href="https://docs.aws.amazon.com/waf/latest/developerguide/fms-security_iam_service-with-iam.html#fms-security_iam_service-with-iam-roles-service">Service roles for Firewall Manager</a>.
- * </p>
+ * This is the *Firewall Manager API Reference*. This guide is for developers who need detailed information about the Firewall Manager API
+ * actions, data types, and errors. For detailed information about Firewall Manager features, see the [Firewall Manager Developer
+ * Guide](https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html).
+ *
+ * Some API actions require explicit resource permissions. For information, see the developer guide topic [Service roles for Firewall
+ * Manager](https://docs.aws.amazon.com/waf/latest/developerguide/fms-security_iam_service-with-iam.html#fms-security_iam_service-with-iam-roles-service).
+ *
  * @public
  */
 export class FMSClient extends __Client<
@@ -481,7 +483,8 @@ export class FMSClient extends __Client<
   FMSClientResolvedConfig
 > {
   /**
-   * The resolved configuration of FMSClient class. This is resolved and normalized from the {@link FMSClientConfig | constructor configuration interface}.
+   * The resolved configuration of FMSClient class. This is resolved and normalized from the
+   * {@link FMSClientConfig | constructor configuration interface}.
    */
   readonly config: FMSClientResolvedConfig;
 

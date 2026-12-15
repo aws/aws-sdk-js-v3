@@ -2854,7 +2854,7 @@ export var ResultData$: StaticStructureSchema = [3, n0, _RDes,
 export var RetrievalConfiguration$: StaticStructureSchema = [3, n0, _RCe,
   0,
   [_kS, _fi, _nOR, _oKBST],
-  [() => KnowledgeSource$, () => RetrievalFilterConfiguration$, 1, 0], 1
+  [() => KnowledgeSource$, [() => RetrievalFilterConfiguration$, 0], 1, 0], 1
 ];
 export var RetrieveError$: StaticStructureSchema = [3, n0, _RE,
   0,
@@ -2864,7 +2864,7 @@ export var RetrieveError$: StaticStructureSchema = [3, n0, _RE,
 export var RetrieveRequest$: StaticStructureSchema = [3, n0, _RR,
   0,
   [_aI, _rCet, _rQ],
-  [[0, 1], () => RetrievalConfiguration$, [() => NonEmptySensitiveString, 0]], 3
+  [[0, 1], [() => RetrievalConfiguration$, 0], [() => NonEmptySensitiveString, 0]], 3
 ];
 export var RetrieveResponse$: StaticStructureSchema = [3, n0, _RRe,
   0,
@@ -3516,7 +3516,8 @@ var ReplicaKmsKeyList: StaticListSchema = [1, n0, _RKKL,
   0, () => ReplicaKmsKey$
 ];
 var RetrievalFilterList: StaticListSchema = [1, n0, _RFL,
-  0, () => RetrievalFilterConfiguration$
+  0, [() => RetrievalFilterConfiguration$,
+    0]
 ];
 var RetrieveErrorList: StaticListSchema = [1, n0, _REL,
   0, () => RetrieveError$
@@ -3753,7 +3754,7 @@ export var RecommendationTriggerData$: StaticUnionSchema = [4, n0, _RTD,
 export var RetrievalFilterConfiguration$: StaticUnionSchema = [4, n0, _RFC,
   0,
   [_aAn, _eq, _gT, _gTOE, _in_, _lTe, _lTOE, _lCi, _nE, _nI, _oA, _sW, _sCt],
-  [() => RetrievalFilterList, () => FilterAttribute$, () => FilterAttribute$, () => FilterAttribute$, () => FilterAttribute$, () => FilterAttribute$, () => FilterAttribute$, () => FilterAttribute$, () => FilterAttribute$, () => FilterAttribute$, () => RetrievalFilterList, () => FilterAttribute$, () => FilterAttribute$]
+  [[() => RetrievalFilterList, 0], [() => FilterAttribute$, 0], [() => FilterAttribute$, 0], [() => FilterAttribute$, 0], [() => FilterAttribute$, 0], [() => FilterAttribute$, 0], [() => FilterAttribute$, 0], [() => FilterAttribute$, 0], [() => FilterAttribute$, 0], [() => FilterAttribute$, 0], [() => RetrievalFilterList, 0], [() => FilterAttribute$, 0], [() => FilterAttribute$, 0]]
 ];
 export var RuntimeSessionDataValue$: StaticUnionSchema = [4, n0, _RSDV,
   0,

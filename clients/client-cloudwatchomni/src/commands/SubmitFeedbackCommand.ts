@@ -64,8 +64,8 @@ export interface SubmitFeedbackCommandOutput extends SubmitFeedbackOutput, __Met
  *  A parameter is specified incorrectly.
  *
  * @throws {@link CloudWatchOmniServiceException}
- * <p>Base exception class for all service exceptions from CloudWatchOmni service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatchOmni service.
  *
  * @example Send free-text feedback
  * ```javascript

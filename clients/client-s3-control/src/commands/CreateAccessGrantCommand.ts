@@ -23,17 +23,22 @@ export interface CreateAccessGrantCommandInput extends CreateAccessGrantRequest 
 export interface CreateAccessGrantCommandOutput extends CreateAccessGrantResult, __MetadataBearer {}
 
 /**
- * <p>Creates an access grant that gives a grantee access to your S3 data. The grantee can be an IAM user or role, a directory user or group, or an attribute. Before you can create a grant, you must have an S3 Access Grants instance in the same Region as the S3 data. You can create an S3 Access Grants instance using the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html">CreateAccessGrantsInstance</a>. You must also have registered at least one S3 data location in your S3 Access Grants instance using <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsLocation.html">CreateAccessGrantsLocation</a>.  </p>
- *          <dl>
- *             <dt>Permissions</dt>
- *             <dd>
- *                <p>You must have the <code>s3:CreateAccessGrant</code> permission to use this operation. </p>
- *             </dd>
- *             <dt>Additional Permissions</dt>
- *             <dd>
- *                <p>To create a grant with an <code>ApplicationArn</code>, you must also have the <code>sso:DescribeInstance</code> permission. Other grants don't require additional permissions.</p>
- *             </dd>
- *          </dl>
+ * Creates an access grant that gives a grantee access to your S3 data. The grantee can be an IAM user or role, a directory user or group,
+ * or an attribute. Before you can create a grant, you must have an S3 Access Grants instance in the same Region as the S3 data. You can
+ * create an S3 Access Grants instance using the
+ * [CreateAccessGrantsInstance](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html). You must
+ * also have registered at least one S3 data location in your S3 Access Grants instance using
+ * [CreateAccessGrantsLocation](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsLocation.html).
+ *
+ * - **Permissions**
+ *
+ *   You must have the `s3:CreateAccessGrant` permission to use this operation.
+ *
+ * - **Additional Permissions**
+ *
+ *   To create a grant with an `ApplicationArn`, you must also have the `sso:DescribeInstance` permission. Other grants don't require
+ *   additional permissions.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -90,8 +95,8 @@ export interface CreateAccessGrantCommandOutput extends CreateAccessGrantResult,
  * @see {@link S3ControlClientResolvedConfig | config} for S3ControlClient's `config` shape.
  *
  * @throws {@link S3ControlServiceException}
- * <p>Base exception class for all service exceptions from S3Control service.</p>
  *
+ * Base exception class for all service exceptions from S3Control service.
  *
  * @public
  */

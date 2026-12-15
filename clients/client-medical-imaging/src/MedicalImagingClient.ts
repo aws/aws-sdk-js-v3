@@ -298,7 +298,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -344,12 +345,15 @@ export type MedicalImagingClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of MedicalImagingClient class. This is resolved and normalized from the {@link MedicalImagingClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MedicalImagingClient class. This is resolved and normalized from the
+ *  {@link MedicalImagingClientConfig | constructor configuration interface}.
  */
 export interface MedicalImagingClientResolvedConfig extends MedicalImagingClientResolvedConfigType {}
 
 /**
- * <p>This is the <i>AWS HealthImaging API Reference</i>. For an introduction to the service, see <a href="https://docs.aws.amazon.com/healthimaging/latest/devguide/what-is.html">What is AWS HealthImaging?</a> in the <i>AWS HealthImaging Developer Guide</i>.</p>
+ * This is the *AWS HealthImaging API Reference*. For an introduction to the service, see [What is AWS
+ * HealthImaging?](https://docs.aws.amazon.com/healthimaging/latest/devguide/what-is.html) in the *AWS HealthImaging Developer Guide*.
+ *
  * @public
  */
 export class MedicalImagingClient extends __Client<
@@ -359,7 +363,8 @@ export class MedicalImagingClient extends __Client<
   MedicalImagingClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MedicalImagingClient class. This is resolved and normalized from the {@link MedicalImagingClientConfig | constructor configuration interface}.
+   * The resolved configuration of MedicalImagingClient class. This is resolved and normalized from the
+   * {@link MedicalImagingClientConfig | constructor configuration interface}.
    */
   readonly config: MedicalImagingClientResolvedConfig;
 

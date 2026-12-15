@@ -243,7 +243,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -283,12 +284,16 @@ export type CloudFrontKeyValueStoreClientResolvedConfigType = __SmithyResolvedCo
 /**
  * @public
  *
- *  The resolved configuration interface of CloudFrontKeyValueStoreClient class. This is resolved and normalized from the {@link CloudFrontKeyValueStoreClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudFrontKeyValueStoreClient class. This is resolved and normalized from the
+ *  {@link CloudFrontKeyValueStoreClientConfig | constructor configuration interface}.
  */
 export interface CloudFrontKeyValueStoreClientResolvedConfig extends CloudFrontKeyValueStoreClientResolvedConfigType {}
 
 /**
- * <p>You can use Amazon CloudFront KeyValueStore to view and update data in a key value store resource. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/kvs-with-functions.html">Using CloudFront KeyValueStore</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+ * You can use Amazon CloudFront KeyValueStore to view and update data in a key value store resource. For more information, see [Using
+ * CloudFront KeyValueStore](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/kvs-with-functions.html) in the *Amazon
+ * CloudFront Developer Guide*.
+ *
  * @public
  */
 export class CloudFrontKeyValueStoreClient extends __Client<
@@ -298,7 +303,8 @@ export class CloudFrontKeyValueStoreClient extends __Client<
   CloudFrontKeyValueStoreClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudFrontKeyValueStoreClient class. This is resolved and normalized from the {@link CloudFrontKeyValueStoreClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudFrontKeyValueStoreClient class. This is resolved and normalized from the
+   * {@link CloudFrontKeyValueStoreClientConfig | constructor configuration interface}.
    */
   readonly config: CloudFrontKeyValueStoreClientResolvedConfig;
 

@@ -113,11 +113,11 @@ export type EinvoiceDeliveryDocumentType =
  */
 export const Protocol = {
   /**
-   * <p>The cXML protocol. Use this protocol for every procurement portal other than Zip.</p>
+   * The cXML protocol. Use this protocol for every procurement portal other than Zip.
    */
   CXML: "CXML",
   /**
-   * <p>The Universal Business Language (UBL) protocol. Use this protocol only for Zip.</p>
+   * The Universal Business Language (UBL) protocol. Use this protocol only for Zip.
    */
   UBL: "UBL",
 } as const;
@@ -173,11 +173,11 @@ export type SupplierDomain = (typeof SupplierDomain)[keyof typeof SupplierDomain
  */
 export const DocumentFormat = {
   /**
-   * <p>Commerce eXtensible Markup Language (cXML) 1.2.</p>
+   * Commerce eXtensible Markup Language (cXML) 1.2.
    */
   CXML_1_2: "CXML_1_2",
   /**
-   * <p>OASIS Universal Business Language (UBL) 2.1.</p>
+   * OASIS Universal Business Language (UBL) 2.1.
    */
   UBL_2_1: "UBL_2_1",
 } as const;
@@ -309,11 +309,11 @@ export type ListInvoiceSummariesResourceType =
  */
 export const ProcurementPortalEnv = {
   /**
-   * <p>The production environment.</p>
+   * The production environment.
    */
   PROD: "PROD",
   /**
-   * <p>The sandbox or test environment.</p>
+   * The sandbox or test environment.
    */
   TEST: "TEST",
 } as const;

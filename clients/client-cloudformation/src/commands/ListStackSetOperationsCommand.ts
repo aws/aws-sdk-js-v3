@@ -23,12 +23,14 @@ export interface ListStackSetOperationsCommandInput extends ListStackSetOperatio
 export interface ListStackSetOperationsCommandOutput extends ListStackSetOperationsOutput, __MetadataBearer {}
 
 /**
- * <p>Returns summary information about operations performed on a StackSet.</p>
- *          <p>Reports role provisioning and stack instances deployment progress in <code>StatusDetails.Stages</code>. The breakdown for each Amazon Web Services Region is available only from <a>DescribeStackSetOperation</a>.</p>
- *          <note>
- *             <p>This API provides <i>eventually consistent</i> reads meaning it may take
- *         some time but will eventually return the most up-to-date data.</p>
- *          </note>
+ * Returns summary information about operations performed on a StackSet.
+ *
+ * Reports role provisioning and stack instances deployment progress in `StatusDetails.Stages`. The breakdown for each Amazon Web Services
+ * Region is available only from DescribeStackSetOperation.
+ *
+ * > **Note:** This API provides *eventually consistent* reads meaning it may take some time but will eventually return the most
+ * > up-to-date data.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -104,11 +106,12 @@ export interface ListStackSetOperationsCommandOutput extends ListStackSetOperati
  * @see {@link CloudFormationClientResolvedConfig | config} for CloudFormationClient's `config` shape.
  *
  * @throws {@link StackSetNotFoundException} (client fault)
- *  <p>The specified StackSet doesn't exist.</p>
+ *
+ * The specified StackSet doesn't exist.
  *
  * @throws {@link CloudFormationServiceException}
- * <p>Base exception class for all service exceptions from CloudFormation service.</p>
  *
+ * Base exception class for all service exceptions from CloudFormation service.
  *
  * @public
  */

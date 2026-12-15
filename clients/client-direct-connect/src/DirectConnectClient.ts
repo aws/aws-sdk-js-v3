@@ -621,7 +621,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -661,17 +662,19 @@ export type DirectConnectClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of DirectConnectClient class. This is resolved and normalized from the {@link DirectConnectClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DirectConnectClient class. This is resolved and normalized from the
+ *  {@link DirectConnectClientConfig | constructor configuration interface}.
  */
 export interface DirectConnectClientResolvedConfig extends DirectConnectClientResolvedConfigType {}
 
 /**
- * <p>Direct Connect links your internal network to an Direct Connect location over a standard Ethernet fiber-optic cable.
- *       One end of the cable is connected to your router, the other to an Direct Connect router. With this connection
- *       in place, you can create virtual interfaces directly to the Amazon Web Services Cloud (for example, to Amazon EC2
- *       and Amazon S3) and to Amazon VPC, bypassing Internet service providers in your network path. A
- *       connection provides access to all Amazon Web Services Regions except the China (Beijing) and (China) Ningxia Regions.
- *       Amazon Web Services resources in the China Regions can only be accessed through locations associated with those Regions.</p>
+ * Direct Connect links your internal network to an Direct Connect location over a standard Ethernet fiber-optic cable. One end of the
+ * cable is connected to your router, the other to an Direct Connect router. With this connection in place, you can create virtual
+ * interfaces directly to the Amazon Web Services Cloud (for example, to Amazon EC2 and Amazon S3) and to Amazon VPC, bypassing Internet
+ * service providers in your network path. A connection provides access to all Amazon Web Services Regions except the China (Beijing) and
+ * (China) Ningxia Regions. Amazon Web Services resources in the China Regions can only be accessed through locations associated with
+ * those Regions.
+ *
  * @public
  */
 export class DirectConnectClient extends __Client<
@@ -681,7 +684,8 @@ export class DirectConnectClient extends __Client<
   DirectConnectClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DirectConnectClient class. This is resolved and normalized from the {@link DirectConnectClientConfig | constructor configuration interface}.
+   * The resolved configuration of DirectConnectClient class. This is resolved and normalized from the
+   * {@link DirectConnectClientConfig | constructor configuration interface}.
    */
   readonly config: DirectConnectClientResolvedConfig;
 

@@ -414,7 +414,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -454,15 +455,18 @@ export type ShieldClientResolvedConfigType = __SmithyResolvedConfiguration<__Htt
 /**
  * @public
  *
- *  The resolved configuration interface of ShieldClient class. This is resolved and normalized from the {@link ShieldClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ShieldClient class. This is resolved and normalized from the
+ *  {@link ShieldClientConfig | constructor configuration interface}.
  */
 export interface ShieldClientResolvedConfig extends ShieldClientResolvedConfigType {}
 
 /**
- * <fullname>Shield Advanced</fullname>
- *          <p>This is the <i>Shield Advanced API Reference</i>. This guide is for developers who need detailed information about the Shield Advanced API actions,
- *          data types, and errors. For detailed information about WAF and Shield Advanced features and an overview of how to use the WAF and Shield Advanced APIs, see the
- *          <a href="https://docs.aws.amazon.com/waf/latest/developerguide/">WAF and Shield Developer Guide</a>.</p>
+ * Shield Advanced
+ *
+ * This is the *Shield Advanced API Reference*. This guide is for developers who need detailed information about the Shield Advanced API
+ * actions, data types, and errors. For detailed information about WAF and Shield Advanced features and an overview of how to use the WAF
+ * and Shield Advanced APIs, see the [WAF and Shield Developer Guide](https://docs.aws.amazon.com/waf/latest/developerguide/).
+ *
  * @public
  */
 export class ShieldClient extends __Client<
@@ -472,7 +476,8 @@ export class ShieldClient extends __Client<
   ShieldClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ShieldClient class. This is resolved and normalized from the {@link ShieldClientConfig | constructor configuration interface}.
+   * The resolved configuration of ShieldClient class. This is resolved and normalized from the
+   * {@link ShieldClientConfig | constructor configuration interface}.
    */
   readonly config: ShieldClientResolvedConfig;
 

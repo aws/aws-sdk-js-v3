@@ -26,7 +26,18 @@ export interface PutOrganizationEnrollmentConfigurationCommandInput extends PutO
 export interface PutOrganizationEnrollmentConfigurationCommandOutput extends PutOrganizationEnrollmentConfigurationResponse, __MetadataBearer {}
 
 /**
- * <p> Creates or updates an organization enrollment configuration. The organization enrollment configuration sets the organization rule mode on the specified account, organizational unit (OU), or organization root and enables Automation for affected member accounts that have opted in to Compute Optimizer, including accounts that join later. Changes on an OU or the organization root can take up to 5 minutes. Organization enrollment configurations take precedence over settings made by <code>AssociateAccounts</code> and <code>DisassociateAccounts</code>. You must specify at least one configuration in the request. </p> <note> <p>Only the management account or a delegated administrator can perform this action.</p> <p>Organization enrollment configurations can't be created for the management account.</p> </note>
+ * Creates or updates an organization enrollment configuration. The organization enrollment configuration sets the organization rule mode
+ * on the specified account, organizational unit (OU), or organization root and enables Automation for affected member accounts that have
+ * opted in to Compute Optimizer, including accounts that join later. Changes on an OU or the organization root can take up to 5 minutes.
+ * Organization enrollment configurations take precedence over settings made by `AssociateAccounts` and `DisassociateAccounts`. You must
+ * specify at least one configuration in the request.
+ *
+ * > **Note:**
+ * >
+ * > Only the management account or a delegated administrator can perform this action.
+ * >
+ * > Organization enrollment configurations can't be created for the management account.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -56,38 +67,48 @@ export interface PutOrganizationEnrollmentConfigurationCommandOutput extends Put
  * @see {@link ComputeOptimizerAutomationClientResolvedConfig | config} for ComputeOptimizerAutomationClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p> You do not have sufficient permissions to perform this action. </p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p> The request conflicts with a concurrent change to the same resource. Retry the request. </p>
+ *
+ * The request conflicts with a concurrent change to the same resource. Retry the request.
  *
  * @throws {@link ForbiddenException} (client fault)
- *  <p> You are not authorized to perform this action. </p>
+ *
+ * You are not authorized to perform this action.
  *
  * @throws {@link IdempotencyTokenInUseException} (client fault)
- *  <p> The specified client token is already in use. </p>
+ *
+ * The specified client token is already in use.
  *
  * @throws {@link IdempotentParameterMismatchException} (client fault)
- *  <p>Exception thrown when the same client token is used with different parameters, indicating a mismatch in idempotent request parameters.</p>
+ *
+ * Exception thrown when the same client token is used with different parameters, indicating a mismatch in idempotent request parameters.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p> An internal error occurred while processing the request. </p>
+ *
+ * An internal error occurred while processing the request.
  *
  * @throws {@link InvalidParameterValueException} (client fault)
- *  <p> One or more parameter values are not valid. </p>
+ *
+ * One or more parameter values are not valid.
  *
  * @throws {@link OptInRequiredException} (client fault)
- *  <p> The account must be opted in to Compute Optimizer Automation before performing this action. </p>
+ *
+ * The account must be opted in to Compute Optimizer Automation before performing this action.
  *
  * @throws {@link ServiceUnavailableException} (server fault)
- *  <p> The service is temporarily unavailable. </p>
+ *
+ * The service is temporarily unavailable.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p> The request was denied due to request throttling. </p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ComputeOptimizerAutomationServiceException}
- * <p>Base exception class for all service exceptions from ComputeOptimizerAutomation service.</p>
  *
+ * Base exception class for all service exceptions from ComputeOptimizerAutomation service.
  *
  * @public
  */

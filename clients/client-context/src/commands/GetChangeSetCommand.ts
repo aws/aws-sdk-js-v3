@@ -23,7 +23,9 @@ export interface GetChangeSetCommandInput extends GetChangeSetRequest {}
 export interface GetChangeSetCommandOutput extends GetChangeSetResponse, __MetadataBearer {}
 
 /**
- * <p>Returns one change set's metadata: its <code>status</code> and the other fields of the change set, without its operations. To see what the change set wrote, list its operations with ListChangeSetOperations. For <code>changeSetId</code>, pass a change set's <code>id</code> from ListChangeSets.</p>
+ * Returns one change set's metadata: its `status` and the other fields of the change set, without its operations. To see what the change
+ * set wrote, list its operations with ListChangeSetOperations. For `changeSetId`, pass a change set's `id` from ListChangeSets.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -63,23 +65,28 @@ export interface GetChangeSetCommandOutput extends GetChangeSetResponse, __Metad
  * @see {@link ContextClientResolvedConfig | config} for ContextClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.</p>
+ *
+ * The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.</p>
+ *
+ * You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an internal error. Retry the request.</p>
+ *
+ * The request failed because of an internal error. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because it exceeded a request rate quota. Wait, then retry the request.</p>
+ *
+ * The request was denied because it exceeded a request rate quota. Wait, then retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.</p>
+ *
+ * The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.
  *
  * @throws {@link ContextServiceException}
- * <p>Base exception class for all service exceptions from Context service.</p>
  *
+ * Base exception class for all service exceptions from Context service.
  *
  * @example Get a change set
  * ```javascript

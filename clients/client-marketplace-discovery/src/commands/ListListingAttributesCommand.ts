@@ -23,7 +23,13 @@ export interface ListListingAttributesCommandInput extends ListListingAttributes
 export interface ListListingAttributesCommandOutput extends ListListingAttributesOutput, __MetadataBearer {}
 
 /**
- * <p>Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <important> <p> <b>Do not depend on the order of attribute types in the response.</b> The order does not follow the order of the values in <code>attributeTypes</code>. The service does not guarantee any order between attribute types, and the order can change without notice. You should identify each entry by the attribute type it contains instead of relying on its position in the list.</p> </important>
+ * Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in
+ * pages. Use `nextToken` to retrieve the next page.
+ *
+ * > **Important:** **Do not depend on the order of attribute types in the response.** The order does not follow the order of the values
+ * > in `attributeTypes`. The service does not guarantee any order between attribute types, and the order can change without notice. You
+ * > should identify each entry by the attribute type it contains instead of relying on its position in the list.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -138,23 +144,30 @@ export interface ListListingAttributesCommandOutput extends ListListingAttribute
  * @see {@link MarketplaceDiscoveryClientResolvedConfig | config} for MarketplaceDiscoveryClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
+ *
+ * The specified resource doesn't exist. Verify that the identifier is correct.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
+ *
+ * You don't have sufficient access to perform this operation. For the permissions that each operation requires, see [Access control for
+ * the AWS Marketplace Discovery API](https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html) in
+ * the *AWS Marketplace Developer Guide*.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Unexpected error during processing of the request.</p>
+ *
+ * Unexpected error during processing of the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
+ *
+ * The request was denied due to request throttling. Reduce the frequency of your requests and retry.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service. Check the `reason` field for the constraint that failed.
  *
  * @throws {@link MarketplaceDiscoveryServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceDiscovery service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceDiscovery service.
  *
  * @example List case studies for a listing
  * ```javascript

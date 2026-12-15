@@ -23,34 +23,22 @@ export interface FailoverVolumesCommandInput extends FailoverVolumesRequest {}
 export interface FailoverVolumesCommandOutput extends FailoverVolumesResult, __MetadataBearer {}
 
 /**
- * <p>Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or fails
- *       over all Multi-AZ volumes that are attached to an instance and have their active replica in the
- *       instance's Availability Zone. During a failover, EBS promotes the standby replica to the active
- *       replica. After the failover, the volume's active and standby Availability Zones are swapped.</p>
- *          <p>Specify either a <code>VolumeId</code> or an <code>InstanceId</code>:</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <code>VolumeId</code>: Fails over the specified volume.</p>
- *             </li>
- *             <li>
- *                <p>
- *                   <code>InstanceId</code>: Fails over all Multi-AZ volumes that are attached to the
- *           instance and have their active replica in the instance's Availability Zone. The following
- *           attached volumes are not failed over:</p>
- *                <ul>
- *                   <li>
- *                      <p>Volumes that are not Multi-AZ volumes.</p>
- *                   </li>
- *                   <li>
- *                      <p>Multi-AZ volumes whose standby replica is in the instance's Availability Zone.</p>
- *                   </li>
- *                </ul>
- *                <p>When you specify <code>InstanceId</code>, all of the volumes fail over together, and the
- *           failover is crash-consistent across all of the volumes. The failover is atomic: either all
- *           of the volumes fail over, or none of them do.</p>
- *             </li>
- *          </ul>
+ * Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or fails over all Multi-AZ volumes that are attached
+ * to an instance and have their active replica in the instance's Availability Zone. During a failover, EBS promotes the standby replica
+ * to the active replica. After the failover, the volume's active and standby Availability Zones are swapped.
+ *
+ * Specify either a `VolumeId` or an `InstanceId`:
+ *
+ * - `VolumeId`: Fails over the specified volume.
+ * - `InstanceId`: Fails over all Multi-AZ volumes that are attached to the instance and have their active replica in the instance's
+ *   Availability Zone. The following attached volumes are not failed over:
+ *
+ *   - Volumes that are not Multi-AZ volumes.
+ *   - Multi-AZ volumes whose standby replica is in the instance's Availability Zone.
+ *
+ *   When you specify `InstanceId`, all of the volumes fail over together, and the failover is crash-consistent across all of the volumes.
+ *   The failover is atomic: either all of the volumes fail over, or none of them do.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -101,8 +89,8 @@ export interface FailoverVolumesCommandOutput extends FailoverVolumesResult, __M
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @public
  */

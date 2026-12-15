@@ -26,21 +26,23 @@ export interface DisableOrganizationLevelResourcesCommandInput extends DisableOr
 export interface DisableOrganizationLevelResourcesCommandOutput extends DisableOrganizationLevelResourcesResponse, __MetadataBearer {}
 
 /**
- * <p>Disables your organization's ability to create organization-level resources. An
- *             organization-level resource is an IAM resource that your organization owns instead of
- *             an individual Amazon Web Services account owning it. After you disable this capability, your
- *             organization returns to its default state and cannot create organization-level resources
- *             until the management account enables the capability again.</p>
- *          <p>The organization-level resources that this capability governs include workload
- *             identity providers and workload identity templates that you create with a
- *                 <code>ResourceScope</code> of <code>ORGANIZATION</code>.</p>
- *          <p>Delete your organization's organization-level resources before you call this
- *             operation. If any organization-level resource still exists, IAM rejects the request
- *             with <code>OrganizationLevelResourcesExistException</code>. To delete an
- *             organization-scoped workload identity provider or workload identity template, see <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html">DeleteWorkloadIdentityProvider</a> and <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html">DeleteWorkloadIdentityTemplate</a>.</p>
- *          <p>This operation acts on the organization that the calling account belongs to. Only the
- *             management account of that organization can call this operation. A delegated
- *             administrator for IAM cannot call it.</p>
+ * Disables your organization's ability to create organization-level resources. An organization-level resource is an IAM resource that
+ * your organization owns instead of an individual Amazon Web Services account owning it. After you disable this capability, your
+ * organization returns to its default state and cannot create organization-level resources until the management account enables the
+ * capability again.
+ *
+ * The organization-level resources that this capability governs include workload identity providers and workload identity templates that
+ * you create with a `ResourceScope` of `ORGANIZATION`.
+ *
+ * Delete your organization's organization-level resources before you call this operation. If any organization-level resource still
+ * exists, IAM rejects the request with `OrganizationLevelResourcesExistException`. To delete an organization-scoped workload identity
+ * provider or workload identity template, see
+ * [DeleteWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProvider.html) and
+ * [DeleteWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityTemplate.html).
+ *
+ * This operation acts on the organization that the calling account belongs to. Only the management account of that organization can call
+ * this operation. A delegated administrator for IAM cannot call it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -68,31 +70,36 @@ export interface DisableOrganizationLevelResourcesCommandOutput extends DisableO
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link CallerIsNotManagementAccountException} (client fault)
- *  <p>The request was rejected because the account making the request is not the management
- *       account for the organization.</p>
+ *
+ * The request was rejected because the account making the request is not the management account for the organization.
  *
  * @throws {@link OrganizationLevelResourcesExistException} (client fault)
- *  <p>The request was rejected because your organization still has organization-level resources.
- *       Delete them before you disable organization-level resources for your organization.</p>
+ *
+ * The request was rejected because your organization still has organization-level resources. Delete them before you disable
+ * organization-level resources for your organization.
  *
  * @throws {@link OrganizationNotFoundException} (client fault)
- *  <p>The request was rejected because no organization is associated with your account.</p>
+ *
+ * The request was rejected because no organization is associated with your account.
  *
  * @throws {@link OrganizationNotInAllFeaturesModeException} (client fault)
- *  <p>The request was rejected because your organization does not have All features enabled. For
- *       more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available feature sets</a> in the <i>Organizations User
- *       Guide</i>.</p>
+ *
+ * The request was rejected because your organization does not have All features enabled. For more information, see [Available feature
+ * sets](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set) in the *Organizations
+ * User Guide*.
  *
  * @throws {@link ServiceAccessNotEnabledException} (client fault)
- *  <p>The request was rejected because trusted access is not enabled for IAM in Organizations. For details, see IAM and Organizations in the <i>Organizations User Guide</i>.</p>
+ *
+ * The request was rejected because trusted access is not enabled for IAM in Organizations. For details, see IAM and Organizations in
+ * the *Organizations User Guide*.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

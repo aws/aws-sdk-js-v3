@@ -6,7 +6,8 @@ import type { CoreNetworkPolicyError, ValidationExceptionField } from "./models_
 import { NetworkManagerServiceException as __BaseException } from "./NetworkManagerServiceException";
 
 /**
- * <p>You do not have sufficient access to perform this action.</p>
+ * You do not have sufficient access to perform this action.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -15,7 +16,10 @@ export class AccessDeniedException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
-   * <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+   * A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this
+   * value rather than on `Message`. These are the same codes that a network scope and a network scope principal carry in `StateReason`, so
+   * a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.
+   *
    * @public
    */
   ReasonCode?: ErrorReasonCode | undefined;
@@ -35,8 +39,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>There was a conflict processing the request. Updating or deleting the resource can
- *             cause an inconsistent state.</p>
+ * There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -45,13 +49,15 @@ export class ConflictException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
-   * <p>The ID of the resource.</p>
+   * The ID of the resource.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The resource type.</p>
+   * The resource type.
+   *
    * @public
    */
   ResourceType: string | undefined;
@@ -72,7 +78,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>The request has failed due to an internal error.</p>
+ * The request has failed due to an internal error.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -81,7 +88,8 @@ export class InternalServerException extends __BaseException {
   readonly $fault = "server" as const;
   Message: string | undefined;
   /**
-   * <p>Indicates when to retry the request.</p>
+   * Indicates when to retry the request.
+   *
    * @public
    */
   RetryAfterSeconds?: number | undefined;
@@ -101,7 +109,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The specified resource could not be found.</p>
+ * The specified resource could not be found.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -110,19 +119,22 @@ export class ResourceNotFoundException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
-   * <p>The ID of the resource.</p>
+   * The ID of the resource.
+   *
    * @public
    */
   ResourceId: string | undefined;
 
   /**
-   * <p>The resource type.</p>
+   * The resource type.
+   *
    * @public
    */
   ResourceType: string | undefined;
 
   /**
-   * <p>The specified resource could not be found.</p>
+   * The specified resource could not be found.
+   *
    * @public
    */
   Context?: Record<string, string> | undefined;
@@ -144,7 +156,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The request was denied due to request throttling.</p>
+ * The request was denied due to request throttling.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -153,7 +166,8 @@ export class ThrottlingException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
-   * <p>Indicates when to retry the request.</p>
+   * Indicates when to retry the request.
+   *
    * @public
    */
   RetryAfterSeconds?: number | undefined;
@@ -173,7 +187,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The input fails to satisfy the constraints.</p>
+ * The input fails to satisfy the constraints.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -182,19 +197,24 @@ export class ValidationException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
-   * <p>The reason for the error.</p>
+   * The reason for the error.
+   *
    * @public
    */
   Reason?: ValidationExceptionReason | undefined;
 
   /**
-   * <p>The fields that caused the error, if applicable.</p>
+   * The fields that caused the error, if applicable.
+   *
    * @public
    */
   Fields?: ValidationExceptionField[] | undefined;
 
   /**
-   * <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+   * A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this
+   * value rather than on `Message`. These are the same codes that a network scope and a network scope principal carry in `StateReason`, so
+   * a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.
+   *
    * @public
    */
   ReasonCode?: ErrorReasonCode | undefined;
@@ -216,7 +236,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>A service limit was exceeded.</p>
+ * A service limit was exceeded.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -224,31 +245,36 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The error message.</p>
+   * The error message.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The ID of the resource.</p>
+   * The ID of the resource.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The resource type.</p>
+   * The resource type.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The limit code.</p>
+   * The limit code.
+   *
    * @public
    */
   LimitCode: string | undefined;
 
   /**
-   * <p>The service code.</p>
+   * The service code.
+   *
    * @public
    */
   ServiceCode: string | undefined;
@@ -271,7 +297,8 @@ export class ServiceQuotaExceededException extends __BaseException {
 }
 
 /**
- * <p>Describes a core network policy exception.</p>
+ * Describes a core network policy exception.
+ *
  * @public
  */
 export class CoreNetworkPolicyException extends __BaseException {
@@ -280,7 +307,8 @@ export class CoreNetworkPolicyException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
-   * <p>Describes a core network policy exception.</p>
+   * Describes a core network policy exception.
+   *
    * @public
    */
   Errors?: CoreNetworkPolicyError[] | undefined;
@@ -300,7 +328,8 @@ export class CoreNetworkPolicyException extends __BaseException {
 }
 
 /**
- * <p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>
+ * You have the required permissions. You specified the `DryRun` parameter, so the request didn't run.
+ *
  * @public
  */
 export class DryRunOperation extends __BaseException {

@@ -23,7 +23,21 @@ export interface GetOAuthTokenCommandInput extends GetOAuthTokenRequest {}
 export interface GetOAuthTokenCommandOutput extends GetOAuthTokenResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves an OAuth access token from a credential provider. The broker authenticates to the provider's authorization server with the client credentials configured on the provider, obtains a token, and returns it — so your workload never handles the provider's client secret.</p> <p>The broker caches the access token it obtains until that token expires, or for up to one hour when the token's own lifetime is longer than an hour. A call made while a cached token is still valid returns that token instead of requesting a new one; set <code>forceAuthentication</code> to bypass the cache and force a fresh request to the authorization server.</p> <p>The grant type you name must be one the provider allows. CLIENT_CREDENTIALS returns a token representing the workload itself; TOKEN_EXCHANGE returns a token that preserves the identity of the caller the workload is acting for; AUTHORIZATION_CODE returns a token representing an end user who granted consent, and requires a consent session that user has already completed, named in <code>sessionUri</code>; JWT_AUTHORIZATION_GRANT presents a signed JWT as the grant, so no client secret is sent on the token request. Of the supported vendors, only Microsoft Entra ID accepts this grant today: Entra implements on-behalf-of delegation with the RFC 7523 JWT bearer grant (<code>urn:ietf:params:oauth:grant-type:jwt-bearer</code>), where other authorization servers use RFC 8693 token exchange.</p>
+ * Retrieves an OAuth access token from a credential provider. The broker authenticates to the provider's authorization server with the
+ * client credentials configured on the provider, obtains a token, and returns it — so your workload never handles the provider's client
+ * secret.
+ *
+ * The broker caches the access token it obtains until that token expires, or for up to one hour when the token's own lifetime is longer
+ * than an hour. A call made while a cached token is still valid returns that token instead of requesting a new one; set
+ * `forceAuthentication` to bypass the cache and force a fresh request to the authorization server.
+ *
+ * The grant type you name must be one the provider allows. CLIENT_CREDENTIALS returns a token representing the workload itself;
+ * TOKEN_EXCHANGE returns a token that preserves the identity of the caller the workload is acting for; AUTHORIZATION_CODE returns a token
+ * representing an end user who granted consent, and requires a consent session that user has already completed, named in `sessionUri`;
+ * JWT_AUTHORIZATION_GRANT presents a signed JWT as the grant, so no client secret is sent on the token request. Of the supported vendors,
+ * only Microsoft Entra ID accepts this grant today: Entra implements on-behalf-of delegation with the RFC 7523 JWT bearer grant
+ * (`urn:ietf:params:oauth:grant-type:jwt-bearer`), where other authorization servers use RFC 8693 token exchange.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -67,29 +81,44 @@ export interface GetOAuthTokenCommandOutput extends GetOAuthTokenResponse, __Met
  * @see {@link CredentialBrokerClientResolvedConfig | config} for CredentialBrokerClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>
+ *
+ * The caller is not authorized to perform the request, or a resource the request depends on refused access. `reason` distinguishes a
+ * denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or
+ * external identity provider, which usually points at a permission or configuration fix outside this API.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or update, read the resource back before retrying. Retryable: the same request may succeed later.</p>
+ *
+ * The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or
+ * update, read the resource back before retrying. Retryable: the same request may succeed later.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is still being created, can also be reported this way.</p>
+ *
+ * The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is
+ * still being created, can also be reported this way.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota, so it was rejected and nothing was created or changed. Delete resources that are no longer needed, or request a quota increase in Service Quotas using <code>serviceCode</code> and <code>quotaCode</code>, then retry.</p>
+ *
+ * The request would exceed a service quota, so it was rejected and nothing was created or changed. Delete resources that are no longer
+ * needed, or request a quota increase in Service Quotas using `serviceCode` and `quotaCode`, then retry.
  *
  * @throws {@link ServiceUnavailableException} (server fault)
- *  <p>A downstream dependency the broker relies on is temporarily unavailable, notably the customer's external IdP token/discovery endpoint (upstream 5xx, <code>server_error</code>, or <code>temporarily_unavailable</code>). Retryable: the same request may succeed later.</p>
+ *
+ * A downstream dependency the broker relies on is temporarily unavailable, notably the customer's external IdP token/discovery endpoint
+ * (upstream 5xx, `server_error`, or `temporarily_unavailable`). Retryable: the same request may succeed later.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring <code>retryAfterSeconds</code> when it is present.</p>
+ *
+ * The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring
+ * `retryAfterSeconds` when it is present.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use <code>reason</code> to branch in code and <code>message</code> for the human-readable detail of which field or combination of fields was at fault.</p>
+ *
+ * The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use
+ * `reason` to branch in code and `message` for the human-readable detail of which field or combination of fields was at fault.
  *
  * @throws {@link CredentialBrokerServiceException}
- * <p>Base exception class for all service exceptions from CredentialBroker service.</p>
  *
+ * Base exception class for all service exceptions from CredentialBroker service.
  *
  * @public
  */

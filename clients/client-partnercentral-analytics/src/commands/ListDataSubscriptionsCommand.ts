@@ -23,7 +23,8 @@ export interface ListDataSubscriptionsCommandInput extends ListDataSubscriptions
 export interface ListDataSubscriptionsCommandOutput extends ListDataSubscriptionsOutput, __MetadataBearer {}
 
 /**
- * Lists the data subscriptions owned by the calling account in the given catalog. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.
+ * Lists the data subscriptions owned by the calling account in the given catalog. Deleted subscriptions are not listed; use
+ * GetDataSubscription to retrieve a deleted subscription by its ARN.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -78,8 +79,8 @@ export interface ListDataSubscriptionsCommandOutput extends ListDataSubscription
  *  The request was denied due to request throttling. Reduce your request rate and retry with exponential backoff.
  *
  * @throws {@link PartnerCentralAnalyticsServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralAnalytics service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralAnalytics service.
  *
  * @example Listing data subscriptions
  * ```javascript

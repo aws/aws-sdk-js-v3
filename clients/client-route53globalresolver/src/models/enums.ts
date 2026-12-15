@@ -160,11 +160,11 @@ export type DnsAdvancedProtection = (typeof DnsAdvancedProtection)[keyof typeof 
  */
 export const RegionScopeType = {
   /**
-   * <p>The IP address applies to all Amazon Web Services Regions in which the core network endpoint is available.</p>
+   * The IP address applies to all Amazon Web Services Regions in which the core network endpoint is available.
    */
   ALL: "ALL",
   /**
-   * <p>The IP address applies only to the specific Amazon Web Services Regions that you identify in the <code>regions</code> field.</p>
+   * The IP address applies only to the specific Amazon Web Services Regions that you identify in the `regions` field.
    */
   REGIONAL: "REGIONAL",
 } as const;
@@ -179,15 +179,15 @@ export type RegionScopeType = (typeof RegionScopeType)[keyof typeof RegionScopeT
  */
 export const UpdateIpAddressOperation = {
   /**
-   * <p>Adds a new DNS IP address to the core network endpoint.</p>
+   * Adds a new DNS IP address to the core network endpoint.
    */
   ADD: "ADD",
   /**
-   * <p>Removes an existing DNS IP address from the core network endpoint.</p>
+   * Removes an existing DNS IP address from the core network endpoint.
    */
   REMOVE: "REMOVE",
   /**
-   * <p>Updates the configuration of an existing DNS IP address on the core network endpoint.</p>
+   * Updates the configuration of an existing DNS IP address on the core network endpoint.
    */
   UPDATE: "UPDATE",
 } as const;

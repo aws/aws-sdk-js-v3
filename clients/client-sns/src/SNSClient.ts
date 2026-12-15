@@ -429,7 +429,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -469,24 +470,27 @@ export type SNSClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of SNSClient class. This is resolved and normalized from the {@link SNSClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SNSClient class. This is resolved and normalized from the
+ *  {@link SNSClientConfig | constructor configuration interface}.
  */
 export interface SNSClientResolvedConfig extends SNSClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Simple Notification Service</fullname>
- *          <p>Amazon Simple Notification Service (Amazon SNS) is a web service that enables you
- *             to build distributed web-enabled applications. Applications can use Amazon SNS to easily push
- *             real-time notification messages to interested subscribers over multiple delivery
- *             protocols. For more information about this product see the <a href="http://aws.amazon.com/sns/">Amazon SNS product page</a>. For detailed information about Amazon SNS features
- *             and their associated API calls, see the <a href="https://docs.aws.amazon.com/sns/latest/dg/">Amazon SNS Developer Guide</a>. </p>
- *          <p>For information on the permissions you need to use this API, see <a href="https://docs.aws.amazon.com/sns/latest/dg/sns-authentication-and-access-control.html">Identity and access management in Amazon SNS</a> in the <i>Amazon SNS Developer
- *                 Guide.</i>
- *          </p>
- *          <p>We also provide SDKs that enable you to access Amazon SNS from your preferred programming
- *             language. The SDKs contain functionality that automatically takes care of tasks such as:
- *             cryptographically signing your service requests, retrying requests, and handling error
- *             responses. For a list of available SDKs, go to <a href="http://aws.amazon.com/tools/">Tools for Amazon Web Services</a>. </p>
+ * Amazon Simple Notification Service
+ *
+ * Amazon Simple Notification Service (Amazon SNS) is a web service that enables you to build distributed web-enabled applications.
+ * Applications can use Amazon SNS to easily push real-time notification messages to interested subscribers over multiple delivery
+ * protocols. For more information about this product see the [Amazon SNS product page](http://aws.amazon.com/sns/). For detailed
+ * information about Amazon SNS features and their associated API calls, see the [Amazon SNS Developer
+ * Guide](https://docs.aws.amazon.com/sns/latest/dg/).
+ *
+ * For information on the permissions you need to use this API, see [Identity and access management in Amazon
+ * SNS](https://docs.aws.amazon.com/sns/latest/dg/sns-authentication-and-access-control.html) in the *Amazon SNS Developer Guide.*
+ *
+ * We also provide SDKs that enable you to access Amazon SNS from your preferred programming language. The SDKs contain functionality that
+ * automatically takes care of tasks such as: cryptographically signing your service requests, retrying requests, and handling error
+ * responses. For a list of available SDKs, go to [Tools for Amazon Web Services](http://aws.amazon.com/tools/).
+ *
  * @public
  */
 export class SNSClient extends __Client<
@@ -496,7 +500,8 @@ export class SNSClient extends __Client<
   SNSClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SNSClient class. This is resolved and normalized from the {@link SNSClientConfig | constructor configuration interface}.
+   * The resolved configuration of SNSClient class. This is resolved and normalized from the
+   * {@link SNSClientConfig | constructor configuration interface}.
    */
   readonly config: SNSClientResolvedConfig;
 

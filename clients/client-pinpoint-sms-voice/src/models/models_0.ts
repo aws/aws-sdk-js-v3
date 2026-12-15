@@ -19,7 +19,8 @@ export interface CallInstructionsMessageType {
  */
 export interface CloudWatchLogsDestination {
   /**
-   * The Amazon Resource Name (ARN) of an Amazon Identity and Access Management (IAM) role that is able to write event data to an Amazon CloudWatch destination.
+   * The Amazon Resource Name (ARN) of an Amazon Identity and Access Management (IAM) role that is able to write event data to an Amazon
+   * CloudWatch destination.
    * @public
    */
   IamRoleArn?: string | undefined;
@@ -91,7 +92,8 @@ export interface EventDestinationDefinition {
   CloudWatchLogsDestination?: CloudWatchLogsDestination | undefined;
 
   /**
-   * Indicates whether or not the event destination is enabled. If the event destination is enabled, then Amazon Pinpoint sends response data to the specified event destination.
+   * Indicates whether or not the event destination is enabled. If the event destination is enabled, then Amazon Pinpoint sends response
+   * data to the specified event destination.
    * @public
    */
   Enabled?: boolean | undefined;
@@ -103,7 +105,8 @@ export interface EventDestinationDefinition {
   KinesisFirehoseDestination?: KinesisFirehoseDestination | undefined;
 
   /**
-   * An array of EventDestination objects. Each EventDestination object includes ARNs and other information that define an event destination.
+   * An array of EventDestination objects. Each EventDestination object includes ARNs and other information that define an event
+   * destination.
    * @public
    */
   MatchingEventTypes?: EventType[] | undefined;
@@ -197,7 +200,8 @@ export interface EventDestination {
   CloudWatchLogsDestination?: CloudWatchLogsDestination | undefined;
 
   /**
-   * Indicates whether or not the event destination is enabled. If the event destination is enabled, then Amazon Pinpoint sends response data to the specified event destination.
+   * Indicates whether or not the event destination is enabled. If the event destination is enabled, then Amazon Pinpoint sends response
+   * data to the specified event destination.
    * @public
    */
   Enabled?: boolean | undefined;
@@ -209,7 +213,8 @@ export interface EventDestination {
   KinesisFirehoseDestination?: KinesisFirehoseDestination | undefined;
 
   /**
-   * An array of EventDestination objects. Each EventDestination object includes ARNs and other information that define an event destination.
+   * An array of EventDestination objects. Each EventDestination object includes ARNs and other information that define an event
+   * destination.
    * @public
    */
   MatchingEventTypes?: EventType[] | undefined;
@@ -244,7 +249,8 @@ export interface GetConfigurationSetEventDestinationsRequest {
  */
 export interface GetConfigurationSetEventDestinationsResponse {
   /**
-   * An array of EventDestination objects. Each EventDestination object includes ARNs and other information that define an event destination.
+   * An array of EventDestination objects. Each EventDestination object includes ARNs and other information that define an event
+   * destination.
    * @public
    */
   EventDestinations?: EventDestination[] | undefined;
@@ -303,7 +309,8 @@ export interface PlainTextMessageType {
   Text?: string | undefined;
 
   /**
-   * The name of the voice that you want to use to deliver the message. For a complete list of supported voices, see the Amazon Polly Developer Guide.
+   * The name of the voice that you want to use to deliver the message. For a complete list of supported voices, see the Amazon Polly
+   * Developer Guide.
    * @public
    */
   VoiceId?: string | undefined;
@@ -327,7 +334,8 @@ export interface SSMLMessageType {
   Text?: string | undefined;
 
   /**
-   * The name of the voice that you want to use to deliver the message. For a complete list of supported voices, see the Amazon Polly Developer Guide.
+   * The name of the voice that you want to use to deliver the message. For a complete list of supported voices, see the Amazon Polly
+   * Developer Guide.
    * @public
    */
   VoiceId?: string | undefined;
@@ -387,7 +395,8 @@ export interface SendVoiceMessageRequest {
   DestinationPhoneNumber?: string | undefined;
 
   /**
-   * The phone number that Amazon Pinpoint should use to send the voice message. This isn't necessarily the phone number that appears on recipients' devices when they receive the message, because you can specify a CallerId parameter in the request.
+   * The phone number that Amazon Pinpoint should use to send the voice message. This isn't necessarily the phone number that appears on
+   * recipients' devices when they receive the message, because you can specify a CallerId parameter in the request.
    * @public
    */
   OriginationPhoneNumber?: string | undefined;

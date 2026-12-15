@@ -67,231 +67,275 @@ import type {
  */
 export interface AcceptAttachmentRequest {
   /**
-   * <p>The ID of the attachment. </p>
+   * The ID of the attachment.
+   *
    * @public
    */
   AttachmentId: string | undefined;
 }
 
 /**
- * <p>Describes the error associated with an attachment request.</p>
+ * Describes the error associated with an attachment request.
+ *
  * @public
  */
 export interface AttachmentError {
   /**
-   * <p>The error code for the attachment request. </p>
+   * The error code for the attachment request.
+   *
    * @public
    */
   Code?: AttachmentErrorCode | undefined;
 
   /**
-   * <p>The message associated with the error <code>code</code>.</p>
+   * The message associated with the error `code`.
+   *
    * @public
    */
   Message?: string | undefined;
 
   /**
-   * <p>The ARN of the requested attachment resource.</p>
+   * The ARN of the requested attachment resource.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The ID of the attachment request.</p>
+   * The ID of the attachment request.
+   *
    * @public
    */
   RequestId?: string | undefined;
 }
 
 /**
- * <p>Describes a tag.</p>
+ * Describes a tag.
+ *
  * @public
  */
 export interface Tag {
   /**
-   * <p>The tag key.</p>
-   *          <p>Constraints: Maximum length of 128 characters.</p>
+   * The tag key.
+   *
+   * Constraints: Maximum length of 128 characters.
+   *
    * @public
    */
   Key?: string | undefined;
 
   /**
-   * <p>The tag value.</p>
-   *          <p>Constraints: Maximum length of 256 characters.</p>
+   * The tag value.
+   *
+   * Constraints: Maximum length of 256 characters.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>Describes proposed changes to a network function group. </p>
+ * Describes proposed changes to a network function group.
+ *
  * @public
  */
 export interface ProposedNetworkFunctionGroupChange {
   /**
-   * <p>The list of proposed changes to the key-value tags associated with the network function group.</p>
+   * The list of proposed changes to the key-value tags associated with the network function group.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The proposed new attachment policy rule number for the network function group.</p>
+   * The proposed new attachment policy rule number for the network function group.
+   *
    * @public
    */
   AttachmentPolicyRuleNumber?: number | undefined;
 
   /**
-   * <p>The proposed name change for the network function group name.</p>
+   * The proposed name change for the network function group name.
+   *
    * @public
    */
   NetworkFunctionGroupName?: string | undefined;
 }
 
 /**
- * <p>Describes a proposed segment change. In some cases, the segment change must first be evaluated and accepted. </p>
+ * Describes a proposed segment change. In some cases, the segment change must first be evaluated and accepted.
+ *
  * @public
  */
 export interface ProposedSegmentChange {
   /**
-   * <p>The list of key-value tags that changed for the segment.</p>
+   * The list of key-value tags that changed for the segment.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The rule number in the policy document that applies to this change.</p>
+   * The rule number in the policy document that applies to this change.
+   *
    * @public
    */
   AttachmentPolicyRuleNumber?: number | undefined;
 
   /**
-   * <p>The name of the segment to change.</p>
+   * The name of the segment to change.
+   *
    * @public
    */
   SegmentName?: string | undefined;
 }
 
 /**
- * <p>Describes a core network attachment.</p>
+ * Describes a core network attachment.
+ *
  * @public
  */
 export interface Attachment {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ARN of a core network.</p>
+   * The ARN of a core network.
+   *
    * @public
    */
   CoreNetworkArn?: string | undefined;
 
   /**
-   * <p>The ID of the attachment.</p>
+   * The ID of the attachment.
+   *
    * @public
    */
   AttachmentId?: string | undefined;
 
   /**
-   * <p>The ID of the attachment account owner.</p>
+   * The ID of the attachment account owner.
+   *
    * @public
    */
   OwnerAccountId?: string | undefined;
 
   /**
-   * <p>The type of attachment.</p>
+   * The type of attachment.
+   *
    * @public
    */
   AttachmentType?: AttachmentType | undefined;
 
   /**
-   * <p>The state of the attachment.</p>
+   * The state of the attachment.
+   *
    * @public
    */
   State?: AttachmentState | undefined;
 
   /**
-   * <p>The Region where the edge is located. This is returned for all attachment types except a Direct Connect gateway attachment, which instead returns <code>EdgeLocations</code>.</p>
+   * The Region where the edge is located. This is returned for all attachment types except a Direct Connect gateway attachment, which
+   * instead returns `EdgeLocations`.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 
   /**
-   * <p>The edge locations that the Direct Connect gateway is associated with. This is returned only for Direct Connect gateway attachments. All other attachment types retrun <code>EdgeLocation</code>.</p>
+   * The edge locations that the Direct Connect gateway is associated with. This is returned only for Direct Connect gateway attachments.
+   * All other attachment types retrun `EdgeLocation`.
+   *
    * @public
    */
   EdgeLocations?: string[] | undefined;
 
   /**
-   * <p>The attachment resource ARN.</p>
+   * The attachment resource ARN.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The policy rule number associated with the attachment.</p>
+   * The policy rule number associated with the attachment.
+   *
    * @public
    */
   AttachmentPolicyRuleNumber?: number | undefined;
 
   /**
-   * <p>The name of the segment attachment.</p>
+   * The name of the segment attachment.
+   *
    * @public
    */
   SegmentName?: string | undefined;
 
   /**
-   * <p>The name of the network function group.</p>
+   * The name of the network function group.
+   *
    * @public
    */
   NetworkFunctionGroupName?: string | undefined;
 
   /**
-   * <p>The state of NAT gateway support on the attachment. This is returned only to the core network owner for attachment types that support NAT.</p>
+   * The state of NAT gateway support on the attachment. This is returned only to the core network owner for attachment types that support
+   * NAT.
+   *
    * @public
    */
   NatGatewaySupport?: NatGatewaySupportState | undefined;
 
   /**
-   * <p>Indicates whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. This is returned only to the core network owner for attachment types that support NAT.</p>
+   * Indicates whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. This is returned only
+   * to the core network owner for attachment types that support NAT.
+   *
    * @public
    */
   NatSystemRouteSupport?: boolean | undefined;
 
   /**
-   * <p>The tags associated with the attachment.</p>
+   * The tags associated with the attachment.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The attachment to move from one segment to another.</p>
+   * The attachment to move from one segment to another.
+   *
    * @public
    */
   ProposedSegmentChange?: ProposedSegmentChange | undefined;
 
   /**
-   * <p>Describes a proposed change to a network function group associated with the attachment.</p>
+   * Describes a proposed change to a network function group associated with the attachment.
+   *
    * @public
    */
   ProposedNetworkFunctionGroupChange?: ProposedNetworkFunctionGroupChange | undefined;
 
   /**
-   * <p>The timestamp when the attachment was created.</p>
+   * The timestamp when the attachment was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the attachment was last updated.</p>
+   * The timestamp when the attachment was last updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>Describes the error associated with the attachment request.</p>
+   * Describes the error associated with the attachment request.
+   *
    * @public
    */
   LastModificationErrors?: AttachmentError[] | undefined;
@@ -302,43 +346,50 @@ export interface Attachment {
  */
 export interface AcceptAttachmentResponse {
   /**
-   * <p>The response to the attachment request. </p>
+   * The response to the attachment request.
+   *
    * @public
    */
   Attachment?: Attachment | undefined;
 }
 
 /**
- * <p>Describes a validation exception for a field.</p>
+ * Describes a validation exception for a field.
+ *
  * @public
  */
 export interface ValidationExceptionField {
   /**
-   * <p>The name of the field.</p>
+   * The name of the field.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The message for the field.</p>
+   * The message for the field.
+   *
    * @public
    */
   Message: string | undefined;
 }
 
 /**
- * <p>Describes the current status of an account within an Amazon Web Services Organization, including service-linked roles (SLRs).</p>
+ * Describes the current status of an account within an Amazon Web Services Organization, including service-linked roles (SLRs).
+ *
  * @public
  */
 export interface AccountStatus {
   /**
-   * <p>The ID of an account within the Amazon Web Services Organization.</p>
+   * The ID of an account within the Amazon Web Services Organization.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The status of SLR deployment for the account.</p>
+   * The status of SLR deployment for the account.
+   *
    * @public
    */
   SLRDeploymentStatus?: string | undefined;
@@ -349,61 +400,71 @@ export interface AccountStatus {
  */
 export interface AssociateConnectPeerRequest {
   /**
-   * <p>The ID of your global network.</p>
+   * The ID of your global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the Connect peer.</p>
+   * The ID of the Connect peer.
+   *
    * @public
    */
   ConnectPeerId: string | undefined;
 
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId?: string | undefined;
 }
 
 /**
- * <p>Describes a core network Connect peer association.</p>
+ * Describes a core network Connect peer association.
+ *
  * @public
  */
 export interface ConnectPeerAssociation {
   /**
-   * <p>The ID of the Connect peer.</p>
+   * The ID of the Connect peer.
+   *
    * @public
    */
   ConnectPeerId?: string | undefined;
 
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the device to connect to.</p>
+   * The ID of the device to connect to.
+   *
    * @public
    */
   DeviceId?: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId?: string | undefined;
 
   /**
-   * <p>The state of the Connect peer association.</p>
+   * The state of the Connect peer association.
+   *
    * @public
    */
   State?: ConnectPeerAssociationState | undefined;
@@ -414,7 +475,8 @@ export interface ConnectPeerAssociation {
  */
 export interface AssociateConnectPeerResponse {
   /**
-   * <p>The response to the Connect peer request.</p>
+   * The response to the Connect peer request.
+   *
    * @public
    */
   ConnectPeerAssociation?: ConnectPeerAssociation | undefined;
@@ -425,61 +487,55 @@ export interface AssociateConnectPeerResponse {
  */
 export interface AssociateContextStoreRequest {
   /**
-   * <p>The ID of the context store.</p>
+   * The ID of the context store.
+   *
    * @public
    */
   ContextStoreId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the transit gateway to associate with the context store.</p>
+   * The Amazon Resource Name (ARN) of the transit gateway to associate with the context store.
+   *
    * @public
    */
   TransitGatewayArn?: string | undefined;
 }
 
 /**
- * <p>Describes the association between a context store and a transit gateway.</p>
+ * Describes the association between a context store and a transit gateway.
+ *
  * @public
  */
 export interface ContextStoreAssociation {
   /**
-   * <p>The ID of the context store.</p>
+   * The ID of the context store.
+   *
    * @public
    */
   ContextStoreId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
+   * The Amazon Resource Name (ARN) of the transit gateway.
+   *
    * @public
    */
   TransitGatewayArn?: string | undefined;
 
   /**
-   * <p>The date and time that the association was created.</p>
+   * The date and time that the association was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The state of the association. The possible values are the following:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ASSOCIATING</code>: The transit gateway is being associated with the context store.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ASSOCIATED</code>: The transit gateway is associated with the context store.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DISASSOCIATING</code>: The transit gateway is being disassociated from the context store.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>FAILED</code>: The association failed. To remove it, disassociate the transit gateway.</p>
-   *             </li>
-   *          </ul>
+   * The state of the association. The possible values are the following:
+   *
+   * - `ASSOCIATING`: The transit gateway is being associated with the context store.
+   * - `ASSOCIATED`: The transit gateway is associated with the context store.
+   * - `DISASSOCIATING`: The transit gateway is being disassociated from the context store.
+   * - `FAILED`: The association failed. To remove it, disassociate the transit gateway.
+   *
    * @public
    */
   State?: ContextStoreAssociationState | undefined;
@@ -490,7 +546,8 @@ export interface ContextStoreAssociation {
  */
 export interface AssociateContextStoreResponse {
   /**
-   * <p>Information about the context store association.</p>
+   * Information about the context store association.
+   *
    * @public
    */
   ContextStoreAssociation?: ContextStoreAssociation | undefined;
@@ -501,61 +558,71 @@ export interface AssociateContextStoreResponse {
  */
 export interface AssociateCustomerGatewayRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the customer gateway.</p>
+   * The Amazon Resource Name (ARN) of the customer gateway.
+   *
    * @public
    */
   CustomerGatewayArn: string | undefined;
 
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId?: string | undefined;
 }
 
 /**
- * <p>Describes the association between a customer gateway, a device, and a link.</p>
+ * Describes the association between a customer gateway, a device, and a link.
+ *
  * @public
  */
 export interface CustomerGatewayAssociation {
   /**
-   * <p>The Amazon Resource Name (ARN) of the customer gateway.</p>
+   * The Amazon Resource Name (ARN) of the customer gateway.
+   *
    * @public
    */
   CustomerGatewayArn?: string | undefined;
 
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId?: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId?: string | undefined;
 
   /**
-   * <p>The association state.</p>
+   * The association state.
+   *
    * @public
    */
   State?: CustomerGatewayAssociationState | undefined;
@@ -566,7 +633,8 @@ export interface CustomerGatewayAssociation {
  */
 export interface AssociateCustomerGatewayResponse {
   /**
-   * <p>The customer gateway association.</p>
+   * The customer gateway association.
+   *
    * @public
    */
   CustomerGatewayAssociation?: CustomerGatewayAssociation | undefined;
@@ -577,49 +645,57 @@ export interface AssociateCustomerGatewayResponse {
  */
 export interface AssociateLinkRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId: string | undefined;
 }
 
 /**
- * <p>Describes the association between a device and a link.</p>
+ * Describes the association between a device and a link.
+ *
  * @public
  */
 export interface LinkAssociation {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The device ID for the link association.</p>
+   * The device ID for the link association.
+   *
    * @public
    */
   DeviceId?: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId?: string | undefined;
 
   /**
-   * <p>The state of the association.</p>
+   * The state of the association.
+   *
    * @public
    */
   LinkAssociationState?: LinkAssociationState | undefined;
@@ -630,7 +706,8 @@ export interface LinkAssociation {
  */
 export interface AssociateLinkResponse {
   /**
-   * <p>The link association.</p>
+   * The link association.
+   *
    * @public
    */
   LinkAssociation?: LinkAssociation | undefined;
@@ -641,31 +718,38 @@ export interface AssociateLinkResponse {
  */
 export interface AssociateNetworkScopePrincipalRequest {
   /**
-   * <p>The ID of the network scope to associate the principal with.</p>
+   * The ID of the network scope to associate the principal with.
+   *
    * @public
    */
   NetworkScopeId: string | undefined;
 
   /**
-   * <p>The 12-digit ID of the AWS account to associate with the network scope.</p>
+   * The 12-digit ID of the AWS account to associate with the network scope.
+   *
    * @public
    */
   Principal: string | undefined;
 }
 
 /**
- * <p>Contains a code and a message that describe why a network scope principal is in its current state, for example why the account isn't covered in a Region of the network scope.</p>
+ * Contains a code and a message that describe why a network scope principal is in its current state, for example why the account isn't
+ * covered in a Region of the network scope.
+ *
  * @public
  */
 export interface NetworkScopePrincipalStateReason {
   /**
-   * <p>A stable code that identifies why the resource is in its current state. Branch on this value rather than on <code>Message</code>.</p>
+   * A stable code that identifies why the resource is in its current state. Branch on this value rather than on `Message`.
+   *
    * @public
    */
   Code?: NetworkScopePrincipalStateReasonCode | undefined;
 
   /**
-   * <p>A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state.</p>
+   * A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't
+   * parse this value to determine state.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -676,31 +760,37 @@ export interface NetworkScopePrincipalStateReason {
  */
 export interface AssociateNetworkScopePrincipalResponse {
   /**
-   * <p>The ID of the network scope.</p>
+   * The ID of the network scope.
+   *
    * @public
    */
   NetworkScopeId: string | undefined;
 
   /**
-   * <p>The principal.</p>
+   * The principal.
+   *
    * @public
    */
   Principal: string | undefined;
 
   /**
-   * <p>The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. To see whether the account is covered in each Region, call <code>ListNetworkScopePrincipals</code>.</p>
+   * The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. To see whether the account is
+   * covered in each Region, call `ListNetworkScopePrincipals`.
+   *
    * @public
    */
   PrincipalRegions: string[] | undefined;
 
   /**
-   * <p>The state of the principal, which is <code>ASSOCIATING</code> while the association is being applied.</p>
+   * The state of the principal, which is `ASSOCIATING` while the association is being applied.
+   *
    * @public
    */
   State: NetworkScopePrincipalState | undefined;
 
   /**
-   * <p>The reason for the current state of the principal, if a reason applies.</p>
+   * The reason for the current state of the principal, if a reason applies.
+   *
    * @public
    */
   StateReason?: NetworkScopePrincipalStateReason | undefined;
@@ -711,61 +801,71 @@ export interface AssociateNetworkScopePrincipalResponse {
  */
 export interface AssociateTransitGatewayConnectPeerRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Connect peer.</p>
+   * The Amazon Resource Name (ARN) of the Connect peer.
+   *
    * @public
    */
   TransitGatewayConnectPeerArn: string | undefined;
 
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId?: string | undefined;
 }
 
 /**
- * <p>Describes a transit gateway Connect peer association.</p>
+ * Describes a transit gateway Connect peer association.
+ *
  * @public
  */
 export interface TransitGatewayConnectPeerAssociation {
   /**
-   * <p>The Amazon Resource Name (ARN) of the transit gateway Connect peer.</p>
+   * The Amazon Resource Name (ARN) of the transit gateway Connect peer.
+   *
    * @public
    */
   TransitGatewayConnectPeerArn?: string | undefined;
 
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId?: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId?: string | undefined;
 
   /**
-   * <p>The state of the association.</p>
+   * The state of the association.
+   *
    * @public
    */
   State?: TransitGatewayConnectPeerAssociationState | undefined;
@@ -776,1571 +876,1773 @@ export interface TransitGatewayConnectPeerAssociation {
  */
 export interface AssociateTransitGatewayConnectPeerResponse {
   /**
-   * <p>The transit gateway Connect peer association.</p>
+   * The transit gateway Connect peer association.
+   *
    * @public
    */
   TransitGatewayConnectPeerAssociation?: TransitGatewayConnectPeerAssociation | undefined;
 }
 
 /**
- * <p>Describes a NAT rule of an attachment.</p>
+ * Describes a NAT rule of an attachment.
+ *
  * @public
  */
 export interface NatRule {
   /**
-   * <p>The rule number. Rule numbers identify the rules of an attachment and don't set the order in which rules are evaluated.</p>
+   * The rule number. Rule numbers identify the rules of an attachment and don't set the order in which rules are evaluated.
+   *
    * @public
    */
   RuleNumber?: number | undefined;
 
   /**
-   * <p>The source CIDR block that the rule matches for traffic from the attachment.</p>
+   * The source CIDR block that the rule matches for traffic from the attachment.
+   *
    * @public
    */
   MatchSourceCidr?: string | undefined;
 
   /**
-   * <p>The CIDR block that matching source addresses are translated to.</p>
+   * The CIDR block that matching source addresses are translated to.
+   *
    * @public
    */
   NatCidr?: string | undefined;
 
   /**
-   * <p>The state of the NAT rule. The possible values are the following:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>CREATING</code>: The rule is being created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>MODIFYING</code>: The rule is being modified.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DELETING</code>: The rule is being deleted.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ACTIVATING</code>: NAT gateway support is being enabled, and the rule is being applied.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ACTIVATED</code>: NAT gateway support is enabled, and the rule is applied.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DEACTIVATING</code>: NAT gateway support is being disabled, and the rule is being removed from use.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DEACTIVATED</code>: NAT gateway support is disabled, and the rule isn't applied.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>FAILED</code>: The attachment failed to be created, and the rule isn't applied.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PENDING_ATTACHMENT_ACCEPTANCE</code>: The attachment is pending acceptance. The rule is applied after the attachment is accepted.</p>
-   *             </li>
-   *          </ul>
+   * The state of the NAT rule. The possible values are the following:
+   *
+   * - `CREATING`: The rule is being created.
+   * - `MODIFYING`: The rule is being modified.
+   * - `DELETING`: The rule is being deleted.
+   * - `ACTIVATING`: NAT gateway support is being enabled, and the rule is being applied.
+   * - `ACTIVATED`: NAT gateway support is enabled, and the rule is applied.
+   * - `DEACTIVATING`: NAT gateway support is being disabled, and the rule is being removed from use.
+   * - `DEACTIVATED`: NAT gateway support is disabled, and the rule isn't applied.
+   * - `FAILED`: The attachment failed to be created, and the rule isn't applied.
+   * - `PENDING_ATTACHMENT_ACCEPTANCE`: The attachment is pending acceptance. The rule is applied after the attachment is accepted.
+   *
    * @public
    */
   State?: NatRuleState | undefined;
 }
 
 /**
- * <p>Describes the NAT configuration of a core network attachment.</p>
+ * Describes the NAT configuration of a core network attachment.
+ *
  * @public
  */
 export interface AttachmentNatConfiguration {
   /**
-   * <p>The ID of the attachment.</p>
+   * The ID of the attachment.
+   *
    * @public
    */
   AttachmentId?: string | undefined;
 
   /**
-   * <p>The state of NAT gateway support on the attachment.</p>
+   * The state of NAT gateway support on the attachment.
+   *
    * @public
    */
   NatGatewaySupport?: NatGatewaySupportState | undefined;
 
   /**
-   * <p>Indicates whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules.</p>
+   * Indicates whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules.
+   *
    * @public
    */
   NatSystemRouteSupport?: boolean | undefined;
 
   /**
-   * <p>The NAT rules of the attachment.</p>
+   * The NAT rules of the attachment.
+   *
    * @public
    */
   NatGatewayRules?: NatRule[] | undefined;
 }
 
 /**
- * <p>Summary information about routing policy associations for an attachment.</p>
+ * Summary information about routing policy associations for an attachment.
+ *
  * @public
  */
 export interface AttachmentRoutingPolicyAssociationSummary {
   /**
-   * <p>The ID of the attachment associated with the routing policy.</p>
+   * The ID of the attachment associated with the routing policy.
+   *
    * @public
    */
   AttachmentId?: string | undefined;
 
   /**
-   * <p>The list of routing policies that are pending association with the attachment.</p>
+   * The list of routing policies that are pending association with the attachment.
+   *
    * @public
    */
   PendingRoutingPolicies?: string[] | undefined;
 
   /**
-   * <p>The list of routing policies currently associated with the attachment.</p>
+   * The list of routing policies currently associated with the attachment.
+   *
    * @public
    */
   AssociatedRoutingPolicies?: string[] | undefined;
 
   /**
-   * <p>The routing policy label associated with the attachment.</p>
+   * The routing policy label associated with the attachment.
+   *
    * @public
    */
   RoutingPolicyLabel?: string | undefined;
 }
 
 /**
- * <p>Specifies a location in Amazon Web Services.</p>
+ * Specifies a location in Amazon Web Services.
+ *
  * @public
  */
 export interface AWSLocation {
   /**
-   * <p>The Zone that the device is located in. Specify the ID of an Availability Zone, Local
-   *             Zone, Wavelength Zone, or an Outpost.</p>
+   * The Zone that the device is located in. Specify the ID of an Availability Zone, Local Zone, Wavelength Zone, or an Outpost.
+   *
    * @public
    */
   Zone?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the subnet that the device is located in.</p>
+   * The Amazon Resource Name (ARN) of the subnet that the device is located in.
+   *
    * @public
    */
   SubnetArn?: string | undefined;
 }
 
 /**
- * <p>Describes bandwidth information.</p>
+ * Describes bandwidth information.
+ *
  * @public
  */
 export interface Bandwidth {
   /**
-   * <p>Upload speed in Mbps.</p>
+   * Upload speed in Mbps.
+   *
    * @public
    */
   UploadSpeed?: number | undefined;
 
   /**
-   * <p>Download speed in Mbps.</p>
+   * Download speed in Mbps.
+   *
    * @public
    */
   DownloadSpeed?: number | undefined;
 }
 
 /**
- * <p>Describes the BGP options.</p>
+ * Describes the BGP options.
+ *
  * @public
  */
 export interface BgpOptions {
   /**
-   * <p>The Peer ASN of the BGP.</p>
+   * The Peer ASN of the BGP.
+   *
    * @public
    */
   PeerAsn?: number | undefined;
 }
 
 /**
- * <p>Describes a core network Connect attachment options.</p>
+ * Describes a core network Connect attachment options.
+ *
  * @public
  */
 export interface ConnectAttachmentOptions {
   /**
-   * <p>The protocol used for the attachment connection.</p>
+   * The protocol used for the attachment connection.
+   *
    * @public
    */
   Protocol?: TunnelProtocol | undefined;
 }
 
 /**
- * <p>Describes a core network Connect attachment.</p>
+ * Describes a core network Connect attachment.
+ *
  * @public
  */
 export interface ConnectAttachment {
   /**
-   * <p>The attachment details.</p>
+   * The attachment details.
+   *
    * @public
    */
   Attachment?: Attachment | undefined;
 
   /**
-   * <p>The ID of the transport attachment.</p>
+   * The ID of the transport attachment.
+   *
    * @public
    */
   TransportAttachmentId?: string | undefined;
 
   /**
-   * <p>Options for connecting an attachment.</p>
+   * Options for connecting an attachment.
+   *
    * @public
    */
   Options?: ConnectAttachmentOptions | undefined;
 }
 
 /**
- * <p>Describes a connection.</p>
+ * Describes a connection.
+ *
  * @public
  */
 export interface Connection {
   /**
-   * <p>The ID of the connection.</p>
+   * The ID of the connection.
+   *
    * @public
    */
   ConnectionId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the connection.</p>
+   * The Amazon Resource Name (ARN) of the connection.
+   *
    * @public
    */
   ConnectionArn?: string | undefined;
 
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the first device in the connection.</p>
+   * The ID of the first device in the connection.
+   *
    * @public
    */
   DeviceId?: string | undefined;
 
   /**
-   * <p>The ID of the second device in the connection.</p>
+   * The ID of the second device in the connection.
+   *
    * @public
    */
   ConnectedDeviceId?: string | undefined;
 
   /**
-   * <p>The ID of the link for the first device in the connection.</p>
+   * The ID of the link for the first device in the connection.
+   *
    * @public
    */
   LinkId?: string | undefined;
 
   /**
-   * <p>The ID of the link for the second device in the connection.</p>
+   * The ID of the link for the second device in the connection.
+   *
    * @public
    */
   ConnectedLinkId?: string | undefined;
 
   /**
-   * <p>The description of the connection.</p>
+   * The description of the connection.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The date and time that the connection was created.</p>
+   * The date and time that the connection was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The state of the connection.</p>
+   * The state of the connection.
+   *
    * @public
    */
   State?: ConnectionState | undefined;
 
   /**
-   * <p>The tags for the connection.</p>
+   * The tags for the connection.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Describes connection health.</p>
+ * Describes connection health.
+ *
  * @public
  */
 export interface ConnectionHealth {
   /**
-   * <p>The connection type.</p>
+   * The connection type.
+   *
    * @public
    */
   Type?: ConnectionType | undefined;
 
   /**
-   * <p>The connection status.</p>
+   * The connection status.
+   *
    * @public
    */
   Status?: ConnectionStatus | undefined;
 
   /**
-   * <p>The time the status was last updated.</p>
+   * The time the status was last updated.
+   *
    * @public
    */
   Timestamp?: Date | undefined;
 }
 
 /**
- * <p>Describes a core network BGP configuration.</p>
+ * Describes a core network BGP configuration.
+ *
  * @public
  */
 export interface ConnectPeerBgpConfiguration {
   /**
-   * <p>The ASN of the Coret Network.</p>
+   * The ASN of the Coret Network.
+   *
    * @public
    */
   CoreNetworkAsn?: number | undefined;
 
   /**
-   * <p>The ASN of the Connect peer.</p>
+   * The ASN of the Connect peer.
+   *
    * @public
    */
   PeerAsn?: number | undefined;
 
   /**
-   * <p>The address of a core network.</p>
+   * The address of a core network.
+   *
    * @public
    */
   CoreNetworkAddress?: string | undefined;
 
   /**
-   * <p>The address of a core network Connect peer.</p>
+   * The address of a core network Connect peer.
+   *
    * @public
    */
   PeerAddress?: string | undefined;
 }
 
 /**
- * <p>Describes a core network Connect peer configuration.</p>
+ * Describes a core network Connect peer configuration.
+ *
  * @public
  */
 export interface ConnectPeerConfiguration {
   /**
-   * <p>The IP address of a core network.</p>
+   * The IP address of a core network.
+   *
    * @public
    */
   CoreNetworkAddress?: string | undefined;
 
   /**
-   * <p>The IP address of the Connect peer.</p>
+   * The IP address of the Connect peer.
+   *
    * @public
    */
   PeerAddress?: string | undefined;
 
   /**
-   * <p>The inside IP addresses used for a Connect peer configuration.</p>
+   * The inside IP addresses used for a Connect peer configuration.
+   *
    * @public
    */
   InsideCidrBlocks?: string[] | undefined;
 
   /**
-   * <p>The protocol used for a Connect peer configuration.</p>
+   * The protocol used for a Connect peer configuration.
+   *
    * @public
    */
   Protocol?: TunnelProtocol | undefined;
 
   /**
-   * <p>The Connect peer BGP configurations.</p>
+   * The Connect peer BGP configurations.
+   *
    * @public
    */
   BgpConfigurations?: ConnectPeerBgpConfiguration[] | undefined;
 }
 
 /**
- * <p>Describes an error associated with a Connect peer request</p>
+ * Describes an error associated with a Connect peer request
+ *
  * @public
  */
 export interface ConnectPeerError {
   /**
-   * <p>The error code for the Connect peer request.</p>
+   * The error code for the Connect peer request.
+   *
    * @public
    */
   Code?: ConnectPeerErrorCode | undefined;
 
   /**
-   * <p>The message associated with the error <code>code</code>.</p>
+   * The message associated with the error `code`.
+   *
    * @public
    */
   Message?: string | undefined;
 
   /**
-   * <p>The ARN of the requested Connect peer resource.</p>
+   * The ARN of the requested Connect peer resource.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The ID of the Connect peer request.</p>
+   * The ID of the Connect peer request.
+   *
    * @public
    */
   RequestId?: string | undefined;
 }
 
 /**
- * <p>Describes a core network Connect peer.</p>
+ * Describes a core network Connect peer.
+ *
  * @public
  */
 export interface ConnectPeer {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the attachment to connect.</p>
+   * The ID of the attachment to connect.
+   *
    * @public
    */
   ConnectAttachmentId?: string | undefined;
 
   /**
-   * <p>The ID of the Connect peer.</p>
+   * The ID of the Connect peer.
+   *
    * @public
    */
   ConnectPeerId?: string | undefined;
 
   /**
-   * <p>The Connect peer Regions where edges are located.</p>
+   * The Connect peer Regions where edges are located.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 
   /**
-   * <p>The state of the Connect peer.</p>
+   * The state of the Connect peer.
+   *
    * @public
    */
   State?: ConnectPeerState | undefined;
 
   /**
-   * <p>The timestamp when the Connect peer was created.</p>
+   * The timestamp when the Connect peer was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The configuration of the Connect peer.</p>
+   * The configuration of the Connect peer.
+   *
    * @public
    */
   Configuration?: ConnectPeerConfiguration | undefined;
 
   /**
-   * <p>The list of key-value tags associated with the Connect peer.</p>
+   * The list of key-value tags associated with the Connect peer.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The subnet ARN for the Connect peer. This only applies only when the protocol is NO_ENCAP.</p>
+   * The subnet ARN for the Connect peer. This only applies only when the protocol is NO_ENCAP.
+   *
    * @public
    */
   SubnetArn?: string | undefined;
 
   /**
-   * <p>Describes the error associated with the attachment request.</p>
+   * Describes the error associated with the attachment request.
+   *
    * @public
    */
   LastModificationErrors?: ConnectPeerError[] | undefined;
 }
 
 /**
- * <p>Summary description of a Connect peer.</p>
+ * Summary description of a Connect peer.
+ *
  * @public
  */
 export interface ConnectPeerSummary {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of a Connect peer attachment.</p>
+   * The ID of a Connect peer attachment.
+   *
    * @public
    */
   ConnectAttachmentId?: string | undefined;
 
   /**
-   * <p>The ID of a Connect peer.</p>
+   * The ID of a Connect peer.
+   *
    * @public
    */
   ConnectPeerId?: string | undefined;
 
   /**
-   * <p>The Region where the edge is located.</p>
+   * The Region where the edge is located.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 
   /**
-   * <p>The state of a Connect peer.</p>
+   * The state of a Connect peer.
+   *
    * @public
    */
   ConnectPeerState?: ConnectPeerState | undefined;
 
   /**
-   * <p>The timestamp when a Connect peer was created.</p>
+   * The timestamp when a Connect peer was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The list of key-value tags associated with the Connect peer summary.</p>
+   * The list of key-value tags associated with the Connect peer summary.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The subnet ARN for the Connect peer summary.</p>
+   * The subnet ARN for the Connect peer summary.
+   *
    * @public
    */
   SubnetArn?: string | undefined;
 }
 
 /**
- * <p>Describes a context entry in a context store. A context entry describes a resource, such as a security group, subnet, or attachment.</p>
+ * Describes a context entry in a context store. A context entry describes a resource, such as a security group, subnet, or attachment.
+ *
  * @public
  */
 export interface ContextEntry {
   /**
-   * <p>The ID of the context entry.</p>
+   * The ID of the context entry.
+   *
    * @public
    */
   ContextId?: string | undefined;
 
   /**
-   * <p>The type of the context entry, for example <code>SegmentId</code>, <code>Subnet</code>, or <code>Attachment</code>.</p>
+   * The type of the context entry, for example `SegmentId`, `Subnet`, or `Attachment`.
+   *
    * @public
    */
   ContextType?: string | undefined;
 
   /**
-   * <p>The type of the segment, for example <code>SecurityGroup</code>. Network Manager returns this value only when the context type is <code>SegmentId</code>.</p>
+   * The type of the segment, for example `SecurityGroup`. Network Manager returns this value only when the context type is `SegmentId`.
+   *
    * @public
    */
   SegmentType?: string | undefined;
 
   /**
-   * <p>The ID of the resource, for example a security group ID, subnet ID, or transit gateway attachment ID.</p>
+   * The ID of the resource, for example a security group ID, subnet ID, or transit gateway attachment ID.
+   *
    * @public
    */
   PublicId?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services Region of the resource.</p>
+   * The Amazon Web Services Region of the resource.
+   *
    * @public
    */
   Region?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone of the resource, for example <code>use1-az2</code>. Network Manager returns this value only when the context type is <code>Subnet</code>.</p>
+   * The ID of the Availability Zone of the resource, for example `use1-az2`. Network Manager returns this value only when the context type
+   * is `Subnet`.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The type of the attachment, for example <code>VPC</code>. Network Manager returns this value only when the context type is <code>Attachment</code>.</p>
+   * The type of the attachment, for example `VPC`. Network Manager returns this value only when the context type is `Attachment`.
+   *
    * @public
    */
   AttachmentType?: string | undefined;
 }
 
 /**
- * <p>Describes a context entry that was added to or removed from a context store.</p>
+ * Describes a context entry that was added to or removed from a context store.
+ *
  * @public
  */
 export interface ContextChange {
   /**
-   * <p>The type of change. The possible values are the following:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ADDED</code>: The context entry was added to the context store.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>REMOVED</code>: The context entry was removed from the context store.</p>
-   *             </li>
-   *          </ul>
+   * The type of change. The possible values are the following:
+   *
+   * - `ADDED`: The context entry was added to the context store.
+   * - `REMOVED`: The context entry was removed from the context store.
+   *
    * @public
    */
   ChangeType?: ContextChangeType | undefined;
 
   /**
-   * <p>The context entry that was added or removed.</p>
+   * The context entry that was added or removed.
+   *
    * @public
    */
   Context?: ContextEntry | undefined;
 }
 
 /**
- * <p>Describes a context store.</p>
+ * Describes a context store.
+ *
  * @public
  */
 export interface ContextStore {
   /**
-   * <p>The ID of the global network that the context store belongs to.</p>
+   * The ID of the global network that the context store belongs to.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the context store.</p>
+   * The ID of the context store.
+   *
    * @public
    */
   ContextStoreId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the context store.</p>
+   * The Amazon Resource Name (ARN) of the context store.
+   *
    * @public
    */
   ContextStoreArn?: string | undefined;
 
   /**
-   * <p>The description of the context store.</p>
+   * The description of the context store.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The date and time that the context store was created.</p>
+   * The date and time that the context store was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The state of the context store. The possible values are the following:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>PENDING</code>: The context store is being created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AVAILABLE</code>: The context store is ready to use.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>UPDATING</code>: The context store is being updated.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DELETING</code>: The context store is being deleted.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DELETED</code>: The context store is deleted.</p>
-   *             </li>
-   *          </ul>
+   * The state of the context store. The possible values are the following:
+   *
+   * - `PENDING`: The context store is being created.
+   * - `AVAILABLE`: The context store is ready to use.
+   * - `UPDATING`: The context store is being updated.
+   * - `DELETING`: The context store is being deleted.
+   * - `DELETED`: The context store is deleted.
+   *
    * @public
    */
   State?: ContextStoreState | undefined;
 
   /**
-   * <p>The tags associated with the context store.</p>
+   * The tags associated with the context store.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Describes a core network edge.</p>
+ * Describes a core network edge.
+ *
  * @public
  */
 export interface CoreNetworkEdge {
   /**
-   * <p>The Region where a core network edge is located.</p>
+   * The Region where a core network edge is located.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 
   /**
-   * <p>The ASN of a core network edge.</p>
+   * The ASN of a core network edge.
+   *
    * @public
    */
   Asn?: number | undefined;
 
   /**
-   * <p>The inside IP addresses used for core network edges.</p>
+   * The inside IP addresses used for core network edges.
+   *
    * @public
    */
   InsideCidrBlocks?: string[] | undefined;
 }
 
 /**
- * <p>Describes the segments associated with the service insertion action.</p>
+ * Describes the segments associated with the service insertion action.
+ *
  * @public
  */
 export interface ServiceInsertionSegments {
   /**
-   * <p>The list of segments associated with the <code>send-via</code> action.</p>
+   * The list of segments associated with the `send-via` action.
+   *
    * @public
    */
   SendVia?: string[] | undefined;
 
   /**
-   * <p>The list of segments associated with the <code>send-to</code> action.</p>
+   * The list of segments associated with the `send-to` action.
+   *
    * @public
    */
   SendTo?: string[] | undefined;
 }
 
 /**
- * <p>Describes a network function group.</p>
+ * Describes a network function group.
+ *
  * @public
  */
 export interface CoreNetworkNetworkFunctionGroup {
   /**
-   * <p>The name of the network function group.</p>
+   * The name of the network function group.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The core network edge locations.</p>
+   * The core network edge locations.
+   *
    * @public
    */
   EdgeLocations?: string[] | undefined;
 
   /**
-   * <p>The segments associated with the network function group.</p>
+   * The segments associated with the network function group.
+   *
    * @public
    */
   Segments?: ServiceInsertionSegments | undefined;
 }
 
 /**
- * <p>Describes a core network segment, which are dedicated routes. Only attachments within this segment can communicate with each other.</p>
+ * Describes a core network segment, which are dedicated routes. Only attachments within this segment can communicate with each other.
+ *
  * @public
  */
 export interface CoreNetworkSegment {
   /**
-   * <p>The name of a core network segment.</p>
+   * The name of a core network segment.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Regions where the edges are located.</p>
+   * The Regions where the edges are located.
+   *
    * @public
    */
   EdgeLocations?: string[] | undefined;
 
   /**
-   * <p>The shared segments of a core network.</p>
+   * The shared segments of a core network.
+   *
    * @public
    */
   SharedSegments?: string[] | undefined;
 }
 
 /**
- * <p>Describes a core network.</p>
+ * Describes a core network.
+ *
  * @public
  */
 export interface CoreNetwork {
   /**
-   * <p>The ID of the global network that your core network is a part of. </p>
+   * The ID of the global network that your core network is a part of.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ARN of a core network.</p>
+   * The ARN of a core network.
+   *
    * @public
    */
   CoreNetworkArn?: string | undefined;
 
   /**
-   * <p>The description of a core network.</p>
+   * The description of a core network.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The timestamp when a core network was created.</p>
+   * The timestamp when a core network was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The current state of a core network.</p>
+   * The current state of a core network.
+   *
    * @public
    */
   State?: CoreNetworkState | undefined;
 
   /**
-   * <p>The segments within a core network.</p>
+   * The segments within a core network.
+   *
    * @public
    */
   Segments?: CoreNetworkSegment[] | undefined;
 
   /**
-   * <p>The network function groups associated with a core network.</p>
+   * The network function groups associated with a core network.
+   *
    * @public
    */
   NetworkFunctionGroups?: CoreNetworkNetworkFunctionGroup[] | undefined;
 
   /**
-   * <p>The edges within a core network.</p>
+   * The edges within a core network.
+   *
    * @public
    */
   Edges?: CoreNetworkEdge[] | undefined;
 
   /**
-   * <p>The list of key-value tags associated with a core network.</p>
+   * The list of key-value tags associated with a core network.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Information about a change in multipath resilience.</p>
+ * Information about a change in multipath resilience.
+ *
  * @public
  */
 export interface MultipathResilienceChangeValues {
   /**
-   * <p>The mode (best-effort/disabled) of multipath resilience.</p>
+   * The mode (best-effort/disabled) of multipath resilience.
+   *
    * @public
    */
   Mode?: MultipathResilienceMode | undefined;
 
   /**
-   * <p>A set of two edge locations.</p>
+   * A set of two edge locations.
+   *
    * @public
    */
   EdgeSets?: string[][] | undefined;
 }
 
 /**
- * <p>Information about a routing policy association.</p>
+ * Information about a routing policy association.
+ *
  * @public
  */
 export interface RoutingPolicyAssociationDetail {
   /**
-   * <p>The names of the routing policies in the association.</p>
+   * The names of the routing policies in the association.
+   *
    * @public
    */
   RoutingPolicyNames?: string[] | undefined;
 
   /**
-   * <p>The names of the segments that are shared with each other in the association.</p>
+   * The names of the segments that are shared with each other in the association.
+   *
    * @public
    */
   SharedSegments?: string[] | undefined;
 }
 
 /**
- * <p>Describes a network function group for service insertion.</p>
+ * Describes a network function group for service insertion.
+ *
  * @public
  */
 export interface NetworkFunctionGroup {
   /**
-   * <p>The name of the network function group.</p>
+   * The name of the network function group.
+   *
    * @public
    */
   Name?: string | undefined;
 }
 
 /**
- * <p>Describes the edge that's used for the override. </p>
+ * Describes the edge that's used for the override.
+ *
  * @public
  */
 export interface EdgeOverride {
   /**
-   * <p>The list of edge locations.</p>
+   * The list of edge locations.
+   *
    * @public
    */
   EdgeSets?: string[][] | undefined;
 
   /**
-   * <p>The edge that should be used when overriding the current edge order.</p>
+   * The edge that should be used when overriding the current edge order.
+   *
    * @public
    */
   UseEdge?: string | undefined;
 }
 
 /**
- * <p>The list of network function groups and edge overrides for the service insertion
- *             action. Used for both the <code>send-to</code> and <code>send-via</code> actions.</p>
+ * The list of network function groups and edge overrides for the service insertion action. Used for both the `send-to` and `send-via`
+ * actions.
+ *
  * @public
  */
 export interface Via {
   /**
-   * <p>The list of network function groups associated with the service insertion action.</p>
+   * The list of network function groups associated with the service insertion action.
+   *
    * @public
    */
   NetworkFunctionGroups?: NetworkFunctionGroup[] | undefined;
 
   /**
-   * <p>Describes any edge overrides. An edge override is a specific edge to be used for traffic.</p>
+   * Describes any edge overrides. An edge override is a specific edge to be used for traffic.
+   *
    * @public
    */
   WithEdgeOverrides?: EdgeOverride[] | undefined;
 }
 
 /**
- * <p>Displays a list of the destination segments. Used only when the service insertion
- *             action is <code>send-to</code>.  </p>
+ * Displays a list of the destination segments. Used only when the service insertion action is `send-to`.
+ *
  * @public
  */
 export interface WhenSentTo {
   /**
-   * <p>The list of destination segments when the service insertion action is <code>send-to</code>.</p>
+   * The list of destination segments when the service insertion action is `send-to`.
+   *
    * @public
    */
   WhenSentToSegmentsList?: string[] | undefined;
 }
 
 /**
- * <p>Describes the action that the service insertion will take for any segments associated with it.</p>
+ * Describes the action that the service insertion will take for any segments associated with it.
+ *
  * @public
  */
 export interface ServiceInsertionAction {
   /**
-   * <p>The action the service insertion takes for traffic.
-   *             <code>send-via</code> sends east-west traffic between attachments.
-   *             <code>send-to</code> sends north-south traffic to the
-   *             security appliance, and then from that to either the Internet or to an on-premesis
-   *             location.  </p>
+   * The action the service insertion takes for traffic. `send-via` sends east-west traffic between attachments. `send-to` sends north-south
+   * traffic to the security appliance, and then from that to either the Internet or to an on-premesis location.
+   *
    * @public
    */
   Action?: SegmentActionServiceInsertion | undefined;
 
   /**
-   * <p>Describes the mode packets take for the <code>send-via</code> action. This is not used when the action is <code>send-to</code>. <code>dual-hop</code> packets traverse attachments in both the source to the destination core network edges. This mode requires that an inspection attachment must be present in all Regions of the service insertion-enabled segments.
-   *             For <code>single-hop</code>, packets traverse a single intermediate inserted attachment. You can use <code>EdgeOverride</code> to specify a specific edge to use. </p>
+   * Describes the mode packets take for the `send-via` action. This is not used when the action is `send-to`. `dual-hop` packets traverse
+   * attachments in both the source to the destination core network edges. This mode requires that an inspection attachment must be present
+   * in all Regions of the service insertion-enabled segments. For `single-hop`, packets traverse a single intermediate inserted attachment.
+   * You can use `EdgeOverride` to specify a specific edge to use.
+   *
    * @public
    */
   Mode?: SendViaMode | undefined;
 
   /**
-   * <p>The list of destination segments if the service insertion action is <code>send-via</code>.</p>
+   * The list of destination segments if the service insertion action is `send-via`.
+   *
    * @public
    */
   WhenSentTo?: WhenSentTo | undefined;
 
   /**
-   * <p>The list of network function groups and any edge overrides for the chosen service
-   *             insertion action. Used for both <code>send-to</code> or <code>send-via</code>.</p>
+   * The list of network function groups and any edge overrides for the chosen service insertion action. Used for both `send-to` or
+   * `send-via`.
+   *
    * @public
    */
   Via?: Via | undefined;
 }
 
 /**
- * <p>Describes a core network change.</p>
+ * Describes a core network change.
+ *
  * @public
  */
 export interface CoreNetworkChangeValues {
   /**
-   * <p>The names of the segments in a core network.</p>
+   * The names of the segments in a core network.
+   *
    * @public
    */
   SegmentName?: string | undefined;
 
   /**
-   * <p>The network function group name if the change event is associated with a network function group.</p>
+   * The network function group name if the change event is associated with a network function group.
+   *
    * @public
    */
   NetworkFunctionGroupName?: string | undefined;
 
   /**
-   * <p>The Regions where edges are located in a core network. </p>
+   * The Regions where edges are located in a core network.
+   *
    * @public
    */
   EdgeLocations?: string[] | undefined;
 
   /**
-   * <p>The ASN of a core network.</p>
+   * The ASN of a core network.
+   *
    * @public
    */
   Asn?: number | undefined;
 
   /**
-   * <p>The IP addresses used for a core network.</p>
+   * The IP addresses used for a core network.
+   *
    * @public
    */
   Cidr?: string | undefined;
 
   /**
-   * <p>The ID of the destination.</p>
+   * The ID of the destination.
+   *
    * @public
    */
   DestinationIdentifier?: string | undefined;
 
   /**
-   * <p>The inside IP addresses used for core network change values.</p>
+   * The inside IP addresses used for core network change values.
+   *
    * @public
    */
   InsideCidrBlocks?: string[] | undefined;
 
   /**
-   * <p>The shared segments for a core network change value. </p>
+   * The shared segments for a core network change value.
+   *
    * @public
    */
   SharedSegments?: string[] | undefined;
 
   /**
-   * <p>Describes the service insertion action. </p>
+   * Describes the service insertion action.
+   *
    * @public
    */
   ServiceInsertionActions?: ServiceInsertionAction[] | undefined;
 
   /**
-   * <p>Indicates whether Equal Cost Multipath (ECMP) is enabled for the core network.</p>
+   * Indicates whether Equal Cost Multipath (ECMP) is enabled for the core network.
+   *
    * @public
    */
   VpnEcmpSupport?: boolean | undefined;
 
   /**
-   * <p>Indicates whether public DNS support is supported. The default is <code>true</code>. </p>
+   * Indicates whether public DNS support is supported. The default is `true`.
+   *
    * @public
    */
   DnsSupport?: boolean | undefined;
 
   /**
-   * <p>Indicates whether security group referencing is enabled for the core network.</p>
+   * Indicates whether security group referencing is enabled for the core network.
+   *
    * @public
    */
   SecurityGroupReferencingSupport?: boolean | undefined;
 
   /**
-   * <p>The routing policy direction (inbound/outbound) in the core network change values.</p>
+   * The routing policy direction (inbound/outbound) in the core network change values.
+   *
    * @public
    */
   RoutingPolicyDirection?: RoutingPolicyDirection | undefined;
 
   /**
-   * <p>The routing policy configuration in the core network change values.</p>
+   * The routing policy configuration in the core network change values.
+   *
    * @public
    */
   RoutingPolicy?: string | undefined;
 
   /**
-   * <p>The edge locations of peers in the core network change values.</p>
+   * The edge locations of peers in the core network change values.
+   *
    * @public
    */
   PeerEdgeLocations?: string[] | undefined;
 
   /**
-   * <p>The attachment identifier in the core network change values.</p>
+   * The attachment identifier in the core network change values.
+   *
    * @public
    */
   AttachmentId?: string | undefined;
 
   /**
-   * <p>The names of the routing policies and other association details in the core network change values.</p>
+   * The names of the routing policies and other association details in the core network change values.
+   *
    * @public
    */
   RoutingPolicyAssociationDetails?: RoutingPolicyAssociationDetail[] | undefined;
 
   /**
-   * <p>The change in multipath resilience configuration in the core network change values.</p>
+   * The change in multipath resilience configuration in the core network change values.
+   *
    * @public
    */
   MultipathResilience?: MultipathResilienceChangeValues | undefined;
 }
 
 /**
- * <p>Details describing a core network change.</p>
+ * Details describing a core network change.
+ *
  * @public
  */
 export interface CoreNetworkChange {
   /**
-   * <p>The type of change.</p>
+   * The type of change.
+   *
    * @public
    */
   Type?: ChangeType | undefined;
 
   /**
-   * <p>The action to take for a core network.</p>
+   * The action to take for a core network.
+   *
    * @public
    */
   Action?: ChangeAction | undefined;
 
   /**
-   * <p>The resource identifier.</p>
+   * The resource identifier.
+   *
    * @public
    */
   Identifier?: string | undefined;
 
   /**
-   * <p>The previous values for a core network.</p>
+   * The previous values for a core network.
+   *
    * @public
    */
   PreviousValues?: CoreNetworkChangeValues | undefined;
 
   /**
-   * <p>The new value for a core network</p>
+   * The new value for a core network
+   *
    * @public
    */
   NewValues?: CoreNetworkChangeValues | undefined;
 
   /**
-   * <p>Uniquely identifies the path for a change within the changeset. For example, the <code>IdentifierPath</code> for a core network segment change might be <code>"CORE_NETWORK_SEGMENT/us-east-1/devsegment"</code>.</p>
+   * Uniquely identifies the path for a change within the changeset. For example, the `IdentifierPath` for a core network segment change
+   * might be `"CORE_NETWORK_SEGMENT/us-east-1/devsegment"`.
+   *
    * @public
    */
   IdentifierPath?: string | undefined;
 }
 
 /**
- * <p>Describes a core network change event.</p>
+ * Describes a core network change event.
+ *
  * @public
  */
 export interface CoreNetworkChangeEventValues {
   /**
-   * <p>The edge location for the core network change event.</p>
+   * The edge location for the core network change event.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 
   /**
-   * <p>The edge location of the peer in a core network change event.</p>
+   * The edge location of the peer in a core network change event.
+   *
    * @public
    */
   PeerEdgeLocation?: string | undefined;
 
   /**
-   * <p>The routing policy direction (inbound/outbound) in a core network change event.</p>
+   * The routing policy direction (inbound/outbound) in a core network change event.
+   *
    * @public
    */
   RoutingPolicyDirection?: RoutingPolicyDirection | undefined;
 
   /**
-   * <p>The segment name if the change event is associated with a segment.</p>
+   * The segment name if the change event is associated with a segment.
+   *
    * @public
    */
   SegmentName?: string | undefined;
 
   /**
-   * <p>The changed network function group name.</p>
+   * The changed network function group name.
+   *
    * @public
    */
   NetworkFunctionGroupName?: string | undefined;
 
   /**
-   * <p>The ID of the attachment if the change event is associated with an attachment.  </p>
+   * The ID of the attachment if the change event is associated with an attachment.
+   *
    * @public
    */
   AttachmentId?: string | undefined;
 
   /**
-   * <p>For a <code>STATIC_ROUTE</code> event, this is the IP address.</p>
+   * For a `STATIC_ROUTE` event, this is the IP address.
+   *
    * @public
    */
   Cidr?: string | undefined;
 
   /**
-   * <p>The names of the routing policies and other association details in a core network change event.</p>
+   * The names of the routing policies and other association details in a core network change event.
+   *
    * @public
    */
   RoutingPolicyAssociationDetails?: RoutingPolicyAssociationDetail[] | undefined;
 }
 
 /**
- * <p>Describes a core network change event. This can be a change to a segment, attachment, route, etc.</p>
+ * Describes a core network change event. This can be a change to a segment, attachment, route, etc.
+ *
  * @public
  */
 export interface CoreNetworkChangeEvent {
   /**
-   * <p>Describes the type of change event. </p>
+   * Describes the type of change event.
+   *
    * @public
    */
   Type?: ChangeType | undefined;
 
   /**
-   * <p>The action taken for the change event.</p>
+   * The action taken for the change event.
+   *
    * @public
    */
   Action?: ChangeAction | undefined;
 
   /**
-   * <p>Uniquely identifies the path for a change within the changeset. For example, the <code>IdentifierPath</code> for a core network segment change might be <code>"CORE_NETWORK_SEGMENT/us-east-1/devsegment"</code>.</p>
+   * Uniquely identifies the path for a change within the changeset. For example, the `IdentifierPath` for a core network segment change
+   * might be `"CORE_NETWORK_SEGMENT/us-east-1/devsegment"`.
+   *
    * @public
    */
   IdentifierPath?: string | undefined;
 
   /**
-   * <p>The timestamp for an event change in status.</p>
+   * The timestamp for an event change in status.
+   *
    * @public
    */
   EventTime?: Date | undefined;
 
   /**
-   * <p>The status of the core network change event.</p>
+   * The status of the core network change event.
+   *
    * @public
    */
   Status?: ChangeStatus | undefined;
 
   /**
-   * <p>Details of the change event.</p>
+   * Details of the change event.
+   *
    * @public
    */
   Values?: CoreNetworkChangeEventValues | undefined;
 }
 
 /**
- * <p>Describes a core network </p>
+ * Describes a core network
+ *
  * @public
  */
 export interface CoreNetworkNetworkFunctionGroupIdentifier {
   /**
-   * <p>The ID of the core network.</p>
+   * The ID of the core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The network function group name.</p>
+   * The network function group name.
+   *
    * @public
    */
   NetworkFunctionGroupName?: string | undefined;
 
   /**
-   * <p>The location for the core network edge.</p>
+   * The location for the core network edge.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 }
 
 /**
- * <p>Provides details about an error in a core network policy.</p>
+ * Provides details about an error in a core network policy.
+ *
  * @public
  */
 export interface CoreNetworkPolicyError {
   /**
-   * <p>The error code associated with a core network policy error.</p>
+   * The error code associated with a core network policy error.
+   *
    * @public
    */
   ErrorCode: string | undefined;
 
   /**
-   * <p>The message associated with a core network policy error code.</p>
+   * The message associated with a core network policy error code.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The JSON path where the error was discovered in the policy document.</p>
+   * The JSON path where the error was discovered in the policy document.
+   *
    * @public
    */
   Path?: string | undefined;
 }
 
 /**
- * <p>Describes a core network policy. You can have only one LIVE Core Policy.</p>
+ * Describes a core network policy. You can have only one LIVE Core Policy.
+ *
  * @public
  */
 export interface CoreNetworkPolicy {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the policy version.</p>
+   * The ID of the policy version.
+   *
    * @public
    */
   PolicyVersionId?: number | undefined;
 
   /**
-   * <p>Whether a core network policy is the current LIVE policy or the most recently submitted policy.</p>
+   * Whether a core network policy is the current LIVE policy or the most recently submitted policy.
+   *
    * @public
    */
   Alias?: CoreNetworkPolicyAlias | undefined;
 
   /**
-   * <p>The description of a core network policy.</p>
+   * The description of a core network policy.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The timestamp when a core network policy was created.</p>
+   * The timestamp when a core network policy was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The state of a core network policy.</p>
+   * The state of a core network policy.
+   *
    * @public
    */
   ChangeSetState?: ChangeSetState | undefined;
 
   /**
-   * <p>Describes any errors in a core network policy.</p>
+   * Describes any errors in a core network policy.
+   *
    * @public
    */
   PolicyErrors?: CoreNetworkPolicyError[] | undefined;
 
   /**
-   * <p>Describes a core network policy.</p>
+   * Describes a core network policy.
+   *
    * @public
    */
   PolicyDocument?: __AutomaticJsonStringConversion | string | undefined;
 
   /**
-   * <p>The state of the dry run for the policy version.</p>
-   *          <p>Possible values:</p>
-   *          <p>
-   *             <code>PENDING</code> - The dry run is in progress.</p>
-   *          <p>
-   *             <code>AVAILABLE</code> - The dry run results are ready.</p>
-   *          <p>
-   *             <code>STALE</code> - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.</p>
-   *          <p>
-   *             <code>FAILED</code> - The dry run failed. For the reason, see <code>DryRunFailureReason</code>.</p>
+   * The state of the dry run for the policy version.
+   *
+   * Possible values:
+   *
+   * `PENDING` - The dry run is in progress.
+   *
+   * `AVAILABLE` - The dry run results are ready.
+   *
+   * `STALE` - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.
+   *
+   * `FAILED` - The dry run failed. For the reason, see `DryRunFailureReason`.
+   *
    * @public
    */
   DryRunState?: DryRunState | undefined;
 
   /**
-   * <p>The timestamp when the dry run state of the policy version was last updated.</p>
+   * The timestamp when the dry run state of the policy version was last updated.
+   *
    * @public
    */
   DryRunUpdatedAt?: Date | undefined;
 
   /**
-   * <p>The reason that the dry run failed. The service returns this value only when <code>DryRunState</code> is <code>FAILED</code>.</p>
+   * The reason that the dry run failed. The service returns this value only when `DryRunState` is `FAILED`.
+   *
    * @public
    */
   DryRunFailureReason?: string | undefined;
 }
 
 /**
- * <p>Describes a core network policy version.</p>
+ * Describes a core network policy version.
+ *
  * @public
  */
 export interface CoreNetworkPolicyVersion {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the policy version.</p>
+   * The ID of the policy version.
+   *
    * @public
    */
   PolicyVersionId?: number | undefined;
 
   /**
-   * <p>Whether a core network policy is the current policy or the most recently submitted policy.</p>
+   * Whether a core network policy is the current policy or the most recently submitted policy.
+   *
    * @public
    */
   Alias?: CoreNetworkPolicyAlias | undefined;
 
   /**
-   * <p>The description of a core network policy version.</p>
+   * The description of a core network policy version.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The timestamp when a core network policy version was created.</p>
+   * The timestamp when a core network policy version was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The status of the policy version change set.</p>
+   * The status of the policy version change set.
+   *
    * @public
    */
   ChangeSetState?: ChangeSetState | undefined;
 }
 
 /**
- * <p>Information about the next hop for a route in the core network.</p>
+ * Information about the next hop for a route in the core network.
+ *
  * @public
  */
 export interface RoutingInformationNextHop {
   /**
-   * <p>The IP address of the next hop.</p>
+   * The IP address of the next hop.
+   *
    * @public
    */
   IpAddress?: string | undefined;
 
   /**
-   * <p>The ID of the core network attachment for the next hop.</p>
+   * The ID of the core network attachment for the next hop.
+   *
    * @public
    */
   CoreNetworkAttachmentId?: string | undefined;
 
   /**
-   * <p>The ID of the resource for the next hop.</p>
+   * The ID of the resource for the next hop.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The type of resource for the next hop.</p>
+   * The type of resource for the next hop.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The name of the segment for the next hop.</p>
+   * The name of the segment for the next hop.
+   *
    * @public
    */
   SegmentName?: string | undefined;
 
   /**
-   * <p>The edge location for the next hop.</p>
+   * The edge location for the next hop.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 }
 
 /**
- * <p>Routing information for a core network, including route details and BGP attributes.</p>
+ * Routing information for a core network, including route details and BGP attributes.
+ *
  * @public
  */
 export interface CoreNetworkRoutingInformation {
   /**
-   * <p>The IP prefix for the route.</p>
+   * The IP prefix for the route.
+   *
    * @public
    */
   Prefix?: string | undefined;
 
   /**
-   * <p>The next hop information for the route.</p>
+   * The next hop information for the route.
+   *
    * @public
    */
   NextHop?: RoutingInformationNextHop | undefined;
 
   /**
-   * <p>The BGP local preference value for the route.</p>
+   * The BGP local preference value for the route.
+   *
    * @public
    */
   LocalPreference?: string | undefined;
 
   /**
-   * <p>The BGP Multi-Exit Discriminator (MED) value for the route.</p>
+   * The BGP Multi-Exit Discriminator (MED) value for the route.
+   *
    * @public
    */
   Med?: string | undefined;
 
   /**
-   * <p>The BGP AS path for the route.</p>
+   * The BGP AS path for the route.
+   *
    * @public
    */
   AsPath?: string[] | undefined;
 
   /**
-   * <p>The BGP community values for the route.</p>
+   * The BGP community values for the route.
+   *
    * @public
    */
   Communities?: string[] | undefined;
 }
 
 /**
- * <p>Returns details about a core network edge.</p>
+ * Returns details about a core network edge.
+ *
  * @public
  */
 export interface CoreNetworkSegmentEdgeIdentifier {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The name of the segment edge.</p>
+   * The name of the segment edge.
+   *
    * @public
    */
   SegmentName?: string | undefined;
 
   /**
-   * <p>The Region where the segment edge is located.</p>
+   * The Region where the segment edge is located.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 }
 
 /**
- * <p>Returns summary information about a core network.</p>
+ * Returns summary information about a core network.
+ *
  * @public
  */
 export interface CoreNetworkSummary {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>a core network ARN.</p>
+   * a core network ARN.
+   *
    * @public
    */
   CoreNetworkArn?: string | undefined;
 
   /**
-   * <p>The global network ID.</p>
+   * The global network ID.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the account owner.</p>
+   * The ID of the account owner.
+   *
    * @public
    */
   OwnerAccountId?: string | undefined;
 
   /**
-   * <p>The state of a core network.</p>
+   * The state of a core network.
+   *
    * @public
    */
   State?: CoreNetworkState | undefined;
 
   /**
-   * <p>The description of a core network.</p>
+   * The description of a core network.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The key-value tags associated with a core network summary.</p>
+   * The key-value tags associated with a core network summary.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Describes a NAT rule to configure on an attachment. Source addresses in the source CIDR block of traffic from the attachment are translated to the same host addresses in the NAT CIDR block. Traffic to an address in the NAT CIDR block is translated back to the matching address in the source CIDR block.</p>
+ * Describes a NAT rule to configure on an attachment. Source addresses in the source CIDR block of traffic from the attachment are
+ * translated to the same host addresses in the NAT CIDR block. Traffic to an address in the NAT CIDR block is translated back to the
+ * matching address in the source CIDR block.
+ *
  * @public
  */
 export interface NatRuleRequest {
   /**
-   * <p>The rule number, from 1 to 32766. Each rule number must be unique for the attachment.</p>
+   * The rule number, from 1 to 32766. Each rule number must be unique for the attachment.
+   *
    * @public
    */
   RuleNumber: number | undefined;
 
   /**
-   * <p>The IPv4 CIDR block to match against the source address of traffic from the attachment. The CIDR block can't overlap with the multicast range (224.0.0.0/4).</p>
+   * The IPv4 CIDR block to match against the source address of traffic from the attachment. The CIDR block can't overlap with the multicast
+   * range (224.0.0.0/4).
+   *
    * @public
    */
   MatchSourceCidr: string | undefined;
 
   /**
-   * <p>The IPv4 CIDR block to translate matching source addresses to. The prefix length must be the same as the prefix length of <code>MatchSourceCidr</code>. The CIDR block must be within a private (RFC 1918) or shared address space (RFC 6598) range. The CIDR blocks of the NAT rules of an attachment can't overlap with each other.</p>
+   * The IPv4 CIDR block to translate matching source addresses to. The prefix length must be the same as the prefix length of
+   * `MatchSourceCidr`. The CIDR block must be within a private (RFC 1918) or shared address space (RFC 6598) range. The CIDR blocks of the
+   * NAT rules of an attachment can't overlap with each other.
+   *
    * @public
    */
   NatCidr: string | undefined;
@@ -2351,55 +2653,67 @@ export interface NatRuleRequest {
  */
 export interface CreateConnectAttachmentRequest {
   /**
-   * <p>The ID of a core network where you want to create the attachment. </p>
+   * The ID of a core network where you want to create the attachment.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The Region where the edge is located.</p>
+   * The Region where the edge is located.
+   *
    * @public
    */
   EdgeLocation: string | undefined;
 
   /**
-   * <p>The ID of the attachment between the two connections.</p>
+   * The ID of the attachment between the two connections.
+   *
    * @public
    */
   TransportAttachmentId: string | undefined;
 
   /**
-   * <p>The routing policy label to apply to the Connect attachment for traffic routing decisions.</p>
+   * The routing policy label to apply to the Connect attachment for traffic routing decisions.
+   *
    * @public
    */
   RoutingPolicyLabel?: string | undefined;
 
   /**
-   * <p>Specifies whether to enable NAT gateway support on the Connect attachment. NAT is supported only on Connect attachments that use the GRE tunnel protocol. Tunnel-less Connect attachments aren't supported. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
+   * Specifies whether to enable NAT gateway support on the Connect attachment. NAT is supported only on Connect attachments that use the
+   * GRE tunnel protocol. Tunnel-less Connect attachments aren't supported. To enable NAT gateway support, you must also specify at least
+   * one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an
+   * attachment.
+   *
    * @public
    */
   NatGatewaySupport?: NatGatewaySupportValue | undefined;
 
   /**
-   * <p>The NAT rules for the Connect attachment, up to 50 rules.</p>
+   * The NAT rules for the Connect attachment, up to 50 rules.
+   *
    * @public
    */
   NatGatewayRules?: NatRuleRequest[] | undefined;
 
   /**
-   * <p>Options for creating an attachment.</p>
+   * Options for creating an attachment.
+   *
    * @public
    */
   Options: ConnectAttachmentOptions | undefined;
 
   /**
-   * <p>The list of key-value tags associated with the request.</p>
+   * The list of key-value tags associated with the request.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The client token associated with the request.</p>
+   * The client token associated with the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -2410,7 +2724,8 @@ export interface CreateConnectAttachmentRequest {
  */
 export interface CreateConnectAttachmentResponse {
   /**
-   * <p>The response to a Connect attachment request.</p>
+   * The response to a Connect attachment request.
+   *
    * @public
    */
   ConnectAttachment?: ConnectAttachment | undefined;
@@ -2421,44 +2736,52 @@ export interface CreateConnectAttachmentResponse {
  */
 export interface CreateConnectionRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the first device in the connection.</p>
+   * The ID of the first device in the connection.
+   *
    * @public
    */
   DeviceId: string | undefined;
 
   /**
-   * <p>The ID of the second device in the connection.</p>
+   * The ID of the second device in the connection.
+   *
    * @public
    */
   ConnectedDeviceId: string | undefined;
 
   /**
-   * <p>The ID of the link for the first device.</p>
+   * The ID of the link for the first device.
+   *
    * @public
    */
   LinkId?: string | undefined;
 
   /**
-   * <p>The ID of the link for the second device.</p>
+   * The ID of the link for the second device.
+   *
    * @public
    */
   ConnectedLinkId?: string | undefined;
 
   /**
-   * <p>A description of the connection.</p>
-   *          <p>Length Constraints: Maximum length of 256 characters.</p>
+   * A description of the connection.
+   *
+   * Length Constraints: Maximum length of 256 characters.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The tags to apply to the resource during creation.</p>
+   * The tags to apply to the resource during creation.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -2469,7 +2792,8 @@ export interface CreateConnectionRequest {
  */
 export interface CreateConnectionResponse {
   /**
-   * <p>Information about the connection.</p>
+   * Information about the connection.
+   *
    * @public
    */
   Connection?: Connection | undefined;
@@ -2480,49 +2804,57 @@ export interface CreateConnectionResponse {
  */
 export interface CreateConnectPeerRequest {
   /**
-   * <p>The ID of the connection attachment.</p>
+   * The ID of the connection attachment.
+   *
    * @public
    */
   ConnectAttachmentId: string | undefined;
 
   /**
-   * <p>A Connect peer core network address. This only applies only when the protocol is <code>GRE</code>.</p>
+   * A Connect peer core network address. This only applies only when the protocol is `GRE`.
+   *
    * @public
    */
   CoreNetworkAddress?: string | undefined;
 
   /**
-   * <p>The Connect peer address.</p>
+   * The Connect peer address.
+   *
    * @public
    */
   PeerAddress: string | undefined;
 
   /**
-   * <p>The Connect peer BGP options. This only applies only when the protocol is <code>GRE</code>.</p>
+   * The Connect peer BGP options. This only applies only when the protocol is `GRE`.
+   *
    * @public
    */
   BgpOptions?: BgpOptions | undefined;
 
   /**
-   * <p>The inside IP addresses used for BGP peering.</p>
+   * The inside IP addresses used for BGP peering.
+   *
    * @public
    */
   InsideCidrBlocks?: string[] | undefined;
 
   /**
-   * <p>The tags associated with the peer request.</p>
+   * The tags associated with the peer request.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The client token associated with the request.</p>
+   * The client token associated with the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The subnet ARN for the Connect peer. This only applies only when the protocol is NO_ENCAP.</p>
+   * The subnet ARN for the Connect peer. This only applies only when the protocol is NO_ENCAP.
+   *
    * @public
    */
   SubnetArn?: string | undefined;
@@ -2533,7 +2865,8 @@ export interface CreateConnectPeerRequest {
  */
 export interface CreateConnectPeerResponse {
   /**
-   * <p>The response to the request.</p>
+   * The response to the request.
+   *
    * @public
    */
   ConnectPeer?: ConnectPeer | undefined;
@@ -2544,26 +2877,31 @@ export interface CreateConnectPeerResponse {
  */
 export interface CreateContextStoreRequest {
   /**
-   * <p>The ID of the global network to create the context store in.</p>
+   * The ID of the global network to create the context store in.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>A description of the context store.</p>
-   *          <p>Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.</p>
+   * A description of the context store.
+   *
+   * Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The tags to apply to the context store during creation.</p>
+   * The tags to apply to the context store during creation.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -2574,7 +2912,8 @@ export interface CreateContextStoreRequest {
  */
 export interface CreateContextStoreResponse {
   /**
-   * <p>Information about the context store.</p>
+   * Information about the context store.
+   *
    * @public
    */
   ContextStore?: ContextStore | undefined;
@@ -2585,31 +2924,36 @@ export interface CreateContextStoreResponse {
  */
 export interface CreateCoreNetworkRequest {
   /**
-   * <p>The ID of the global network that a core network will be a part of. </p>
+   * The ID of the global network that a core network will be a part of.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The description of a core network.</p>
+   * The description of a core network.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Key-value tags associated with a core network request.</p>
+   * Key-value tags associated with a core network request.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The policy document for creating a core network.</p>
+   * The policy document for creating a core network.
+   *
    * @public
    */
   PolicyDocument?: string | undefined;
 
   /**
-   * <p>The client token associated with a core network request.</p>
+   * The client token associated with a core network request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -2620,7 +2964,8 @@ export interface CreateCoreNetworkRequest {
  */
 export interface CreateCoreNetworkResponse {
   /**
-   * <p>Returns details about a core network.</p>
+   * Returns details about a core network.
+   *
    * @public
    */
   CoreNetwork?: CoreNetwork | undefined;
@@ -2631,25 +2976,29 @@ export interface CreateCoreNetworkResponse {
  */
 export interface CreateCoreNetworkPrefixListAssociationRequest {
   /**
-   * <p>The ID of the core network to associate with the prefix list.</p>
+   * The ID of the core network to associate with the prefix list.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ARN of the prefix list to associate with the core network.</p>
+   * The ARN of the prefix list to associate with the core network.
+   *
    * @public
    */
   PrefixListArn: string | undefined;
 
   /**
-   * <p>An optional alias for the prefix list association.</p>
+   * An optional alias for the prefix list association.
+   *
    * @public
    */
   PrefixListAlias: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -2660,43 +3009,50 @@ export interface CreateCoreNetworkPrefixListAssociationRequest {
  */
 export interface CreateCoreNetworkPrefixListAssociationResponse {
   /**
-   * <p>The ID of the core network associated with the prefix list.</p>
+   * The ID of the core network associated with the prefix list.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ARN of the prefix list that was associated with the core network.</p>
+   * The ARN of the prefix list that was associated with the core network.
+   *
    * @public
    */
   PrefixListArn?: string | undefined;
 
   /**
-   * <p>The alias of the prefix list association, if provided.</p>
+   * The alias of the prefix list association, if provided.
+   *
    * @public
    */
   PrefixListAlias?: string | undefined;
 }
 
 /**
- * <p>Describes a location.</p>
+ * Describes a location.
+ *
  * @public
  */
 export interface Location {
   /**
-   * <p>The physical address.</p>
+   * The physical address.
+   *
    * @public
    */
   Address?: string | undefined;
 
   /**
-   * <p>The latitude.</p>
+   * The latitude.
+   *
    * @public
    */
   Latitude?: string | undefined;
 
   /**
-   * <p>The longitude.</p>
+   * The longitude.
+   *
    * @public
    */
   Longitude?: string | undefined;
@@ -2707,155 +3063,184 @@ export interface Location {
  */
 export interface CreateDeviceRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The Amazon Web Services location of the device, if applicable. For an on-premises device, you can omit this parameter.</p>
+   * The Amazon Web Services location of the device, if applicable. For an on-premises device, you can omit this parameter.
+   *
    * @public
    */
   AWSLocation?: AWSLocation | undefined;
 
   /**
-   * <p>A description of the device.</p>
-   *          <p>Constraints: Maximum length of 256 characters.</p>
+   * A description of the device.
+   *
+   * Constraints: Maximum length of 256 characters.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The type of the device.</p>
+   * The type of the device.
+   *
    * @public
    */
   Type?: string | undefined;
 
   /**
-   * <p>The vendor of the device.</p>
-   *          <p>Constraints: Maximum length of 128 characters.</p>
+   * The vendor of the device.
+   *
+   * Constraints: Maximum length of 128 characters.
+   *
    * @public
    */
   Vendor?: string | undefined;
 
   /**
-   * <p>The model of the device.</p>
-   *          <p>Constraints: Maximum length of 128 characters.</p>
+   * The model of the device.
+   *
+   * Constraints: Maximum length of 128 characters.
+   *
    * @public
    */
   Model?: string | undefined;
 
   /**
-   * <p>The serial number of the device.</p>
-   *          <p>Constraints: Maximum length of 128 characters.</p>
+   * The serial number of the device.
+   *
+   * Constraints: Maximum length of 128 characters.
+   *
    * @public
    */
   SerialNumber?: string | undefined;
 
   /**
-   * <p>The location of the device.</p>
+   * The location of the device.
+   *
    * @public
    */
   Location?: Location | undefined;
 
   /**
-   * <p>The ID of the site.</p>
+   * The ID of the site.
+   *
    * @public
    */
   SiteId?: string | undefined;
 
   /**
-   * <p>The tags to apply to the resource during creation.</p>
+   * The tags to apply to the resource during creation.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Describes a device.</p>
+ * Describes a device.
+ *
  * @public
  */
 export interface Device {
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the device.</p>
+   * The Amazon Resource Name (ARN) of the device.
+   *
    * @public
    */
   DeviceArn?: string | undefined;
 
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services location of the device.</p>
+   * The Amazon Web Services location of the device.
+   *
    * @public
    */
   AWSLocation?: AWSLocation | undefined;
 
   /**
-   * <p>The description of the device.</p>
+   * The description of the device.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The device type.</p>
+   * The device type.
+   *
    * @public
    */
   Type?: string | undefined;
 
   /**
-   * <p>The device vendor.</p>
+   * The device vendor.
+   *
    * @public
    */
   Vendor?: string | undefined;
 
   /**
-   * <p>The device model.</p>
+   * The device model.
+   *
    * @public
    */
   Model?: string | undefined;
 
   /**
-   * <p>The device serial number.</p>
+   * The device serial number.
+   *
    * @public
    */
   SerialNumber?: string | undefined;
 
   /**
-   * <p>The site location.</p>
+   * The site location.
+   *
    * @public
    */
   Location?: Location | undefined;
 
   /**
-   * <p>The site ID.</p>
+   * The site ID.
+   *
    * @public
    */
   SiteId?: string | undefined;
 
   /**
-   * <p>The date and time that the site was created.</p>
+   * The date and time that the site was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The device state.</p>
+   * The device state.
+   *
    * @public
    */
   State?: DeviceState | undefined;
 
   /**
-   * <p>The tags for the device.</p>
+   * The tags for the device.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -2866,7 +3251,8 @@ export interface Device {
  */
 export interface CreateDeviceResponse {
   /**
-   * <p>Information about the device.</p>
+   * Information about the device.
+   *
    * @public
    */
   Device?: Device | undefined;
@@ -2877,73 +3263,88 @@ export interface CreateDeviceResponse {
  */
 export interface CreateDirectConnectGatewayAttachmentRequest {
   /**
-   * <p>The ID of the Cloud WAN core network that the Direct Connect gateway attachment should be attached to.</p>
+   * The ID of the Cloud WAN core network that the Direct Connect gateway attachment should be attached to.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ARN of the Direct Connect gateway attachment.</p>
+   * The ARN of the Direct Connect gateway attachment.
+   *
    * @public
    */
   DirectConnectGatewayArn: string | undefined;
 
   /**
-   * <p>The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions.</p>
+   * The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions.
+   *
    * @public
    */
   RoutingPolicyLabel?: string | undefined;
 
   /**
-   * <p>One or more core network edge locations that the Direct Connect gateway attachment is associated with. </p>
+   * One or more core network edge locations that the Direct Connect gateway attachment is associated with.
+   *
    * @public
    */
   EdgeLocations: string[] | undefined;
 
   /**
-   * <p>Specifies whether to enable NAT gateway support on the Direct Connect gateway attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
+   * Specifies whether to enable NAT gateway support on the Direct Connect gateway attachment. To enable NAT gateway support, you must also
+   * specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure
+   * NAT on an attachment.
+   *
    * @public
    */
   NatGatewaySupport?: NatGatewaySupportValue | undefined;
 
   /**
-   * <p>Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of <code>SYSTEM</code>. NAT is applied to traffic whether or not this option is enabled. The default is <code>true</code>.</p>
+   * Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a
+   * route type of `SYSTEM`. NAT is applied to traffic whether or not this option is enabled. The default is `true`.
+   *
    * @public
    */
   NatSystemRouteSupport?: boolean | undefined;
 
   /**
-   * <p>The NAT rules for the Direct Connect gateway attachment, up to 50 rules.</p>
+   * The NAT rules for the Direct Connect gateway attachment, up to 50 rules.
+   *
    * @public
    */
   NatGatewayRules?: NatRuleRequest[] | undefined;
 
   /**
-   * <p>The key value tags to apply to the Direct Connect gateway attachment during creation.</p>
+   * The key value tags to apply to the Direct Connect gateway attachment during creation.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>client token</p>
+   * client token
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Describes a Direct Connect gateway attachment.</p>
+ * Describes a Direct Connect gateway attachment.
+ *
  * @public
  */
 export interface DirectConnectGatewayAttachment {
   /**
-   * <p>Describes a core network attachment.</p>
+   * Describes a core network attachment.
+   *
    * @public
    */
   Attachment?: Attachment | undefined;
 
   /**
-   * <p>The Direct Connect gateway attachment ARN.</p>
+   * The Direct Connect gateway attachment ARN.
+   *
    * @public
    */
   DirectConnectGatewayArn?: string | undefined;
@@ -2954,7 +3355,8 @@ export interface DirectConnectGatewayAttachment {
  */
 export interface CreateDirectConnectGatewayAttachmentResponse {
   /**
-   * <p>Describes the details of a <code>CreateDirectConnectGatewayAttachment</code> request.</p>
+   * Describes the details of a `CreateDirectConnectGatewayAttachment` request.
+   *
    * @public
    */
   DirectConnectGatewayAttachment?: DirectConnectGatewayAttachment | undefined;
@@ -2965,56 +3367,67 @@ export interface CreateDirectConnectGatewayAttachmentResponse {
  */
 export interface CreateGlobalNetworkRequest {
   /**
-   * <p>A description of the global network.</p>
-   *          <p>Constraints: Maximum length of 256 characters.</p>
+   * A description of the global network.
+   *
+   * Constraints: Maximum length of 256 characters.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The tags to apply to the resource during creation.</p>
+   * The tags to apply to the resource during creation.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Describes a global network. This is a single private network acting as a high-level container for your network objects, including an Amazon Web Services-managed Core Network.</p>
+ * Describes a global network. This is a single private network acting as a high-level container for your network objects, including an
+ * Amazon Web Services-managed Core Network.
+ *
  * @public
  */
 export interface GlobalNetwork {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the global network.</p>
+   * The Amazon Resource Name (ARN) of the global network.
+   *
    * @public
    */
   GlobalNetworkArn?: string | undefined;
 
   /**
-   * <p>The description of the global network.</p>
+   * The description of the global network.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The date and time that the global network was created.</p>
+   * The date and time that the global network was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The state of the global network.</p>
+   * The state of the global network.
+   *
    * @public
    */
   State?: GlobalNetworkState | undefined;
 
   /**
-   * <p>The tags for the global network.</p>
+   * The tags for the global network.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -3025,7 +3438,8 @@ export interface GlobalNetwork {
  */
 export interface CreateGlobalNetworkResponse {
   /**
-   * <p>Information about the global network object.</p>
+   * Information about the global network object.
+   *
    * @public
    */
   GlobalNetwork?: GlobalNetwork | undefined;
@@ -3036,118 +3450,140 @@ export interface CreateGlobalNetworkResponse {
  */
 export interface CreateLinkRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>A description of the link.</p>
-   *          <p>Constraints: Maximum length of 256 characters.</p>
+   * A description of the link.
+   *
+   * Constraints: Maximum length of 256 characters.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The type of the link.</p>
-   *          <p>Constraints: Maximum length of 128 characters. Cannot include the following characters: | \ ^</p>
+   * The type of the link.
+   *
+   * Constraints: Maximum length of 128 characters. Cannot include the following characters: | \ ^
+   *
    * @public
    */
   Type?: string | undefined;
 
   /**
-   * <p> The upload speed and download speed in Mbps. </p>
+   * The upload speed and download speed in Mbps.
+   *
    * @public
    */
   Bandwidth: Bandwidth | undefined;
 
   /**
-   * <p>The provider of the link.</p>
-   *          <p>Constraints: Maximum length of 128 characters. Cannot include the following characters: | \ ^</p>
+   * The provider of the link.
+   *
+   * Constraints: Maximum length of 128 characters. Cannot include the following characters: | \ ^
+   *
    * @public
    */
   Provider?: string | undefined;
 
   /**
-   * <p>The ID of the site.</p>
+   * The ID of the site.
+   *
    * @public
    */
   SiteId: string | undefined;
 
   /**
-   * <p>The tags to apply to the resource during creation.</p>
+   * The tags to apply to the resource during creation.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Describes a link.</p>
+ * Describes a link.
+ *
  * @public
  */
 export interface Link {
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the link.</p>
+   * The Amazon Resource Name (ARN) of the link.
+   *
    * @public
    */
   LinkArn?: string | undefined;
 
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the site.</p>
+   * The ID of the site.
+   *
    * @public
    */
   SiteId?: string | undefined;
 
   /**
-   * <p>The description of the link.</p>
+   * The description of the link.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The type of the link.</p>
+   * The type of the link.
+   *
    * @public
    */
   Type?: string | undefined;
 
   /**
-   * <p>The bandwidth for the link.</p>
+   * The bandwidth for the link.
+   *
    * @public
    */
   Bandwidth?: Bandwidth | undefined;
 
   /**
-   * <p>The provider of the link.</p>
+   * The provider of the link.
+   *
    * @public
    */
   Provider?: string | undefined;
 
   /**
-   * <p>The date and time that the link was created.</p>
+   * The date and time that the link was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The state of the link.</p>
+   * The state of the link.
+   *
    * @public
    */
   State?: LinkState | undefined;
 
   /**
-   * <p>The tags for the link.</p>
+   * The tags for the link.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -3158,7 +3594,8 @@ export interface Link {
  */
 export interface CreateLinkResponse {
   /**
-   * <p>Information about the link.</p>
+   * Information about the link.
+   *
    * @public
    */
   Link?: Link | undefined;
@@ -3169,129 +3606,146 @@ export interface CreateLinkResponse {
  */
 export interface CreateNetworkScopeRequest {
   /**
-   * <p>The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -</p>
+   * The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the
+   * following characters: . _ : / + = @ -
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>
+   * How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager
+   * service-linked role. With `ACCOUNTS`, the account can be any AWS account. With `ORGANIZATIONS`, the account that owns the network scope
+   * must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an
+   * active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when
+   * you create the network scope, and you can't change it.
+   *
    * @public
    */
   AccessMode: NetworkScopeAccessMode | undefined;
 
   /**
-   * <p>The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear only once.</p>
+   * The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear
+   * only once.
+   *
    * @public
    */
   NetworkScopeRegions: string[] | undefined;
 
   /**
-   * <p>The tags to apply to the resource during creation.</p>
+   * The tags to apply to the resource during creation.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the same client token and the same parameters, the operation returns the network scope that the first request created. If that network scope no longer exists, the operation returns <code>ConflictException</code>, and you need a new client token. If you reuse a client token with different parameters, the operation returns <code>ValidationException</code>. If you don't specify a client token, the AWS SDK generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the
+   * same client token and the same parameters, the operation returns the network scope that the first request created. If that network
+   * scope no longer exists, the operation returns `ConflictException`, and you need a new client token. If you reuse a client token with
+   * different parameters, the operation returns `ValidationException`. If you don't specify a client token, the AWS SDK generates one.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Contains a code and a message that describe why a network scope is in its current state.</p>
+ * Contains a code and a message that describe why a network scope is in its current state.
+ *
  * @public
  */
 export interface NetworkScopeStateReason {
   /**
-   * <p>A stable code that identifies why the resource is in its current state. Branch on this value rather than on <code>Message</code>.</p>
+   * A stable code that identifies why the resource is in its current state. Branch on this value rather than on `Message`.
+   *
    * @public
    */
   Code?: NetworkScopeStateReasonCode | undefined;
 
   /**
-   * <p>A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state.</p>
+   * A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't
+   * parse this value to determine state.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>Describes a network scope.</p>
+ * Describes a network scope.
+ *
  * @public
  */
 export interface NetworkScope {
   /**
-   * <p>The ID of the network scope.</p>
+   * The ID of the network scope.
+   *
    * @public
    */
   NetworkScopeId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the network scope.</p>
+   * The Amazon Resource Name (ARN) of the network scope.
+   *
    * @public
    */
   NetworkScopeArn: string | undefined;
 
   /**
-   * <p>The name of the network scope.</p>
+   * The name of the network scope.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>
+   * How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager
+   * service-linked role. With `ACCOUNTS`, the account can be any AWS account. With `ORGANIZATIONS`, the account that owns the network scope
+   * must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an
+   * active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when
+   * you create the network scope, and you can't change it.
+   *
    * @public
    */
   AccessMode: NetworkScopeAccessMode | undefined;
 
   /**
-   * <p>The AWS Regions that the network scope covers.</p>
+   * The AWS Regions that the network scope covers.
+   *
    * @public
    */
   NetworkScopeRegions: string[] | undefined;
 
   /**
-   * <p>The state of the network scope. The possible values are the following:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>PENDING</code>: The network scope is being created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AVAILABLE</code>: The network scope is ready to use.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>UPDATING</code>: A change to the Regions of the network scope is being applied.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DELETING</code>: The network scope is being deleted.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DELETED</code>: The network scope is deleted. <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return it for 2 hours.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>FAILED</code>: A prerequisite that you must complete blocked the creation or the deletion of the network scope. The network scope isn't in use, <code>StateReason</code> describes what to complete, and deleting the network scope is the only way to leave this state. A change that's blocked by a prerequisite that you must complete leaves the network scope <code>AVAILABLE</code> with a <code>StateReason</code>. If a change fails for another reason, the network scope stays <code>UPDATING</code> while the change is retried.</p>
-   *             </li>
-   *          </ul>
+   * The state of the network scope. The possible values are the following:
+   *
+   * - `PENDING`: The network scope is being created.
+   * - `AVAILABLE`: The network scope is ready to use.
+   * - `UPDATING`: A change to the Regions of the network scope is being applied.
+   * - `DELETING`: The network scope is being deleted.
+   * - `DELETED`: The network scope is deleted. `GetNetworkScope` and `ListNetworkScopes` return it for 2 hours.
+   * - `FAILED`: A prerequisite that you must complete blocked the creation or the deletion of the network scope. The network scope isn't in
+   *   use, `StateReason` describes what to complete, and deleting the network scope is the only way to leave this state. A change that's
+   *   blocked by a prerequisite that you must complete leaves the network scope `AVAILABLE` with a `StateReason`. If a change fails for
+   *   another reason, the network scope stays `UPDATING` while the change is retried.
+   *
    * @public
    */
   State: NetworkScopeState | undefined;
 
   /**
-   * <p>The reason for the current state of the network scope. A <code>FAILED</code> network scope always has a reason. An <code>AVAILABLE</code> network scope has a reason when there's a prerequisite that you must complete. For an <code>AVAILABLE</code> network scope, the reason clears after you resolve the cause and the network scope is next checked. A <code>FAILED</code> network scope keeps its reason until you delete it.</p>
+   * The reason for the current state of the network scope. A `FAILED` network scope always has a reason. An `AVAILABLE` network scope has a
+   * reason when there's a prerequisite that you must complete. For an `AVAILABLE` network scope, the reason clears after you resolve the
+   * cause and the network scope is next checked. A `FAILED` network scope keeps its reason until you delete it.
+   *
    * @public
    */
   StateReason?: NetworkScopeStateReason | undefined;
 
   /**
-   * <p>The date and time that the network scope was created.</p>
+   * The date and time that the network scope was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
@@ -3302,7 +3756,8 @@ export interface NetworkScope {
  */
 export interface CreateNetworkScopeResponse {
   /**
-   * <p>Information about the network scope.</p>
+   * Information about the network scope.
+   *
    * @public
    */
   NetworkScope: NetworkScope | undefined;
@@ -3313,94 +3768,99 @@ export interface CreateNetworkScopeResponse {
  */
 export interface CreateSiteRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>A description of your site.</p>
-   *          <p>Constraints: Maximum length of 256 characters.</p>
+   * A description of your site.
+   *
+   * Constraints: Maximum length of 256 characters.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The site location. This information is used for visualization in the Network Manager console. If you specify the address, the latitude and longitude are automatically calculated.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>Address</code>: The physical address of the site.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>Latitude</code>: The latitude of the site. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>Longitude</code>: The longitude of the site.</p>
-   *             </li>
-   *          </ul>
+   * The site location. This information is used for visualization in the Network Manager console. If you specify the address, the latitude
+   * and longitude are automatically calculated.
+   *
+   * - `Address`: The physical address of the site.
+   * - `Latitude`: The latitude of the site.
+   * - `Longitude`: The longitude of the site.
+   *
    * @public
    */
   Location?: Location | undefined;
 
   /**
-   * <p>The tags to apply to the resource during creation.</p>
+   * The tags to apply to the resource during creation.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Describes a site.</p>
+ * Describes a site.
+ *
  * @public
  */
 export interface Site {
   /**
-   * <p>The ID of the site.</p>
+   * The ID of the site.
+   *
    * @public
    */
   SiteId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the site.</p>
+   * The Amazon Resource Name (ARN) of the site.
+   *
    * @public
    */
   SiteArn?: string | undefined;
 
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The description of the site.</p>
+   * The description of the site.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The location of the site.</p>
+   * The location of the site.
+   *
    * @public
    */
   Location?: Location | undefined;
 
   /**
-   * <p>The date and time that the site was created.</p>
+   * The date and time that the site was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The state of the site.</p>
+   * The state of the site.
+   *
    * @public
    */
   State?: SiteState | undefined;
 
   /**
-   * <p>The tags for the site.</p>
+   * The tags for the site.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -3411,7 +3871,8 @@ export interface Site {
  */
 export interface CreateSiteResponse {
   /**
-   * <p>Information about the site.</p>
+   * Information about the site.
+   *
    * @public
    */
   Site?: Site | undefined;
@@ -3422,67 +3883,83 @@ export interface CreateSiteResponse {
  */
 export interface CreateSiteToSiteVpnAttachmentRequest {
   /**
-   * <p>The ID of a core network where you're creating a site-to-site VPN attachment.</p>
+   * The ID of a core network where you're creating a site-to-site VPN attachment.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ARN identifying the VPN attachment.</p>
+   * The ARN identifying the VPN attachment.
+   *
    * @public
    */
   VpnConnectionArn: string | undefined;
 
   /**
-   * <p>The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions.</p>
+   * The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions.
+   *
    * @public
    */
   RoutingPolicyLabel?: string | undefined;
 
   /**
-   * <p>Specifies whether to enable NAT gateway support on the Site-to-Site VPN attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
+   * Specifies whether to enable NAT gateway support on the Site-to-Site VPN attachment. To enable NAT gateway support, you must also
+   * specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure
+   * NAT on an attachment.
+   *
    * @public
    */
   NatGatewaySupport?: NatGatewaySupportValue | undefined;
 
   /**
-   * <p>Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of <code>SYSTEM</code>. NAT is applied to traffic whether or not this option is enabled. The default is <code>true</code> for VPN connections that use BGP and <code>false</code> for VPN connections that use static routing. If the VPN connection uses static routing, you must specify <code>false</code> or omit this parameter.</p>
+   * Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a
+   * route type of `SYSTEM`. NAT is applied to traffic whether or not this option is enabled. The default is `true` for VPN connections that
+   * use BGP and `false` for VPN connections that use static routing. If the VPN connection uses static routing, you must specify `false` or
+   * omit this parameter.
+   *
    * @public
    */
   NatSystemRouteSupport?: boolean | undefined;
 
   /**
-   * <p>The NAT rules for the Site-to-Site VPN attachment, up to 50 rules.</p>
+   * The NAT rules for the Site-to-Site VPN attachment, up to 50 rules.
+   *
    * @public
    */
   NatGatewayRules?: NatRuleRequest[] | undefined;
 
   /**
-   * <p>The tags associated with the request.</p>
+   * The tags associated with the request.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The client token associated with the request.</p>
+   * The client token associated with the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Creates a site-to-site VPN attachment.</p>
+ * Creates a site-to-site VPN attachment.
+ *
  * @public
  */
 export interface SiteToSiteVpnAttachment {
   /**
-   * <p>Provides details about a site-to-site VPN attachment.</p>
+   * Provides details about a site-to-site VPN attachment.
+   *
    * @public
    */
   Attachment?: Attachment | undefined;
 
   /**
-   * <p>The ARN of the site-to-site VPN attachment. </p>
+   * The ARN of the site-to-site VPN attachment.
+   *
    * @public
    */
   VpnConnectionArn?: string | undefined;
@@ -3493,7 +3970,8 @@ export interface SiteToSiteVpnAttachment {
  */
 export interface CreateSiteToSiteVpnAttachmentResponse {
   /**
-   * <p>Details about a site-to-site VPN attachment.</p>
+   * Details about a site-to-site VPN attachment.
+   *
    * @public
    */
   SiteToSiteVpnAttachment?: SiteToSiteVpnAttachment | undefined;
@@ -3504,195 +3982,187 @@ export interface CreateSiteToSiteVpnAttachmentResponse {
  */
 export interface CreateSseConnectRequest {
   /**
-   * <p>A description of the SSE connect.</p>
+   * A description of the SSE connect.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The Regions where the SSE connect peers with the SSE provider. You must specify at least two Regions, and the SSE provider must be available in each Region.</p>
+   * The Regions where the SSE connect peers with the SSE provider. You must specify at least two Regions, and the SSE provider must be
+   * available in each Region.
+   *
    * @public
    */
   SseRegions: string[] | undefined;
 
   /**
-   * <p>The SSE provider to connect to. You can't change the SSE provider after you create the SSE connect.</p>
+   * The SSE provider to connect to. You can't change the SSE provider after you create the SSE connect.
+   *
    * @public
    */
   SseVendor: string | undefined;
 
   /**
-   * <p>How you subscribe to the SSE provider. Valid values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>BRING_YOUR_OWN_LICENSE</code> – You have an agreement directly with the SSE provider. This is the default.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AWS_MARKETPLACE</code> – You subscribed to the SSE provider through Amazon Web Services Marketplace.</p>
-   *             </li>
-   *          </ul>
+   * How you subscribe to the SSE provider. Valid values:
+   *
+   * - `BRING_YOUR_OWN_LICENSE` – You have an agreement directly with the SSE provider. This is the default.
+   * - `AWS_MARKETPLACE` – You subscribed to the SSE provider through Amazon Web Services Marketplace.
+   *
    * @public
    */
   SseLicenseModel?: SseLicenseModel | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The tags to apply to the SSE connect.</p>
+   * The tags to apply to the SSE connect.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same client token, the operation returns the result of the original request instead of creating another resource.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Describes a Region where an SSE connect has attachments.</p>
+ * Describes a Region where an SSE connect has attachments.
+ *
  * @public
  */
 export interface SseConnectAttachmentRegion {
   /**
-   * <p>The name of the Region.</p>
+   * The name of the Region.
+   *
    * @public
    */
   RegionName?: string | undefined;
 }
 
 /**
- * <p>Describes a Region where an SSE connect peers with the SSE provider.</p>
+ * Describes a Region where an SSE connect peers with the SSE provider.
+ *
  * @public
  */
 export interface SseConnectSseRegion {
   /**
-   * <p>The name of the Region.</p>
+   * The name of the Region.
+   *
    * @public
    */
   RegionName?: string | undefined;
 
   /**
-   * <p>The health of the connection between the SSE connect and the SSE provider in the Region.</p>
+   * The health of the connection between the SSE connect and the SSE provider in the Region.
+   *
    * @public
    */
   PeerHealthStatus?: SseConnectPeerHealthStatus | undefined;
 }
 
 /**
- * <p>Describes an SSE connect, which connects your transit gateways or core network to an SSE provider.</p>
+ * Describes an SSE connect, which connects your transit gateways or core network to an SSE provider.
+ *
  * @public
  */
 export interface SseConnect {
   /**
-   * <p>The ID of the SSE connect.</p>
+   * The ID of the SSE connect.
+   *
    * @public
    */
   SseConnectId?: string | undefined;
 
   /**
-   * <p>The ARN of the SSE connect.</p>
+   * The ARN of the SSE connect.
+   *
    * @public
    */
   SseConnectArn?: string | undefined;
 
   /**
-   * <p>The description of the SSE connect.</p>
+   * The description of the SSE connect.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The Regions where the SSE connect peers with the SSE provider, and the peer health in each Region.</p>
+   * The Regions where the SSE connect peers with the SSE provider, and the peer health in each Region.
+   *
    * @public
    */
   SseRegions?: SseConnectSseRegion[] | undefined;
 
   /**
-   * <p>The Regions where the SSE connect has attachments.</p>
+   * The Regions where the SSE connect has attachments.
+   *
    * @public
    */
   AttachmentRegions?: SseConnectAttachmentRegion[] | undefined;
 
   /**
-   * <p>The SSE provider.</p>
+   * The SSE provider.
+   *
    * @public
    */
   SseVendor?: string | undefined;
 
   /**
-   * <p>The state of the SSE connect. Valid values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>CREATING</code> – The SSE connect is being created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AVAILABLE</code> – The SSE connect is available for use.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>UPDATING</code> – An update is in progress.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>FAILED</code> – The operation didn't complete.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DELETING</code> – The SSE connect is being deleted.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DELETED</code> – The SSE connect was deleted.</p>
-   *             </li>
-   *          </ul>
+   * The state of the SSE connect. Valid values:
+   *
+   * - `CREATING` – The SSE connect is being created.
+   * - `AVAILABLE` – The SSE connect is available for use.
+   * - `UPDATING` – An update is in progress.
+   * - `FAILED` – The operation didn't complete.
+   * - `DELETING` – The SSE connect is being deleted.
+   * - `DELETED` – The SSE connect was deleted.
+   *
    * @public
    */
   State?: SseConnectState | undefined;
 
   /**
-   * <p>The status of the link between the SSE connect and your account with the SSE provider. The link status is separate from the state of the SSE connect. Link the SSE connect before you add attachments.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>PENDING</code> – Account linking is in progress.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>LINKED</code> – Account linking is complete.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>NOT_LINKED</code> – The SSE connect isn't linked to an account with the SSE provider.</p>
-   *             </li>
-   *          </ul>
+   * The status of the link between the SSE connect and your account with the SSE provider. The link status is separate from the state of
+   * the SSE connect. Link the SSE connect before you add attachments.
+   *
+   * - `PENDING` – Account linking is in progress.
+   * - `LINKED` – Account linking is complete.
+   * - `NOT_LINKED` – The SSE connect isn't linked to an account with the SSE provider.
+   *
    * @public
    */
   PartnerLinkStatus?: SseConnectPartnerLinkStatus | undefined;
 
   /**
-   * <p>The timestamp when the SSE connect was created.</p>
+   * The timestamp when the SSE connect was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the SSE connect was last updated.</p>
+   * The timestamp when the SSE connect was last updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>The tags associated with the SSE connect.</p>
+   * The tags associated with the SSE connect.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -3703,7 +4173,8 @@ export interface SseConnect {
  */
 export interface CreateSseConnectResponse {
   /**
-   * <p>Information about the SSE connect.</p>
+   * Information about the SSE connect.
+   *
    * @public
    */
   SseConnect?: SseConnect | undefined;
@@ -3714,43 +4185,51 @@ export interface CreateSseConnectResponse {
  */
 export interface CreateSseConnectAttachmentRequest {
   /**
-   * <p>The ID of the core network to attach to the SSE connect.</p>
+   * The ID of the core network to attach to the SSE connect.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ARN of the SSE connect.</p>
+   * The ARN of the SSE connect.
+   *
    * @public
    */
   SseConnectArn: string | undefined;
 
   /**
-   * <p>The tags to apply to the attachment.</p>
+   * The tags to apply to the attachment.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same client token, the operation returns the result of the original request instead of creating another resource.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Describes an attachment between an SSE connect and a Cloud WAN core network.</p>
+ * Describes an attachment between an SSE connect and a Cloud WAN core network.
+ *
  * @public
  */
 export interface SseConnectAttachment {
   /**
-   * <p>The attachment details.</p>
+   * The attachment details.
+   *
    * @public
    */
   Attachment?: Attachment | undefined;
 
   /**
-   * <p>The ARN of the SSE connect.</p>
+   * The ARN of the SSE connect.
+   *
    * @public
    */
   SseConnectArn?: string | undefined;
@@ -3761,7 +4240,8 @@ export interface SseConnectAttachment {
  */
 export interface CreateSseConnectAttachmentResponse {
   /**
-   * <p>Information about the SSE connect core network attachment.</p>
+   * Information about the SSE connect core network attachment.
+   *
    * @public
    */
   SseConnectAttachment?: SseConnectAttachment | undefined;
@@ -3772,155 +4252,153 @@ export interface CreateSseConnectAttachmentResponse {
  */
 export interface CreateSseConnectTransitGatewayAttachmentRequest {
   /**
-   * <p>The ID of the SSE connect.</p>
+   * The ID of the SSE connect.
+   *
    * @public
    */
   SseConnectId: string | undefined;
 
   /**
-   * <p>The ARN of the transit gateway to attach.</p>
+   * The ARN of the transit gateway to attach.
+   *
    * @public
    */
   TransitGatewayArn: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The tags to apply to the attachment.</p>
+   * The tags to apply to the attachment.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same client token, the operation returns the result of the original request instead of creating another resource.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Describes the reason for the state of an SSE connect transit gateway attachment.</p>
+ * Describes the reason for the state of an SSE connect transit gateway attachment.
+ *
  * @public
  */
 export interface SseConnectTransitGatewayAttachmentStateReason {
   /**
-   * <p>The reason code. <code>TRANSIT_GATEWAY_OWNER_REJECTED</code> means that the transit gateway owner rejected the attachment.</p>
+   * The reason code. `TRANSIT_GATEWAY_OWNER_REJECTED` means that the transit gateway owner rejected the attachment.
+   *
    * @public
    */
   Code?: SseConnectTransitGatewayAttachmentStateReasonCode | undefined;
 
   /**
-   * <p>A message that describes the reason for the state.</p>
+   * A message that describes the reason for the state.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>Describes an attachment between an SSE connect and a transit gateway.</p>
+ * Describes an attachment between an SSE connect and a transit gateway.
+ *
  * @public
  */
 export interface SseConnectTransitGatewayAttachment {
   /**
-   * <p>The ID of the SSE connect transit gateway attachment.</p>
+   * The ID of the SSE connect transit gateway attachment.
+   *
    * @public
    */
   SseConnectTransitGatewayAttachmentId?: string | undefined;
 
   /**
-   * <p>The ARN of the SSE connect transit gateway attachment.</p>
+   * The ARN of the SSE connect transit gateway attachment.
+   *
    * @public
    */
   SseConnectTransitGatewayAttachmentArn?: string | undefined;
 
   /**
-   * <p>The ID of the SSE connect.</p>
+   * The ID of the SSE connect.
+   *
    * @public
    */
   SseConnectId?: string | undefined;
 
   /**
-   * <p>The ID of the account that owns the attachment.</p>
+   * The ID of the account that owns the attachment.
+   *
    * @public
    */
   OwnerAccountId?: string | undefined;
 
   /**
-   * <p>The ARN of the transit gateway.</p>
+   * The ARN of the transit gateway.
+   *
    * @public
    */
   TransitGatewayArn?: string | undefined;
 
   /**
-   * <p>The ID of the underlying transit gateway attachment. Use this ID to accept or reject the attachment and to configure transit gateway route table association and propagation.</p>
+   * The ID of the underlying transit gateway attachment. Use this ID to accept or reject the attachment and to configure transit gateway
+   * route table association and propagation.
+   *
    * @public
    */
   TransitGatewayAttachmentId?: string | undefined;
 
   /**
-   * <p>The state of the attachment. Valid values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>CREATING</code> – The attachment is being created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PENDING_ATTACHMENT_ACCEPTANCE</code> – The transit gateway owner must accept the attachment.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AVAILABLE</code> – The attachment is available for routing.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>UPDATING</code> – An update is in progress.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>FAILED</code> – The attachment couldn't be created or updated.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>REJECTED</code> – The transit gateway owner rejected the attachment.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DELETING</code> – The attachment is being deleted.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DELETED</code> – The attachment was deleted.</p>
-   *             </li>
-   *          </ul>
+   * The state of the attachment. Valid values:
+   *
+   * - `CREATING` – The attachment is being created.
+   * - `PENDING_ATTACHMENT_ACCEPTANCE` – The transit gateway owner must accept the attachment.
+   * - `AVAILABLE` – The attachment is available for routing.
+   * - `UPDATING` – An update is in progress.
+   * - `FAILED` – The attachment couldn't be created or updated.
+   * - `REJECTED` – The transit gateway owner rejected the attachment.
+   * - `DELETING` – The attachment is being deleted.
+   * - `DELETED` – The attachment was deleted.
+   *
    * @public
    */
   State?: SseConnectTransitGatewayAttachmentState | undefined;
 
   /**
-   * <p>The reason for the current state of the attachment, if available.</p>
+   * The reason for the current state of the attachment, if available.
+   *
    * @public
    */
   StateReason?: SseConnectTransitGatewayAttachmentStateReason | undefined;
 
   /**
-   * <p>The timestamp when the attachment was created.</p>
+   * The timestamp when the attachment was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>The timestamp when the attachment was last updated.</p>
+   * The timestamp when the attachment was last updated.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
 
   /**
-   * <p>The tags associated with the attachment.</p>
+   * The tags associated with the attachment.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -3931,7 +4409,8 @@ export interface SseConnectTransitGatewayAttachment {
  */
 export interface CreateSseConnectTransitGatewayAttachmentResponse {
   /**
-   * <p>Information about the SSE connect transit gateway attachment.</p>
+   * Information about the SSE connect transit gateway attachment.
+   *
    * @public
    */
   SseConnectTransitGatewayAttachment?: SseConnectTransitGatewayAttachment | undefined;
@@ -3942,170 +4421,197 @@ export interface CreateSseConnectTransitGatewayAttachmentResponse {
  */
 export interface CreateTransitGatewayPeeringRequest {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ARN of the transit gateway for the peering request.</p>
+   * The ARN of the transit gateway for the peering request.
+   *
    * @public
    */
   TransitGatewayArn: string | undefined;
 
   /**
-   * <p>The list of key-value tags associated with the request.</p>
+   * The list of key-value tags associated with the request.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The client token associated with the request.</p>
+   * The client token associated with the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Describes additional information about missing permissions. </p>
+ * Describes additional information about missing permissions.
+ *
  * @public
  */
 export interface PermissionsErrorContext {
   /**
-   * <p>The missing permissions.</p>
+   * The missing permissions.
+   *
    * @public
    */
   MissingPermission?: string | undefined;
 }
 
 /**
- * <p>Describes an error associated with a peering request.</p>
+ * Describes an error associated with a peering request.
+ *
  * @public
  */
 export interface PeeringError {
   /**
-   * <p>The error code for the peering request.</p>
+   * The error code for the peering request.
+   *
    * @public
    */
   Code?: PeeringErrorCode | undefined;
 
   /**
-   * <p>The message associated with the error <code>code</code>.</p>
+   * The message associated with the error `code`.
+   *
    * @public
    */
   Message?: string | undefined;
 
   /**
-   * <p>The ARN of the requested peering resource.</p>
+   * The ARN of the requested peering resource.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The ID of the Peering request.</p>
+   * The ID of the Peering request.
+   *
    * @public
    */
   RequestId?: string | undefined;
 
   /**
-   * <p>Provides additional information about missing permissions for the peering
-   *             error.</p>
+   * Provides additional information about missing permissions for the peering error.
+   *
    * @public
    */
   MissingPermissionsContext?: PermissionsErrorContext | undefined;
 }
 
 /**
- * <p>Describes a peering connection.</p>
+ * Describes a peering connection.
+ *
  * @public
  */
 export interface Peering {
   /**
-   * <p>The ID of the core network for the peering request.</p>
+   * The ID of the core network for the peering request.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ARN of a core network.</p>
+   * The ARN of a core network.
+   *
    * @public
    */
   CoreNetworkArn?: string | undefined;
 
   /**
-   * <p>The ID of the peering attachment. </p>
+   * The ID of the peering attachment.
+   *
    * @public
    */
   PeeringId?: string | undefined;
 
   /**
-   * <p>The ID of the account owner.</p>
+   * The ID of the account owner.
+   *
    * @public
    */
   OwnerAccountId?: string | undefined;
 
   /**
-   * <p>The type of peering. This will be <code>TRANSIT_GATEWAY</code>.</p>
+   * The type of peering. This will be `TRANSIT_GATEWAY`.
+   *
    * @public
    */
   PeeringType?: PeeringType | undefined;
 
   /**
-   * <p>The current state of the peering connection. </p>
+   * The current state of the peering connection.
+   *
    * @public
    */
   State?: PeeringState | undefined;
 
   /**
-   * <p>The edge location for the peer.</p>
+   * The edge location for the peer.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 
   /**
-   * <p>The resource ARN of the peer.</p>
+   * The resource ARN of the peer.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The list of key-value tags associated with the peering.</p>
+   * The list of key-value tags associated with the peering.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The timestamp when the attachment peer was created.</p>
+   * The timestamp when the attachment peer was created.
+   *
    * @public
    */
   CreatedAt?: Date | undefined;
 
   /**
-   * <p>Describes the error associated with the peering request.</p>
+   * Describes the error associated with the peering request.
+   *
    * @public
    */
   LastModificationErrors?: PeeringError[] | undefined;
 }
 
 /**
- * <p>Describes a transit gateway peering attachment.</p>
+ * Describes a transit gateway peering attachment.
+ *
  * @public
  */
 export interface TransitGatewayPeering {
   /**
-   * <p>Describes a transit gateway peer connection.</p>
+   * Describes a transit gateway peer connection.
+   *
    * @public
    */
   Peering?: Peering | undefined;
 
   /**
-   * <p>The ARN of the transit gateway.</p>
+   * The ARN of the transit gateway.
+   *
    * @public
    */
   TransitGatewayArn?: string | undefined;
 
   /**
-   * <p>The ID of the transit gateway peering attachment.</p>
+   * The ID of the transit gateway peering attachment.
+   *
    * @public
    */
   TransitGatewayPeeringAttachmentId?: string | undefined;
@@ -4116,7 +4622,8 @@ export interface TransitGatewayPeering {
  */
 export interface CreateTransitGatewayPeeringResponse {
   /**
-   * <p>Returns information about the transit gateway peering connection request.</p>
+   * Returns information about the transit gateway peering connection request.
+   *
    * @public
    */
   TransitGatewayPeering?: TransitGatewayPeering | undefined;
@@ -4127,55 +4634,66 @@ export interface CreateTransitGatewayPeeringResponse {
  */
 export interface CreateTransitGatewayRouteTableAttachmentRequest {
   /**
-   * <p>The ID of the peer for the </p>
+   * The ID of the peer for the
+   *
    * @public
    */
   PeeringId: string | undefined;
 
   /**
-   * <p>The ARN of the transit gateway route table for the attachment request. For example, <code>"TransitGatewayRouteTableArn": "arn:aws:ec2:us-west-2:123456789012:transit-gateway-route-table/tgw-rtb-9876543210123456"</code>.</p>
+   * The ARN of the transit gateway route table for the attachment request. For example,
+   * `"TransitGatewayRouteTableArn": "arn:aws:ec2:us-west-2:123456789012:transit-gateway-route-table/tgw-rtb-9876543210123456"`.
+   *
    * @public
    */
   TransitGatewayRouteTableArn: string | undefined;
 
   /**
-   * <p>The routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions.</p>
+   * The routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions.
+   *
    * @public
    */
   RoutingPolicyLabel?: string | undefined;
 
   /**
-   * <p>The list of key-value tags associated with the request.</p>
+   * The list of key-value tags associated with the request.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The client token associated with the request.</p>
+   * The client token associated with the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Describes a transit gateway route table attachment.</p>
+ * Describes a transit gateway route table attachment.
+ *
  * @public
  */
 export interface TransitGatewayRouteTableAttachment {
   /**
-   * <p>Describes a core network attachment.</p>
+   * Describes a core network attachment.
+   *
    * @public
    */
   Attachment?: Attachment | undefined;
 
   /**
-   * <p>The ID of the peering attachment.</p>
+   * The ID of the peering attachment.
+   *
    * @public
    */
   PeeringId?: string | undefined;
 
   /**
-   * <p>The ARN of the transit gateway attachment route table. For example, <code>"TransitGatewayRouteTableArn": "arn:aws:ec2:us-west-2:123456789012:transit-gateway-route-table/tgw-rtb-9876543210123456"</code>.</p>
+   * The ARN of the transit gateway attachment route table. For example,
+   * `"TransitGatewayRouteTableArn": "arn:aws:ec2:us-west-2:123456789012:transit-gateway-route-table/tgw-rtb-9876543210123456"`.
+   *
    * @public
    */
   TransitGatewayRouteTableArn?: string | undefined;
@@ -4186,37 +4704,45 @@ export interface TransitGatewayRouteTableAttachment {
  */
 export interface CreateTransitGatewayRouteTableAttachmentResponse {
   /**
-   * <p>The route table associated with the create transit gateway route table attachment request.</p>
+   * The route table associated with the create transit gateway route table attachment request.
+   *
    * @public
    */
   TransitGatewayRouteTableAttachment?: TransitGatewayRouteTableAttachment | undefined;
 }
 
 /**
- * <p>Describes the VPC options.</p>
+ * Describes the VPC options.
+ *
  * @public
  */
 export interface VpcOptions {
   /**
-   * <p>Indicates whether IPv6 is supported.</p>
+   * Indicates whether IPv6 is supported.
+   *
    * @public
    */
   Ipv6Support?: boolean | undefined;
 
   /**
-   * <p>Indicates whether appliance mode is supported.  If enabled, traffic flow between a source and destination use the same Availability Zone for the VPC attachment for the lifetime of that flow. The default value is <code>false</code>.</p>
+   * Indicates whether appliance mode is supported. If enabled, traffic flow between a source and destination use the same Availability Zone
+   * for the VPC attachment for the lifetime of that flow. The default value is `false`.
+   *
    * @public
    */
   ApplianceModeSupport?: boolean | undefined;
 
   /**
-   * <p>Indicates whether DNS is supported.</p>
+   * Indicates whether DNS is supported.
+   *
    * @public
    */
   DnsSupport?: boolean | undefined;
 
   /**
-   * <p>Indicates whether security group referencing is enabled for this VPC attachment. The default is <code>true</code>. However, at the core network policy-level the default is set to <code>false</code>.</p>
+   * Indicates whether security group referencing is enabled for this VPC attachment. The default is `true`. However, at the core network
+   * policy-level the default is set to `false`.
+   *
    * @public
    */
   SecurityGroupReferencingSupport?: boolean | undefined;
@@ -4227,79 +4753,94 @@ export interface VpcOptions {
  */
 export interface CreateVpcAttachmentRequest {
   /**
-   * <p>The ID of a core network for the VPC attachment.</p>
+   * The ID of a core network for the VPC attachment.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ARN of the VPC.</p>
+   * The ARN of the VPC.
+   *
    * @public
    */
   VpcArn: string | undefined;
 
   /**
-   * <p>The subnet ARN of the VPC attachment.</p>
+   * The subnet ARN of the VPC attachment.
+   *
    * @public
    */
   SubnetArns: string[] | undefined;
 
   /**
-   * <p>Options for the VPC attachment.</p>
+   * Options for the VPC attachment.
+   *
    * @public
    */
   Options?: VpcOptions | undefined;
 
   /**
-   * <p>The routing policy label to apply to the VPC attachment for traffic routing decisions.</p>
+   * The routing policy label to apply to the VPC attachment for traffic routing decisions.
+   *
    * @public
    */
   RoutingPolicyLabel?: string | undefined;
 
   /**
-   * <p>Specifies whether to enable NAT gateway support on the VPC attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.</p>
+   * Specifies whether to enable NAT gateway support on the VPC attachment. To enable NAT gateway support, you must also specify at least
+   * one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an
+   * attachment.
+   *
    * @public
    */
   NatGatewaySupport?: NatGatewaySupportValue | undefined;
 
   /**
-   * <p>The NAT rules for the VPC attachment, up to 50 rules.</p>
+   * The NAT rules for the VPC attachment, up to 50 rules.
+   *
    * @public
    */
   NatGatewayRules?: NatRuleRequest[] | undefined;
 
   /**
-   * <p>The key-value tags associated with the request.</p>
+   * The key-value tags associated with the request.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The client token associated with the request.</p>
+   * The client token associated with the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Describes a VPC attachment.</p>
+ * Describes a VPC attachment.
+ *
  * @public
  */
 export interface VpcAttachment {
   /**
-   * <p>Provides details about the VPC attachment.</p>
+   * Provides details about the VPC attachment.
+   *
    * @public
    */
   Attachment?: Attachment | undefined;
 
   /**
-   * <p>The subnet ARNs.</p>
+   * The subnet ARNs.
+   *
    * @public
    */
   SubnetArns?: string[] | undefined;
 
   /**
-   * <p>Provides details about the VPC attachment.</p>
+   * Provides details about the VPC attachment.
+   *
    * @public
    */
   Options?: VpcOptions | undefined;
@@ -4310,7 +4851,8 @@ export interface VpcAttachment {
  */
 export interface CreateVpcAttachmentResponse {
   /**
-   * <p>Provides details about the VPC attachment.</p>
+   * Provides details about the VPC attachment.
+   *
    * @public
    */
   VpcAttachment?: VpcAttachment | undefined;
@@ -4321,7 +4863,8 @@ export interface CreateVpcAttachmentResponse {
  */
 export interface DeleteAttachmentRequest {
   /**
-   * <p>The ID of the attachment to delete.</p>
+   * The ID of the attachment to delete.
+   *
    * @public
    */
   AttachmentId: string | undefined;
@@ -4332,7 +4875,8 @@ export interface DeleteAttachmentRequest {
  */
 export interface DeleteAttachmentResponse {
   /**
-   * <p>Information about the deleted attachment.</p>
+   * Information about the deleted attachment.
+   *
    * @public
    */
   Attachment?: Attachment | undefined;
@@ -4343,13 +4887,15 @@ export interface DeleteAttachmentResponse {
  */
 export interface DeleteConnectionRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the connection.</p>
+   * The ID of the connection.
+   *
    * @public
    */
   ConnectionId: string | undefined;
@@ -4360,7 +4906,8 @@ export interface DeleteConnectionRequest {
  */
 export interface DeleteConnectionResponse {
   /**
-   * <p>Information about the connection.</p>
+   * Information about the connection.
+   *
    * @public
    */
   Connection?: Connection | undefined;
@@ -4371,7 +4918,8 @@ export interface DeleteConnectionResponse {
  */
 export interface DeleteConnectPeerRequest {
   /**
-   * <p>The ID of the deleted Connect peer.</p>
+   * The ID of the deleted Connect peer.
+   *
    * @public
    */
   ConnectPeerId: string | undefined;
@@ -4382,7 +4930,8 @@ export interface DeleteConnectPeerRequest {
  */
 export interface DeleteConnectPeerResponse {
   /**
-   * <p>Information about the deleted Connect peer.</p>
+   * Information about the deleted Connect peer.
+   *
    * @public
    */
   ConnectPeer?: ConnectPeer | undefined;
@@ -4393,7 +4942,8 @@ export interface DeleteConnectPeerResponse {
  */
 export interface DeleteContextStoreRequest {
   /**
-   * <p>The ID of the context store to delete.</p>
+   * The ID of the context store to delete.
+   *
    * @public
    */
   ContextStoreId: string | undefined;
@@ -4404,7 +4954,8 @@ export interface DeleteContextStoreRequest {
  */
 export interface DeleteContextStoreResponse {
   /**
-   * <p>Information about the context store.</p>
+   * Information about the context store.
+   *
    * @public
    */
   ContextStore?: ContextStore | undefined;
@@ -4415,7 +4966,8 @@ export interface DeleteContextStoreResponse {
  */
 export interface DeleteCoreNetworkRequest {
   /**
-   * <p>The network ID of the deleted core network.</p>
+   * The network ID of the deleted core network.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
@@ -4426,7 +4978,8 @@ export interface DeleteCoreNetworkRequest {
  */
 export interface DeleteCoreNetworkResponse {
   /**
-   * <p>Information about the deleted core network.</p>
+   * Information about the deleted core network.
+   *
    * @public
    */
   CoreNetwork?: CoreNetwork | undefined;
@@ -4437,13 +4990,15 @@ export interface DeleteCoreNetworkResponse {
  */
 export interface DeleteCoreNetworkPolicyVersionRequest {
   /**
-   * <p>The ID of a core network for the deleted policy.</p>
+   * The ID of a core network for the deleted policy.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The version ID of the deleted policy.</p>
+   * The version ID of the deleted policy.
+   *
    * @public
    */
   PolicyVersionId: number | undefined;
@@ -4454,7 +5009,8 @@ export interface DeleteCoreNetworkPolicyVersionRequest {
  */
 export interface DeleteCoreNetworkPolicyVersionResponse {
   /**
-   * <p>Returns information about the deleted policy version. </p>
+   * Returns information about the deleted policy version.
+   *
    * @public
    */
   CoreNetworkPolicy?: CoreNetworkPolicy | undefined;
@@ -4465,13 +5021,15 @@ export interface DeleteCoreNetworkPolicyVersionResponse {
  */
 export interface DeleteCoreNetworkPrefixListAssociationRequest {
   /**
-   * <p>The ID of the core network from which to delete the prefix list association.</p>
+   * The ID of the core network from which to delete the prefix list association.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ARN of the prefix list to disassociate from the core network.</p>
+   * The ARN of the prefix list to disassociate from the core network.
+   *
    * @public
    */
   PrefixListArn: string | undefined;
@@ -4482,13 +5040,15 @@ export interface DeleteCoreNetworkPrefixListAssociationRequest {
  */
 export interface DeleteCoreNetworkPrefixListAssociationResponse {
   /**
-   * <p>The ID of the core network from which the prefix list association was deleted.</p>
+   * The ID of the core network from which the prefix list association was deleted.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ARN of the prefix list that was disassociated from the core network.</p>
+   * The ARN of the prefix list that was disassociated from the core network.
+   *
    * @public
    */
   PrefixListArn?: string | undefined;
@@ -4499,13 +5059,15 @@ export interface DeleteCoreNetworkPrefixListAssociationResponse {
  */
 export interface DeleteDeviceRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId: string | undefined;
@@ -4516,7 +5078,8 @@ export interface DeleteDeviceRequest {
  */
 export interface DeleteDeviceResponse {
   /**
-   * <p>Information about the device.</p>
+   * Information about the device.
+   *
    * @public
    */
   Device?: Device | undefined;
@@ -4527,7 +5090,8 @@ export interface DeleteDeviceResponse {
  */
 export interface DeleteGlobalNetworkRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
@@ -4538,7 +5102,8 @@ export interface DeleteGlobalNetworkRequest {
  */
 export interface DeleteGlobalNetworkResponse {
   /**
-   * <p>Information about the global network.</p>
+   * Information about the global network.
+   *
    * @public
    */
   GlobalNetwork?: GlobalNetwork | undefined;
@@ -4549,13 +5114,15 @@ export interface DeleteGlobalNetworkResponse {
  */
 export interface DeleteLinkRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId: string | undefined;
@@ -4566,7 +5133,8 @@ export interface DeleteLinkRequest {
  */
 export interface DeleteLinkResponse {
   /**
-   * <p>Information about the link.</p>
+   * Information about the link.
+   *
    * @public
    */
   Link?: Link | undefined;
@@ -4577,7 +5145,8 @@ export interface DeleteLinkResponse {
  */
 export interface DeleteNetworkScopeRequest {
   /**
-   * <p>The ID of the network scope to delete.</p>
+   * The ID of the network scope to delete.
+   *
    * @public
    */
   NetworkScopeId: string | undefined;
@@ -4588,7 +5157,8 @@ export interface DeleteNetworkScopeRequest {
  */
 export interface DeleteNetworkScopeResponse {
   /**
-   * <p>Information about the network scope.</p>
+   * Information about the network scope.
+   *
    * @public
    */
   NetworkScope: NetworkScope | undefined;
@@ -4599,7 +5169,8 @@ export interface DeleteNetworkScopeResponse {
  */
 export interface DeletePeeringRequest {
   /**
-   * <p>The ID of the peering connection to delete.</p>
+   * The ID of the peering connection to delete.
+   *
    * @public
    */
   PeeringId: string | undefined;
@@ -4610,7 +5181,8 @@ export interface DeletePeeringRequest {
  */
 export interface DeletePeeringResponse {
   /**
-   * <p>Information about a deleted peering connection.</p>
+   * Information about a deleted peering connection.
+   *
    * @public
    */
   Peering?: Peering | undefined;
@@ -4621,7 +5193,8 @@ export interface DeletePeeringResponse {
  */
 export interface DeleteResourcePolicyRequest {
   /**
-   * <p>The ARN of the policy to delete.</p>
+   * The ARN of the policy to delete.
+   *
    * @public
    */
   ResourceArn: string | undefined;
@@ -4637,13 +5210,15 @@ export interface DeleteResourcePolicyResponse {}
  */
 export interface DeleteSiteRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the site.</p>
+   * The ID of the site.
+   *
    * @public
    */
   SiteId: string | undefined;
@@ -4654,7 +5229,8 @@ export interface DeleteSiteRequest {
  */
 export interface DeleteSiteResponse {
   /**
-   * <p>Information about the site.</p>
+   * Information about the site.
+   *
    * @public
    */
   Site?: Site | undefined;
@@ -4665,13 +5241,16 @@ export interface DeleteSiteResponse {
  */
 export interface DeleteSseConnectRequest {
   /**
-   * <p>The ID of the SSE connect to delete.</p>
+   * The ID of the SSE connect to delete.
+   *
    * @public
    */
   SseConnectId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4682,7 +5261,8 @@ export interface DeleteSseConnectRequest {
  */
 export interface DeleteSseConnectResponse {
   /**
-   * <p>Information about the SSE connect.</p>
+   * Information about the SSE connect.
+   *
    * @public
    */
   SseConnect?: SseConnect | undefined;
@@ -4693,13 +5273,16 @@ export interface DeleteSseConnectResponse {
  */
 export interface DeleteSseConnectTransitGatewayAttachmentRequest {
   /**
-   * <p>The ID of the SSE connect transit gateway attachment to delete.</p>
+   * The ID of the SSE connect transit gateway attachment to delete.
+   *
    * @public
    */
   SseConnectTransitGatewayAttachmentId: string | undefined;
 
   /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `AccessDeniedException`.
+   *
    * @public
    */
   DryRun?: boolean | undefined;
@@ -4710,7 +5293,8 @@ export interface DeleteSseConnectTransitGatewayAttachmentRequest {
  */
 export interface DeleteSseConnectTransitGatewayAttachmentResponse {
   /**
-   * <p>Information about the SSE connect transit gateway attachment.</p>
+   * Information about the SSE connect transit gateway attachment.
+   *
    * @public
    */
   SseConnectTransitGatewayAttachment?: SseConnectTransitGatewayAttachment | undefined;
@@ -4721,55 +5305,64 @@ export interface DeleteSseConnectTransitGatewayAttachmentResponse {
  */
 export interface DeregisterTransitGatewayRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
+   * The Amazon Resource Name (ARN) of the transit gateway.
+   *
    * @public
    */
   TransitGatewayArn: string | undefined;
 }
 
 /**
- * <p>Describes the status of a transit gateway registration.</p>
+ * Describes the status of a transit gateway registration.
+ *
  * @public
  */
 export interface TransitGatewayRegistrationStateReason {
   /**
-   * <p>The code for the state reason.</p>
+   * The code for the state reason.
+   *
    * @public
    */
   Code?: TransitGatewayRegistrationState | undefined;
 
   /**
-   * <p>The message for the state reason.</p>
+   * The message for the state reason.
+   *
    * @public
    */
   Message?: string | undefined;
 }
 
 /**
- * <p>Describes the registration of a transit gateway to a global network.</p>
+ * Describes the registration of a transit gateway to a global network.
+ *
  * @public
  */
 export interface TransitGatewayRegistration {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
+   * The Amazon Resource Name (ARN) of the transit gateway.
+   *
    * @public
    */
   TransitGatewayArn?: string | undefined;
 
   /**
-   * <p>The state of the transit gateway registration.</p>
+   * The state of the transit gateway registration.
+   *
    * @public
    */
   State?: TransitGatewayRegistrationStateReason | undefined;
@@ -4780,7 +5373,8 @@ export interface TransitGatewayRegistration {
  */
 export interface DeregisterTransitGatewayResponse {
   /**
-   * <p>The transit gateway registration information.</p>
+   * The transit gateway registration information.
+   *
    * @public
    */
   TransitGatewayRegistration?: TransitGatewayRegistration | undefined;
@@ -4791,19 +5385,22 @@ export interface DeregisterTransitGatewayResponse {
  */
 export interface DescribeGlobalNetworksRequest {
   /**
-   * <p>The IDs of one or more global networks. The maximum is 10.</p>
+   * The IDs of one or more global networks. The maximum is 10.
+   *
    * @public
    */
   GlobalNetworkIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4814,13 +5411,15 @@ export interface DescribeGlobalNetworksRequest {
  */
 export interface DescribeGlobalNetworksResponse {
   /**
-   * <p>Information about the global networks.</p>
+   * Information about the global networks.
+   *
    * @public
    */
   GlobalNetworks?: GlobalNetwork[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4831,13 +5430,15 @@ export interface DescribeGlobalNetworksResponse {
  */
 export interface DisassociateConnectPeerRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the Connect peer to disassociate from a device.</p>
+   * The ID of the Connect peer to disassociate from a device.
+   *
    * @public
    */
   ConnectPeerId: string | undefined;
@@ -4848,7 +5449,8 @@ export interface DisassociateConnectPeerRequest {
  */
 export interface DisassociateConnectPeerResponse {
   /**
-   * <p>Describes the Connect peer association.</p>
+   * Describes the Connect peer association.
+   *
    * @public
    */
   ConnectPeerAssociation?: ConnectPeerAssociation | undefined;
@@ -4859,13 +5461,15 @@ export interface DisassociateConnectPeerResponse {
  */
 export interface DisassociateContextStoreRequest {
   /**
-   * <p>The ID of the context store.</p>
+   * The ID of the context store.
+   *
    * @public
    */
   ContextStoreId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the transit gateway to disassociate from the context store.</p>
+   * The Amazon Resource Name (ARN) of the transit gateway to disassociate from the context store.
+   *
    * @public
    */
   TransitGatewayArn: string | undefined;
@@ -4876,7 +5480,8 @@ export interface DisassociateContextStoreRequest {
  */
 export interface DisassociateContextStoreResponse {
   /**
-   * <p>Information about the context store association.</p>
+   * Information about the context store association.
+   *
    * @public
    */
   ContextStoreAssociation?: ContextStoreAssociation | undefined;
@@ -4887,13 +5492,15 @@ export interface DisassociateContextStoreResponse {
  */
 export interface DisassociateCustomerGatewayRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the customer gateway.</p>
+   * The Amazon Resource Name (ARN) of the customer gateway.
+   *
    * @public
    */
   CustomerGatewayArn: string | undefined;
@@ -4904,7 +5511,8 @@ export interface DisassociateCustomerGatewayRequest {
  */
 export interface DisassociateCustomerGatewayResponse {
   /**
-   * <p>Information about the customer gateway association.</p>
+   * Information about the customer gateway association.
+   *
    * @public
    */
   CustomerGatewayAssociation?: CustomerGatewayAssociation | undefined;
@@ -4915,19 +5523,22 @@ export interface DisassociateCustomerGatewayResponse {
  */
 export interface DisassociateLinkRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId: string | undefined;
@@ -4938,7 +5549,8 @@ export interface DisassociateLinkRequest {
  */
 export interface DisassociateLinkResponse {
   /**
-   * <p>Information about the link association.</p>
+   * Information about the link association.
+   *
    * @public
    */
   LinkAssociation?: LinkAssociation | undefined;
@@ -4949,13 +5561,15 @@ export interface DisassociateLinkResponse {
  */
 export interface DisassociateNetworkScopePrincipalRequest {
   /**
-   * <p>The ID of the network scope to disassociate the principal from.</p>
+   * The ID of the network scope to disassociate the principal from.
+   *
    * @public
    */
   NetworkScopeId: string | undefined;
 
   /**
-   * <p>The principal to disassociate.</p>
+   * The principal to disassociate.
+   *
    * @public
    */
   Principal: string | undefined;
@@ -4966,25 +5580,30 @@ export interface DisassociateNetworkScopePrincipalRequest {
  */
 export interface DisassociateNetworkScopePrincipalResponse {
   /**
-   * <p>The ID of the network scope.</p>
+   * The ID of the network scope.
+   *
    * @public
    */
   NetworkScopeId: string | undefined;
 
   /**
-   * <p>The principal.</p>
+   * The principal.
+   *
    * @public
    */
   Principal: string | undefined;
 
   /**
-   * <p>The state of the principal, which is <code>DISASSOCIATING</code> while the principal is being removed.</p>
+   * The state of the principal, which is `DISASSOCIATING` while the principal is being removed.
+   *
    * @public
    */
   State: NetworkScopePrincipalState | undefined;
 
   /**
-   * <p>The reason for the current state of the principal, if a reason applies. A reason is included only when the removal has already started and is blocked by a prerequisite that you must complete.</p>
+   * The reason for the current state of the principal, if a reason applies. A reason is included only when the removal has already started
+   * and is blocked by a prerequisite that you must complete.
+   *
    * @public
    */
   StateReason?: NetworkScopePrincipalStateReason | undefined;
@@ -4995,13 +5614,15 @@ export interface DisassociateNetworkScopePrincipalResponse {
  */
 export interface DisassociateTransitGatewayConnectPeerRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the transit gateway Connect peer.</p>
+   * The Amazon Resource Name (ARN) of the transit gateway Connect peer.
+   *
    * @public
    */
   TransitGatewayConnectPeerArn: string | undefined;
@@ -5012,7 +5633,8 @@ export interface DisassociateTransitGatewayConnectPeerRequest {
  */
 export interface DisassociateTransitGatewayConnectPeerResponse {
   /**
-   * <p>The transit gateway Connect peer association.</p>
+   * The transit gateway Connect peer association.
+   *
    * @public
    */
   TransitGatewayConnectPeerAssociation?: TransitGatewayConnectPeerAssociation | undefined;
@@ -5023,13 +5645,15 @@ export interface DisassociateTransitGatewayConnectPeerResponse {
  */
 export interface ExecuteCoreNetworkChangeSetRequest {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the policy version.</p>
+   * The ID of the policy version.
+   *
    * @public
    */
   PolicyVersionId: number | undefined;
@@ -5045,7 +5669,8 @@ export interface ExecuteCoreNetworkChangeSetResponse {}
  */
 export interface GetConnectAttachmentRequest {
   /**
-   * <p>The ID of the attachment.</p>
+   * The ID of the attachment.
+   *
    * @public
    */
   AttachmentId: string | undefined;
@@ -5056,7 +5681,8 @@ export interface GetConnectAttachmentRequest {
  */
 export interface GetConnectAttachmentResponse {
   /**
-   * <p>Details about the Connect attachment.</p>
+   * Details about the Connect attachment.
+   *
    * @public
    */
   ConnectAttachment?: ConnectAttachment | undefined;
@@ -5067,31 +5693,36 @@ export interface GetConnectAttachmentResponse {
  */
 export interface GetConnectionsRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>One or more connection IDs.</p>
+   * One or more connection IDs.
+   *
    * @public
    */
   ConnectionIds?: string[] | undefined;
 
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5102,13 +5733,15 @@ export interface GetConnectionsRequest {
  */
 export interface GetConnectionsResponse {
   /**
-   * <p>Information about the connections.</p>
+   * Information about the connections.
+   *
    * @public
    */
   Connections?: Connection[] | undefined;
 
   /**
-   * <p>The token to use for the next page of results.</p>
+   * The token to use for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5119,7 +5752,8 @@ export interface GetConnectionsResponse {
  */
 export interface GetConnectPeerRequest {
   /**
-   * <p>The ID of the Connect peer.</p>
+   * The ID of the Connect peer.
+   *
    * @public
    */
   ConnectPeerId: string | undefined;
@@ -5130,7 +5764,8 @@ export interface GetConnectPeerRequest {
  */
 export interface GetConnectPeerResponse {
   /**
-   * <p>Returns information about a core network Connect peer.</p>
+   * Returns information about a core network Connect peer.
+   *
    * @public
    */
   ConnectPeer?: ConnectPeer | undefined;
@@ -5141,25 +5776,29 @@ export interface GetConnectPeerResponse {
  */
 export interface GetConnectPeerAssociationsRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The IDs of the Connect peers.</p>
+   * The IDs of the Connect peers.
+   *
    * @public
    */
   ConnectPeerIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5170,13 +5809,15 @@ export interface GetConnectPeerAssociationsRequest {
  */
 export interface GetConnectPeerAssociationsResponse {
   /**
-   * <p>Displays a list of Connect peer associations.</p>
+   * Displays a list of Connect peer associations.
+   *
    * @public
    */
   ConnectPeerAssociations?: ConnectPeerAssociation[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5187,7 +5828,8 @@ export interface GetConnectPeerAssociationsResponse {
  */
 export interface GetContextStoreRequest {
   /**
-   * <p>The ID of the context store.</p>
+   * The ID of the context store.
+   *
    * @public
    */
   ContextStoreId: string | undefined;
@@ -5198,7 +5840,8 @@ export interface GetContextStoreRequest {
  */
 export interface GetContextStoreResponse {
   /**
-   * <p>Information about the context store.</p>
+   * Information about the context store.
+   *
    * @public
    */
   ContextStore?: ContextStore | undefined;
@@ -5209,13 +5852,15 @@ export interface GetContextStoreResponse {
  */
 export interface GetContextStoreAssociationRequest {
   /**
-   * <p>The ID of the context store.</p>
+   * The ID of the context store.
+   *
    * @public
    */
   ContextStoreId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
+   * The Amazon Resource Name (ARN) of the transit gateway.
+   *
    * @public
    */
   TransitGatewayArn: string | undefined;
@@ -5226,7 +5871,8 @@ export interface GetContextStoreAssociationRequest {
  */
 export interface GetContextStoreAssociationResponse {
   /**
-   * <p>Information about the context store association.</p>
+   * Information about the context store association.
+   *
    * @public
    */
   ContextStoreAssociation?: ContextStoreAssociation | undefined;
@@ -5237,7 +5883,8 @@ export interface GetContextStoreAssociationResponse {
  */
 export interface GetContextVersionRequest {
   /**
-   * <p>The ID of the context store.</p>
+   * The ID of the context store.
+   *
    * @public
    */
   ContextStoreId: string | undefined;
@@ -5248,7 +5895,8 @@ export interface GetContextVersionRequest {
  */
 export interface GetContextVersionResponse {
   /**
-   * <p>The current version of the context entries.</p>
+   * The current version of the context entries.
+   *
    * @public
    */
   VersionId?: string | undefined;
@@ -5259,7 +5907,8 @@ export interface GetContextVersionResponse {
  */
 export interface GetCoreNetworkRequest {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
@@ -5270,7 +5919,8 @@ export interface GetCoreNetworkRequest {
  */
 export interface GetCoreNetworkResponse {
   /**
-   * <p>Details about a core network.</p>
+   * Details about a core network.
+   *
    * @public
    */
   CoreNetwork?: CoreNetwork | undefined;
@@ -5281,25 +5931,29 @@ export interface GetCoreNetworkResponse {
  */
 export interface GetCoreNetworkChangeEventsRequest {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the policy version.</p>
+   * The ID of the policy version.
+   *
    * @public
    */
   PolicyVersionId: number | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5310,13 +5964,15 @@ export interface GetCoreNetworkChangeEventsRequest {
  */
 export interface GetCoreNetworkChangeEventsResponse {
   /**
-   * <p>The response to <code>GetCoreNetworkChangeEventsRequest</code>.</p>
+   * The response to `GetCoreNetworkChangeEventsRequest`.
+   *
    * @public
    */
   CoreNetworkChangeEvents?: CoreNetworkChangeEvent[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5327,25 +5983,29 @@ export interface GetCoreNetworkChangeEventsResponse {
  */
 export interface GetCoreNetworkChangeSetRequest {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the policy version.</p>
+   * The ID of the policy version.
+   *
    * @public
    */
   PolicyVersionId: number | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5356,13 +6016,15 @@ export interface GetCoreNetworkChangeSetRequest {
  */
 export interface GetCoreNetworkChangeSetResponse {
   /**
-   * <p>Describes a core network changes.</p>
+   * Describes a core network changes.
+   *
    * @public
    */
   CoreNetworkChanges?: CoreNetworkChange[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5373,19 +6035,22 @@ export interface GetCoreNetworkChangeSetResponse {
  */
 export interface GetCoreNetworkPolicyRequest {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ID of a core network policy version.</p>
+   * The ID of a core network policy version.
+   *
    * @public
    */
   PolicyVersionId?: number | undefined;
 
   /**
-   * <p>The alias of a core network policy </p>
+   * The alias of a core network policy
+   *
    * @public
    */
   Alias?: CoreNetworkPolicyAlias | undefined;
@@ -5396,7 +6061,8 @@ export interface GetCoreNetworkPolicyRequest {
  */
 export interface GetCoreNetworkPolicyResponse {
   /**
-   * <p>The details about a core network policy.</p>
+   * The details about a core network policy.
+   *
    * @public
    */
   CoreNetworkPolicy?: CoreNetworkPolicy | undefined;
@@ -5407,25 +6073,29 @@ export interface GetCoreNetworkPolicyResponse {
  */
 export interface GetCustomerGatewayAssociationsRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>One or more customer gateway Amazon Resource Names (ARNs). The maximum is 10.</p>
+   * One or more customer gateway Amazon Resource Names (ARNs). The maximum is 10.
+   *
    * @public
    */
   CustomerGatewayArns?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5436,13 +6106,15 @@ export interface GetCustomerGatewayAssociationsRequest {
  */
 export interface GetCustomerGatewayAssociationsResponse {
   /**
-   * <p>The customer gateway associations.</p>
+   * The customer gateway associations.
+   *
    * @public
    */
   CustomerGatewayAssociations?: CustomerGatewayAssociation[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5453,31 +6125,36 @@ export interface GetCustomerGatewayAssociationsResponse {
  */
 export interface GetDevicesRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>One or more device IDs. The maximum is 10.</p>
+   * One or more device IDs. The maximum is 10.
+   *
    * @public
    */
   DeviceIds?: string[] | undefined;
 
   /**
-   * <p>The ID of the site.</p>
+   * The ID of the site.
+   *
    * @public
    */
   SiteId?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5488,13 +6165,15 @@ export interface GetDevicesRequest {
  */
 export interface GetDevicesResponse {
   /**
-   * <p>The devices.</p>
+   * The devices.
+   *
    * @public
    */
   Devices?: Device[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5505,7 +6184,8 @@ export interface GetDevicesResponse {
  */
 export interface GetDirectConnectGatewayAttachmentRequest {
   /**
-   * <p>The ID of the Direct Connect gateway attachment that you want to see details about.</p>
+   * The ID of the Direct Connect gateway attachment that you want to see details about.
+   *
    * @public
    */
   AttachmentId: string | undefined;
@@ -5516,7 +6196,8 @@ export interface GetDirectConnectGatewayAttachmentRequest {
  */
 export interface GetDirectConnectGatewayAttachmentResponse {
   /**
-   * <p>Shows details about the Direct Connect gateway attachment. </p>
+   * Shows details about the Direct Connect gateway attachment.
+   *
    * @public
    */
   DirectConnectGatewayAttachment?: DirectConnectGatewayAttachment | undefined;
@@ -5527,31 +6208,36 @@ export interface GetDirectConnectGatewayAttachmentResponse {
  */
 export interface GetLinkAssociationsRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the device.</p>
+   * The ID of the device.
+   *
    * @public
    */
   DeviceId?: string | undefined;
 
   /**
-   * <p>The ID of the link.</p>
+   * The ID of the link.
+   *
    * @public
    */
   LinkId?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5562,13 +6248,15 @@ export interface GetLinkAssociationsRequest {
  */
 export interface GetLinkAssociationsResponse {
   /**
-   * <p>The link associations.</p>
+   * The link associations.
+   *
    * @public
    */
   LinkAssociations?: LinkAssociation[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5579,43 +6267,50 @@ export interface GetLinkAssociationsResponse {
  */
 export interface GetLinksRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>One or more link IDs. The maximum is 10.</p>
+   * One or more link IDs. The maximum is 10.
+   *
    * @public
    */
   LinkIds?: string[] | undefined;
 
   /**
-   * <p>The ID of the site.</p>
+   * The ID of the site.
+   *
    * @public
    */
   SiteId?: string | undefined;
 
   /**
-   * <p>The link type.</p>
+   * The link type.
+   *
    * @public
    */
   Type?: string | undefined;
 
   /**
-   * <p>The link provider.</p>
+   * The link provider.
+   *
    * @public
    */
   Provider?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5626,13 +6321,15 @@ export interface GetLinksRequest {
  */
 export interface GetLinksResponse {
   /**
-   * <p>The links.</p>
+   * The links.
+   *
    * @public
    */
   Links?: Link[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5643,137 +6340,76 @@ export interface GetLinksResponse {
  */
 export interface GetNetworkResourceCountsRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The resource type.</p>
-   *          <p>The following are the supported resource types for Direct Connect:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>dxcon</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dx-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dx-vif</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>The following are the supported resource types for Network Manager:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>attachment</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>connect-peer</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>connection</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>core-network</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>device</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>link</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>peering</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>site</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>The following are the supported resource types for Amazon VPC:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>customer-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-attachment</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-connect-peer</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-route-table</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpn-connection</code>
-   *                </p>
-   *             </li>
-   *          </ul>
+   * The resource type.
+   *
+   * The following are the supported resource types for Direct Connect:
+   *
+   * - `dxcon`
+   * - `dx-gateway`
+   * - `dx-vif`
+   *
+   * The following are the supported resource types for Network Manager:
+   *
+   * - `attachment`
+   * - `connect-peer`
+   * - `connection`
+   * - `core-network`
+   * - `device`
+   * - `link`
+   * - `peering`
+   * - `site`
+   *
+   * The following are the supported resource types for Amazon VPC:
+   *
+   * - `customer-gateway`
+   * - `transit-gateway`
+   * - `transit-gateway-attachment`
+   * - `transit-gateway-connect-peer`
+   * - `transit-gateway-route-table`
+   * - `vpn-connection`
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Describes a resource count.</p>
+ * Describes a resource count.
+ *
  * @public
  */
 export interface NetworkResourceCount {
   /**
-   * <p>The resource type.</p>
+   * The resource type.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The resource count.</p>
+   * The resource count.
+   *
    * @public
    */
   Count?: number | undefined;
@@ -5784,13 +6420,15 @@ export interface NetworkResourceCount {
  */
 export interface GetNetworkResourceCountsResponse {
   /**
-   * <p>The count of resources.</p>
+   * The count of resources.
+   *
    * @public
    */
   NetworkResourceCounts?: NetworkResourceCount[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5801,167 +6439,111 @@ export interface GetNetworkResourceCountsResponse {
  */
 export interface GetNetworkResourceRelationshipsRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ARN of the registered gateway.</p>
+   * The ARN of the registered gateway.
+   *
    * @public
    */
   RegisteredGatewayArn?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services Region.</p>
+   * The Amazon Web Services Region.
+   *
    * @public
    */
   AwsRegion?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID.</p>
+   * The Amazon Web Services account ID.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The resource type.</p>
-   *          <p>The following are the supported resource types for Direct Connect:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>dxcon</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dx-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dx-vif</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>The following are the supported resource types for Network Manager:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>attachment</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>connect-peer</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>connection</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>core-network</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>device</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>link</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>peering</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>site</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>The following are the supported resource types for Amazon VPC:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>customer-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-attachment</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-connect-peer</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-route-table</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpn-connection</code>
-   *                </p>
-   *             </li>
-   *          </ul>
+   * The resource type.
+   *
+   * The following are the supported resource types for Direct Connect:
+   *
+   * - `dxcon`
+   * - `dx-gateway`
+   * - `dx-vif`
+   *
+   * The following are the supported resource types for Network Manager:
+   *
+   * - `attachment`
+   * - `connect-peer`
+   * - `connection`
+   * - `core-network`
+   * - `device`
+   * - `link`
+   * - `peering`
+   * - `site`
+   *
+   * The following are the supported resource types for Amazon VPC:
+   *
+   * - `customer-gateway`
+   * - `transit-gateway`
+   * - `transit-gateway-attachment`
+   * - `transit-gateway-connect-peer`
+   * - `transit-gateway-route-table`
+   * - `vpn-connection`
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The ARN of the gateway.</p>
+   * The ARN of the gateway.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Describes a resource relationship.</p>
+ * Describes a resource relationship.
+ *
  * @public
  */
 export interface Relationship {
   /**
-   * <p>The ARN of the resource.</p>
+   * The ARN of the resource.
+   *
    * @public
    */
   From?: string | undefined;
 
   /**
-   * <p>The ARN of the resource.</p>
+   * The ARN of the resource.
+   *
    * @public
    */
   To?: string | undefined;
@@ -5972,13 +6554,15 @@ export interface Relationship {
  */
 export interface GetNetworkResourceRelationshipsResponse {
   /**
-   * <p>The resource relationships.</p>
+   * The resource relationships.
+   *
    * @public
    */
   Relationships?: Relationship[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5989,315 +6573,201 @@ export interface GetNetworkResourceRelationshipsResponse {
  */
 export interface GetNetworkResourcesRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ARN of the gateway.</p>
+   * The ARN of the gateway.
+   *
    * @public
    */
   RegisteredGatewayArn?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services Region.</p>
+   * The Amazon Web Services Region.
+   *
    * @public
    */
   AwsRegion?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID.</p>
+   * The Amazon Web Services account ID.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The resource type.</p>
-   *          <p>The following are the supported resource types for Direct Connect:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>dxcon</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dx-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dx-vif</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>The following are the supported resource types for Network Manager:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>attachment</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>connect-peer</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>connection</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>core-network</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>device</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>link</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>peering</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>site</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>The following are the supported resource types for Amazon VPC:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>customer-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-attachment</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-connect-peer</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-route-table</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpn-connection</code>
-   *                </p>
-   *             </li>
-   *          </ul>
+   * The resource type.
+   *
+   * The following are the supported resource types for Direct Connect:
+   *
+   * - `dxcon`
+   * - `dx-gateway`
+   * - `dx-vif`
+   *
+   * The following are the supported resource types for Network Manager:
+   *
+   * - `attachment`
+   * - `connect-peer`
+   * - `connection`
+   * - `core-network`
+   * - `device`
+   * - `link`
+   * - `peering`
+   * - `site`
+   *
+   * The following are the supported resource types for Amazon VPC:
+   *
+   * - `customer-gateway`
+   * - `transit-gateway`
+   * - `transit-gateway-attachment`
+   * - `transit-gateway-connect-peer`
+   * - `transit-gateway-route-table`
+   * - `vpn-connection`
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The ARN of the resource.</p>
+   * The ARN of the resource.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Describes a network resource.</p>
+ * Describes a network resource.
+ *
  * @public
  */
 export interface NetworkResource {
   /**
-   * <p>The ARN of the gateway.</p>
+   * The ARN of the gateway.
+   *
    * @public
    */
   RegisteredGatewayArn?: string | undefined;
 
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services Region.</p>
+   * The Amazon Web Services Region.
+   *
    * @public
    */
   AwsRegion?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID.</p>
+   * The Amazon Web Services account ID.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The resource type.</p>
-   *          <p>The following are the supported resource types for Direct Connect:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>dxcon</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dx-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dx-vif</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>The following are the supported resource types for Network Manager:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>attachment</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>connect-peer</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>connection</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>core-network</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>device</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>link</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>peering</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>site</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>The following are the supported resource types for Amazon VPC:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>customer-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-attachment</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-connect-peer</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-route-table</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpn-connection</code>
-   *                </p>
-   *             </li>
-   *          </ul>
+   * The resource type.
+   *
+   * The following are the supported resource types for Direct Connect:
+   *
+   * - `dxcon`
+   * - `dx-gateway`
+   * - `dx-vif`
+   *
+   * The following are the supported resource types for Network Manager:
+   *
+   * - `attachment`
+   * - `connect-peer`
+   * - `connection`
+   * - `core-network`
+   * - `device`
+   * - `link`
+   * - `peering`
+   * - `site`
+   *
+   * The following are the supported resource types for Amazon VPC:
+   *
+   * - `customer-gateway`
+   * - `transit-gateway`
+   * - `transit-gateway-attachment`
+   * - `transit-gateway-connect-peer`
+   * - `transit-gateway-route-table`
+   * - `vpn-connection`
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The ID of the resource.</p>
+   * The ID of the resource.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The ARN of the resource.</p>
+   * The ARN of the resource.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>Information about the resource, in JSON format. Network Manager gets this information by describing the resource using its Describe API call.</p>
+   * Information about the resource, in JSON format. Network Manager gets this information by describing the resource using its Describe API
+   * call.
+   *
    * @public
    */
   Definition?: string | undefined;
 
   /**
-   * <p>The time that the resource definition was retrieved.</p>
+   * The time that the resource definition was retrieved.
+   *
    * @public
    */
   DefinitionTimestamp?: Date | undefined;
 
   /**
-   * <p>The tags.</p>
+   * The tags.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>The resource metadata.</p>
+   * The resource metadata.
+   *
    * @public
    */
   Metadata?: Record<string, string> | undefined;
@@ -6308,37 +6778,44 @@ export interface NetworkResource {
  */
 export interface GetNetworkResourcesResponse {
   /**
-   * <p>The network resources.</p>
+   * The network resources.
+   *
    * @public
    */
   NetworkResources?: NetworkResource[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Describes a route table.</p>
+ * Describes a route table.
+ *
  * @public
  */
 export interface RouteTableIdentifier {
   /**
-   * <p>The ARN of the transit gateway route table for the attachment request. For example, <code>"TransitGatewayRouteTableArn": "arn:aws:ec2:us-west-2:123456789012:transit-gateway-route-table/tgw-rtb-9876543210123456"</code>.</p>
+   * The ARN of the transit gateway route table for the attachment request. For example,
+   * `"TransitGatewayRouteTableArn": "arn:aws:ec2:us-west-2:123456789012:transit-gateway-route-table/tgw-rtb-9876543210123456"`.
+   *
    * @public
    */
   TransitGatewayRouteTableArn?: string | undefined;
 
   /**
-   * <p>The segment edge in a core network.</p>
+   * The segment edge in a core network.
+   *
    * @public
    */
   CoreNetworkSegmentEdge?: CoreNetworkSegmentEdgeIdentifier | undefined;
 
   /**
-   * <p>The route table identifier associated with the network function group.</p>
+   * The route table identifier associated with the network function group.
+   *
    * @public
    */
   CoreNetworkNetworkFunctionGroup?: CoreNetworkNetworkFunctionGroupIdentifier | undefined;
@@ -6349,180 +6826,213 @@ export interface RouteTableIdentifier {
  */
 export interface GetNetworkRoutesRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the route table.</p>
+   * The ID of the route table.
+   *
    * @public
    */
   RouteTableIdentifier: RouteTableIdentifier | undefined;
 
   /**
-   * <p>An exact CIDR block.</p>
+   * An exact CIDR block.
+   *
    * @public
    */
   ExactCidrMatches?: string[] | undefined;
 
   /**
-   * <p>The most specific route that matches the traffic (longest prefix match).</p>
+   * The most specific route that matches the traffic (longest prefix match).
+   *
    * @public
    */
   LongestPrefixMatches?: string[] | undefined;
 
   /**
-   * <p>The routes with a subnet that match the specified CIDR filter.</p>
+   * The routes with a subnet that match the specified CIDR filter.
+   *
    * @public
    */
   SubnetOfMatches?: string[] | undefined;
 
   /**
-   * <p>The routes with a CIDR that encompasses the CIDR filter. Example: If you specify 10.0.1.0/30, then the result returns 10.0.1.0/29.</p>
+   * The routes with a CIDR that encompasses the CIDR filter. Example: If you specify 10.0.1.0/30, then the result returns 10.0.1.0/29.
+   *
    * @public
    */
   SupernetOfMatches?: string[] | undefined;
 
   /**
-   * <p>The IDs of the prefix lists.</p>
+   * The IDs of the prefix lists.
+   *
    * @public
    */
   PrefixListIds?: string[] | undefined;
 
   /**
-   * <p>The route states.</p>
+   * The route states.
+   *
    * @public
    */
   States?: RouteState[] | undefined;
 
   /**
-   * <p>The route types.</p>
+   * The route types.
+   *
    * @public
    */
   Types?: RouteType[] | undefined;
 
   /**
-   * <p>Filter by route table destination. Possible Values: TRANSIT_GATEWAY_ATTACHMENT_ID, RESOURCE_ID, or RESOURCE_TYPE.</p>
+   * Filter by route table destination. Possible Values: TRANSIT_GATEWAY_ATTACHMENT_ID, RESOURCE_ID, or RESOURCE_TYPE.
+   *
    * @public
    */
   DestinationFilters?: Record<string, string[]> | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Describes the destination of a network route.</p>
+ * Describes the destination of a network route.
+ *
  * @public
  */
 export interface NetworkRouteDestination {
   /**
-   * <p>The ID of a core network attachment.</p>
+   * The ID of a core network attachment.
+   *
    * @public
    */
   CoreNetworkAttachmentId?: string | undefined;
 
   /**
-   * <p>The ID of the transit gateway attachment.</p>
+   * The ID of the transit gateway attachment.
+   *
    * @public
    */
   TransitGatewayAttachmentId?: string | undefined;
 
   /**
-   * <p>The name of the segment.</p>
+   * The name of the segment.
+   *
    * @public
    */
   SegmentName?: string | undefined;
 
   /**
-   * <p>The network function group name associated with the destination.</p>
+   * The network function group name associated with the destination.
+   *
    * @public
    */
   NetworkFunctionGroupName?: string | undefined;
 
   /**
-   * <p>The edge location for the network destination.</p>
+   * The edge location for the network destination.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 
   /**
-   * <p>The resource type.</p>
+   * The resource type.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The ID of the resource.</p>
+   * The ID of the resource.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 }
 
 /**
- * <p>Describes a network route.</p>
+ * Describes a network route.
+ *
  * @public
  */
 export interface NetworkRoute {
   /**
-   * <p>A unique identifier for the route, such as a CIDR block.</p>
+   * A unique identifier for the route, such as a CIDR block.
+   *
    * @public
    */
   DestinationCidrBlock?: string | undefined;
 
   /**
-   * <p>The destinations.</p>
+   * The destinations.
+   *
    * @public
    */
   Destinations?: NetworkRouteDestination[] | undefined;
 
   /**
-   * <p>The ID of the prefix list.</p>
+   * The ID of the prefix list.
+   *
    * @public
    */
   PrefixListId?: string | undefined;
 
   /**
-   * <p>The route state. The possible values are <code>ACTIVE</code>, <code>BLACKHOLE</code>, and <code>PENDING_DEPLOYMENT</code>.</p>
-   *          <p>
-   *             <code>PENDING_DEPLOYMENT</code> - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+   * The route state. The possible values are `ACTIVE`, `BLACKHOLE`, and `PENDING_DEPLOYMENT`.
+   *
+   * `PENDING_DEPLOYMENT` - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR
+   * block. The route is resolved only after the policy version is deployed. Only `ListCoreNetworkDryRunRoutes` returns this value.
+   *
    * @public
    */
   State?: RouteState | undefined;
 
   /**
-   * <p>The route type. The possible values are <code>PROPAGATED</code>, <code>STATIC</code>, and <code>SYSTEM</code>. A <code>SYSTEM</code> route is installed by the core network for the NAT CIDR block of an attachment's NAT rule.</p>
+   * The route type. The possible values are `PROPAGATED`, `STATIC`, and `SYSTEM`. A `SYSTEM` route is installed by the core network for the
+   * NAT CIDR block of an attachment's NAT rule.
+   *
    * @public
    */
   Type?: RouteType | undefined;
 
   /**
-   * <p>Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+   * Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only
+   * `ListCoreNetworkDryRunRoutes` returns this value.
+   *
    * @public
    */
   IsOverlappingRoute?: boolean | undefined;
 
   /**
-   * <p>How the route changes when the policy version is applied, compared to the current routes of the core network. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
-   *          <p>Possible values:</p>
-   *          <p>
-   *             <code>ADDED</code> - The policy version adds the route.</p>
-   *          <p>
-   *             <code>REMOVED</code> - The policy version removes the route.</p>
-   *          <p>
-   *             <code>UPDATED</code> - The policy version changes the route.</p>
-   *          <p>
-   *             <code>NO_CHANGES</code> - The policy version doesn't change the route.</p>
+   * How the route changes when the policy version is applied, compared to the current routes of the core network. Only
+   * `ListCoreNetworkDryRunRoutes` returns this value.
+   *
+   * Possible values:
+   *
+   * `ADDED` - The policy version adds the route.
+   *
+   * `REMOVED` - The policy version removes the route.
+   *
+   * `UPDATED` - The policy version changes the route.
+   *
+   * `NO_CHANGES` - The policy version doesn't change the route.
+   *
    * @public
    */
   DryRunChangeState?: DryRunChangeState | undefined;
@@ -6533,43 +7043,51 @@ export interface NetworkRoute {
  */
 export interface GetNetworkRoutesResponse {
   /**
-   * <p>The ARN of the route table.</p>
+   * The ARN of the route table.
+   *
    * @public
    */
   RouteTableArn?: string | undefined;
 
   /**
-   * <p>Describes a core network segment edge.</p>
+   * Describes a core network segment edge.
+   *
    * @public
    */
   CoreNetworkSegmentEdge?: CoreNetworkSegmentEdgeIdentifier | undefined;
 
   /**
-   * <p>Describes the network function group route table that the routes are from. This field is present only when you specify <code>CoreNetworkNetworkFunctionGroup</code> in <code>RouteTableIdentifier</code>.</p>
+   * Describes the network function group route table that the routes are from. This field is present only when you specify
+   * `CoreNetworkNetworkFunctionGroup` in `RouteTableIdentifier`.
+   *
    * @public
    */
   CoreNetworkNetworkFunctionGroup?: CoreNetworkNetworkFunctionGroupIdentifier | undefined;
 
   /**
-   * <p>The route table type.</p>
+   * The route table type.
+   *
    * @public
    */
   RouteTableType?: RouteTableType | undefined;
 
   /**
-   * <p>The time when Network Manager last collected the routes in the route table.</p>
+   * The time when Network Manager last collected the routes in the route table.
+   *
    * @public
    */
   RouteTableTimestamp?: Date | undefined;
 
   /**
-   * <p>The network routes.</p>
+   * The network routes.
+   *
    * @public
    */
   NetworkRoutes?: NetworkRoute[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6580,7 +7098,8 @@ export interface GetNetworkRoutesResponse {
  */
 export interface GetNetworkScopeRequest {
   /**
-   * <p>The ID of the network scope to describe.</p>
+   * The ID of the network scope to describe.
+   *
    * @public
    */
   NetworkScopeId: string | undefined;
@@ -6591,7 +7110,8 @@ export interface GetNetworkScopeRequest {
  */
 export interface GetNetworkScopeResponse {
   /**
-   * <p>Information about the network scope.</p>
+   * Information about the network scope.
+   *
    * @public
    */
   NetworkScope: NetworkScope | undefined;
@@ -6602,132 +7122,138 @@ export interface GetNetworkScopeResponse {
  */
 export interface GetNetworkTelemetryRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ARN of the gateway.</p>
+   * The ARN of the gateway.
+   *
    * @public
    */
   RegisteredGatewayArn?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services Region.</p>
+   * The Amazon Web Services Region.
+   *
    * @public
    */
   AwsRegion?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID.</p>
+   * The Amazon Web Services account ID.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The resource type. The following are the supported resource types:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>connect-peer</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>transit-gateway-connect-peer</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpn-connection</code>
-   *                </p>
-   *             </li>
-   *          </ul>
+   * The resource type. The following are the supported resource types:
+   *
+   * - `connect-peer`
+   * - `transit-gateway-connect-peer`
+   * - `vpn-connection`
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The ARN of the resource.</p>
+   * The ARN of the resource.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Describes the telemetry information for a resource.</p>
+ * Describes the telemetry information for a resource.
+ *
  * @public
  */
 export interface NetworkTelemetry {
   /**
-   * <p>The ARN of the gateway.</p>
+   * The ARN of the gateway.
+   *
    * @public
    */
   RegisteredGatewayArn?: string | undefined;
 
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services Region.</p>
+   * The Amazon Web Services Region.
+   *
    * @public
    */
   AwsRegion?: string | undefined;
 
   /**
-   * <p>The Amazon Web Services account ID.</p>
+   * The Amazon Web Services account ID.
+   *
    * @public
    */
   AccountId?: string | undefined;
 
   /**
-   * <p>The resource type.</p>
+   * The resource type.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>The ID of the resource.</p>
+   * The ID of the resource.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p>The ARN of the resource.</p>
+   * The ARN of the resource.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The address.</p>
+   * The address.
+   *
    * @public
    */
   Address?: string | undefined;
 
   /**
-   * <p>The connection health.</p>
+   * The connection health.
+   *
    * @public
    */
   Health?: ConnectionHealth | undefined;
@@ -6738,13 +7264,15 @@ export interface NetworkTelemetry {
  */
 export interface GetNetworkTelemetryResponse {
   /**
-   * <p>The network telemetry.</p>
+   * The network telemetry.
+   *
    * @public
    */
   NetworkTelemetry?: NetworkTelemetry[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -6755,7 +7283,8 @@ export interface GetNetworkTelemetryResponse {
  */
 export interface GetResourcePolicyRequest {
   /**
-   * <p>The ARN of the resource.</p>
+   * The ARN of the resource.
+   *
    * @public
    */
   ResourceArn: string | undefined;
@@ -6766,7 +7295,8 @@ export interface GetResourcePolicyRequest {
  */
 export interface GetResourcePolicyResponse {
   /**
-   * <p>The resource policy document.</p>
+   * The resource policy document.
+   *
    * @public
    */
   PolicyDocument?: __AutomaticJsonStringConversion | string | undefined;
@@ -6777,257 +7307,264 @@ export interface GetResourcePolicyResponse {
  */
 export interface GetRouteAnalysisRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The ID of the route analysis.</p>
+   * The ID of the route analysis.
+   *
    * @public
    */
   RouteAnalysisId: string | undefined;
 }
 
 /**
- * <p>Describes a source or a destination.</p>
+ * Describes a source or a destination.
+ *
  * @public
  */
 export interface RouteAnalysisEndpointOptions {
   /**
-   * <p>The ARN of the transit gateway attachment.</p>
+   * The ARN of the transit gateway attachment.
+   *
    * @public
    */
   TransitGatewayAttachmentArn?: string | undefined;
 
   /**
-   * <p>The ARN of the transit gateway.</p>
+   * The ARN of the transit gateway.
+   *
    * @public
    */
   TransitGatewayArn?: string | undefined;
 
   /**
-   * <p>The IP address.</p>
+   * The IP address.
+   *
    * @public
    */
   IpAddress?: string | undefined;
 }
 
 /**
- * <p>Describes the status of an analysis at completion.</p>
+ * Describes the status of an analysis at completion.
+ *
  * @public
  */
 export interface RouteAnalysisCompletion {
   /**
-   * <p>The result of the analysis. If the status is <code>NOT_CONNECTED</code>, check the
-   *             reason code.</p>
+   * The result of the analysis. If the status is `NOT_CONNECTED`, check the reason code.
+   *
    * @public
    */
   ResultCode?: RouteAnalysisCompletionResultCode | undefined;
 
   /**
-   * <p>The reason code. Available only if a connection is not found.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>BLACKHOLE_ROUTE_FOR_DESTINATION_FOUND</code> - Found a black hole route with the destination CIDR block.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CYCLIC_PATH_DETECTED</code> - Found the same resource multiple times while traversing the path.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>INACTIVE_ROUTE_FOR_DESTINATION_FOUND</code> - Found an inactive route with the destination CIDR block.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>MAX_HOPS_EXCEEDED</code> - Analysis exceeded 64 hops without finding the destination.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ROUTE_NOT_FOUND</code> - Cannot find a route table with the destination CIDR block.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>TGW_ATTACH_ARN_NO_MATCH</code> - Found an attachment, but not with the correct destination ARN.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>TGW_ATTACH_NOT_FOUND</code> - Cannot find an attachment.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>TGW_ATTACH_NOT_IN_TGW</code> - Found an attachment, but not to the correct transit gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>TGW_ATTACH_STABLE_ROUTE_TABLE_NOT_FOUND</code> - The state of the route table association is not associated.</p>
-   *             </li>
-   *          </ul>
+   * The reason code. Available only if a connection is not found.
+   *
+   * - `BLACKHOLE_ROUTE_FOR_DESTINATION_FOUND` - Found a black hole route with the destination CIDR block.
+   * - `CYCLIC_PATH_DETECTED` - Found the same resource multiple times while traversing the path.
+   * - `INACTIVE_ROUTE_FOR_DESTINATION_FOUND` - Found an inactive route with the destination CIDR block.
+   * - `MAX_HOPS_EXCEEDED` - Analysis exceeded 64 hops without finding the destination.
+   * - `ROUTE_NOT_FOUND` - Cannot find a route table with the destination CIDR block.
+   * - `TGW_ATTACH_ARN_NO_MATCH` - Found an attachment, but not with the correct destination ARN.
+   * - `TGW_ATTACH_NOT_FOUND` - Cannot find an attachment.
+   * - `TGW_ATTACH_NOT_IN_TGW` - Found an attachment, but not to the correct transit gateway.
+   * - `TGW_ATTACH_STABLE_ROUTE_TABLE_NOT_FOUND` - The state of the route table association is not associated.
+   *
    * @public
    */
   ReasonCode?: RouteAnalysisCompletionReasonCode | undefined;
 
   /**
-   * <p>Additional information about the path. Available only if a connection is not found.</p>
+   * Additional information about the path. Available only if a connection is not found.
+   *
    * @public
    */
   ReasonContext?: Record<string, string> | undefined;
 }
 
 /**
- * <p>Describes a network resource.</p>
+ * Describes a network resource.
+ *
  * @public
  */
 export interface NetworkResourceSummary {
   /**
-   * <p>The ARN of the gateway.</p>
+   * The ARN of the gateway.
+   *
    * @public
    */
   RegisteredGatewayArn?: string | undefined;
 
   /**
-   * <p>The ARN of the resource.</p>
+   * The ARN of the resource.
+   *
    * @public
    */
   ResourceArn?: string | undefined;
 
   /**
-   * <p>The resource type.</p>
+   * The resource type.
+   *
    * @public
    */
   ResourceType?: string | undefined;
 
   /**
-   * <p>Information about the resource, in JSON format. Network Manager gets this information by describing the resource using its Describe API call.</p>
+   * Information about the resource, in JSON format. Network Manager gets this information by describing the resource using its Describe API
+   * call.
+   *
    * @public
    */
   Definition?: string | undefined;
 
   /**
-   * <p>The value for the Name tag.</p>
+   * The value for the Name tag.
+   *
    * @public
    */
   NameTag?: string | undefined;
 
   /**
-   * <p>Indicates whether this is a middlebox appliance.</p>
+   * Indicates whether this is a middlebox appliance.
+   *
    * @public
    */
   IsMiddlebox?: boolean | undefined;
 }
 
 /**
- * <p>Describes a path component.</p>
+ * Describes a path component.
+ *
  * @public
  */
 export interface PathComponent {
   /**
-   * <p>The sequence number in the path. The destination is 0.</p>
+   * The sequence number in the path. The destination is 0.
+   *
    * @public
    */
   Sequence?: number | undefined;
 
   /**
-   * <p>The resource.</p>
+   * The resource.
+   *
    * @public
    */
   Resource?: NetworkResourceSummary | undefined;
 
   /**
-   * <p>The destination CIDR block in the route table.</p>
+   * The destination CIDR block in the route table.
+   *
    * @public
    */
   DestinationCidrBlock?: string | undefined;
 }
 
 /**
- * <p>Describes a route analysis path.</p>
+ * Describes a route analysis path.
+ *
  * @public
  */
 export interface RouteAnalysisPath {
   /**
-   * <p>The status of the analysis at completion.</p>
+   * The status of the analysis at completion.
+   *
    * @public
    */
   CompletionStatus?: RouteAnalysisCompletion | undefined;
 
   /**
-   * <p>The route analysis path.</p>
+   * The route analysis path.
+   *
    * @public
    */
   Path?: PathComponent[] | undefined;
 }
 
 /**
- * <p>Describes a route analysis.</p>
+ * Describes a route analysis.
+ *
  * @public
  */
 export interface RouteAnalysis {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the AWS account that created the route analysis.</p>
+   * The ID of the AWS account that created the route analysis.
+   *
    * @public
    */
   OwnerAccountId?: string | undefined;
 
   /**
-   * <p>The ID of the route analysis.</p>
+   * The ID of the route analysis.
+   *
    * @public
    */
   RouteAnalysisId?: string | undefined;
 
   /**
-   * <p>The time that the analysis started.</p>
+   * The time that the analysis started.
+   *
    * @public
    */
   StartTimestamp?: Date | undefined;
 
   /**
-   * <p>The status of the route analysis.</p>
+   * The status of the route analysis.
+   *
    * @public
    */
   Status?: RouteAnalysisStatus | undefined;
 
   /**
-   * <p>The source.</p>
+   * The source.
+   *
    * @public
    */
   Source?: RouteAnalysisEndpointOptions | undefined;
 
   /**
-   * <p>The destination.</p>
+   * The destination.
+   *
    * @public
    */
   Destination?: RouteAnalysisEndpointOptions | undefined;
 
   /**
-   * <p>Indicates whether to analyze the return path. The return path is not analyzed if the forward path
-   *             analysis does not succeed.</p>
+   * Indicates whether to analyze the return path. The return path is not analyzed if the forward path analysis does not succeed.
+   *
    * @public
    */
   IncludeReturnPath?: boolean | undefined;
 
   /**
-   * <p>Indicates whether to include the location of middlebox appliances in the route analysis.</p>
+   * Indicates whether to include the location of middlebox appliances in the route analysis.
+   *
    * @public
    */
   UseMiddleboxes?: boolean | undefined;
 
   /**
-   * <p>The forward path.</p>
+   * The forward path.
+   *
    * @public
    */
   ForwardPath?: RouteAnalysisPath | undefined;
 
   /**
-   * <p>The return path.</p>
+   * The return path.
+   *
    * @public
    */
   ReturnPath?: RouteAnalysisPath | undefined;
@@ -7038,7 +7575,8 @@ export interface RouteAnalysis {
  */
 export interface GetRouteAnalysisResponse {
   /**
-   * <p>The route analysis.</p>
+   * The route analysis.
+   *
    * @public
    */
   RouteAnalysis?: RouteAnalysis | undefined;
@@ -7049,25 +7587,29 @@ export interface GetRouteAnalysisResponse {
  */
 export interface GetSitesRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>One or more site IDs. The maximum is 10.</p>
+   * One or more site IDs. The maximum is 10.
+   *
    * @public
    */
   SiteIds?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7078,13 +7620,15 @@ export interface GetSitesRequest {
  */
 export interface GetSitesResponse {
   /**
-   * <p>The sites.</p>
+   * The sites.
+   *
    * @public
    */
   Sites?: Site[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7095,7 +7639,8 @@ export interface GetSitesResponse {
  */
 export interface GetSiteToSiteVpnAttachmentRequest {
   /**
-   * <p>The ID of the attachment.</p>
+   * The ID of the attachment.
+   *
    * @public
    */
   AttachmentId: string | undefined;
@@ -7106,7 +7651,8 @@ export interface GetSiteToSiteVpnAttachmentRequest {
  */
 export interface GetSiteToSiteVpnAttachmentResponse {
   /**
-   * <p>Describes the site-to-site attachment.</p>
+   * Describes the site-to-site attachment.
+   *
    * @public
    */
   SiteToSiteVpnAttachment?: SiteToSiteVpnAttachment | undefined;
@@ -7117,7 +7663,8 @@ export interface GetSiteToSiteVpnAttachmentResponse {
  */
 export interface GetSseConnectRequest {
   /**
-   * <p>The ID of the SSE connect.</p>
+   * The ID of the SSE connect.
+   *
    * @public
    */
   SseConnectId: string | undefined;
@@ -7128,7 +7675,8 @@ export interface GetSseConnectRequest {
  */
 export interface GetSseConnectResponse {
   /**
-   * <p>Information about the SSE connect.</p>
+   * Information about the SSE connect.
+   *
    * @public
    */
   SseConnect?: SseConnect | undefined;
@@ -7139,7 +7687,8 @@ export interface GetSseConnectResponse {
  */
 export interface GetSseConnectAttachmentRequest {
   /**
-   * <p>The ID of the attachment.</p>
+   * The ID of the attachment.
+   *
    * @public
    */
   AttachmentId: string | undefined;
@@ -7150,7 +7699,8 @@ export interface GetSseConnectAttachmentRequest {
  */
 export interface GetSseConnectAttachmentResponse {
   /**
-   * <p>Information about the SSE connect core network attachment.</p>
+   * Information about the SSE connect core network attachment.
+   *
    * @public
    */
   SseConnectAttachment?: SseConnectAttachment | undefined;
@@ -7161,175 +7711,169 @@ export interface GetSseConnectAttachmentResponse {
  */
 export interface GetSseConnectRoutesRequest {
   /**
-   * <p>The ID of the SSE connect.</p>
+   * The ID of the SSE connect.
+   *
    * @public
    */
   SseConnectId: string | undefined;
 
   /**
-   * <p>The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an attachment.</p>
+   * The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an
+   * attachment.
+   *
    * @public
    */
   RegionName: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you specify more than one filter, a route must match all of them. The following filters are supported:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>sse-connect-transit-gateway-attachment-id</code> – The ID of an SSE connect transit gateway attachment.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>sse-connect-core-network-attachment-id</code> – The ID of an SSE connect core network attachment.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>sse-region</code> – The Region of the SSE provider destination.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>sse-vendor</code> – The SSE provider of the destination.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>sse-route-type</code> – The type of SSE provider route, <code>DEFAULT</code> or <code>SNAT</code>.</p>
-   *             </li>
-   *          </ul>
+   * Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you
+   * specify more than one filter, a route must match all of them. The following filters are supported:
+   *
+   * - `sse-connect-transit-gateway-attachment-id` – The ID of an SSE connect transit gateway attachment.
+   * - `sse-connect-core-network-attachment-id` – The ID of an SSE connect core network attachment.
+   * - `sse-region` – The Region of the SSE provider destination.
+   * - `sse-vendor` – The SSE provider of the destination.
+   * - `sse-route-type` – The type of SSE provider route, `DEFAULT` or `SNAT`.
+   *
    * @public
    */
   DestinationFilters?: Record<string, string[]> | undefined;
 
   /**
-   * <p>Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.</p>
+   * Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.
+   *
    * @public
    */
   ExactCidrMatches?: string[] | undefined;
 }
 
 /**
- * <p>Describes a core network route destination.</p>
+ * Describes a core network route destination.
+ *
  * @public
  */
 export interface SseRouteCoreNetworkDestination {
   /**
-   * <p>The ID of the SSE connect core network attachment.</p>
+   * The ID of the SSE connect core network attachment.
+   *
    * @public
    */
   SseConnectCoreNetworkAttachmentId?: string | undefined;
 }
 
 /**
- * <p>Describes an SSE provider route destination.</p>
+ * Describes an SSE provider route destination.
+ *
  * @public
  */
 export interface SseRouteSseDestination {
   /**
-   * <p>The Region of the SSE provider destination.</p>
+   * The Region of the SSE provider destination.
+   *
    * @public
    */
   SseRegion?: string | undefined;
 
   /**
-   * <p>The SSE provider.</p>
+   * The SSE provider.
+   *
    * @public
    */
   SseVendor?: string | undefined;
 
   /**
-   * <p>The type of SSE provider route. Valid values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>DEFAULT</code> – A default route that sends traffic from your network to the SSE provider.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SNAT</code> – A route for the source NAT (SNAT) prefixes that the SSE provider assigned to your account.</p>
-   *             </li>
-   *          </ul>
+   * The type of SSE provider route. Valid values:
+   *
+   * - `DEFAULT` – A default route that sends traffic from your network to the SSE provider.
+   * - `SNAT` – A route for the source NAT (SNAT) prefixes that the SSE provider assigned to your account.
+   *
    * @public
    */
   SseRouteType?: SseRouteType | undefined;
 }
 
 /**
- * <p>Describes a transit gateway route destination.</p>
+ * Describes a transit gateway route destination.
+ *
  * @public
  */
 export interface SseRouteTransitGatewayDestination {
   /**
-   * <p>The ID of the SSE connect transit gateway attachment.</p>
+   * The ID of the SSE connect transit gateway attachment.
+   *
    * @public
    */
   SseConnectTransitGatewayAttachmentId?: string | undefined;
 }
 
 /**
- * <p>Describes a destination of an SSE connect route. Exactly one of the members is set.</p>
+ * Describes a destination of an SSE connect route. Exactly one of the members is set.
+ *
  * @public
  */
 export interface SseConnectRouteDestination {
   /**
-   * <p>The SSE provider destination, if the route points to the SSE provider.</p>
+   * The SSE provider destination, if the route points to the SSE provider.
+   *
    * @public
    */
   SseDestination?: SseRouteSseDestination | undefined;
 
   /**
-   * <p>The transit gateway destination, if the route points to an SSE connect transit gateway attachment.</p>
+   * The transit gateway destination, if the route points to an SSE connect transit gateway attachment.
+   *
    * @public
    */
   TransitGatewayDestination?: SseRouteTransitGatewayDestination | undefined;
 
   /**
-   * <p>The core network destination, if the route points to an SSE connect core network attachment.</p>
+   * The core network destination, if the route points to an SSE connect core network attachment.
+   *
    * @public
    */
   CoreNetworkDestination?: SseRouteCoreNetworkDestination | undefined;
 }
 
 /**
- * <p>Describes a route of an SSE connect.</p>
+ * Describes a route of an SSE connect.
+ *
  * @public
  */
 export interface SseConnectRoute {
   /**
-   * <p>The destination CIDR block of the route.</p>
+   * The destination CIDR block of the route.
+   *
    * @public
    */
   DestinationCidrBlock?: string | undefined;
 
   /**
-   * <p>The destinations of the route.</p>
+   * The destinations of the route.
+   *
    * @public
    */
   Destinations?: SseConnectRouteDestination[] | undefined;
 
   /**
-   * <p>The source of the traffic that this route applies to. Valid values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>SSE</code> – Traffic that the SSE connect receives from the SSE provider.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ATTACHED_NETWORK</code> – Traffic that the SSE connect receives from an attached transit gateway or core network.</p>
-   *             </li>
-   *          </ul>
+   * The source of the traffic that this route applies to. Valid values:
+   *
+   * - `SSE` – Traffic that the SSE connect receives from the SSE provider.
+   * - `ATTACHED_NETWORK` – Traffic that the SSE connect receives from an attached transit gateway or core network.
+   *
    * @public
    */
   Source?: SseConnectRouteSource | undefined;
@@ -7340,13 +7884,15 @@ export interface SseConnectRoute {
  */
 export interface GetSseConnectRoutesResponse {
   /**
-   * <p>The routes.</p>
+   * The routes.
+   *
    * @public
    */
   Routes: SseConnectRoute[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7357,7 +7903,8 @@ export interface GetSseConnectRoutesResponse {
  */
 export interface GetSseConnectTransitGatewayAttachmentRequest {
   /**
-   * <p>The ID of the SSE connect transit gateway attachment.</p>
+   * The ID of the SSE connect transit gateway attachment.
+   *
    * @public
    */
   SseConnectTransitGatewayAttachmentId: string | undefined;
@@ -7368,7 +7915,8 @@ export interface GetSseConnectTransitGatewayAttachmentRequest {
  */
 export interface GetSseConnectTransitGatewayAttachmentResponse {
   /**
-   * <p>Information about the SSE connect transit gateway attachment.</p>
+   * Information about the SSE connect transit gateway attachment.
+   *
    * @public
    */
   SseConnectTransitGatewayAttachment?: SseConnectTransitGatewayAttachment | undefined;
@@ -7379,25 +7927,29 @@ export interface GetSseConnectTransitGatewayAttachmentResponse {
  */
 export interface GetTransitGatewayConnectPeerAssociationsRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>One or more transit gateway Connect peer Amazon Resource Names (ARNs).</p>
+   * One or more transit gateway Connect peer Amazon Resource Names (ARNs).
+   *
    * @public
    */
   TransitGatewayConnectPeerArns?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7408,13 +7960,15 @@ export interface GetTransitGatewayConnectPeerAssociationsRequest {
  */
 export interface GetTransitGatewayConnectPeerAssociationsResponse {
   /**
-   * <p>Information about the transit gateway Connect peer associations.</p>
+   * Information about the transit gateway Connect peer associations.
+   *
    * @public
    */
   TransitGatewayConnectPeerAssociations?: TransitGatewayConnectPeerAssociation[] | undefined;
 
   /**
-   * <p>The token to use for the next page of results.</p>
+   * The token to use for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7425,7 +7979,8 @@ export interface GetTransitGatewayConnectPeerAssociationsResponse {
  */
 export interface GetTransitGatewayPeeringRequest {
   /**
-   * <p>The ID of the peering request.</p>
+   * The ID of the peering request.
+   *
    * @public
    */
   PeeringId: string | undefined;
@@ -7436,7 +7991,8 @@ export interface GetTransitGatewayPeeringRequest {
  */
 export interface GetTransitGatewayPeeringResponse {
   /**
-   * <p>Returns information about a transit gateway peering. </p>
+   * Returns information about a transit gateway peering.
+   *
    * @public
    */
   TransitGatewayPeering?: TransitGatewayPeering | undefined;
@@ -7447,26 +8003,29 @@ export interface GetTransitGatewayPeeringResponse {
  */
 export interface GetTransitGatewayRegistrationsRequest {
   /**
-   * <p>The ID of the global network.</p>
+   * The ID of the global network.
+   *
    * @public
    */
   GlobalNetworkId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Names (ARNs) of one or more transit gateways. The maximum is
-   *             10.</p>
+   * The Amazon Resource Names (ARNs) of one or more transit gateways. The maximum is 10.
+   *
    * @public
    */
   TransitGatewayArns?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7477,13 +8036,15 @@ export interface GetTransitGatewayRegistrationsRequest {
  */
 export interface GetTransitGatewayRegistrationsResponse {
   /**
-   * <p>The transit gateway registrations.</p>
+   * The transit gateway registrations.
+   *
    * @public
    */
   TransitGatewayRegistrations?: TransitGatewayRegistration[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7494,7 +8055,8 @@ export interface GetTransitGatewayRegistrationsResponse {
  */
 export interface GetTransitGatewayRouteTableAttachmentRequest {
   /**
-   * <p>The ID of the transit gateway route table attachment.</p>
+   * The ID of the transit gateway route table attachment.
+   *
    * @public
    */
   AttachmentId: string | undefined;
@@ -7505,7 +8067,8 @@ export interface GetTransitGatewayRouteTableAttachmentRequest {
  */
 export interface GetTransitGatewayRouteTableAttachmentResponse {
   /**
-   * <p>Returns information about the transit gateway route table attachment.</p>
+   * Returns information about the transit gateway route table attachment.
+   *
    * @public
    */
   TransitGatewayRouteTableAttachment?: TransitGatewayRouteTableAttachment | undefined;
@@ -7516,7 +8079,8 @@ export interface GetTransitGatewayRouteTableAttachmentResponse {
  */
 export interface GetVpcAttachmentRequest {
   /**
-   * <p>The ID of the attachment.</p>
+   * The ID of the attachment.
+   *
    * @public
    */
   AttachmentId: string | undefined;
@@ -7527,7 +8091,8 @@ export interface GetVpcAttachmentRequest {
  */
 export interface GetVpcAttachmentResponse {
   /**
-   * <p>Returns details about a VPC attachment.</p>
+   * Returns details about a VPC attachment.
+   *
    * @public
    */
   VpcAttachment?: VpcAttachment | undefined;
@@ -7538,57 +8103,45 @@ export interface GetVpcAttachmentResponse {
  */
 export interface ListAttachmentNatConfigurationsRequest {
   /**
-   * <p>The ID of a core network. Returns the NAT configurations of attachments in the core network that support NAT.</p>
+   * The ID of a core network. Returns the NAT configurations of attachments in the core network that support NAT.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of an attachment. Returns the NAT configuration of the specified attachment. If you specify both an attachment ID and a core network ID, the attachment ID is used.</p>
+   * The ID of an attachment. Returns the NAT configuration of the specified attachment. If you specify both an attachment ID and a core
+   * network ID, the attachment ID is used.
+   *
    * @public
    */
   AttachmentId?: string | undefined;
 
   /**
-   * <p>The filters to apply to the results. Values for the same filter are joined with OR, and different filters are joined with AND. You can specify up to 10 filter values in total. The following filters are supported:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>nat-gateway-support</code>: The state of NAT gateway support on the attachment, for example <code>ENABLED</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>nat-system-route-support</code>: Whether system routes are installed for the attachment, <code>true</code> or <code>false</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>rule-number</code>: The rule number of a NAT rule.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>match-source-cidr</code>: The source CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>nat-cidr</code>: The NAT CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>nat-rule-state</code>: The state of a NAT rule, for example <code>ACTIVATED</code>.</p>
-   *             </li>
-   *          </ul>
+   * The filters to apply to the results. Values for the same filter are joined with OR, and different filters are joined with AND. You can
+   * specify up to 10 filter values in total. The following filters are supported:
+   *
+   * - `nat-gateway-support`: The state of NAT gateway support on the attachment, for example `ENABLED`.
+   * - `nat-system-route-support`: Whether system routes are installed for the attachment, `true` or `false`.
+   * - `rule-number`: The rule number of a NAT rule.
+   * - `match-source-cidr`: The source CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.
+   * - `nat-cidr`: The NAT CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.
+   * - `nat-rule-state`: The state of a NAT rule, for example `ACTIVATED`.
+   *
    * @public
    */
   Filters?: Record<string, string[]> | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7599,13 +8152,15 @@ export interface ListAttachmentNatConfigurationsRequest {
  */
 export interface ListAttachmentNatConfigurationsResponse {
   /**
-   * <p>The NAT configurations of the attachments.</p>
+   * The NAT configurations of the attachments.
+   *
    * @public
    */
   AttachmentNatConfigurations: AttachmentNatConfiguration[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7616,25 +8171,29 @@ export interface ListAttachmentNatConfigurationsResponse {
  */
 export interface ListAttachmentRoutingPolicyAssociationsRequest {
   /**
-   * <p>The ID of the core network to list attachment routing policy associations for.</p>
+   * The ID of the core network to list attachment routing policy associations for.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ID of a specific attachment to filter the routing policy associations.</p>
+   * The ID of a specific attachment to filter the routing policy associations.
+   *
    * @public
    */
   AttachmentId?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single page.</p>
+   * The maximum number of results to return in a single page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7645,13 +8204,15 @@ export interface ListAttachmentRoutingPolicyAssociationsRequest {
  */
 export interface ListAttachmentRoutingPolicyAssociationsResponse {
   /**
-   * <p>The list of attachment routing policy associations.</p>
+   * The list of attachment routing policy associations.
+   *
    * @public
    */
   AttachmentRoutingPolicyAssociations?: AttachmentRoutingPolicyAssociationSummary[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7662,37 +8223,43 @@ export interface ListAttachmentRoutingPolicyAssociationsResponse {
  */
 export interface ListAttachmentsRequest {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The type of attachment.</p>
+   * The type of attachment.
+   *
    * @public
    */
   AttachmentType?: AttachmentType | undefined;
 
   /**
-   * <p>The Region where the edge is located.</p>
+   * The Region where the edge is located.
+   *
    * @public
    */
   EdgeLocation?: string | undefined;
 
   /**
-   * <p>The state of the attachment.</p>
+   * The state of the attachment.
+   *
    * @public
    */
   State?: AttachmentState | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7703,13 +8270,15 @@ export interface ListAttachmentsRequest {
  */
 export interface ListAttachmentsResponse {
   /**
-   * <p>Describes the list of attachments.</p>
+   * Describes the list of attachments.
+   *
    * @public
    */
   Attachments?: Attachment[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7720,25 +8289,29 @@ export interface ListAttachmentsResponse {
  */
 export interface ListConnectPeersRequest {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ID of the attachment.</p>
+   * The ID of the attachment.
+   *
    * @public
    */
   ConnectAttachmentId?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7749,13 +8322,15 @@ export interface ListConnectPeersRequest {
  */
 export interface ListConnectPeersResponse {
   /**
-   * <p>Describes the Connect peers.</p>
+   * Describes the Connect peers.
+   *
    * @public
    */
   ConnectPeers?: ConnectPeerSummary[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7766,25 +8341,31 @@ export interface ListConnectPeersResponse {
  */
 export interface ListContextChangesRequest {
   /**
-   * <p>The ID of the context store.</p>
+   * The ID of the context store.
+   *
    * @public
    */
   ContextStoreId: string | undefined;
 
   /**
-   * <p>The version to return changes from. Specify a version returned by <code>ListContexts</code>, <code>GetContextVersion</code>, or the <code>ToVersionId</code> of a previous <code>ListContextChanges</code> request. If the version is no longer available, the request fails, and you must call <code>ListContexts</code> to get the current context entries.</p>
+   * The version to return changes from. Specify a version returned by `ListContexts`, `GetContextVersion`, or the `ToVersionId` of a
+   * previous `ListContextChanges` request. If the version is no longer available, the request fails, and you must call `ListContexts` to
+   * get the current context entries.
+   *
    * @public
    */
   FromVersionId: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7795,25 +8376,30 @@ export interface ListContextChangesRequest {
  */
 export interface ListContextChangesResponse {
   /**
-   * <p>The context entries that were added or removed.</p>
+   * The context entries that were added or removed.
+   *
    * @public
    */
   ContextChanges?: ContextChange[] | undefined;
 
   /**
-   * <p>The version that the changes start from.</p>
+   * The version that the changes start from.
+   *
    * @public
    */
   FromVersionId?: string | undefined;
 
   /**
-   * <p>The version that the changes bring the context entries up to. To get later changes, specify this value as <code>FromVersionId</code> in your next request. All pages of the same request return the same version.</p>
+   * The version that the changes bring the context entries up to. To get later changes, specify this value as `FromVersionId` in your next
+   * request. All pages of the same request return the same version.
+   *
    * @public
    */
   ToVersionId?: string | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7824,19 +8410,22 @@ export interface ListContextChangesResponse {
  */
 export interface ListContextsRequest {
   /**
-   * <p>The ID of the context store.</p>
+   * The ID of the context store.
+   *
    * @public
    */
   ContextStoreId: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7847,19 +8436,22 @@ export interface ListContextsRequest {
  */
 export interface ListContextsResponse {
   /**
-   * <p>The context entries.</p>
+   * The context entries.
+   *
    * @public
    */
   Contexts?: ContextEntry[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The version of the returned context entries. All pages of the same request return the same version.</p>
+   * The version of the returned context entries. All pages of the same request return the same version.
+   *
    * @public
    */
   VersionId?: string | undefined;
@@ -7870,19 +8462,22 @@ export interface ListContextsResponse {
  */
 export interface ListContextStoreAssociationsRequest {
   /**
-   * <p>The ID of the context store.</p>
+   * The ID of the context store.
+   *
    * @public
    */
   ContextStoreId: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7893,13 +8488,15 @@ export interface ListContextStoreAssociationsRequest {
  */
 export interface ListContextStoreAssociationsResponse {
   /**
-   * <p>The context store associations.</p>
+   * The context store associations.
+   *
    * @public
    */
   ContextStoreAssociations?: ContextStoreAssociation[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7910,19 +8507,22 @@ export interface ListContextStoreAssociationsResponse {
  */
 export interface ListContextStoresRequest {
   /**
-   * <p>The ID of a global network. If you specify this parameter, only the context stores in the global network are returned.</p>
+   * The ID of a global network. If you specify this parameter, only the context stores in the global network are returned.
+   *
    * @public
    */
   GlobalNetworkId?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7933,13 +8533,15 @@ export interface ListContextStoresRequest {
  */
 export interface ListContextStoresResponse {
   /**
-   * <p>The context stores.</p>
+   * The context stores.
+   *
    * @public
    */
   ContextStores?: ContextStore[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -7950,103 +8552,123 @@ export interface ListContextStoresResponse {
  */
 export interface ListCoreNetworkDryRunRoutesRequest {
   /**
-   * <p>The ID of the core network.</p>
+   * The ID of the core network.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The edge location to return routes for.</p>
+   * The edge location to return routes for.
+   *
    * @public
    */
   EdgeLocation: string | undefined;
 
   /**
-   * <p>The name of the segment to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
+   * The name of the segment to return routes for. You must specify either `SegmentName` or `NetworkFunctionGroupName`, but not both.
+   *
    * @public
    */
   SegmentName?: string | undefined;
 
   /**
-   * <p>The name of the network function group to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
+   * The name of the network function group to return routes for. You must specify either `SegmentName` or `NetworkFunctionGroupName`, but
+   * not both.
+   *
    * @public
    */
   NetworkFunctionGroupName?: string | undefined;
 
   /**
-   * <p>The ID of the policy version that the dry run was started for.</p>
+   * The ID of the policy version that the dry run was started for.
+   *
    * @public
    */
   PolicyVersionId: number | undefined;
 
   /**
-   * <p>The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.</p>
+   * The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.
+   *
    * @public
    */
   ExactCidrMatches?: string[] | undefined;
 
   /**
-   * <p>The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.</p>
+   * The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.
+   *
    * @public
    */
   LongestPrefixMatches?: string[] | undefined;
 
   /**
-   * <p>The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.</p>
+   * The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.
+   *
    * @public
    */
   SubnetOfMatches?: string[] | undefined;
 
   /**
-   * <p>The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values.</p>
+   * The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results
+   * include 10.24.34.0/22. You can specify up to 10 values.
+   *
    * @public
    */
   SupernetOfMatches?: string[] | undefined;
 
   /**
-   * <p>The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.</p>
+   * The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.
+   *
    * @public
    */
   PrefixListIds?: string[] | undefined;
 
   /**
-   * <p>The states of the routes to return. You can specify up to 10 values.</p>
+   * The states of the routes to return. You can specify up to 10 values.
+   *
    * @public
    */
   States?: RouteState[] | undefined;
 
   /**
-   * <p>The types of the routes to return. You can specify up to 10 values.</p>
+   * The types of the routes to return. You can specify up to 10 values.
+   *
    * @public
    */
   Types?: RouteType[] | undefined;
 
   /**
-   * <p>Filters the routes by destination. Possible values: <code>TRANSIT_GATEWAY_ATTACHMENT_ID</code>, <code>RESOURCE_ID</code>, or <code>RESOURCE_TYPE</code>. You can specify up to 20 filters, with up to 20 values for each filter.</p>
+   * Filters the routes by destination. Possible values: `TRANSIT_GATEWAY_ATTACHMENT_ID`, `RESOURCE_ID`, or `RESOURCE_TYPE`. You can specify
+   * up to 20 filters, with up to 20 values for each filter.
+   *
    * @public
    */
   DestinationFilters?: Record<string, string[]> | undefined;
 
   /**
-   * <p>The change states that the routes must have. For a description of each change state, see <code>NetworkRoute$DryRunChangeState</code>.</p>
+   * The change states that the routes must have. For a description of each change state, see `NetworkRoute$DryRunChangeState`.
+   *
    * @public
    */
   DryRunChangeStates?: DryRunChangeState[] | undefined;
 
   /**
-   * <p>Specifies whether to return only overlapping routes.</p>
+   * Specifies whether to return only overlapping routes.
+   *
    * @public
    */
   IsOverlappingRoute?: boolean | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8057,13 +8679,15 @@ export interface ListCoreNetworkDryRunRoutesRequest {
  */
 export interface ListCoreNetworkDryRunRoutesResponse {
   /**
-   * <p>The routes that the policy version produces.</p>
+   * The routes that the policy version produces.
+   *
    * @public
    */
   NetworkRoutes?: NetworkRoute[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8074,19 +8698,22 @@ export interface ListCoreNetworkDryRunRoutesResponse {
  */
 export interface ListCoreNetworkPolicyVersionsRequest {
   /**
-   * <p>The ID of a core network.</p>
+   * The ID of a core network.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8097,13 +8724,15 @@ export interface ListCoreNetworkPolicyVersionsRequest {
  */
 export interface ListCoreNetworkPolicyVersionsResponse {
   /**
-   * <p>Describes core network policy versions.</p>
+   * Describes core network policy versions.
+   *
    * @public
    */
   CoreNetworkPolicyVersions?: CoreNetworkPolicyVersion[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8114,49 +8743,57 @@ export interface ListCoreNetworkPolicyVersionsResponse {
  */
 export interface ListCoreNetworkPrefixListAssociationsRequest {
   /**
-   * <p>The ID of the core network to list prefix list associations for.</p>
+   * The ID of the core network to list prefix list associations for.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The ARN of a specific prefix list to filter the associations.</p>
+   * The ARN of a specific prefix list to filter the associations.
+   *
    * @public
    */
   PrefixListArn?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in a single page.</p>
+   * The maximum number of results to return in a single page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Information about a prefix list association with a core network.</p>
+ * Information about a prefix list association with a core network.
+ *
  * @public
  */
 export interface PrefixListAssociation {
   /**
-   * <p>The ID of the core network in the association.</p>
+   * The ID of the core network in the association.
+   *
    * @public
    */
   CoreNetworkId?: string | undefined;
 
   /**
-   * <p>The ARN of the prefix list in the association.</p>
+   * The ARN of the prefix list in the association.
+   *
    * @public
    */
   PrefixListArn?: string | undefined;
 
   /**
-   * <p>The alias of the prefix list in the association.</p>
+   * The alias of the prefix list in the association.
+   *
    * @public
    */
   PrefixListAlias?: string | undefined;
@@ -8167,13 +8804,15 @@ export interface PrefixListAssociation {
  */
 export interface ListCoreNetworkPrefixListAssociationsResponse {
   /**
-   * <p>The list of prefix list associations for the core network.</p>
+   * The list of prefix list associations for the core network.
+   *
    * @public
    */
   PrefixListAssociations?: PrefixListAssociation[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8184,112 +8823,113 @@ export interface ListCoreNetworkPrefixListAssociationsResponse {
  */
 export interface ListCoreNetworkRoutingInformationRequest {
   /**
-   * <p>The ID of the core network to retrieve routing information for.</p>
+   * The ID of the core network to retrieve routing information for.
+   *
    * @public
    */
   CoreNetworkId: string | undefined;
 
   /**
-   * <p>The name of the segment to filter routing information by.</p>
+   * The name of the segment to filter routing information by.
+   *
    * @public
    */
   SegmentName: string | undefined;
 
   /**
-   * <p>The edge location to filter routing information by.</p>
+   * The edge location to filter routing information by.
+   *
    * @public
    */
   EdgeLocation: string | undefined;
 
   /**
-   * <p>Filters to apply based on next hop information. Each filter value must exactly match the corresponding next hop value. Values for the same filter are joined with OR, and different filters are joined with AND. The following filters are supported:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>core-network-attachment-id</code>: The ID of the core network attachment for the next hop, for example <code>attachment-0123456789abcdef0</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>segment-name</code>: The name of the segment for the next hop.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>edge-location</code>: The edge location for the next hop, for example <code>us-east-1</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>resource-id</code>: The ID of the resource for the next hop.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>resource-type</code>: The type of resource for the next hop. The possible values are <code>vpc</code>, <code>vpn</code>, <code>connect-peer</code>, <code>direct-connect-gateway</code>, <code>transit-gateway-route-table</code>, <code>attachment</code>, and <code>blackhole</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ip-address</code>: The IP address of the next hop. For a Site-to-Site VPN next hop, this is the outside IP address of the AWS side of the VPN tunnel. For a Connect peer next hop, this is the core network BGP address of the Connect peer. The value must be a single IPv4 or IPv6 address.</p>
-   *             </li>
-   *          </ul>
-   *          <p>You can specify up to 10 filter values in total across <code>NextHopFilters</code> and the other match parameters in the request. Each filter value can be up to 256 characters.</p>
+   * Filters to apply based on next hop information. Each filter value must exactly match the corresponding next hop value. Values for the
+   * same filter are joined with OR, and different filters are joined with AND. The following filters are supported:
+   *
+   * - `core-network-attachment-id`: The ID of the core network attachment for the next hop, for example `attachment-0123456789abcdef0`.
+   * - `segment-name`: The name of the segment for the next hop.
+   * - `edge-location`: The edge location for the next hop, for example `us-east-1`.
+   * - `resource-id`: The ID of the resource for the next hop.
+   * - `resource-type`: The type of resource for the next hop. The possible values are `vpc`, `vpn`, `connect-peer`,
+   *   `direct-connect-gateway`, `transit-gateway-route-table`, `attachment`, and `blackhole`.
+   * - `ip-address`: The IP address of the next hop. For a Site-to-Site VPN next hop, this is the outside IP address of the AWS side of the
+   *   VPN tunnel. For a Connect peer next hop, this is the core network BGP address of the Connect peer. The value must be a single IPv4 or
+   *   IPv6 address.
+   *
+   * You can specify up to 10 filter values in total across `NextHopFilters` and the other match parameters in the request. Each filter
+   * value can be up to 256 characters.
+   *
    * @public
    */
   NextHopFilters?: Record<string, string[]> | undefined;
 
   /**
-   * <p>Exact prefix values to match when filtering routing information.</p>
+   * Exact prefix values to match when filtering routing information.
+   *
    * @public
    */
   ExactPrefixMatches?: string[] | undefined;
 
   /**
-   * <p>Filters routing information based on the longest prefix that matches each provided IP address.</p>
+   * Filters routing information based on the longest prefix that matches each provided IP address.
+   *
    * @public
    */
   LongestPrefixMatches?: string[] | undefined;
 
   /**
-   * <p>Prefix values to filter routing information whose prefix is a subnet of the prefixes provided.</p>
+   * Prefix values to filter routing information whose prefix is a subnet of the prefixes provided.
+   *
    * @public
    */
   SubnetOfMatches?: string[] | undefined;
 
   /**
-   * <p>Prefix values to filter routing information whose prefix is a supernet of the prefixes provided.</p>
+   * Prefix values to filter routing information whose prefix is a supernet of the prefixes provided.
+   *
    * @public
    */
   SupernetOfMatches?: string[] | undefined;
 
   /**
-   * <p>Local preference values to match when filtering routing information.</p>
+   * Local preference values to match when filtering routing information.
+   *
    * @public
    */
   LocalPreferenceMatches?: string[] | undefined;
 
   /**
-   * <p>Exact AS path values to match when filtering routing information.</p>
+   * Exact AS path values to match when filtering routing information.
+   *
    * @public
    */
   ExactAsPathMatches?: string[] | undefined;
 
   /**
-   * <p>Multi-Exit Discriminator (MED) values to match when filtering routing information.</p>
+   * Multi-Exit Discriminator (MED) values to match when filtering routing information.
+   *
    * @public
    */
   MedMatches?: string[] | undefined;
 
   /**
-   * <p>BGP community values to match when filtering routing information.</p>
+   * BGP community values to match when filtering routing information.
+   *
    * @public
    */
   CommunityMatches?: string[] | undefined;
 
   /**
-   * <p>The maximum number of routing information entries to return in a single page.</p>
+   * The maximum number of routing information entries to return in a single page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8300,13 +8940,15 @@ export interface ListCoreNetworkRoutingInformationRequest {
  */
 export interface ListCoreNetworkRoutingInformationResponse {
   /**
-   * <p>The list of routing information for the core network.</p>
+   * The list of routing information for the core network.
+   *
    * @public
    */
   CoreNetworkRoutingInformation?: CoreNetworkRoutingInformation[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8317,13 +8959,15 @@ export interface ListCoreNetworkRoutingInformationResponse {
  */
 export interface ListCoreNetworksRequest {
   /**
-   * <p>The maximum number of results to return.</p>
+   * The maximum number of results to return.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8334,13 +8978,15 @@ export interface ListCoreNetworksRequest {
  */
 export interface ListCoreNetworksResponse {
   /**
-   * <p>Describes the list of core networks.</p>
+   * Describes the list of core networks.
+   *
    * @public
    */
   CoreNetworks?: CoreNetworkSummary[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -8351,87 +8997,88 @@ export interface ListCoreNetworksResponse {
  */
 export interface ListNetworkScopePrincipalsRequest {
   /**
-   * <p>The ID of the network scope.</p>
+   * The ID of the network scope.
+   *
    * @public
    */
   NetworkScopeId: string | undefined;
 
   /**
-   * <p>The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than <code>MaxResults</code> principals and still include a <code>NextToken</code>. You can specify from 1 to 100 principals.</p>
+   * The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than
+   * `MaxResults` principals and still include a `NextToken`. You can specify from 1 to 100 principals.
+   *
    * @public
    */
   Principals?: string[] | undefined;
 
   /**
-   * <p>The maximum number of results to return. Valid values are from 1 to 500.</p>
+   * The maximum number of results to return. Valid values are from 1 to 500.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Describes a principal associated with a network scope.</p>
+ * Describes a principal associated with a network scope.
+ *
  * @public
  */
 export interface NetworkScopePrincipal {
   /**
-   * <p>The ID of the network scope.</p>
+   * The ID of the network scope.
+   *
    * @public
    */
   NetworkScopeId: string | undefined;
 
   /**
-   * <p>The principal.</p>
+   * The principal.
+   *
    * @public
    */
   Principal: string | undefined;
 
   /**
-   * <p>The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. If the account isn't covered in a Region for a reason that you must fix, <code>StateReason</code> says so.</p>
+   * The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. If the account isn't covered in a
+   * Region for a reason that you must fix, `StateReason` says so.
+   *
    * @public
    */
   PrincipalRegions: string[] | undefined;
 
   /**
-   * <p>The state of the principal. The possible values are the following:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ASSOCIATING</code>: The principal is being associated with the network scope.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ASSOCIATED</code>: The principal is associated with the network scope.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>FAILED</code>: The principal isn't covered in any Region of the network scope. If you must fix the cause, <code>StateReason</code> describes it. The association is retried, and the principal becomes <code>ASSOCIATED</code> when it's covered in at least one Region.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DISASSOCIATING</code>: The principal is being disassociated from the network scope.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DISASSOCIATED</code>: The principal is disassociated from the network scope. The network scope then removes the principal, so <code>ListNetworkScopePrincipals</code> no longer returns it.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>INACTIVE</code>: The principal no longer qualifies for the network scope, because the account left the organization or the network scope's owner lost its standing in the organization. The network scope keeps the principal but doesn't cover it, and <code>StateReason</code> describes the cause. The principal returns to <code>ASSOCIATING</code> when the cause is resolved. This state applies only to network scopes with the <code>ORGANIZATIONS</code> access mode.</p>
-   *             </li>
-   *          </ul>
+   * The state of the principal. The possible values are the following:
+   *
+   * - `ASSOCIATING`: The principal is being associated with the network scope.
+   * - `ASSOCIATED`: The principal is associated with the network scope.
+   * - `FAILED`: The principal isn't covered in any Region of the network scope. If you must fix the cause, `StateReason` describes it. The
+   *   association is retried, and the principal becomes `ASSOCIATED` when it's covered in at least one Region.
+   * - `DISASSOCIATING`: The principal is being disassociated from the network scope.
+   * - `DISASSOCIATED`: The principal is disassociated from the network scope. The network scope then removes the principal, so
+   *   `ListNetworkScopePrincipals` no longer returns it.
+   * - `INACTIVE`: The principal no longer qualifies for the network scope, because the account left the organization or the network scope's
+   *   owner lost its standing in the organization. The network scope keeps the principal but doesn't cover it, and `StateReason` describes
+   *   the cause. The principal returns to `ASSOCIATING` when the cause is resolved. This state applies only to network scopes with the
+   *   `ORGANIZATIONS` access mode.
+   *
    * @public
    */
   State: NetworkScopePrincipalState | undefined;
 
   /**
-   * <p>The reason for the current state of the principal. A reason is always returned for a principal in the <code>INACTIVE</code> state. For a principal in the <code>FAILED</code> state, or in the <code>ASSOCIATED</code> state when it covers only some of the Regions of the network scope, a reason is returned when the cause is one that you must fix. A reason is also returned for a principal in the <code>DISASSOCIATING</code> state when you must complete a prerequisite to finish removing it.</p>
+   * The reason for the current state of the principal. A reason is always returned for a principal in the `INACTIVE` state. For a principal
+   * in the `FAILED` state, or in the `ASSOCIATED` state when it covers only some of the Regions of the network scope, a reason is returned
+   * when the cause is one that you must fix. A reason is also returned for a principal in the `DISASSOCIATING` state when you must complete
+   * a prerequisite to finish removing it.
+   *
    * @public
    */
   StateReason?: NetworkScopePrincipalStateReason | undefined;
@@ -8442,13 +9089,15 @@ export interface NetworkScopePrincipal {
  */
 export interface ListNetworkScopePrincipalsResponse {
   /**
-   * <p>Information about the principals.</p>
+   * Information about the principals.
+   *
    * @public
    */
   NetworkScopePrincipals: NetworkScopePrincipal[] | undefined;
 
   /**
-   * <p>The token for the next page of results.</p>
+   * The token for the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;

@@ -46,9 +46,8 @@ export interface NoInputOutputCommandOutput extends __MetadataBearer {}
  * @see {@link RpcV2ProtocolClientResolvedConfig | config} for RpcV2ProtocolClient's `config` shape.
  *
  * @throws {@link RpcV2ProtocolServiceException}
- * <p>Base exception class for all service exceptions from RpcV2Protocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RpcV2Protocol service.
  */
 export class NoInputOutputCommand extends command<NoInputOutputCommandInput, NoInputOutputCommandOutput>(
   _ep0,

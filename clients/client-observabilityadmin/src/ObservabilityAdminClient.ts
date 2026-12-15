@@ -549,7 +549,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -589,12 +590,24 @@ export type ObservabilityAdminClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of ObservabilityAdminClient class. This is resolved and normalized from the {@link ObservabilityAdminClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ObservabilityAdminClient class. This is resolved and normalized from the
+ *  {@link ObservabilityAdminClientConfig | constructor configuration interface}.
  */
 export interface ObservabilityAdminClientResolvedConfig extends ObservabilityAdminClientResolvedConfigType {}
 
 /**
- * <p> You can use Amazon CloudWatch Observability Admin to discover and understand the state of telemetry configuration in CloudWatch for your Amazon Web Services Organization or account. This simplifies the process of auditing your telemetry collection configurations across multiple resource types within your Amazon Web Services Organization or account. By providing a consolidated view, it allows you to easily review and manage telemetry settings, helping you ensure proper monitoring and data collection across your Amazon Web Services environment. For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/telemetry-config-cloudwatch.html">Auditing CloudWatch telemetry conﬁgurations</a> in the CloudWatch User Guide.</p> <p>For information on the permissions you need to use this API, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/auth-and-access-control-cw.html">Identity and access management for Amazon CloudWatch</a> in the CloudWatch User Guide.</p>
+ * You can use Amazon CloudWatch Observability Admin to discover and understand the state of telemetry configuration in CloudWatch for
+ * your Amazon Web Services Organization or account. This simplifies the process of auditing your telemetry collection configurations
+ * across multiple resource types within your Amazon Web Services Organization or account. By providing a consolidated view, it allows you
+ * to easily review and manage telemetry settings, helping you ensure proper monitoring and data collection across your Amazon Web
+ * Services environment. For more information, see [Auditing CloudWatch telemetry
+ * conﬁgurations](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/telemetry-config-cloudwatch.html) in the CloudWatch User
+ * Guide.
+ *
+ * For information on the permissions you need to use this API, see [Identity and access management for Amazon
+ * CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/auth-and-access-control-cw.html) in the CloudWatch User
+ * Guide.
+ *
  * @public
  */
 export class ObservabilityAdminClient extends __Client<
@@ -604,7 +617,8 @@ export class ObservabilityAdminClient extends __Client<
   ObservabilityAdminClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ObservabilityAdminClient class. This is resolved and normalized from the {@link ObservabilityAdminClientConfig | constructor configuration interface}.
+   * The resolved configuration of ObservabilityAdminClient class. This is resolved and normalized from the
+   * {@link ObservabilityAdminClientConfig | constructor configuration interface}.
    */
   readonly config: ObservabilityAdminClientResolvedConfig;
 

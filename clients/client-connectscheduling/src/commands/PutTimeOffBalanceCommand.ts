@@ -23,7 +23,12 @@ export interface PutTimeOffBalanceCommandInput extends PutTimeOffBalanceRequest 
 export interface PutTimeOffBalanceCommandOutput extends PutTimeOffBalanceResponse, __MetadataBearer {}
 
 /**
- * <p>Sets the time off balance for one user and shift activity. The value replaces the existing balance rather than adjusting it, so you can safely retry the call. This operation can't remove a balance. To remove one, upload a blank balance in the Connect Customer admin website. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/upload-timeoff-balance.html">Import an agent's time off balance</a> in the <i>Connect Customer Administrator Guide</i>.</p>
+ * Sets the time off balance for one user and shift activity. The value replaces the existing balance rather than adjusting it, so you can
+ * safely retry the call. This operation can't remove a balance. To remove one, upload a blank balance in the Connect Customer admin
+ * website. For more information, see [Import an agent's time off
+ * balance](https://docs.aws.amazon.com/connect/latest/adminguide/upload-timeoff-balance.html) in the *Connect Customer Administrator
+ * Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,26 +59,32 @@ export interface PutTimeOffBalanceCommandOutput extends PutTimeOffBalanceRespons
  * @see {@link ConnectSchedulingClientResolvedConfig | config} for ConnectSchedulingClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this action.</p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request could not be processed because of a conflict with the current state of the resource.</p>
+ *
+ * The request could not be processed because of a conflict with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing failed because of an error or failure with the service.</p>
+ *
+ * The request processing failed because of an error or failure with the service.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found.</p>
+ *
+ * The specified resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by an AWS service.</p>
+ *
+ * The input fails to satisfy the constraints specified by an AWS service.
  *
  * @throws {@link ConnectSchedulingServiceException}
- * <p>Base exception class for all service exceptions from ConnectScheduling service.</p>
  *
+ * Base exception class for all service exceptions from ConnectScheduling service.
  *
  * @example To set a user's time off balance
  * ```javascript

@@ -23,7 +23,10 @@ export interface AgenticRetrieveStreamCommandInput extends AgenticRetrieveStream
 export interface AgenticRetrieveStreamCommandOutput extends AgenticRetrieveStreamResponse, __MetadataBearer {}
 
 /**
- * <p>Answers a natural-language question against an agent context and streams the work as it happens. The response is an event stream that contains progress events while AWS Context searches the agent context, the answer in chunks as it is generated, and a final result. The final result contains the answer and the ranked retrieved context.</p>
+ * Answers a natural-language question against an agent context and streams the work as it happens. The response is an event stream that
+ * contains progress events while AWS Context searches the agent context, the answer in chunks as it is generated, and a final result. The
+ * final result contains the answer and the ranked retrieved context.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -171,26 +174,32 @@ export interface AgenticRetrieveStreamCommandOutput extends AgenticRetrieveStrea
  * @see {@link ContextClientResolvedConfig | config} for ContextClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.</p>
+ *
+ * The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.</p>
+ *
+ * You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an internal error. Retry the request.</p>
+ *
+ * The request failed because of an internal error. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because it exceeded a request rate quota. Wait, then retry the request.</p>
+ *
+ * The request was denied because it exceeded a request rate quota. Wait, then retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.</p>
+ *
+ * The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.
  *
  * @throws {@link ContextServiceException}
- * <p>Base exception class for all service exceptions from Context service.</p>
  *
+ * Base exception class for all service exceptions from Context service.
  *
  * @example Ask a question about an agent context
  * ```javascript

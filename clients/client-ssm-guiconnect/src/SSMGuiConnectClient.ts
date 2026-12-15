@@ -240,7 +240,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -280,35 +281,28 @@ export type SSMGuiConnectClientResolvedConfigType = __SmithyResolvedConfiguratio
 /**
  * @public
  *
- *  The resolved configuration interface of SSMGuiConnectClient class. This is resolved and normalized from the {@link SSMGuiConnectClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SSMGuiConnectClient class. This is resolved and normalized from the
+ *  {@link SSMGuiConnectClientConfig | constructor configuration interface}.
  */
 export interface SSMGuiConnectClientResolvedConfig extends SSMGuiConnectClientResolvedConfigType {}
 
 /**
- * <fullname>AWS Systems Manager GUI Connect</fullname>
- *          <p>Systems Manager GUI Connect, a component of Fleet Manager, lets you connect to your Window
- *          Server-type Amazon Elastic Compute Cloud (Amazon EC2) instances using the Remote Desktop Protocol (RDP). GUI
- *          Connect, which is powered by <a href="https://docs.aws.amazon.com/dcv/latest/adminguide/what-is-dcv.html">Amazon DCV</a>, provides you
- *          with secure connectivity to your Windows Server instances directly from the Systems Manager console.
- *          You can have up to four simultaneous connections in a single browser window. In the
- *          console, GUI Connect is also referred to as Fleet Manager Remote Desktop.</p>
- *          <p>This reference is intended to be used with the <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/">
- *                <i>Amazon Web Services Systems Manager User
- *             Guide</i>
- *             </a>. To get started, see the following user guide topics:</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-setting-up.html">Setting up
- *                      Amazon Web Services Systems Manager</a>
- *                </p>
- *             </li>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-rdp.html">Connect to a Windows Server managed instance using Remote Desktop</a>
- *                </p>
- *             </li>
- *          </ul>
+ * AWS Systems Manager GUI Connect
+ *
+ * Systems Manager GUI Connect, a component of Fleet Manager, lets you connect to your Window Server-type Amazon Elastic Compute Cloud
+ * (Amazon EC2) instances using the Remote Desktop Protocol (RDP). GUI Connect, which is powered by [Amazon
+ * DCV](https://docs.aws.amazon.com/dcv/latest/adminguide/what-is-dcv.html), provides you with secure connectivity to your Windows Server
+ * instances directly from the Systems Manager console. You can have up to four simultaneous connections in a single browser window. In
+ * the console, GUI Connect is also referred to as Fleet Manager Remote Desktop.
+ *
+ * This reference is intended to be used with the [*Amazon Web Services Systems Manager User
+ * Guide*](https://docs.aws.amazon.com/systems-manager/latest/userguide/). To get started, see the following user guide topics:
+ *
+ * - [Setting up Amazon Web Services Systems
+ *   Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-setting-up.html)
+ * - [Connect to a Windows Server managed instance using Remote
+ *   Desktop](https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-rdp.html)
+ *
  * @public
  */
 export class SSMGuiConnectClient extends __Client<
@@ -318,7 +312,8 @@ export class SSMGuiConnectClient extends __Client<
   SSMGuiConnectClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SSMGuiConnectClient class. This is resolved and normalized from the {@link SSMGuiConnectClientConfig | constructor configuration interface}.
+   * The resolved configuration of SSMGuiConnectClient class. This is resolved and normalized from the
+   * {@link SSMGuiConnectClientConfig | constructor configuration interface}.
    */
   readonly config: SSMGuiConnectClientResolvedConfig;
 

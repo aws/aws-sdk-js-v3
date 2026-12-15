@@ -23,7 +23,11 @@ export interface ListAvailableModuleVersionsCommandInput extends ListAvailableMo
 export interface ListAvailableModuleVersionsCommandOutput extends ListAvailableModuleVersionsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the ACTIVE and DEPRECATED versions of a module that you can attach, highest version first (numerically by MAJOR, then MINOR, then PATCH). If you can't attach the module, the operation returns ResourceNotFoundException, the same as for a missing one. If the module has no ACTIVE or DEPRECATED versions, the operation returns an empty list. The operation lists DEPRECATED versions so that you can inspect one that you've attached, but you can't attach them. Results are paginated. Use <code>nextToken</code> to get the next page.</p>
+ * Lists the ACTIVE and DEPRECATED versions of a module that you can attach, highest version first (numerically by MAJOR, then MINOR, then
+ * PATCH). If you can't attach the module, the operation returns ResourceNotFoundException, the same as for a missing one. If the module
+ * has no ACTIVE or DEPRECATED versions, the operation returns an empty list. The operation lists DEPRECATED versions so that you can
+ * inspect one that you've attached, but you can't attach them. Results are paginated. Use `nextToken` to get the next page.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -62,23 +66,28 @@ export interface ListAvailableModuleVersionsCommandOutput extends ListAvailableM
  * @see {@link RTBFabricClientResolvedConfig | config} for RTBFabricClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The request could not be completed because you do not have sufficient access to perform this action.</p>
+ *
+ * The request could not be completed because you do not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request could not be completed because of an internal server error. Try your call again.</p>
+ *
+ * The request could not be completed because of an internal server error. Try your call again.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The request could not be completed because the resource does not exist.</p>
+ *
+ * The request could not be completed because the resource does not exist.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request could not be completed because it fails satisfy the constraints specified by the service.</p>
+ *
+ * The request could not be completed because it fails satisfy the constraints specified by the service.
  *
  * @throws {@link RTBFabricServiceException}
- * <p>Base exception class for all service exceptions from RTBFabric service.</p>
  *
+ * Base exception class for all service exceptions from RTBFabric service.
  *
  * @example List a module's versions
  * ```javascript

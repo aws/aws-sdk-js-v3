@@ -23,7 +23,8 @@ export interface CreateLoggerDefinitionCommandInput extends CreateLoggerDefiniti
 export interface CreateLoggerDefinitionCommandOutput extends CreateLoggerDefinitionResponse, __MetadataBearer {}
 
 /**
- * Creates a logger definition. You may provide the initial version of the logger definition now or use ''CreateLoggerDefinitionVersion'' at a later time.
+ * Creates a logger definition. You may provide the initial version of the logger definition now or use ''CreateLoggerDefinitionVersion''
+ * at a later time.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,8 +75,8 @@ export interface CreateLoggerDefinitionCommandOutput extends CreateLoggerDefinit
  *  General error information.
  *
  * @throws {@link GreengrassServiceException}
- * <p>Base exception class for all service exceptions from Greengrass service.</p>
  *
+ * Base exception class for all service exceptions from Greengrass service.
  *
  * @public
  */

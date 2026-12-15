@@ -742,7 +742,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -782,13 +783,18 @@ export type APIGatewayClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of APIGatewayClient class. This is resolved and normalized from the {@link APIGatewayClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of APIGatewayClient class. This is resolved and normalized from the
+ *  {@link APIGatewayClientConfig | constructor configuration interface}.
  */
 export interface APIGatewayClientResolvedConfig extends APIGatewayClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon API Gateway</fullname>
- *          <p>Amazon API Gateway helps developers deliver robust, secure, and scalable mobile and web application back ends. API Gateway allows developers to securely connect mobile and web applications to APIs that run on Lambda, Amazon EC2, or other publicly addressable web services that are hosted outside of Amazon Web Services.</p>
+ * Amazon API Gateway
+ *
+ * Amazon API Gateway helps developers deliver robust, secure, and scalable mobile and web application back ends. API Gateway allows
+ * developers to securely connect mobile and web applications to APIs that run on Lambda, Amazon EC2, or other publicly addressable web
+ * services that are hosted outside of Amazon Web Services.
+ *
  * @public
  */
 export class APIGatewayClient extends __Client<
@@ -798,7 +804,8 @@ export class APIGatewayClient extends __Client<
   APIGatewayClientResolvedConfig
 > {
   /**
-   * The resolved configuration of APIGatewayClient class. This is resolved and normalized from the {@link APIGatewayClientConfig | constructor configuration interface}.
+   * The resolved configuration of APIGatewayClient class. This is resolved and normalized from the
+   * {@link APIGatewayClientConfig | constructor configuration interface}.
    */
   readonly config: APIGatewayClientResolvedConfig;
 

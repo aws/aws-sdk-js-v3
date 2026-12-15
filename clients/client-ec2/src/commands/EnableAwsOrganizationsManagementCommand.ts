@@ -26,17 +26,17 @@ export interface EnableAwsOrganizationsManagementCommandInput extends EnableAwsO
 export interface EnableAwsOrganizationsManagementCommandOutput extends EnableAwsOrganizationsManagementResult, __MetadataBearer {}
 
 /**
- * <p>Enables the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the
- *       specified Amazon Web Services Region. Call this operation from the management account, after you enable
- *       trusted access for the service principal <code>organizations.ec2.amazonaws.com</code> in
- *       Amazon Web Services Organizations.</p>
- *          <p>This operation creates the service-linked role
- *         <code>AWSServiceRoleForEC2Organizations</code> in the management account if it doesn't
- *       exist yet. No feature is enabled by default. To enable image organization path stamping in
- *       the same call, pass <code>image-organization-path-stamping</code> in the
- *         <code>Features</code> parameter.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html">Set up the Amazon EC2 integration
- *         with Amazon Web Services Organizations</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * Enables the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the specified Amazon Web Services
+ * Region. Call this operation from the management account, after you enable trusted access for the service principal
+ * `organizations.ec2.amazonaws.com` in Amazon Web Services Organizations.
+ *
+ * This operation creates the service-linked role `AWSServiceRoleForEC2Organizations` in the management account if it doesn't exist yet.
+ * No feature is enabled by default. To enable image organization path stamping in the same call, pass `image-organization-path-stamping`
+ * in the `Features` parameter.
+ *
+ * For more information, see [Set up the Amazon EC2 integration with Amazon Web Services
+ * Organizations](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html) in the *Amazon EC2 User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,8 +66,8 @@ export interface EnableAwsOrganizationsManagementCommandOutput extends EnableAws
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To turn on the EC2 integration with AWS Organizations and enable a feature
  * ```javascript

@@ -67,8 +67,8 @@ export interface GreetingWithErrorsCommandOutput extends GreetingWithErrorsOutpu
  * framework history. It should only be implemented by clients.
  *
  * @throws {@link JSONRPC10ServiceException}
- * <p>Base exception class for all service exceptions from JSONRPC10 service.</p>
  *
+ * Base exception class for all service exceptions from JSONRPC10 service.
  *
  * @public
  */

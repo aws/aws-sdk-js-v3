@@ -228,7 +228,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -268,12 +269,14 @@ export type SignerDataClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of SignerDataClient class. This is resolved and normalized from the {@link SignerDataClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SignerDataClient class. This is resolved and normalized from the
+ *  {@link SignerDataClientConfig | constructor configuration interface}.
  */
 export interface SignerDataClientResolvedConfig extends SignerDataClientResolvedConfigType {}
 
 /**
- * <p>AWS Signer Data Plane service provides APIs for checking revocation status of signed artifacts.</p>
+ * AWS Signer Data Plane service provides APIs for checking revocation status of signed artifacts.
+ *
  * @public
  */
 export class SignerDataClient extends __Client<
@@ -283,7 +286,8 @@ export class SignerDataClient extends __Client<
   SignerDataClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SignerDataClient class. This is resolved and normalized from the {@link SignerDataClientConfig | constructor configuration interface}.
+   * The resolved configuration of SignerDataClient class. This is resolved and normalized from the
+   * {@link SignerDataClientConfig | constructor configuration interface}.
    */
   readonly config: SignerDataClientResolvedConfig;
 

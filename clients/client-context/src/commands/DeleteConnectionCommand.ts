@@ -23,7 +23,12 @@ export interface DeleteConnectionCommandInput extends DeleteConnectionRequest {}
 export interface DeleteConnectionCommandOutput extends DeleteConnectionResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes a connection. While any agent context still uses the connection, the request fails with <code>ConflictException</code>. Remove the connection from each agent context with UpdateAgentContext, and wait until AWS Context has removed the connection's data from the agent context, before you retry. For a <code>DATABRICKS</code> or <code>SNOWFLAKE</code> connection, <code>deletionMode</code> specifies whether AWS Context also deletes the AWS Glue connection. If the connection stays <code>DELETING</code>, call DeleteConnection again to finish the cleanup. Deleting a connection that doesn't exist or is already being deleted succeeds, so you can safely retry.</p>
+ * Deletes a connection. While any agent context still uses the connection, the request fails with `ConflictException`. Remove the
+ * connection from each agent context with UpdateAgentContext, and wait until AWS Context has removed the connection's data from the agent
+ * context, before you retry. For a `DATABRICKS` or `SNOWFLAKE` connection, `deletionMode` specifies whether AWS Context also deletes the
+ * AWS Glue connection. If the connection stays `DELETING`, call DeleteConnection again to finish the cleanup. Deleting a connection that
+ * doesn't exist or is already being deleted succeeds, so you can safely retry.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -49,23 +54,28 @@ export interface DeleteConnectionCommandOutput extends DeleteConnectionResponse,
  * @see {@link ContextClientResolvedConfig | config} for ContextClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.</p>
+ *
+ * You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an internal error. Retry the request.</p>
+ *
+ * The request failed because of an internal error. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because it exceeded a request rate quota. Wait, then retry the request.</p>
+ *
+ * The request was denied because it exceeded a request rate quota. Wait, then retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.</p>
+ *
+ * The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.
  *
  * @throws {@link ContextServiceException}
- * <p>Base exception class for all service exceptions from Context service.</p>
  *
+ * Base exception class for all service exceptions from Context service.
  *
  * @example Delete a connection
  * ```javascript

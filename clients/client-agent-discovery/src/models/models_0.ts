@@ -21,9 +21,10 @@ export interface SearchPublicRecordsRequest {
    * `\{"recordType": \{"$eq": "AGENT"\}\}` or
    * `\{"$or": [\{"recordType": \{"$eq": "MCP"\}\}, \{"domain": \{"$eq": "acme.com"\}\}]\}`.
    *
-   * <p>Limits, the same ones Agent Registry applies: at most 10 conditions, `$in` takes 1-25 values, values
-   * are strings of 1-512 characters, and `\{\}` is invalid. A `document` can't carry `@length`, so the service
-   * enforces these and answers a filter past them with a ValidationException, as Agent Registry does.
+   * Limits, the same ones Agent Registry applies: at most 10 conditions, `$in` takes 1-25 values, values are strings of 1-512 characters,
+   * and `\{\}` is invalid. A `document` can't carry `@length`, so the service enforces these and answers a filter past them with a
+   * ValidationException, as Agent Registry does.
+   *
    * @public
    */
   filters?: __DocumentType | undefined;

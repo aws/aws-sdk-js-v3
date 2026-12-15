@@ -258,7 +258,8 @@ export interface HlsManifest {
   IncludeIframeOnlyStream?: boolean | undefined;
 
   /**
-   * An optional short string appended to the end of the OriginEndpoint URL. If not specified, defaults to the manifestName for the OriginEndpoint.
+   * An optional short string appended to the end of the OriginEndpoint URL. If not specified, defaults to the manifestName for the
+   * OriginEndpoint.
    * @public
    */
   ManifestName?: string | undefined;
@@ -372,7 +373,8 @@ export interface HlsManifestCreateOrUpdateParameters {
   IncludeIframeOnlyStream?: boolean | undefined;
 
   /**
-   * An optional short string appended to the end of the OriginEndpoint URL. If not specified, defaults to the manifestName for the OriginEndpoint.
+   * An optional short string appended to the end of the OriginEndpoint URL. If not specified, defaults to the manifestName for the
+   * OriginEndpoint.
    * @public
    */
   ManifestName?: string | undefined;
@@ -412,7 +414,8 @@ export interface HlsManifestCreateOrUpdateParameters {
  */
 export interface Authorization {
   /**
-   * The Amazon Resource Name (ARN) for the secret in Secrets Manager that your Content Distribution Network (CDN) uses for authorization to access your endpoint.
+   * The Amazon Resource Name (ARN) for the secret in Secrets Manager that your Content Distribution Network (CDN) uses for authorization to
+   * access your endpoint.
    * @public
    */
   CdnIdentifierSecret: string | undefined;
@@ -429,7 +432,8 @@ export interface Authorization {
  * The encryption contract defines which content keys are used to encrypt the audio and video tracks in your stream.
  * To configure the encryption contract, specify which audio and video encryption presets to use.
  * Note the following considerations when using encryptionContractConfiguration:
- * encryptionContractConfiguration can be used for DASH or CMAF endpoints that use SPEKE 2.0. SPEKE 2.0 relies on the CPIX 2.3 specification.
+ * encryptionContractConfiguration can be used for DASH or CMAF endpoints that use SPEKE 2.0. SPEKE 2.0 relies on the CPIX 2.3
+ * specification.
  * You must disable key rotation for this endpoint by setting keyRotationIntervalSeconds to 0.
  * @public
  */
@@ -465,7 +469,8 @@ export interface SpekeKeyProvider {
    * The encryption contract defines which content keys are used to encrypt the audio and video tracks in your stream.
    * To configure the encryption contract, specify which audio and video encryption presets to use.
    * Note the following considerations when using encryptionContractConfiguration:
-   * encryptionContractConfiguration can be used for DASH or CMAF endpoints that use SPEKE 2.0. SPEKE 2.0 relies on the CPIX 2.3 specification.
+   * encryptionContractConfiguration can be used for DASH or CMAF endpoints that use SPEKE 2.0. SPEKE 2.0 relies on the CPIX 2.3
+   * specification.
    * You must disable key rotation for this endpoint by setting keyRotationIntervalSeconds to 0.
    * @public
    */
@@ -503,7 +508,8 @@ export interface SpekeKeyProvider {
  */
 export interface CmafEncryption {
   /**
-   * An optional 128-bit, 16-byte hex value represented by a 32-character string, used in conjunction with the key for encrypting blocks. If you don't specify a value, then MediaPackage creates the constant initialization vector (IV).
+   * An optional 128-bit, 16-byte hex value represented by a 32-character string, used in conjunction with the key for encrypting blocks. If
+   * you don't specify a value, then MediaPackage creates the constant initialization vector (IV).
    * @public
    */
   ConstantInitializationVector?: string | undefined;
@@ -645,7 +651,10 @@ export interface DashPackage {
   IncludeIframeOnlyStream?: boolean | undefined;
 
   /**
-   * Determines the position of some tags in the Media Presentation Description (MPD).  When set to FULL, elements like SegmentTemplate and ContentProtection are included in each Representation.  When set to COMPACT, duplicate elements are combined and presented at the AdaptationSet level. When set to DRM_TOP_LEVEL_COMPACT, content protection elements are placed the MPD level and referenced at the AdaptationSet level.
+   * Determines the position of some tags in the Media Presentation Description (MPD).  When set to FULL, elements like SegmentTemplate and
+   * ContentProtection are included in each Representation.  When set to COMPACT, duplicate elements are combined and presented at the
+   * AdaptationSet level. When set to DRM_TOP_LEVEL_COMPACT, content protection elements are placed the MPD level and referenced at the
+   * AdaptationSet level.
    * @public
    */
   ManifestLayout?: ManifestLayout | undefined;
@@ -663,7 +672,8 @@ export interface DashPackage {
   MinBufferTimeSeconds?: number | undefined;
 
   /**
-   * Minimum duration (in seconds) between potential changes to the Dynamic Adaptive Streaming over HTTP (DASH) Media Presentation Description (MPD).
+   * Minimum duration (in seconds) between potential changes to the Dynamic Adaptive Streaming over HTTP (DASH) Media Presentation
+   * Description (MPD).
    * @public
    */
   MinUpdatePeriodSeconds?: number | undefined;
@@ -678,7 +688,8 @@ export interface DashPackage {
   PeriodTriggers?: __PeriodTriggersElement[] | undefined;
 
   /**
-   * The Dynamic Adaptive Streaming over HTTP (DASH) profile type.  When set to "HBBTV_1_5", HbbTV 1.5 compliant output is enabled. When set to "DVB-DASH_2014", DVB-DASH 2014 compliant output is enabled.
+   * The Dynamic Adaptive Streaming over HTTP (DASH) profile type.  When set to "HBBTV_1_5", HbbTV 1.5 compliant output is enabled. When set
+   * to "DVB-DASH_2014", DVB-DASH 2014 compliant output is enabled.
    * @public
    */
   Profile?: Profile | undefined;
@@ -691,7 +702,10 @@ export interface DashPackage {
   SegmentDurationSeconds?: number | undefined;
 
   /**
-   * Determines the type of SegmentTemplate included in the Media Presentation Description (MPD).  When set to NUMBER_WITH_TIMELINE, a full timeline is presented in each SegmentTemplate, with $Number$ media URLs.  When set to TIME_WITH_TIMELINE, a full timeline is presented in each SegmentTemplate, with $Time$ media URLs. When set to NUMBER_WITH_DURATION, only a duration is included in each SegmentTemplate, with $Number$ media URLs.
+   * Determines the type of SegmentTemplate included in the Media Presentation Description (MPD).  When set to NUMBER_WITH_TIMELINE, a full
+   * timeline is presented in each SegmentTemplate, with $Number$ media URLs.  When set to TIME_WITH_TIMELINE, a full timeline is presented
+   * in each SegmentTemplate, with $Time$ media URLs. When set to NUMBER_WITH_DURATION, only a duration is included in each SegmentTemplate,
+   * with $Number$ media URLs.
    * @public
    */
   SegmentTemplateFormat?: SegmentTemplateFormat | undefined;

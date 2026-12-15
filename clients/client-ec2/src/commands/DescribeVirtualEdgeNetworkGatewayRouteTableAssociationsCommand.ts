@@ -26,7 +26,8 @@ export interface DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandI
 export interface DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput extends DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult, __MetadataBearer {}
 
 /**
- * <p>Describes one or more virtual edge network gateway route table associations.</p>
+ * Describes one or more virtual edge network gateway route table associations.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -91,8 +92,8 @@ export interface DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandO
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To describe specified route table associations
  * ```javascript

@@ -23,8 +23,11 @@ export interface UpdateSseConnectCommandInput extends UpdateSseConnectRequest {}
 export interface UpdateSseConnectCommandOutput extends UpdateSseConnectResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the description or the Regions of an SSE connect. Specify at least one of <code>Description</code> or <code>SseRegions</code>. You can't change the SSE provider. The SSE connect must be in the <code>AVAILABLE</code> state.</p>
- *          <p>You can't remove a Region while a core network is attached to the SSE connect in that Region. Update the core network attachment first.</p>
+ * Updates the description or the Regions of an SSE connect. Specify at least one of `Description` or `SseRegions`. You can't change the
+ * SSE provider. The SSE connect must be in the `AVAILABLE` state.
+ *
+ * You can't remove a Region while a core network is attached to the SSE connect in that Region. Update the core network attachment first.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -82,30 +85,36 @@ export interface UpdateSseConnectCommandOutput extends UpdateSseConnectResponse,
  * @see {@link NetworkManagerClientResolvedConfig | config} for NetworkManagerClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * You do not have sufficient access to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>There was a conflict processing the request. Updating or deleting the resource can
- *             cause an inconsistent state.</p>
+ *
+ * There was a conflict processing the request. Updating or deleting the resource can cause an inconsistent state.
  *
  * @throws {@link DryRunOperation} (client fault)
- *  <p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>
+ *
+ * You have the required permissions. You specified the `DryRun` parameter, so the request didn't run.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request has failed due to an internal error.</p>
+ *
+ * The request has failed due to an internal error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource could not be found.</p>
+ *
+ * The specified resource could not be found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints.</p>
+ *
+ * The input fails to satisfy the constraints.
  *
  * @throws {@link NetworkManagerServiceException}
- * <p>Base exception class for all service exceptions from NetworkManager service.</p>
  *
+ * Base exception class for all service exceptions from NetworkManager service.
  *
  * @example To update the Regions of an SSE connect
  * ```javascript

@@ -393,7 +393,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -433,15 +434,17 @@ export type ChimeSDKIdentityClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of ChimeSDKIdentityClient class. This is resolved and normalized from the {@link ChimeSDKIdentityClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ChimeSDKIdentityClient class. This is resolved and normalized from the
+ *  {@link ChimeSDKIdentityClientConfig | constructor configuration interface}.
  */
 export interface ChimeSDKIdentityClientResolvedConfig extends ChimeSDKIdentityClientResolvedConfigType {}
 
 /**
- * <p>The Amazon Chime SDK Identity APIs in this section allow software developers to create
- *          and manage unique instances of their messaging applications. These APIs provide the
- *          overarching framework for creating and sending messages. For more information about the
- *          identity APIs, refer to <a href="https://docs.aws.amazon.com/chime/latest/APIReference/API_Operations_Amazon_Chime_SDK_Identity.html">Amazon Chime SDK identity</a>.</p>
+ * The Amazon Chime SDK Identity APIs in this section allow software developers to create and manage unique instances of their messaging
+ * applications. These APIs provide the overarching framework for creating and sending messages. For more information about the identity
+ * APIs, refer to [Amazon Chime SDK
+ * identity](https://docs.aws.amazon.com/chime/latest/APIReference/API_Operations_Amazon_Chime_SDK_Identity.html).
+ *
  * @public
  */
 export class ChimeSDKIdentityClient extends __Client<
@@ -451,7 +454,8 @@ export class ChimeSDKIdentityClient extends __Client<
   ChimeSDKIdentityClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ChimeSDKIdentityClient class. This is resolved and normalized from the {@link ChimeSDKIdentityClientConfig | constructor configuration interface}.
+   * The resolved configuration of ChimeSDKIdentityClient class. This is resolved and normalized from the
+   * {@link ChimeSDKIdentityClientConfig | constructor configuration interface}.
    */
   readonly config: ChimeSDKIdentityClientResolvedConfig;
 

@@ -324,7 +324,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -364,12 +365,14 @@ export type SecurityIRClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of SecurityIRClient class. This is resolved and normalized from the {@link SecurityIRClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SecurityIRClient class. This is resolved and normalized from the
+ *  {@link SecurityIRClientConfig | constructor configuration interface}.
  */
 export interface SecurityIRClientResolvedConfig extends SecurityIRClientResolvedConfigType {}
 
 /**
- * <p>This guide documents the action and response elements for use of the service.</p>
+ * This guide documents the action and response elements for use of the service.
+ *
  * @public
  */
 export class SecurityIRClient extends __Client<
@@ -379,7 +382,8 @@ export class SecurityIRClient extends __Client<
   SecurityIRClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SecurityIRClient class. This is resolved and normalized from the {@link SecurityIRClientConfig | constructor configuration interface}.
+   * The resolved configuration of SecurityIRClient class. This is resolved and normalized from the
+   * {@link SecurityIRClientConfig | constructor configuration interface}.
    */
   readonly config: SecurityIRClientResolvedConfig;
 

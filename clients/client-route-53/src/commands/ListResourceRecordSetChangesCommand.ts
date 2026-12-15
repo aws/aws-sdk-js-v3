@@ -23,10 +23,18 @@ export interface ListResourceRecordSetChangesCommandInput extends ListResourceRe
 export interface ListResourceRecordSetChangesCommandOutput extends ListResourceRecordSetChangesResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the individual changes in the change history of a hosted zone. Each entry is one change, with the full resource record set that the change wrote or deleted. To list only the changes to the resource record sets that have a specific name and type, specify <code>RecordName</code> and <code>RecordType</code>. Weighted, latency, and other resource record sets that have the same name and type appear as separate entries, each with its <code>SetIdentifier</code>.</p>
- *          <p>A change can take a few seconds to appear in <code>ListResourceRecordSetChanges</code> after it appears in <code>ListHostedZoneChangeBatches</code>. For a complete, ordered list of changes, use <code>ListHostedZoneChangeBatches</code>.</p>
- *          <p>Results are paginated. To get the next page, use the <code>NextToken</code> value from the response.</p>
- *          <p>If Change History isn't turned on for the hosted zone, Route 53 returns a <code>FeatureNotEnabled</code> error.</p>
+ * Lists the individual changes in the change history of a hosted zone. Each entry is one change, with the full resource record set that
+ * the change wrote or deleted. To list only the changes to the resource record sets that have a specific name and type, specify
+ * `RecordName` and `RecordType`. Weighted, latency, and other resource record sets that have the same name and type appear as separate
+ * entries, each with its `SetIdentifier`.
+ *
+ * A change can take a few seconds to appear in `ListResourceRecordSetChanges` after it appears in `ListHostedZoneChangeBatches`. For a
+ * complete, ordered list of changes, use `ListHostedZoneChangeBatches`.
+ *
+ * Results are paginated. To get the next page, use the `NextToken` value from the response.
+ *
+ * If Change History isn't turned on for the hosted zone, Route 53 returns a `FeatureNotEnabled` error.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -114,21 +122,25 @@ export interface ListResourceRecordSetChangesCommandOutput extends ListResourceR
  * @see {@link Route53ClientResolvedConfig | config} for Route53Client's `config` shape.
  *
  * @throws {@link FeatureNotEnabled} (client fault)
- *  <p>This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.</p>
+ *
+ * This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted
+ * zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The input is not valid.</p>
+ *
+ * The input is not valid.
  *
  * @throws {@link InvalidPaginationToken} (client fault)
- *  <p>The value that you specified to get the second or subsequent page of results is
- * 			invalid.</p>
+ *
+ * The value that you specified to get the second or subsequent page of results is invalid.
  *
  * @throws {@link NoSuchHostedZone} (client fault)
- *  <p>No hosted zone exists with the ID that you specified.</p>
+ *
+ * No hosted zone exists with the ID that you specified.
  *
  * @throws {@link Route53ServiceException}
- * <p>Base exception class for all service exceptions from Route53 service.</p>
  *
+ * Base exception class for all service exceptions from Route53 service.
  *
  * @public
  */

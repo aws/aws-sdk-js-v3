@@ -23,7 +23,8 @@ export interface TransferInputDeviceCommandInput extends TransferInputDeviceRequ
 export interface TransferInputDeviceCommandOutput extends TransferInputDeviceResponse, __MetadataBearer {}
 
 /**
- * Start an input device transfer to another AWS account. After you make the request, the other account must accept or reject the transfer.
+ * Start an input device transfer to another AWS account. After you make the request, the other account must accept or reject the
+ * transfer.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -78,8 +79,8 @@ export interface TransferInputDeviceCommandOutput extends TransferInputDeviceRes
  *  Placeholder documentation for UnprocessableEntityException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

@@ -423,7 +423,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -463,12 +464,14 @@ export type MTurkClientResolvedConfigType = __SmithyResolvedConfiguration<__Http
 /**
  * @public
  *
- *  The resolved configuration interface of MTurkClient class. This is resolved and normalized from the {@link MTurkClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MTurkClient class. This is resolved and normalized from the
+ *  {@link MTurkClientConfig | constructor configuration interface}.
  */
 export interface MTurkClientResolvedConfig extends MTurkClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Mechanical Turk API Reference</fullname>
+ * Amazon Mechanical Turk API Reference
+ *
  * @public
  */
 export class MTurkClient extends __Client<
@@ -478,7 +481,8 @@ export class MTurkClient extends __Client<
   MTurkClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MTurkClient class. This is resolved and normalized from the {@link MTurkClientConfig | constructor configuration interface}.
+   * The resolved configuration of MTurkClient class. This is resolved and normalized from the
+   * {@link MTurkClientConfig | constructor configuration interface}.
    */
   readonly config: MTurkClientResolvedConfig;
 

@@ -234,7 +234,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -274,12 +275,32 @@ export type KeyspacesStreamsClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of KeyspacesStreamsClient class. This is resolved and normalized from the {@link KeyspacesStreamsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of KeyspacesStreamsClient class. This is resolved and normalized from the
+ *  {@link KeyspacesStreamsClientConfig | constructor configuration interface}.
  */
 export interface KeyspacesStreamsClientResolvedConfig extends KeyspacesStreamsClientResolvedConfigType {}
 
 /**
- * <p>Amazon Keyspaces (for Apache Cassandra) change data capture (CDC) records change events for Amazon Keyspaces tables. The change events captured in a stream are time-ordered and de-duplicated write operations. Using stream data you can build event driven applications that incorporate near-real time change events from Amazon Keyspaces tables. </p> <p>Amazon Keyspaces CDC is serverless and scales the infrastructure for change events automatically based on the volume of changes on your table. </p> <p> This API reference describes the Amazon Keyspaces CDC stream API in detail. </p> <p>For more information about Amazon Keyspaces CDC, see <a href="https://docs.aws.amazon.com/keyspaces/latest/devguide/cdc.html">Working with change data capture (CDC) streams in Amazon Keyspaces</a> in the <i>Amazon Keyspaces Developer Guide</i>.</p> <p>To learn how Amazon Keyspaces CDC API actions are recorded with CloudTrail, see <a href="https://docs.aws.amazon.com/keyspaces/latest/devguide/logging-using-cloudtrail.html#service-name-info-in-cloudtrail">Amazon Keyspaces information in CloudTrail</a> in the <i>Amazon Keyspaces Developer Guide</i>.</p> <p>To see the metrics Amazon Keyspaces CDC sends to Amazon CloudWatch, see <a href="https://docs.aws.amazon.com/keyspaces/latest/devguide/metrics-dimensions.html#keyspaces-cdc-metrics">Amazon Keyspaces change data capture (CDC) CloudWatch metrics</a> in the <i>Amazon Keyspaces Developer Guide</i>.</p>
+ * Amazon Keyspaces (for Apache Cassandra) change data capture (CDC) records change events for Amazon Keyspaces tables. The change events
+ * captured in a stream are time-ordered and de-duplicated write operations. Using stream data you can build event driven applications
+ * that incorporate near-real time change events from Amazon Keyspaces tables.
+ *
+ * Amazon Keyspaces CDC is serverless and scales the infrastructure for change events automatically based on the volume of changes on your
+ * table.
+ *
+ * This API reference describes the Amazon Keyspaces CDC stream API in detail.
+ *
+ * For more information about Amazon Keyspaces CDC, see [Working with change data capture (CDC) streams in Amazon
+ * Keyspaces](https://docs.aws.amazon.com/keyspaces/latest/devguide/cdc.html) in the *Amazon Keyspaces Developer Guide*.
+ *
+ * To learn how Amazon Keyspaces CDC API actions are recorded with CloudTrail, see [Amazon Keyspaces information in
+ * CloudTrail](https://docs.aws.amazon.com/keyspaces/latest/devguide/logging-using-cloudtrail.html#service-name-info-in-cloudtrail) in
+ * the *Amazon Keyspaces Developer Guide*.
+ *
+ * To see the metrics Amazon Keyspaces CDC sends to Amazon CloudWatch, see [Amazon Keyspaces change data capture (CDC) CloudWatch
+ * metrics](https://docs.aws.amazon.com/keyspaces/latest/devguide/metrics-dimensions.html#keyspaces-cdc-metrics) in the *Amazon Keyspaces
+ * Developer Guide*.
+ *
  * @public
  */
 export class KeyspacesStreamsClient extends __Client<
@@ -289,7 +310,8 @@ export class KeyspacesStreamsClient extends __Client<
   KeyspacesStreamsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of KeyspacesStreamsClient class. This is resolved and normalized from the {@link KeyspacesStreamsClientConfig | constructor configuration interface}.
+   * The resolved configuration of KeyspacesStreamsClient class. This is resolved and normalized from the
+   * {@link KeyspacesStreamsClientConfig | constructor configuration interface}.
    */
   readonly config: KeyspacesStreamsClientResolvedConfig;
 

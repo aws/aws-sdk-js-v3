@@ -1860,7 +1860,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -1900,16 +1901,18 @@ export type QuickSightClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of QuickSightClient class. This is resolved and normalized from the {@link QuickSightClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of QuickSightClient class. This is resolved and normalized from the
+ *  {@link QuickSightClientConfig | constructor configuration interface}.
  */
 export interface QuickSightClientResolvedConfig extends QuickSightClientResolvedConfigType {}
 
 /**
- * <fullname>Quick API Reference</fullname>
- *          <p>Amazon Quick Sight is a fully managed, serverless business intelligence service for the
- *             Amazon Web Services Cloud that makes it easy to extend data and insights to every user in your
- *             organization. This API reference contains documentation for a programming interface that
- *             you can use to manage Amazon Quick Sight. </p>
+ * Quick API Reference
+ *
+ * Amazon Quick Sight is a fully managed, serverless business intelligence service for the Amazon Web Services Cloud that makes it easy to
+ * extend data and insights to every user in your organization. This API reference contains documentation for a programming interface that
+ * you can use to manage Amazon Quick Sight.
+ *
  * @public
  */
 export class QuickSightClient extends __Client<
@@ -1919,7 +1922,8 @@ export class QuickSightClient extends __Client<
   QuickSightClientResolvedConfig
 > {
   /**
-   * The resolved configuration of QuickSightClient class. This is resolved and normalized from the {@link QuickSightClientConfig | constructor configuration interface}.
+   * The resolved configuration of QuickSightClient class. This is resolved and normalized from the
+   * {@link QuickSightClientConfig | constructor configuration interface}.
    */
   readonly config: QuickSightClientResolvedConfig;
 

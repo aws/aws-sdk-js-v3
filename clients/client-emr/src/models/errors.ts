@@ -4,7 +4,8 @@ import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/
 import { EMRServiceException as __BaseException } from "./EMRServiceException";
 
 /**
- * <p>You do not have sufficient permissions to perform this operation.</p>
+ * You do not have sufficient permissions to perform this operation.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -12,7 +13,8 @@ export class AccessDeniedException extends __BaseException {
   readonly name = "AccessDeniedException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The message associated with the exception.</p>
+   * The message associated with the exception.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -31,8 +33,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>This exception occurs when there is an internal failure in the Amazon EMR
- *          service.</p>
+ * This exception occurs when there is an internal failure in the Amazon EMR service.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -40,7 +42,8 @@ export class InternalServerException extends __BaseException {
   readonly name = "InternalServerException" as const;
   readonly $fault = "server" as const;
   /**
-   * <p>The message associated with the exception.</p>
+   * The message associated with the exception.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -59,7 +62,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>This exception occurs when there is something wrong with user input.</p>
+ * This exception occurs when there is something wrong with user input.
+ *
  * @public
  */
 export class InvalidRequestException extends __BaseException {
@@ -67,13 +71,15 @@ export class InvalidRequestException extends __BaseException {
   readonly name = "InvalidRequestException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The error code associated with the exception.</p>
+   * The error code associated with the exception.
+   *
    * @public
    */
   ErrorCode?: string | undefined;
 
   /**
-   * <p>The message associated with the exception.</p>
+   * The message associated with the exception.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -93,8 +99,8 @@ export class InvalidRequestException extends __BaseException {
 }
 
 /**
- * <p>Indicates that an error occurred while processing the request and that the request was
- *          not completed.</p>
+ * Indicates that an error occurred while processing the request and that the request was not completed.
+ *
  * @public
  */
 export class InternalServerError extends __BaseException {
@@ -115,7 +121,8 @@ export class InternalServerError extends __BaseException {
 }
 
 /**
- * <p>The request conflicts with the current state of the resource.</p>
+ * The request conflicts with the current state of the resource.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -123,7 +130,8 @@ export class ConflictException extends __BaseException {
   readonly name = "ConflictException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The message associated with the exception.</p>
+   * The message associated with the exception.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -142,7 +150,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>The request was denied because of request throttling. Retry the request after a delay.</p>
+ * The request was denied because of request throttling. Retry the request after a delay.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -150,7 +159,8 @@ export class ThrottlingException extends __BaseException {
   readonly name = "ThrottlingException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The message associated with the exception.</p>
+   * The message associated with the exception.
+   *
    * @public
    */
   Message?: string | undefined;
@@ -169,7 +179,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request failed because an input parameter is not valid.</p>
+ * The request failed because an input parameter is not valid.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -177,7 +188,8 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The message associated with the exception.</p>
+   * The message associated with the exception.
+   *
    * @public
    */
   Message?: string | undefined;

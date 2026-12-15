@@ -23,8 +23,14 @@ export interface GetHostedZoneChangeBatchCommandInput extends GetHostedZoneChang
 export interface GetHostedZoneChangeBatchCommandOutput extends GetHostedZoneChangeBatchResponse, __MetadataBearer {}
 
 /**
- * <p>Returns one change batch from the change history of a hosted zone, including every change in the batch. Each resource record set is in the same form that <code>ListResourceRecordSets</code> returns. For example, the name is in lowercase and ends with a dot. For an <code>UPSERT</code> or a <code>DELETE</code>, the response doesn't contain the values that the resource record set had before the change.</p>
- *          <p>If the change batch isn't in the hosted zone's retained change history, for example because it's in another hosted zone, it expired, or it's from before <code>RetentionStartsAt</code>, Route 53 returns a <code>NoSuchChange</code> error. If Change History isn't turned on for the hosted zone, Route 53 returns a <code>FeatureNotEnabled</code> error.</p>
+ * Returns one change batch from the change history of a hosted zone, including every change in the batch. Each resource record set is in
+ * the same form that `ListResourceRecordSets` returns. For example, the name is in lowercase and ends with a dot. For an `UPSERT` or a
+ * `DELETE`, the response doesn't contain the values that the resource record set had before the change.
+ *
+ * If the change batch isn't in the hosted zone's retained change history, for example because it's in another hosted zone, it expired, or
+ * it's from before `RetentionStartsAt`, Route 53 returns a `NoSuchChange` error. If Change History isn't turned on for the hosted zone,
+ * Route 53 returns a `FeatureNotEnabled` error.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -112,20 +118,25 @@ export interface GetHostedZoneChangeBatchCommandOutput extends GetHostedZoneChan
  * @see {@link Route53ClientResolvedConfig | config} for Route53Client's `config` shape.
  *
  * @throws {@link FeatureNotEnabled} (client fault)
- *  <p>This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.</p>
+ *
+ * This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted
+ * zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The input is not valid.</p>
+ *
+ * The input is not valid.
  *
  * @throws {@link NoSuchChange} (client fault)
- *  <p>A change with the specified change ID does not exist.</p>
+ *
+ * A change with the specified change ID does not exist.
  *
  * @throws {@link NoSuchHostedZone} (client fault)
- *  <p>No hosted zone exists with the ID that you specified.</p>
+ *
+ * No hosted zone exists with the ID that you specified.
  *
  * @throws {@link Route53ServiceException}
- * <p>Base exception class for all service exceptions from Route53 service.</p>
  *
+ * Base exception class for all service exceptions from Route53 service.
  *
  * @public
  */

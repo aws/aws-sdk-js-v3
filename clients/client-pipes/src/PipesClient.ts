@@ -255,7 +255,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -295,17 +296,17 @@ export type PipesClientResolvedConfigType = __SmithyResolvedConfiguration<__Http
 /**
  * @public
  *
- *  The resolved configuration interface of PipesClient class. This is resolved and normalized from the {@link PipesClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PipesClient class. This is resolved and normalized from the
+ *  {@link PipesClientConfig | constructor configuration interface}.
  */
 export interface PipesClientResolvedConfig extends PipesClientResolvedConfigType {}
 
 /**
- * <p>Amazon EventBridge Pipes connects event sources to targets. Pipes reduces the need
- *          for specialized knowledge and integration code when developing event driven architectures.
- *          This helps ensures consistency across your company’s applications. With Pipes, the target
- *          can be any available EventBridge target. To set up a pipe, you select the event
- *          source, add optional event filtering, define optional enrichment, and select the target for
- *          the event data. </p>
+ * Amazon EventBridge Pipes connects event sources to targets. Pipes reduces the need for specialized knowledge and integration code when
+ * developing event driven architectures. This helps ensures consistency across your company’s applications. With Pipes, the target can be
+ * any available EventBridge target. To set up a pipe, you select the event source, add optional event filtering, define optional
+ * enrichment, and select the target for the event data.
+ *
  * @public
  */
 export class PipesClient extends __Client<
@@ -315,7 +316,8 @@ export class PipesClient extends __Client<
   PipesClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PipesClient class. This is resolved and normalized from the {@link PipesClientConfig | constructor configuration interface}.
+   * The resolved configuration of PipesClient class. This is resolved and normalized from the
+   * {@link PipesClientConfig | constructor configuration interface}.
    */
   readonly config: PipesClientResolvedConfig;
 

@@ -23,7 +23,10 @@ export interface GetAgreementRequestApprovalPlansCommandInput extends GetAgreeme
 export interface GetAgreementRequestApprovalPlansCommandOutput extends GetAgreementRequestApprovalPlansOutput, __MetadataBearer {}
 
 /**
- * <p>Retrieves the approval plans that apply to an agreement request. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>
+ * Retrieves the approval plans that apply to an agreement request. The acceptor, or the management account or a delegated administrator
+ * of the acceptor's AWS organization, can call this operation. Each approval plan lists its approval levels and the approvers at each
+ * level. Pass the `planReference` of an approval plan to `StartAgreementApprovals` to start an agreement approval for it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -95,23 +98,28 @@ export interface GetAgreementRequestApprovalPlansCommandOutput extends GetAgreem
  * @see {@link MarketplaceAgreementClientResolvedConfig | config} for MarketplaceAgreementClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>User does not have sufficient access to perform this action.</p>
+ *
+ * User does not have sufficient access to perform this action.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>Unexpected error during processing of request.</p>
+ *
+ * Unexpected error during processing of request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>Request references a resource which does not exist.</p>
+ *
+ * Request references a resource which does not exist.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>Request was denied due to request throttling.</p>
+ *
+ * Request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link MarketplaceAgreementServiceException}
- * <p>Base exception class for all service exceptions from MarketplaceAgreement service.</p>
  *
+ * Base exception class for all service exceptions from MarketplaceAgreement service.
  *
  * @example Get the approval plans of an agreement request
  * ```javascript

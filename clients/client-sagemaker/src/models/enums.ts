@@ -348,11 +348,11 @@ export type AssociationEdgeType = (typeof AssociationEdgeType)[keyof typeof Asso
  */
 export const LeaderboardCandidateProducer = {
   /**
-   * <p>The result was produced by a source other than MLflow.</p>
+   * The result was produced by a source other than MLflow.
    */
   EXTERNAL: "EXTERNAL",
   /**
-   * <p>The result was produced by MLflow.</p>
+   * The result was produced by MLflow.
    */
   MLFLOW: "MLFLOW",
 } as const;
@@ -368,19 +368,20 @@ export type LeaderboardCandidateProducer =
  */
 export const GlobalInferenceGatewayMemberStatus = {
   /**
-   * <p>The in-cluster inference gateway is added and receives requests.</p>
+   * The in-cluster inference gateway is added and receives requests.
    */
   ACTIVE: "ACTIVE",
   /**
-   * <p>The in-cluster inference gateway is being added and doesn't receive requests yet.</p>
+   * The in-cluster inference gateway is being added and doesn't receive requests yet.
    */
   ADDING: "ADDING",
   /**
-   * <p>Adding or removing the in-cluster inference gateway failed. For details, see <code>FailureReason</code>. After you fix the cause, remove the in-cluster inference gateway and add it again.</p>
+   * Adding or removing the in-cluster inference gateway failed. For details, see `FailureReason`. After you fix the cause, remove the
+   * in-cluster inference gateway and add it again.
    */
   FAILED: "FAILED",
   /**
-   * <p>The in-cluster inference gateway is being removed.</p>
+   * The in-cluster inference gateway is being removed.
    */
   REMOVING: "REMOVING",
 } as const;
@@ -4105,23 +4106,23 @@ export type ThroughputMode = (typeof ThroughputMode)[keyof typeof ThroughputMode
  */
 export const GlobalInferenceGatewayStatus = {
   /**
-   * <p>The global inference gateway is serving requests, and no operation is in progress.</p>
+   * The global inference gateway is serving requests, and no operation is in progress.
    */
   ACTIVE: "ACTIVE",
   /**
-   * <p>The global inference gateway is being created. Don't send inference requests to it yet.</p>
+   * The global inference gateway is being created. Don't send inference requests to it yet.
    */
   CREATING: "CREATING",
   /**
-   * <p>The global inference gateway is being deleted.</p>
+   * The global inference gateway is being deleted.
    */
   DELETING: "DELETING",
   /**
-   * <p>The global inference gateway failed. For details, see <code>FailureReason</code>.</p>
+   * The global inference gateway failed. For details, see `FailureReason`.
    */
   FAILED: "FAILED",
   /**
-   * <p>An update, add, or remove operation is in progress. The global inference gateway continues to serve requests.</p>
+   * An update, add, or remove operation is in progress. The global inference gateway continues to serve requests.
    */
   UPDATING: "UPDATING",
 } as const;
@@ -4343,15 +4344,15 @@ export type FlatInvocations = (typeof FlatInvocations)[keyof typeof FlatInvocati
  */
 export const RoutingStatus = {
   /**
-   * <p>The destination is serving, and the inference router can send it requests.</p>
+   * The destination is serving, and the inference router can send it requests.
    */
   ROUTABLE: "Routable",
   /**
-   * <p>SageMaker AI couldn't check the destination. The destination might be serving.</p>
+   * SageMaker AI couldn't check the destination. The destination might be serving.
    */
   UNKNOWN: "Unknown",
   /**
-   * <p>The destination can't serve requests now, or it doesn't exist in your account.</p>
+   * The destination can't serve requests now, or it doesn't exist in your account.
    */
   UNROUTABLE: "Unroutable",
 } as const;
@@ -4366,11 +4367,12 @@ export type RoutingStatus = (typeof RoutingStatus)[keyof typeof RoutingStatus];
  */
 export const InferenceRouterRoutingPreference = {
   /**
-   * <p>Prefer destinations by instance type first and by Region second. Supported only for asynchronous routing targets.</p>
+   * Prefer destinations by instance type first and by Region second. Supported only for asynchronous routing targets.
    */
   INSTANCE_POOL_ORDER: "InstancePoolOrder",
   /**
-   * <p>Use destinations in the inference router's own Region first. When the request leaves the Region, the router spreads it across healthy destinations in other Regions.</p>
+   * Use destinations in the inference router's own Region first. When the request leaves the Region, the router spreads it across healthy
+   * destinations in other Regions.
    */
   LOCAL_REGION_FIRST: "LocalRegionFirst",
 } as const;
@@ -4404,7 +4406,7 @@ export type JobCategory = (typeof JobCategory)[keyof typeof JobCategory];
  */
 export const LeaderboardType = {
   /**
-   * <p>A leaderboard that ranks your own models. Each candidate has a <code>CustomerModelConfig</code>.</p>
+   * A leaderboard that ranks your own models. Each candidate has a `CustomerModelConfig`.
    */
   CUSTOMER_MODEL: "CUSTOMER_MODEL",
 } as const;
@@ -5675,23 +5677,23 @@ export type RecommendationJobStatus = (typeof RecommendationJobStatus)[keyof typ
  */
 export const InferenceRouterStatus = {
   /**
-   * <p>The inference router is being created.</p>
+   * The inference router is being created.
    */
   CREATING: "Creating",
   /**
-   * <p>The inference router is being deleted.</p>
+   * The inference router is being deleted.
    */
   DELETING: "Deleting",
   /**
-   * <p>The inference router's latest change couldn't be applied. For the reason, see <code>StatusReason</code>.</p>
+   * The inference router's latest change couldn't be applied. For the reason, see `StatusReason`.
    */
   FAILED: "Failed",
   /**
-   * <p>The inference router's latest change has been applied, and the router is ready.</p>
+   * The inference router's latest change has been applied, and the router is ready.
    */
   IN_SERVICE: "InService",
   /**
-   * <p>An update to the inference router is being applied.</p>
+   * An update to the inference router is being applied.
    */
   UPDATING: "Updating",
 } as const;
@@ -6042,7 +6044,8 @@ export type PipelineStatus = (typeof PipelineStatus)[keyof typeof PipelineStatus
  */
 export const PipelineExecutionStatus = {
   /**
-   * <p>The pipeline completed all reachable work after one or more steps failed. Every failed step was handled by a scheduled downstream step whose trigger is <code>Failed</code> or <code>Any</code>.</p>
+   * The pipeline completed all reachable work after one or more steps failed. Every failed step was handled by a scheduled downstream step
+   * whose trigger is `Failed` or `Any`.
    */
   COMPLETED_WITH_FAILURES: "CompletedWithFailures",
   EXECUTING: "Executing",
@@ -6099,11 +6102,11 @@ export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus];
  */
 export const ProjectType = {
   /**
-   * <p>A project that provisions resources from an Amazon Web Services Service Catalog product or from template providers.</p>
+   * A project that provisions resources from an Amazon Web Services Service Catalog product or from template providers.
    */
   CLASSIC: "CLASSIC",
   /**
-   * <p>A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard.</p>
+   * A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard.
    */
   STANDARD: "STANDARD",
 } as const;
@@ -6494,31 +6497,31 @@ export type ForEachStatus = (typeof ForEachStatus)[keyof typeof ForEachStatus];
  */
 export const ModelMonitorConfigStatus = {
   /**
-   * <p>The configuration is enabled and runs on its schedule.</p>
+   * The configuration is enabled and runs on its schedule.
    */
   ACTIVE: "Active",
   /**
-   * <p>The configuration is being created.</p>
+   * The configuration is being created.
    */
   CREATING: "Creating",
   /**
-   * <p>The configuration couldn't be deleted. For details, see <code>StatusReason</code>.</p>
+   * The configuration couldn't be deleted. For details, see `StatusReason`.
    */
   DELETE_FAILED: "DeleteFailed",
   /**
-   * <p>The configuration is being deleted.</p>
+   * The configuration is being deleted.
    */
   DELETING: "Deleting",
   /**
-   * <p>The configuration failed. For details, see <code>StatusReason</code>.</p>
+   * The configuration failed. For details, see `StatusReason`.
    */
   FAILED: "Failed",
   /**
-   * <p>The configuration is paused. Its schedule is kept, but the configuration doesn't run.</p>
+   * The configuration is paused. Its schedule is kept, but the configuration doesn't run.
    */
   INACTIVE: "Inactive",
   /**
-   * <p>The configuration is being updated.</p>
+   * The configuration is being updated.
    */
   UPDATING: "Updating",
 } as const;
@@ -6533,35 +6536,35 @@ export type ModelMonitorConfigStatus = (typeof ModelMonitorConfigStatus)[keyof t
  */
 export const ModelMonitorExecutionReasonCode = {
   /**
-   * <p>Every sampled trace reached a scorer, but every scorer abstained, so there's no gradeable score.</p>
+   * Every sampled trace reached a scorer, but every scorer abstained, so there's no gradeable score.
    */
   ALL_UNEVALUABLE: "AllUnevaluable",
   /**
-   * <p>Most of the records in the window couldn't be parsed, so too few usable spans remained to score.</p>
+   * Most of the records in the window couldn't be parsed, so too few usable spans remained to score.
    */
   MOSTLY_UNPARSABLE: "MostlyUnparsable",
   /**
-   * <p>No traces were found in the window.</p>
+   * No traces were found in the window.
    */
   NO_TRAFFIC: "NoTraffic",
   /**
-   * <p>The records were parsed, but they produced no usable span content for the window.</p>
+   * The records were parsed, but they produced no usable span content for the window.
    */
   NO_USABLE_SPANS: "NoUsableSpans",
   /**
-   * <p>Complete traces were available, but sampling excluded all of them for the window.</p>
+   * Complete traces were available, but sampling excluded all of them for the window.
    */
   SAMPLING_EXCLUDED_ALL: "SamplingExcludedAll",
   /**
-   * <p>Spans were received, but none had a trace ID, so none could be grouped into a trace.</p>
+   * Spans were received, but none had a trace ID, so none could be grouped into a trace.
    */
   SPANS_MISSING_TRACE_ID: "SpansMissingTraceId",
   /**
-   * <p>Traces were assembled, but none had a captured response, so none could be sampled.</p>
+   * Traces were assembled, but none had a captured response, so none could be sampled.
    */
   TRACES_INCOMPLETE: "TracesIncomplete",
   /**
-   * <p>None of the records in the window could be parsed in the configured trace format.</p>
+   * None of the records in the window could be parsed in the configured trace format.
    */
   TRACE_FORMAT_NOT_SUPPORTED: "TraceFormatNotSupported",
 } as const;
@@ -6577,27 +6580,27 @@ export type ModelMonitorExecutionReasonCode =
  */
 export const ModelMonitorExecutionStatus = {
   /**
-   * <p>The execution completed.</p>
+   * The execution completed.
    */
   COMPLETED: "Completed",
   /**
-   * <p>The execution failed.</p>
+   * The execution failed.
    */
   FAILED: "Failed",
   /**
-   * <p>The execution is in progress.</p>
+   * The execution is in progress.
    */
   IN_PROGRESS: "InProgress",
   /**
-   * <p>The execution is pending.</p>
+   * The execution is pending.
    */
   PENDING: "Pending",
   /**
-   * <p>The execution stopped.</p>
+   * The execution stopped.
    */
   STOPPED: "Stopped",
   /**
-   * <p>The execution is stopping.</p>
+   * The execution is stopping.
    */
   STOPPING: "Stopping",
 } as const;
@@ -6658,7 +6661,7 @@ export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType];
  */
 export const GlobalInferenceGatewayFilterName = {
   /**
-   * <p>Filter by the status of the global inference gateway.</p>
+   * Filter by the status of the global inference gateway.
    */
   STATUS: "Status",
 } as const;
@@ -6674,11 +6677,11 @@ export type GlobalInferenceGatewayFilterName =
  */
 export const GlobalInferenceGatewayMemberFilterName = {
   /**
-   * <p>Filter by the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster.</p>
+   * Filter by the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster.
    */
   CLUSTER_ARN: "ClusterArn",
   /**
-   * <p>Filter by the status of the in-cluster inference gateway.</p>
+   * Filter by the status of the in-cluster inference gateway.
    */
   STATUS: "Status",
 } as const;
@@ -6832,11 +6835,11 @@ export type RecommendationStepType = (typeof RecommendationStepType)[keyof typeo
  */
 export const LeaderboardSortBy = {
   /**
-   * <p>Sort by when the candidate was added to the leaderboard.</p>
+   * Sort by when the candidate was added to the leaderboard.
    */
   CREATION_TIME: "CREATION_TIME",
   /**
-   * <p>Sort by the value of the metric in <code>SortMetric</code> from each candidate's most recent evaluation run.</p>
+   * Sort by the value of the metric in `SortMetric` from each candidate's most recent evaluation run.
    */
   METRIC: "METRIC",
 } as const;
@@ -6851,11 +6854,11 @@ export type LeaderboardSortBy = (typeof LeaderboardSortBy)[keyof typeof Leaderbo
  */
 export const LeaderboardSortOrder = {
   /**
-   * <p>Ascending order.</p>
+   * Ascending order.
    */
   ASCENDING: "ASCENDING",
   /**
-   * <p>Descending order.</p>
+   * Descending order.
    */
   DESCENDING: "DESCENDING",
 } as const;
@@ -7304,11 +7307,11 @@ export type ModelMetadataFilterType = (typeof ModelMetadataFilterType)[keyof typ
  */
 export const ModelMonitorTargetType = {
   /**
-   * <p>An Amazon Bedrock model.</p>
+   * An Amazon Bedrock model.
    */
   BEDROCK_MODEL: "BedrockModel",
   /**
-   * <p>A SageMaker AI endpoint.</p>
+   * A SageMaker AI endpoint.
    */
   SAGEMAKER_ENDPOINT: "SageMakerEndpoint",
 } as const;

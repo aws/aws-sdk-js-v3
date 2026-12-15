@@ -4,12 +4,18 @@ import type { DocumentType as __DocumentType } from "@smithy/types";
 import type { CheckEffect, CheckType, EvaluatedEffect, PolicyType, StatementEffect } from "./enums";
 
 /**
- * <p>An entity that a policy is attached to, identified by its ARN.</p>
+ * An entity that a policy is attached to, identified by its ARN.
+ *
  * @public
  */
 export interface AttachedTo {
   /**
-   * <p>The ARN of the entity that the policy is attached to. The ARN format depends on the policy type:</p> <ul> <li> <p>For identity, session, and permissions boundary policies, this is the principal ARN (for example, an IAM role or user ARN).</p> </li> <li> <p>For resource-based policies, this is the resource ARN.</p> </li> <li> <p>For organization control policies (SCPs and RCPs), this is the AWS Organizations ARN of the account, organizational unit, or root.</p> </li> </ul>
+   * The ARN of the entity that the policy is attached to. The ARN format depends on the policy type:
+   *
+   * - For identity, session, and permissions boundary policies, this is the principal ARN (for example, an IAM role or user ARN).
+   * - For resource-based policies, this is the resource ARN.
+   * - For organization control policies (SCPs and RCPs), this is the AWS Organizations ARN of the account, organizational unit, or root.
+   *
    * @public
    */
   arn?: string | undefined;
@@ -20,121 +26,173 @@ export interface AttachedTo {
  */
 export interface GetRequestAuthorizationDetailsInput {
   /**
-   * <p>The authorization ID received in the access denied error message. This ID identifies the specific request to retrieve details for.</p>
+   * The authorization ID received in the access denied error message. This ID identifies the specific request to retrieve details for.
+   *
    * @public
    */
   authorizationId: string | undefined;
 
   /**
-   * <p>The pagination token from a previous call, used to retrieve the next page of evaluations. Omit this value on the first call.</p>
+   * The pagination token from a previous call, used to retrieve the next page of evaluations. Omit this value on the first call.
+   *
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * <p>A statement that matched during evaluation.</p>
+ * A statement that matched during evaluation.
+ *
  * @public
  */
 export interface MatchedStatement {
   /**
-   * <p>The statement ID (Sid). If the statement has no Sid, one is generated for reference.</p>
+   * The statement ID (Sid). If the statement has no Sid, one is generated for reference.
+   *
    * @public
    */
   sid?: string | undefined;
 
   /**
-   * <p>The evaluated effect of this statement. Valid values:</p> <ul> <li> <p> <code>ALLOW</code> - The statement allows the action.</p> </li> <li> <p> <code>DENY</code> - The statement denies the action.</p> </li> </ul>
+   * The evaluated effect of this statement. Valid values:
+   *
+   * - `ALLOW` - The statement allows the action.
+   * - `DENY` - The statement denies the action.
+   *
    * @public
    */
   evaluatedEffect?: StatementEffect | undefined;
 }
 
 /**
- * <p>A policy that matched during evaluation, referenced by URI. The URI corresponds to a policy in the top-level policies list.</p>
+ * A policy that matched during evaluation, referenced by URI. The URI corresponds to a policy in the top-level policies list.
+ *
  * @public
  */
 export interface MatchedPolicy {
   /**
-   * <p>The URI of the policy. This cross-references an entry in the top-level policies list. The value depends on the policy type:</p> <ul> <li> <p>For managed policies, this is the policy ARN.</p> </li> <li> <p>For inline policies, this is an opaque identifier.</p> </li> </ul>
+   * The URI of the policy. This cross-references an entry in the top-level policies list. The value depends on the policy type:
+   *
+   * - For managed policies, this is the policy ARN.
+   * - For inline policies, this is an opaque identifier.
+   *
    * @public
    */
   uri: string | undefined;
 
   /**
-   * <p>The statements within the policy that matched during the evaluation.</p>
+   * The statements within the policy that matched during the evaluation.
+   *
    * @public
    */
   matchedStatements?: MatchedStatement[] | undefined;
 }
 
 /**
- * <p>Represents one authorization requirement considered during an evaluation and its result.</p>
+ * Represents one authorization requirement considered during an evaluation and its result.
+ *
  * @public
  */
 export interface Check {
   /**
-   * <p>The type of requirement that the check evaluates. Valid values:</p> <ul> <li> <p> <code>SERVICE_CONTROL_POLICY</code> - The service control policies (SCPs) attached to one organization target, such as a root, organizational unit, or account, that apply to the principal.</p> </li> <li> <p> <code>RESOURCE_CONTROL_POLICY</code> - The resource control policies (RCPs) attached to one organization target that apply to the resource.</p> </li> <li> <p> <code>VPC_ENDPOINT</code> - The VPC endpoint policy for the endpoint through which the request passes.</p> </li> <li> <p> <code>RESOURCE</code> - The resource owner's resource-based policies, when the owner must allow the request separately, such as a cross-account request or a request to an AWS KMS key.</p> </li> <li> <p> <code>PRINCIPAL</code> - The principal's identity-based policies attached to the IAM user or role.</p> </li> <li> <p> <code>PERMISSIONS_BOUNDARY</code> - The permissions boundary on the IAM user or role.</p> </li> <li> <p> <code>SESSION</code> - The role session that made the request, decided by its session policies.</p> </li> </ul>
+   * The type of requirement that the check evaluates. Valid values:
+   *
+   * - `SERVICE_CONTROL_POLICY` - The service control policies (SCPs) attached to one organization target, such as a root, organizational
+   *   unit, or account, that apply to the principal.
+   * - `RESOURCE_CONTROL_POLICY` - The resource control policies (RCPs) attached to one organization target that apply to the resource.
+   * - `VPC_ENDPOINT` - The VPC endpoint policy for the endpoint through which the request passes.
+   * - `RESOURCE` - The resource owner's resource-based policies, when the owner must allow the request separately, such as a cross-account
+   *   request or a request to an AWS KMS key.
+   * - `PRINCIPAL` - The principal's identity-based policies attached to the IAM user or role.
+   * - `PERMISSIONS_BOUNDARY` - The permissions boundary on the IAM user or role.
+   * - `SESSION` - The role session that made the request, decided by its session policies.
+   *
    * @public
    */
   checkType: CheckType | undefined;
 
   /**
-   * <p>The result of evaluating this requirement. Valid values:</p> <ul> <li> <p> <code>ALLOW</code> - A statement that applies to this check allows the request.</p> </li> <li> <p> <code>EXPLICIT_DENY</code> - A deny statement that applies to this check matches.</p> </li> <li> <p> <code>IMPLICIT_DENY</code> - The check required an allow and nothing that applies to it allows the request.</p> </li> <li> <p> <code>NO_IMPACT</code> - No statement in this check matched, and no allow was needed because another path allowed the request.</p> </li> </ul>
+   * The result of evaluating this requirement. Valid values:
+   *
+   * - `ALLOW` - A statement that applies to this check allows the request.
+   * - `EXPLICIT_DENY` - A deny statement that applies to this check matches.
+   * - `IMPLICIT_DENY` - The check required an allow and nothing that applies to it allows the request.
+   * - `NO_IMPACT` - No statement in this check matched, and no allow was needed because another path allowed the request.
+   *
    * @public
    */
   evaluatedEffect: CheckEffect | undefined;
 
   /**
-   * <p>The ARN that distinguishes this check from other checks of the same type. This value is absent when the check type alone identifies the check. For SCP and RCP checks, this is the AWS Organizations ARN of the root, organizational unit, or account that the evaluated policies are attached to.</p>
+   * The ARN that distinguishes this check from other checks of the same type. This value is absent when the check type alone identifies the
+   * check. For SCP and RCP checks, this is the AWS Organizations ARN of the root, organizational unit, or account that the evaluated
+   * policies are attached to.
+   *
    * @public
    */
   targetArn?: string | undefined;
 
   /**
-   * <p>The policy types used to satisfy this check, plus the type of every policy with a statement that matched in it. <code>matchedPolicies</code> lists matching policies in the top-level <code>policies</code> list.</p>
+   * The policy types used to satisfy this check, plus the type of every policy with a statement that matched in it. `matchedPolicies` lists
+   * matching policies in the top-level `policies` list.
+   *
    * @public
    */
   relevantPolicyTypes?: PolicyType[] | undefined;
 
   /**
-   * <p>Policies in this list have statements that matched for this check. Each URI corresponds to an entry in the top-level <code>policies</code> list. Only policies in the top-level list are included. The check effect can reflect a matched policy omitted from this list, so this list can be empty even when the effect is <code>ALLOW</code>.</p>
+   * Policies in this list have statements that matched for this check. Each URI corresponds to an entry in the top-level `policies` list.
+   * Only policies in the top-level list are included. The check effect can reflect a matched policy omitted from this list, so this list
+   * can be empty even when the effect is `ALLOW`.
+   *
    * @public
    */
   matchedPolicies?: MatchedPolicy[] | undefined;
 }
 
 /**
- * <p>Represents an individual evaluation for a single action and resource pair. This includes the context, the resulting effect, and any policies that matched.</p>
+ * Represents an individual evaluation for a single action and resource pair. This includes the context, the resulting effect, and any
+ * policies that matched.
+ *
  * @public
  */
 export interface Evaluation {
   /**
-   * <p>The action evaluated for this request (for example, <code>iam:PassRole</code>).</p>
+   * The action evaluated for this request (for example, `iam:PassRole`).
+   *
    * @public
    */
   action: string | undefined;
 
   /**
-   * <p>The resource that the action targeted. This is typically a resource ARN, but can be a wildcard ARN that matches multiple resources, or empty for actions that are not resource-specific.</p>
+   * The resource that the action targeted. This is typically a resource ARN, but can be a wildcard ARN that matches multiple resources, or
+   * empty for actions that are not resource-specific.
+   *
    * @public
    */
   resource: string | undefined;
 
   /**
-   * <p>The context keys and values specific to this evaluation. These are applied on top of the request context.</p>
+   * The context keys and values specific to this evaluation. These are applied on top of the request context.
+   *
    * @public
    */
   context?: Record<string, __DocumentType> | undefined;
 
   /**
-   * <p>The result of the evaluation. Valid values:</p> <ul> <li> <p> <code>ALLOW</code> - The action was allowed.</p> </li> <li> <p> <code>EXPLICIT_DENY</code> - The action was explicitly denied by a policy.</p> </li> <li> <p> <code>IMPLICIT_DENY</code> - The action was denied because at least one required authorization check had no matching allow statement.</p> </li> </ul>
+   * The result of the evaluation. Valid values:
+   *
+   * - `ALLOW` - The action was allowed.
+   * - `EXPLICIT_DENY` - The action was explicitly denied by a policy.
+   * - `IMPLICIT_DENY` - The action was denied because at least one required authorization check had no matching allow statement.
+   *
    * @public
    */
   evaluatedEffect?: EvaluatedEffect | undefined;
 
   /**
-   * <p> <code>matchedPolicies</code> is deprecated. Use <code>checks</code> instead. This value contains the policies that matched during evaluation of this action and resource.</p>
+   * `matchedPolicies` is deprecated. Use `checks` instead. This value contains the policies that matched during evaluation of this action
+   * and resource.
    *
    * @deprecated (since 2026-11-13) Use checks, which group matched policies by the requirement they apply to.
    * @public
@@ -142,43 +200,87 @@ export interface Evaluation {
   matchedPolicies?: MatchedPolicy[] | undefined;
 
   /**
-   * <p> <code>checks</code> contains the authorization checks that explain an evaluation result. Each check is one authorization requirement and reports its result and policies from the top-level <code>policies</code> list with matching statements. The output lists RCP checks from the organization root to the account, then SCP checks from the organization root to the account. It then lists VPC endpoint, resource, principal, permissions boundary, and session checks. When <code>checks</code> is present, an <code>EXPLICIT_DENY</code> evaluation includes an <code>EXPLICIT_DENY</code> check. When <code>checks</code> is present for an <code>IMPLICIT_DENY</code> evaluation, it includes an <code>IMPLICIT_DENY</code> check and no <code>EXPLICIT_DENY</code> check. For more information about how IAM evaluates policies, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html">Policy evaluation logic</a>.</p> <p> <code>PRINCIPAL</code>, <code>PERMISSIONS_BOUNDARY</code>, and <code>SESSION</code> checks appear when they apply to the principal that made the request, even if none of their policies matched. A missing allow produces <code>IMPLICIT_DENY</code>, or <code>NO_IMPACT</code> when another path already allowed the request.</p> <p>Returned when the caller is in the request principal's account or organization. The absence of <code>checks</code> does not mean no authorization checks applied.</p>
+   * `checks` contains the authorization checks that explain an evaluation result. Each check is one authorization requirement and reports
+   * its result and policies from the top-level `policies` list with matching statements. The output lists RCP checks from the organization
+   * root to the account, then SCP checks from the organization root to the account. It then lists VPC endpoint, resource, principal,
+   * permissions boundary, and session checks. When `checks` is present, an `EXPLICIT_DENY` evaluation includes an `EXPLICIT_DENY` check.
+   * When `checks` is present for an `IMPLICIT_DENY` evaluation, it includes an `IMPLICIT_DENY` check and no `EXPLICIT_DENY` check. For more
+   * information about how IAM evaluates policies, see [Policy evaluation
+   * logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html).
+   *
+   * `PRINCIPAL`, `PERMISSIONS_BOUNDARY`, and `SESSION` checks appear when they apply to the principal that made the request, even if none
+   * of their policies matched. A missing allow produces `IMPLICIT_DENY`, or `NO_IMPACT` when another path already allowed the request.
+   *
+   * Returned when the caller is in the request principal's account or organization. The absence of `checks` does not mean no authorization
+   * checks applied.
+   *
    * @public
    */
   checks?: Check[] | undefined;
 }
 
 /**
- * <p>Contains details about a policy evaluated during authorization. Details include the policy type, whether it is inline or managed, a URI that identifies it, the entities it is attached to, and its source, if present.</p>
+ * Contains details about a policy evaluated during authorization. Details include the policy type, whether it is inline or managed, a URI
+ * that identifies it, the entities it is attached to, and its source, if present.
+ *
  * @public
  */
 export interface PolicyInfo {
   /**
-   * <p>The type of policy. Valid values:</p> <ul> <li> <p> <code>IDENTITY_BASED_POLICY</code> - An identity-based policy attached to an IAM user, group, or role.</p> </li> <li> <p> <code>PERMISSIONS_BOUNDARY</code> - A permissions boundary for an IAM entity.</p> </li> <li> <p> <code>RESOURCE_BASED_POLICY</code> - A resource-based policy attached to a resource. An AWS service can evaluate and report a policy kind it defines, such as a KMS grant, as <code>RESOURCE_BASED_POLICY</code>. <code>policySource</code> identifies the kind.</p> </li> <li> <p> <code>RESOURCE_CONTROL_POLICY</code> - A resource control policy (RCP) in AWS Organizations.</p> </li> <li> <p> <code>SERVICE_CONTROL_POLICY</code> - A service control policy (SCP) in AWS Organizations.</p> </li> <li> <p> <code>SESSION_POLICY</code> - A session policy passed during role assumption or federation.</p> </li> <li> <p> <code>VPC_ENDPOINT_POLICY</code> - A VPC endpoint policy.</p> </li> </ul>
+   * The type of policy. Valid values:
+   *
+   * - `IDENTITY_BASED_POLICY` - An identity-based policy attached to an IAM user, group, or role.
+   * - `PERMISSIONS_BOUNDARY` - A permissions boundary for an IAM entity.
+   * - `RESOURCE_BASED_POLICY` - A resource-based policy attached to a resource. An AWS service can evaluate and report a policy kind it
+   *   defines, such as a KMS grant, as `RESOURCE_BASED_POLICY`. `policySource` identifies the kind.
+   * - `RESOURCE_CONTROL_POLICY` - A resource control policy (RCP) in AWS Organizations.
+   * - `SERVICE_CONTROL_POLICY` - A service control policy (SCP) in AWS Organizations.
+   * - `SESSION_POLICY` - A session policy passed during role assumption or federation.
+   * - `VPC_ENDPOINT_POLICY` - A VPC endpoint policy.
+   *
    * @public
    */
   type?: PolicyType | undefined;
 
   /**
-   * <p>Specifies whether this is an inline policy (<code>true</code>) or a managed policy (<code>false</code>).</p>
+   * Specifies whether this is an inline policy (`true`) or a managed policy (`false`).
+   *
    * @public
    */
   inline?: boolean | undefined;
 
   /**
-   * <p>A URI that identifies the policy. Use this URI to cross-reference the policy with the matching policies in each evaluation. To retrieve the policy document, pass this URI as the <code>policyUri</code> parameter of <code>GetRequestAuthorizationPolicy</code>, together with the same authorization ID. The value depends on the policy type:</p> <ul> <li> <p>For managed policies, this is the policy ARN.</p> </li> <li> <p>For inline policies, which have no ARN, this is an opaque identifier.</p> </li> </ul>
+   * A URI that identifies the policy. Use this URI to cross-reference the policy with the matching policies in each evaluation. To retrieve
+   * the policy document, pass this URI as the `policyUri` parameter of `GetRequestAuthorizationPolicy`, together with the same
+   * authorization ID. The value depends on the policy type:
+   *
+   * - For managed policies, this is the policy ARN.
+   * - For inline policies, which have no ARN, this is an opaque identifier.
+   *
    * @public
    */
   uri?: string | undefined;
 
   /**
-   * <p>The entities that the policy is attached to. For identity, session, and resource-based policies, this is typically a single entity. For organization control policies (SCPs and RCPs), it can be multiple entities at different levels of the organization hierarchy.</p>
+   * The entities that the policy is attached to. For identity, session, and resource-based policies, this is typically a single entity. For
+   * organization control policies (SCPs and RCPs), it can be multiple entities at different levels of the organization hierarchy.
+   *
    * @public
    */
   attachedTo?: AttachedTo[] | undefined;
 
   /**
-   * <p>What the policy was built from, such as a KMS key policy or grant. Absent for other policies.</p> <p>The <code>type</code> and <code>typeName</code> keys are always present. <code>type</code> identifies the policy-source kind. <code>typeName</code> is its readable name. Compare <code>type</code>, not <code>typeName</code>.</p> <p>A policy source can include additional keys that depend on its type. For example, a KMS grant includes a <code>grantId</code> key that identifies the grant. A grant has no ARN. Use the grant ID with the KMS key ARN in <code>attachedTo</code> to find the grant with the AWS KMS <code>ListGrants</code> operation.</p> <p>New types and keys can be added, so clients should ignore types and keys they don't recognize.</p>
+   * What the policy was built from, such as a KMS key policy or grant. Absent for other policies.
+   *
+   * The `type` and `typeName` keys are always present. `type` identifies the policy-source kind. `typeName` is its readable name. Compare
+   * `type`, not `typeName`.
+   *
+   * A policy source can include additional keys that depend on its type. For example, a KMS grant includes a `grantId` key that identifies
+   * the grant. A grant has no ARN. Use the grant ID with the KMS key ARN in `attachedTo` to find the grant with the AWS KMS `ListGrants`
+   * operation.
+   *
+   * New types and keys can be added, so clients should ignore types and keys they don't recognize.
+   *
    * @public
    */
   policySource?: Record<string, string> | undefined;
@@ -189,25 +291,30 @@ export interface PolicyInfo {
  */
 export interface GetRequestAuthorizationDetailsOutput {
   /**
-   * <p>The request context is the set of context keys and values that apply to the entire request and are shared by all evaluations.</p>
+   * The request context is the set of context keys and values that apply to the entire request and are shared by all evaluations.
+   *
    * @public
    */
   requestContext: Record<string, __DocumentType> | undefined;
 
   /**
-   * <p>The list of evaluations for this request. Each evaluation shows how a single action and resource pair was evaluated. This includes the context, the effect, and any policies that matched.</p>
+   * The list of evaluations for this request. Each evaluation shows how a single action and resource pair was evaluated. This includes the
+   * context, the effect, and any policies that matched.
+   *
    * @public
    */
   evaluations: Evaluation[] | undefined;
 
   /**
-   * <p>The list of policies that were evaluated.</p>
+   * The list of policies that were evaluated.
+   *
    * @public
    */
   policies: PolicyInfo[] | undefined;
 
   /**
-   * <p>The pagination token for retrieving the next page of evaluations. This value is absent when there are no more results.</p>
+   * The pagination token for retrieving the next page of evaluations. This value is absent when there are no more results.
+   *
    * @public
    */
   nextToken?: string | undefined;
@@ -218,13 +325,17 @@ export interface GetRequestAuthorizationDetailsOutput {
  */
 export interface GetRequestAuthorizationPolicyInput {
   /**
-   * <p>The authorization ID received in the access denied error message. This ID identifies the request whose evaluated policy you want to retrieve.</p>
+   * The authorization ID received in the access denied error message. This ID identifies the request whose evaluated policy you want to
+   * retrieve.
+   *
    * @public
    */
   authorizationId: string | undefined;
 
   /**
-   * <p>The URI of the policy to retrieve. Use the <code>uri</code> value from the <code>policies</code> list returned by <code>GetRequestAuthorizationDetails</code> for the same authorization ID.</p>
+   * The URI of the policy to retrieve. Use the `uri` value from the `policies` list returned by `GetRequestAuthorizationDetails` for the
+   * same authorization ID.
+   *
    * @public
    */
   policyUri: string | undefined;
@@ -235,7 +346,11 @@ export interface GetRequestAuthorizationPolicyInput {
  */
 export interface GetRequestAuthorizationPolicyOutput {
   /**
-   * <p>The policy document evaluated for the denied request, returned as a JSON object.</p> <p>For some AWS services and policy types, this document includes all actions relevant to the service that processed the denied request, but might omit actions for other services.</p>
+   * The policy document evaluated for the denied request, returned as a JSON object.
+   *
+   * For some AWS services and policy types, this document includes all actions relevant to the service that processed the denied request,
+   * but might omit actions for other services.
+   *
    * @public
    */
   policyDocument: __DocumentType | undefined;

@@ -23,7 +23,8 @@ export interface CreateProfileEntryCommandInput extends CreateProfileEntryInput 
 export interface CreateProfileEntryCommandOutput extends CreateProfileEntryOutput, __MetadataBearer {}
 
 /**
- * Creates a profile entry that binds an extension to a profile. The extension must exist and the profile must not already have an entry for that extension.
+ * Creates a profile entry that binds an extension to a profile. The extension must exist and the profile must not already have an entry
+ * for that extension.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -184,8 +185,8 @@ export interface CreateProfileEntryCommandOutput extends CreateProfileEntryOutpu
  *  The request rate exceeded a limit. Retry with capped exponential backoff and jitter.
  *
  * @throws {@link CloudExtensionsServiceException}
- * <p>Base exception class for all service exceptions from CloudExtensions service.</p>
  *
+ * Base exception class for all service exceptions from CloudExtensions service.
  *
  * @public
  */

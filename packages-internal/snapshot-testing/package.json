@@ -39,8 +39,8 @@
   },
   "dependencies": {
     "@aws-sdk/core": "workspace:^3.982.0",
-    "@smithy/core": "^3.42.0",
-    "@smithy/snapshot-testing": "^2.4.0",
+    "@smithy/core": "^3.43.1",
+    "@smithy/snapshot-testing": "^2.4.1",
     "@smithy/types": "^4.21.0",
     "tslib": "^2.6.2"
   },

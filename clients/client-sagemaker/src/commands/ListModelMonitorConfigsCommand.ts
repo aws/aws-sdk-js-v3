@@ -23,7 +23,14 @@ export interface ListModelMonitorConfigsCommandInput extends ListModelMonitorCon
 export interface ListModelMonitorConfigsCommandOutput extends ListModelMonitorConfigsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use <code>NextToken</code>. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>
+ * Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in
+ * your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use `NextToken`. A
+ * target can have more than one configuration, so the response includes every configuration that is attached to the target that you
+ * specify.
+ *
+ * > **Note:** This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not
+ * > recommended for production environments.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,8 +72,8 @@ export interface ListModelMonitorConfigsCommandOutput extends ListModelMonitorCo
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

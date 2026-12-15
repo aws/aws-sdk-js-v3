@@ -23,7 +23,8 @@ export interface GetCatalogDiscoveryCommandInput extends GetCatalogDiscoveryInpu
 export interface GetCatalogDiscoveryCommandOutput extends GetCatalogDiscoveryOutput, __MetadataBearer {}
 
 /**
- * <p>Retrieves the catalog discovery mode for the Glue Data Catalog in your account, and any problems with the last change to it.</p>
+ * Retrieves the catalog discovery mode for the Glue Data Catalog in your account, and any problems with the last change to it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,17 +55,20 @@ export interface GetCatalogDiscoveryCommandOutput extends GetCatalogDiscoveryOut
  * @see {@link GlueClientResolvedConfig | config} for GlueClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Access to a resource was denied.</p>
+ *
+ * Access to a resource was denied.
  *
  * @throws {@link InternalServiceException} (server fault)
- *  <p>An internal service error occurred.</p>
+ *
+ * An internal service error occurred.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The throttling threshhold was exceeded.</p>
+ *
+ * The throttling threshhold was exceeded.
  *
  * @throws {@link GlueServiceException}
- * <p>Base exception class for all service exceptions from Glue service.</p>
  *
+ * Base exception class for all service exceptions from Glue service.
  *
  * @public
  */

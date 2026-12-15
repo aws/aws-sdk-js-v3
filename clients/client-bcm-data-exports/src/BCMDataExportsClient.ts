@@ -261,7 +261,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -301,12 +302,19 @@ export type BCMDataExportsClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of BCMDataExportsClient class. This is resolved and normalized from the {@link BCMDataExportsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BCMDataExportsClient class. This is resolved and normalized from the
+ *  {@link BCMDataExportsClientConfig | constructor configuration interface}.
  */
 export interface BCMDataExportsClientResolvedConfig extends BCMDataExportsClientResolvedConfigType {}
 
 /**
- * <p>You can use the Data Exports API to create customized exports from multiple Amazon Web Services cost management and billing datasets, such as cost and usage data and cost optimization recommendations.</p> <p>The Data Exports API provides the following endpoint:</p> <ul> <li> <p>https://bcm-data-exports.us-east-1.api.aws</p> </li> </ul>
+ * You can use the Data Exports API to create customized exports from multiple Amazon Web Services cost management and billing datasets,
+ * such as cost and usage data and cost optimization recommendations.
+ *
+ * The Data Exports API provides the following endpoint:
+ *
+ * - https://bcm-data-exports.us-east-1.api.aws
+ *
  * @public
  */
 export class BCMDataExportsClient extends __Client<
@@ -316,7 +324,8 @@ export class BCMDataExportsClient extends __Client<
   BCMDataExportsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BCMDataExportsClient class. This is resolved and normalized from the {@link BCMDataExportsClientConfig | constructor configuration interface}.
+   * The resolved configuration of BCMDataExportsClient class. This is resolved and normalized from the
+   * {@link BCMDataExportsClientConfig | constructor configuration interface}.
    */
   readonly config: BCMDataExportsClientResolvedConfig;
 

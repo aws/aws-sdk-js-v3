@@ -23,27 +23,24 @@ export interface GetTrustBundlesCommandInput extends GetTrustBundlesRequest {}
 export interface GetTrustBundlesCommandOutput extends GetTrustBundlesResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the trust bundles for a workload identity provider. Relying parties use a trust
- *          bundle to verify the X509-SVIDs and JWT-SVIDs of the workloads of that provider. For more
- *          information, see <a>GetCertificate</a> and
- *          <a>GetWebIdentityToken</a>.</p>
- *          <p>A trust bundle contains the public keys that the provider currently publishes. Amazon Web Services STS
- *          publishes the key of a new signer before the signer starts signing. After a signer stops
- *          signing, Amazon Web Services STS continues to publish its key for at least as long as any certificate or
- *          token that it signed is valid. Get the trust bundle again at the interval in its
- *          <code>spiffe_refresh_hint</code> value, and trust every key that it contains. If the provider
- *          has no signers, the trust bundle contains no keys.</p>
- *          <p>You can get the trust bundles for a provider that your account owns. For a provider that
- *          an organization owns, you can get its trust bundles from any account in that organization.
- *          If you specify a provider that doesn't exist or that is outside that scope, the request fails
- *          with <code>ResourceNotFoundException</code>.</p>
- *          <p>You can call <code>GetTrustBundles</code> with long-term or temporary credentials. You
- *          must have permission for the <code>sts:GetTrustBundles</code> action. The action doesn't
- *          support resource-level permissions.</p>
- *          <note>
- *             <p>The <code>GetTrustBundles</code> API is not available on the STS global endpoint.
- *             Send requests to an STS endpoint in an Amazon Web Services Region.</p>
- *          </note>
+ * Returns the trust bundles for a workload identity provider. Relying parties use a trust bundle to verify the X509-SVIDs and JWT-SVIDs
+ * of the workloads of that provider. For more information, see GetCertificate and GetWebIdentityToken.
+ *
+ * A trust bundle contains the public keys that the provider currently publishes. Amazon Web Services STS publishes the key of a new
+ * signer before the signer starts signing. After a signer stops signing, Amazon Web Services STS continues to publish its key for at
+ * least as long as any certificate or token that it signed is valid. Get the trust bundle again at the interval in its
+ * `spiffe_refresh_hint` value, and trust every key that it contains. If the provider has no signers, the trust bundle contains no keys.
+ *
+ * You can get the trust bundles for a provider that your account owns. For a provider that an organization owns, you can get its trust
+ * bundles from any account in that organization. If you specify a provider that doesn't exist or that is outside that scope, the request
+ * fails with `ResourceNotFoundException`.
+ *
+ * You can call `GetTrustBundles` with long-term or temporary credentials. You must have permission for the `sts:GetTrustBundles` action.
+ * The action doesn't support resource-level permissions.
+ *
+ * > **Note:** The `GetTrustBundles` API is not available on the STS global endpoint. Send requests to an STS endpoint in an Amazon Web
+ * > Services Region.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -75,12 +72,13 @@ export interface GetTrustBundlesCommandOutput extends GetTrustBundlesResponse, _
  * @see {@link STSClientResolvedConfig | config} for STSClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource doesn't exist, or you don't have access to it. Verify that the
- *             resource identifier is correct and that you have permission to access the resource.</p>
+ *
+ * The specified resource doesn't exist, or you don't have access to it. Verify that the resource identifier is correct and that you have
+ * permission to access the resource.
  *
  * @throws {@link STSServiceException}
- * <p>Base exception class for all service exceptions from STS service.</p>
  *
+ * Base exception class for all service exceptions from STS service.
  *
  * @example To get the trust bundles for a workload identity provider
  * ```javascript

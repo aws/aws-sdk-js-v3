@@ -375,7 +375,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -415,12 +416,20 @@ export type ComputeOptimizerAutomationClientResolvedConfigType = __SmithyResolve
 /**
  * @public
  *
- *  The resolved configuration interface of ComputeOptimizerAutomationClient class. This is resolved and normalized from the {@link ComputeOptimizerAutomationClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ComputeOptimizerAutomationClient class. This is resolved and normalized from the
+ *  {@link ComputeOptimizerAutomationClientConfig | constructor configuration interface}.
  */
 export interface ComputeOptimizerAutomationClientResolvedConfig extends ComputeOptimizerAutomationClientResolvedConfigType {}
 
 /**
- * <p> Automation is a feature within Amazon Web Services Compute Optimizer that enables you to apply optimization recommendations to your Amazon Web Services resources, reducing costs and improving performance. You can apply recommended actions directly or create automation rules that implement recommendations on a recurring schedule when they match your specified criteria. With automation rules, set criteria such as Amazon Web Services Region and Resource Tags to target specific geographies and workloads. Configure rules to run daily, weekly, or monthly, and Compute Optimizer continuously evaluates new recommendations against your criteria. Track automation events over time, examine detailed step history, estimate savings achieved, and reverse actions directly from Compute Optimizer when needed. </p>
+ * Automation is a feature within Amazon Web Services Compute Optimizer that enables you to apply optimization recommendations to your
+ * Amazon Web Services resources, reducing costs and improving performance. You can apply recommended actions directly or create
+ * automation rules that implement recommendations on a recurring schedule when they match your specified criteria. With automation rules,
+ * set criteria such as Amazon Web Services Region and Resource Tags to target specific geographies and workloads. Configure rules to run
+ * daily, weekly, or monthly, and Compute Optimizer continuously evaluates new recommendations against your criteria. Track automation
+ * events over time, examine detailed step history, estimate savings achieved, and reverse actions directly from Compute Optimizer when
+ * needed.
+ *
  * @public
  */
 export class ComputeOptimizerAutomationClient extends __Client<
@@ -430,7 +439,8 @@ export class ComputeOptimizerAutomationClient extends __Client<
   ComputeOptimizerAutomationClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ComputeOptimizerAutomationClient class. This is resolved and normalized from the {@link ComputeOptimizerAutomationClientConfig | constructor configuration interface}.
+   * The resolved configuration of ComputeOptimizerAutomationClient class. This is resolved and normalized from the
+   * {@link ComputeOptimizerAutomationClientConfig | constructor configuration interface}.
    */
   readonly config: ComputeOptimizerAutomationClientResolvedConfig;
 

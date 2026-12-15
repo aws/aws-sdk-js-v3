@@ -1,7 +1,12 @@
 // smithy-typescript generated code
 /* eslint-disable */
 /**
- * <p>Amazon OpenSearch Memory lets your AI agents and applications recall facts and summaries across sessions. Your agents send events, such as conversation turns, and search the memories derived from them.</p> <p>A space groups related events and memories, and holds the memory strategies that you configure for them. Use the space operations to create, get, list, update, and delete spaces. Use the event and memory operations to write, read, list, search, update, and delete a space's events and memories.</p>
+ * Amazon OpenSearch Memory lets your AI agents and applications recall facts and summaries across sessions. Your agents send events, such
+ * as conversation turns, and search the memories derived from them.
+ *
+ * A space groups related events and memories, and holds the memory strategies that you configure for them. Use the space operations to
+ * create, get, list, update, and delete spaces. Use the event and memory operations to write, read, list, search, update, and delete a
+ * space's events and memories.
  *
  * @packageDocumentation
  */

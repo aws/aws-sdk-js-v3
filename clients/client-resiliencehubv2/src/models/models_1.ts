@@ -31,25 +31,29 @@ import type {
  */
 export interface UpdateDependencyRequest {
   /**
-   * <p>ARN identifier.</p>
+   * ARN identifier.
+   *
    * @public
    */
   serviceArn: string | undefined;
 
   /**
-   * <p>The identifier of the dependency to update.</p>
+   * The identifier of the dependency to update.
+   *
    * @public
    */
   dependencyId: string | undefined;
 
   /**
-   * <p>The updated criticality level of the dependency.</p>
+   * The updated criticality level of the dependency.
+   *
    * @public
    */
   criticality?: DependencyCriticality | undefined;
 
   /**
-   * <p>A comment about the dependency.</p>
+   * A comment about the dependency.
+   *
    * @public
    */
   comment?: string | undefined;
@@ -60,43 +64,50 @@ export interface UpdateDependencyRequest {
  */
 export interface UpdateDependencyResponse {
   /**
-   * <p>The identifier of the updated dependency.</p>
+   * The identifier of the updated dependency.
+   *
    * @public
    */
   dependencyId: string | undefined;
 
   /**
-   * <p>The name of the updated dependency.</p>
+   * The name of the updated dependency.
+   *
    * @public
    */
   dependencyName: string | undefined;
 
   /**
-   * <p>The location of the dependency.</p>
+   * The location of the dependency.
+   *
    * @public
    */
   location: string | undefined;
 
   /**
-   * <p>The criticality level of the dependency.</p>
+   * The criticality level of the dependency.
+   *
    * @public
    */
   criticality: DependencyCriticality | undefined;
 
   /**
-   * <p>The comment about the dependency.</p>
+   * The comment about the dependency.
+   *
    * @public
    */
   comment?: string | undefined;
 
   /**
-   * <p>The provider of the dependency.</p>
+   * The provider of the dependency.
+   *
    * @public
    */
   provider?: string | undefined;
 
   /**
-   * <p>The timestamp when the dependency was updated.</p>
+   * The timestamp when the dependency was updated.
+   *
    * @public
    */
   updatedAt: Date | undefined;
@@ -107,25 +118,29 @@ export interface UpdateDependencyResponse {
  */
 export interface UpdateFailureModeFindingRequest {
   /**
-   * <p>The identifier of the finding to update.</p>
+   * The identifier of the finding to update.
+   *
    * @public
    */
   findingId: string | undefined;
 
   /**
-   * <p>The new status for the finding.</p>
+   * The new status for the finding.
+   *
    * @public
    */
   status: FindingStatus | undefined;
 
   /**
-   * <p>ARN identifier.</p>
+   * ARN identifier.
+   *
    * @public
    */
   serviceArn: string | undefined;
 
   /**
-   * <p>A comment about the finding update.</p>
+   * A comment about the finding update.
+   *
    * @public
    */
   comment?: string | undefined;
@@ -136,7 +151,8 @@ export interface UpdateFailureModeFindingRequest {
  */
 export interface UpdateFailureModeFindingResponse {
   /**
-   * <p>The updated finding.</p>
+   * The updated finding.
+   *
    * @public
    */
   finding?: Finding | undefined;
@@ -147,43 +163,50 @@ export interface UpdateFailureModeFindingResponse {
  */
 export interface UpdatePolicyRequest {
   /**
-   * <p>ARN identifier.</p>
+   * ARN identifier.
+   *
    * @public
    */
   policyArn: string | undefined;
 
   /**
-   * <p>Resource description for services and policies.</p>
+   * Resource description for services and policies.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The updated availability SLO for the policy.</p>
+   * The updated availability SLO for the policy.
+   *
    * @public
    */
   availabilitySlo?: AvailabilitySlo | undefined;
 
   /**
-   * <p>The updated multi-AZ disaster recovery targets for the policy.</p>
+   * The updated multi-AZ disaster recovery targets for the policy.
+   *
    * @public
    */
   multiAz?: MultiAzTargets | undefined;
 
   /**
-   * <p>The updated multi-Region disaster recovery targets for the policy.</p>
+   * The updated multi-Region disaster recovery targets for the policy.
+   *
    * @public
    */
   multiRegion?: MultiRegionTargets | undefined;
 
   /**
-   * <p>The updated data recovery targets for the policy.</p>
+   * The updated data recovery targets for the policy.
+   *
    * @public
    */
   dataRecovery?: DataRecoveryTargets | undefined;
 
   /**
-   * <p>Specifies whether cross-account sharing is enabled for the policy. Disabling sharing stops member services from using the policy.</p>
+   * Specifies whether cross-account sharing is enabled for the policy. Disabling sharing stops member services from using the policy.
+   *
    * @public
    */
   sharingEnabled?: boolean | undefined;
@@ -194,7 +217,8 @@ export interface UpdatePolicyRequest {
  */
 export interface UpdatePolicyResponse {
   /**
-   * <p>The updated policy.</p>
+   * The updated policy.
+   *
    * @public
    */
   policy: Policy | undefined;
@@ -205,55 +229,65 @@ export interface UpdatePolicyResponse {
  */
 export interface UpdateServiceRequest {
   /**
-   * <p>ARN identifier.</p>
+   * ARN identifier.
+   *
    * @public
    */
   serviceArn: string | undefined;
 
   /**
-   * <p>Resource description for services and policies.</p>
+   * Resource description for services and policies.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The updated systems to associate with the service.</p>
+   * The updated systems to associate with the service.
+   *
    * @public
    */
   associatedSystems?: AssociatedSystem[] | undefined;
 
   /**
-   * <p>ARN identifier.</p>
+   * ARN identifier.
+   *
    * @public
    */
   policyArn?: string | undefined;
 
   /**
-   * <p>The updated AWS Regions where the service operates.</p>
+   * The updated AWS Regions where the service operates.
+   *
    * @public
    */
   regions?: string[] | undefined;
 
   /**
-   * <p>The updated permission model for the service.</p>
+   * The updated permission model for the service.
+   *
    * @public
    */
   permissionModel?: PermissionModel | undefined;
 
   /**
-   * <p>Caller-settable values for dependency discovery. INITIALIZING is system-managed.</p>
+   * Caller-settable values for dependency discovery. INITIALIZING is system-managed.
+   *
    * @public
    */
   dependencyDiscovery?: DependencyDiscoveryInput | undefined;
 
   /**
-   * <p>Configuration for automatic report generation on a Service.</p>
+   * Configuration for automatic report generation on a Service.
+   *
    * @public
    */
   reportConfiguration?: ServiceReportConfiguration | undefined;
 
   /**
-   * <p>The optional DevOps Agent integration configuration to set, replace, or disconnect for the service. If you omit this field, the existing DevOps Agent linkage stays unchanged.</p>
+   * The optional DevOps Agent integration configuration to set, replace, or disconnect for the service. If you omit this field, the
+   * existing DevOps Agent linkage stays unchanged.
+   *
    * @public
    */
   devOpsAgentConfiguration?: DevOpsAgentConfiguration | undefined;
@@ -264,7 +298,8 @@ export interface UpdateServiceRequest {
  */
 export interface UpdateServiceResponse {
   /**
-   * <p>The updated service.</p>
+   * The updated service.
+   *
    * @public
    */
   service: Service | undefined;
@@ -275,31 +310,36 @@ export interface UpdateServiceResponse {
  */
 export interface UpdateServiceFunctionRequest {
   /**
-   * <p>ARN identifier.</p>
+   * ARN identifier.
+   *
    * @public
    */
   serviceArn: string | undefined;
 
   /**
-   * <p>The identifier of the service function to update.</p>
+   * The identifier of the service function to update.
+   *
    * @public
    */
   serviceFunctionId: string | undefined;
 
   /**
-   * <p>Entity label (not part of ARN — spaces allowed).</p>
+   * Entity label (not part of ARN — spaces allowed).
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Resource description.</p>
+   * Resource description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>The updated criticality level of the service function.</p>
+   * The updated criticality level of the service function.
+   *
    * @public
    */
   criticality?: ServiceFunctionCriticality | undefined;
@@ -310,7 +350,8 @@ export interface UpdateServiceFunctionRequest {
  */
 export interface UpdateServiceFunctionResponse {
   /**
-   * <p>The updated service function.</p>
+   * The updated service function.
+   *
    * @public
    */
   serviceFunction: ServiceFunction | undefined;
@@ -321,19 +362,22 @@ export interface UpdateServiceFunctionResponse {
  */
 export interface UpdateSystemRequest {
   /**
-   * <p>ARN identifier.</p>
+   * ARN identifier.
+   *
    * @public
    */
   systemArn: string | undefined;
 
   /**
-   * <p>Resource description.</p>
+   * Resource description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>Whether cross-account sharing is enabled for the system.</p>
+   * Whether cross-account sharing is enabled for the system.
+   *
    * @public
    */
   sharingEnabled?: boolean | undefined;
@@ -344,7 +388,8 @@ export interface UpdateSystemRequest {
  */
 export interface UpdateSystemResponse {
   /**
-   * <p>The updated system.</p>
+   * The updated system.
+   *
    * @public
    */
   system: System | undefined;
@@ -355,43 +400,55 @@ export interface UpdateSystemResponse {
  */
 export interface UpdateTestRequest {
   /**
-   * <p>The identifier of the test to update.</p>
+   * The identifier of the test to update.
+   *
    * @public
    */
   testId: string | undefined;
 
   /**
-   * <p>The ARN of the service the test belongs to.</p>
+   * The ARN of the service the test belongs to.
+   *
    * @public
    */
   serviceArn: string | undefined;
 
   /**
-   * <p>The updated logging configuration for the test.</p>
+   * The updated logging configuration for the test.
+   *
    * @public
    */
   loggingConfiguration?: LoggingConfiguration | undefined;
 
   /**
-   * <p>The updated stop conditions for the test.</p>
+   * The updated stop conditions for the test.
+   *
    * @public
    */
   stopConditions?: StopCondition[] | undefined;
 
   /**
-   * <p>The updated IAM execution role name.</p>
+   * The updated IAM execution role name.
+   *
    * @public
    */
   roleName?: string | undefined;
 
   /**
-   * <p>The updated parameter values for the test.</p>
+   * The updated parameter values for the test.
+   *
    * @public
    */
   parameters?: Record<string, string[]> | undefined;
 
   /**
-   * <p>The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.</p> <p>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message <code>Version N can't be used for this test</code>, followed by the reason.</p>
+   * The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that
+   * version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you
+   * created from a recommended test template.
+   *
+   * AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with
+   * the message `Version N can't be used for this test`, followed by the reason.
+   *
    * @public
    */
   testTemplateVersion?: string | undefined;
@@ -402,7 +459,8 @@ export interface UpdateTestRequest {
  */
 export interface UpdateTestResponse {
   /**
-   * <p>The updated test.</p>
+   * The updated test.
+   *
    * @public
    */
   test: Test | undefined;
@@ -413,19 +471,23 @@ export interface UpdateTestResponse {
  */
 export interface UpdateTestTemplateRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the test template to update.</p>
+   * The Amazon Resource Name (ARN) of the test template to update.
+   *
    * @public
    */
   testTemplateArn: string | undefined;
 
   /**
-   * <p>The new description of the test template.</p>
+   * The new description of the test template.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization.</p>
+   * Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the
+   * management account of your organization.
+   *
    * @public
    */
   sharingEnabled?: boolean | undefined;
@@ -436,7 +498,8 @@ export interface UpdateTestTemplateRequest {
  */
 export interface UpdateTestTemplateResponse {
   /**
-   * <p>The updated test template.</p>
+   * The updated test template.
+   *
    * @public
    */
   testTemplate: TestTemplate | undefined;
@@ -447,31 +510,36 @@ export interface UpdateTestTemplateResponse {
  */
 export interface UpdateUserJourneyRequest {
   /**
-   * <p>ARN identifier.</p>
+   * ARN identifier.
+   *
    * @public
    */
   systemArn: string | undefined;
 
   /**
-   * <p>The identifier of the user journey to update.</p>
+   * The identifier of the user journey to update.
+   *
    * @public
    */
   userJourneyId: string | undefined;
 
   /**
-   * <p>Entity label (not part of ARN — spaces allowed).</p>
+   * Entity label (not part of ARN — spaces allowed).
+   *
    * @public
    */
   name?: string | undefined;
 
   /**
-   * <p>Resource description.</p>
+   * Resource description.
+   *
    * @public
    */
   description?: string | undefined;
 
   /**
-   * <p>ARN identifier.</p>
+   * ARN identifier.
+   *
    * @public
    */
   policyArn?: string | undefined;
@@ -482,7 +550,8 @@ export interface UpdateUserJourneyRequest {
  */
 export interface UpdateUserJourneyResponse {
   /**
-   * <p>The updated user journey.</p>
+   * The updated user journey.
+   *
    * @public
    */
   userJourney: UserJourney | undefined;

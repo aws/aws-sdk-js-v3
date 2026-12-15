@@ -2445,7 +2445,9 @@ export interface Assurance {
 }
 
 /**
- * <p>AWS Assurance is a compliance service that helps you achieve and maintain compliance with security and governance frameworks by discovering in-scope resources, running assessments against framework controls, capturing evidence, and tracking remediation tasks.</p>
+ * AWS Assurance is a compliance service that helps you achieve and maintain compliance with security and governance frameworks by
+ * discovering in-scope resources, running assessments against framework controls, capturing evidence, and tracking remediation tasks.
+ *
  * @public
  */
 export class Assurance extends AssuranceClient implements Assurance {}

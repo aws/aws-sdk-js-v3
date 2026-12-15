@@ -4,7 +4,8 @@ import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/
 import { RolesAnywhereServiceException as __BaseException } from "./RolesAnywhereServiceException";
 
 /**
- * <p>You do not have sufficient access to perform this action.</p>
+ * You do not have sufficient access to perform this action.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -25,7 +26,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request has failed due to a temporary failure of the service.</p>
+ * The request has failed due to a temporary failure of the service.
+ *
  * @public
  */
 export class ServiceUnavailableException extends __BaseException {
@@ -34,7 +36,8 @@ export class ServiceUnavailableException extends __BaseException {
   readonly $fault = "server" as const;
   $retryable = {};
   /**
-   * <p>The recommended number of seconds after which the client should retry the request.</p>
+   * The recommended number of seconds after which the client should retry the request.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -54,7 +57,8 @@ export class ServiceUnavailableException extends __BaseException {
 }
 
 /**
- * <p>Validation exception error.</p>
+ * Validation exception error.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -75,7 +79,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The resource could not be found.</p>
+ * The resource could not be found.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -96,7 +101,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>Too many tags.</p>
+ * Too many tags.
+ *
  * @public
  */
 export class TooManyTagsException extends __BaseException {

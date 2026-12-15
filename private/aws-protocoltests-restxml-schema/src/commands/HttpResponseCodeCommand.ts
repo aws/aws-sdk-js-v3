@@ -49,9 +49,8 @@ export interface HttpResponseCodeCommandOutput extends HttpResponseCodeOutput, _
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class HttpResponseCodeCommand extends command<HttpResponseCodeCommandInput, HttpResponseCodeCommandOutput>(
   _ep0,

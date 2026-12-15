@@ -438,7 +438,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -478,12 +479,14 @@ export type APIPortalClientResolvedConfigType = __SmithyResolvedConfiguration<__
 /**
  * @public
  *
- *  The resolved configuration interface of APIPortalClient class. This is resolved and normalized from the {@link APIPortalClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of APIPortalClient class. This is resolved and normalized from the
+ *  {@link APIPortalClientConfig | constructor configuration interface}.
  */
 export interface APIPortalClientResolvedConfig extends APIPortalClientResolvedConfigType {}
 
 /**
- * API Portal discovers the APIs running in your AWS accounts and organization, lets you manage them as Managed APIs, and publishes their documentation to developer portals.
+ * API Portal discovers the APIs running in your AWS accounts and organization, lets you manage them as Managed APIs, and publishes their
+ * documentation to developer portals.
  * @public
  */
 export class APIPortalClient extends __Client<
@@ -493,7 +496,8 @@ export class APIPortalClient extends __Client<
   APIPortalClientResolvedConfig
 > {
   /**
-   * The resolved configuration of APIPortalClient class. This is resolved and normalized from the {@link APIPortalClientConfig | constructor configuration interface}.
+   * The resolved configuration of APIPortalClient class. This is resolved and normalized from the
+   * {@link APIPortalClientConfig | constructor configuration interface}.
    */
   readonly config: APIPortalClientResolvedConfig;
 

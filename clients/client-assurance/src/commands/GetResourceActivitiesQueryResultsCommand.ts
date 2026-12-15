@@ -26,7 +26,12 @@ export interface GetResourceActivitiesQueryResultsCommandInput extends GetResour
 export interface GetResourceActivitiesQueryResultsCommandOutput extends GetResourceActivitiesQueryResultsOutput, __MetadataBearer {}
 
 /**
- * <p>Gets the status of a query that <code>StartResourceActivitiesQuery</code> started, and one page of its results. To get the next page, pass the <code>nextToken</code> value from the response in your next request.</p> <p>Call this operation until <code>status</code> is <code>COMPLETE</code>, <code>FAILED</code>, or <code>EXPIRED</code>. The response includes results and a pagination token only when <code>status</code> is <code>COMPLETE</code>.</p>
+ * Gets the status of a query that `StartResourceActivitiesQuery` started, and one page of its results. To get the next page, pass the
+ * `nextToken` value from the response in your next request.
+ *
+ * Call this operation until `status` is `COMPLETE`, `FAILED`, or `EXPIRED`. The response includes results and a pagination token only
+ * when `status` is `COMPLETE`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -78,23 +83,29 @@ export interface GetResourceActivitiesQueryResultsCommandOutput extends GetResou
  * @see {@link AssuranceClientResolvedConfig | config} for AssuranceClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.</p>
+ *
+ * You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated
+ * but lacks permission to invoke the operation.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred.</p>
+ *
+ * An internal server error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled.</p>
+ *
+ * The request was throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation.</p>
+ *
+ * The request failed validation.
  *
  * @throws {@link AssuranceServiceException}
- * <p>Base exception class for all service exceptions from Assurance service.</p>
  *
+ * Base exception class for all service exceptions from Assurance service.
  *
  * @public
  */

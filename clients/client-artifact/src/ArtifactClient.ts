@@ -309,7 +309,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -349,12 +350,14 @@ export type ArtifactClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of ArtifactClient class. This is resolved and normalized from the {@link ArtifactClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ArtifactClient class. This is resolved and normalized from the
+ *  {@link ArtifactClientConfig | constructor configuration interface}.
  */
 export interface ArtifactClientResolvedConfig extends ArtifactClientResolvedConfigType {}
 
 /**
- * <p>This reference provides descriptions of the low-level AWS Artifact Service API.</p>
+ * This reference provides descriptions of the low-level AWS Artifact Service API.
+ *
  * @public
  */
 export class ArtifactClient extends __Client<
@@ -364,7 +367,8 @@ export class ArtifactClient extends __Client<
   ArtifactClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ArtifactClient class. This is resolved and normalized from the {@link ArtifactClientConfig | constructor configuration interface}.
+   * The resolved configuration of ArtifactClient class. This is resolved and normalized from the
+   * {@link ArtifactClientConfig | constructor configuration interface}.
    */
   readonly config: ArtifactClientResolvedConfig;
 

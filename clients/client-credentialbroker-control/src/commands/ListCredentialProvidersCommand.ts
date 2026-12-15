@@ -23,7 +23,11 @@ export interface ListCredentialProvidersCommandInput extends ListCredentialProvi
 export interface ListCredentialProvidersCommandOutput extends ListCredentialProvidersResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the CredentialProviders in a pool, optionally filtered by name substring and provider type. Each entry is a summary that omits the provider's type-specific configuration; call <code>GetCredentialProvider</code> for a single provider's full detail.</p> <p>Results are returned in no particular order, and the order may change between calls. Do not rely on it.</p>
+ * Lists the CredentialProviders in a pool, optionally filtered by name substring and provider type. Each entry is a summary that omits
+ * the provider's type-specific configuration; call `GetCredentialProvider` for a single provider's full detail.
+ *
+ * Results are returned in no particular order, and the order may change between calls. Do not rely on it.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -69,23 +73,34 @@ export interface ListCredentialProvidersCommandOutput extends ListCredentialProv
  * @see {@link CredentialBrokerControlClientResolvedConfig | config} for CredentialBrokerControlClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller is not authorized to perform the request, or a resource the request depends on refused access. <code>reason</code> distinguishes a denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or external identity provider, which usually points at a permission or configuration fix outside this API.</p>
+ *
+ * The caller is not authorized to perform the request, or a resource the request depends on refused access. `reason` distinguishes a
+ * denial by this service from a denial reported by a dependency the caller configured, such as a customer-owned secret, KMS key, or
+ * external identity provider, which usually points at a permission or configuration fix outside this API.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or update, read the resource back before retrying. Retryable: the same request may succeed later.</p>
+ *
+ * The request failed because of an unexpected error in the service. Whether the request took effect is undefined, so for a create or
+ * update, read the resource back before retrying. Retryable: the same request may succeed later.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is still being created, can also be reported this way.</p>
+ *
+ * The requested resource does not exist, or the caller is not permitted to know that it exists. A resource that was deleted, or that is
+ * still being created, can also be reported this way.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring <code>retryAfterSeconds</code> when it is present.</p>
+ *
+ * The request was denied because the caller exceeded a request rate limit. Nothing was changed. Retry with exponential backoff, honoring
+ * `retryAfterSeconds` when it is present.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use <code>reason</code> to branch in code and <code>message</code> for the human-readable detail of which field or combination of fields was at fault.</p>
+ *
+ * The request is not valid. The request was rejected before any change was made, so it is safe to correct the input and retry. Use
+ * `reason` to branch in code and `message` for the human-readable detail of which field or combination of fields was at fault.
  *
  * @throws {@link CredentialBrokerControlServiceException}
- * <p>Base exception class for all service exceptions from CredentialBrokerControl service.</p>
  *
+ * Base exception class for all service exceptions from CredentialBrokerControl service.
  *
  * @public
  */

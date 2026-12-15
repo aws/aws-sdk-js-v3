@@ -903,7 +903,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -943,21 +944,22 @@ export type DatabaseMigrationServiceClientResolvedConfigType = __SmithyResolvedC
 /**
  * @public
  *
- *  The resolved configuration interface of DatabaseMigrationServiceClient class. This is resolved and normalized from the {@link DatabaseMigrationServiceClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DatabaseMigrationServiceClient class. This is resolved and normalized from the
+ *  {@link DatabaseMigrationServiceClientConfig | constructor configuration interface}.
  */
 export interface DatabaseMigrationServiceClientResolvedConfig extends DatabaseMigrationServiceClientResolvedConfigType {}
 
 /**
- * <fullname>Database Migration Service</fullname>
- *          <p>Database Migration Service (DMS) can migrate your data to and from the most
- *          widely used commercial and open-source databases such as Oracle, PostgreSQL, Microsoft SQL
- *          Server, Amazon Redshift, MariaDB, Amazon Aurora, MySQL, and SAP Adaptive Server Enterprise
- *          (ASE). The service supports homogeneous migrations such as Oracle to Oracle, as well as
- *          heterogeneous migrations between different database platforms, such as Oracle to MySQL or
- *          SQL Server to PostgreSQL.</p>
- *          <p>For more information about DMS, see <a href="https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html">What Is Database Migration Service?</a>
- *          in the <i>Database Migration Service User Guide.</i>
- *          </p>
+ * Database Migration Service
+ *
+ * Database Migration Service (DMS) can migrate your data to and from the most widely used commercial and open-source databases such as
+ * Oracle, PostgreSQL, Microsoft SQL Server, Amazon Redshift, MariaDB, Amazon Aurora, MySQL, and SAP Adaptive Server Enterprise (ASE). The
+ * service supports homogeneous migrations such as Oracle to Oracle, as well as heterogeneous migrations between different database
+ * platforms, such as Oracle to MySQL or SQL Server to PostgreSQL.
+ *
+ * For more information about DMS, see [What Is Database Migration
+ * Service?](https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html) in the *Database Migration Service User Guide.*
+ *
  * @public
  */
 export class DatabaseMigrationServiceClient extends __Client<
@@ -967,7 +969,8 @@ export class DatabaseMigrationServiceClient extends __Client<
   DatabaseMigrationServiceClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DatabaseMigrationServiceClient class. This is resolved and normalized from the {@link DatabaseMigrationServiceClientConfig | constructor configuration interface}.
+   * The resolved configuration of DatabaseMigrationServiceClient class. This is resolved and normalized from the
+   * {@link DatabaseMigrationServiceClientConfig | constructor configuration interface}.
    */
   readonly config: DatabaseMigrationServiceClientResolvedConfig;
 

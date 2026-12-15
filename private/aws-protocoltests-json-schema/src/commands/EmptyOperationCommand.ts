@@ -46,9 +46,8 @@ export interface EmptyOperationCommandOutput extends __MetadataBearer {}
  * @see {@link JsonProtocolClientResolvedConfig | config} for JsonProtocolClient's `config` shape.
  *
  * @throws {@link JsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from JsonProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from JsonProtocol service.
  */
 export class EmptyOperationCommand extends command<EmptyOperationCommandInput, EmptyOperationCommandOutput>(
   _ep0,

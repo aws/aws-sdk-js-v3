@@ -78,8 +78,8 @@ export interface GetProxyConfigurationContentsCommandOutput extends GetProxyConf
  *  The limit on the number of requests per second was exceeded.
  *
  * @throws {@link ELBProxyServiceException}
- * <p>Base exception class for all service exceptions from ELBProxy service.</p>
  *
+ * Base exception class for all service exceptions from ELBProxy service.
  *
  * @example To get the configuration for a proxy
  * ```javascript

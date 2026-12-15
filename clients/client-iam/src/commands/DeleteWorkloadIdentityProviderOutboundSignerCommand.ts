@@ -26,32 +26,31 @@ export interface DeleteWorkloadIdentityProviderOutboundSignerCommandInput extend
 export interface DeleteWorkloadIdentityProviderOutboundSignerCommandOutput extends DeleteWorkloadIdentityProviderOutboundSignerResponse, __MetadataBearer {}
 
 /**
- * <p>Permanently removes one X.509 outbound signer entry from a workload identity provider.
- *             The provider stops signing with that entry's certificate authority, and IAM stops
- *             publishing the entry's trust material. The certificate authority itself is not
- *             deleted.</p>
- *          <p>For an organization-scoped provider, only the organization's management account or a
- *             delegated administrator can call this operation.</p>
- *          <important>
- *             <p>Credentials issued by a deleted signer can no longer be verified. To stop signing
- *                 while keeping existing credentials verifiable, use <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html">DisableWorkloadIdentityProviderOutboundSigner</a> and wait until the signer
- *                 is <code>INACTIVE</code> before you delete it.</p>
- *          </important>
- *          <p>You can delete a <code>VALIDATING</code> or an <code>INACTIVE</code> entry. IAM
- *             rejects an <code>ACTIVE</code> or an <code>IN_TRANSITION</code> entry with
- *             <code>InvalidInputException</code>, so disable the signer first.</p>
- *          <p>You identify the entry by its certificate authority, through the identifier and the
- *             account. IAM removes only that entry, even if the slot holds others. After you delete
- *             the last entry in a slot, <a href="https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html">CreateWorkloadIdentityProviderOutboundSigner</a> can fill the slot
- *             again.</p>
- *          <p>IAM releases the association in Amazon Web Services Private CA using your credentials. If Amazon Web Services
- *             Private CA refuses to release the association, IAM removes nothing. If Amazon Web Services Private
- *             CA reports that the association is already gone, the deletion goes ahead. In neither
- *             case is the certificate authority or its certificate deleted. The certificate
- *             authority remains in Amazon Web Services Private CA in your account, and deleting it there is a
- *             separate action that you take yourself.</p>
- *          <p>Delete every X.509 outbound signer on a provider before you delete the provider
- *             itself.</p>
+ * Permanently removes one X.509 outbound signer entry from a workload identity provider. The provider stops signing with that entry's
+ * certificate authority, and IAM stops publishing the entry's trust material. The certificate authority itself is not deleted.
+ *
+ * For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.
+ *
+ * > **Important:** Credentials issued by a deleted signer can no longer be verified. To stop signing while keeping existing credentials
+ * > verifiable, use
+ * > [DisableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html)
+ * > and wait until the signer is `INACTIVE` before you delete it.
+ *
+ * You can delete a `VALIDATING` or an `INACTIVE` entry. IAM rejects an `ACTIVE` or an `IN_TRANSITION` entry with `InvalidInputException`,
+ * so disable the signer first.
+ *
+ * You identify the entry by its certificate authority, through the identifier and the account. IAM removes only that entry, even if the
+ * slot holds others. After you delete the last entry in a slot,
+ * [CreateWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html)
+ * can fill the slot again.
+ *
+ * IAM releases the association in Amazon Web Services Private CA using your credentials. If Amazon Web Services Private CA refuses to
+ * release the association, IAM removes nothing. If Amazon Web Services Private CA reports that the association is already gone, the
+ * deletion goes ahead. In neither case is the certificate authority or its certificate deleted. The certificate authority remains in
+ * Amazon Web Services Private CA in your account, and deleting it there is a separate action that you take yourself.
+ *
+ * Delete every X.509 outbound signer on a provider before you delete the provider itself.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -91,24 +90,25 @@ export interface DeleteWorkloadIdentityProviderOutboundSignerCommandOutput exten
  * @see {@link IAMClientResolvedConfig | config} for IAMClient's `config` shape.
  *
  * @throws {@link ConcurrentModificationException} (client fault)
- *  <p>The request was rejected because multiple requests to change this object were submitted
- *       simultaneously. Wait a few minutes and submit your request again.</p>
+ *
+ * The request was rejected because multiple requests to change this object were submitted simultaneously. Wait a few minutes and submit
+ * your request again.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>The request was rejected because an invalid or out-of-range value was supplied for an
- *       input parameter.</p>
+ *
+ * The request was rejected because an invalid or out-of-range value was supplied for an input parameter.
  *
  * @throws {@link NoSuchEntityException} (client fault)
- *  <p>The request was rejected because it referenced a resource entity that does not exist. The
- *       error message describes the resource.</p>
+ *
+ * The request was rejected because it referenced a resource entity that does not exist. The error message describes the resource.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or
- *       failure.</p>
+ *
+ * The request processing has failed because of an unknown error, exception or failure.
  *
  * @throws {@link IAMServiceException}
- * <p>Base exception class for all service exceptions from IAM service.</p>
  *
+ * Base exception class for all service exceptions from IAM service.
  *
  * @public
  */

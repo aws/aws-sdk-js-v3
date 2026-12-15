@@ -26,8 +26,11 @@ export interface DeleteVirtualEdgeNetworkGatewayRoutesCommandInput extends Delet
 export interface DeleteVirtualEdgeNetworkGatewayRoutesCommandOutput extends DeleteVirtualEdgeNetworkGatewayRoutesResult, __MetadataBearer {}
 
 /**
- * <p>Deletes one or more static routes from a virtual edge network gateway route table.</p>
- *          <p>You identify each route by its destination CIDR block. Route deletions are atomic: either all of the specified routes are deleted or none of them are.</p>
+ * Deletes one or more static routes from a virtual edge network gateway route table.
+ *
+ * You identify each route by its destination CIDR block. Route deletions are atomic: either all of the specified routes are deleted or
+ * none of them are.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -83,8 +86,8 @@ export interface DeleteVirtualEdgeNetworkGatewayRoutesCommandOutput extends Dele
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To delete a route from a route table
  * ```javascript

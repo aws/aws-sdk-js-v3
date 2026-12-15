@@ -5,7 +5,8 @@ import { ContinuumServiceException as __BaseException } from "./ContinuumService
 import type { ValidationExceptionField } from "./models_0";
 
 /**
- * <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
+ * You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -26,7 +27,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
+ * The request conflicts with the current state of the resource. Check the state of the resource and try again.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -47,7 +49,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>An unexpected error occurred on the server. Try the request again.</p>
+ * An unexpected error occurred on the server. Try the request again.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -69,7 +72,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
+ * The resource you requested doesn't exist. Check the identifier and try again.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -90,7 +94,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The request was denied due to request throttling.</p>
+ * The request was denied due to request throttling.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -114,7 +119,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request isn't valid. Check the request parameters and try again.</p>
+ * The request isn't valid. Check the request parameters and try again.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -122,7 +128,8 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The fields that failed validation, if the failure is about specific fields.</p>
+   * The fields that failed validation, if the failure is about specific fields.
+   *
    * @public
    */
   fieldList?: ValidationExceptionField[] | undefined;
@@ -142,7 +149,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
+ * The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -150,13 +158,15 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>Code identifying the quota that would be exceeded.</p>
+   * Code identifying the quota that would be exceeded.
+   *
    * @public
    */
   quotaCode?: string | undefined;
 
   /**
-   * <p>Code identifying the service that owns the quota.</p>
+   * Code identifying the service that owns the quota.
+   *
    * @public
    */
   serviceCode?: string | undefined;

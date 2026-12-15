@@ -22,7 +22,9 @@ export interface EnableTagsCommandInput {}
 export interface EnableTagsCommandOutput extends __MetadataBearer {}
 
 /**
- * <p>Enables the Health tags feature for your account. Once enabled, Health events will include resource tag information for affected entities. If the feature is already enabled, this operation has no effect.</p>
+ * Enables the Health tags feature for your account. Once enabled, Health events will include resource tag information for affected
+ * entities. If the feature is already enabled, this operation has no effect.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -45,8 +47,8 @@ export interface EnableTagsCommandOutput extends __MetadataBearer {}
  * @see {@link HealthClientResolvedConfig | config} for HealthClient's `config` shape.
  *
  * @throws {@link HealthServiceException}
- * <p>Base exception class for all service exceptions from Health service.</p>
  *
+ * Base exception class for all service exceptions from Health service.
  *
  * @public
  */

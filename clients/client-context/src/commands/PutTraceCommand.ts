@@ -23,7 +23,22 @@ export interface PutTraceCommandInput extends PutTraceRequest {}
 export interface PutTraceCommandOutput extends PutTraceResponse, __MetadataBearer {}
 
 /**
- * <p>Submits an agent's execution traces so that AWS Context can extract reusable knowledge and skills from them. Call it when an agent finishes a task or session that is worth learning from. In <code>agentContextArns</code>, name the agent contexts that the traces are about. AWS Context analyzes the traces for each of them.</p> <p>Each <code>traceDocuments</code> entry is one raw trace document in the trace schema that <code>format</code> selects. You can send 1–100 documents per call. Each document can be up to 5 MiB before encoding. If you use an AWS SDK, pass each document's raw bytes. If you call PutTrace through the agent context's MCP server or another JSON client, send each document as a base64-encoded string. To send a larger trace, split it across calls that share a <code>sessionId</code>.</p> <p> <code>sessionId</code> groups related calls into one session. If you omit it, AWS Context generates one and returns it in the response so that you can reuse it.</p> <p>Each agent context can hold up to 100,000 trace documents. If a request would exceed this quota, it fails with <code>ServiceQuotaExceededException</code>, and AWS Context stores no documents. If a request fails for any other reason, AWS Context might have stored some of its documents. To store the rest without duplicates, retry with the same <code>clientToken</code>.</p>
+ * Submits an agent's execution traces so that AWS Context can extract reusable knowledge and skills from them. Call it when an agent
+ * finishes a task or session that is worth learning from. In `agentContextArns`, name the agent contexts that the traces are about. AWS
+ * Context analyzes the traces for each of them.
+ *
+ * Each `traceDocuments` entry is one raw trace document in the trace schema that `format` selects. You can send 1–100 documents per call.
+ * Each document can be up to 5 MiB before encoding. If you use an AWS SDK, pass each document's raw bytes. If you call PutTrace through
+ * the agent context's MCP server or another JSON client, send each document as a base64-encoded string. To send a larger trace, split it
+ * across calls that share a `sessionId`.
+ *
+ * `sessionId` groups related calls into one session. If you omit it, AWS Context generates one and returns it in the response so that you
+ * can reuse it.
+ *
+ * Each agent context can hold up to 100,000 trace documents. If a request would exceed this quota, it fails with
+ * `ServiceQuotaExceededException`, and AWS Context stores no documents. If a request fails for any other reason, AWS Context might have
+ * stored some of its documents. To store the rest without duplicates, retry with the same `clientToken`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -70,29 +85,36 @@ export interface PutTraceCommandOutput extends PutTraceResponse, __MetadataBeare
  * @see {@link ContextClientResolvedConfig | config} for ContextClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.</p>
+ *
+ * The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.</p>
+ *
+ * The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota. Check the quota that <code>quotaCode</code> names, reduce your usage, and then retry the request.</p>
+ *
+ * The request would exceed a service quota. Check the quota that `quotaCode` names, reduce your usage, and then retry the request.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.</p>
+ *
+ * You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an internal error. Retry the request.</p>
+ *
+ * The request failed because of an internal error. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because it exceeded a request rate quota. Wait, then retry the request.</p>
+ *
+ * The request was denied because it exceeded a request rate quota. Wait, then retry the request.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.</p>
+ *
+ * The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.
  *
  * @throws {@link ContextServiceException}
- * <p>Base exception class for all service exceptions from Context service.</p>
  *
+ * Base exception class for all service exceptions from Context service.
  *
  * @example Submit agent traces for analysis
  * ```javascript

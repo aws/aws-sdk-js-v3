@@ -23,37 +23,27 @@ export interface TranscribeAudioCommandInput extends TranscribeAudioRequest {}
 export interface TranscribeAudioCommandOutput extends TranscribeAudioResponse, __MetadataBearer {}
 
 /**
- * <p>Transcribes a media file and returns the transcript in the same response. There is
- *             no job to start and no status to poll.</p>
- *          <p>Use <code>TranscribeAudio</code> when you already have a complete media file and want
- *             the transcript right away. For large files, long audio, or bulk processing, use .</p>
- *          <p>You must include the following parameters in your <code>TranscribeAudio</code>
- *             request:</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <code>Media</code>: Your audio, either as inline bytes
- *                         (<code>MediaBytes</code>) or as the Amazon S3 location of a media
- *                     file (<code>MediaFileUri</code>).</p>
- *             </li>
- *             <li>
- *                <p>One of <code>Language</code> or <code>LanguageDetectionMode</code>: Specify
- *                     the language of your audio, or have Amazon Transcribe identify it.</p>
- *             </li>
- *          </ul>
- *          <p>Your audio must be between 0.5 seconds and 1 hour long. Supported formats are WAV,
- *             MP3, FLAC, M4A, MP4, Ogg, WebM, and AMR.</p>
- *          <p>If you send your audio in the request (<code>MediaBytes</code>), the file can be up to
- *             25 MB. If you provide an Amazon S3 location (<code>MediaFileUri</code>), the
- *             file can be up to 500 MB.</p>
- *          <p>Amazon Transcribe always turns on smart formatting, also known as inverse text
- *             normalization (ITN). It writes numbers, dates, currency, and similar items in their
- *             usual written form. For example, "one hundred" becomes "100". You can't turn smart
- *             formatting off.</p>
- *          <p>By default, Amazon Transcribe returns the transcript in
- *                 <code>TranscriptResponse</code>. If you include <code>OutputConfiguration</code>,
- *                 Amazon Transcribe writes the transcript to the Amazon S3 location you
- *             specify instead, and the response contains only that location.</p>
+ * Transcribes a media file and returns the transcript in the same response. There is no job to start and no status to poll.
+ *
+ * Use `TranscribeAudio` when you already have a complete media file and want the transcript right away. For large files, long audio, or
+ * bulk processing, use .
+ *
+ * You must include the following parameters in your `TranscribeAudio` request:
+ *
+ * - `Media`: Your audio, either as inline bytes (`MediaBytes`) or as the Amazon S3 location of a media file (`MediaFileUri`).
+ * - One of `Language` or `LanguageDetectionMode`: Specify the language of your audio, or have Amazon Transcribe identify it.
+ *
+ * Your audio must be between 0.5 seconds and 1 hour long. Supported formats are WAV, MP3, FLAC, M4A, MP4, Ogg, WebM, and AMR.
+ *
+ * If you send your audio in the request (`MediaBytes`), the file can be up to 25 MB. If you provide an Amazon S3 location
+ * (`MediaFileUri`), the file can be up to 500 MB.
+ *
+ * Amazon Transcribe always turns on smart formatting, also known as inverse text normalization (ITN). It writes numbers, dates, currency,
+ * and similar items in their usual written form. For example, "one hundred" becomes "100". You can't turn smart formatting off.
+ *
+ * By default, Amazon Transcribe returns the transcript in `TranscriptResponse`. If you include `OutputConfiguration`, Amazon Transcribe
+ * writes the transcript to the Amazon S3 location you specify instead, and the response contains only that location.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -182,23 +172,23 @@ export interface TranscribeAudioCommandOutput extends TranscribeAudioResponse, _
  * @see {@link TranscribeClientResolvedConfig | config} for TranscribeClient's `config` shape.
  *
  * @throws {@link BadRequestException} (client fault)
- *  <p>Your request didn't pass one or more validation tests. This can occur when a
- *             parameter has an invalid value, when you combine parameters in a way that isn't
- *             supported, when the entity you're trying to delete doesn't exist, or if it's in a
- *             non-terminal state (such as <code>IN PROGRESS</code>). See the exception message field
- *             for more information.</p>
+ *
+ * Your request didn't pass one or more validation tests. This can occur when a parameter has an invalid value, when you combine
+ * parameters in a way that isn't supported, when the entity you're trying to delete doesn't exist, or if it's in a non-terminal state
+ * (such as `IN PROGRESS`). See the exception message field for more information.
  *
  * @throws {@link InternalFailureException} (server fault)
- *  <p>There was an internal error. Check the error message, correct the issue, and try your
- *             request again.</p>
+ *
+ * There was an internal error. Check the error message, correct the issue, and try your request again.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>You've either sent too many requests or your input file is too long. Wait before
- *             retrying your request, or use a smaller file and try your request again.</p>
+ *
+ * You've either sent too many requests or your input file is too long. Wait before retrying your request, or use a smaller file and try
+ * your request again.
  *
  * @throws {@link TranscribeServiceException}
- * <p>Base exception class for all service exceptions from Transcribe service.</p>
  *
+ * Base exception class for all service exceptions from Transcribe service.
  *
  * @public
  */

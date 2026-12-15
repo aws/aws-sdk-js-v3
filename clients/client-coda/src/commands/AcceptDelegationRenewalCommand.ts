@@ -23,7 +23,10 @@ export interface AcceptDelegationRenewalCommandInput extends AcceptDelegationRen
 export interface AcceptDelegationRenewalCommandOutput extends AcceptDelegationRenewalOutput, __MetadataBearer {}
 
 /**
- * <p>Accepts a pending renewal and changes the delegation's expiration to its <code>ProposedExpiresAt</code> value. Only the customer that the delegation targets can call this operation, and only while the delegation is <code>ACCEPTED</code>, has not expired, and has a pending renewal. Otherwise, the operation fails with <code>ConflictException</code>.</p>
+ * Accepts a pending renewal and changes the delegation's expiration to its `ProposedExpiresAt` value. Only the customer that the
+ * delegation targets can call this operation, and only while the delegation is `ACCEPTED`, has not expired, and has a pending renewal.
+ * Otherwise, the operation fails with `ConflictException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -79,26 +82,32 @@ export interface AcceptDelegationRenewalCommandOutput extends AcceptDelegationRe
  * @see {@link CODAClientResolvedConfig | config} for CODAClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have permission to perform this action.</p>
+ *
+ * You don't have permission to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request was rejected because it conflicts with the current state of the resource.</p>
+ *
+ * The request was rejected because it conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed because of an unexpected server-side error.</p>
+ *
+ * The request failed because of an unexpected server-side error.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The request was rejected because it referenced a resource that does not exist.</p>
+ *
+ * The request was rejected because it referenced a resource that does not exist.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was rejected because of throttling.</p>
+ *
+ * The request was rejected because of throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request was rejected because the input is not valid.</p>
+ *
+ * The request was rejected because the input is not valid.
  *
  * @throws {@link CODAServiceException}
- * <p>Base exception class for all service exceptions from CODA service.</p>
  *
+ * Base exception class for all service exceptions from CODA service.
  *
  * @public
  */

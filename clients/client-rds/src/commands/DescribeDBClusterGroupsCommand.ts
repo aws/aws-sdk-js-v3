@@ -23,7 +23,8 @@ export interface DescribeDBClusterGroupsCommandInput extends DescribeDBClusterGr
 export interface DescribeDBClusterGroupsCommandOutput extends DescribeDBClusterGroupsResponse, __MetadataBearer {}
 
 /**
- * <p>Returns information about DB cluster groups.</p>
+ * Returns information about DB cluster groups.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -112,11 +113,12 @@ export interface DescribeDBClusterGroupsCommandOutput extends DescribeDBClusterG
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupNotFoundFault} (client fault)
- *  <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+ *
+ * The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To describe a DB cluster group
  * ```javascript

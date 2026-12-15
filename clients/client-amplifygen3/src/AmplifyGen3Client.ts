@@ -627,7 +627,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -667,12 +668,15 @@ export type AmplifyGen3ClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of AmplifyGen3Client class. This is resolved and normalized from the {@link AmplifyGen3ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of AmplifyGen3Client class. This is resolved and normalized from the
+ *  {@link AmplifyGen3ClientConfig | constructor configuration interface}.
  */
 export interface AmplifyGen3ClientResolvedConfig extends AmplifyGen3ClientResolvedConfigType {}
 
 /**
- * <p>Provides API operations to create and manage Amplify Gen 3 apps, environments, deployments, custom domains, integrations, and related resources.</p>
+ * Provides API operations to create and manage Amplify Gen 3 apps, environments, deployments, custom domains, integrations, and related
+ * resources.
+ *
  * @public
  */
 export class AmplifyGen3Client extends __Client<
@@ -682,7 +686,8 @@ export class AmplifyGen3Client extends __Client<
   AmplifyGen3ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of AmplifyGen3Client class. This is resolved and normalized from the {@link AmplifyGen3ClientConfig | constructor configuration interface}.
+   * The resolved configuration of AmplifyGen3Client class. This is resolved and normalized from the
+   * {@link AmplifyGen3ClientConfig | constructor configuration interface}.
    */
   readonly config: AmplifyGen3ClientResolvedConfig;
 

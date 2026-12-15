@@ -23,24 +23,26 @@ export interface RestoreDomainCommandInput extends RestoreDomainRequest {}
 export interface RestoreDomainCommandOutput extends RestoreDomainResponse, __MetadataBearer {}
 
 /**
- * <p>Restores a domain that has expired, or was deleted, before it becomes available
- * 			for others to register. The cost of restoring your domain is billed to your Amazon Web Services account.</p>
- *          <p>Not every TLD registry supports restoring domains, and the period during which a
- * 			domain can be restored varies by TLD. To find out whether your domain can be restored
- * 			and the period during which you can restore it, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/registrar-tld-list.html">Domains that you can
- * 				register with Amazon Route 53</a> in the <i>Amazon Route 53 Developer
- * 				Guide</i>.</p>
- *          <important>
- *             <p>Restoring a domain typically costs more, and sometimes much more, than registering
- * 				or renewing a domain. To get the restoration price for a domain before you restore
- * 				it, use <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetDomainPrices.html">GetDomainPrices</a>.</p>
- *          </important>
- *          <p>Restoration is asynchronous. The response includes an operation ID that you can use
- * 			with <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetOperationDetail.html">GetOperationDetail</a> to track the progress of the request. When the restoration
- * 			succeeds, the domain reappears in the response to <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ListDomains.html">ListDomains</a>.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-restore-expired.html">Restoring an
- * 				expired or deleted domain</a> in the <i>Amazon Route 53 Developer
- * 				Guide</i>.</p>
+ * Restores a domain that has expired, or was deleted, before it becomes available for others to register. The cost of restoring your
+ * domain is billed to your Amazon Web Services account.
+ *
+ * Not every TLD registry supports restoring domains, and the period during which a domain can be restored varies by TLD. To find out
+ * whether your domain can be restored and the period during which you can restore it, see [Domains that you can register with Amazon
+ * Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/registrar-tld-list.html) in the *Amazon Route 53 Developer Guide*.
+ *
+ * > **Important:** Restoring a domain typically costs more, and sometimes much more, than registering or renewing a domain. To get the
+ * > restoration price for a domain before you restore it, use
+ * > [GetDomainPrices](https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetDomainPrices.html).
+ *
+ * Restoration is asynchronous. The response includes an operation ID that you can use with
+ * [GetOperationDetail](https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_GetOperationDetail.html) to track the progress
+ * of the request. When the restoration succeeds, the domain reappears in the response to
+ * [ListDomains](https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ListDomains.html).
+ *
+ * For more information, see [Restoring an expired or deleted
+ * domain](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/domain-restore-expired.html) in the *Amazon Route 53 Developer
+ * Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -71,24 +73,26 @@ export interface RestoreDomainCommandOutput extends RestoreDomainResponse, __Met
  * @see {@link Route53DomainsClientResolvedConfig | config} for Route53DomainsClient's `config` shape.
  *
  * @throws {@link DuplicateRequest} (client fault)
- *  <p>The request is already in progress for the domain.</p>
+ *
+ * The request is already in progress for the domain.
  *
  * @throws {@link InvalidInput} (client fault)
- *  <p>The requested item is not acceptable. For example, for APIs that accept a domain name,
- * 			the request might specify a domain name that doesn't belong to the account that
- * 			submitted the request. For <code>AcceptDomainTransferFromAnotherAwsAccount</code>, the
- * 			password might be invalid.</p>
+ *
+ * The requested item is not acceptable. For example, for APIs that accept a domain name, the request might specify a domain name that
+ * doesn't belong to the account that submitted the request. For `AcceptDomainTransferFromAnotherAwsAccount`, the password might be
+ * invalid.
  *
  * @throws {@link OperationLimitExceeded} (client fault)
- *  <p>The number of operations or jobs running exceeded the allowed threshold for the
- * 			account.</p>
+ *
+ * The number of operations or jobs running exceeded the allowed threshold for the account.
  *
  * @throws {@link UnsupportedTLD} (client fault)
- *  <p>Amazon Route 53 does not support this top-level domain (TLD).</p>
+ *
+ * Amazon Route 53 does not support this top-level domain (TLD).
  *
  * @throws {@link Route53DomainsServiceException}
- * <p>Base exception class for all service exceptions from Route53Domains service.</p>
  *
+ * Base exception class for all service exceptions from Route53Domains service.
  *
  * @public
  */

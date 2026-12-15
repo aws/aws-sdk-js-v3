@@ -23,7 +23,8 @@ export interface ListSpacesCommandInput extends ListSpacesRequest {}
 export interface ListSpacesCommandOutput extends ListSpacesResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the spaces in your account in the current Region.</p>
+ * Lists the spaces in your account in the current Region.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -60,20 +61,26 @@ export interface ListSpacesCommandOutput extends ListSpacesResponse, __MetadataB
  * @see {@link OpenSearchMemoryClientResolvedConfig | config} for OpenSearchMemoryClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this operation. To use this operation, you must have AWS Identity and Access Management (IAM) permissions for the operation, and on the resource it acts on. If the space uses a customer managed AWS Key Management Service (AWS KMS) key, you must also have permission to use the key.</p>
+ *
+ * You don't have sufficient access to perform this operation. To use this operation, you must have AWS Identity and Access Management
+ * (IAM) permissions for the operation, and on the resource it acts on. If the space uses a customer managed AWS Key Management Service
+ * (AWS KMS) key, you must also have permission to use the key.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The service couldn't process the request because of an internal error. Retry the request.</p>
+ *
+ * The service couldn't process the request because of an internal error. Retry the request.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The service throttled the request. Retry the request with exponential backoff.</p>
+ *
+ * The service throttled the request. Retry the request with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request isn't valid. The <code>reason</code>, <code>message</code>, and <code>fieldList</code> members describe the problem. Fix the request, and then try again.</p>
+ *
+ * The request isn't valid. The `reason`, `message`, and `fieldList` members describe the problem. Fix the request, and then try again.
  *
  * @throws {@link OpenSearchMemoryServiceException}
- * <p>Base exception class for all service exceptions from OpenSearchMemory service.</p>
  *
+ * Base exception class for all service exceptions from OpenSearchMemory service.
  *
  * @public
  */

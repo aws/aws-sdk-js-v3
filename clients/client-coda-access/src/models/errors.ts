@@ -4,7 +4,8 @@ import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/
 import { CODAAccessServiceException as __BaseException } from "./CODAAccessServiceException";
 
 /**
- * <p>You don't have permission to perform this action.</p>
+ * You don't have permission to perform this action.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -12,7 +13,8 @@ export class AccessDeniedException extends __BaseException {
   readonly name = "AccessDeniedException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;
@@ -31,7 +33,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request failed because of an unexpected server-side error.</p>
+ * The request failed because of an unexpected server-side error.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -40,7 +43,8 @@ export class InternalServerException extends __BaseException {
   readonly $fault = "server" as const;
   $retryable = {};
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;
@@ -59,7 +63,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The request was rejected because of throttling.</p>
+ * The request was rejected because of throttling.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -70,7 +75,8 @@ export class ThrottlingException extends __BaseException {
     throttling: true,
   };
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;
@@ -89,7 +95,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The request was rejected because the input is not valid.</p>
+ * The request was rejected because the input is not valid.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -97,7 +104,8 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The error description.</p>
+   * The error description.
+   *
    * @public
    */
   Message: string | undefined;

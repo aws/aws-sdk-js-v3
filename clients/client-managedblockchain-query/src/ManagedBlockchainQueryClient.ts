@@ -264,7 +264,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -304,18 +305,18 @@ export type ManagedBlockchainQueryClientResolvedConfigType = __SmithyResolvedCon
 /**
  * @public
  *
- *  The resolved configuration interface of ManagedBlockchainQueryClient class. This is resolved and normalized from the {@link ManagedBlockchainQueryClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ManagedBlockchainQueryClient class. This is resolved and normalized from the
+ *  {@link ManagedBlockchainQueryClientConfig | constructor configuration interface}.
  */
 export interface ManagedBlockchainQueryClientResolvedConfig extends ManagedBlockchainQueryClientResolvedConfigType {}
 
 /**
- * <p>Amazon Managed Blockchain (AMB) Query provides you with convenient access to multi-blockchain network data, which makes
- *         it easier for you to extract contextual data related to blockchain activity. You can use AMB Query to
- *         read data from public blockchain networks, such as Bitcoin Mainnet and Ethereum Mainnet. You can
- *         also get information such as the current and historical balances of addresses, or you can get a
- *         list of blockchain transactions for a given time period. Additionally, you can get details of a
- *         given transaction, such as transaction events, which you can further analyze or use in business
- *         logic for your applications.</p>
+ * Amazon Managed Blockchain (AMB) Query provides you with convenient access to multi-blockchain network data, which makes it easier for
+ * you to extract contextual data related to blockchain activity. You can use AMB Query to read data from public blockchain networks, such
+ * as Bitcoin Mainnet and Ethereum Mainnet. You can also get information such as the current and historical balances of addresses, or you
+ * can get a list of blockchain transactions for a given time period. Additionally, you can get details of a given transaction, such as
+ * transaction events, which you can further analyze or use in business logic for your applications.
+ *
  * @public
  */
 export class ManagedBlockchainQueryClient extends __Client<
@@ -325,7 +326,8 @@ export class ManagedBlockchainQueryClient extends __Client<
   ManagedBlockchainQueryClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ManagedBlockchainQueryClient class. This is resolved and normalized from the {@link ManagedBlockchainQueryClientConfig | constructor configuration interface}.
+   * The resolved configuration of ManagedBlockchainQueryClient class. This is resolved and normalized from the
+   * {@link ManagedBlockchainQueryClientConfig | constructor configuration interface}.
    */
   readonly config: ManagedBlockchainQueryClientResolvedConfig;
 

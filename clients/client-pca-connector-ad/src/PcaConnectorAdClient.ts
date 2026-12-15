@@ -339,7 +339,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -379,12 +380,17 @@ export type PcaConnectorAdClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of PcaConnectorAdClient class. This is resolved and normalized from the {@link PcaConnectorAdClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PcaConnectorAdClient class. This is resolved and normalized from the
+ *  {@link PcaConnectorAdClientConfig | constructor configuration interface}.
  */
 export interface PcaConnectorAdClientResolvedConfig extends PcaConnectorAdClientResolvedConfigType {}
 
 /**
- * <p>Amazon Web Services Private CA Connector for Active Directory creates a connector between Amazon Web Services Private CA and Active Directory (AD) that enables you to provision security certificates for AD signed by a private CA that you own. For more information, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/ad-connector.html">Amazon Web Services Private CA Connector for Active Directory</a>.</p>
+ * Amazon Web Services Private CA Connector for Active Directory creates a connector between Amazon Web Services Private CA and Active
+ * Directory (AD) that enables you to provision security certificates for AD signed by a private CA that you own. For more information,
+ * see [Amazon Web Services Private CA Connector for Active
+ * Directory](https://docs.aws.amazon.com/privateca/latest/userguide/ad-connector.html).
+ *
  * @public
  */
 export class PcaConnectorAdClient extends __Client<
@@ -394,7 +400,8 @@ export class PcaConnectorAdClient extends __Client<
   PcaConnectorAdClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PcaConnectorAdClient class. This is resolved and normalized from the {@link PcaConnectorAdClientConfig | constructor configuration interface}.
+   * The resolved configuration of PcaConnectorAdClient class. This is resolved and normalized from the
+   * {@link PcaConnectorAdClientConfig | constructor configuration interface}.
    */
   readonly config: PcaConnectorAdClientResolvedConfig;
 

@@ -23,7 +23,8 @@ export interface CreateSubscriptionDefinitionCommandInput extends CreateSubscrip
 export interface CreateSubscriptionDefinitionCommandOutput extends CreateSubscriptionDefinitionResponse, __MetadataBearer {}
 
 /**
- * Creates a subscription definition. You may provide the initial version of the subscription definition now or use ''CreateSubscriptionDefinitionVersion'' at a later time.
+ * Creates a subscription definition. You may provide the initial version of the subscription definition now or use
+ * ''CreateSubscriptionDefinitionVersion'' at a later time.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,8 +74,8 @@ export interface CreateSubscriptionDefinitionCommandOutput extends CreateSubscri
  *  General error information.
  *
  * @throws {@link GreengrassServiceException}
- * <p>Base exception class for all service exceptions from Greengrass service.</p>
  *
+ * Base exception class for all service exceptions from Greengrass service.
  *
  * @public
  */

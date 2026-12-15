@@ -23,7 +23,27 @@ export interface AssociatePublisherCommandInput extends AssociatePublisherReques
 export interface AssociatePublisherCommandOutput extends AssociatePublisherResponse, __MetadataBearer {}
 
 /**
- * <p>Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain. The registry record must be <code>APPROVED</code>, and the publisher must be <code>ACTIVE</code>. A registry record supports only one publisher association. The new association starts in <code>PENDING_APPROVAL</code>. A curator approves or rejects it by calling <code>UpdatePublisherAssociationApprovalStatus</code>.</p> <p>The request fails with <code>ConflictException</code> in these cases:</p> <ul> <li> <p>The publisher isn't <code>ACTIVE</code>. Call <code>GetPublisher</code> to check its status.</p> </li> <li> <p>The registry record already has an association. To change it, call <code>DisassociatePublisher</code> first.</p> </li> <li> <p>Another registry record already uses the same public identifier. Specify a different <code>subdomain</code> or different <code>categories</code>.</p> </li> </ul> <p>To retry safely, repeat the request with the same <code>clientToken</code>. A retry returns the original association instead of failing.</p> <p>If the publisher has reached its association quota, the request fails with <code>ServiceQuotaExceededException</code>. You can remove an unused association or request a quota increase.</p> <p>If your account doesn't own the registry record, the request fails with <code>AccessDeniedException</code>. Call the operation from the account that owns the registry record.</p> <p>If a service that the request depends on is temporarily unavailable, the request fails with <code>DependencyException</code>. Retry the request.</p>
+ * Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under
+ * the publisher's verified domain. The registry record must be `APPROVED`, and the publisher must be `ACTIVE`. A registry record supports
+ * only one publisher association. The new association starts in `PENDING_APPROVAL`. A curator approves or rejects it by calling
+ * `UpdatePublisherAssociationApprovalStatus`.
+ *
+ * The request fails with `ConflictException` in these cases:
+ *
+ * - The publisher isn't `ACTIVE`. Call `GetPublisher` to check its status.
+ * - The registry record already has an association. To change it, call `DisassociatePublisher` first.
+ * - Another registry record already uses the same public identifier. Specify a different `subdomain` or different `categories`.
+ *
+ * To retry safely, repeat the request with the same `clientToken`. A retry returns the original association instead of failing.
+ *
+ * If the publisher has reached its association quota, the request fails with `ServiceQuotaExceededException`. You can remove an unused
+ * association or request a quota increase.
+ *
+ * If your account doesn't own the registry record, the request fails with `AccessDeniedException`. Call the operation from the account
+ * that owns the registry record.
+ *
+ * If a service that the request depends on is temporarily unavailable, the request fails with `DependencyException`. Retry the request.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -60,29 +80,36 @@ export interface AssociatePublisherCommandOutput extends AssociatePublisherRespo
  * @see {@link AgentRegistryControlClientResolvedConfig | config} for AgentRegistryControlClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The caller is not authorized to perform the requested action.</p>
+ *
+ * The caller is not authorized to perform the requested action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource.</p>
+ *
+ * The request conflicts with the current state of the resource.
  *
  * @throws {@link DependencyException} (server fault)
- *  <p>A service that the request depends on returned an error or was unavailable. Retry the request.</p>
+ *
+ * A service that the request depends on returned an error or was unavailable. Retry the request.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request failed due to an unexpected internal error; the caller may retry.</p>
+ *
+ * The request failed due to an unexpected internal error; the caller may retry.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota.</p>
+ *
+ * The request would exceed a service quota.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling; the caller may retry after a delay.</p>
+ *
+ * The request was denied due to request throttling; the caller may retry after a delay.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation of one or more input fields.</p>
+ *
+ * The request failed validation of one or more input fields.
  *
  * @throws {@link AgentRegistryControlServiceException}
- * <p>Base exception class for all service exceptions from AgentRegistryControl service.</p>
  *
+ * Base exception class for all service exceptions from AgentRegistryControl service.
  *
  * @public
  */

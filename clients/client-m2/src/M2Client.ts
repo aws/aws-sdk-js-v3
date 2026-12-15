@@ -405,7 +405,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -445,16 +446,17 @@ export type M2ClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHan
 /**
  * @public
  *
- *  The resolved configuration interface of M2Client class. This is resolved and normalized from the {@link M2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of M2Client class. This is resolved and normalized from the
+ *  {@link M2ClientConfig | constructor configuration interface}.
  */
 export interface M2ClientResolvedConfig extends M2ClientResolvedConfigType {}
 
 /**
- * <p>Amazon Web Services Mainframe Modernization provides tools and resources to help you plan and implement migration and
- *          modernization from mainframes to Amazon Web Services managed runtime environments. It provides tools for
- *          analyzing existing mainframe applications, developing or updating mainframe applications
- *          using COBOL or PL/I, and implementing an automated pipeline for continuous integration and
- *          continuous delivery (CI/CD) of the applications.</p>
+ * Amazon Web Services Mainframe Modernization provides tools and resources to help you plan and implement migration and modernization
+ * from mainframes to Amazon Web Services managed runtime environments. It provides tools for analyzing existing mainframe applications,
+ * developing or updating mainframe applications using COBOL or PL/I, and implementing an automated pipeline for continuous integration
+ * and continuous delivery (CI/CD) of the applications.
+ *
  * @public
  */
 export class M2Client extends __Client<
@@ -464,7 +466,8 @@ export class M2Client extends __Client<
   M2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of M2Client class. This is resolved and normalized from the {@link M2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of M2Client class. This is resolved and normalized from the
+   * {@link M2ClientConfig | constructor configuration interface}.
    */
   readonly config: M2ClientResolvedConfig;
 

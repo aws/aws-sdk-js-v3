@@ -2174,7 +2174,9 @@ export interface AmplifyGen3 {
 }
 
 /**
- * <p>Provides API operations to create and manage Amplify Gen 3 apps, environments, deployments, custom domains, integrations, and related resources.</p>
+ * Provides API operations to create and manage Amplify Gen 3 apps, environments, deployments, custom domains, integrations, and related
+ * resources.
+ *
  * @public
  */
 export class AmplifyGen3 extends AmplifyGen3Client implements AmplifyGen3 {}

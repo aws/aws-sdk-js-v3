@@ -23,17 +23,13 @@ export interface GetVoiceCommandInput extends GetVoiceInput {}
 export interface GetVoiceCommandOutput extends GetVoiceOutput, __MetadataBearer {}
 
 /**
- * <p>Returns the status and properties of a custom voice. Use this
- *       operation after <code>CreateVoice</code> to check whether the status of
- *       the voice is <code>active</code> or <code>failed</code>. Unlike
- *       <code>DescribeVoices</code>, <code>GetVoice</code> also returns
- *       <code>Arn</code>, <code>VoiceCreationData</code>,
- *       <code>CustomerManagedEncryption</code>, and
- *       <code>StatusReason</code>. If no custom voice with the specified ID exists
- *       in your account and Region, the request fails with
- *       <code>ResourceNotFoundException</code>.</p>
- *          <p>This operation requires permissions to perform the
- *       <code>polly:GetVoice</code> action.</p>
+ * Returns the status and properties of a custom voice. Use this operation after `CreateVoice` to check whether the status of the voice is
+ * `active` or `failed`. Unlike `DescribeVoices`, `GetVoice` also returns `Arn`, `VoiceCreationData`, `CustomerManagedEncryption`, and
+ * `StatusReason`. If no custom voice with the specified ID exists in your account and Region, the request fails with
+ * `ResourceNotFoundException`.
+ *
+ * This operation requires permissions to perform the `polly:GetVoice` action.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -94,22 +90,25 @@ export interface GetVoiceCommandOutput extends GetVoiceOutput, __MetadataBearer 
  * @see {@link PollyClientResolvedConfig | config} for PollyClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>Amazon Polly can't find the specified resource. Verify that the resource
- *       exists in the Amazon Web Services account and Region of the request and that its ARN or
- *       ID is spelled correctly, and then try again.</p>
+ *
+ * Amazon Polly can't find the specified resource. Verify that the resource exists in the Amazon Web Services account and Region of the
+ * request and that its ARN or ID is spelled correctly, and then try again.
  *
  * @throws {@link ServiceFailureException} (server fault)
- *  <p>An unknown condition has caused a service failure.</p>
+ *
+ * An unknown condition has caused a service failure.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because of request throttling.</p>
+ *
+ * The request was denied because of request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *
+ * The input fails to satisfy the constraints specified by the service.
  *
  * @throws {@link PollyServiceException}
- * <p>Base exception class for all service exceptions from Polly service.</p>
  *
+ * Base exception class for all service exceptions from Polly service.
  *
  * @public
  */

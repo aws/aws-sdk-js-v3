@@ -70,9 +70,8 @@ export interface UploadArchiveCommandOutput extends ArchiveCreationOutput, __Met
  * @throws {@link ServiceUnavailableException} (server fault)
  *
  * @throws {@link GlacierServiceException}
- * <p>Base exception class for all service exceptions from Glacier service.</p>
  *
- *
+ * Base exception class for all service exceptions from Glacier service.
  */
 export class UploadArchiveCommand extends command<UploadArchiveCommandInput, UploadArchiveCommandOutput>(
   _ep0,

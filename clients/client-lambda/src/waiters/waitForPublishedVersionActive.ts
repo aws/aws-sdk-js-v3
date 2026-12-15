@@ -50,7 +50,8 @@ const checkState = async (client: LambdaClient, input: GetFunctionConfigurationC
   return { state: WaiterState.RETRY, reason };
 };
 /**
- * Waits for the published version's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new version is published.
+ * Waits for the published version's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new
+ * version is published.
  *  @deprecated Use waitUntilPublishedVersionActive instead. waitForPublishedVersionActive does not throw error in non-success cases.
  */
 export const waitForPublishedVersionActive = async (
@@ -61,7 +62,8 @@ export const waitForPublishedVersionActive = async (
   return createWaiter({ ...serviceDefaults, ...params }, input, checkState);
 };
 /**
- * Waits for the published version's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new version is published.
+ * Waits for the published version's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new
+ * version is published.
  *  @param params - Waiter configuration options.
  *  @param input - The input to GetFunctionConfigurationCommand for polling.
  */

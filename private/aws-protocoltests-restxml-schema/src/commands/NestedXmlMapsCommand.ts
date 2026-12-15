@@ -69,9 +69,8 @@ export interface NestedXmlMapsCommandOutput extends NestedXmlMapsResponse, __Met
  * @see {@link RestXmlProtocolClientResolvedConfig | config} for RestXmlProtocolClient's `config` shape.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  */
 export class NestedXmlMapsCommand extends command<NestedXmlMapsCommandInput, NestedXmlMapsCommandOutput>(
   _ep0,

@@ -312,7 +312,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -352,13 +353,17 @@ export type TimestreamInfluxDBClientResolvedConfigType = __SmithyResolvedConfigu
 /**
  * @public
  *
- *  The resolved configuration interface of TimestreamInfluxDBClient class. This is resolved and normalized from the {@link TimestreamInfluxDBClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of TimestreamInfluxDBClient class. This is resolved and normalized from the
+ *  {@link TimestreamInfluxDBClientConfig | constructor configuration interface}.
  */
 export interface TimestreamInfluxDBClientResolvedConfig extends TimestreamInfluxDBClientResolvedConfigType {}
 
 /**
- * <p>Amazon Timestream for InfluxDB is a managed time-series database engine that makes it
- *             easy for application developers and DevOps teams to run InfluxDB databases on Amazon Web Services for near real-time time-series applications using open-source APIs. With Amazon Timestream for InfluxDB, it is easy to set up, operate, and scale time-series workloads that can answer queries with single-digit millisecond query response time.</p>
+ * Amazon Timestream for InfluxDB is a managed time-series database engine that makes it easy for application developers and DevOps teams
+ * to run InfluxDB databases on Amazon Web Services for near real-time time-series applications using open-source APIs. With Amazon
+ * Timestream for InfluxDB, it is easy to set up, operate, and scale time-series workloads that can answer queries with single-digit
+ * millisecond query response time.
+ *
  * @public
  */
 export class TimestreamInfluxDBClient extends __Client<
@@ -368,7 +373,8 @@ export class TimestreamInfluxDBClient extends __Client<
   TimestreamInfluxDBClientResolvedConfig
 > {
   /**
-   * The resolved configuration of TimestreamInfluxDBClient class. This is resolved and normalized from the {@link TimestreamInfluxDBClientConfig | constructor configuration interface}.
+   * The resolved configuration of TimestreamInfluxDBClient class. This is resolved and normalized from the
+   * {@link TimestreamInfluxDBClientConfig | constructor configuration interface}.
    */
   readonly config: TimestreamInfluxDBClientResolvedConfig;
 

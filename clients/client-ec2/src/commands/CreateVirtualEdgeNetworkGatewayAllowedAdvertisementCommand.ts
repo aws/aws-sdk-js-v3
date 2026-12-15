@@ -26,18 +26,17 @@ export interface CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput
 export interface CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput extends CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult, __MetadataBearer {}
 
 /**
- * <p>Creates an allowed advertisement for a virtual edge network gateway.</p>
- *          <p>An allowed advertisement specifies a CIDR block that the virtual edge network gateway is allowed to advertise, and where the CIDR block can be advertised.</p>
- *          <p>Specify one of the following combinations:</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <code>IpamPoolId</code> and exactly one of <code>Ipv4CidrBlock</code> or <code>Ipv6CidrBlock</code>, to allow a CIDR block from an IPAM pool.</p>
- *             </li>
- *             <li>
- *                <p>Exactly one of <code>Ipv4NetmaskLength</code> or <code>Ipv6NetmaskLength</code>, without <code>IpamPoolId</code> or a CIDR block, to have Amazon allocate a CIDR block of that size for you.</p>
- *             </li>
- *          </ul>
+ * Creates an allowed advertisement for a virtual edge network gateway.
+ *
+ * An allowed advertisement specifies a CIDR block that the virtual edge network gateway is allowed to advertise, and where the CIDR block
+ * can be advertised.
+ *
+ * Specify one of the following combinations:
+ *
+ * - `IpamPoolId` and exactly one of `Ipv4CidrBlock` or `Ipv6CidrBlock`, to allow a CIDR block from an IPAM pool.
+ * - Exactly one of `Ipv4NetmaskLength` or `Ipv6NetmaskLength`, without `IpamPoolId` or a CIDR block, to have Amazon allocate a CIDR block
+ *   of that size for you.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -84,8 +83,8 @@ export interface CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutpu
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To allow a CIDR block from an IPAM pool to be advertised
  * ```javascript

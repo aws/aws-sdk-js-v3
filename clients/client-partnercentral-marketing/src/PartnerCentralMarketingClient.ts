@@ -336,7 +336,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -376,7 +377,8 @@ export type PartnerCentralMarketingClientResolvedConfigType = __SmithyResolvedCo
 /**
  * @public
  *
- *  The resolved configuration interface of PartnerCentralMarketingClient class. This is resolved and normalized from the {@link PartnerCentralMarketingClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PartnerCentralMarketingClient class. This is resolved and normalized from the
+ *  {@link PartnerCentralMarketingClientConfig | constructor configuration interface}.
  */
 export interface PartnerCentralMarketingClientResolvedConfig extends PartnerCentralMarketingClientResolvedConfigType {}
 
@@ -391,7 +393,8 @@ export class PartnerCentralMarketingClient extends __Client<
   PartnerCentralMarketingClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PartnerCentralMarketingClient class. This is resolved and normalized from the {@link PartnerCentralMarketingClientConfig | constructor configuration interface}.
+   * The resolved configuration of PartnerCentralMarketingClient class. This is resolved and normalized from the
+   * {@link PartnerCentralMarketingClientConfig | constructor configuration interface}.
    */
   readonly config: PartnerCentralMarketingClientResolvedConfig;
 

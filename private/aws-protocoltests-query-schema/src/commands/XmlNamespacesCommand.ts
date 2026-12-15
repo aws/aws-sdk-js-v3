@@ -54,9 +54,8 @@ export interface XmlNamespacesCommandOutput extends XmlNamespacesOutput, __Metad
  * @see {@link QueryProtocolClientResolvedConfig | config} for QueryProtocolClient's `config` shape.
  *
  * @throws {@link QueryProtocolServiceException}
- * <p>Base exception class for all service exceptions from QueryProtocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from QueryProtocol service.
  */
 export class XmlNamespacesCommand extends command<XmlNamespacesCommandInput, XmlNamespacesCommandOutput>(
   _ep0,

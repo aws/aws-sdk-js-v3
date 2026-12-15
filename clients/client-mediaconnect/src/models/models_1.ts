@@ -94,19 +94,22 @@ import type {
  */
 export interface DescribeFlowRequest {
   /**
-   * <p> The ARN of the flow that you want to describe.</p>
+   * The ARN of the flow that you want to describe.
+   *
    * @public
    */
   FlowArn: string | undefined;
 }
 
 /**
- * <p> Messages that provide the state of the flow.</p>
+ * Messages that provide the state of the flow.
+ *
  * @public
  */
 export interface Messages {
   /**
-   * <p> A list of errors that might have been generated from processes on this flow.</p>
+   * A list of errors that might have been generated from processes on this flow.
+   *
    * @public
    */
   Errors: string[] | undefined;
@@ -117,13 +120,15 @@ export interface Messages {
  */
 export interface DescribeFlowResponse {
   /**
-   * <p>The flow that you requested a description of. </p>
+   * The flow that you requested a description of.
+   *
    * @public
    */
   Flow?: Flow | undefined;
 
   /**
-   * <p> Any errors that apply currently to the flow. If there are no errors, MediaConnect will not include this field in the response. </p>
+   * Any errors that apply currently to the flow. If there are no errors, MediaConnect will not include this field in the response.
+   *
    * @public
    */
   Messages?: Messages | undefined;
@@ -134,175 +139,210 @@ export interface DescribeFlowResponse {
  */
 export interface DescribeFlowSourceMetadataRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow.</p>
+   * The Amazon Resource Name (ARN) of the flow.
+   *
    * @public
    */
   FlowArn: string | undefined;
 }
 
 /**
- * <p> Metadata about the audio and video media that is part of the NDI® source content. This includes details about the individual media streams. </p>
+ * Metadata about the audio and video media that is part of the NDI® source content. This includes details about the individual media
+ * streams.
+ *
  * @public
  */
 export interface NdiMediaInfo {
   /**
-   * <p> A list of the individual media streams that make up the NDI source. This includes details about each stream's codec, resolution, frame rate, audio channels, and other parameters. </p>
+   * A list of the individual media streams that make up the NDI source. This includes details about each stream's codec, resolution, frame
+   * rate, audio channels, and other parameters.
+   *
    * @public
    */
   Streams: NdiMediaStreamInfo[] | undefined;
 }
 
 /**
- * <p> Comprehensive information about the NDI® source that's associated with a flow. This includes the currently active NDI source, a list of all discovered NDI senders, metadata about the media streams, and any relevant status messages. </p>
+ * Comprehensive information about the NDI® source that's associated with a flow. This includes the currently active NDI source, a list of
+ * all discovered NDI senders, metadata about the media streams, and any relevant status messages.
+ *
  * @public
  */
 export interface NdiSourceMetadataInfo {
   /**
-   * <p> The connected NDI sender that's currently sending source content to the flow's NDI source. </p>
+   * The connected NDI sender that's currently sending source content to the flow's NDI source.
+   *
    * @public
    */
   ActiveSource?: NdiSourceInfo | undefined;
 
   /**
-   * <p> A list of the available upstream NDI senders aggregated from all of your configured discovery servers. </p>
+   * A list of the available upstream NDI senders aggregated from all of your configured discovery servers.
+   *
    * @public
    */
   DiscoveredSources: NdiSourceInfo[] | undefined;
 
   /**
-   * <p> Detailed information about the media streams (video, audio, and so on) that are part of the active NDI source. </p>
+   * Detailed information about the media streams (video, audio, and so on) that are part of the active NDI source.
+   *
    * @public
    */
   MediaInfo: NdiMediaInfo | undefined;
 
   /**
-   * <p> Any status messages or error codes related to the NDI source and its metadata. </p>
+   * Any status messages or error codes related to the NDI source and its metadata.
+   *
    * @public
    */
   Messages: MessageDetail[] | undefined;
 }
 
 /**
- * <p>Information about a single audio or video stream that is part of an RTMP source. This includes details about the stream type, codec, resolution, frame rate, audio channels, and sample rate.</p>
+ * Information about a single audio or video stream that is part of an RTMP source. This includes details about the stream type, codec,
+ * resolution, frame rate, audio channels, and sample rate.
+ *
  * @public
  */
 export interface RtmpMediaStreamInfo {
   /**
-   * <p>A unique identifier for the stream.</p>
+   * A unique identifier for the stream.
+   *
    * @public
    */
   StreamId: number | undefined;
 
   /**
-   * <p>The type of stream (for example, <code>VIDEO</code> or <code>AUDIO</code>).</p>
+   * The type of stream (for example, `VIDEO` or `AUDIO`).
+   *
    * @public
    */
   StreamType: SourceMediaStreamType | undefined;
 
   /**
-   * <p>The codec used for the stream.</p>
+   * The codec used for the stream.
+   *
    * @public
    */
   Codec: string | undefined;
 
   /**
-   * <p>The number of video frames displayed per second. Used when the <code>streamType</code> is <code>VIDEO</code>.</p>
+   * The number of video frames displayed per second. Used when the `streamType` is `VIDEO`.
+   *
    * @public
    */
   FrameRate?: string | undefined;
 
   /**
-   * <p>The width and height dimensions of the video frame in pixels. Used when the <code>streamType</code> is <code>VIDEO</code>.</p>
+   * The width and height dimensions of the video frame in pixels. Used when the `streamType` is `VIDEO`.
+   *
    * @public
    */
   FrameResolution?: FrameResolution | undefined;
 
   /**
-   * <p>The method used to display video frames. Used when the <code>streamType</code> is <code>VIDEO</code>.</p>
+   * The method used to display video frames. Used when the `streamType` is `VIDEO`.
+   *
    * @public
    */
   ScanMode?: ScanMode | undefined;
 
   /**
-   * <p>The color signaling of the video stream. Used when the <code>streamType</code> is <code>VIDEO</code>.</p>
+   * The color signaling of the video stream. Used when the `streamType` is `VIDEO`.
+   *
    * @public
    */
   Color?: ColorInformation | undefined;
 
   /**
-   * <p>The number of audio channels in the stream. Used when the <code>streamType</code> is <code>AUDIO</code>.</p>
+   * The number of audio channels in the stream. Used when the `streamType` is `AUDIO`.
+   *
    * @public
    */
   Channels?: number | undefined;
 
   /**
-   * <p>The number of audio samples captured per second. Used when the <code>streamType</code> is <code>AUDIO</code>.</p>
+   * The number of audio samples captured per second. Used when the `streamType` is `AUDIO`.
+   *
    * @public
    */
   SampleRate?: number | undefined;
 
   /**
-   * <p>The sample bit size used by the audio stream. Used when the <code>streamType</code> is <code>AUDIO</code>.</p>
+   * The sample bit size used by the audio stream. Used when the `streamType` is `AUDIO`.
+   *
    * @public
    */
   SampleSize?: number | undefined;
 
   /**
-   * <p>The language of the audio stream. Used when the <code>streamType</code> is <code>AUDIO</code>.</p>
+   * The language of the audio stream. Used when the `streamType` is `AUDIO`.
+   *
    * @public
    */
   Language?: string | undefined;
 }
 
 /**
- * <p>Metadata about the audio and video media that is part of the RTMP source content. This includes details about the individual streams.</p>
+ * Metadata about the audio and video media that is part of the RTMP source content. This includes details about the individual streams.
+ *
  * @public
  */
 export interface RtmpMediaInfo {
   /**
-   * <p>A list of the individual audio and video streams that make up the RTMP source. This includes details about each stream's codec, resolution, frame rate, audio channels, and other parameters.</p>
+   * A list of the individual audio and video streams that make up the RTMP source. This includes details about each stream's codec,
+   * resolution, frame rate, audio channels, and other parameters.
+   *
    * @public
    */
   Streams: RtmpMediaStreamInfo[] | undefined;
 }
 
 /**
- * <p>Information about the RTMP (Real-Time Messaging Protocol) source. This includes the application name, the stream name, and metadata about the audio and video streams.</p>
+ * Information about the RTMP (Real-Time Messaging Protocol) source. This includes the application name, the stream name, and metadata
+ * about the audio and video streams.
+ *
  * @public
  */
 export interface RtmpSourceMetadataInfo {
   /**
-   * <p>The name of the RTMP application.</p>
+   * The name of the RTMP application.
+   *
    * @public
    */
   ApplicationName?: string | undefined;
 
   /**
-   * <p>The name of the RTMP stream.</p>
+   * The name of the RTMP stream.
+   *
    * @public
    */
   StreamName?: string | undefined;
 
   /**
-   * <p>Information about the audio and video streams that are part of the RTMP source.</p>
+   * Information about the audio and video streams that are part of the RTMP source.
+   *
    * @public
    */
   MediaInfo: RtmpMediaInfo | undefined;
 }
 
 /**
- * <p> The metadata of the transport stream in the current flow's source.</p>
+ * The metadata of the transport stream in the current flow's source.
+ *
  * @public
  */
 export interface TransportMediaInfo {
   /**
-   * <p> The list of transport stream programs in the current flow's source.</p>
+   * The list of transport stream programs in the current flow's source.
+   *
    * @public
    */
   Programs: TransportStreamProgram[] | undefined;
 
   /**
-   * <p>The transport stream ID (TSID) of the source, from the Program Association Table (PAT).</p>
+   * The transport stream ID (TSID) of the source, from the Program Association Table (PAT).
+   *
    * @public
    */
   TsId?: number | undefined;
@@ -313,37 +353,45 @@ export interface TransportMediaInfo {
  */
 export interface DescribeFlowSourceMetadataResponse {
   /**
-   * <p> The ARN of the flow that DescribeFlowSourceMetadata was performed on.</p>
+   * The ARN of the flow that DescribeFlowSourceMetadata was performed on.
+   *
    * @public
    */
   FlowArn?: string | undefined;
 
   /**
-   * <p> Provides a status code and message regarding issues found with the flow source metadata.</p>
+   * Provides a status code and message regarding issues found with the flow source metadata.
+   *
    * @public
    */
   Messages?: MessageDetail[] | undefined;
 
   /**
-   * <p> The timestamp of the most recent change in metadata for this flow’s source.</p>
+   * The timestamp of the most recent change in metadata for this flow’s source.
+   *
    * @public
    */
   Timestamp?: Date | undefined;
 
   /**
-   * <p> Information about the flow's transport media. </p>
+   * Information about the flow's transport media.
+   *
    * @public
    */
   TransportMediaInfo?: TransportMediaInfo | undefined;
 
   /**
-   * <p> The NDI® specific information about the flow's source. This includes the current active NDI sender, a list of all discovered NDI senders, the associated media streams for the active NDI sender, and any relevant status messages. </p>
+   * The NDI® specific information about the flow's source. This includes the current active NDI sender, a list of all discovered NDI
+   * senders, the associated media streams for the active NDI sender, and any relevant status messages.
+   *
    * @public
    */
   NdiInfo?: NdiSourceMetadataInfo | undefined;
 
   /**
-   * <p>The RTMP (Real-Time Messaging Protocol) specific information about the flow's source. This includes the application name, the stream name, and the associated audio and video streams.</p>
+   * The RTMP (Real-Time Messaging Protocol) specific information about the flow's source. This includes the application name, the stream
+   * name, and the associated audio and video streams.
+   *
    * @public
    */
   RtmpInfo?: RtmpSourceMetadataInfo | undefined;
@@ -354,43 +402,50 @@ export interface DescribeFlowSourceMetadataResponse {
  */
 export interface DescribeFlowSourceThumbnailRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow.</p>
+   * The Amazon Resource Name (ARN) of the flow.
+   *
    * @public
    */
   FlowArn: string | undefined;
 }
 
 /**
- * <p> The details of the thumbnail, including thumbnail base64 string, timecode and the time when thumbnail was generated.</p>
+ * The details of the thumbnail, including thumbnail base64 string, timecode and the time when thumbnail was generated.
+ *
  * @public
  */
 export interface ThumbnailDetails {
   /**
-   * <p> The ARN of the flow that DescribeFlowSourceThumbnail was performed on.</p>
+   * The ARN of the flow that DescribeFlowSourceThumbnail was performed on.
+   *
    * @public
    */
   FlowArn: string | undefined;
 
   /**
-   * <p>Thumbnail Base64 string. </p>
+   * Thumbnail Base64 string.
+   *
    * @public
    */
   Thumbnail?: string | undefined;
 
   /**
-   * <p> Status code and messages about the flow source thumbnail.</p>
+   * Status code and messages about the flow source thumbnail.
+   *
    * @public
    */
   ThumbnailMessages: MessageDetail[] | undefined;
 
   /**
-   * <p> Timecode of thumbnail.</p>
+   * Timecode of thumbnail.
+   *
    * @public
    */
   Timecode?: string | undefined;
 
   /**
-   * <p> The timestamp of when thumbnail was generated.</p>
+   * The timestamp of when thumbnail was generated.
+   *
    * @public
    */
   Timestamp?: Date | undefined;
@@ -401,7 +456,8 @@ export interface ThumbnailDetails {
  */
 export interface DescribeFlowSourceThumbnailResponse {
   /**
-   * <p>The details of the thumbnail, including thumbnail base64 string, timecode and the time when thumbnail was generated. </p>
+   * The details of the thumbnail, including thumbnail base64 string, timecode and the time when thumbnail was generated.
+   *
    * @public
    */
   ThumbnailDetails?: ThumbnailDetails | undefined;
@@ -412,7 +468,8 @@ export interface DescribeFlowSourceThumbnailResponse {
  */
 export interface DescribeGatewayRequest {
   /**
-   * <p> The ARN of the gateway that you want to describe.</p>
+   * The ARN of the gateway that you want to describe.
+   *
    * @public
    */
   GatewayArn: string | undefined;
@@ -423,7 +480,8 @@ export interface DescribeGatewayRequest {
  */
 export interface DescribeGatewayResponse {
   /**
-   * <p>The gateway that you wanted to describe. </p>
+   * The gateway that you wanted to describe.
+   *
    * @public
    */
   Gateway?: Gateway | undefined;
@@ -434,61 +492,72 @@ export interface DescribeGatewayResponse {
  */
 export interface DescribeGatewayInstanceRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the gateway instance that you want to describe.</p>
+   * The Amazon Resource Name (ARN) of the gateway instance that you want to describe.
+   *
    * @public
    */
   GatewayInstanceArn: string | undefined;
 }
 
 /**
- * <p> The settings for an instance in a gateway.</p>
+ * The settings for an instance in a gateway.
+ *
  * @public
  */
 export interface GatewayInstance {
   /**
-   * <p>The availability of the instance to host new bridges. The bridgePlacement property can be LOCKED or AVAILABLE. If it is LOCKED, no new bridges can be deployed to this instance. If it is AVAILABLE, new bridges can be deployed to this instance. </p>
+   * The availability of the instance to host new bridges. The bridgePlacement property can be LOCKED or AVAILABLE. If it is LOCKED, no new
+   * bridges can be deployed to this instance. If it is AVAILABLE, new bridges can be deployed to this instance.
+   *
    * @public
    */
   BridgePlacement: BridgePlacement | undefined;
 
   /**
-   * <p>The connection state of the instance. </p>
+   * The connection state of the instance.
+   *
    * @public
    */
   ConnectionStatus: ConnectionStatus | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the instance. </p>
+   * The Amazon Resource Name (ARN) of the instance.
+   *
    * @public
    */
   GatewayArn: string | undefined;
 
   /**
-   * <p>The ARN of the gateway. </p>
+   * The ARN of the gateway.
+   *
    * @public
    */
   GatewayInstanceArn: string | undefined;
 
   /**
-   * <p>The instance ID generated by the SSM install. This will begin with "mi-". </p>
+   * The instance ID generated by the SSM install. This will begin with "mi-".
+   *
    * @public
    */
   InstanceId: string | undefined;
 
   /**
-   * <p> Messages with information about the gateway. </p>
+   * Messages with information about the gateway.
+   *
    * @public
    */
   InstanceMessages?: MessageDetail[] | undefined;
 
   /**
-   * <p>The status of the instance. </p>
+   * The status of the instance.
+   *
    * @public
    */
   InstanceState: InstanceState | undefined;
 
   /**
-   * <p> The running bridge count. </p>
+   * The running bridge count.
+   *
    * @public
    */
   RunningBridgeCount: number | undefined;
@@ -499,7 +568,8 @@ export interface GatewayInstance {
  */
 export interface DescribeGatewayInstanceResponse {
   /**
-   * <p>The gateway instance that you requested a description of. </p>
+   * The gateway instance that you requested a description of.
+   *
    * @public
    */
   GatewayInstance?: GatewayInstance | undefined;
@@ -510,7 +580,8 @@ export interface DescribeGatewayInstanceResponse {
  */
 export interface DescribeOfferingRequest {
   /**
-   * <p> The ARN of the offering.</p>
+   * The ARN of the offering.
+   *
    * @public
    */
   OfferingArn: string | undefined;
@@ -521,7 +592,8 @@ export interface DescribeOfferingRequest {
  */
 export interface DescribeOfferingResponse {
   /**
-   * <p>The offering that you requested a description of. </p>
+   * The offering that you requested a description of.
+   *
    * @public
    */
   Offering?: Offering | undefined;
@@ -532,7 +604,8 @@ export interface DescribeOfferingResponse {
  */
 export interface DescribeReservationRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the offering. </p>
+   * The Amazon Resource Name (ARN) of the offering.
+   *
    * @public
    */
   ReservationArn: string | undefined;
@@ -543,14 +616,19 @@ export interface DescribeReservationRequest {
  */
 export interface DescribeReservationResponse {
   /**
-   * <p> A pricing agreement for a discounted rate for a specific outbound bandwidth that your MediaConnect account will use each month over a specific time period. The discounted rate in the reservation applies to outbound bandwidth for all flows from your account until your account reaches the amount of bandwidth in your reservation. If you use more outbound bandwidth than the agreed upon amount in a single month, the overage is charged at the on-demand rate. </p>
+   * A pricing agreement for a discounted rate for a specific outbound bandwidth that your MediaConnect account will use each month over a
+   * specific time period. The discounted rate in the reservation applies to outbound bandwidth for all flows from your account until your
+   * account reaches the amount of bandwidth in your reservation. If you use more outbound bandwidth than the agreed upon amount in a single
+   * month, the overage is charged at the on-demand rate.
+   *
    * @public
    */
   Reservation?: Reservation | undefined;
 }
 
 /**
- * <p>A filter to apply when listing destination endpoints. This is a union type, so exactly one of its members is set.</p>
+ * A filter to apply when listing destination endpoints. This is a union type, so exactly one of its members is set.
+ *
  * @public
  */
 export type DestinationEndpointFilter =
@@ -564,7 +642,8 @@ export type DestinationEndpointFilter =
  */
 export namespace DestinationEndpointFilter {
   /**
-   * <p>Filters the results to destination endpoints in the specified Amazon Web Services Regions.</p>
+   * Filters the results to destination endpoints in the specified Amazon Web Services Regions.
+   *
    * @public
    */
   export interface RegionNamesMember {
@@ -575,7 +654,8 @@ export namespace DestinationEndpointFilter {
   }
 
   /**
-   * <p>Filters the results to destination endpoints of the specified types.</p>
+   * Filters the results to destination endpoints of the specified types.
+   *
    * @public
    */
   export interface DestinationTypesMember {
@@ -586,7 +666,8 @@ export namespace DestinationEndpointFilter {
   }
 
   /**
-   * <p>Filters the results to destination endpoints whose names contain the specified strings.</p>
+   * Filters the results to destination endpoints whose names contain the specified strings.
+   *
    * @public
    */
   export interface NameContainsMember {
@@ -623,13 +704,15 @@ export namespace DestinationEndpointFilter {
  */
 export interface DisconnectEndpointsRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the destination endpoint to disconnect.</p>
+   * The Amazon Resource Name (ARN) of the destination endpoint to disconnect.
+   *
    * @public
    */
   DestinationEndpointArn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the source endpoint to disconnect.</p>
+   * The Amazon Resource Name (ARN) of the source endpoint to disconnect.
+   *
    * @public
    */
   SourceEndpointArn: string | undefined;
@@ -640,25 +723,29 @@ export interface DisconnectEndpointsRequest {
  */
 export interface DisconnectEndpointsResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the disconnected destination endpoint.</p>
+   * The Amazon Resource Name (ARN) of the disconnected destination endpoint.
+   *
    * @public
    */
   DestinationEndpointArn: string | undefined;
 
   /**
-   * <p>The name of the disconnected destination endpoint.</p>
+   * The name of the disconnected destination endpoint.
+   *
    * @public
    */
   DestinationEndpointName: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the disconnected source endpoint.</p>
+   * The Amazon Resource Name (ARN) of the disconnected source endpoint.
+   *
    * @public
    */
   SourceEndpointArn: string | undefined;
 
   /**
-   * <p>The name of the disconnected source endpoint.</p>
+   * The name of the disconnected source endpoint.
+   *
    * @public
    */
   SourceEndpointName: string | undefined;
@@ -669,7 +756,8 @@ export interface DisconnectEndpointsResponse {
  */
 export interface GetDestinationEndpointRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the destination endpoint to retrieve.</p>
+   * The Amazon Resource Name (ARN) of the destination endpoint to retrieve.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -680,7 +768,8 @@ export interface GetDestinationEndpointRequest {
  */
 export interface GetDestinationEndpointResponse {
   /**
-   * <p>The details of the destination endpoint.</p>
+   * The details of the destination endpoint.
+   *
    * @public
    */
   DestinationEndpoint: DestinationEndpoint | undefined;
@@ -691,133 +780,169 @@ export interface GetDestinationEndpointResponse {
  */
 export interface ListDestinationEndpointsRequest {
   /**
-   * <p>The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service returns up to 100 results.</p>
+   * The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service
+   * returns up to 100 results.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token that identifies the next page of results to return. Use the token that a previous request returned.</p>
+   * The token that identifies the next page of results to return. Use the token that a previous request returned.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The filters to apply to the list of destination endpoints.</p>
+   * The filters to apply to the list of destination endpoints.
+   *
    * @public
    */
   Filters?: DestinationEndpointFilter[] | undefined;
 }
 
 /**
- * <p>A summary of a destination endpoint that the <code>ListDestinationEndpoints</code> operation returns.</p>
+ * A summary of a destination endpoint that the `ListDestinationEndpoints` operation returns.
+ *
  * @public
  */
 export interface ListedDestinationEndpoint {
   /**
-   * <p>The name of the destination endpoint.</p>
+   * The name of the destination endpoint.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the destination endpoint.</p>
+   * The Amazon Resource Name (ARN) of the destination endpoint.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the destination endpoint.</p>
+   * The unique identifier of the destination endpoint.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The type of the destination endpoint. Valid values include the following:</p> <ul> <li> <p> <code>STANDARD</code> – A destination endpoint that represents an external destination over a standard protocol, such as RTP, RIST, or SRT.</p> </li> <li> <p> <code>ROUTER_INPUT</code> – A destination endpoint that represents a router input.</p> </li> </ul>
+   * The type of the destination endpoint. Valid values include the following:
+   *
+   * - `STANDARD` – A destination endpoint that represents an external destination over a standard protocol, such as RTP, RIST, or SRT.
+   * - `ROUTER_INPUT` – A destination endpoint that represents a router input.
+   *
    * @public
    */
   DestinationType: DestinationEndpointType | undefined;
 
   /**
-   * <p>The name of the Amazon Web Services Region in which the destination endpoint is located.</p>
+   * The name of the Amazon Web Services Region in which the destination endpoint is located.
+   *
    * @public
    */
   RegionName: string | undefined;
 
   /**
-   * <p>The Availability Zone in which the destination endpoint is located.</p>
+   * The Availability Zone in which the destination endpoint is located.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone in which the destination endpoint is located.</p>
+   * The ID of the Availability Zone in which the destination endpoint is located.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The date and time when the destination endpoint was created.</p>
+   * The date and time when the destination endpoint was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the destination endpoint was last updated.</p>
+   * The date and time when the destination endpoint was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The entity that manages the lifecycle of the destination endpoint.</p>
+   * The entity that manages the lifecycle of the destination endpoint.
+   *
    * @public
    */
   LifecycleManagement: EndpointLifecycle | undefined;
 
   /**
-   * <p>The number of status messages for the destination endpoint.</p>
+   * The number of status messages for the destination endpoint.
+   *
    * @public
    */
   MessageCount: number | undefined;
 
   /**
-   * <p>Indicates whether this account owns the destination endpoint or consumes it from another account through RAM.</p>
+   * Indicates whether this account owns the destination endpoint or consumes it from another account through RAM.
+   *
    * @public
    */
   ResourceShareOwnership: ResourceShareOwnership | undefined;
 
   /**
-   * <p>The sharing state of the destination endpoint.</p>
+   * The sharing state of the destination endpoint.
+   *
    * @public
    */
   ResourceShareState: ResourceShareState | undefined;
 
   /**
-   * <p>The registration state of the destination endpoint. Valid values include the following:</p> <ul> <li> <p> <code>REGISTERED</code> – The destination endpoint is registered and ready to use.</p> </li> <li> <p> <code>REGISTERING</code> – MediaConnect is registering the destination endpoint.</p> </li> <li> <p> <code>DEREGISTERING</code> – MediaConnect is deregistering the destination endpoint.</p> </li> <li> <p> <code>REGISTRATION_FAILED</code> – MediaConnect couldn't register the destination endpoint.</p> </li> </ul>
+   * The registration state of the destination endpoint. Valid values include the following:
+   *
+   * - `REGISTERED` – The destination endpoint is registered and ready to use.
+   * - `REGISTERING` – MediaConnect is registering the destination endpoint.
+   * - `DEREGISTERING` – MediaConnect is deregistering the destination endpoint.
+   * - `REGISTRATION_FAILED` – MediaConnect couldn't register the destination endpoint.
+   *
    * @public
    */
   RegistrationState: DestinationEndpointRegistrationState | undefined;
 
   /**
-   * <p>The connection state of the destination endpoint. Valid values include the following:</p> <ul> <li> <p> <code>CONNECTED</code> – The destination endpoint is connected to a source endpoint.</p> </li> <li> <p> <code>DISCONNECTED</code> – The destination endpoint isn't connected to a source endpoint.</p> </li> <li> <p> <code>CONNECTING</code> – The destination endpoint is connecting to a source endpoint.</p> </li> <li> <p> <code>DISCONNECTING</code> – The destination endpoint is disconnecting from a source endpoint.</p> </li> </ul>
+   * The connection state of the destination endpoint. Valid values include the following:
+   *
+   * - `CONNECTED` – The destination endpoint is connected to a source endpoint.
+   * - `DISCONNECTED` – The destination endpoint isn't connected to a source endpoint.
+   * - `CONNECTING` – The destination endpoint is connecting to a source endpoint.
+   * - `DISCONNECTING` – The destination endpoint is disconnecting from a source endpoint.
+   *
    * @public
    */
   ConnectionState: DestinationEndpointConnectionState | undefined;
 
   /**
-   * <p>The type of decryption used for the destination endpoint connection.</p>
+   * The type of decryption used for the destination endpoint connection.
+   *
    * @public
    */
   DecryptionType?: EndpointEncryptionType | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the source endpoint that is connected to the destination endpoint.</p>
+   * The Amazon Resource Name (ARN) of the source endpoint that is connected to the destination endpoint.
+   *
    * @public
    */
   ConnectedSource?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource that is associated with the destination endpoint.</p>
+   * The Amazon Resource Name (ARN) of the resource that is associated with the destination endpoint.
+   *
    * @public
    */
   AssociatedResourceArn?: string | undefined;
@@ -828,13 +953,15 @@ export interface ListedDestinationEndpoint {
  */
 export interface ListDestinationEndpointsResponse {
   /**
-   * <p>The destination endpoints that match the request.</p>
+   * The destination endpoints that match the request.
+   *
    * @public
    */
   DestinationEndpoints: ListedDestinationEndpoint[] | undefined;
 
   /**
-   * <p>The token to use in the next request to retrieve the next page of results. This value is null when there are no more results to return.</p>
+   * The token to use in the next request to retrieve the next page of results. This value is null when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -845,31 +972,38 @@ export interface ListDestinationEndpointsResponse {
  */
 export interface RegisterDestinationEndpointRequest {
   /**
-   * <p>A description to help you identify the destination endpoint.</p>
+   * A description to help you identify the destination endpoint.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The configuration settings for the destination endpoint.</p>
+   * The configuration settings for the destination endpoint.
+   *
    * @public
    */
   Configuration: DestinationEndpointConfiguration | undefined;
 
   /**
-   * <p>The name of the Amazon Web Services Region in which to register the destination endpoint. Defaults to the current region if not specified.</p>
+   * The name of the Amazon Web Services Region in which to register the destination endpoint. Defaults to the current region if not
+   * specified.
+   *
    * @public
    */
   RegionName?: string | undefined;
 
   /**
-   * <p>The tags to apply to the destination endpoint. Each tag is a key-value pair.</p>
+   * The tags to apply to the destination endpoint. Each tag is a key-value pair.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous
+   * request, the service ignores the request, but does not return an error.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -880,7 +1014,8 @@ export interface RegisterDestinationEndpointRequest {
  */
 export interface RegisterDestinationEndpointResponse {
   /**
-   * <p>The details of the destination endpoint that was registered.</p>
+   * The details of the destination endpoint that was registered.
+   *
    * @public
    */
   DestinationEndpoint: DestinationEndpoint | undefined;
@@ -891,19 +1026,22 @@ export interface RegisterDestinationEndpointResponse {
  */
 export interface UpdateDestinationEndpointRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the destination endpoint to update.</p>
+   * The Amazon Resource Name (ARN) of the destination endpoint to update.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>A description to help you identify the destination endpoint.</p>
+   * A description to help you identify the destination endpoint.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The updated configuration settings for the destination endpoint.</p>
+   * The updated configuration settings for the destination endpoint.
+   *
    * @public
    */
   Configuration?: DestinationEndpointConfiguration | undefined;
@@ -914,7 +1052,8 @@ export interface UpdateDestinationEndpointRequest {
  */
 export interface UpdateDestinationEndpointResponse {
   /**
-   * <p>The details of the updated destination endpoint.</p>
+   * The details of the updated destination endpoint.
+   *
    * @public
    */
   DestinationEndpoint: DestinationEndpoint | undefined;
@@ -925,13 +1064,15 @@ export interface UpdateDestinationEndpointResponse {
  */
 export interface GrantFlowEntitlementsRequest {
   /**
-   * <p> The list of entitlements that you want to grant.</p>
+   * The list of entitlements that you want to grant.
+   *
    * @public
    */
   Entitlements: GrantEntitlementRequest[] | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow that you want to grant entitlements on.</p>
+   * The Amazon Resource Name (ARN) of the flow that you want to grant entitlements on.
+   *
    * @public
    */
   FlowArn: string | undefined;
@@ -942,13 +1083,15 @@ export interface GrantFlowEntitlementsRequest {
  */
 export interface GrantFlowEntitlementsResponse {
   /**
-   * <p> The entitlements that were just granted.</p>
+   * The entitlements that were just granted.
+   *
    * @public
    */
   Entitlements?: Entitlement[] | undefined;
 
   /**
-   * <p> The ARN of the flow that these entitlements were granted to.</p>
+   * The ARN of the flow that these entitlements were granted to.
+   *
    * @public
    */
   FlowArn?: string | undefined;
@@ -959,13 +1102,25 @@ export interface GrantFlowEntitlementsResponse {
  */
 export interface ListFlowsRequest {
   /**
-   * <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+   * The maximum number of results to return per API request.
+   *
+   * For example, you submit a `ListFlows` request with MaxResults set at 5. Although 20 items match your request, the service returns no
+   * more than the first 5 items. (The service also returns a `NextToken` value that you can use to fetch the next batch of results.)
+   *
+   * The service might return fewer results than the `MaxResults` value. If `MaxResults` is not included in the request, the service
+   * defaults to pagination with a maximum of 10 results per page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListFlows</code> request a second time and specify the <code>NextToken</code> value.</p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListFlows` request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a
+   * `NextToken` value. To see the next batch of results, you can submit the `ListFlows` request a second time and specify the `NextToken`
+   * value.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -976,13 +1131,19 @@ export interface ListFlowsRequest {
  */
 export interface ListFlowsResponse {
   /**
-   * <p> A list of flow summaries.</p>
+   * A list of flow summaries.
+   *
    * @public
    */
   Flows?: ListedFlow[] | undefined;
 
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListFlows</code> request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListFlows</code> request a second time and specify the <code>NextToken</code> value.</p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListFlows` request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a
+   * `NextToken` value. To see the next batch of results, you can submit the `ListFlows` request a second time and specify the `NextToken`
+   * value.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -993,13 +1154,15 @@ export interface ListFlowsResponse {
  */
 export interface RemoveFlowMediaStreamRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+   * The Amazon Resource Name (ARN) of the flow that you want to update.
+   *
    * @public
    */
   FlowArn: string | undefined;
 
   /**
-   * <p> The name of the media stream that you want to remove.</p>
+   * The name of the media stream that you want to remove.
+   *
    * @public
    */
   MediaStreamName: string | undefined;
@@ -1010,13 +1173,15 @@ export interface RemoveFlowMediaStreamRequest {
  */
 export interface RemoveFlowMediaStreamResponse {
   /**
-   * <p> The ARN of the flow that was updated.</p>
+   * The ARN of the flow that was updated.
+   *
    * @public
    */
   FlowArn?: string | undefined;
 
   /**
-   * <p> The name of the media stream that was removed.</p>
+   * The name of the media stream that was removed.
+   *
    * @public
    */
   MediaStreamName?: string | undefined;
@@ -1027,13 +1192,15 @@ export interface RemoveFlowMediaStreamResponse {
  */
 export interface RemoveFlowOutputRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow that you want to remove an output from.</p>
+   * The Amazon Resource Name (ARN) of the flow that you want to remove an output from.
+   *
    * @public
    */
   FlowArn: string | undefined;
 
   /**
-   * <p> The ARN of the output that you want to remove. </p>
+   * The ARN of the output that you want to remove.
+   *
    * @public
    */
   OutputArn: string | undefined;
@@ -1044,13 +1211,15 @@ export interface RemoveFlowOutputRequest {
  */
 export interface RemoveFlowOutputResponse {
   /**
-   * <p> The ARN of the flow that the output was removed from. </p>
+   * The ARN of the flow that the output was removed from.
+   *
    * @public
    */
   FlowArn?: string | undefined;
 
   /**
-   * <p> The ARN of the output that was removed. </p>
+   * The ARN of the output that was removed.
+   *
    * @public
    */
   OutputArn?: string | undefined;
@@ -1061,13 +1230,15 @@ export interface RemoveFlowOutputResponse {
  */
 export interface RemoveFlowSourceRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow that you want to remove a source from.</p>
+   * The Amazon Resource Name (ARN) of the flow that you want to remove a source from.
+   *
    * @public
    */
   FlowArn: string | undefined;
 
   /**
-   * <p> The ARN of the source that you want to remove.</p>
+   * The ARN of the source that you want to remove.
+   *
    * @public
    */
   SourceArn: string | undefined;
@@ -1078,13 +1249,15 @@ export interface RemoveFlowSourceRequest {
  */
 export interface RemoveFlowSourceResponse {
   /**
-   * <p> The ARN of the flow that the source was removed from. </p>
+   * The ARN of the flow that the source was removed from.
+   *
    * @public
    */
   FlowArn?: string | undefined;
 
   /**
-   * <p> The ARN of the source that was removed. </p>
+   * The ARN of the source that was removed.
+   *
    * @public
    */
   SourceArn?: string | undefined;
@@ -1095,13 +1268,15 @@ export interface RemoveFlowSourceResponse {
  */
 export interface RemoveFlowVpcInterfaceRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow that you want to remove a VPC interface from.</p>
+   * The Amazon Resource Name (ARN) of the flow that you want to remove a VPC interface from.
+   *
    * @public
    */
   FlowArn: string | undefined;
 
   /**
-   * <p> The name of the VPC interface that you want to remove.</p>
+   * The name of the VPC interface that you want to remove.
+   *
    * @public
    */
   VpcInterfaceName: string | undefined;
@@ -1112,19 +1287,22 @@ export interface RemoveFlowVpcInterfaceRequest {
  */
 export interface RemoveFlowVpcInterfaceResponse {
   /**
-   * <p> The ARN of the flow that is associated with the VPC interface you removed.</p>
+   * The ARN of the flow that is associated with the VPC interface you removed.
+   *
    * @public
    */
   FlowArn?: string | undefined;
 
   /**
-   * <p> IDs of network interfaces associated with the removed VPC interface that MediaConnect was unable to remove.</p>
+   * IDs of network interfaces associated with the removed VPC interface that MediaConnect was unable to remove.
+   *
    * @public
    */
   NonDeletedNetworkInterfaceIds?: string[] | undefined;
 
   /**
-   * <p> The name of the VPC interface that was removed.</p>
+   * The name of the VPC interface that was removed.
+   *
    * @public
    */
   VpcInterfaceName?: string | undefined;
@@ -1135,13 +1313,15 @@ export interface RemoveFlowVpcInterfaceResponse {
  */
 export interface RevokeFlowEntitlementRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the entitlement that you want to revoke.</p>
+   * The Amazon Resource Name (ARN) of the entitlement that you want to revoke.
+   *
    * @public
    */
   EntitlementArn: string | undefined;
 
   /**
-   * <p> The flow that you want to revoke an entitlement from.</p>
+   * The flow that you want to revoke an entitlement from.
+   *
    * @public
    */
   FlowArn: string | undefined;
@@ -1152,13 +1332,15 @@ export interface RevokeFlowEntitlementRequest {
  */
 export interface RevokeFlowEntitlementResponse {
   /**
-   * <p> The ARN of the entitlement that was revoked.</p>
+   * The ARN of the entitlement that was revoked.
+   *
    * @public
    */
   EntitlementArn?: string | undefined;
 
   /**
-   * <p> The ARN of the flow that the entitlement was revoked from.</p>
+   * The ARN of the flow that the entitlement was revoked from.
+   *
    * @public
    */
   FlowArn?: string | undefined;
@@ -1169,7 +1351,8 @@ export interface RevokeFlowEntitlementResponse {
  */
 export interface StartFlowRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow that you want to start.</p>
+   * The Amazon Resource Name (ARN) of the flow that you want to start.
+   *
    * @public
    */
   FlowArn: string | undefined;
@@ -1180,13 +1363,15 @@ export interface StartFlowRequest {
  */
 export interface StartFlowResponse {
   /**
-   * <p> The ARN of the flow that you started.</p>
+   * The ARN of the flow that you started.
+   *
    * @public
    */
   FlowArn?: string | undefined;
 
   /**
-   * <p> The status of the flow when the <code>StartFlow</code> process begins.</p>
+   * The status of the flow when the `StartFlow` process begins.
+   *
    * @public
    */
   Status?: Status | undefined;
@@ -1197,7 +1382,8 @@ export interface StartFlowResponse {
  */
 export interface StopFlowRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow that you want to stop.</p>
+   * The Amazon Resource Name (ARN) of the flow that you want to stop.
+   *
    * @public
    */
   FlowArn: string | undefined;
@@ -1208,37 +1394,43 @@ export interface StopFlowRequest {
  */
 export interface StopFlowResponse {
   /**
-   * <p> The ARN of the flow that you stopped.</p>
+   * The ARN of the flow that you stopped.
+   *
    * @public
    */
   FlowArn?: string | undefined;
 
   /**
-   * <p> The status of the flow when the <code>StopFlow</code> process begins.</p>
+   * The status of the flow when the `StopFlow` process begins.
+   *
    * @public
    */
   Status?: Status | undefined;
 }
 
 /**
- * <p> Update maintenance setting for a flow.</p>
+ * Update maintenance setting for a flow.
+ *
  * @public
  */
 export interface UpdateMaintenance {
   /**
-   * <p> A day of a week when the maintenance will happen.</p>
+   * A day of a week when the maintenance will happen.
+   *
    * @public
    */
   MaintenanceDay?: MaintenanceDay | undefined;
 
   /**
-   * <p> A scheduled date in ISO UTC format when the maintenance will happen. Use YYYY-MM-DD format. Example: 2021-01-30.</p>
+   * A scheduled date in ISO UTC format when the maintenance will happen. Use YYYY-MM-DD format. Example: 2021-01-30.
+   *
    * @public
    */
   MaintenanceScheduledDate?: string | undefined;
 
   /**
-   * <p> UTC time when the maintenance will happen. Use 24-hour HH:MM format. Minutes must be 00. Example: 13:00. The default value is 02:00.</p>
+   * UTC time when the maintenance will happen. Use 24-hour HH:MM format. Minutes must be 00. Example: 13:00. The default value is 02:00.
+   *
    * @public
    */
   MaintenanceStartHour?: string | undefined;
@@ -1249,43 +1441,51 @@ export interface UpdateMaintenance {
  */
 export interface UpdateFlowRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow that you want to update.</p>
+   * The Amazon Resource Name (ARN) of the flow that you want to update.
+   *
    * @public
    */
   FlowArn: string | undefined;
 
   /**
-   * <p> The settings for source failover. </p>
+   * The settings for source failover.
+   *
    * @public
    */
   SourceFailoverConfig?: UpdateFailoverConfig | undefined;
 
   /**
-   * <p> The maintenance setting of the flow. </p>
+   * The maintenance setting of the flow.
+   *
    * @public
    */
   Maintenance?: UpdateMaintenance | undefined;
 
   /**
-   * <p> The settings for source monitoring. </p>
+   * The settings for source monitoring.
+   *
    * @public
    */
   SourceMonitoringConfig?: MonitoringConfig | undefined;
 
   /**
-   * <p> Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output. </p>
+   * Specifies the configuration settings for a flow's NDI source or output. Required when the flow includes an NDI source or output.
+   *
    * @public
    */
   NdiConfig?: NdiConfig | undefined;
 
   /**
-   * <p> Determines the processing capacity and feature set of the flow. </p>
+   * Determines the processing capacity and feature set of the flow.
+   *
    * @public
    */
   FlowSize?: FlowSize | undefined;
 
   /**
-   * <p> The encoding configuration to apply to the NDI® source when transcoding it to a transport stream for downstream distribution. You can choose between several predefined encoding profiles based on common use cases. </p>
+   * The encoding configuration to apply to the NDI® source when transcoding it to a transport stream for downstream distribution. You can
+   * choose between several predefined encoding profiles based on common use cases.
+   *
    * @public
    */
   EncodingConfig?: EncodingConfig | undefined;
@@ -1296,67 +1496,84 @@ export interface UpdateFlowRequest {
  */
 export interface UpdateFlowResponse {
   /**
-   * <p> The updated flow. </p>
+   * The updated flow.
+   *
    * @public
    */
   Flow?: Flow | undefined;
 }
 
 /**
- * <p> Information about the encryption of the flow.</p>
+ * Information about the encryption of the flow.
+ *
  * @public
  */
 export interface UpdateEncryption {
   /**
-   * <p> The type of algorithm that is used for the encryption (such as aes128, aes192, or aes256).</p>
+   * The type of algorithm that is used for the encryption (such as aes128, aes192, or aes256).
+   *
    * @public
    */
   Algorithm?: Algorithm | undefined;
 
   /**
-   * <p> A 128-bit, 16-byte hex value represented by a 32-character string, to be used with the key for encrypting content. This parameter is not valid for static key encryption.</p>
+   * A 128-bit, 16-byte hex value represented by a 32-character string, to be used with the key for encrypting content. This parameter is
+   * not valid for static key encryption.
+   *
    * @public
    */
   ConstantInitializationVector?: string | undefined;
 
   /**
-   * <p> The value of one of the devices that you configured with your digital rights management (DRM) platform key provider. This parameter is required for SPEKE encryption and is not valid for static key encryption.</p>
+   * The value of one of the devices that you configured with your digital rights management (DRM) platform key provider. This parameter is
+   * required for SPEKE encryption and is not valid for static key encryption.
+   *
    * @public
    */
   DeviceId?: string | undefined;
 
   /**
-   * <p> The type of key that is used for the encryption. If no keyType is provided, the service will use the default setting (static-key).</p>
+   * The type of key that is used for the encryption. If no keyType is provided, the service will use the default setting (static-key).
+   *
    * @public
    */
   KeyType?: KeyType | undefined;
 
   /**
-   * <p> The Amazon Web Services Region that the API Gateway proxy endpoint was created in. This parameter is required for SPEKE encryption and is not valid for static key encryption.</p>
+   * The Amazon Web Services Region that the API Gateway proxy endpoint was created in. This parameter is required for SPEKE encryption and
+   * is not valid for static key encryption.
+   *
    * @public
    */
   Region?: string | undefined;
 
   /**
-   * <p> An identifier for the content. The service sends this value to the key server to identify the current endpoint. The resource ID is also known as the content ID. This parameter is required for SPEKE encryption and is not valid for static key encryption. </p>
+   * An identifier for the content. The service sends this value to the key server to identify the current endpoint. The resource ID is also
+   * known as the content ID. This parameter is required for SPEKE encryption and is not valid for static key encryption.
+   *
    * @public
    */
   ResourceId?: string | undefined;
 
   /**
-   * <p> The ARN of the role that you created during setup (when you set up MediaConnect as a trusted entity).</p>
+   * The ARN of the role that you created during setup (when you set up MediaConnect as a trusted entity).
+   *
    * @public
    */
   RoleArn?: string | undefined;
 
   /**
-   * <p> The ARN of the secret that you created in Secrets Manager to store the encryption key. This parameter is required for static key encryption and is not valid for SPEKE encryption.</p>
+   * The ARN of the secret that you created in Secrets Manager to store the encryption key. This parameter is required for static key
+   * encryption and is not valid for SPEKE encryption.
+   *
    * @public
    */
   SecretArn?: string | undefined;
 
   /**
-   * <p> The URL from the API Gateway proxy that you set up to talk to your key server. This parameter is required for SPEKE encryption and is not valid for static key encryption.</p>
+   * The URL from the API Gateway proxy that you set up to talk to your key server. This parameter is required for SPEKE encryption and is
+   * not valid for static key encryption.
+   *
    * @public
    */
   Url?: string | undefined;
@@ -1367,37 +1584,47 @@ export interface UpdateEncryption {
  */
 export interface UpdateFlowEntitlementRequest {
   /**
-   * <p> A description of the entitlement. This description appears only on the MediaConnect console and will not be seen by the subscriber or end user.</p>
+   * A description of the entitlement. This description appears only on the MediaConnect console and will not be seen by the subscriber or
+   * end user.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p> The type of encryption that will be used on the output associated with this entitlement. Allowable encryption types: static-key, speke.</p>
+   * The type of encryption that will be used on the output associated with this entitlement. Allowable encryption types: static-key, speke.
+   *
    * @public
    */
   Encryption?: UpdateEncryption | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the entitlement that you want to update.</p>
+   * The Amazon Resource Name (ARN) of the entitlement that you want to update.
+   *
    * @public
    */
   EntitlementArn: string | undefined;
 
   /**
-   * <p> An indication of whether you want to enable the entitlement to allow access, or disable it to stop streaming content to the subscriber’s flow temporarily. If you don’t specify the <code>entitlementStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
+   * An indication of whether you want to enable the entitlement to allow access, or disable it to stop streaming content to the
+   * subscriber’s flow temporarily. If you don’t specify the `entitlementStatus` field in your request, MediaConnect leaves the value
+   * unchanged.
+   *
    * @public
    */
   EntitlementStatus?: EntitlementStatus | undefined;
 
   /**
-   * <p> The ARN of the flow that is associated with the entitlement that you want to update.</p>
+   * The ARN of the flow that is associated with the entitlement that you want to update.
+   *
    * @public
    */
   FlowArn: string | undefined;
 
   /**
-   * <p> The Amazon Web Services account IDs that you want to share your content with. The receiving accounts (subscribers) will be allowed to create their own flow using your content as the source.</p>
+   * The Amazon Web Services account IDs that you want to share your content with. The receiving accounts (subscribers) will be allowed to
+   * create their own flow using your content as the source.
+   *
    * @public
    */
   Subscribers?: string[] | undefined;
@@ -1408,13 +1635,15 @@ export interface UpdateFlowEntitlementRequest {
  */
 export interface UpdateFlowEntitlementResponse {
   /**
-   * <p> The new configuration of the entitlement that you updated.</p>
+   * The new configuration of the entitlement that you updated.
+   *
    * @public
    */
   Entitlement?: Entitlement | undefined;
 
   /**
-   * <p> The ARN of the flow that this entitlement was granted on.</p>
+   * The ARN of the flow that this entitlement was granted on.
+   *
    * @public
    */
   FlowArn?: string | undefined;
@@ -1425,43 +1654,50 @@ export interface UpdateFlowEntitlementResponse {
  */
 export interface UpdateFlowMediaStreamRequest {
   /**
-   * <p> The attributes that you want to assign to the media stream.</p>
+   * The attributes that you want to assign to the media stream.
+   *
    * @public
    */
   Attributes?: MediaStreamAttributesRequest | undefined;
 
   /**
-   * <p>The sample rate for the stream. This value in measured in kHz. </p>
+   * The sample rate for the stream. This value in measured in kHz.
+   *
    * @public
    */
   ClockRate?: number | undefined;
 
   /**
-   * <p>A description that can help you quickly identify what your media stream is used for. </p>
+   * A description that can help you quickly identify what your media stream is used for.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow that is associated with the media stream that you updated.</p>
+   * The Amazon Resource Name (ARN) of the flow that is associated with the media stream that you updated.
+   *
    * @public
    */
   FlowArn: string | undefined;
 
   /**
-   * <p> The media stream that you updated.</p>
+   * The media stream that you updated.
+   *
    * @public
    */
   MediaStreamName: string | undefined;
 
   /**
-   * <p>The type of media stream. </p>
+   * The type of media stream.
+   *
    * @public
    */
   MediaStreamType?: MediaStreamType | undefined;
 
   /**
-   * <p>The resolution of the video. </p>
+   * The resolution of the video.
+   *
    * @public
    */
   VideoFormat?: string | undefined;
@@ -1472,13 +1708,15 @@ export interface UpdateFlowMediaStreamRequest {
  */
 export interface UpdateFlowMediaStreamResponse {
   /**
-   * <p>The ARN of the flow that is associated with the media stream that you updated. </p>
+   * The ARN of the flow that is associated with the media stream that you updated.
+   *
    * @public
    */
   FlowArn?: string | undefined;
 
   /**
-   * <p>The media stream that you updated. </p>
+   * The media stream that you updated.
+   *
    * @public
    */
   MediaStream?: MediaStream | undefined;
@@ -1489,151 +1727,190 @@ export interface UpdateFlowMediaStreamResponse {
  */
 export interface UpdateFlowOutputRequest {
   /**
-   * <p> The range of IP addresses that should be allowed to initiate output requests to this flow. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.</p>
+   * The range of IP addresses that should be allowed to initiate output requests to this flow. These IP addresses should be in the form of
+   * a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.
+   *
    * @public
    */
   CidrAllowList?: string[] | undefined;
 
   /**
-   * <p> A description of the output. This description appears only on the MediaConnect console and will not be seen by the end user.</p>
+   * A description of the output. This description appears only on the MediaConnect console and will not be seen by the end user.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p> The IP address where you want to send the output.</p>
+   * The IP address where you want to send the output.
+   *
    * @public
    */
   Destination?: string | undefined;
 
   /**
-   * <p> The type of key used for the encryption. If no <code>keyType</code> is provided, the service will use the default setting (static-key). Allowable encryption types: static-key.</p>
+   * The type of key used for the encryption. If no `keyType` is provided, the service will use the default setting (static-key). Allowable
+   * encryption types: static-key.
+   *
    * @public
    */
   Encryption?: UpdateEncryption | undefined;
 
   /**
-   * <p> The Amazon Resource Name (ARN) of the flow that is associated with the output that you want to update.</p>
+   * The Amazon Resource Name (ARN) of the flow that is associated with the output that you want to update.
+   *
    * @public
    */
   FlowArn: string | undefined;
 
   /**
-   * <p> The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams.</p>
+   * The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams.
+   *
    * @public
    */
   MaxLatency?: number | undefined;
 
   /**
-   * <p> The media streams that are associated with the output, and the parameters for those associations.</p>
+   * The media streams that are associated with the output, and the parameters for those associations.
+   *
    * @public
    */
   MediaStreamOutputConfigurations?: MediaStreamOutputConfigurationRequest[] | undefined;
 
   /**
-   * <p> The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency.</p>
+   * The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your
+   * MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the
+   * highest number between the sender’s minimum latency and the receiver’s minimum latency.
+   *
    * @public
    */
   MinLatency?: number | undefined;
 
   /**
-   * <p> The ARN of the output that you want to update.</p>
+   * The ARN of the output that you want to update.
+   *
    * @public
    */
   OutputArn: string | undefined;
 
   /**
-   * <p> The port to use when content is distributed to this output.</p>
+   * The port to use when content is distributed to this output.
+   *
    * @public
    */
   Port?: number | undefined;
 
   /**
-   * <p> The protocol to use for the output.</p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
+   * The protocol to use for the output.
+   *
+   * > **Note:** Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.
+   *
    * @public
    */
   Protocol?: Protocol | undefined;
 
   /**
-   * <p> The remote ID for the Zixi-pull stream.</p>
+   * The remote ID for the Zixi-pull stream.
+   *
    * @public
    */
   RemoteId?: string | undefined;
 
   /**
-   * <p> The port that the flow uses to send outbound requests to initiate connection with the sender.</p>
+   * The port that the flow uses to send outbound requests to initiate connection with the sender.
+   *
    * @public
    */
   SenderControlPort?: number | undefined;
 
   /**
-   * <p> The IP address that the flow communicates with to initiate connection with the sender.</p>
+   * The IP address that the flow communicates with to initiate connection with the sender.
+   *
    * @public
    */
   SenderIpAddress?: string | undefined;
 
   /**
-   * <p> The smoothing latency in milliseconds for RIST, RTP, and RTP-FEC streams.</p>
+   * The smoothing latency in milliseconds for RIST, RTP, and RTP-FEC streams.
+   *
    * @public
    */
   SmoothingLatency?: number | undefined;
 
   /**
-   * <p> The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams.</p>
+   * The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams.
+   *
    * @public
    */
   StreamId?: string | undefined;
 
   /**
-   * <p> The name of the VPC interface attachment to use for this output.</p>
+   * The name of the VPC interface attachment to use for this output.
+   *
    * @public
    */
   VpcInterfaceAttachment?: VpcInterfaceAttachment | undefined;
 
   /**
-   * <p> An indication of whether the output should transmit data or not. If you don't specify the <code>outputStatus</code> field in your request, MediaConnect leaves the value unchanged.</p>
+   * An indication of whether the output should transmit data or not. If you don't specify the `outputStatus` field in your request,
+   * MediaConnect leaves the value unchanged.
+   *
    * @public
    */
   OutputStatus?: OutputStatus | undefined;
 
   /**
-   * <p> A suffix for the name of the NDI® sender that the flow creates. If a custom name isn't specified, MediaConnect uses the output name. </p>
+   * A suffix for the name of the NDI® sender that the flow creates. If a custom name isn't specified, MediaConnect uses the output name.
+   *
    * @public
    */
   NdiProgramName?: string | undefined;
 
   /**
-   * <p>A quality setting for the NDI Speed HQ encoder. </p>
+   * A quality setting for the NDI Speed HQ encoder.
+   *
    * @public
    */
   NdiSpeedHqQuality?: number | undefined;
 
   /**
-   * <p>Indicates whether to enable or disable router integration for this flow output.</p>
+   * Indicates whether to enable or disable router integration for this flow output.
+   *
    * @public
    */
   RouterIntegrationState?: State | undefined;
 
   /**
-   * <p>The configuration that defines how content is encrypted during transit between the MediaConnect router and a MediaConnect flow.</p>
+   * The configuration that defines how content is encrypted during transit between the MediaConnect router and a MediaConnect flow.
+   *
    * @public
    */
   RouterIntegrationTransitEncryption?: FlowTransitEncryption | undefined;
 
   /**
-   * <p>Controls how MediaConnect generates timecodes for NDI output frames. If you don't specify this field, MediaConnect leaves the value unchanged.</p> <ul> <li> <p> <code>EMBEDDED_TIMECODE</code> - Preserves timecodes from the input transport stream. The timecodes must be embedded in the video stream as SEI timing messages. If no embedded timecode is detected, MediaConnect uses the UTC system time instead.</p> </li> <li> <p> <code>UTC_SYSTEM_TIME</code> - Generates timecodes based on the system clock time when each frame is sent.</p> </li> </ul>
+   * Controls how MediaConnect generates timecodes for NDI output frames. If you don't specify this field, MediaConnect leaves the value
+   * unchanged.
+   *
+   * - `EMBEDDED_TIMECODE` - Preserves timecodes from the input transport stream. The timecodes must be embedded in the video stream as SEI
+   *   timing messages. If no embedded timecode is detected, MediaConnect uses the UTC system time instead.
+   * - `UTC_SYSTEM_TIME` - Generates timecodes based on the system clock time when each frame is sent.
+   *
    * @public
    */
   NdiOutputTimecodeSource?: NdiOutputTimecodeSource | undefined;
 
   /**
-   * <p>The audio reference level of the NDI receiver, in decibels relative to full scale (dBFS). Common values are <code>-20</code> (NDI and SMPTE) and <code>-18</code> (EBU). If you don't specify this field, MediaConnect leaves the value unchanged.</p>
+   * The audio reference level of the NDI receiver, in decibels relative to full scale (dBFS). Common values are `-20` (NDI and SMPTE) and
+   * `-18` (EBU). If you don't specify this field, MediaConnect leaves the value unchanged.
+   *
    * @public
    */
   NdiAudioReferenceLevel?: number | undefined;
 
   /**
-   * <p>The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified.</p>
+   * The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP
+   * over TLS) when TLS encryption is specified.
+   *
    * @public
    */
   RtmpPushSettings?: RtmpPushOutputSettings | undefined;
@@ -1644,31 +1921,36 @@ export interface UpdateFlowOutputRequest {
  */
 export interface UpdateFlowOutputResponse {
   /**
-   * <p> The ARN of the flow that is associated with the updated output.</p>
+   * The ARN of the flow that is associated with the updated output.
+   *
    * @public
    */
   FlowArn?: string | undefined;
 
   /**
-   * <p> The new settings of the output that you updated.</p>
+   * The new settings of the output that you updated.
+   *
    * @public
    */
   Output?: Output | undefined;
 }
 
 /**
- * <p> The source configuration for cloud flows receiving a stream from a bridge.</p>
+ * The source configuration for cloud flows receiving a stream from a bridge.
+ *
  * @public
  */
 export interface UpdateGatewayBridgeSourceRequest {
   /**
-   * <p> The ARN of the bridge feeding this flow.</p>
+   * The ARN of the bridge feeding this flow.
+   *
    * @public
    */
   BridgeArn?: string | undefined;
 
   /**
-   * <p> The name of the VPC interface attachment to use for this bridge source.</p>
+   * The name of the VPC interface attachment to use for this bridge source.
+   *
    * @public
    */
   VpcInterfaceAttachment?: VpcInterfaceAttachment | undefined;
@@ -1679,145 +1961,175 @@ export interface UpdateGatewayBridgeSourceRequest {
  */
 export interface UpdateFlowSourceRequest {
   /**
-   * <p>The type of encryption that is used on the content ingested from the source. </p>
+   * The type of encryption that is used on the content ingested from the source.
+   *
    * @public
    */
   Decryption?: UpdateEncryption | undefined;
 
   /**
-   * <p>A description of the source. This description is not visible outside of the current Amazon Web Services account. </p>
+   * A description of the source. This description is not visible outside of the current Amazon Web Services account.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the entitlement that allows you to subscribe to the flow. The entitlement is set by the content originator, and the ARN is generated as part of the originator's flow. </p>
+   * The Amazon Resource Name (ARN) of the entitlement that allows you to subscribe to the flow. The entitlement is set by the content
+   * originator, and the ARN is generated as part of the originator's flow.
+   *
    * @public
    */
   EntitlementArn?: string | undefined;
 
   /**
-   * <p> The ARN of the flow that you want to update. </p>
+   * The ARN of the flow that you want to update.
+   *
    * @public
    */
   FlowArn: string | undefined;
 
   /**
-   * <p>The port that the flow listens on for incoming content. If the protocol of the source is Zixi, the port must be set to 2088. </p>
+   * The port that the flow listens on for incoming content. If the protocol of the source is Zixi, the port must be set to 2088.
+   *
    * @public
    */
   IngestPort?: number | undefined;
 
   /**
-   * <p>The maximum bitrate for RIST, RTP, and RTP-FEC streams. </p>
+   * The maximum bitrate for RIST, RTP, and RTP-FEC streams.
+   *
    * @public
    */
   MaxBitrate?: number | undefined;
 
   /**
-   * <p>The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams. </p>
+   * The maximum latency in milliseconds. This parameter applies only to RIST-based and Zixi-based streams.
+   *
    * @public
    */
   MaxLatency?: number | undefined;
 
   /**
-   * <p>The size of the buffer (in milliseconds) to use to sync incoming source data. </p>
+   * The size of the buffer (in milliseconds) to use to sync incoming source data.
+   *
    * @public
    */
   MaxSyncBuffer?: number | undefined;
 
   /**
-   * <p>The media stream that is associated with the source, and the parameters for that association. </p>
+   * The media stream that is associated with the source, and the parameters for that association.
+   *
    * @public
    */
   MediaStreamSourceConfigurations?: MediaStreamSourceConfigurationRequest[] | undefined;
 
   /**
-   * <p>The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the highest number between the sender’s minimum latency and the receiver’s minimum latency. </p>
+   * The minimum latency in milliseconds for SRT-based streams. In streams that use the SRT protocol, this value that you set on your
+   * MediaConnect source or output represents the minimal potential latency of that connection. The latency of the stream is set to the
+   * highest number between the sender’s minimum latency and the receiver’s minimum latency.
+   *
    * @public
    */
   MinLatency?: number | undefined;
 
   /**
-   * <p>The protocol that the source uses to deliver the content to MediaConnect. </p> <note> <p>Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.</p> </note>
+   * The protocol that the source uses to deliver the content to MediaConnect.
+   *
+   * > **Note:** Elemental MediaConnect no longer supports the Fujitsu QoS protocol. This reference is maintained for legacy purposes only.
+   *
    * @public
    */
   Protocol?: Protocol | undefined;
 
   /**
-   * <p>The port that the flow uses to send outbound requests to initiate connection with the sender. </p>
+   * The port that the flow uses to send outbound requests to initiate connection with the sender.
+   *
    * @public
    */
   SenderControlPort?: number | undefined;
 
   /**
-   * <p>The IP address that the flow communicates with to initiate connection with the sender. </p>
+   * The IP address that the flow communicates with to initiate connection with the sender.
+   *
    * @public
    */
   SenderIpAddress?: string | undefined;
 
   /**
-   * <p>The ARN of the source that you want to update. </p>
+   * The ARN of the source that you want to update.
+   *
    * @public
    */
   SourceArn: string | undefined;
 
   /**
-   * <p>The source IP or domain name for SRT-caller protocol. </p>
+   * The source IP or domain name for SRT-caller protocol.
+   *
    * @public
    */
   SourceListenerAddress?: string | undefined;
 
   /**
-   * <p>Source port for SRT-caller protocol. </p>
+   * Source port for SRT-caller protocol.
+   *
    * @public
    */
   SourceListenerPort?: number | undefined;
 
   /**
-   * <p>The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams. </p>
+   * The stream ID that you want to use for this transport. This parameter applies only to Zixi and SRT caller-based streams.
+   *
    * @public
    */
   StreamId?: string | undefined;
 
   /**
-   * <p>The name of the VPC interface that you want to send your output to.</p>
+   * The name of the VPC interface that you want to send your output to.
+   *
    * @public
    */
   VpcInterfaceName?: string | undefined;
 
   /**
-   * <p>The range of IP addresses that are allowed to contribute content to your source. Format the IP addresses as a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16. </p>
+   * The range of IP addresses that are allowed to contribute content to your source. Format the IP addresses as a Classless Inter-Domain
+   * Routing (CIDR) block; for example, 10.0.0.0/16.
+   *
    * @public
    */
   WhitelistCidr?: string | undefined;
 
   /**
-   * <p>The source configuration for cloud flows receiving a stream from a bridge. </p>
+   * The source configuration for cloud flows receiving a stream from a bridge.
+   *
    * @public
    */
   GatewayBridgeSource?: UpdateGatewayBridgeSourceRequest | undefined;
 
   /**
-   * <p> The settings for the NDI source. This includes the exact name of the upstream NDI sender that you want to connect to your source. </p>
+   * The settings for the NDI source. This includes the exact name of the upstream NDI sender that you want to connect to your source.
+   *
    * @public
    */
   NdiSourceSettings?: NdiSourceSettings | undefined;
 
   /**
-   * <p>Indicates whether to enable or disable router integration for this flow source.</p>
+   * Indicates whether to enable or disable router integration for this flow source.
+   *
    * @public
    */
   RouterIntegrationState?: State | undefined;
 
   /**
-   * <p>The encryption configuration for the flow source when router integration is enabled.</p>
+   * The encryption configuration for the flow source when router integration is enabled.
+   *
    * @public
    */
   RouterIntegrationTransitDecryption?: FlowTransitEncryption | undefined;
 
   /**
-   * <p>The settings for the RTMP (Real-Time Messaging Protocol) source.</p>
+   * The settings for the RTMP (Real-Time Messaging Protocol) source.
+   *
    * @public
    */
   RtmpPushSettings?: SetRtmpPushSourceSettings | undefined;
@@ -1828,13 +2140,15 @@ export interface UpdateFlowSourceRequest {
  */
 export interface UpdateFlowSourceResponse {
   /**
-   * <p>The ARN of the flow that you updated.</p>
+   * The ARN of the flow that you updated.
+   *
    * @public
    */
   FlowArn?: string | undefined;
 
   /**
-   * <p>The details of the sources that are assigned to the flow. </p>
+   * The details of the sources that are assigned to the flow.
+   *
    * @public
    */
   Source?: Source | undefined;
@@ -1845,19 +2159,32 @@ export interface UpdateFlowSourceResponse {
  */
 export interface ListGatewayInstancesRequest {
   /**
-   * <p> Filter the list results to display only the instances associated with the selected Gateway ARN.</p>
+   * Filter the list results to display only the instances associated with the selected Gateway ARN.
+   *
    * @public
    */
   FilterArn?: string | undefined;
 
   /**
-   * <p> The maximum number of results to return per API request. </p> <p>For example, you submit a ListInstances request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+   * The maximum number of results to return per API request.
+   *
+   * For example, you submit a ListInstances request with `MaxResults` set at 5. Although 20 items match your request, the service returns
+   * no more than the first 5 items. (The service also returns a `NextToken` value that you can use to fetch the next batch of results.)
+   *
+   * The service might return fewer results than the `MaxResults` value. If `MaxResults` is not included in the request, the service
+   * defaults to pagination with a maximum of 10 results per page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListInstances</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListInstances</code> request a second time and specify the <code>NextToken</code> value.</p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListInstances` request with `MaxResults` set at 5. The service returns the first batch of results (up to 5)
+   * and a `NextToken` value. To see the next batch of results, you can submit the `ListInstances` request a second time and specify the
+   * `NextToken` value.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1868,13 +2195,19 @@ export interface ListGatewayInstancesRequest {
  */
 export interface ListGatewayInstancesResponse {
   /**
-   * <p> A list of instance summaries.</p>
+   * A list of instance summaries.
+   *
    * @public
    */
   Instances?: ListedGatewayInstance[] | undefined;
 
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListInstances</code> request with MaxResults set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListInstances</code> request a second time and specify the <code>NextToken</code> value.</p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListInstances` request with MaxResults set at 5. The service returns the first batch of results (up to 5)
+   * and a `NextToken` value. To see the next batch of results, you can submit the `ListInstances` request a second time and specify the
+   * `NextToken` value.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1885,13 +2218,15 @@ export interface ListGatewayInstancesResponse {
  */
 export interface UpdateGatewayInstanceRequest {
   /**
-   * <p>The state of the instance. <code>ACTIVE</code> or <code>INACTIVE</code>. </p>
+   * The state of the instance. `ACTIVE` or `INACTIVE`.
+   *
    * @public
    */
   BridgePlacement?: BridgePlacement | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the gateway instance that you want to update. </p>
+   * The Amazon Resource Name (ARN) of the gateway instance that you want to update.
+   *
    * @public
    */
   GatewayInstanceArn: string | undefined;
@@ -1902,13 +2237,15 @@ export interface UpdateGatewayInstanceRequest {
  */
 export interface UpdateGatewayInstanceResponse {
   /**
-   * <p>The state of the instance. <code>ACTIVE</code> or <code>INACTIVE</code>. </p>
+   * The state of the instance. `ACTIVE` or `INACTIVE`.
+   *
    * @public
    */
   BridgePlacement?: BridgePlacement | undefined;
 
   /**
-   * <p>The ARN of the instance that was updated. </p>
+   * The ARN of the instance that was updated.
+   *
    * @public
    */
   GatewayInstanceArn?: string | undefined;
@@ -1919,13 +2256,25 @@ export interface UpdateGatewayInstanceResponse {
  */
 export interface ListGatewaysRequest {
   /**
-   * <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListGateways</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+   * The maximum number of results to return per API request.
+   *
+   * For example, you submit a `ListGateways` request with `MaxResults` set at 5. Although 20 items match your request, the service returns
+   * no more than the first 5 items. (The service also returns a `NextToken` value that you can use to fetch the next batch of results.)
+   *
+   * The service might return fewer results than the `MaxResults` value. If `MaxResults` is not included in the request, the service
+   * defaults to pagination with a maximum of 10 results per page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListGateways</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListGateways</code> request a second time and specify the <code>NextToken</code> value.</p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListGateways` request with `MaxResults` set at 5. The service returns the first batch of results (up to 5)
+   * and a `NextToken` value. To see the next batch of results, you can submit the `ListGateways` request a second time and specify the
+   * `NextToken` value.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1936,13 +2285,19 @@ export interface ListGatewaysRequest {
  */
 export interface ListGatewaysResponse {
   /**
-   * <p> A list of gateway summaries.</p>
+   * A list of gateway summaries.
+   *
    * @public
    */
   Gateways?: ListedGateway[] | undefined;
 
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListGateways</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListGateways</code> request a second time and specify the <code>NextToken</code> value.</p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListGateways` request with `MaxResults` set at 5. The service returns the first batch of results (up to 5)
+   * and a `NextToken` value. To see the next batch of results, you can submit the `ListGateways` request a second time and specify the
+   * `NextToken` value.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1953,7 +2308,8 @@ export interface ListGatewaysResponse {
  */
 export interface GetRouterInputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router input to retrieve information about.</p>
+   * The Amazon Resource Name (ARN) of the router input to retrieve information about.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -1964,7 +2320,8 @@ export interface GetRouterInputRequest {
  */
 export interface GetRouterInputResponse {
   /**
-   * <p>The details of the requested router input, including its configuration, state, and other attributes.</p>
+   * The details of the requested router input, including its configuration, state, and other attributes.
+   *
    * @public
    */
   RouterInput: RouterInput | undefined;
@@ -1975,14 +2332,16 @@ export interface GetRouterInputResponse {
  */
 export interface GetRouterInputSourceMetadataRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router input to retrieve metadata for.</p>
+   * The Amazon Resource Name (ARN) of the router input to retrieve metadata for.
+   *
    * @public
    */
   Arn: string | undefined;
 }
 
 /**
- * <p>Metadata information associated with the router input, including stream details and connection state.</p>
+ * Metadata information associated with the router input, including stream details and connection state.
+ *
  * @public
  */
 export type RouterInputMetadata =
@@ -1995,7 +2354,8 @@ export type RouterInputMetadata =
  */
 export namespace RouterInputMetadata {
   /**
-   * <p> The metadata of the transport stream in the current flow's source.</p>
+   * The metadata of the transport stream in the current flow's source.
+   *
    * @public
    */
   export interface TransportStreamMediaInfoMember {
@@ -2005,7 +2365,9 @@ export namespace RouterInputMetadata {
   }
 
   /**
-   * <p>The RTMP (Real-Time Messaging Protocol) specific information about the router input's source. This includes the application name, the stream name, and the associated audio and video streams.</p>
+   * The RTMP (Real-Time Messaging Protocol) specific information about the router input's source. This includes the application name, the
+   * stream name, and the associated audio and video streams.
+   *
    * @public
    */
   export interface RtmpInfoMember {
@@ -2035,24 +2397,28 @@ export namespace RouterInputMetadata {
 }
 
 /**
- * <p>Detailed metadata information about a router input source.</p>
+ * Detailed metadata information about a router input source.
+ *
  * @public
  */
 export interface RouterInputSourceMetadataDetails {
   /**
-   * <p>Collection of metadata messages associated with the router input source.</p>
+   * Collection of metadata messages associated with the router input source.
+   *
    * @public
    */
   SourceMetadataMessages: RouterInputMessage[] | undefined;
 
   /**
-   * <p>The timestamp when the metadata was last updated.</p>
+   * The timestamp when the metadata was last updated.
+   *
    * @public
    */
   Timestamp: Date | undefined;
 
   /**
-   * <p>Metadata information specific to the router input configuration and state.</p>
+   * Metadata information specific to the router input configuration and state.
+   *
    * @public
    */
   RouterInputMetadata?: RouterInputMetadata | undefined;
@@ -2063,19 +2429,22 @@ export interface RouterInputSourceMetadataDetails {
  */
 export interface GetRouterInputSourceMetadataResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router input.</p>
+   * The Amazon Resource Name (ARN) of the router input.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The name of the router input.</p>
+   * The name of the router input.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>Detailed metadata information about the router input source, including connection state, timestamps, and stream configuration.</p>
+   * Detailed metadata information about the router input source, including connection state, timestamps, and stream configuration.
+   *
    * @public
    */
   SourceMetadataDetails: RouterInputSourceMetadataDetails | undefined;
@@ -2086,37 +2455,44 @@ export interface GetRouterInputSourceMetadataResponse {
  */
 export interface GetRouterInputThumbnailRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router input that you want to see a thumbnail of.</p>
+   * The Amazon Resource Name (ARN) of the router input that you want to see a thumbnail of.
+   *
    * @public
    */
   Arn: string | undefined;
 }
 
 /**
- * <p>The details of a thumbnail associated with a router input, including the thumbnail messages, the thumbnail image, the timecode, and the timestamp.</p>
+ * The details of a thumbnail associated with a router input, including the thumbnail messages, the thumbnail image, the timecode, and the
+ * timestamp.
+ *
  * @public
  */
 export interface RouterInputThumbnailDetails {
   /**
-   * <p>The messages associated with the router input thumbnail.</p>
+   * The messages associated with the router input thumbnail.
+   *
    * @public
    */
   ThumbnailMessages: RouterInputMessage[] | undefined;
 
   /**
-   * <p>The thumbnail image, encoded as a Base64-encoded binary data object.</p>
+   * The thumbnail image, encoded as a Base64-encoded binary data object.
+   *
    * @public
    */
   Thumbnail?: Uint8Array | undefined;
 
   /**
-   * <p>The timecode associated with the thumbnail.</p>
+   * The timecode associated with the thumbnail.
+   *
    * @public
    */
   Timecode?: string | undefined;
 
   /**
-   * <p>The timestamp associated with the thumbnail.</p>
+   * The timestamp associated with the thumbnail.
+   *
    * @public
    */
   Timestamp?: Date | undefined;
@@ -2127,19 +2503,23 @@ export interface RouterInputThumbnailDetails {
  */
 export interface GetRouterInputThumbnailResponse {
   /**
-   * <p>The ARN of the router input.</p>
+   * The ARN of the router input.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The name of the router input.</p>
+   * The name of the router input.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The details of the thumbnail associated with the router input, including the thumbnail image, timecode, timestamp, and any associated error messages.</p>
+   * The details of the thumbnail associated with the router input, including the thumbnail image, timecode, timestamp, and any associated
+   * error messages.
+   *
    * @public
    */
   ThumbnailDetails: RouterInputThumbnailDetails | undefined;
@@ -2150,7 +2530,8 @@ export interface GetRouterInputThumbnailResponse {
  */
 export interface GetRouterNetworkInterfaceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router network interface that you want to retrieve information about.</p>
+   * The Amazon Resource Name (ARN) of the router network interface that you want to retrieve information about.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -2161,7 +2542,8 @@ export interface GetRouterNetworkInterfaceRequest {
  */
 export interface GetRouterNetworkInterfaceResponse {
   /**
-   * <p>The details of the requested router network interface, including its configuration and other attributes.</p>
+   * The details of the requested router network interface, including its configuration and other attributes.
+   *
    * @public
    */
   RouterNetworkInterface: RouterNetworkInterface | undefined;
@@ -2172,7 +2554,8 @@ export interface GetRouterNetworkInterfaceResponse {
  */
 export interface GetRouterOutputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.</p>
+   * The Amazon Resource Name (ARN) of the router output that you want to retrieve information about.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -2183,7 +2566,8 @@ export interface GetRouterOutputRequest {
  */
 export interface GetRouterOutputResponse {
   /**
-   * <p>The details of the requested router output, including its configuration, state, and other attributes.</p>
+   * The details of the requested router output, including its configuration, state, and other attributes.
+   *
    * @public
    */
   RouterOutput: RouterOutput | undefined;
@@ -2194,7 +2578,8 @@ export interface GetRouterOutputResponse {
  */
 export interface GetSourceEndpointRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the source endpoint to retrieve.</p>
+   * The Amazon Resource Name (ARN) of the source endpoint to retrieve.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -2205,397 +2590,479 @@ export interface GetSourceEndpointRequest {
  */
 export interface GetSourceEndpointResponse {
   /**
-   * <p>The details of the source endpoint.</p>
+   * The details of the source endpoint.
+   *
    * @public
    */
   SourceEndpoint: SourceEndpoint | undefined;
 }
 
 /**
- * <p>A summary of a router input, including its name, type, ARN, ID, state, and other key details. This structure is used in the response of the ListRouterInputs operation.</p>
+ * A summary of a router input, including its name, type, ARN, ID, state, and other key details. This structure is used in the response of
+ * the ListRouterInputs operation.
+ *
  * @public
  */
 export interface ListedRouterInput {
   /**
-   * <p>The name of the router input.</p>
+   * The name of the router input.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the router input.</p>
+   * The Amazon Resource Name (ARN) of the router input.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the router input.</p>
+   * The unique identifier of the router input.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The type of the router input.</p>
+   * The type of the router input.
+   *
    * @public
    */
   InputType: RouterInputType | undefined;
 
   /**
-   * <p>The overall state of the router input.</p>
+   * The overall state of the router input.
+   *
    * @public
    */
   State: RouterInputState | undefined;
 
   /**
-   * <p>The number of router outputs that are associated with this router input.</p>
+   * The number of router outputs that are associated with this router input.
+   *
    * @public
    */
   RoutedOutputs: number | undefined;
 
   /**
-   * <p>The Amazon Web Services Region where the router input is located.</p>
+   * The Amazon Web Services Region where the router input is located.
+   *
    * @public
    */
   RegionName: string | undefined;
 
   /**
-   * <p>The Availability Zone of the router input.</p>
+   * The Availability Zone of the router input.
+   *
    * @public
    */
   AvailabilityZone: string | undefined;
 
   /**
-   * <p>The maximum bitrate of the router input.</p>
+   * The maximum bitrate of the router input.
+   *
    * @public
    */
   MaximumBitrate: number | undefined;
 
   /**
-   * <p>Indicates whether the router input is configured for Regional or global routing.</p>
+   * Indicates whether the router input is configured for Regional or global routing.
+   *
    * @public
    */
   RoutingScope: RoutingScope | undefined;
 
   /**
-   * <p>The timestamp when the router input was created.</p>
+   * The timestamp when the router input was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the router input was last updated.</p>
+   * The timestamp when the router input was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The number of messages associated with the router input.</p>
+   * The number of messages associated with the router input.
+   *
    * @public
    */
   MessageCount: number | undefined;
 
   /**
-   * <p>The ARN of the network interface associated with the router input.</p>
+   * The ARN of the network interface associated with the router input.
+   *
    * @public
    */
   NetworkInterfaceArn?: string | undefined;
 
   /**
-   * <p>The type of maintenance schedule currently associated with the listed router input.</p>
+   * The type of maintenance schedule currently associated with the listed router input.
+   *
    * @public
    */
   MaintenanceScheduleType?: MaintenanceScheduleType | undefined;
 
   /**
-   * <p>The details of the maintenance schedule for the listed router input.</p>
+   * The details of the maintenance schedule for the listed router input.
+   *
    * @public
    */
   MaintenanceSchedule?: MaintenanceSchedule | undefined;
 }
 
 /**
- * <p>A summary of a router network interface, including its name, type, ARN, ID, associated input/output counts, state, and other key details. This structure is used in the response of the ListRouterNetworkInterfaces operation.</p>
+ * A summary of a router network interface, including its name, type, ARN, ID, associated input/output counts, state, and other key
+ * details. This structure is used in the response of the ListRouterNetworkInterfaces operation.
+ *
  * @public
  */
 export interface ListedRouterNetworkInterface {
   /**
-   * <p>The name of the router network interface.</p>
+   * The name of the router network interface.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the router network interface.</p>
+   * The Amazon Resource Name (ARN) of the router network interface.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the router network interface.</p>
+   * The unique identifier of the router network interface.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The type of the router network interface.</p>
+   * The type of the router network interface.
+   *
    * @public
    */
   NetworkInterfaceType: RouterNetworkInterfaceType | undefined;
 
   /**
-   * <p>The number of router outputs associated with the network interface.</p>
+   * The number of router outputs associated with the network interface.
+   *
    * @public
    */
   AssociatedOutputCount: number | undefined;
 
   /**
-   * <p>The number of router inputs associated with the network interface.</p>
+   * The number of router inputs associated with the network interface.
+   *
    * @public
    */
   AssociatedInputCount: number | undefined;
 
   /**
-   * <p>The current state of the router network interface.</p>
+   * The current state of the router network interface.
+   *
    * @public
    */
   State: RouterNetworkInterfaceState | undefined;
 
   /**
-   * <p>The Amazon Web Services Region where the router network interface is located.</p>
+   * The Amazon Web Services Region where the router network interface is located.
+   *
    * @public
    */
   RegionName: string | undefined;
 
   /**
-   * <p>The timestamp when the network interface was created.</p>
+   * The timestamp when the network interface was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the router network interface was last updated.</p>
+   * The timestamp when the router network interface was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 }
 
 /**
- * <p>A summary of a router output, including its name, type, ARN, ID, state, routed state, and other key details. This structure is used in the response of the ListRouterOutputs operation.</p>
+ * A summary of a router output, including its name, type, ARN, ID, state, routed state, and other key details. This structure is used in
+ * the response of the ListRouterOutputs operation.
+ *
  * @public
  */
 export interface ListedRouterOutput {
   /**
-   * <p>The name of the router output.</p>
+   * The name of the router output.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the router output.</p>
+   * The Amazon Resource Name (ARN) of the router output.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the router output.</p>
+   * The unique identifier of the router output.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The type of the router output.</p>
+   * The type of the router output.
+   *
    * @public
    */
   OutputType: RouterOutputType | undefined;
 
   /**
-   * <p>The overall state of the router output.</p>
+   * The overall state of the router output.
+   *
    * @public
    */
   State: RouterOutputState | undefined;
 
   /**
-   * <p>The current state of the association between the router output and its input.</p>
+   * The current state of the association between the router output and its input.
+   *
    * @public
    */
   RoutedState: RouterOutputRoutedState | undefined;
 
   /**
-   * <p>The AAmazon Web Services Region where the router output is located.</p>
+   * The AAmazon Web Services Region where the router output is located.
+   *
    * @public
    */
   RegionName: string | undefined;
 
   /**
-   * <p>The Availability Zone of the router output.</p>
+   * The Availability Zone of the router output.
+   *
    * @public
    */
   AvailabilityZone: string | undefined;
 
   /**
-   * <p>The maximum bitrate of the router output.</p>
+   * The maximum bitrate of the router output.
+   *
    * @public
    */
   MaximumBitrate: number | undefined;
 
   /**
-   * <p>Indicates whether the router output is configured for Regional or global routing.</p>
+   * Indicates whether the router output is configured for Regional or global routing.
+   *
    * @public
    */
   RoutingScope: RoutingScope | undefined;
 
   /**
-   * <p>The timestamp when the router output was created.</p>
+   * The timestamp when the router output was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the router output was last updated.</p>
+   * The timestamp when the router output was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The number of messages associated with the router output.</p>
+   * The number of messages associated with the router output.
+   *
    * @public
    */
   MessageCount: number | undefined;
 
   /**
-   * <p>The ARN of the router input associated with the output.</p>
+   * The ARN of the router input associated with the output.
+   *
    * @public
    */
   RoutedInputArn?: string | undefined;
 
   /**
-   * <p>The ARN of the network interface associated with the router output.</p>
+   * The ARN of the network interface associated with the router output.
+   *
    * @public
    */
   NetworkInterfaceArn?: string | undefined;
 
   /**
-   * <p>The type of maintenance schedule currently associated with the listed router output.</p>
+   * The type of maintenance schedule currently associated with the listed router output.
+   *
    * @public
    */
   MaintenanceScheduleType?: MaintenanceScheduleType | undefined;
 
   /**
-   * <p>The details of the maintenance schedule for the listed router output.</p>
+   * The details of the maintenance schedule for the listed router output.
+   *
    * @public
    */
   MaintenanceSchedule?: MaintenanceSchedule | undefined;
 }
 
 /**
- * <p>A summary of a source endpoint that the <code>ListSourceEndpoints</code> operation returns.</p>
+ * A summary of a source endpoint that the `ListSourceEndpoints` operation returns.
+ *
  * @public
  */
 export interface ListedSourceEndpoint {
   /**
-   * <p>The name of the source endpoint.</p>
+   * The name of the source endpoint.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the source endpoint.</p>
+   * The Amazon Resource Name (ARN) of the source endpoint.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the source endpoint.</p>
+   * The unique identifier of the source endpoint.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The type of the source endpoint. Valid values include the following:</p> <ul> <li> <p> <code>STANDARD</code> – A source endpoint that represents an external source over a standard protocol, such as RTP, RIST, or SRT.</p> </li> <li> <p> <code>ROUTER_OUTPUT</code> – A source endpoint that represents a router output.</p> </li> </ul>
+   * The type of the source endpoint. Valid values include the following:
+   *
+   * - `STANDARD` – A source endpoint that represents an external source over a standard protocol, such as RTP, RIST, or SRT.
+   * - `ROUTER_OUTPUT` – A source endpoint that represents a router output.
+   *
    * @public
    */
   SourceType: SourceEndpointType | undefined;
 
   /**
-   * <p>The name of the Amazon Web Services Region in which the source endpoint is located.</p>
+   * The name of the Amazon Web Services Region in which the source endpoint is located.
+   *
    * @public
    */
   RegionName: string | undefined;
 
   /**
-   * <p>The Availability Zone in which the source endpoint is located.</p>
+   * The Availability Zone in which the source endpoint is located.
+   *
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone in which the source endpoint is located.</p>
+   * The ID of the Availability Zone in which the source endpoint is located.
+   *
    * @public
    */
   AvailabilityZoneId?: string | undefined;
 
   /**
-   * <p>The date and time when the source endpoint was created.</p>
+   * The date and time when the source endpoint was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the source endpoint was last updated.</p>
+   * The date and time when the source endpoint was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The entity that manages the lifecycle of the source endpoint.</p>
+   * The entity that manages the lifecycle of the source endpoint.
+   *
    * @public
    */
   LifecycleManagement: EndpointLifecycle | undefined;
 
   /**
-   * <p>The number of status messages for the source endpoint.</p>
+   * The number of status messages for the source endpoint.
+   *
    * @public
    */
   MessageCount: number | undefined;
 
   /**
-   * <p>Indicates whether this account owns the source endpoint or consumes it from another account through RAM.</p>
+   * Indicates whether this account owns the source endpoint or consumes it from another account through RAM.
+   *
    * @public
    */
   ResourceShareOwnership: ResourceShareOwnership | undefined;
 
   /**
-   * <p>The sharing state of the source endpoint.</p>
+   * The sharing state of the source endpoint.
+   *
    * @public
    */
   ResourceShareState: ResourceShareState | undefined;
 
   /**
-   * <p>The registration state of the source endpoint. Valid values include the following:</p> <ul> <li> <p> <code>REGISTERED</code> – The source endpoint is registered and ready to use.</p> </li> <li> <p> <code>REGISTERING</code> – MediaConnect is registering the source endpoint.</p> </li> <li> <p> <code>DEREGISTERING</code> – MediaConnect is deregistering the source endpoint.</p> </li> <li> <p> <code>REGISTRATION_FAILED</code> – MediaConnect couldn't register the source endpoint.</p> </li> </ul>
+   * The registration state of the source endpoint. Valid values include the following:
+   *
+   * - `REGISTERED` – The source endpoint is registered and ready to use.
+   * - `REGISTERING` – MediaConnect is registering the source endpoint.
+   * - `DEREGISTERING` – MediaConnect is deregistering the source endpoint.
+   * - `REGISTRATION_FAILED` – MediaConnect couldn't register the source endpoint.
+   *
    * @public
    */
   RegistrationState: SourceEndpointRegistrationState | undefined;
 
   /**
-   * <p>The connection state of the source endpoint. Valid values include the following:</p> <ul> <li> <p> <code>CONNECTED</code> – The source endpoint is connected to a destination endpoint.</p> </li> <li> <p> <code>DISCONNECTED</code> – The source endpoint isn't connected to a destination endpoint.</p> </li> <li> <p> <code>CONNECTING</code> – The source endpoint is connecting to a destination endpoint.</p> </li> <li> <p> <code>DISCONNECTING</code> – The source endpoint is disconnecting from a destination endpoint.</p> </li> </ul>
+   * The connection state of the source endpoint. Valid values include the following:
+   *
+   * - `CONNECTED` – The source endpoint is connected to a destination endpoint.
+   * - `DISCONNECTED` – The source endpoint isn't connected to a destination endpoint.
+   * - `CONNECTING` – The source endpoint is connecting to a destination endpoint.
+   * - `DISCONNECTING` – The source endpoint is disconnecting from a destination endpoint.
+   *
    * @public
    */
   ConnectionState: SourceEndpointConnectionState | undefined;
 
   /**
-   * <p>The type of encryption used for the source endpoint connection.</p>
+   * The type of encryption used for the source endpoint connection.
+   *
    * @public
    */
   EncryptionType?: EndpointEncryptionType | undefined;
 
   /**
-   * <p>The number of destination endpoints that are connected to the source endpoint.</p>
+   * The number of destination endpoints that are connected to the source endpoint.
+   *
    * @public
    */
   ConnectedDestinationCount: number | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource that is associated with the source endpoint.</p>
+   * The Amazon Resource Name (ARN) of the resource that is associated with the source endpoint.
+   *
    * @public
    */
   AssociatedResourceArn?: string | undefined;
@@ -2606,13 +3073,25 @@ export interface ListedSourceEndpoint {
  */
 export interface ListEntitlementsRequest {
   /**
-   * <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListEntitlements</code> request with set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 20 results per page.</p>
+   * The maximum number of results to return per API request.
+   *
+   * For example, you submit a `ListEntitlements` request with set at 5. Although 20 items match your request, the service returns no more
+   * than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of results.)
+   *
+   * The service might return fewer results than the `MaxResults` value. If `MaxResults` is not included in the request, the service
+   * defaults to pagination with a maximum of 20 results per page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListEntitlements</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListEntitlements</code> request a second time and specify the <code>NextToken</code> value.</p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListEntitlements` request with `MaxResults` set at 5. The service returns the first batch of results (up
+   * to 5) and a `NextToken` value. To see the next batch of results, you can submit the `ListEntitlements` request a second time and
+   * specify the `NextToken` value.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2623,13 +3102,19 @@ export interface ListEntitlementsRequest {
  */
 export interface ListEntitlementsResponse {
   /**
-   * <p>A list of entitlements that have been granted to you from other Amazon Web Services accounts. </p>
+   * A list of entitlements that have been granted to you from other Amazon Web Services accounts.
+   *
    * @public
    */
   Entitlements?: ListedEntitlement[] | undefined;
 
   /**
-   * <p>The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a ListEntitlements request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a NextToken value. To see the next batch of results, you can submit the <code>ListEntitlements</code> request a second time and specify the <code>NextToken</code> value. </p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a ListEntitlements request with `MaxResults` set at 5. The service returns the first batch of results (up to 5)
+   * and a NextToken value. To see the next batch of results, you can submit the `ListEntitlements` request a second time and specify the
+   * `NextToken` value.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2640,13 +3125,25 @@ export interface ListEntitlementsResponse {
  */
 export interface ListOfferingsRequest {
   /**
-   * <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListOfferings</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a <code>NextToken</code> value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+   * The maximum number of results to return per API request.
+   *
+   * For example, you submit a `ListOfferings` request with `MaxResults` set at 5. Although 20 items match your request, the service returns
+   * no more than the first 5 items. (The service also returns a `NextToken` value that you can use to fetch the next batch of results.)
+   *
+   * The service might return fewer results than the `MaxResults` value. If `MaxResults` is not included in the request, the service
+   * defaults to pagination with a maximum of 10 results per page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListOfferings</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListOfferings</code> request a second time and specify the <code>NextToken</code> value.</p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListOfferings` request with `MaxResults` set at 5. The service returns the first batch of results (up to 5)
+   * and a `NextToken` value. To see the next batch of results, you can submit the `ListOfferings` request a second time and specify the
+   * `NextToken` value.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2657,13 +3154,19 @@ export interface ListOfferingsRequest {
  */
 export interface ListOfferingsResponse {
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListOfferings</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListOfferings</code> request a second time and specify the <code>NextToken</code> value.</p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListOfferings` request with `MaxResults` set at 5. The service returns the first batch of results (up to 5)
+   * and a `NextToken` value. To see the next batch of results, you can submit the `ListOfferings` request a second time and specify the
+   * `NextToken` value.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p> A list of offerings that are available to this account in the current Amazon Web Services Region.</p>
+   * A list of offerings that are available to this account in the current Amazon Web Services Region.
+   *
    * @public
    */
   Offerings?: Offering[] | undefined;
@@ -2674,13 +3177,26 @@ export interface ListOfferingsResponse {
  */
 export interface ListReservationsRequest {
   /**
-   * <p> The maximum number of results to return per API request. </p> <p>For example, you submit a <code>ListReservations</code> request with <code>MaxResults</code> set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of results.) </p> <p>The service might return fewer results than the <code>MaxResults</code> value. If <code>MaxResults</code> is not included in the request, the service defaults to pagination with a maximum of 10 results per page.</p>
+   * The maximum number of results to return per API request.
+   *
+   * For example, you submit a `ListReservations` request with `MaxResults` set at 5. Although 20 items match your request, the service
+   * returns no more than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of
+   * results.)
+   *
+   * The service might return fewer results than the `MaxResults` value. If `MaxResults` is not included in the request, the service
+   * defaults to pagination with a maximum of 10 results per page.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListReservations</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListOfferings</code> request a second time and specify the <code>NextToken</code> value. </p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListReservations` request with `MaxResults` set at 5. The service returns the first batch of results (up
+   * to 5) and a `NextToken` value. To see the next batch of results, you can submit the `ListOfferings` request a second time and specify
+   * the `NextToken` value.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2691,20 +3207,27 @@ export interface ListReservationsRequest {
  */
 export interface ListReservationsResponse {
   /**
-   * <p> The token that identifies the batch of results that you want to see. </p> <p>For example, you submit a <code>ListReservations</code> request with <code>MaxResults</code> set at 5. The service returns the first batch of results (up to 5) and a <code>NextToken</code> value. To see the next batch of results, you can submit the <code>ListReservations</code> request a second time and specify the <code>NextToken</code> value.</p>
+   * The token that identifies the batch of results that you want to see.
+   *
+   * For example, you submit a `ListReservations` request with `MaxResults` set at 5. The service returns the first batch of results (up
+   * to 5) and a `NextToken` value. To see the next batch of results, you can submit the `ListReservations` request a second time and
+   * specify the `NextToken` value.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p> A list of all reservations that have been purchased by this account in the current Amazon Web Services Region. </p>
+   * A list of all reservations that have been purchased by this account in the current Amazon Web Services Region.
+   *
    * @public
    */
   Reservations?: Reservation[] | undefined;
 }
 
 /**
- * <p>A filter that can be used to retrieve a list of router inputs.</p>
+ * A filter that can be used to retrieve a list of router inputs.
+ *
  * @public
  */
 export type RouterInputFilter =
@@ -2720,7 +3243,8 @@ export type RouterInputFilter =
  */
 export namespace RouterInputFilter {
   /**
-   * <p>The names of the router inputs to include in the filter.</p>
+   * The names of the router inputs to include in the filter.
+   *
    * @public
    */
   export interface NameContainsMember {
@@ -2733,7 +3257,8 @@ export namespace RouterInputFilter {
   }
 
   /**
-   * <p>The AWS Regions of the router inputs to include in the filter.</p>
+   * The AWS Regions of the router inputs to include in the filter.
+   *
    * @public
    */
   export interface RegionNamesMember {
@@ -2746,7 +3271,8 @@ export namespace RouterInputFilter {
   }
 
   /**
-   * <p>The Amazon Resource Names (ARNs) of the network interfaces associated with the router inputs to include in the filter.</p>
+   * The Amazon Resource Names (ARNs) of the network interfaces associated with the router inputs to include in the filter.
+   *
    * @public
    */
   export interface NetworkInterfaceArnsMember {
@@ -2759,7 +3285,8 @@ export namespace RouterInputFilter {
   }
 
   /**
-   * <p>Filter criteria to list router inputs based on their routing scope (REGIONAL or GLOBAL).</p>
+   * Filter criteria to list router inputs based on their routing scope (REGIONAL or GLOBAL).
+   *
    * @public
    */
   export interface RoutingScopesMember {
@@ -2772,7 +3299,8 @@ export namespace RouterInputFilter {
   }
 
   /**
-   * <p>The types of router inputs to include in the filter.</p>
+   * The types of router inputs to include in the filter.
+   *
    * @public
    */
   export interface InputTypesMember {
@@ -2815,19 +3343,22 @@ export namespace RouterInputFilter {
  */
 export interface ListRouterInputsRequest {
   /**
-   * <p>The maximum number of router inputs to return in the response.</p>
+   * The maximum number of router inputs to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token used to retrieve the next page of results.</p>
+   * A token used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The filters to apply when retrieving the list of router inputs.</p>
+   * The filters to apply when retrieving the list of router inputs.
+   *
    * @public
    */
   Filters?: RouterInputFilter[] | undefined;
@@ -2838,20 +3369,23 @@ export interface ListRouterInputsRequest {
  */
 export interface ListRouterInputsResponse {
   /**
-   * <p>The summary information for the retrieved router inputs.</p>
+   * The summary information for the retrieved router inputs.
+   *
    * @public
    */
   RouterInputs: ListedRouterInput[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>A filter that can be used to retrieve a list of router network interfaces.</p>
+ * A filter that can be used to retrieve a list of router network interfaces.
+ *
  * @public
  */
 export type RouterNetworkInterfaceFilter =
@@ -2865,7 +3399,8 @@ export type RouterNetworkInterfaceFilter =
  */
 export namespace RouterNetworkInterfaceFilter {
   /**
-   * <p>The AWS Regions of the router network interfaces to include in the filter.</p>
+   * The AWS Regions of the router network interfaces to include in the filter.
+   *
    * @public
    */
   export interface RegionNamesMember {
@@ -2876,7 +3411,8 @@ export namespace RouterNetworkInterfaceFilter {
   }
 
   /**
-   * <p>The types of router network interfaces to include in the filter.</p>
+   * The types of router network interfaces to include in the filter.
+   *
    * @public
    */
   export interface NetworkInterfaceTypesMember {
@@ -2887,7 +3423,8 @@ export namespace RouterNetworkInterfaceFilter {
   }
 
   /**
-   * <p>The names of the router network interfaces to include in the filter.</p>
+   * The names of the router network interfaces to include in the filter.
+   *
    * @public
    */
   export interface NameContainsMember {
@@ -2924,19 +3461,22 @@ export namespace RouterNetworkInterfaceFilter {
  */
 export interface ListRouterNetworkInterfacesRequest {
   /**
-   * <p>The maximum number of router network interfaces to return in the response.</p>
+   * The maximum number of router network interfaces to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token used to retrieve the next page of results.</p>
+   * A token used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The filters to apply when retrieving the list of router network interfaces.</p>
+   * The filters to apply when retrieving the list of router network interfaces.
+   *
    * @public
    */
   Filters?: RouterNetworkInterfaceFilter[] | undefined;
@@ -2947,20 +3487,23 @@ export interface ListRouterNetworkInterfacesRequest {
  */
 export interface ListRouterNetworkInterfacesResponse {
   /**
-   * <p>The summary information for the retrieved router network interfaces.</p>
+   * The summary information for the retrieved router network interfaces.
+   *
    * @public
    */
   RouterNetworkInterfaces: ListedRouterNetworkInterface[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>A filter that can be used to retrieve a list of router outputs.</p>
+ * A filter that can be used to retrieve a list of router outputs.
+ *
  * @public
  */
 export type RouterOutputFilter =
@@ -2977,7 +3520,8 @@ export type RouterOutputFilter =
  */
 export namespace RouterOutputFilter {
   /**
-   * <p>The AWS Regions of the router outputs to include in the filter.</p>
+   * The AWS Regions of the router outputs to include in the filter.
+   *
    * @public
    */
   export interface RegionNamesMember {
@@ -2991,7 +3535,8 @@ export namespace RouterOutputFilter {
   }
 
   /**
-   * <p>The Amazon Resource Names (ARNs) of the network interfaces associated with the router outputs to include in the filter.</p>
+   * The Amazon Resource Names (ARNs) of the network interfaces associated with the router outputs to include in the filter.
+   *
    * @public
    */
   export interface NetworkInterfaceArnsMember {
@@ -3005,7 +3550,8 @@ export namespace RouterOutputFilter {
   }
 
   /**
-   * <p>Filter criteria to list router outputs based on their routing scope.</p>
+   * Filter criteria to list router outputs based on their routing scope.
+   *
    * @public
    */
   export interface RoutingScopesMember {
@@ -3019,7 +3565,8 @@ export namespace RouterOutputFilter {
   }
 
   /**
-   * <p>The types of router outputs to include in the filter.</p>
+   * The types of router outputs to include in the filter.
+   *
    * @public
    */
   export interface OutputTypesMember {
@@ -3033,7 +3580,8 @@ export namespace RouterOutputFilter {
   }
 
   /**
-   * <p>The ARNs of the router inputs associated with the router outputs to include in the filter.</p>
+   * The ARNs of the router inputs associated with the router outputs to include in the filter.
+   *
    * @public
    */
   export interface RoutedInputArnsMember {
@@ -3047,7 +3595,8 @@ export namespace RouterOutputFilter {
   }
 
   /**
-   * <p>The names of the router outputs to include in the filter.</p>
+   * The names of the router outputs to include in the filter.
+   *
    * @public
    */
   export interface NameContainsMember {
@@ -3093,19 +3642,22 @@ export namespace RouterOutputFilter {
  */
 export interface ListRouterOutputsRequest {
   /**
-   * <p>The maximum number of router outputs to return in the response.</p>
+   * The maximum number of router outputs to return in the response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>A token used to retrieve the next page of results.</p>
+   * A token used to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The filters to apply when retrieving the list of router outputs.</p>
+   * The filters to apply when retrieving the list of router outputs.
+   *
    * @public
    */
   Filters?: RouterOutputFilter[] | undefined;
@@ -3116,20 +3668,23 @@ export interface ListRouterOutputsRequest {
  */
 export interface ListRouterOutputsResponse {
   /**
-   * <p>The summary information for the retrieved router outputs.</p>
+   * The summary information for the retrieved router outputs.
+   *
    * @public
    */
   RouterOutputs: ListedRouterOutput[] | undefined;
 
   /**
-   * <p>The token to use to retrieve the next page of results.</p>
+   * The token to use to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>A filter to apply when listing source endpoints. This is a union type, so exactly one of its members is set.</p>
+ * A filter to apply when listing source endpoints. This is a union type, so exactly one of its members is set.
+ *
  * @public
  */
 export type SourceEndpointFilter =
@@ -3143,7 +3698,8 @@ export type SourceEndpointFilter =
  */
 export namespace SourceEndpointFilter {
   /**
-   * <p>Filters the results to source endpoints in the specified Amazon Web Services Regions.</p>
+   * Filters the results to source endpoints in the specified Amazon Web Services Regions.
+   *
    * @public
    */
   export interface RegionNamesMember {
@@ -3154,7 +3710,8 @@ export namespace SourceEndpointFilter {
   }
 
   /**
-   * <p>Filters the results to source endpoints of the specified types.</p>
+   * Filters the results to source endpoints of the specified types.
+   *
    * @public
    */
   export interface SourceTypesMember {
@@ -3165,7 +3722,8 @@ export namespace SourceEndpointFilter {
   }
 
   /**
-   * <p>Filters the results to source endpoints whose names contain the specified strings.</p>
+   * Filters the results to source endpoints whose names contain the specified strings.
+   *
    * @public
    */
   export interface NameContainsMember {
@@ -3202,19 +3760,23 @@ export namespace SourceEndpointFilter {
  */
 export interface ListSourceEndpointsRequest {
   /**
-   * <p>The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service returns up to 100 results.</p>
+   * The maximum number of results to return in a single request. The valid range is 1 to 100. If you don't specify a value, the service
+   * returns up to 100 results.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token that identifies the next page of results to return. Use the token that a previous request returned.</p>
+   * The token that identifies the next page of results to return. Use the token that a previous request returned.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The filters to apply to the list of source endpoints.</p>
+   * The filters to apply to the list of source endpoints.
+   *
    * @public
    */
   Filters?: SourceEndpointFilter[] | undefined;
@@ -3225,13 +3787,15 @@ export interface ListSourceEndpointsRequest {
  */
 export interface ListSourceEndpointsResponse {
   /**
-   * <p>The source endpoints that match the request.</p>
+   * The source endpoints that match the request.
+   *
    * @public
    */
   SourceEndpoints: ListedSourceEndpoint[] | undefined;
 
   /**
-   * <p>The token to use in the next request to retrieve the next page of results. This value is null when there are no more results to return.</p>
+   * The token to use in the next request to retrieve the next page of results. This value is null when there are no more results to return.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3242,7 +3806,8 @@ export interface ListSourceEndpointsResponse {
  */
 export interface ListTagsForGlobalResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the global resource whose tags you want to list.</p>
+   * The Amazon Resource Name (ARN) of the global resource whose tags you want to list.
+   *
    * @public
    */
   ResourceArn: string | undefined;
@@ -3253,7 +3818,8 @@ export interface ListTagsForGlobalResourceRequest {
  */
 export interface ListTagsForGlobalResourceResponse {
   /**
-   * <p>A map of tag keys and values associated with the global resource.</p>
+   * A map of tag keys and values associated with the global resource.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -3264,7 +3830,8 @@ export interface ListTagsForGlobalResourceResponse {
  */
 export interface ListTagsForResourceRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) that identifies the MediaConnect resource for which to list the tags.</p>
+   * The Amazon Resource Name (ARN) that identifies the MediaConnect resource for which to list the tags.
+   *
    * @public
    */
   ResourceArn: string | undefined;
@@ -3275,7 +3842,9 @@ export interface ListTagsForResourceRequest {
  */
 export interface ListTagsForResourceResponse {
   /**
-   * <p> A map from tag keys to values. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
+   * A map from tag keys to values. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length
+   * of 256 characters.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -3286,19 +3855,26 @@ export interface ListTagsForResourceResponse {
  */
 export interface PurchaseOfferingRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the offering.</p>
+   * The Amazon Resource Name (ARN) of the offering.
+   *
    * @public
    */
   OfferingArn: string | undefined;
 
   /**
-   * <p> The name that you want to use for the reservation.</p>
+   * The name that you want to use for the reservation.
+   *
    * @public
    */
   ReservationName: string | undefined;
 
   /**
-   * <p> The date and time that you want the reservation to begin, in Coordinated Universal Time (UTC). </p> <p>You can specify any date and time between 12:00am on the first day of the current month to the current time on today's date, inclusive. Specify the start in a 24-hour notation. Use the following format: <code>YYYY-MM-DDTHH:mm:SSZ</code>, where <code>T</code> and <code>Z</code> are literal characters. For example, to specify 11:30pm on March 5, 2020, enter <code>2020-03-05T23:30:00Z</code>.</p>
+   * The date and time that you want the reservation to begin, in Coordinated Universal Time (UTC).
+   *
+   * You can specify any date and time between 12:00am on the first day of the current month to the current time on today's date, inclusive.
+   * Specify the start in a 24-hour notation. Use the following format: `YYYY-MM-DDTHH:mm:SSZ`, where `T` and `Z` are literal characters.
+   * For example, to specify 11:30pm on March 5, 2020, enter `2020-03-05T23:30:00Z`.
+   *
    * @public
    */
   Start: string | undefined;
@@ -3309,7 +3885,8 @@ export interface PurchaseOfferingRequest {
  */
 export interface PurchaseOfferingResponse {
   /**
-   * <p>The details of the reservation that you just created when you purchased the offering. </p>
+   * The details of the reservation that you just created when you purchased the offering.
+   *
    * @public
    */
   Reservation?: Reservation | undefined;
@@ -3320,7 +3897,8 @@ export interface PurchaseOfferingResponse {
  */
 export interface RestartRouterInputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router input that you want to restart.</p>
+   * The Amazon Resource Name (ARN) of the router input that you want to restart.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -3331,19 +3909,22 @@ export interface RestartRouterInputRequest {
  */
 export interface RestartRouterInputResponse {
   /**
-   * <p>The ARN of the router input that was restarted.</p>
+   * The ARN of the router input that was restarted.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The name of the router input that was restarted.</p>
+   * The name of the router input that was restarted.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The current state of the router input after the restart operation.</p>
+   * The current state of the router input after the restart operation.
+   *
    * @public
    */
   State: RouterInputState | undefined;
@@ -3354,7 +3935,8 @@ export interface RestartRouterInputResponse {
  */
 export interface StartRouterInputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router input that you want to start.</p>
+   * The Amazon Resource Name (ARN) of the router input that you want to start.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -3365,31 +3947,36 @@ export interface StartRouterInputRequest {
  */
 export interface StartRouterInputResponse {
   /**
-   * <p>The ARN of the router input that was started.</p>
+   * The ARN of the router input that was started.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The name of the router input that was started.</p>
+   * The name of the router input that was started.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The current state of the router input after being started.</p>
+   * The current state of the router input after being started.
+   *
    * @public
    */
   State: RouterInputState | undefined;
 
   /**
-   * <p>The type of maintenance schedule associated with the router input.</p>
+   * The type of maintenance schedule associated with the router input.
+   *
    * @public
    */
   MaintenanceScheduleType: MaintenanceScheduleType | undefined;
 
   /**
-   * <p>The details of the maintenance schedule for the router input.</p>
+   * The details of the maintenance schedule for the router input.
+   *
    * @public
    */
   MaintenanceSchedule: MaintenanceSchedule | undefined;
@@ -3400,7 +3987,8 @@ export interface StartRouterInputResponse {
  */
 export interface StopRouterInputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router input that you want to stop.</p>
+   * The Amazon Resource Name (ARN) of the router input that you want to stop.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -3411,19 +3999,22 @@ export interface StopRouterInputRequest {
  */
 export interface StopRouterInputResponse {
   /**
-   * <p>The ARN of the router input that was stopped.</p>
+   * The ARN of the router input that was stopped.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The name of the router input that was stopped.</p>
+   * The name of the router input that was stopped.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The current state of the router input after being stopped.</p>
+   * The current state of the router input after being stopped.
+   *
    * @public
    */
   State: RouterInputState | undefined;
@@ -3434,55 +4025,75 @@ export interface StopRouterInputResponse {
  */
 export interface UpdateRouterInputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router input that you want to update.</p>
+   * The Amazon Resource Name (ARN) of the router input that you want to update.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The updated name for the router input.</p>
+   * The updated name for the router input.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The updated configuration settings for the router input. Changing the type of the configuration is not supported.</p>
+   * The updated configuration settings for the router input. Changing the type of the configuration is not supported.
+   *
    * @public
    */
   Configuration?: RouterInputConfiguration | undefined;
 
   /**
-   * <p>The updated maximum bitrate for the router input.</p>
+   * The updated maximum bitrate for the router input.
+   *
    * @public
    */
   MaximumBitrate?: number | undefined;
 
   /**
-   * <p>Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - can be assigned only to outputs in the same Region. GLOBAL - can be assigned to outputs in any Region.</p>
+   * Specifies whether the router input can be assigned to outputs in different Regions. REGIONAL (default) - can be assigned only to
+   * outputs in the same Region. GLOBAL - can be assigned to outputs in any Region.
+   *
    * @public
    */
   RoutingScope?: RoutingScope | undefined;
 
   /**
-   * <p>The updated tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the following:</p> <ul> <li> <p> <code>INPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>INPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>INPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>INPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>INPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+   * The updated tier level for the router input. The tier sets the maximum bitrate, in Mbps, for the router input. Valid values include the
+   * following:
+   *
+   * - `INPUT_20` – 20 Mbps
+   * - `INPUT_50` – 50 Mbps
+   * - `INPUT_100` – 100 Mbps
+   * - `INPUT_250` – 250 Mbps
+   * - `INPUT_500` – 500 Mbps
+   *
+   * The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.
+   *
    * @public
    */
   Tier?: RouterInputTier | undefined;
 
   /**
-   * <p>The updated transit encryption settings for the router input.</p>
+   * The updated transit encryption settings for the router input.
+   *
    * @public
    */
   TransitEncryption?: RouterInputTransitEncryption | undefined;
 
   /**
-   * <p>The updated maintenance configuration settings for the router input, including any changes to preferred maintenance windows and schedules.</p>
+   * The updated maintenance configuration settings for the router input, including any changes to preferred maintenance windows and
+   * schedules.
+   *
    * @public
    */
   MaintenanceConfiguration?: MaintenanceConfiguration | undefined;
 
   /**
-   * <p>The content quality analysis configuration for the router input.</p>
+   * The content quality analysis configuration for the router input.
+   *
    * @public
    */
   ContentQualityAnalysisConfiguration?: RouterContentQualityAnalysisConfiguration | undefined;
@@ -3493,7 +4104,8 @@ export interface UpdateRouterInputRequest {
  */
 export interface UpdateRouterInputResponse {
   /**
-   * <p>The updated router input.</p>
+   * The updated router input.
+   *
    * @public
    */
   RouterInput: RouterInput | undefined;
@@ -3504,19 +4116,22 @@ export interface UpdateRouterInputResponse {
  */
 export interface UpdateRouterNetworkInterfaceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router network interface that you want to update.</p>
+   * The Amazon Resource Name (ARN) of the router network interface that you want to update.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The updated name for the router network interface.</p>
+   * The updated name for the router network interface.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The updated configuration settings for the router network interface. Changing the type of the configuration is not supported.</p>
+   * The updated configuration settings for the router network interface. Changing the type of the configuration is not supported.
+   *
    * @public
    */
   Configuration?: RouterNetworkInterfaceConfiguration | undefined;
@@ -3527,7 +4142,8 @@ export interface UpdateRouterNetworkInterfaceRequest {
  */
 export interface UpdateRouterNetworkInterfaceResponse {
   /**
-   * <p>The updated router network interface.</p>
+   * The updated router network interface.
+   *
    * @public
    */
   RouterNetworkInterface: RouterNetworkInterface | undefined;
@@ -3538,7 +4154,8 @@ export interface UpdateRouterNetworkInterfaceResponse {
  */
 export interface RestartRouterOutputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router output that you want to restart.</p>
+   * The Amazon Resource Name (ARN) of the router output that you want to restart.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -3549,19 +4166,22 @@ export interface RestartRouterOutputRequest {
  */
 export interface RestartRouterOutputResponse {
   /**
-   * <p>The ARN of the router output that was restarted.</p>
+   * The ARN of the router output that was restarted.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The name of the router output that was restarted.</p>
+   * The name of the router output that was restarted.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The current state of the router output after the restart operation.</p>
+   * The current state of the router output after the restart operation.
+   *
    * @public
    */
   State: RouterOutputState | undefined;
@@ -3572,7 +4192,8 @@ export interface RestartRouterOutputResponse {
  */
 export interface StartRouterOutputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router output that you want to start.</p>
+   * The Amazon Resource Name (ARN) of the router output that you want to start.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -3583,31 +4204,36 @@ export interface StartRouterOutputRequest {
  */
 export interface StartRouterOutputResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router output that was started.</p>
+   * The Amazon Resource Name (ARN) of the router output that was started.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The name of the router output that was started.</p>
+   * The name of the router output that was started.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The current state of the router output after being started.</p>
+   * The current state of the router output after being started.
+   *
    * @public
    */
   State: RouterOutputState | undefined;
 
   /**
-   * <p>The type of maintenance schedule associated with the router output.</p>
+   * The type of maintenance schedule associated with the router output.
+   *
    * @public
    */
   MaintenanceScheduleType: MaintenanceScheduleType | undefined;
 
   /**
-   * <p>The details of the maintenance schedule for the router output.</p>
+   * The details of the maintenance schedule for the router output.
+   *
    * @public
    */
   MaintenanceSchedule: MaintenanceSchedule | undefined;
@@ -3618,7 +4244,8 @@ export interface StartRouterOutputResponse {
  */
 export interface StopRouterOutputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router output that you want to stop.</p>
+   * The Amazon Resource Name (ARN) of the router output that you want to stop.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -3629,19 +4256,22 @@ export interface StopRouterOutputRequest {
  */
 export interface StopRouterOutputResponse {
   /**
-   * <p>The ARN of the router output that was stopped.</p>
+   * The ARN of the router output that was stopped.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The name of the router output that was stopped.</p>
+   * The name of the router output that was stopped.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The current state of the router output after being stopped.</p>
+   * The current state of the router output after being stopped.
+   *
    * @public
    */
   State: RouterOutputState | undefined;
@@ -3652,13 +4282,15 @@ export interface StopRouterOutputResponse {
  */
 export interface TakeRouterInputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router output that you want to associate with a router input.</p>
+   * The Amazon Resource Name (ARN) of the router output that you want to associate with a router input.
+   *
    * @public
    */
   RouterOutputArn: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the router input that you want to associate with a router output.</p>
+   * The Amazon Resource Name (ARN) of the router input that you want to associate with a router output.
+   *
    * @public
    */
   RouterInputArn?: string | undefined;
@@ -3669,31 +4301,36 @@ export interface TakeRouterInputRequest {
  */
 export interface TakeRouterInputResponse {
   /**
-   * <p>The state of the association between the router input and output.</p>
+   * The state of the association between the router input and output.
+   *
    * @public
    */
   RoutedState: RouterOutputRoutedState | undefined;
 
   /**
-   * <p>The ARN of the associated router output.</p>
+   * The ARN of the associated router output.
+   *
    * @public
    */
   RouterOutputArn: string | undefined;
 
   /**
-   * <p>The name of the associated router output.</p>
+   * The name of the associated router output.
+   *
    * @public
    */
   RouterOutputName: string | undefined;
 
   /**
-   * <p>The ARN of the associated router input.</p>
+   * The ARN of the associated router input.
+   *
    * @public
    */
   RouterInputArn?: string | undefined;
 
   /**
-   * <p>The name of the associated router input.</p>
+   * The name of the associated router input.
+   *
    * @public
    */
   RouterInputName?: string | undefined;
@@ -3704,55 +4341,77 @@ export interface TakeRouterInputResponse {
  */
 export interface UpdateRouterOutputRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the router output that you want to update.</p>
+   * The Amazon Resource Name (ARN) of the router output that you want to update.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The updated name for the router output.</p>
+   * The updated name for the router output.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The updated configuration settings for the router output. Changing the type of the configuration is not supported.</p>
+   * The updated configuration settings for the router output. Changing the type of the configuration is not supported.
+   *
    * @public
    */
   Configuration?: RouterOutputConfiguration | undefined;
 
   /**
-   * <p>The updated maximum bitrate for the router output.</p>
+   * The updated maximum bitrate for the router output.
+   *
    * @public
    */
   MaximumBitrate?: number | undefined;
 
   /**
-   * <p>Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same Region. GLOBAL - can take inputs from any Region.</p>
+   * Specifies whether the router output can take inputs that are in different Regions. REGIONAL (default) - can only take inputs from same
+   * Region. GLOBAL - can take inputs from any Region.
+   *
    * @public
    */
   RoutingScope?: RoutingScope | undefined;
 
   /**
-   * <p>The updated tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include the following:</p> <ul> <li> <p> <code>OUTPUT_20</code> – 20 Mbps</p> </li> <li> <p> <code>OUTPUT_50</code> – 50 Mbps</p> </li> <li> <p> <code>OUTPUT_100</code> – 100 Mbps</p> </li> <li> <p> <code>OUTPUT_250</code> – 250 Mbps</p> </li> <li> <p> <code>OUTPUT_500</code> – 500 Mbps</p> </li> </ul> <p>The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.</p>
+   * The updated tier level for the router output. The tier sets the maximum bitrate, in Mbps, for the router output. Valid values include
+   * the following:
+   *
+   * - `OUTPUT_20` – 20 Mbps
+   * - `OUTPUT_50` – 50 Mbps
+   * - `OUTPUT_100` – 100 Mbps
+   * - `OUTPUT_250` – 250 Mbps
+   * - `OUTPUT_500` – 500 Mbps
+   *
+   * The 250 Mbps and 500 Mbps tiers are high-bitrate tiers that support TR-07 (JPEG XS) workflows.
+   *
    * @public
    */
   Tier?: RouterOutputTier | undefined;
 
   /**
-   * <p>The updated maintenance configuration settings for the router output, including any changes to preferred maintenance windows and schedules.</p>
+   * The updated maintenance configuration settings for the router output, including any changes to preferred maintenance windows and
+   * schedules.
+   *
    * @public
    */
   MaintenanceConfiguration?: MaintenanceConfiguration | undefined;
 
   /**
-   * <p>The updated fabric configuration settings for the router output. You cannot update the fabric configuration while the output has an active route. You must unroute the output before updating the fabric configuration.</p>
+   * The updated fabric configuration settings for the router output. You cannot update the fabric configuration while the output has an
+   * active route. You must unroute the output before updating the fabric configuration.
+   *
    * @public
    */
   FabricConfiguration?: FabricConfiguration | undefined;
 
   /**
-   * <p>The updated processor settings for the router output. When you update the processors, include every setting that you want to keep. MediaConnect resets the settings that you don't specify to their defaults.</p>
+   * The updated processor settings for the router output. When you update the processors, include every setting that you want to keep.
+   * MediaConnect resets the settings that you don't specify to their defaults.
+   *
    * @public
    */
   Processors?: RouterOutputProcessors | undefined;
@@ -3763,7 +4422,8 @@ export interface UpdateRouterOutputRequest {
  */
 export interface UpdateRouterOutputResponse {
   /**
-   * <p>The updated router output.</p>
+   * The updated router output.
+   *
    * @public
    */
   RouterOutput: RouterOutput | undefined;
@@ -3774,31 +4434,37 @@ export interface UpdateRouterOutputResponse {
  */
 export interface RegisterSourceEndpointRequest {
   /**
-   * <p>The name of the Amazon Web Services Region in which to register the source endpoint. Defaults to the current region if not specified.</p>
+   * The name of the Amazon Web Services Region in which to register the source endpoint. Defaults to the current region if not specified.
+   *
    * @public
    */
   RegionName?: string | undefined;
 
   /**
-   * <p>A description to help you identify the source endpoint.</p>
+   * A description to help you identify the source endpoint.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The configuration settings for the source endpoint.</p>
+   * The configuration settings for the source endpoint.
+   *
    * @public
    */
   Configuration: SourceEndpointConfiguration | undefined;
 
   /**
-   * <p>The tags to apply to the source endpoint. Each tag is a key-value pair.</p>
+   * The tags to apply to the source endpoint. Each tag is a key-value pair.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If this token matches a previous
+   * request, the service ignores the request, but does not return an error.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -3809,7 +4475,8 @@ export interface RegisterSourceEndpointRequest {
  */
 export interface RegisterSourceEndpointResponse {
   /**
-   * <p>The details of the source endpoint that was registered.</p>
+   * The details of the source endpoint that was registered.
+   *
    * @public
    */
   SourceEndpoint: SourceEndpoint | undefined;
@@ -3820,19 +4487,22 @@ export interface RegisterSourceEndpointResponse {
  */
 export interface UpdateSourceEndpointRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the source endpoint to update.</p>
+   * The Amazon Resource Name (ARN) of the source endpoint to update.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>A description to help you identify the source endpoint.</p>
+   * A description to help you identify the source endpoint.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The updated configuration settings for the source endpoint.</p>
+   * The updated configuration settings for the source endpoint.
+   *
    * @public
    */
   Configuration?: SourceEndpointConfiguration | undefined;
@@ -3843,7 +4513,8 @@ export interface UpdateSourceEndpointRequest {
  */
 export interface UpdateSourceEndpointResponse {
   /**
-   * <p>The details of the updated source endpoint.</p>
+   * The details of the updated source endpoint.
+   *
    * @public
    */
   SourceEndpoint: SourceEndpoint | undefined;
@@ -3854,13 +4525,15 @@ export interface UpdateSourceEndpointResponse {
  */
 export interface TagGlobalResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the global resource to tag.</p>
+   * The Amazon Resource Name (ARN) of the global resource to tag.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>A map of tag keys and values to add to the global resource.</p>
+   * A map of tag keys and values to add to the global resource.
+   *
    * @public
    */
   Tags: Record<string, string> | undefined;
@@ -3871,13 +4544,16 @@ export interface TagGlobalResourceRequest {
  */
 export interface TagResourceRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) that identifies the MediaConnect resource to which to add tags.</p>
+   * The Amazon Resource Name (ARN) that identifies the MediaConnect resource to which to add tags.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p> A map from tag keys to values. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
+   * A map from tag keys to values. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length
+   * of 256 characters.
+   *
    * @public
    */
   Tags: Record<string, string> | undefined;
@@ -3888,13 +4564,15 @@ export interface TagResourceRequest {
  */
 export interface UntagGlobalResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the global resource to remove tags from.</p>
+   * The Amazon Resource Name (ARN) of the global resource to remove tags from.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>The keys of the tags to remove from the global resource.</p>
+   * The keys of the tags to remove from the global resource.
+   *
    * @public
    */
   TagKeys: string[] | undefined;
@@ -3905,13 +4583,15 @@ export interface UntagGlobalResourceRequest {
  */
 export interface UntagResourceRequest {
   /**
-   * <p> The Amazon Resource Name (ARN) of the resource that you want to untag. </p>
+   * The Amazon Resource Name (ARN) of the resource that you want to untag.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>The keys of the tags to be removed. </p>
+   * The keys of the tags to be removed.
+   *
    * @public
    */
   TagKeys: string[] | undefined;

@@ -26,7 +26,8 @@ export interface DescribeSecondaryNetworkAclAssociationsCommandInput extends Des
 export interface DescribeSecondaryNetworkAclAssociationsCommandOutput extends DescribeSecondaryNetworkAclAssociationsResult, __MetadataBearer {}
 
 /**
- * <p>Describes one or more secondary network ACL associations.</p>
+ * Describes one or more secondary network ACL associations.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -85,8 +86,8 @@ export interface DescribeSecondaryNetworkAclAssociationsCommandOutput extends De
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To describe specified secondary network ACL associations
  * ```javascript

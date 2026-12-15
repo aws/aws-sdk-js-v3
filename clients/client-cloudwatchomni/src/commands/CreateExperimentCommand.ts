@@ -202,8 +202,8 @@ export interface CreateExperimentCommandOutput extends CreateExperimentOutput, _
  *  A parameter is specified incorrectly.
  *
  * @throws {@link CloudWatchOmniServiceException}
- * <p>Base exception class for all service exceptions from CloudWatchOmni service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatchOmni service.
  *
  * @example Create a DATASET experiment for an AgentCore Runtime agent
  * ```javascript

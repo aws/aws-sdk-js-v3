@@ -348,7 +348,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -388,17 +389,18 @@ export type MigrationHubClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of MigrationHubClient class. This is resolved and normalized from the {@link MigrationHubClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MigrationHubClient class. This is resolved and normalized from the
+ *  {@link MigrationHubClientConfig | constructor configuration interface}.
  */
 export interface MigrationHubClientResolvedConfig extends MigrationHubClientResolvedConfigType {}
 
 /**
- * <p>The AWS Migration Hub API methods help to obtain server and application migration status
- *          and integrate your resource-specific migration tool by providing a programmatic interface
- *          to Migration Hub.</p>
- *          <p>Remember that you must set your AWS Migration Hub home region before you call any of
- *          these APIs, or a <code>HomeRegionNotSetException</code> error will be returned. Also, you
- *          must make the API calls while in your home region.</p>
+ * The AWS Migration Hub API methods help to obtain server and application migration status and integrate your resource-specific migration
+ * tool by providing a programmatic interface to Migration Hub.
+ *
+ * Remember that you must set your AWS Migration Hub home region before you call any of these APIs, or a `HomeRegionNotSetException` error
+ * will be returned. Also, you must make the API calls while in your home region.
+ *
  * @public
  */
 export class MigrationHubClient extends __Client<
@@ -408,7 +410,8 @@ export class MigrationHubClient extends __Client<
   MigrationHubClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MigrationHubClient class. This is resolved and normalized from the {@link MigrationHubClientConfig | constructor configuration interface}.
+   * The resolved configuration of MigrationHubClient class. This is resolved and normalized from the
+   * {@link MigrationHubClientConfig | constructor configuration interface}.
    */
   readonly config: MigrationHubClientResolvedConfig;
 

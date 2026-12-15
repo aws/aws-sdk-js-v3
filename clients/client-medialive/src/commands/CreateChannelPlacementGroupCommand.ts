@@ -23,7 +23,10 @@ export interface CreateChannelPlacementGroupCommandInput extends CreateChannelPl
 export interface CreateChannelPlacementGroupCommandOutput extends CreateChannelPlacementGroupResponse, __MetadataBearer {}
 
 /**
- * Create a ChannelPlacementGroup in the specified Cluster. As part of the create operation, you specify the Nodes to attach the group to.After you create a ChannelPlacementGroup, you add Channels to the group (you do this by modifying the Channels to add them to a specific group). You now have an association of Channels to ChannelPlacementGroup, and ChannelPlacementGroup to Nodes. This association means that all the Channels in the group are able to run on any of the Nodes associated with the group.
+ * Create a ChannelPlacementGroup in the specified Cluster. As part of the create operation, you specify the Nodes to attach the group
+ * to.After you create a ChannelPlacementGroup, you add Channels to the group (you do this by modifying the Channels to add them to a
+ * specific group). You now have an association of Channels to ChannelPlacementGroup, and ChannelPlacementGroup to Nodes. This association
+ * means that all the Channels in the group are able to run on any of the Nodes associated with the group.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -89,8 +92,8 @@ export interface CreateChannelPlacementGroupCommandOutput extends CreateChannelP
  *  Placeholder documentation for UnprocessableEntityException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

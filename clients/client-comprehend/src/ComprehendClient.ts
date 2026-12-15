@@ -669,7 +669,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -709,15 +710,16 @@ export type ComprehendClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of ComprehendClient class. This is resolved and normalized from the {@link ComprehendClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ComprehendClient class. This is resolved and normalized from the
+ *  {@link ComprehendClientConfig | constructor configuration interface}.
  */
 export interface ComprehendClientResolvedConfig extends ComprehendClientResolvedConfigType {}
 
 /**
- * <p>Amazon Comprehend is an Amazon Web Services service for gaining insight into the content of documents.
- *       Use these actions to determine the topics contained in your documents, the topics they
- *       discuss, the predominant sentiment expressed in them, the predominant language used, and
- *       more.</p>
+ * Amazon Comprehend is an Amazon Web Services service for gaining insight into the content of documents. Use these actions to determine
+ * the topics contained in your documents, the topics they discuss, the predominant sentiment expressed in them, the predominant language
+ * used, and more.
+ *
  * @public
  */
 export class ComprehendClient extends __Client<
@@ -727,7 +729,8 @@ export class ComprehendClient extends __Client<
   ComprehendClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ComprehendClient class. This is resolved and normalized from the {@link ComprehendClientConfig | constructor configuration interface}.
+   * The resolved configuration of ComprehendClient class. This is resolved and normalized from the
+   * {@link ComprehendClientConfig | constructor configuration interface}.
    */
   readonly config: ComprehendClientResolvedConfig;
 

@@ -26,7 +26,8 @@ export interface CreateOAuth2TokenWithTokenExchangeCommandInput extends CreateOA
 export interface CreateOAuth2TokenWithTokenExchangeCommandOutput extends CreateOAuth2TokenWithTokenExchangeResponse, __MetadataBearer {}
 
 /**
- * Exchanges a supported token for an OAuth 2.0 access token scoped to a resource, which you can use to access AWS services from applications.
+ * Exchanges a supported token for an OAuth 2.0 access token scoped to a resource, which you can use to access AWS services from
+ * applications.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -82,8 +83,8 @@ export interface CreateOAuth2TokenWithTokenExchangeCommandOutput extends CreateO
  *  The request failed because it contains a malformed, missing, or invalid parameter.
  *
  * @throws {@link SigninServiceException}
- * <p>Base exception class for all service exceptions from Signin service.</p>
  *
+ * Base exception class for all service exceptions from Signin service.
  *
  * @public
  */

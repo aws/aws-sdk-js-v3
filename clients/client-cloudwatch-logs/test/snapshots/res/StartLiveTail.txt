@@ -101,9 +101,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 144 [header-size] 103 [prelude-crc] 1743916162
-:event-type: SessionTimeoutException
-:message-type: event
+  [total-size] 152 [header-size] 111 [prelude-crc] 1499058033
+:message-type: exception
+:exception-type: SessionTimeoutException
 :content-type: application/x-amz-json-1.1
 
 [json]
@@ -111,13 +111,13 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 509604194
+[message-crc] 1392473467
 ============================================================
 
 [chunk (event-stream object view)]
-  [total-size] 146 [header-size] 105 [prelude-crc] 4203377381
-:event-type: SessionStreamingException
-:message-type: event
+  [total-size] 154 [header-size] 113 [prelude-crc] 3650527602
+:message-type: exception
+:exception-type: SessionStreamingException
 :content-type: application/x-amz-json-1.1
 
 [json]
@@ -125,7 +125,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "message": "__message__"
 }
 
-[message-crc] 1171405751
+[message-crc] 4126058721
 ============================================================
 
 [chunk (b64)]
@@ -133,89 +133,13 @@ Cg==
 
 
 
---- [output object] ---
+[ExpectedCommandError]
 {
-  responseStream: async_it[
-    {
-      sessionStart: {
-        requestId: "__requestId__",
-        sessionId: "__sessionId__",
-        logGroupIdentifiers: [
-          "__member__",
-          "__member__",
-          "__member__"
-        ],
-        logStreamNames: [
-          "__member__",
-          "__member__",
-          "__member__"
-        ],
-        logStreamNamePrefixes: [
-          "__member__",
-          "__member__",
-          "__member__"
-        ],
-        logEventFilterPattern: "__logEventFilterPattern__"
-      }
-    },
-    {
-      sessionUpdate: {
-        sessionMetadata: {
-          sampled: (boolean) false
-        },
-        sessionResults: [
-          {
-            logStreamName: "__logStreamName__",
-            logGroupIdentifier: "__logGroupIdentifier__",
-            message: "__message__",
-            timestamp: (number) 0,
-            ingestionTime: (number) 0
-          },
-          {
-            logStreamName: "__logStreamName__",
-            logGroupIdentifier: "__logGroupIdentifier__",
-            message: "__message__",
-            timestamp: (number) 0,
-            ingestionTime: (number) 0
-          },
-          {
-            logStreamName: "__logStreamName__",
-            logGroupIdentifier: "__logGroupIdentifier__",
-            message: "__message__",
-            timestamp: (number) 0,
-            ingestionTime: (number) 0
-          }
-        ]
-      }
-    },
-    {
-      SessionTimeoutException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "SessionTimeoutException",
-        message: "__message__"
-      }
-    },
-    {
-      SessionStreamingException: {
-        $fault: "client",
-        $response: (undefined),
-        $retryable: (undefined),
-        $metadata: (undefined),
-        name: "SessionStreamingException",
-        message: "__message__"
-      }
-    }
-  ],
-  $metadata: {
-    httpStatusCode: (number) 200,
-    requestId: "1111amzn-requ-stid-uuid-000000001111",
-    extendedRequestId: (undefined),
-    cfId: (undefined),
-    attempts: (number) 1,
-    totalRetryDelay: (number) 0
-  }
+  $fault: "client",
+  $response: (undefined),
+  $retryable: (undefined),
+  $metadata: (undefined),
+  name: "SessionTimeoutException",
+  message: "__message__"
 }
 

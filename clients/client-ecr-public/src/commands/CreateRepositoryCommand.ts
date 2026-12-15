@@ -23,8 +23,10 @@ export interface CreateRepositoryCommandInput extends CreateRepositoryRequest {}
 export interface CreateRepositoryCommandOutput extends CreateRepositoryResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a repository in a public registry. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html">Public
- *             repositories</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.</p>
+ * Creates a repository in a public registry. For more information, see [Public
+ * repositories](https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html) in the *Amazon Elastic Container Registry
+ * Public User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -106,37 +108,42 @@ export interface CreateRepositoryCommandOutput extends CreateRepositoryResponse,
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>The specified parameter is invalid. Review the available parameters for the API
- *          request.</p>
+ *
+ * The specified parameter is invalid. Review the available parameters for the API request.
  *
  * @throws {@link InvalidTagParameterException} (client fault)
- *  <p>An invalid parameter has been specified. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
+ *
+ * An invalid parameter has been specified. Tag keys can have a maximum character length of 128 characters, and tag values can have a
+ * maximum length of 256 characters.
  *
  * @throws {@link LimitExceededException} (client fault)
- *  <p>The operation didn't succeed because it would have exceeded a service limit for your
- *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service
- *             quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
+ *
+ * The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see [Amazon ECR
+ * Public service quotas](https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html) in the Amazon Elastic Container
+ * Registry Public User Guide.
  *
  * @throws {@link RepositoryAlreadyExistsException} (client fault)
- *  <p>The specified repository already exists in the specified registry. Choose a different
- *          repository name, or use the existing repository.</p>
+ *
+ * The specified repository already exists in the specified registry. Choose a different repository name, or use the existing repository.
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
- *          continues to fail, contact Amazon Web Services Support.</p>
+ *
+ * These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services
+ * Support.
  *
  * @throws {@link TooManyTagsException} (client fault)
- *  <p>The list of tags on the repository is over the limit. A repository can have up to
- *          50 tags. Remove tags with <code>UntagResource</code>, or specify fewer tags, then
- *          try again.</p>
+ *
+ * The list of tags on the repository is over the limit. A repository can have up to 50 tags. Remove tags with `UntagResource`, or specify
+ * fewer tags, then try again.
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region. Check that the action is available in the
- *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ *
+ * The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and
+ * try again in a supported Region.
  *
  * @throws {@link ECRPUBLICServiceException}
- * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
  *
+ * Base exception class for all service exceptions from ECRPUBLIC service.
  *
  * @public
  */

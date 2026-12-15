@@ -23,7 +23,18 @@ export interface CreateBranchCommandInput extends CreateBranchMessage {}
 export interface CreateBranchCommandOutput extends CreateBranchResult, __MetadataBearer {}
 
 /**
- * <p>Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. Amazon Relational Database Service (Amazon RDS) creates the branch as an isolated, writable copy of the DB cluster with its own endpoint, for development and testing.</p> <p>Every branch has a time to live (TTL). When the TTL ends, Amazon RDS deletes the branch.</p> <p>A DB cluster can have up to 50 branches, or up to 10 branches for a free plan account. Branches that are being deleted count toward this quota. For the quota on branches per account, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html">Quotas for Amazon Aurora</a> in the <i>Amazon Aurora User Guide</i>.</p> <p>CreateBranch returns the branch with the status <code>creating</code>.</p>
+ * Creates a branch of an Amazon Aurora PostgreSQL DB cluster, called the root DB cluster of the branch. Amazon Relational Database
+ * Service (Amazon RDS) creates the branch as an isolated, writable copy of the DB cluster with its own endpoint, for development and
+ * testing.
+ *
+ * Every branch has a time to live (TTL). When the TTL ends, Amazon RDS deletes the branch.
+ *
+ * A DB cluster can have up to 50 branches, or up to 10 branches for a free plan account. Branches that are being deleted count toward
+ * this quota. For the quota on branches per account, see [Quotas for Amazon
+ * Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html) in the *Amazon Aurora User Guide*.
+ *
+ * CreateBranch returns the branch with the status `creating`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -98,35 +109,44 @@ export interface CreateBranchCommandOutput extends CreateBranchResult, __Metadat
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link BranchAlreadyExistsFault} (client fault)
- *  <p>The DB cluster already has a branch with the specified name.</p>
+ *
+ * The DB cluster already has a branch with the specified name.
  *
  * @throws {@link BranchNotFoundFault} (client fault)
- *  <p>The specified branch doesn't exist.</p>
+ *
+ * The specified branch doesn't exist.
  *
  * @throws {@link BranchQuotaExceededFault} (client fault)
- *  <p>You can't create the branch because the quota for branches of the DB cluster, or for branches of the account, has been reached.</p>
+ *
+ * You can't create the branch because the quota for branches of the DB cluster, or for branches of the account, has been reached.
  *
  * @throws {@link DBClusterNotFoundFault} (client fault)
- *  <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+ *
+ * `DBClusterIdentifier` doesn't refer to an existing DB cluster.
  *
  * @throws {@link InsufficientCapacityFault} (client fault)
- *  <p>There isn't enough capacity to create the branch. Try again later.</p>
+ *
+ * There isn't enough capacity to create the branch. Try again later.
  *
  * @throws {@link InvalidBranchSourceFault} (client fault)
- *  <p>You can't create a branch from the specified source because its configuration doesn't support branches.</p>
+ *
+ * You can't create a branch from the specified source because its configuration doesn't support branches.
  *
  * @throws {@link InvalidBranchStateFault} (client fault)
- *  <p>The branch isn't in a valid state for the operation.</p>
+ *
+ * The branch isn't in a valid state for the operation.
  *
  * @throws {@link InvalidDBClusterStateFault} (client fault)
- *  <p>The requested operation can't be performed while the cluster is in this state.</p>
+ *
+ * The requested operation can't be performed while the cluster is in this state.
  *
  * @throws {@link InvalidVPCNetworkStateFault} (client fault)
- *  <p>The DB subnet group doesn't cover all Availability Zones after it's created because of users' change.</p>
+ *
+ * The DB subnet group doesn't cover all Availability Zones after it's created because of users' change.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example Example&ndash;To create a branch of a DB cluster
  * ```javascript

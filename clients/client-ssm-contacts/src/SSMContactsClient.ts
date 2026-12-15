@@ -396,7 +396,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -436,19 +437,19 @@ export type SSMContactsClientResolvedConfigType = __SmithyResolvedConfiguration<
 /**
  * @public
  *
- *  The resolved configuration interface of SSMContactsClient class. This is resolved and normalized from the {@link SSMContactsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SSMContactsClient class. This is resolved and normalized from the
+ *  {@link SSMContactsClientConfig | constructor configuration interface}.
  */
 export interface SSMContactsClientResolvedConfig extends SSMContactsClientResolvedConfigType {}
 
 /**
- * <p>Systems Manager Incident Manager is an incident management console designed to help users
- *          mitigate and recover from incidents affecting their Amazon Web Services-hosted applications.
- *          An incident is any unplanned interruption or reduction in quality of services.</p>
- *          <p>Incident Manager increases incident resolution by notifying responders of
- *          impact, highlighting relevant troubleshooting data, and providing collaboration tools to
- *          get services back up and running. To achieve the primary goal of reducing the
- *          time-to-resolution of critical incidents, Incident Manager automates response plans
- *          and enables responder team escalation.</p>
+ * Systems Manager Incident Manager is an incident management console designed to help users mitigate and recover from incidents affecting
+ * their Amazon Web Services-hosted applications. An incident is any unplanned interruption or reduction in quality of services.
+ *
+ * Incident Manager increases incident resolution by notifying responders of impact, highlighting relevant troubleshooting data, and
+ * providing collaboration tools to get services back up and running. To achieve the primary goal of reducing the time-to-resolution of
+ * critical incidents, Incident Manager automates response plans and enables responder team escalation.
+ *
  * @public
  */
 export class SSMContactsClient extends __Client<
@@ -458,7 +459,8 @@ export class SSMContactsClient extends __Client<
   SSMContactsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SSMContactsClient class. This is resolved and normalized from the {@link SSMContactsClientConfig | constructor configuration interface}.
+   * The resolved configuration of SSMContactsClient class. This is resolved and normalized from the
+   * {@link SSMContactsClientConfig | constructor configuration interface}.
    */
   readonly config: SSMContactsClientResolvedConfig;
 

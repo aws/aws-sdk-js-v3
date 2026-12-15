@@ -39,74 +39,86 @@ import type {
  */
 export interface AcceptConnectionInvitationRequest {
   /**
-   * <p>The catalog identifier where the connection invitation exists.</p>
+   * The catalog identifier where the connection invitation exists.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection invitation to accept.</p>
+   * The unique identifier of the connection invitation to accept.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Summary information about an AWS account.</p>
+ * Summary information about an AWS account.
+ *
  * @public
  */
 export interface AccountSummary {
   /**
-   * <p>The name associated with the AWS account.</p>
+   * The name associated with the AWS account.
+   *
    * @public
    */
   Name: string | undefined;
 }
 
 /**
- * <p>A summary view of a partner profile containing basic identifying information.</p>
+ * A summary view of a partner profile containing basic identifying information.
+ *
  * @public
  */
 export interface PartnerProfileSummary {
   /**
-   * <p>The unique identifier of the partner profile.</p>
+   * The unique identifier of the partner profile.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The display name of the partner.</p>
+   * The display name of the partner.
+   *
    * @public
    */
   Name: string | undefined;
 }
 
 /**
- * <p>A summary view of a seller profile containing basic identifying information.</p>
+ * A summary view of a seller profile containing basic identifying information.
+ *
  * @public
  */
 export interface SellerProfileSummary {
   /**
-   * <p>The unique identifier of the seller profile.</p>
+   * The unique identifier of the seller profile.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The display name of the seller.</p>
+   * The display name of the seller.
+   *
    * @public
    */
   Name: string | undefined;
 }
 
 /**
- * <p>Represents a participant in a partner connection, containing their profile and account information.</p>
+ * Represents a participant in a partner connection, containing their profile and account information.
+ *
  * @public
  */
 export type Participant =
@@ -120,7 +132,8 @@ export type Participant =
  */
 export namespace Participant {
   /**
-   * <p>The partner profile information for the participant.</p>
+   * The partner profile information for the participant.
+   *
    * @public
    */
   export interface PartnerProfileMember {
@@ -131,7 +144,8 @@ export namespace Participant {
   }
 
   /**
-   * <p>The seller profile information for the participant.</p>
+   * The seller profile information for the participant.
+   *
    * @public
    */
   export interface SellerProfileMember {
@@ -142,7 +156,8 @@ export namespace Participant {
   }
 
   /**
-   * <p>The AWS account information for the participant.</p>
+   * The AWS account information for the participant.
+   *
    * @public
    */
   export interface AccountMember {
@@ -175,90 +190,105 @@ export namespace Participant {
 }
 
 /**
- * <p>Detailed information about a specific connection type within a connection.</p>
+ * Detailed information about a specific connection type within a connection.
+ *
  * @public
  */
 export interface ConnectionTypeDetail {
   /**
-   * <p>The timestamp when this connection type was created.</p>
+   * The timestamp when this connection type was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The email address of the person who initiated this connection type.</p>
+   * The email address of the person who initiated this connection type.
+   *
    * @public
    */
   InviterEmail: string | undefined;
 
   /**
-   * <p>The name of the person who initiated this connection type.</p>
+   * The name of the person who initiated this connection type.
+   *
    * @public
    */
   InviterName: string | undefined;
 
   /**
-   * <p>The current status of this connection type.</p>
+   * The current status of this connection type.
+   *
    * @public
    */
   Status: ConnectionTypeStatus | undefined;
 
   /**
-   * <p>The timestamp when this connection type was cancelled, if applicable.</p>
+   * The timestamp when this connection type was cancelled, if applicable.
+   *
    * @public
    */
   CanceledAt?: Date | undefined;
 
   /**
-   * <p>The AWS account ID of the participant who cancelled this connection type.</p>
+   * The AWS account ID of the participant who cancelled this connection type.
+   *
    * @public
    */
   CanceledBy?: string | undefined;
 
   /**
-   * <p>Information about the other participant in this connection type.</p>
+   * Information about the other participant in this connection type.
+   *
    * @public
    */
   OtherParticipant: Participant | undefined;
 }
 
 /**
- * <p>Base structure containing common connection properties.</p>
+ * Base structure containing common connection properties.
+ *
  * @public
  */
 export interface Connection {
   /**
-   * <p>The catalog identifier that the connection belongs to.</p>
+   * The catalog identifier that the connection belongs to.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection.</p>
+   * The unique identifier of the connection.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The AWS Resource Name (ARN) of the connection.</p>
+   * The AWS Resource Name (ARN) of the connection.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The AWS account ID of the other participant in the connection.</p>
+   * The AWS account ID of the other participant in the connection.
+   *
    * @public
    */
   OtherParticipantAccountId: string | undefined;
 
   /**
-   * <p>The timestamp when the connection was last updated.</p>
+   * The timestamp when the connection was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The type of connection.</p>
+   * The type of connection.
+   *
    * @public
    */
   ConnectionTypes: Partial<Record<ConnectionType, ConnectionTypeDetail>> | undefined;
@@ -269,56 +299,65 @@ export interface Connection {
  */
 export interface AcceptConnectionInvitationResponse {
   /**
-   * <p>The details of the accepted connection between the two partners.</p>
+   * The details of the accepted connection between the two partners.
+   *
    * @public
    */
   Connection: Connection | undefined;
 }
 
 /**
- * <p>Contains information about a business rule validation error that occurred during an operation.</p>
+ * Contains information about a business rule validation error that occurred during an operation.
+ *
  * @public
  */
 export interface BusinessValidationError {
   /**
-   * <p>A description of the business validation error.</p>
+   * A description of the business validation error.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>A code identifying the specific business validation error.</p>
+   * A code identifying the specific business validation error.
+   *
    * @public
    */
   Code: BusinessValidationCode | undefined;
 }
 
 /**
- * <p>Contains information about a field-level validation error that occurred during an operation.</p>
+ * Contains information about a field-level validation error that occurred during an operation.
+ *
  * @public
  */
 export interface FieldValidationError {
   /**
-   * <p>The name of the field that failed validation.</p>
+   * The name of the field that failed validation.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>A description of the field validation error.</p>
+   * A description of the field validation error.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>A code identifying the specific field validation error.</p>
+   * A code identifying the specific field validation error.
+   *
    * @public
    */
   Code: FieldValidationCode | undefined;
 }
 
 /**
- * <p>Contains information about a validation error, which can be either a field-level or business rule validation error.</p>
+ * Contains information about a validation error, which can be either a field-level or business rule validation error.
+ *
  * @public
  */
 export type ValidationError =
@@ -331,7 +370,8 @@ export type ValidationError =
  */
 export namespace ValidationError {
   /**
-   * <p>Details about a field-level validation error, if applicable.</p>
+   * Details about a field-level validation error, if applicable.
+   *
    * @public
    */
   export interface FieldValidationErrorMember {
@@ -341,7 +381,8 @@ export namespace ValidationError {
   }
 
   /**
-   * <p>Details about a business rule validation error, if applicable.</p>
+   * Details about a business rule validation error, if applicable.
+   *
    * @public
    */
   export interface BusinessValidationErrorMember {
@@ -371,30 +412,35 @@ export namespace ValidationError {
 }
 
 /**
- * <p>Contains contact information for the primary alliance lead responsible for partnership activities.</p>
+ * Contains contact information for the primary alliance lead responsible for partnership activities.
+ *
  * @public
  */
 export interface AllianceLeadContact {
   /**
-   * <p>The first name of the alliance lead contact person.</p>
+   * The first name of the alliance lead contact person.
+   *
    * @public
    */
   FirstName: string | undefined;
 
   /**
-   * <p>The last name of the alliance lead contact person.</p>
+   * The last name of the alliance lead contact person.
+   *
    * @public
    */
   LastName: string | undefined;
 
   /**
-   * <p>The email address of the alliance lead contact person.</p>
+   * The email address of the alliance lead contact person.
+   *
    * @public
    */
   Email: string | undefined;
 
   /**
-   * <p>The business title or role of the alliance lead contact person.</p>
+   * The business title or role of the alliance lead contact person.
+   *
    * @public
    */
   BusinessTitle: string | undefined;
@@ -405,31 +451,36 @@ export interface AllianceLeadContact {
  */
 export interface AssociateAwsTrainingCertificationEmailDomainRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The email address used to verify domain ownership for AWS training and certification association.</p>
+   * The email address used to verify domain ownership for AWS training and certification association.
+   *
    * @public
    */
   Email: string | undefined;
 
   /**
-   * <p>The verification code sent to the email address to confirm domain ownership.</p>
+   * The verification code sent to the email address to confirm domain ownership.
+   *
    * @public
    */
   EmailVerificationCode: string | undefined;
@@ -445,25 +496,35 @@ export interface AssociateAwsTrainingCertificationEmailDomainResponse {}
  */
 export interface AssociateBusinessPlanRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the business plan item to link.</p>
+   * The ID of the business plan item to link.
+   *
    * @public
    */
   PlanItemId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the opportunity or campaign to link to the item. Its catalog must match <code>Catalog</code>.</p>
+   * The Amazon Resource Name (ARN) of the opportunity or campaign to link to the item. Its catalog must match `Catalog`.
+   *
    * @public
    */
   AssociationResourceIdentifier: string | undefined;
@@ -475,156 +536,187 @@ export interface AssociateBusinessPlanRequest {
 export interface AssociateBusinessPlanResponse {}
 
 /**
- * <p>Identifies a partner in a qualifications association group. Contains the partner's profile identifier and AWS account identifier. In requests, provide at least one of <code>ProfileId</code> or <code>AccountId</code>. In responses, both fields are populated.</p>
+ * Identifies a partner in a qualifications association group. Contains the partner's profile identifier and AWS account identifier. In
+ * requests, provide at least one of `ProfileId` or `AccountId`. In responses, both fields are populated.
+ *
  * @public
  */
 export interface QualificationsAssociationPartner {
   /**
-   * <p>The unique identifier for the partner profile, in the format <code>pprofile-*</code>. Required in requests if <code>AccountId</code> is not provided.</p>
+   * The unique identifier for the partner profile, in the format `pprofile-*`. Required in requests if `AccountId` is not provided.
+   *
    * @public
    */
   ProfileId?: string | undefined;
 
   /**
-   * <p>The 12-digit AWS account ID linked to the partner profile. Required in requests if <code>ProfileId</code> is not provided.</p>
+   * The 12-digit AWS account ID linked to the partner profile. Required in requests if `ProfileId` is not provided.
+   *
    * @public
    */
   AccountId?: string | undefined;
 }
 
 /**
- * <p>Contains information about an association between a business plan item and an opportunity or a campaign.</p>
+ * Contains information about an association between a business plan item and an opportunity or a campaign.
+ *
  * @public
  */
 export interface AssociationSummary {
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The ID of the business plan that contains the item.</p>
+   * The ID of the business plan that contains the item.
+   *
    * @public
    */
   PlanId: string | undefined;
 
   /**
-   * <p>The ID of the business plan item that the association links.</p>
+   * The ID of the business plan item that the association links.
+   *
    * @public
    */
   PlanItemId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the associated opportunity or campaign.</p>
+   * The Amazon Resource Name (ARN) of the associated opportunity or campaign.
+   *
    * @public
    */
   AssociationResourceArn: string | undefined;
 
   /**
-   * <p>The date and time of the first association between the item and the resource, in ISO 8601 format (UTC). Associating them again doesn't change this value.</p>
+   * The date and time of the first association between the item and the resource, in ISO 8601 format (UTC). Associating them again doesn't
+   * change this value.
+   *
    * @public
    */
   AssociatedAt: Date | undefined;
 }
 
 /**
- * <p>Contains information about an attachment in a business plan.</p>
+ * Contains information about an attachment in a business plan.
+ *
  * @public
  */
 export interface AttachmentDetail {
   /**
-   * <p>The file name of the attachment, which identifies it in the plan.</p>
+   * The file name of the attachment, which identifies it in the plan.
+   *
    * @public
    */
   FileName: string | undefined;
 
   /**
-   * <p>Indicates who added the attachment: you (<code>PARTNER</code>) or AWS (<code>AWS</code>).</p>
+   * Indicates who added the attachment: you (`PARTNER`) or AWS (`AWS`).
+   *
    * @public
    */
   Source: AttachmentSource | undefined;
 
   /**
-   * <p>The ID of the business plan item that the attachment relates to. The response doesn't include this field if the attachment relates to the whole plan.</p>
+   * The ID of the business plan item that the attachment relates to. The response doesn't include this field if the attachment relates to
+   * the whole plan.
+   *
    * @public
    */
   PlanItemId?: string | undefined;
 
   /**
-   * <p>The size of the file, in bytes.</p>
+   * The size of the file, in bytes.
+   *
    * @public
    */
   SizeBytes?: number | undefined;
 
   /**
-   * <p>The media type of the file, detected when the file was scanned.</p>
+   * The media type of the file, detected when the file was scanned.
+   *
    * @public
    */
   ContentType?: string | undefined;
 
   /**
-   * <p>The date and time when the attachment was added or last replaced, in ISO 8601 format (UTC).</p>
+   * The date and time when the attachment was added or last replaced, in ISO 8601 format (UTC).
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 }
 
 /**
- * <p>Contains summary information about an attachment in a business plan. When you list attachments, each summary includes the ID, ARN, and catalog of the business plan. When you delete an attachment, the summary omits them.</p>
+ * Contains summary information about an attachment in a business plan. When you list attachments, each summary includes the ID, ARN, and
+ * catalog of the business plan. When you delete an attachment, the summary omits them.
+ *
  * @public
  */
 export interface AttachmentSummary {
   /**
-   * <p>The ID of the business plan that contains the attachment.</p>
+   * The ID of the business plan that contains the attachment.
+   *
    * @public
    */
   PlanId?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan that contains the attachment.</p>
+   * The Amazon Resource Name (ARN) of the business plan that contains the attachment.
+   *
    * @public
    */
   PlanArn?: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog?: string | undefined;
 
   /**
-   * <p>The file name of the attachment, which identifies it in the plan.</p>
+   * The file name of the attachment, which identifies it in the plan.
+   *
    * @public
    */
   FileName: string | undefined;
 
   /**
-   * <p>Indicates who added the attachment: you (<code>PARTNER</code>) or AWS (<code>AWS</code>).</p>
+   * Indicates who added the attachment: you (`PARTNER`) or AWS (`AWS`).
+   *
    * @public
    */
   Source: AttachmentSource | undefined;
 
   /**
-   * <p>The ID of the business plan item that the attachment relates to. The response doesn't include this field if the attachment relates to the whole plan.</p>
+   * The ID of the business plan item that the attachment relates to. The response doesn't include this field if the attachment relates to
+   * the whole plan.
+   *
    * @public
    */
   PlanItemId?: string | undefined;
 
   /**
-   * <p>The size of the file, in bytes.</p>
+   * The size of the file, in bytes.
+   *
    * @public
    */
   SizeBytes?: number | undefined;
 
   /**
-   * <p>The media type of the file, detected when the file was scanned.</p>
+   * The media type of the file, detected when the file was scanned.
+   *
    * @public
    */
   ContentType?: string | undefined;
 
   /**
-   * <p>The date and time when the attachment was added or last replaced, in ISO 8601 format (UTC).</p>
+   * The date and time when the attachment was added or last replaced, in ISO 8601 format (UTC).
+   *
    * @public
    */
   CreatedAt: Date | undefined;
@@ -635,19 +727,31 @@ export interface AttachmentSummary {
  */
 export interface CancelBusinessPlanRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first
+   * request. If you use the same token with different parameters, the operation returns a `ConflictException`. If you use an AWS SDK and
+   * don't provide a token, the SDK generates one.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -658,61 +762,79 @@ export interface CancelBusinessPlanRequest {
  */
 export interface CancelBusinessPlanResponse {
   /**
-   * <p>The ID of the business plan.</p>
+   * The ID of the business plan.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan.</p>
+   * The Amazon Resource Name (ARN) of the business plan.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The name of the business plan.</p>
+   * The name of the business plan.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The end date of the business plan. Its UTC calendar year is the plan year.</p>
+   * The end date of the business plan. Its UTC calendar year is the plan year.
+   *
    * @public
    */
   EndedAt: Date | undefined;
 
   /**
-   * <p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>
+   * The location that the business plan covers. Locations have four levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a
+   * sub-region such as `CANADA_SUB_REGION`, and a country, as an ISO 3166-1 alpha-2 code such as `CA`. Each level contains the levels below
+   * it.
+   *
    * @public
    */
   Location: BusinessPlanLocation | undefined;
 
   /**
-   * <p>The narrative of the business plan, as Markdown text.</p>
+   * The narrative of the business plan, as Markdown text.
+   *
    * @public
    */
   AnalysisDocument: string | undefined;
 
   /**
-   * <p>The status of the business plan. A plan has one of the following statuses:</p> <ul> <li> <p> <code>DRAFT</code> - A new plan, or a plan that AWS asked you to change.</p> </li> <li> <p> <code>IN_REVIEW</code> - You submitted the plan, and AWS is reviewing it.</p> </li> <li> <p> <code>ACTIVE</code> - AWS approved the plan.</p> </li> <li> <p> <code>CANCELED</code> - You or AWS canceled the plan. This status is final.</p> </li> <li> <p> <code>COMPLETED</code> - The plan's end date passed while the plan was <code>ACTIVE</code>. This status is final.</p> </li> </ul>
+   * The status of the business plan. A plan has one of the following statuses:
+   *
+   * - `DRAFT` - A new plan, or a plan that AWS asked you to change.
+   * - `IN_REVIEW` - You submitted the plan, and AWS is reviewing it.
+   * - `ACTIVE` - AWS approved the plan.
+   * - `CANCELED` - You or AWS canceled the plan. This status is final.
+   * - `COMPLETED` - The plan's end date passed while the plan was `ACTIVE`. This status is final.
+   *
    * @public
    */
   Status: BusinessPlanStatus | undefined;
 
   /**
-   * <p>The date and time when the business plan was created, in ISO 8601 format (UTC).</p>
+   * The date and time when the business plan was created, in ISO 8601 format (UTC).
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the business plan was last updated, in ISO 8601 format (UTC).</p>
+   * The date and time when the business plan was last updated, in ISO 8601 format (UTC).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -723,49 +845,67 @@ export interface CancelBusinessPlanResponse {
  */
 export interface CancelBusinessPlanSubmissionTaskRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first
+   * request. If you use the same token with different parameters, the operation returns a `ConflictException`. If you use an AWS SDK and
+   * don't provide a token, the SDK generates one.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The ID of the submission task to cancel. It must be the plan's most recent submission task, and its status must be <code>IN_PROGRESS</code>.</p>
+   * The ID of the submission task to cancel. It must be the plan's most recent submission task, and its status must be `IN_PROGRESS`.
+   *
    * @public
    */
   TaskId: string | undefined;
 }
 
 /**
- * <p>Contains information about why a task failed.</p>
+ * Contains information about why a task failed.
+ *
  * @public
  */
 export interface BusinessPlanErrorDetail {
   /**
-   * <p>The reason code for the failure.</p>
+   * The reason code for the failure.
+   *
    * @public
    */
   Reason: BusinessValidationCode | undefined;
 
   /**
-   * <p>The name of the request field that caused the failure, such as <code>FileUrl</code>. The response doesn't include this field if the failure isn't about one field.</p>
+   * The name of the request field that caused the failure, such as `FileUrl`. The response doesn't include this field if the failure isn't
+   * about one field.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>A description of the failure.</p>
+   * A description of the failure.
+   *
    * @public
    */
   Message: string | undefined;
@@ -776,67 +916,86 @@ export interface BusinessPlanErrorDetail {
  */
 export interface CancelBusinessPlanSubmissionTaskResponse {
   /**
-   * <p>The ID of the business plan that the task submitted. The task's own ID is <code>TaskId</code>.</p>
+   * The ID of the business plan that the task submitted. The task's own ID is `TaskId`.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>
+   * The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The ID of the submission task.</p>
+   * The ID of the submission task.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - AWS is reviewing the plan.</p> </li> <li> <p> <code>SUCCEEDED</code> - AWS approved the plan, and the plan is <code>ACTIVE</code>.</p> </li> <li> <p> <code>FAILED</code> - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in <code>DRAFT</code> status.</p> </li> <li> <p> <code>CANCELED</code> - <code>CancelBusinessPlanSubmissionTask</code> or <code>CancelBusinessPlan</code> canceled the submission.</p> </li> </ul>
+   * The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:
+   *
+   * - `IN_PROGRESS` - AWS is reviewing the plan.
+   * - `SUCCEEDED` - AWS approved the plan, and the plan is `ACTIVE`.
+   * - `FAILED` - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in `DRAFT` status.
+   * - `CANCELED` - `CancelBusinessPlanSubmissionTask` or `CancelBusinessPlan` canceled the submission.
+   *
    * @public
    */
   Status: BusinessPlanSubmissionTaskStatus | undefined;
 
   /**
-   * <p>The date and time when the plan was submitted, in ISO 8601 format (UTC).</p>
+   * The date and time when the plan was submitted, in ISO 8601 format (UTC).
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>
+   * The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is
+   * `IN_PROGRESS`.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The reason that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>. If the reason is <code>REWORK_NEEDED</code>, AWS asked for changes: update the plan and submit it again. If the reason is <code>INTERNAL_PROCESSING_ERROR</code>, AWS Partner Central couldn't process the submission: submit the plan again.</p>
+   * The reason that the task failed. The response includes this field only when `Status` is `FAILED`. If the reason is `REWORK_NEEDED`, AWS
+   * asked for changes: update the plan and submit it again. If the reason is `INTERNAL_PROCESSING_ERROR`, AWS Partner Central couldn't
+   * process the submission: submit the plan again.
+   *
    * @public
    */
   ErrorDetailList?: BusinessPlanErrorDetail[] | undefined;
 }
 
 /**
- * <p>A key-value pair used to associate metadata with AWS Partner Central Account resources.</p>
+ * A key-value pair used to associate metadata with AWS Partner Central Account resources.
+ *
  * @public
  */
 export interface Tag {
   /**
-   * <p>The key name of the tag. Tag keys are case-sensitive.</p>
+   * The key name of the tag. Tag keys are case-sensitive.
+   *
    * @public
    */
   Key: string | undefined;
 
   /**
-   * <p>The value associated with the tag key. Tag values are case-sensitive.</p>
+   * The value associated with the tag key. Tag values are case-sensitive.
+   *
    * @public
    */
   Value: string | undefined;
@@ -847,43 +1006,59 @@ export interface Tag {
  */
 export interface CreateBusinessPlanRequest {
   /**
-   * <p>The catalog to create the business plan in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog to create the business plan in. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first
+   * request. If you use the same token with different parameters, the operation returns a `ConflictException`. If you use an AWS SDK and
+   * don't provide a token, the SDK generates one.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The name of the business plan. It must be unique among your business plans in the catalog, including canceled and completed plans.</p>
+   * The name of the business plan. It must be unique among your business plans in the catalog, including canceled and completed plans.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The end date of the business plan. You must provide this value. Its UTC calendar year is the plan year, which must be the current year or the next year.</p>
+   * The end date of the business plan. You must provide this value. Its UTC calendar year is the plan year, which must be the current year
+   * or the next year.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>
+   * The location that the business plan covers. Locations have four levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a
+   * sub-region such as `CANADA_SUB_REGION`, and a country, as an ISO 3166-1 alpha-2 code such as `CA`. Each level contains the levels below
+   * it.
+   *
    * @public
    */
   Location: BusinessPlanLocation | undefined;
 
   /**
-   * <p>The narrative of the business plan, as Markdown text. If you don't provide it, the plan starts with a narrative template.</p>
+   * The narrative of the business plan, as Markdown text. If you don't provide it, the plan starts with a narrative template.
+   *
    * @public
    */
   AnalysisDocument?: string | undefined;
 
   /**
-   * <p>The tags to add to the business plan. Business plan responses don't include tags. To get a plan's tags, call <code>ListTagsForResource</code>.</p>
+   * The tags to add to the business plan. Business plan responses don't include tags. To get a plan's tags, call `ListTagsForResource`.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -894,61 +1069,79 @@ export interface CreateBusinessPlanRequest {
  */
 export interface CreateBusinessPlanResponse {
   /**
-   * <p>The ID of the business plan.</p>
+   * The ID of the business plan.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan.</p>
+   * The Amazon Resource Name (ARN) of the business plan.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The name of the business plan.</p>
+   * The name of the business plan.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The end date of the business plan. Its UTC calendar year is the plan year.</p>
+   * The end date of the business plan. Its UTC calendar year is the plan year.
+   *
    * @public
    */
   EndedAt: Date | undefined;
 
   /**
-   * <p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>
+   * The location that the business plan covers. Locations have four levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a
+   * sub-region such as `CANADA_SUB_REGION`, and a country, as an ISO 3166-1 alpha-2 code such as `CA`. Each level contains the levels below
+   * it.
+   *
    * @public
    */
   Location: BusinessPlanLocation | undefined;
 
   /**
-   * <p>The narrative of the business plan, as Markdown text.</p>
+   * The narrative of the business plan, as Markdown text.
+   *
    * @public
    */
   AnalysisDocument: string | undefined;
 
   /**
-   * <p>The status of the business plan. A plan has one of the following statuses:</p> <ul> <li> <p> <code>DRAFT</code> - A new plan, or a plan that AWS asked you to change.</p> </li> <li> <p> <code>IN_REVIEW</code> - You submitted the plan, and AWS is reviewing it.</p> </li> <li> <p> <code>ACTIVE</code> - AWS approved the plan.</p> </li> <li> <p> <code>CANCELED</code> - You or AWS canceled the plan. This status is final.</p> </li> <li> <p> <code>COMPLETED</code> - The plan's end date passed while the plan was <code>ACTIVE</code>. This status is final.</p> </li> </ul>
+   * The status of the business plan. A plan has one of the following statuses:
+   *
+   * - `DRAFT` - A new plan, or a plan that AWS asked you to change.
+   * - `IN_REVIEW` - You submitted the plan, and AWS is reviewing it.
+   * - `ACTIVE` - AWS approved the plan.
+   * - `CANCELED` - You or AWS canceled the plan. This status is final.
+   * - `COMPLETED` - The plan's end date passed while the plan was `ACTIVE`. This status is final.
+   *
    * @public
    */
   Status: BusinessPlanStatus | undefined;
 
   /**
-   * <p>The date and time when the business plan was created, in ISO 8601 format (UTC).</p>
+   * The date and time when the business plan was created, in ISO 8601 format (UTC).
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the business plan was last updated, in ISO 8601 format (UTC).</p>
+   * The date and time when the business plan was last updated, in ISO 8601 format (UTC).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -959,85 +1152,139 @@ export interface CreateBusinessPlanResponse {
  */
 export interface CreateBusinessPlanItemRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The type of the item. You can create items of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> </ul> <p>You can't create <code>PARTNERSHIP_GOAL</code> or <code>STRATEGIC_GOAL</code> items.</p>
+   * The type of the item. You can create items of the following types:
+   *
+   * - `GOAL` - A revenue objective for the plan year, with a target.
+   * - `KPI` - A key performance indicator (KPI) that measures one of the predefined business plan metrics.
+   * - `INITIATIVE` - A program that you run during the plan year.
+   * - `ACTIVITY` - A task in an initiative.
+   *
+   * You can't create `PARTNERSHIP_GOAL` or `STRATEGIC_GOAL` items.
+   *
    * @public
    */
   Type: BusinessPlanItemType | undefined;
 
   /**
-   * <p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>
+   * The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you
+   * provide replaces the current name.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>
+   * The progress status of the item. If you don't provide a status when you create an item, the status is `NOT_STARTED`. You can use the
+   * following statuses:
+   *
+   * - `NOT_STARTED` - Work on the item hasn't started.
+   * - `ON_TRACK` - The item is on track.
+   * - `AT_RISK` - The item is at risk.
+   * - `DROPPED` - You stopped working on the item. You can change the status again later.
+   * - `COMPLETED` - The item is complete.
+   * - `MISSED` - The item didn't meet its target. Applies only to `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+   * - `NOT_COMPLETE` - The item wasn't completed. Applies only to `INITIATIVE` and `ACTIVITY` items.
+   *
    * @public
    */
   Status?: BusinessPlanItemStatus | undefined;
 
   /**
-   * <p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>
+   * The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When
+   * you update an item, the owner doesn't change if you don't provide one.
+   *
    * @public
    */
   Owner?: string | undefined;
 
   /**
-   * <p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>
+   * The location of the item. Locations have four levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a sub-region such as
+   * `CANADA_SUB_REGION`, and a country, as an ISO 3166-1 alpha-2 code such as `CA`. Each level contains the levels below it. The item's
+   * location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose
+   * location is `NORTH_AMERICA`, an item can use `NORTH_AMERICA`, `CANADA_SUB_REGION`, or `CA`, but not `GLOBAL` or `EUROPE_NORTH`. If you
+   * don't provide a location when you create an item, the item has the plan's location.
+   *
    * @public
    */
   Location?: BusinessPlanLocation | undefined;
 
   /**
-   * <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>
+   * The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or `ONBOARD`. If an activity's stage is `MARKET`, its `Detail` must
+   * follow the `MARKETING_ACTIVITY` entry of the plan's item schema.
+   *
    * @public
    */
   Stage?: BusinessPlanItemStage | undefined;
 
   /**
-   * <p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>
+   * The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date,
+   * you can change it but not remove it.
+   *
    * @public
    */
   DueAt?: Date | undefined;
 
   /**
-   * <p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>
+   * The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed
+   * for other item types.
+   *
    * @public
    */
   ParentItemId?: string | undefined;
 
   /**
-   * <p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>
+   * The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives
+   * and activities. You can list up to 10 goals and 10 KPIs.
+   *
+   * When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you
+   * send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.
+   *
    * @public
    */
   ContributesToItemIds?: string[] | undefined;
 
   /**
-   * <p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>
+   * Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list
+   * removes all keywords.
+   *
    * @public
    */
   Keywords?: string[] | undefined;
 
   /**
-   * <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>.</p>
+   * The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's `Type` and, for an
+   * activity, its `Stage`. To get the schema, call `GetBusinessPlanItemSchema`.
+   *
    * @public
    */
   Detail: __DocumentType | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first
+   * request. If you use the same token with different parameters, the operation returns a `ConflictException`. If you use an AWS SDK and
+   * don't provide a token, the SDK generates one.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -1048,109 +1295,154 @@ export interface CreateBusinessPlanItemRequest {
  */
 export interface CreateBusinessPlanItemResponse {
   /**
-   * <p>The ID of the business plan that contains the item.</p>
+   * The ID of the business plan that contains the item.
+   *
    * @public
    */
   PlanId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.</p>
+   * The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.
+   *
    * @public
    */
   PlanArn: string | undefined;
 
   /**
-   * <p>The ID of the item.</p>
+   * The ID of the item.
+   *
    * @public
    */
   PlanItemId: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The type of the item. An item has one of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> <li> <p> <code>PARTNERSHIP_GOAL</code> - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> <li> <p> <code>STRATEGIC_GOAL</code> - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> </ul>
+   * The type of the item. An item has one of the following types:
+   *
+   * - `GOAL` - A revenue objective for the plan year, with a target.
+   * - `KPI` - A key performance indicator (KPI) that measures one of the predefined business plan metrics.
+   * - `INITIATIVE` - A program that you run during the plan year.
+   * - `ACTIVITY` - A task in an initiative.
+   * - `PARTNERSHIP_GOAL` - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this
+   *   type.
+   * - `STRATEGIC_GOAL` - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this
+   *   type.
+   *
    * @public
    */
   Type: BusinessPlanItemType | undefined;
 
   /**
-   * <p>The name that you give a business plan item.</p>
+   * The name that you give a business plan item.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The person in your organization who owns the item. The response doesn't include this field if the item has no owner.</p>
+   * The person in your organization who owns the item. The response doesn't include this field if the item has no owner.
+   *
    * @public
    */
   Owner?: string | undefined;
 
   /**
-   * <p>The progress status of the item. An item has one of the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul> <p>You set <code>Status</code>. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in <code>CompletionStatus</code>.</p>
+   * The progress status of the item. An item has one of the following statuses:
+   *
+   * - `NOT_STARTED` - Work on the item hasn't started.
+   * - `ON_TRACK` - The item is on track.
+   * - `AT_RISK` - The item is at risk.
+   * - `DROPPED` - You stopped working on the item. You can change the status again later.
+   * - `COMPLETED` - The item is complete.
+   * - `MISSED` - The item didn't meet its target. Applies only to `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+   * - `NOT_COMPLETE` - The item wasn't completed. Applies only to `INITIATIVE` and `ACTIVITY` items.
+   *
+   * You set `Status`. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in
+   * `CompletionStatus`.
+   *
    * @public
    */
   Status: BusinessPlanItemStatus | undefined;
 
   /**
-   * <p>Indicates whether a goal or key performance indicator (KPI) met its target: <code>COMPLETED</code> or <code>DID_NOT_MEET</code>. AWS Partner Central sets this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the outcome is known.</p>
+   * Indicates whether a goal or key performance indicator (KPI) met its target: `COMPLETED` or `DID_NOT_MEET`. AWS Partner Central sets
+   * this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the
+   * outcome is known.
+   *
    * @public
    */
   CompletionStatus?: CompletionStatus | undefined;
 
   /**
-   * <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>.</p>
+   * The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or `ONBOARD`.
+   *
    * @public
    */
   Stage?: BusinessPlanItemStage | undefined;
 
   /**
-   * <p>The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other item types, or if no due date is set.</p>
+   * The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other
+   * item types, or if no due date is set.
+   *
    * @public
    */
   DueAt?: Date | undefined;
 
   /**
-   * <p>The location of the item. If the response doesn't include this field, the item has the plan's location.</p>
+   * The location of the item. If the response doesn't include this field, the item has the plan's location.
+   *
    * @public
    */
   Location?: BusinessPlanLocation | undefined;
 
   /**
-   * <p>For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.</p>
+   * For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.
+   *
    * @public
    */
   ParentItemId?: string | undefined;
 
   /**
-   * <p>For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't include this field for other item types, or if the item has no contribution links.</p> <p>To get the types and names of these items, call <code>ListBusinessPlanItems</code> with <code>ContributionByItemId</code> set to this item's ID.</p>
+   * For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't
+   * include this field for other item types, or if the item has no contribution links.
+   *
+   * To get the types and names of these items, call `ListBusinessPlanItems` with `ContributionByItemId` set to this item's ID.
+   *
    * @public
    */
   ContributesToItemIds?: string[] | undefined;
 
   /**
-   * <p>The keywords of the item.</p>
+   * The keywords of the item.
+   *
    * @public
    */
   Keywords?: string[] | undefined;
 
   /**
-   * <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>.</p>
+   * The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's `Type` and, for an
+   * activity, its `Stage`.
+   *
    * @public
    */
   Detail: __DocumentType | undefined;
 
   /**
-   * <p>The date and time when the item was created, in ISO 8601 format (UTC).</p>
+   * The date and time when the item was created, in ISO 8601 format (UTC).
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the item was last updated, in ISO 8601 format (UTC).</p>
+   * The date and time when the item was last updated, in ISO 8601 format (UTC).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -1161,25 +1453,38 @@ export interface CreateBusinessPlanItemResponse {
  */
 export interface DeleteBusinessPlanAttachmentRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The file name of the attachment to delete. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>
+   * The file name of the attachment to delete. To find it, call `ListBusinessPlanAttachments` or `GetBusinessPlanAttachmentImportTask`.
+   *
    * @public
    */
   FileName: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first
+   * request. If you use the same token with different parameters, the operation returns a `ConflictException`. If you use an AWS SDK and
+   * don't provide a token, the SDK generates one.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -1190,25 +1495,29 @@ export interface DeleteBusinessPlanAttachmentRequest {
  */
 export interface DeleteBusinessPlanAttachmentResponse {
   /**
-   * <p>The ID of the business plan.</p>
+   * The ID of the business plan.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan.</p>
+   * The Amazon Resource Name (ARN) of the business plan.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The details of the deleted attachment.</p>
+   * The details of the deleted attachment.
+   *
    * @public
    */
   Attachment: AttachmentSummary | undefined;
@@ -1219,19 +1528,28 @@ export interface DeleteBusinessPlanAttachmentResponse {
  */
 export interface DeleteBusinessPlanItemRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the item to delete.</p>
+   * The ID of the item to delete.
+   *
    * @public
    */
   PlanItemId: string | undefined;
@@ -1247,25 +1565,35 @@ export interface DeleteBusinessPlanItemResponse {}
  */
 export interface DisassociateBusinessPlanRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the business plan item to unlink.</p>
+   * The ID of the business plan item to unlink.
+   *
    * @public
    */
   PlanItemId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the opportunity or campaign to unlink from the item.</p>
+   * The Amazon Resource Name (ARN) of the opportunity or campaign to unlink from the item.
+   *
    * @public
    */
   AssociationResourceIdentifier: string | undefined;
@@ -1281,13 +1609,21 @@ export interface DisassociateBusinessPlanResponse {}
  */
 export interface GetBusinessPlanRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -1298,61 +1634,79 @@ export interface GetBusinessPlanRequest {
  */
 export interface GetBusinessPlanResponse {
   /**
-   * <p>The ID of the business plan.</p>
+   * The ID of the business plan.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan.</p>
+   * The Amazon Resource Name (ARN) of the business plan.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The name of the business plan.</p>
+   * The name of the business plan.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The end date of the business plan. Its UTC calendar year is the plan year.</p>
+   * The end date of the business plan. Its UTC calendar year is the plan year.
+   *
    * @public
    */
   EndedAt: Date | undefined;
 
   /**
-   * <p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>
+   * The location that the business plan covers. Locations have four levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a
+   * sub-region such as `CANADA_SUB_REGION`, and a country, as an ISO 3166-1 alpha-2 code such as `CA`. Each level contains the levels below
+   * it.
+   *
    * @public
    */
   Location: BusinessPlanLocation | undefined;
 
   /**
-   * <p>The narrative of the business plan, as Markdown text.</p>
+   * The narrative of the business plan, as Markdown text.
+   *
    * @public
    */
   AnalysisDocument: string | undefined;
 
   /**
-   * <p>The status of the business plan. A plan has one of the following statuses:</p> <ul> <li> <p> <code>DRAFT</code> - A new plan, or a plan that AWS asked you to change.</p> </li> <li> <p> <code>IN_REVIEW</code> - You submitted the plan, and AWS is reviewing it.</p> </li> <li> <p> <code>ACTIVE</code> - AWS approved the plan.</p> </li> <li> <p> <code>CANCELED</code> - You or AWS canceled the plan. This status is final.</p> </li> <li> <p> <code>COMPLETED</code> - The plan's end date passed while the plan was <code>ACTIVE</code>. This status is final.</p> </li> </ul>
+   * The status of the business plan. A plan has one of the following statuses:
+   *
+   * - `DRAFT` - A new plan, or a plan that AWS asked you to change.
+   * - `IN_REVIEW` - You submitted the plan, and AWS is reviewing it.
+   * - `ACTIVE` - AWS approved the plan.
+   * - `CANCELED` - You or AWS canceled the plan. This status is final.
+   * - `COMPLETED` - The plan's end date passed while the plan was `ACTIVE`. This status is final.
+   *
    * @public
    */
   Status: BusinessPlanStatus | undefined;
 
   /**
-   * <p>The date and time when the business plan was created, in ISO 8601 format (UTC).</p>
+   * The date and time when the business plan was created, in ISO 8601 format (UTC).
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the business plan was last updated, in ISO 8601 format (UTC).</p>
+   * The date and time when the business plan was last updated, in ISO 8601 format (UTC).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -1363,19 +1717,28 @@ export interface GetBusinessPlanResponse {
  */
 export interface GetBusinessPlanAttachmentRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The file name of the attachment. To find it, call <code>ListBusinessPlanAttachments</code> or <code>GetBusinessPlanAttachmentImportTask</code>.</p>
+   * The file name of the attachment. To find it, call `ListBusinessPlanAttachments` or `GetBusinessPlanAttachmentImportTask`.
+   *
    * @public
    */
   FileName: string | undefined;
@@ -1386,31 +1749,37 @@ export interface GetBusinessPlanAttachmentRequest {
  */
 export interface GetBusinessPlanAttachmentResponse {
   /**
-   * <p>The ID of the business plan.</p>
+   * The ID of the business plan.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan.</p>
+   * The Amazon Resource Name (ARN) of the business plan.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The details of the attachment.</p>
+   * The details of the attachment.
+   *
    * @public
    */
   Attachment: AttachmentDetail | undefined;
 
   /**
-   * <p>A presigned URL that you can use to download the file. The URL expires after 15 minutes. To get a new URL, call <code>GetBusinessPlanAttachment</code> again.</p>
+   * A presigned URL that you can use to download the file. The URL expires after 15 minutes. To get a new URL, call
+   * `GetBusinessPlanAttachment` again.
+   *
    * @public
    */
   DownloadUrl: string | undefined;
@@ -1421,19 +1790,28 @@ export interface GetBusinessPlanAttachmentResponse {
  */
 export interface GetBusinessPlanAttachmentImportTaskRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the attachment import task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>
+   * The ID of the attachment import task. The task must belong to the plan in `PlanIdentifier`.
+   *
    * @public
    */
   TaskId: string | undefined;
@@ -1444,61 +1822,79 @@ export interface GetBusinessPlanAttachmentImportTaskRequest {
  */
 export interface GetBusinessPlanAttachmentImportTaskResponse {
   /**
-   * <p>The ID of the business plan to attach the file to. The task's own ID is <code>TaskId</code>.</p>
+   * The ID of the business plan to attach the file to. The task's own ID is `TaskId`.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>
+   * The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The ID of the attachment import task.</p>
+   * The ID of the attachment import task.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The status of the attachment import task. An import task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - The file isn't attached yet.</p> </li> <li> <p> <code>SUCCEEDED</code> - The file passed the malware and file type checks and is attached.</p> </li> <li> <p> <code>FAILED</code> - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. <code>ErrorDetailList</code> gives each reason. To try again, start a new attachment import task.</p> </li> <li> <p> <code>CANCELED</code> - Attachment import tasks don't use this status.</p> </li> </ul>
+   * The status of the attachment import task. An import task has one of the following statuses:
+   *
+   * - `IN_PROGRESS` - The file isn't attached yet.
+   * - `SUCCEEDED` - The file passed the malware and file type checks and is attached.
+   * - `FAILED` - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. `ErrorDetailList` gives
+   *   each reason. To try again, start a new attachment import task.
+   * - `CANCELED` - Attachment import tasks don't use this status.
+   *
    * @public
    */
   Status: BusinessPlanAttachmentImportTaskStatus | undefined;
 
   /**
-   * <p>The file name of the attachment, taken from the last segment of the <code>FileUrl</code> path.</p>
+   * The file name of the attachment, taken from the last segment of the `FileUrl` path.
+   *
    * @public
    */
   FileName: string | undefined;
 
   /**
-   * <p>The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you started the task.</p>
+   * The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you
+   * started the task.
+   *
    * @public
    */
   PlanItemId?: string | undefined;
 
   /**
-   * <p>The date and time when the task started, in ISO 8601 format (UTC).</p>
+   * The date and time when the task started, in ISO 8601 format (UTC).
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>
+   * The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is
+   * `IN_PROGRESS`.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The reasons that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>.</p>
+   * The reasons that the task failed. The response includes this field only when `Status` is `FAILED`.
+   *
    * @public
    */
   ErrorDetailList?: BusinessPlanErrorDetail[] | undefined;
@@ -1509,19 +1905,28 @@ export interface GetBusinessPlanAttachmentImportTaskResponse {
  */
 export interface GetBusinessPlanItemRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the item.</p>
+   * The ID of the item.
+   *
    * @public
    */
   PlanItemId: string | undefined;
@@ -1532,109 +1937,154 @@ export interface GetBusinessPlanItemRequest {
  */
 export interface GetBusinessPlanItemResponse {
   /**
-   * <p>The ID of the business plan that contains the item.</p>
+   * The ID of the business plan that contains the item.
+   *
    * @public
    */
   PlanId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.</p>
+   * The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.
+   *
    * @public
    */
   PlanArn: string | undefined;
 
   /**
-   * <p>The ID of the item.</p>
+   * The ID of the item.
+   *
    * @public
    */
   PlanItemId: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The type of the item. An item has one of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> <li> <p> <code>PARTNERSHIP_GOAL</code> - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> <li> <p> <code>STRATEGIC_GOAL</code> - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> </ul>
+   * The type of the item. An item has one of the following types:
+   *
+   * - `GOAL` - A revenue objective for the plan year, with a target.
+   * - `KPI` - A key performance indicator (KPI) that measures one of the predefined business plan metrics.
+   * - `INITIATIVE` - A program that you run during the plan year.
+   * - `ACTIVITY` - A task in an initiative.
+   * - `PARTNERSHIP_GOAL` - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this
+   *   type.
+   * - `STRATEGIC_GOAL` - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this
+   *   type.
+   *
    * @public
    */
   Type: BusinessPlanItemType | undefined;
 
   /**
-   * <p>The name that you give a business plan item.</p>
+   * The name that you give a business plan item.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The person in your organization who owns the item. The response doesn't include this field if the item has no owner.</p>
+   * The person in your organization who owns the item. The response doesn't include this field if the item has no owner.
+   *
    * @public
    */
   Owner?: string | undefined;
 
   /**
-   * <p>The progress status of the item. An item has one of the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul> <p>You set <code>Status</code>. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in <code>CompletionStatus</code>.</p>
+   * The progress status of the item. An item has one of the following statuses:
+   *
+   * - `NOT_STARTED` - Work on the item hasn't started.
+   * - `ON_TRACK` - The item is on track.
+   * - `AT_RISK` - The item is at risk.
+   * - `DROPPED` - You stopped working on the item. You can change the status again later.
+   * - `COMPLETED` - The item is complete.
+   * - `MISSED` - The item didn't meet its target. Applies only to `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+   * - `NOT_COMPLETE` - The item wasn't completed. Applies only to `INITIATIVE` and `ACTIVITY` items.
+   *
+   * You set `Status`. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in
+   * `CompletionStatus`.
+   *
    * @public
    */
   Status: BusinessPlanItemStatus | undefined;
 
   /**
-   * <p>Indicates whether a goal or key performance indicator (KPI) met its target: <code>COMPLETED</code> or <code>DID_NOT_MEET</code>. AWS Partner Central sets this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the outcome is known.</p>
+   * Indicates whether a goal or key performance indicator (KPI) met its target: `COMPLETED` or `DID_NOT_MEET`. AWS Partner Central sets
+   * this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the
+   * outcome is known.
+   *
    * @public
    */
   CompletionStatus?: CompletionStatus | undefined;
 
   /**
-   * <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>.</p>
+   * The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or `ONBOARD`.
+   *
    * @public
    */
   Stage?: BusinessPlanItemStage | undefined;
 
   /**
-   * <p>The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other item types, or if no due date is set.</p>
+   * The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other
+   * item types, or if no due date is set.
+   *
    * @public
    */
   DueAt?: Date | undefined;
 
   /**
-   * <p>The location of the item. If the response doesn't include this field, the item has the plan's location.</p>
+   * The location of the item. If the response doesn't include this field, the item has the plan's location.
+   *
    * @public
    */
   Location?: BusinessPlanLocation | undefined;
 
   /**
-   * <p>For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.</p>
+   * For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.
+   *
    * @public
    */
   ParentItemId?: string | undefined;
 
   /**
-   * <p>For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't include this field for other item types, or if the item has no contribution links.</p> <p>To get the types and names of these items, call <code>ListBusinessPlanItems</code> with <code>ContributionByItemId</code> set to this item's ID.</p>
+   * For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't
+   * include this field for other item types, or if the item has no contribution links.
+   *
+   * To get the types and names of these items, call `ListBusinessPlanItems` with `ContributionByItemId` set to this item's ID.
+   *
    * @public
    */
   ContributesToItemIds?: string[] | undefined;
 
   /**
-   * <p>The keywords of the item.</p>
+   * The keywords of the item.
+   *
    * @public
    */
   Keywords?: string[] | undefined;
 
   /**
-   * <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>.</p>
+   * The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's `Type` and, for an
+   * activity, its `Stage`.
+   *
    * @public
    */
   Detail: __DocumentType | undefined;
 
   /**
-   * <p>The date and time when the item was created, in ISO 8601 format (UTC).</p>
+   * The date and time when the item was created, in ISO 8601 format (UTC).
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the item was last updated, in ISO 8601 format (UTC).</p>
+   * The date and time when the item was last updated, in ISO 8601 format (UTC).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -1645,13 +2095,21 @@ export interface GetBusinessPlanItemResponse {
  */
 export interface GetBusinessPlanItemSchemaRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
@@ -1662,25 +2120,29 @@ export interface GetBusinessPlanItemSchemaRequest {
  */
 export interface GetBusinessPlanItemSchemaResponse {
   /**
-   * <p>The ID of the business plan.</p>
+   * The ID of the business plan.
+   *
    * @public
    */
   PlanId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan.</p>
+   * The Amazon Resource Name (ARN) of the business plan.
+   *
    * @public
    */
   PlanArn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The JSON Schema (draft-07) document that describes the <code>Detail</code> of each item type in the plan.</p>
+   * The JSON Schema (draft-07) document that describes the `Detail` of each item type in the plan.
+   *
    * @public
    */
   Schema: __DocumentType | undefined;
@@ -1691,19 +2153,28 @@ export interface GetBusinessPlanItemSchemaResponse {
  */
 export interface GetBusinessPlanSubmissionTaskRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The ID of the submission task. The task must belong to the plan in <code>PlanIdentifier</code>.</p>
+   * The ID of the submission task. The task must belong to the plan in `PlanIdentifier`.
+   *
    * @public
    */
   TaskId: string | undefined;
@@ -1714,49 +2185,65 @@ export interface GetBusinessPlanSubmissionTaskRequest {
  */
 export interface GetBusinessPlanSubmissionTaskResponse {
   /**
-   * <p>The ID of the business plan that the task submitted. The task's own ID is <code>TaskId</code>.</p>
+   * The ID of the business plan that the task submitted. The task's own ID is `TaskId`.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>
+   * The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The ID of the submission task.</p>
+   * The ID of the submission task.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - AWS is reviewing the plan.</p> </li> <li> <p> <code>SUCCEEDED</code> - AWS approved the plan, and the plan is <code>ACTIVE</code>.</p> </li> <li> <p> <code>FAILED</code> - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in <code>DRAFT</code> status.</p> </li> <li> <p> <code>CANCELED</code> - <code>CancelBusinessPlanSubmissionTask</code> or <code>CancelBusinessPlan</code> canceled the submission.</p> </li> </ul>
+   * The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:
+   *
+   * - `IN_PROGRESS` - AWS is reviewing the plan.
+   * - `SUCCEEDED` - AWS approved the plan, and the plan is `ACTIVE`.
+   * - `FAILED` - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in `DRAFT` status.
+   * - `CANCELED` - `CancelBusinessPlanSubmissionTask` or `CancelBusinessPlan` canceled the submission.
+   *
    * @public
    */
   Status: BusinessPlanSubmissionTaskStatus | undefined;
 
   /**
-   * <p>The date and time when the plan was submitted, in ISO 8601 format (UTC).</p>
+   * The date and time when the plan was submitted, in ISO 8601 format (UTC).
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>
+   * The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is
+   * `IN_PROGRESS`.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The reason that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>. If the reason is <code>REWORK_NEEDED</code>, AWS asked for changes: update the plan and submit it again. If the reason is <code>INTERNAL_PROCESSING_ERROR</code>, AWS Partner Central couldn't process the submission: submit the plan again.</p>
+   * The reason that the task failed. The response includes this field only when `Status` is `FAILED`. If the reason is `REWORK_NEEDED`, AWS
+   * asked for changes: update the plan and submit it again. If the reason is `INTERNAL_PROCESSING_ERROR`, AWS Partner Central couldn't
+   * process the submission: submit the plan again.
+   *
    * @public
    */
   ErrorDetailList?: BusinessPlanErrorDetail[] | undefined;
@@ -1767,31 +2254,42 @@ export interface GetBusinessPlanSubmissionTaskResponse {
  */
 export interface ListBusinessPlanAssociationsRequest {
   /**
-   * <p>The catalog to list associations in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog to list associations in. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in one page. The default is 25.</p>
+   * The maximum number of results to return in one page. The default is 25.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, from a previous response.</p>
+   * The token for the next page of results, from a previous response.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The business plan, to list only that plan's associations. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan, to list only that plan's associations. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of an opportunity or campaign, to list only its associations.</p>
+   * The Amazon Resource Name (ARN) of an opportunity or campaign, to list only its associations.
+   *
    * @public
    */
   AssociationResourceIdentifier?: string | undefined;
@@ -1802,13 +2300,16 @@ export interface ListBusinessPlanAssociationsRequest {
  */
 export interface ListBusinessPlanAssociationsResponse {
   /**
-   * <p>The associations on this page. A page can be empty while more results remain.</p>
+   * The associations on this page. A page can be empty while more results remain.
+   *
    * @public
    */
   Associations: AssociationSummary[] | undefined;
 
   /**
-   * <p>The token for the next page of results. A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. The response doesn't include this field when there are no more results.</p>
+   * The token for the next page of results. A page can contain fewer results than `MaxResults`, or none, while more results remain. The
+   * response doesn't include this field when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1819,91 +2320,120 @@ export interface ListBusinessPlanAssociationsResponse {
  */
 export interface ListBusinessPlanAttachmentImportTasksRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in one page. The default is 25.</p>
+   * The maximum number of results to return in one page. The default is 25.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, from a previous response.</p>
+   * The token for the next page of results, from a previous response.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Contains information about an attachment import task.</p>
+ * Contains information about an attachment import task.
+ *
  * @public
  */
 export interface BusinessPlanAttachmentImportTask {
   /**
-   * <p>The ID of the business plan to attach the file to. The task's own ID is <code>TaskId</code>.</p>
+   * The ID of the business plan to attach the file to. The task's own ID is `TaskId`.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>
+   * The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The ID of the attachment import task.</p>
+   * The ID of the attachment import task.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The status of the attachment import task. An import task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - The file isn't attached yet.</p> </li> <li> <p> <code>SUCCEEDED</code> - The file passed the malware and file type checks and is attached.</p> </li> <li> <p> <code>FAILED</code> - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. <code>ErrorDetailList</code> gives each reason. To try again, start a new attachment import task.</p> </li> <li> <p> <code>CANCELED</code> - Attachment import tasks don't use this status.</p> </li> </ul>
+   * The status of the attachment import task. An import task has one of the following statuses:
+   *
+   * - `IN_PROGRESS` - The file isn't attached yet.
+   * - `SUCCEEDED` - The file passed the malware and file type checks and is attached.
+   * - `FAILED` - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. `ErrorDetailList` gives
+   *   each reason. To try again, start a new attachment import task.
+   * - `CANCELED` - Attachment import tasks don't use this status.
+   *
    * @public
    */
   Status: BusinessPlanAttachmentImportTaskStatus | undefined;
 
   /**
-   * <p>The file name of the attachment, taken from the last segment of the <code>FileUrl</code> path.</p>
+   * The file name of the attachment, taken from the last segment of the `FileUrl` path.
+   *
    * @public
    */
   FileName: string | undefined;
 
   /**
-   * <p>The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you started the task.</p>
+   * The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you
+   * started the task.
+   *
    * @public
    */
   PlanItemId?: string | undefined;
 
   /**
-   * <p>The date and time when the task started, in ISO 8601 format (UTC).</p>
+   * The date and time when the task started, in ISO 8601 format (UTC).
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>
+   * The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is
+   * `IN_PROGRESS`.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The reasons that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>.</p>
+   * The reasons that the task failed. The response includes this field only when `Status` is `FAILED`.
+   *
    * @public
    */
   ErrorDetailList?: BusinessPlanErrorDetail[] | undefined;
@@ -1914,13 +2444,15 @@ export interface BusinessPlanAttachmentImportTask {
  */
 export interface ListBusinessPlanAttachmentImportTasksResponse {
   /**
-   * <p>The attachment import tasks of the plan, newest first. The list is empty if the plan has no import tasks.</p>
+   * The attachment import tasks of the plan, newest first. The list is empty if the plan has no import tasks.
+   *
    * @public
    */
   Tasks: BusinessPlanAttachmentImportTask[] | undefined;
 
   /**
-   * <p>The token for the next page of results. The response doesn't include this field when there are no more results.</p>
+   * The token for the next page of results. The response doesn't include this field when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1931,31 +2463,43 @@ export interface ListBusinessPlanAttachmentImportTasksResponse {
  */
 export interface ListBusinessPlanAttachmentsRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The ID of a business plan item, to list only the attachments that relate to it.</p>
+   * The ID of a business plan item, to list only the attachments that relate to it.
+   *
    * @public
    */
   PlanItemId?: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in one page. The default is 25. If you specify a value greater than 50, a page contains at most 50 attachments.</p>
+   * The maximum number of results to return in one page. The default is 25. If you specify a value greater than 50, a page contains at most
+   * 50 attachments.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, from a previous response.</p>
+   * The token for the next page of results, from a previous response.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1966,13 +2510,17 @@ export interface ListBusinessPlanAttachmentsRequest {
  */
 export interface ListBusinessPlanAttachmentsResponse {
   /**
-   * <p>The attachments on this page, in file name order. A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain.</p>
+   * The attachments on this page, in file name order. A page can contain fewer results than `MaxResults`, or none, while more results
+   * remain.
+   *
    * @public
    */
   AttachmentSummaryList: AttachmentSummary[] | undefined;
 
   /**
-   * <p>The token for the next page of results. A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. The response doesn't include this field when there are no more results.</p>
+   * The token for the next page of results. A page can contain fewer results than `MaxResults`, or none, while more results remain. The
+   * response doesn't include this field when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1983,139 +2531,169 @@ export interface ListBusinessPlanAttachmentsResponse {
  */
 export interface ListBusinessPlanHistoryRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in one page. The default is 25.</p>
+   * The maximum number of results to return in one page. The default is 25.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, from a previous response.</p>
+   * The token for the next page of results, from a previous response.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Lists only changes to the plan (<code>PLAN</code>) or only changes to its items (<code>ITEM</code>). You can't use <code>PLAN</code> with <code>PlanItemId</code> or <code>Type</code>.</p>
+   * Lists only changes to the plan (`PLAN`) or only changes to its items (`ITEM`). You can't use `PLAN` with `PlanItemId` or `Type`.
+   *
    * @public
    */
   Scope?: BusinessPlanHistoryScope | undefined;
 
   /**
-   * <p>The ID of an item, to list only the changes to that item. The history of a deleted item remains available.</p>
+   * The ID of an item, to list only the changes to that item. The history of a deleted item remains available.
+   *
    * @public
    */
   PlanItemId?: string | undefined;
 
   /**
-   * <p>An item type, to list only the changes to items of that type.</p>
+   * An item type, to list only the changes to items of that type.
+   *
    * @public
    */
   Type?: BusinessPlanItemType | undefined;
 }
 
 /**
- * <p>Contains information about a change to one attribute, recorded in the change history of a business plan.</p>
+ * Contains information about a change to one attribute, recorded in the change history of a business plan.
+ *
  * @public
  */
 export interface BusinessPlanHistoryAttributeChange {
   /**
-   * <p>The name of the attribute that changed. Fields in an item's <code>Detail</code> start with <code>Detail.</code>, for example <code>Detail.Priority</code>.</p>
+   * The name of the attribute that changed. Fields in an item's `Detail` start with `Detail.`, for example `Detail.Priority`.
+   *
    * @public
    */
   AttributeName: string | undefined;
 
   /**
-   * <p>The value before the change. The response doesn't include this field if the entry records a creation, or if the attribute had no value.</p>
+   * The value before the change. The response doesn't include this field if the entry records a creation, or if the attribute had no value.
+   *
    * @public
    */
   OldValue?: __DocumentType | undefined;
 
   /**
-   * <p>The value after the change. The response doesn't include this field if the change removed the value.</p>
+   * The value after the change. The response doesn't include this field if the change removed the value.
+   *
    * @public
    */
   NewValue?: __DocumentType | undefined;
 }
 
 /**
- * <p>Contains information about one change to a business plan or to one of its items. The entry lists the attributes that the change modified.</p>
+ * Contains information about one change to a business plan or to one of its items. The entry lists the attributes that the change
+ * modified.
+ *
  * @public
  */
 export interface BusinessPlanHistoryEntry {
   /**
-   * <p>The ID of the history entry.</p>
+   * The ID of the history entry.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>Indicates whether the entry records a change to the plan (<code>PLAN</code>) or to one of its items (<code>ITEM</code>).</p>
+   * Indicates whether the entry records a change to the plan (`PLAN`) or to one of its items (`ITEM`).
+   *
    * @public
    */
   Scope: BusinessPlanHistoryScope | undefined;
 
   /**
-   * <p>The kind of change: <code>CREATE</code>, <code>UPDATE</code>, or <code>DELETE</code>.</p>
+   * The kind of change: `CREATE`, `UPDATE`, or `DELETE`.
+   *
    * @public
    */
   Action: BusinessPlanHistoryAction | undefined;
 
   /**
-   * <p>The ID of the business plan.</p>
+   * The ID of the business plan.
+   *
    * @public
    */
   PlanId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan.</p>
+   * The Amazon Resource Name (ARN) of the business plan.
+   *
    * @public
    */
   PlanArn: string | undefined;
 
   /**
-   * <p>The ID of the item that changed. The response includes this field only when <code>Scope</code> is <code>ITEM</code>.</p>
+   * The ID of the item that changed. The response includes this field only when `Scope` is `ITEM`.
+   *
    * @public
    */
   PlanItemId?: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The type of the item that changed. The response includes this field only when <code>Scope</code> is <code>ITEM</code>.</p>
+   * The type of the item that changed. The response includes this field only when `Scope` is `ITEM`.
+   *
    * @public
    */
   Type?: BusinessPlanItemType | undefined;
 
   /**
-   * <p>Indicates who made the change: you (<code>PARTNER</code>) or AWS (<code>AWS</code>).</p>
+   * Indicates who made the change: you (`PARTNER`) or AWS (`AWS`).
+   *
    * @public
    */
   ChangedBy: BusinessPlanHistoryChangeActor | undefined;
 
   /**
-   * <p>The date and time when the change was made, in ISO 8601 format (UTC).</p>
+   * The date and time when the change was made, in ISO 8601 format (UTC).
+   *
    * @public
    */
   ChangedAt: Date | undefined;
 
   /**
-   * <p>The attributes that the change modified. An <code>UPDATE</code> entry lists only the attributes whose values changed.</p>
+   * The attributes that the change modified. An `UPDATE` entry lists only the attributes whose values changed.
+   *
    * @public
    */
   Changes: BusinessPlanHistoryAttributeChange[] | undefined;
@@ -2126,13 +2704,15 @@ export interface BusinessPlanHistoryEntry {
  */
 export interface ListBusinessPlanHistoryResponse {
   /**
-   * <p>The history entries on this page, newest first. The list is empty if no entry matches the request.</p>
+   * The history entries on this page, newest first. The list is empty if no entry matches the request.
+   *
    * @public
    */
   Entries: BusinessPlanHistoryEntry[] | undefined;
 
   /**
-   * <p>The token for the next page of results. The response doesn't include this field when there are no more results.</p>
+   * The token for the next page of results. The response doesn't include this field when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2143,145 +2723,200 @@ export interface ListBusinessPlanHistoryResponse {
  */
 export interface ListBusinessPlanItemsRequest {
   /**
-   * <p>The catalog to list items in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog to list items in. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in one page. The default is 25.</p>
+   * The maximum number of results to return in one page. The default is 25.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, from a previous response.</p>
+   * The token for the next page of results, from a previous response.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>The business plan, to list only that plan's items. If you don't provide it, the operation lists the items of all your plans in the catalog. Required when you use <code>ContributionByItemId</code> or <code>ContributionToItemId</code>. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan, to list only that plan's items. If you don't provide it, the operation lists the items of all your plans in the
+   * catalog. Required when you use `ContributionByItemId` or `ContributionToItemId`. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier?: string | undefined;
 
   /**
-   * <p>Lists only items of this type.</p>
+   * Lists only items of this type.
+   *
    * @public
    */
   Type?: BusinessPlanItemType | undefined;
 
   /**
-   * <p>Lists only items with this status.</p>
+   * Lists only items with this status.
+   *
    * @public
    */
   Status?: BusinessPlanItemStatus | undefined;
 
   /**
-   * <p>Lists only items with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match items whose location is a sub-region or country in that region.</p>
+   * Lists only items with exactly this location. A geographic region such as `NORTH_AMERICA` doesn't match items whose location is a
+   * sub-region or country in that region.
+   *
    * @public
    */
   Location?: BusinessPlanLocation | undefined;
 
   /**
-   * <p>The ID of an initiative, to list its activities.</p>
+   * The ID of an initiative, to list its activities.
+   *
    * @public
    */
   ParentItemId?: string | undefined;
 
   /**
-   * <p>The ID of an initiative or activity, to list the goals and key performance indicators (KPIs) that it contributes to. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionToItemId</code>.</p>
+   * The ID of an initiative or activity, to list the goals and key performance indicators (KPIs) that it contributes to. The results list
+   * the most recent contribution link first. Requires `PlanIdentifier`. You can't use it with `ContributionToItemId`.
+   *
    * @public
    */
   ContributionByItemId?: string | undefined;
 
   /**
-   * <p>The ID of a goal or key performance indicator (KPI), to list the initiatives and activities that contribute to it. The results list the most recent contribution link first. Requires <code>PlanIdentifier</code>. You can't use it with <code>ContributionByItemId</code>.</p>
+   * The ID of a goal or key performance indicator (KPI), to list the initiatives and activities that contribute to it. The results list the
+   * most recent contribution link first. Requires `PlanIdentifier`. You can't use it with `ContributionByItemId`.
+   *
    * @public
    */
   ContributionToItemId?: string | undefined;
 }
 
 /**
- * <p>Contains summary information about a business plan item.</p>
+ * Contains summary information about a business plan item.
+ *
  * @public
  */
 export interface BusinessPlanItemSummary {
   /**
-   * <p>The ID of the item.</p>
+   * The ID of the item.
+   *
    * @public
    */
   PlanItemId: string | undefined;
 
   /**
-   * <p>The ID of the business plan that contains the item.</p>
+   * The ID of the business plan that contains the item.
+   *
    * @public
    */
   PlanId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan that contains the item.</p>
+   * The Amazon Resource Name (ARN) of the business plan that contains the item.
+   *
    * @public
    */
   PlanArn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The type of the item. An item has one of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> <li> <p> <code>PARTNERSHIP_GOAL</code> - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> <li> <p> <code>STRATEGIC_GOAL</code> - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> </ul>
+   * The type of the item. An item has one of the following types:
+   *
+   * - `GOAL` - A revenue objective for the plan year, with a target.
+   * - `KPI` - A key performance indicator (KPI) that measures one of the predefined business plan metrics.
+   * - `INITIATIVE` - A program that you run during the plan year.
+   * - `ACTIVITY` - A task in an initiative.
+   * - `PARTNERSHIP_GOAL` - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this
+   *   type.
+   * - `STRATEGIC_GOAL` - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this
+   *   type.
+   *
    * @public
    */
   Type: BusinessPlanItemType | undefined;
 
   /**
-   * <p>The name that you give a business plan item.</p>
+   * The name that you give a business plan item.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The name of the item, taken from its <code>Detail</code>: the metric name of a goal or key performance indicator (KPI), or the name of an initiative or activity. The response doesn't include this field if the <code>Detail</code> doesn't include one.</p>
+   * The name of the item, taken from its `Detail`: the metric name of a goal or key performance indicator (KPI), or the name of an
+   * initiative or activity. The response doesn't include this field if the `Detail` doesn't include one.
+   *
    * @public
    */
   DisplayName?: string | undefined;
 
   /**
-   * <p>The person in your organization who owns the item. The response doesn't include this field if the item has no owner.</p>
+   * The person in your organization who owns the item. The response doesn't include this field if the item has no owner.
+   *
    * @public
    */
   Owner?: string | undefined;
 
   /**
-   * <p>The progress status of the item. An item has one of the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul> <p>You set <code>Status</code>. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in <code>CompletionStatus</code>.</p>
+   * The progress status of the item. An item has one of the following statuses:
+   *
+   * - `NOT_STARTED` - Work on the item hasn't started.
+   * - `ON_TRACK` - The item is on track.
+   * - `AT_RISK` - The item is at risk.
+   * - `DROPPED` - You stopped working on the item. You can change the status again later.
+   * - `COMPLETED` - The item is complete.
+   * - `MISSED` - The item didn't meet its target. Applies only to `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+   * - `NOT_COMPLETE` - The item wasn't completed. Applies only to `INITIATIVE` and `ACTIVITY` items.
+   *
+   * You set `Status`. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in
+   * `CompletionStatus`.
+   *
    * @public
    */
   Status: BusinessPlanItemStatus | undefined;
 
   /**
-   * <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>.</p>
+   * The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or `ONBOARD`.
+   *
    * @public
    */
   Stage?: BusinessPlanItemStage | undefined;
 
   /**
-   * <p>The location of the item. The response doesn't include this field if the item has the plan's location.</p>
+   * The location of the item. The response doesn't include this field if the item has the plan's location.
+   *
    * @public
    */
   Location?: BusinessPlanLocation | undefined;
 
   /**
-   * <p>For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.</p>
+   * For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.
+   *
    * @public
    */
   ParentItemId?: string | undefined;
 
   /**
-   * <p>The date and time when the item was last updated, in ISO 8601 format (UTC).</p>
+   * The date and time when the item was last updated, in ISO 8601 format (UTC).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -2292,13 +2927,16 @@ export interface BusinessPlanItemSummary {
  */
 export interface ListBusinessPlanItemsResponse {
   /**
-   * <p>The items on this page.</p>
+   * The items on this page.
+   *
    * @public
    */
   BusinessPlanItemSummaryList: BusinessPlanItemSummary[] | undefined;
 
   /**
-   * <p>The token for the next page of results. A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. The response doesn't include this field when there are no more results.</p>
+   * The token for the next page of results. A page can contain fewer results than `MaxResults`, or none, while more results remain. The
+   * response doesn't include this field when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2309,109 +2947,131 @@ export interface ListBusinessPlanItemsResponse {
  */
 export interface ListBusinessPlansRequest {
   /**
-   * <p>The catalog to list business plans in. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog to list business plans in. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in one page. The default is 25.</p>
+   * The maximum number of results to return in one page. The default is 25.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, from a previous response.</p>
+   * The token for the next page of results, from a previous response.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Lists only plans with this status.</p>
+   * Lists only plans with this status.
+   *
    * @public
    */
   Status?: BusinessPlanStatus | undefined;
 
   /**
-   * <p>Lists only plans whose name contains this text. The match isn't case sensitive.</p>
+   * Lists only plans whose name contains this text. The match isn't case sensitive.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>Lists only plans with exactly this location. A geographic region such as <code>NORTH_AMERICA</code> doesn't match plans whose location is a sub-region or country in that region.</p>
+   * Lists only plans with exactly this location. A geographic region such as `NORTH_AMERICA` doesn't match plans whose location is a
+   * sub-region or country in that region.
+   *
    * @public
    */
   Location?: BusinessPlanLocation | undefined;
 
   /**
-   * <p>Lists only plans whose end date is on or after this date and time.</p>
+   * Lists only plans whose end date is on or after this date and time.
+   *
    * @public
    */
   EndedAfter?: Date | undefined;
 
   /**
-   * <p>Lists only plans whose end date is before this date and time.</p>
+   * Lists only plans whose end date is before this date and time.
+   *
    * @public
    */
   EndedBefore?: Date | undefined;
 }
 
 /**
- * <p>Contains summary information about a business plan.</p>
+ * Contains summary information about a business plan.
+ *
  * @public
  */
 export interface BusinessPlanSummary {
   /**
-   * <p>The ID of the business plan.</p>
+   * The ID of the business plan.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan.</p>
+   * The Amazon Resource Name (ARN) of the business plan.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The name of the business plan.</p>
+   * The name of the business plan.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The status of the business plan.</p>
+   * The status of the business plan.
+   *
    * @public
    */
   Status: BusinessPlanStatus | undefined;
 
   /**
-   * <p>The location that the business plan covers.</p>
+   * The location that the business plan covers.
+   *
    * @public
    */
   Location: BusinessPlanLocation | undefined;
 
   /**
-   * <p>The end date of the business plan. Its UTC calendar year is the plan year.</p>
+   * The end date of the business plan. Its UTC calendar year is the plan year.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The date and time when the business plan was created, in ISO 8601 format (UTC).</p>
+   * The date and time when the business plan was created, in ISO 8601 format (UTC).
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the business plan was last updated, in ISO 8601 format (UTC).</p>
+   * The date and time when the business plan was last updated, in ISO 8601 format (UTC).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -2422,13 +3082,16 @@ export interface BusinessPlanSummary {
  */
 export interface ListBusinessPlansResponse {
   /**
-   * <p>The business plans on this page, most recently updated first.</p>
+   * The business plans on this page, most recently updated first.
+   *
    * @public
    */
   BusinessPlanSummaryList: BusinessPlanSummary[] | undefined;
 
   /**
-   * <p>The token for the next page of results. A page can contain fewer results than <code>MaxResults</code>, or none, while more results remain. The response doesn't include this field when there are no more results.</p>
+   * The token for the next page of results. A page can contain fewer results than `MaxResults`, or none, while more results remain. The
+   * response doesn't include this field when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2439,79 +3102,106 @@ export interface ListBusinessPlansResponse {
  */
 export interface ListBusinessPlanSubmissionTasksRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The maximum number of results to return in one page. The default is 25.</p>
+   * The maximum number of results to return in one page. The default is 25.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>The token for the next page of results, from a previous response.</p>
+   * The token for the next page of results, from a previous response.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>Contains information about a submission task.</p>
+ * Contains information about a submission task.
+ *
  * @public
  */
 export interface BusinessPlanSubmissionTask {
   /**
-   * <p>The ID of the business plan that the task submitted. The task's own ID is <code>TaskId</code>.</p>
+   * The ID of the business plan that the task submitted. The task's own ID is `TaskId`.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>
+   * The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The ID of the submission task.</p>
+   * The ID of the submission task.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - AWS is reviewing the plan.</p> </li> <li> <p> <code>SUCCEEDED</code> - AWS approved the plan, and the plan is <code>ACTIVE</code>.</p> </li> <li> <p> <code>FAILED</code> - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in <code>DRAFT</code> status.</p> </li> <li> <p> <code>CANCELED</code> - <code>CancelBusinessPlanSubmissionTask</code> or <code>CancelBusinessPlan</code> canceled the submission.</p> </li> </ul>
+   * The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:
+   *
+   * - `IN_PROGRESS` - AWS is reviewing the plan.
+   * - `SUCCEEDED` - AWS approved the plan, and the plan is `ACTIVE`.
+   * - `FAILED` - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in `DRAFT` status.
+   * - `CANCELED` - `CancelBusinessPlanSubmissionTask` or `CancelBusinessPlan` canceled the submission.
+   *
    * @public
    */
   Status: BusinessPlanSubmissionTaskStatus | undefined;
 
   /**
-   * <p>The date and time when the plan was submitted, in ISO 8601 format (UTC).</p>
+   * The date and time when the plan was submitted, in ISO 8601 format (UTC).
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>
+   * The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is
+   * `IN_PROGRESS`.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The reason that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>. If the reason is <code>REWORK_NEEDED</code>, AWS asked for changes: update the plan and submit it again. If the reason is <code>INTERNAL_PROCESSING_ERROR</code>, AWS Partner Central couldn't process the submission: submit the plan again.</p>
+   * The reason that the task failed. The response includes this field only when `Status` is `FAILED`. If the reason is `REWORK_NEEDED`, AWS
+   * asked for changes: update the plan and submit it again. If the reason is `INTERNAL_PROCESSING_ERROR`, AWS Partner Central couldn't
+   * process the submission: submit the plan again.
+   *
    * @public
    */
   ErrorDetailList?: BusinessPlanErrorDetail[] | undefined;
@@ -2522,13 +3212,15 @@ export interface BusinessPlanSubmissionTask {
  */
 export interface ListBusinessPlanSubmissionTasksResponse {
   /**
-   * <p>The submission tasks of the plan, newest first. The list is empty if the plan has never been submitted.</p>
+   * The submission tasks of the plan, newest first. The list is empty if the plan has never been submitted.
+   *
    * @public
    */
   Tasks: BusinessPlanSubmissionTask[] | undefined;
 
   /**
-   * <p>The token for the next page of results. The response doesn't include this field when there are no more results.</p>
+   * The token for the next page of results. The response doesn't include this field when there are no more results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2539,31 +3231,49 @@ export interface ListBusinessPlanSubmissionTasksResponse {
  */
 export interface StartBusinessPlanAttachmentImportTaskRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The HTTPS URL of the file to attach. AWS Partner Central must be able to download the file from this URL without credentials, for example from a presigned Amazon S3 URL. Responses don't include this value.</p> <p>The file must be a PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PNG, JPEG, or CSV file, and it can be up to 25 MB. The file's content, not its extension, determines its type. The file name of the attachment is the last segment of the URL path.</p>
+   * The HTTPS URL of the file to attach. AWS Partner Central must be able to download the file from this URL without credentials, for
+   * example from a presigned Amazon S3 URL. Responses don't include this value.
+   *
+   * The file must be a PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PNG, JPEG, or CSV file, and it can be up to 25 MB. The file's
+   * content, not its extension, determines its type. The file name of the attachment is the last segment of the URL path.
+   *
    * @public
    */
   FileUrl: string | undefined;
 
   /**
-   * <p>The ID of the business plan item that the attachment relates to. If you don't provide it, the attachment relates to the whole plan.</p>
+   * The ID of the business plan item that the attachment relates to. If you don't provide it, the attachment relates to the whole plan.
+   *
    * @public
    */
   PlanItemId?: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first
+   * request. If you use the same token with different parameters, the operation returns a `ConflictException`. If you use an AWS SDK and
+   * don't provide a token, the SDK generates one.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -2574,61 +3284,79 @@ export interface StartBusinessPlanAttachmentImportTaskRequest {
  */
 export interface StartBusinessPlanAttachmentImportTaskResponse {
   /**
-   * <p>The ID of the business plan to attach the file to. The task's own ID is <code>TaskId</code>.</p>
+   * The ID of the business plan to attach the file to. The task's own ID is `TaskId`.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>
+   * The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The ID of the attachment import task.</p>
+   * The ID of the attachment import task.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The status of the attachment import task. An import task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - The file isn't attached yet.</p> </li> <li> <p> <code>SUCCEEDED</code> - The file passed the malware and file type checks and is attached.</p> </li> <li> <p> <code>FAILED</code> - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. <code>ErrorDetailList</code> gives each reason. To try again, start a new attachment import task.</p> </li> <li> <p> <code>CANCELED</code> - Attachment import tasks don't use this status.</p> </li> </ul>
+   * The status of the attachment import task. An import task has one of the following statuses:
+   *
+   * - `IN_PROGRESS` - The file isn't attached yet.
+   * - `SUCCEEDED` - The file passed the malware and file type checks and is attached.
+   * - `FAILED` - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. `ErrorDetailList` gives
+   *   each reason. To try again, start a new attachment import task.
+   * - `CANCELED` - Attachment import tasks don't use this status.
+   *
    * @public
    */
   Status: BusinessPlanAttachmentImportTaskStatus | undefined;
 
   /**
-   * <p>The file name of the attachment, taken from the last segment of the <code>FileUrl</code> path.</p>
+   * The file name of the attachment, taken from the last segment of the `FileUrl` path.
+   *
    * @public
    */
   FileName: string | undefined;
 
   /**
-   * <p>The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you started the task.</p>
+   * The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you
+   * started the task.
+   *
    * @public
    */
   PlanItemId?: string | undefined;
 
   /**
-   * <p>The date and time when the task started, in ISO 8601 format (UTC).</p>
+   * The date and time when the task started, in ISO 8601 format (UTC).
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>
+   * The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is
+   * `IN_PROGRESS`.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The reasons that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>.</p>
+   * The reasons that the task failed. The response includes this field only when `Status` is `FAILED`.
+   *
    * @public
    */
   ErrorDetailList?: BusinessPlanErrorDetail[] | undefined;
@@ -2639,19 +3367,31 @@ export interface StartBusinessPlanAttachmentImportTaskResponse {
  */
 export interface StartBusinessPlanSubmissionTaskRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first
+   * request. If you use the same token with different parameters, the operation returns a `ConflictException`. If you use an AWS SDK and
+   * don't provide a token, the SDK generates one.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -2662,49 +3402,65 @@ export interface StartBusinessPlanSubmissionTaskRequest {
  */
 export interface StartBusinessPlanSubmissionTaskResponse {
   /**
-   * <p>The ID of the business plan that the task submitted. The task's own ID is <code>TaskId</code>.</p>
+   * The ID of the business plan that the task submitted. The task's own ID is `TaskId`.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.</p>
+   * The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The ID of the submission task.</p>
+   * The ID of the submission task.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:</p> <ul> <li> <p> <code>IN_PROGRESS</code> - AWS is reviewing the plan.</p> </li> <li> <p> <code>SUCCEEDED</code> - AWS approved the plan, and the plan is <code>ACTIVE</code>.</p> </li> <li> <p> <code>FAILED</code> - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in <code>DRAFT</code> status.</p> </li> <li> <p> <code>CANCELED</code> - <code>CancelBusinessPlanSubmissionTask</code> or <code>CancelBusinessPlan</code> canceled the submission.</p> </li> </ul>
+   * The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:
+   *
+   * - `IN_PROGRESS` - AWS is reviewing the plan.
+   * - `SUCCEEDED` - AWS approved the plan, and the plan is `ACTIVE`.
+   * - `FAILED` - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in `DRAFT` status.
+   * - `CANCELED` - `CancelBusinessPlanSubmissionTask` or `CancelBusinessPlan` canceled the submission.
+   *
    * @public
    */
   Status: BusinessPlanSubmissionTaskStatus | undefined;
 
   /**
-   * <p>The date and time when the plan was submitted, in ISO 8601 format (UTC).</p>
+   * The date and time when the plan was submitted, in ISO 8601 format (UTC).
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is <code>IN_PROGRESS</code>.</p>
+   * The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is
+   * `IN_PROGRESS`.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The reason that the task failed. The response includes this field only when <code>Status</code> is <code>FAILED</code>. If the reason is <code>REWORK_NEEDED</code>, AWS asked for changes: update the plan and submit it again. If the reason is <code>INTERNAL_PROCESSING_ERROR</code>, AWS Partner Central couldn't process the submission: submit the plan again.</p>
+   * The reason that the task failed. The response includes this field only when `Status` is `FAILED`. If the reason is `REWORK_NEEDED`, AWS
+   * asked for changes: update the plan and submit it again. If the reason is `INTERNAL_PROCESSING_ERROR`, AWS Partner Central couldn't
+   * process the submission: submit the plan again.
+   *
    * @public
    */
   ErrorDetailList?: BusinessPlanErrorDetail[] | undefined;
@@ -2715,37 +3471,50 @@ export interface StartBusinessPlanSubmissionTaskResponse {
  */
 export interface UpdateBusinessPlanRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>The new name of the business plan. It must be unique among your business plans in the catalog.</p>
+   * The new name of the business plan. It must be unique among your business plans in the catalog.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The new end date of the business plan. It must be in the same UTC calendar year as the current end date.</p>
+   * The new end date of the business plan. It must be in the same UTC calendar year as the current end date.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>The new location of the business plan. It must be the same as, or contain, the location of every item in the plan. For example, if an item's location is <code>CANADA_SUB_REGION</code>, the plan's location must be <code>CANADA_SUB_REGION</code>, <code>NORTH_AMERICA</code>, or <code>GLOBAL</code>.</p>
+   * The new location of the business plan. It must be the same as, or contain, the location of every item in the plan. For example, if an
+   * item's location is `CANADA_SUB_REGION`, the plan's location must be `CANADA_SUB_REGION`, `NORTH_AMERICA`, or `GLOBAL`.
+   *
    * @public
    */
   Location?: BusinessPlanLocation | undefined;
 
   /**
-   * <p>The new narrative of the business plan, as Markdown text. It replaces the current narrative.</p>
+   * The new narrative of the business plan, as Markdown text. It replaces the current narrative.
+   *
    * @public
    */
   AnalysisDocument?: string | undefined;
@@ -2756,61 +3525,79 @@ export interface UpdateBusinessPlanRequest {
  */
 export interface UpdateBusinessPlanResponse {
   /**
-   * <p>The ID of the business plan.</p>
+   * The ID of the business plan.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan.</p>
+   * The Amazon Resource Name (ARN) of the business plan.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The name of the business plan.</p>
+   * The name of the business plan.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The end date of the business plan. Its UTC calendar year is the plan year.</p>
+   * The end date of the business plan. Its UTC calendar year is the plan year.
+   *
    * @public
    */
   EndedAt: Date | undefined;
 
   /**
-   * <p>The location that the business plan covers. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it.</p>
+   * The location that the business plan covers. Locations have four levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a
+   * sub-region such as `CANADA_SUB_REGION`, and a country, as an ISO 3166-1 alpha-2 code such as `CA`. Each level contains the levels below
+   * it.
+   *
    * @public
    */
   Location: BusinessPlanLocation | undefined;
 
   /**
-   * <p>The narrative of the business plan, as Markdown text.</p>
+   * The narrative of the business plan, as Markdown text.
+   *
    * @public
    */
   AnalysisDocument: string | undefined;
 
   /**
-   * <p>The status of the business plan. A plan has one of the following statuses:</p> <ul> <li> <p> <code>DRAFT</code> - A new plan, or a plan that AWS asked you to change.</p> </li> <li> <p> <code>IN_REVIEW</code> - You submitted the plan, and AWS is reviewing it.</p> </li> <li> <p> <code>ACTIVE</code> - AWS approved the plan.</p> </li> <li> <p> <code>CANCELED</code> - You or AWS canceled the plan. This status is final.</p> </li> <li> <p> <code>COMPLETED</code> - The plan's end date passed while the plan was <code>ACTIVE</code>. This status is final.</p> </li> </ul>
+   * The status of the business plan. A plan has one of the following statuses:
+   *
+   * - `DRAFT` - A new plan, or a plan that AWS asked you to change.
+   * - `IN_REVIEW` - You submitted the plan, and AWS is reviewing it.
+   * - `ACTIVE` - AWS approved the plan.
+   * - `CANCELED` - You or AWS canceled the plan. This status is final.
+   * - `COMPLETED` - The plan's end date passed while the plan was `ACTIVE`. This status is final.
+   *
    * @public
    */
   Status: BusinessPlanStatus | undefined;
 
   /**
-   * <p>The date and time when the business plan was created, in ISO 8601 format (UTC).</p>
+   * The date and time when the business plan was created, in ISO 8601 format (UTC).
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the business plan was last updated, in ISO 8601 format (UTC).</p>
+   * The date and time when the business plan was last updated, in ISO 8601 format (UTC).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
@@ -2821,85 +3608,131 @@ export interface UpdateBusinessPlanResponse {
  */
 export interface UpdateBusinessPlanItemRequest {
   /**
-   * <p>The catalog of the business plan. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog of the business plan. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The business plan. Specify one of the following:</p> <ul> <li> <p>The plan ID, for example <code>bp-a1b2c3d4e5f6g</code>.</p> </li> <li> <p>The plan's Amazon Resource Name (ARN). Its catalog must match <code>Catalog</code>.</p> </li> </ul>
+   * The business plan. Specify one of the following:
+   *
+   * - The plan ID, for example `bp-a1b2c3d4e5f6g`.
+   * - The plan's Amazon Resource Name (ARN). Its catalog must match `Catalog`.
+   *
    * @public
    */
   PlanIdentifier: string | undefined;
 
   /**
-   * <p>The type of the item. You can create items of type <code>GOAL</code>, <code>KPI</code>, <code>INITIATIVE</code>, and <code>ACTIVITY</code>. <code>PARTNERSHIP_GOAL</code> and <code>STRATEGIC_GOAL</code> items come from business plans that AWS migrated to AWS Partner Central. You can't create items of these types. Required when you create an item. When you update an item, the value must match the item's current type.</p>
+   * The type of the item. You can create items of type `GOAL`, `KPI`, `INITIATIVE`, and `ACTIVITY`. `PARTNERSHIP_GOAL` and `STRATEGIC_GOAL`
+   * items come from business plans that AWS migrated to AWS Partner Central. You can't create items of these types. Required when you
+   * create an item. When you update an item, the value must match the item's current type.
+   *
    * @public
    */
   Type?: BusinessPlanItemType | undefined;
 
   /**
-   * <p>The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.</p>
+   * The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you
+   * provide replaces the current name.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The progress status of the item. If you don't provide a status when you create an item, the status is <code>NOT_STARTED</code>. You can use the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul>
+   * The progress status of the item. If you don't provide a status when you create an item, the status is `NOT_STARTED`. You can use the
+   * following statuses:
+   *
+   * - `NOT_STARTED` - Work on the item hasn't started.
+   * - `ON_TRACK` - The item is on track.
+   * - `AT_RISK` - The item is at risk.
+   * - `DROPPED` - You stopped working on the item. You can change the status again later.
+   * - `COMPLETED` - The item is complete.
+   * - `MISSED` - The item didn't meet its target. Applies only to `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+   * - `NOT_COMPLETE` - The item wasn't completed. Applies only to `INITIATIVE` and `ACTIVITY` items.
+   *
    * @public
    */
   Status?: BusinessPlanItemStatus | undefined;
 
   /**
-   * <p>The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.</p>
+   * The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When
+   * you update an item, the owner doesn't change if you don't provide one.
+   *
    * @public
    */
   Owner?: string | undefined;
 
   /**
-   * <p>The location of the item. Locations have four levels: <code>GLOBAL</code>, a geographic region such as <code>NORTH_AMERICA</code>, a sub-region such as <code>CANADA_SUB_REGION</code>, and a country, as an ISO 3166-1 alpha-2 code such as <code>CA</code>. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is <code>NORTH_AMERICA</code>, an item can use <code>NORTH_AMERICA</code>, <code>CANADA_SUB_REGION</code>, or <code>CA</code>, but not <code>GLOBAL</code> or <code>EUROPE_NORTH</code>. If you don't provide a location when you create an item, the item has the plan's location.</p>
+   * The location of the item. Locations have four levels: `GLOBAL`, a geographic region such as `NORTH_AMERICA`, a sub-region such as
+   * `CANADA_SUB_REGION`, and a country, as an ISO 3166-1 alpha-2 code such as `CA`. Each level contains the levels below it. The item's
+   * location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose
+   * location is `NORTH_AMERICA`, an item can use `NORTH_AMERICA`, `CANADA_SUB_REGION`, or `CA`, but not `GLOBAL` or `EUROPE_NORTH`. If you
+   * don't provide a location when you create an item, the item has the plan's location.
+   *
    * @public
    */
   Location?: BusinessPlanLocation | undefined;
 
   /**
-   * <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>. If an activity's stage is <code>MARKET</code>, its <code>Detail</code> must follow the <code>MARKETING_ACTIVITY</code> entry of the plan's item schema.</p>
+   * The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or `ONBOARD`. If an activity's stage is `MARKET`, its `Detail` must
+   * follow the `MARKETING_ACTIVITY` entry of the plan's item schema.
+   *
    * @public
    */
   Stage?: BusinessPlanItemStage | undefined;
 
   /**
-   * <p>The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.</p>
+   * The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date,
+   * you can change it but not remove it.
+   *
    * @public
    */
   DueAt?: Date | undefined;
 
   /**
-   * <p>The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.</p>
+   * The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed
+   * for other item types.
+   *
    * @public
    */
   ParentItemId?: string | undefined;
 
   /**
-   * <p>The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs.</p> <p>When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.</p>
+   * The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives
+   * and activities. You can list up to 10 goals and 10 KPIs.
+   *
+   * When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you
+   * send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.
+   *
    * @public
    */
   ContributesToItemIds?: string[] | undefined;
 
   /**
-   * <p>Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.</p>
+   * Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list
+   * removes all keywords.
+   *
    * @public
    */
   Keywords?: string[] | undefined;
 
   /**
-   * <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>. Required when you create an item.</p>
+   * The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's `Type` and, for an
+   * activity, its `Stage`. To get the schema, call `GetBusinessPlanItemSchema`. Required when you create an item.
+   *
    * @public
    */
   Detail?: __DocumentType | undefined;
 
   /**
-   * <p>The ID of the item to update.</p>
+   * The ID of the item to update.
+   *
    * @public
    */
   PlanItemId: string | undefined;
@@ -2910,163 +3743,222 @@ export interface UpdateBusinessPlanItemRequest {
  */
 export interface UpdateBusinessPlanItemResponse {
   /**
-   * <p>The ID of the business plan that contains the item.</p>
+   * The ID of the business plan that contains the item.
+   *
    * @public
    */
   PlanId: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.</p>
+   * The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.
+   *
    * @public
    */
   PlanArn: string | undefined;
 
   /**
-   * <p>The ID of the item.</p>
+   * The ID of the item.
+   *
    * @public
    */
   PlanItemId: string | undefined;
 
   /**
-   * <p>The catalog of the business plan: <code>AWS</code> for production or <code>Sandbox</code> for testing.</p>
+   * The catalog of the business plan: `AWS` for production or `Sandbox` for testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The type of the item. An item has one of the following types:</p> <ul> <li> <p> <code>GOAL</code> - A revenue objective for the plan year, with a target.</p> </li> <li> <p> <code>KPI</code> - A key performance indicator (KPI) that measures one of the predefined business plan metrics.</p> </li> <li> <p> <code>INITIATIVE</code> - A program that you run during the plan year.</p> </li> <li> <p> <code>ACTIVITY</code> - A task in an initiative.</p> </li> <li> <p> <code>PARTNERSHIP_GOAL</code> - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> <li> <p> <code>STRATEGIC_GOAL</code> - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.</p> </li> </ul>
+   * The type of the item. An item has one of the following types:
+   *
+   * - `GOAL` - A revenue objective for the plan year, with a target.
+   * - `KPI` - A key performance indicator (KPI) that measures one of the predefined business plan metrics.
+   * - `INITIATIVE` - A program that you run during the plan year.
+   * - `ACTIVITY` - A task in an initiative.
+   * - `PARTNERSHIP_GOAL` - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this
+   *   type.
+   * - `STRATEGIC_GOAL` - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this
+   *   type.
+   *
    * @public
    */
   Type: BusinessPlanItemType | undefined;
 
   /**
-   * <p>The name that you give a business plan item.</p>
+   * The name that you give a business plan item.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The person in your organization who owns the item. The response doesn't include this field if the item has no owner.</p>
+   * The person in your organization who owns the item. The response doesn't include this field if the item has no owner.
+   *
    * @public
    */
   Owner?: string | undefined;
 
   /**
-   * <p>The progress status of the item. An item has one of the following statuses:</p> <ul> <li> <p> <code>NOT_STARTED</code> - Work on the item hasn't started.</p> </li> <li> <p> <code>ON_TRACK</code> - The item is on track.</p> </li> <li> <p> <code>AT_RISK</code> - The item is at risk.</p> </li> <li> <p> <code>DROPPED</code> - You stopped working on the item. You can change the status again later.</p> </li> <li> <p> <code>COMPLETED</code> - The item is complete.</p> </li> <li> <p> <code>MISSED</code> - The item didn't meet its target. Applies only to <code>GOAL</code>, <code>KPI</code>, <code>PARTNERSHIP_GOAL</code>, and <code>STRATEGIC_GOAL</code> items.</p> </li> <li> <p> <code>NOT_COMPLETE</code> - The item wasn't completed. Applies only to <code>INITIATIVE</code> and <code>ACTIVITY</code> items.</p> </li> </ul> <p>You set <code>Status</code>. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in <code>CompletionStatus</code>.</p>
+   * The progress status of the item. An item has one of the following statuses:
+   *
+   * - `NOT_STARTED` - Work on the item hasn't started.
+   * - `ON_TRACK` - The item is on track.
+   * - `AT_RISK` - The item is at risk.
+   * - `DROPPED` - You stopped working on the item. You can change the status again later.
+   * - `COMPLETED` - The item is complete.
+   * - `MISSED` - The item didn't meet its target. Applies only to `GOAL`, `KPI`, `PARTNERSHIP_GOAL`, and `STRATEGIC_GOAL` items.
+   * - `NOT_COMPLETE` - The item wasn't completed. Applies only to `INITIATIVE` and `ACTIVITY` items.
+   *
+   * You set `Status`. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in
+   * `CompletionStatus`.
+   *
    * @public
    */
   Status: BusinessPlanItemStatus | undefined;
 
   /**
-   * <p>Indicates whether a goal or key performance indicator (KPI) met its target: <code>COMPLETED</code> or <code>DID_NOT_MEET</code>. AWS Partner Central sets this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the outcome is known.</p>
+   * Indicates whether a goal or key performance indicator (KPI) met its target: `COMPLETED` or `DID_NOT_MEET`. AWS Partner Central sets
+   * this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the
+   * outcome is known.
+   *
    * @public
    */
   CompletionStatus?: CompletionStatus | undefined;
 
   /**
-   * <p>The stage that the item belongs to: <code>BUILD</code>, <code>MARKET</code>, <code>SELL</code>, or <code>ONBOARD</code>.</p>
+   * The stage that the item belongs to: `BUILD`, `MARKET`, `SELL`, or `ONBOARD`.
+   *
    * @public
    */
   Stage?: BusinessPlanItemStage | undefined;
 
   /**
-   * <p>The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other item types, or if no due date is set.</p>
+   * The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other
+   * item types, or if no due date is set.
+   *
    * @public
    */
   DueAt?: Date | undefined;
 
   /**
-   * <p>The location of the item. If the response doesn't include this field, the item has the plan's location.</p>
+   * The location of the item. If the response doesn't include this field, the item has the plan's location.
+   *
    * @public
    */
   Location?: BusinessPlanLocation | undefined;
 
   /**
-   * <p>For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.</p>
+   * For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.
+   *
    * @public
    */
   ParentItemId?: string | undefined;
 
   /**
-   * <p>For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't include this field for other item types, or if the item has no contribution links.</p> <p>To get the types and names of these items, call <code>ListBusinessPlanItems</code> with <code>ContributionByItemId</code> set to this item's ID.</p>
+   * For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't
+   * include this field for other item types, or if the item has no contribution links.
+   *
+   * To get the types and names of these items, call `ListBusinessPlanItems` with `ContributionByItemId` set to this item's ID.
+   *
    * @public
    */
   ContributesToItemIds?: string[] | undefined;
 
   /**
-   * <p>The keywords of the item.</p>
+   * The keywords of the item.
+   *
    * @public
    */
   Keywords?: string[] | undefined;
 
   /**
-   * <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>.</p>
+   * The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's `Type` and, for an
+   * activity, its `Stage`.
+   *
    * @public
    */
   Detail: __DocumentType | undefined;
 
   /**
-   * <p>The date and time when the item was created, in ISO 8601 format (UTC).</p>
+   * The date and time when the item was created, in ISO 8601 format (UTC).
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The date and time when the item was last updated, in ISO 8601 format (UTC).</p>
+   * The date and time when the item was last updated, in ISO 8601 format (UTC).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 }
 
 /**
- * <p>Contains the business information required for verifying a company's legal status and registration details within AWS Partner Central.</p>
+ * Contains the business information required for verifying a company's legal status and registration details within AWS Partner Central.
+ *
  * @public
  */
 export interface BusinessVerificationDetails {
   /**
-   * <p>The official legal name of the business as registered with the appropriate government authorities.</p>
+   * The official legal name of the business as registered with the appropriate government authorities.
+   *
    * @public
    */
   LegalName: string | undefined;
 
   /**
-   * <p>The unique business registration identifier assigned by the government or regulatory authority, such as a company registration number or tax identification number.</p>
+   * The unique business registration identifier assigned by the government or regulatory authority, such as a company registration number
+   * or tax identification number.
+   *
    * @public
    */
   RegistrationId: string | undefined;
 
   /**
-   * <p>The ISO 3166-1 alpha-2 country code where the business is legally registered and operates.</p>
+   * The ISO 3166-1 alpha-2 country code where the business is legally registered and operates.
+   *
    * @public
    */
   CountryCode: string | undefined;
 
   /**
-   * <p>The specific legal jurisdiction or state where the business was incorporated or registered, providing additional location context beyond the country code.</p>
+   * The specific legal jurisdiction or state where the business was incorporated or registered, providing additional location context
+   * beyond the country code.
+   *
    * @public
    */
   JurisdictionOfIncorporation?: string | undefined;
 }
 
 /**
- * <p>Contains the response information and results from a business verification process, including any verification-specific data returned by the verification service.</p>
+ * Contains the response information and results from a business verification process, including any verification-specific data returned
+ * by the verification service.
+ *
  * @public
  */
 export interface BusinessVerificationResponse {
   /**
-   * <p>The business verification details that were processed and verified, potentially including additional information discovered during the verification process.</p>
+   * The business verification details that were processed and verified, potentially including additional information discovered during the
+   * verification process.
+   *
    * @public
    */
   BusinessVerificationDetails: BusinessVerificationDetails | undefined;
 
   /**
-   * <p>A secure URL where the registrant can complete additional verification steps, such as document upload or identity confirmation through a third-party verification service.</p>
+   * A secure URL where the registrant can complete additional verification steps, such as document upload or identity confirmation through
+   * a third-party verification service.
+   *
    * @public
    */
   CompletionUrl?: string | undefined;
 
   /**
-   * <p>The timestamp when the completion URL expires and is no longer valid for accessing the verification workflow.</p>
+   * The timestamp when the completion URL expires and is no longer valid for accessing the verification workflow.
+   *
    * @public
    */
   CompletionUrlExpiresAt?: Date | undefined;
@@ -3077,31 +3969,36 @@ export interface BusinessVerificationResponse {
  */
 export interface CancelConnectionRequest {
   /**
-   * <p>The catalog identifier where the connection exists.</p>
+   * The catalog identifier where the connection exists.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection to cancel.</p>
+   * The unique identifier of the connection to cancel.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>The type of connection to cancel (e.g., reseller, distributor, technology partner).</p>
+   * The type of connection to cancel (e.g., reseller, distributor, technology partner).
+   *
    * @public
    */
   ConnectionType: ConnectionType | undefined;
 
   /**
-   * <p>The reason for canceling the connection, providing context for the termination.</p>
+   * The reason for canceling the connection, providing context for the termination.
+   *
    * @public
    */
   Reason: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -3112,37 +4009,43 @@ export interface CancelConnectionRequest {
  */
 export interface CancelConnectionResponse {
   /**
-   * <p>The catalog identifier where the connection was canceled.</p>
+   * The catalog identifier where the connection was canceled.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the canceled connection.</p>
+   * The unique identifier of the canceled connection.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the canceled connection.</p>
+   * The Amazon Resource Name (ARN) of the canceled connection.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The AWS account ID of the other participant in the canceled connection.</p>
+   * The AWS account ID of the other participant in the canceled connection.
+   *
    * @public
    */
   OtherParticipantAccountId: string | undefined;
 
   /**
-   * <p>The timestamp when the connection was last updated (canceled).</p>
+   * The timestamp when the connection was last updated (canceled).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The list of connection types that were active before cancellation.</p>
+   * The list of connection types that were active before cancellation.
+   *
    * @public
    */
   ConnectionTypes: Partial<Record<ConnectionType, ConnectionTypeDetail>> | undefined;
@@ -3153,19 +4056,22 @@ export interface CancelConnectionResponse {
  */
 export interface CancelConnectionInvitationRequest {
   /**
-   * <p>The catalog identifier where the connection invitation exists.</p>
+   * The catalog identifier where the connection invitation exists.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection invitation to cancel.</p>
+   * The unique identifier of the connection invitation to cancel.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -3176,85 +4082,99 @@ export interface CancelConnectionInvitationRequest {
  */
 export interface CancelConnectionInvitationResponse {
   /**
-   * <p>The catalog identifier where the connection invitation was canceled.</p>
+   * The catalog identifier where the connection invitation was canceled.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the canceled connection invitation.</p>
+   * The unique identifier of the canceled connection invitation.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the canceled connection invitation.</p>
+   * The Amazon Resource Name (ARN) of the canceled connection invitation.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The identifier of the connection associated with the canceled invitation.</p>
+   * The identifier of the connection associated with the canceled invitation.
+   *
    * @public
    */
   ConnectionId?: string | undefined;
 
   /**
-   * <p>The type of connection that was being invited for.</p>
+   * The type of connection that was being invited for.
+   *
    * @public
    */
   ConnectionType: ConnectionType | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation was originally created.</p>
+   * The timestamp when the connection invitation was originally created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation was last updated (canceled).</p>
+   * The timestamp when the connection invitation was last updated (canceled).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation would have expired if not canceled.</p>
+   * The timestamp when the connection invitation would have expired if not canceled.
+   *
    * @public
    */
   ExpiresAt?: Date | undefined;
 
   /**
-   * <p>The identifier of the other participant who was invited to connect.</p>
+   * The identifier of the other participant who was invited to connect.
+   *
    * @public
    */
   OtherParticipantIdentifier: string | undefined;
 
   /**
-   * <p>The type of participant (inviter or invitee) in the connection invitation.</p>
+   * The type of participant (inviter or invitee) in the connection invitation.
+   *
    * @public
    */
   ParticipantType: ParticipantType | undefined;
 
   /**
-   * <p>The current status of the connection invitation (canceled).</p>
+   * The current status of the connection invitation (canceled).
+   *
    * @public
    */
   Status: InvitationStatus | undefined;
 
   /**
-   * <p>The message that was included with the original connection invitation.</p>
+   * The message that was included with the original connection invitation.
+   *
    * @public
    */
   InvitationMessage: string | undefined;
 
   /**
-   * <p>The email address of the person who sent the connection invitation.</p>
+   * The email address of the person who sent the connection invitation.
+   *
    * @public
    */
   InviterEmail: string | undefined;
 
   /**
-   * <p>The name of the person who sent the connection invitation.</p>
+   * The name of the person who sent the connection invitation.
+   *
    * @public
    */
   InviterName: string | undefined;
@@ -3265,163 +4185,193 @@ export interface CancelConnectionInvitationResponse {
  */
 export interface CancelProfileUpdateTaskRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The unique identifier of the profile update task to cancel.</p>
+   * The unique identifier of the profile update task to cancel.
+   *
    * @public
    */
   TaskId: string | undefined;
 }
 
 /**
- * <p>Contains detailed information about an error that occurred during an operation.</p>
+ * Contains detailed information about an error that occurred during an operation.
+ *
  * @public
  */
 export interface ErrorDetail {
   /**
-   * <p>The locale or language code for the error message.</p>
+   * The locale or language code for the error message.
+   *
    * @public
    */
   Locale: string | undefined;
 
   /**
-   * <p>A human-readable description of the error.</p>
+   * A human-readable description of the error.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>A machine-readable code or reason for the error.</p>
+   * A machine-readable code or reason for the error.
+   *
    * @public
    */
   Reason: ProfileValidationErrorReason | undefined;
 }
 
 /**
- * <p>Contains the partner's headquarters location using International Organization for Standardization (ISO) 3166 country and subdivision codes.</p>
+ * Contains the partner's headquarters location using International Organization for Standardization (ISO) 3166 country and subdivision
+ * codes.
+ *
  * @public
  */
 export interface Headquarters {
   /**
-   * <p>The ISO 3166-1 alpha-2 country code of the partner's headquarters. For example, <code>US</code>, <code>BR</code>, or <code>DE</code>.</p>
+   * The ISO 3166-1 alpha-2 country code of the partner's headquarters. For example, `US`, `BR`, or `DE`.
+   *
    * @public
    */
   CountryCode: string | undefined;
 
   /**
-   * <p>The subdivision portion of the ISO 3166-2 code for the partner's headquarters (for example, <code>SP</code> from <code>BR-SP</code>, <code>NSW</code> from <code>AU-NSW</code>, or <code>13</code> from <code>JP-13</code>).</p>
+   * The subdivision portion of the ISO 3166-2 code for the partner's headquarters (for example, `SP` from `BR-SP`, `NSW` from `AU-NSW`, or
+   * `13` from `JP-13`).
+   *
    * @public
    */
   SubdivisionCode: string | undefined;
 }
 
 /**
- * <p>Contains localized content for a partner profile in a specific language or locale.</p>
+ * Contains localized content for a partner profile in a specific language or locale.
+ *
  * @public
  */
 export interface LocalizedContent {
   /**
-   * <p>The localized display name for the partner.</p>
+   * The localized display name for the partner.
+   *
    * @public
    */
   DisplayName: string | undefined;
 
   /**
-   * <p>The localized description of the partner's business and services.</p>
+   * The localized description of the partner's business and services.
+   *
    * @public
    */
   Description: string | undefined;
 
   /**
-   * <p>The localized website URL for the partner.</p>
+   * The localized website URL for the partner.
+   *
    * @public
    */
   WebsiteUrl: string | undefined;
 
   /**
-   * <p>The URL to the partner's logo image for this locale.</p>
+   * The URL to the partner's logo image for this locale.
+   *
    * @public
    */
   LogoUrl: string | undefined;
 
   /**
-   * <p>The locale or language code for the localized content.</p>
+   * The locale or language code for the localized content.
+   *
    * @public
    */
   Locale: string | undefined;
 }
 
 /**
- * <p>Contains detailed information about a profile update task including the changes to be made.</p>
+ * Contains detailed information about a profile update task including the changes to be made.
+ *
  * @public
  */
 export interface TaskDetails {
   /**
-   * <p>The updated display name for the partner profile.</p>
+   * The updated display name for the partner profile.
+   *
    * @public
    */
   DisplayName: string | undefined;
 
   /**
-   * <p>The updated description for the partner profile.</p>
+   * The updated description for the partner profile.
+   *
    * @public
    */
   Description: string | undefined;
 
   /**
-   * <p>The updated website URL for the partner profile.</p>
+   * The updated website URL for the partner profile.
+   *
    * @public
    */
   WebsiteUrl: string | undefined;
 
   /**
-   * <p>The updated logo URL for the partner profile.</p>
+   * The updated logo URL for the partner profile.
+   *
    * @public
    */
   LogoUrl: string | undefined;
 
   /**
-   * <p>The updated primary solution type for the partner profile.</p>
+   * The updated primary solution type for the partner profile.
+   *
    * @public
    */
   PrimarySolutionType: PrimarySolutionType | undefined;
 
   /**
-   * <p>The updated industry segments for the partner profile.</p>
+   * The updated industry segments for the partner profile.
+   *
    * @public
    */
   IndustrySegments: IndustrySegment[] | undefined;
 
   /**
-   * <p>The updated translation source locale for the partner profile.</p>
+   * The updated translation source locale for the partner profile.
+   *
    * @public
    */
   TranslationSourceLocale: string | undefined;
 
   /**
-   * <p>The updated localized content for the partner profile.</p>
+   * The updated localized content for the partner profile.
+   *
    * @public
    */
   LocalizedContents?: LocalizedContent[] | undefined;
 
   /**
-   * <p>The ISO 3166 country and subdivision codes for the partner's headquarters location. If you omit this field, the service retains the existing headquarters value.</p>
+   * The ISO 3166 country and subdivision codes for the partner's headquarters location. If you omit this field, the service retains the
+   * existing headquarters value.
+   *
    * @public
    */
   Headquarters?: Headquarters | undefined;
@@ -3432,55 +4382,64 @@ export interface TaskDetails {
  */
 export interface CancelProfileUpdateTaskResponse {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the canceled profile update task.</p>
+   * The Amazon Resource Name (ARN) of the canceled profile update task.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The unique identifier of the canceled profile update task.</p>
+   * The unique identifier of the canceled profile update task.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The details of the profile update task that was canceled.</p>
+   * The details of the profile update task that was canceled.
+   *
    * @public
    */
   TaskDetails: TaskDetails | undefined;
 
   /**
-   * <p>The timestamp when the profile update task was started.</p>
+   * The timestamp when the profile update task was started.
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The current status of the profile update task (canceled).</p>
+   * The current status of the profile update task (canceled).
+   *
    * @public
    */
   Status: ProfileTaskStatus | undefined;
 
   /**
-   * <p>The timestamp when the profile update task was ended (canceled).</p>
+   * The timestamp when the profile update task was ended (canceled).
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>A list of error details if any errors occurred during the profile update task.</p>
+   * A list of error details if any errors occurred during the profile update task.
+   *
    * @public
    */
   ErrorDetailList?: ErrorDetail[] | undefined;
@@ -3491,43 +4450,50 @@ export interface CancelProfileUpdateTaskResponse {
  */
 export interface CreateConnectionInvitationRequest {
   /**
-   * <p>The catalog identifier where the connection invitation will be created.</p>
+   * The catalog identifier where the connection invitation will be created.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The type of connection being requested (e.g., reseller, distributor, technology partner).</p>
+   * The type of connection being requested (e.g., reseller, distributor, technology partner).
+   *
    * @public
    */
   ConnectionType: ConnectionType | undefined;
 
   /**
-   * <p>The email address of the person to send the connection invitation to.</p>
+   * The email address of the person to send the connection invitation to.
+   *
    * @public
    */
   Email: string | undefined;
 
   /**
-   * <p>A custom message to include with the connection invitation.</p>
+   * A custom message to include with the connection invitation.
+   *
    * @public
    */
   Message: string | undefined;
 
   /**
-   * <p>The name of the person sending the connection invitation.</p>
+   * The name of the person sending the connection invitation.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The identifier of the organization or partner to invite for connection.</p>
+   * The identifier of the organization or partner to invite for connection.
+   *
    * @public
    */
   ReceiverIdentifier: string | undefined;
@@ -3538,85 +4504,99 @@ export interface CreateConnectionInvitationRequest {
  */
 export interface CreateConnectionInvitationResponse {
   /**
-   * <p>The catalog identifier where the connection invitation was created.</p>
+   * The catalog identifier where the connection invitation was created.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the created connection invitation.</p>
+   * The unique identifier of the created connection invitation.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the created connection invitation.</p>
+   * The Amazon Resource Name (ARN) of the created connection invitation.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The identifier of the connection associated with this invitation.</p>
+   * The identifier of the connection associated with this invitation.
+   *
    * @public
    */
   ConnectionId?: string | undefined;
 
   /**
-   * <p>The type of connection being requested in the invitation.</p>
+   * The type of connection being requested in the invitation.
+   *
    * @public
    */
   ConnectionType: ConnectionType | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation was created.</p>
+   * The timestamp when the connection invitation was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation was last updated.</p>
+   * The timestamp when the connection invitation was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation will expire if not responded to.</p>
+   * The timestamp when the connection invitation will expire if not responded to.
+   *
    * @public
    */
   ExpiresAt?: Date | undefined;
 
   /**
-   * <p>The identifier of the organization or partner being invited.</p>
+   * The identifier of the organization or partner being invited.
+   *
    * @public
    */
   OtherParticipantIdentifier: string | undefined;
 
   /**
-   * <p>The type of participant (inviter or invitee) in the connection invitation.</p>
+   * The type of participant (inviter or invitee) in the connection invitation.
+   *
    * @public
    */
   ParticipantType: ParticipantType | undefined;
 
   /**
-   * <p>The current status of the connection invitation (pending, accepted, rejected, etc.).</p>
+   * The current status of the connection invitation (pending, accepted, rejected, etc.).
+   *
    * @public
    */
   Status: InvitationStatus | undefined;
 
   /**
-   * <p>The custom message included with the connection invitation.</p>
+   * The custom message included with the connection invitation.
+   *
    * @public
    */
   InvitationMessage: string | undefined;
 
   /**
-   * <p>The email address of the person who sent the connection invitation.</p>
+   * The email address of the person who sent the connection invitation.
+   *
    * @public
    */
   InviterEmail: string | undefined;
 
   /**
-   * <p>The name of the person who sent the connection invitation.</p>
+   * The name of the person who sent the connection invitation.
+   *
    * @public
    */
   InviterName: string | undefined;
@@ -3627,13 +4607,15 @@ export interface CreateConnectionInvitationResponse {
  */
 export interface GetConnectionInvitationRequest {
   /**
-   * <p>The catalog identifier where the connection invitation exists.</p>
+   * The catalog identifier where the connection invitation exists.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection invitation to retrieve.</p>
+   * The unique identifier of the connection invitation to retrieve.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -3644,85 +4626,99 @@ export interface GetConnectionInvitationRequest {
  */
 export interface GetConnectionInvitationResponse {
   /**
-   * <p>The catalog identifier where the connection invitation exists.</p>
+   * The catalog identifier where the connection invitation exists.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection invitation.</p>
+   * The unique identifier of the connection invitation.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the connection invitation.</p>
+   * The Amazon Resource Name (ARN) of the connection invitation.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The identifier of the connection associated with this invitation.</p>
+   * The identifier of the connection associated with this invitation.
+   *
    * @public
    */
   ConnectionId?: string | undefined;
 
   /**
-   * <p>The type of connection being requested in the invitation.</p>
+   * The type of connection being requested in the invitation.
+   *
    * @public
    */
   ConnectionType: ConnectionType | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation was created.</p>
+   * The timestamp when the connection invitation was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation was last updated.</p>
+   * The timestamp when the connection invitation was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation will expire.</p>
+   * The timestamp when the connection invitation will expire.
+   *
    * @public
    */
   ExpiresAt?: Date | undefined;
 
   /**
-   * <p>The identifier of the other participant in the connection invitation.</p>
+   * The identifier of the other participant in the connection invitation.
+   *
    * @public
    */
   OtherParticipantIdentifier: string | undefined;
 
   /**
-   * <p>The type of participant (inviter or invitee) in the connection invitation.</p>
+   * The type of participant (inviter or invitee) in the connection invitation.
+   *
    * @public
    */
   ParticipantType: ParticipantType | undefined;
 
   /**
-   * <p>The current status of the connection invitation.</p>
+   * The current status of the connection invitation.
+   *
    * @public
    */
   Status: InvitationStatus | undefined;
 
   /**
-   * <p>The custom message included with the connection invitation.</p>
+   * The custom message included with the connection invitation.
+   *
    * @public
    */
   InvitationMessage: string | undefined;
 
   /**
-   * <p>The email address of the person who sent the connection invitation.</p>
+   * The email address of the person who sent the connection invitation.
+   *
    * @public
    */
   InviterEmail: string | undefined;
 
   /**
-   * <p>The name of the person who sent the connection invitation.</p>
+   * The name of the person who sent the connection invitation.
+   *
    * @public
    */
   InviterName: string | undefined;
@@ -3733,115 +4729,134 @@ export interface GetConnectionInvitationResponse {
  */
 export interface ListConnectionInvitationsRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The token for retrieving the next page of results in paginated responses.</p>
+   * The token for retrieving the next page of results in paginated responses.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Filter results by connection type (e.g., reseller, distributor, technology partner).</p>
+   * Filter results by connection type (e.g., reseller, distributor, technology partner).
+   *
    * @public
    */
   ConnectionType?: ConnectionType | undefined;
 
   /**
-   * <p>The maximum number of connection invitations to return in a single response.</p>
+   * The maximum number of connection invitations to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Filter results by specific participant identifiers.</p>
+   * Filter results by specific participant identifiers.
+   *
    * @public
    */
   OtherParticipantIdentifiers?: string[] | undefined;
 
   /**
-   * <p>Filter results by participant type (inviter or invitee).</p>
+   * Filter results by participant type (inviter or invitee).
+   *
    * @public
    */
   ParticipantType?: ParticipantType | undefined;
 
   /**
-   * <p>Filter results by invitation status (pending, accepted, rejected, canceled, expired).</p>
+   * Filter results by invitation status (pending, accepted, rejected, canceled, expired).
+   *
    * @public
    */
   Status?: InvitationStatus | undefined;
 }
 
 /**
- * <p>A summary view of a connection invitation containing key information without full details.</p>
+ * A summary view of a connection invitation containing key information without full details.
+ *
  * @public
  */
 export interface ConnectionInvitationSummary {
   /**
-   * <p>The catalog identifier where the connection invitation exists.</p>
+   * The catalog identifier where the connection invitation exists.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection invitation.</p>
+   * The unique identifier of the connection invitation.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the connection invitation.</p>
+   * The Amazon Resource Name (ARN) of the connection invitation.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The identifier of the connection associated with this invitation.</p>
+   * The identifier of the connection associated with this invitation.
+   *
    * @public
    */
   ConnectionId?: string | undefined;
 
   /**
-   * <p>The type of connection being requested in the invitation.</p>
+   * The type of connection being requested in the invitation.
+   *
    * @public
    */
   ConnectionType: ConnectionType | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation was created.</p>
+   * The timestamp when the connection invitation was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation was last updated.</p>
+   * The timestamp when the connection invitation was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation will expire.</p>
+   * The timestamp when the connection invitation will expire.
+   *
    * @public
    */
   ExpiresAt?: Date | undefined;
 
   /**
-   * <p>The identifier of the other participant in the connection invitation.</p>
+   * The identifier of the other participant in the connection invitation.
+   *
    * @public
    */
   OtherParticipantIdentifier: string | undefined;
 
   /**
-   * <p>The type of participant (inviter or invitee) in the connection invitation.</p>
+   * The type of participant (inviter or invitee) in the connection invitation.
+   *
    * @public
    */
   ParticipantType: ParticipantType | undefined;
 
   /**
-   * <p>The current status of the connection invitation.</p>
+   * The current status of the connection invitation.
+   *
    * @public
    */
   Status: InvitationStatus | undefined;
@@ -3852,13 +4867,15 @@ export interface ConnectionInvitationSummary {
  */
 export interface ListConnectionInvitationsResponse {
   /**
-   * <p>A list of connection invitation summaries matching the specified criteria.</p>
+   * A list of connection invitation summaries matching the specified criteria.
+   *
    * @public
    */
   ConnectionInvitationSummaries: ConnectionInvitationSummary[] | undefined;
 
   /**
-   * <p>The token for retrieving the next page of results if more results are available.</p>
+   * The token for retrieving the next page of results if more results are available.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -3869,25 +4886,29 @@ export interface ListConnectionInvitationsResponse {
  */
 export interface RejectConnectionInvitationRequest {
   /**
-   * <p>The catalog identifier where the connection invitation exists.</p>
+   * The catalog identifier where the connection invitation exists.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection invitation to reject.</p>
+   * The unique identifier of the connection invitation to reject.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The reason for rejecting the connection invitation.</p>
+   * The reason for rejecting the connection invitation.
+   *
    * @public
    */
   Reason?: string | undefined;
@@ -3898,85 +4919,99 @@ export interface RejectConnectionInvitationRequest {
  */
 export interface RejectConnectionInvitationResponse {
   /**
-   * <p>The catalog identifier where the connection invitation was rejected.</p>
+   * The catalog identifier where the connection invitation was rejected.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the rejected connection invitation.</p>
+   * The unique identifier of the rejected connection invitation.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the rejected connection invitation.</p>
+   * The Amazon Resource Name (ARN) of the rejected connection invitation.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The identifier of the connection associated with the rejected invitation.</p>
+   * The identifier of the connection associated with the rejected invitation.
+   *
    * @public
    */
   ConnectionId?: string | undefined;
 
   /**
-   * <p>The type of connection that was being invited for.</p>
+   * The type of connection that was being invited for.
+   *
    * @public
    */
   ConnectionType: ConnectionType | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation was originally created.</p>
+   * The timestamp when the connection invitation was originally created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation was last updated (rejected).</p>
+   * The timestamp when the connection invitation was last updated (rejected).
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the connection invitation would have expired.</p>
+   * The timestamp when the connection invitation would have expired.
+   *
    * @public
    */
   ExpiresAt?: Date | undefined;
 
   /**
-   * <p>The identifier of the other participant who sent the invitation.</p>
+   * The identifier of the other participant who sent the invitation.
+   *
    * @public
    */
   OtherParticipantIdentifier: string | undefined;
 
   /**
-   * <p>The type of participant (inviter or invitee) in the connection invitation.</p>
+   * The type of participant (inviter or invitee) in the connection invitation.
+   *
    * @public
    */
   ParticipantType: ParticipantType | undefined;
 
   /**
-   * <p>The current status of the connection invitation (rejected).</p>
+   * The current status of the connection invitation (rejected).
+   *
    * @public
    */
   Status: InvitationStatus | undefined;
 
   /**
-   * <p>The message that was included with the original connection invitation.</p>
+   * The message that was included with the original connection invitation.
+   *
    * @public
    */
   InvitationMessage: string | undefined;
 
   /**
-   * <p>The email address of the person who sent the connection invitation.</p>
+   * The email address of the person who sent the connection invitation.
+   *
    * @public
    */
   InviterEmail: string | undefined;
 
   /**
-   * <p>The name of the person who sent the connection invitation.</p>
+   * The name of the person who sent the connection invitation.
+   *
    * @public
    */
   InviterName: string | undefined;
@@ -3987,7 +5022,8 @@ export interface RejectConnectionInvitationResponse {
  */
 export interface GetConnectionPreferencesRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
@@ -3998,37 +5034,43 @@ export interface GetConnectionPreferencesRequest {
  */
 export interface GetConnectionPreferencesResponse {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the connection preferences.</p>
+   * The Amazon Resource Name (ARN) of the connection preferences.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The access type setting for connections (e.g., open, restricted, invitation-only).</p>
+   * The access type setting for connections (e.g., open, restricted, invitation-only).
+   *
    * @public
    */
   AccessType: AccessType | undefined;
 
   /**
-   * <p>A list of participant IDs that are excluded from connection requests or interactions.</p>
+   * A list of participant IDs that are excluded from connection requests or interactions.
+   *
    * @public
    */
   ExcludedParticipantIds?: string[] | undefined;
 
   /**
-   * <p>The timestamp when the connection preferences were last updated.</p>
+   * The timestamp when the connection preferences were last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The revision number of the connection preferences for optimistic locking.</p>
+   * The revision number of the connection preferences for optimistic locking.
+   *
    * @public
    */
   Revision: number | undefined;
@@ -4039,25 +5081,29 @@ export interface GetConnectionPreferencesResponse {
  */
 export interface UpdateConnectionPreferencesRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The revision number of the connection preferences for optimistic locking.</p>
+   * The revision number of the connection preferences for optimistic locking.
+   *
    * @public
    */
   Revision: number | undefined;
 
   /**
-   * <p>The access type setting for connections (e.g., open, restricted, invitation-only).</p>
+   * The access type setting for connections (e.g., open, restricted, invitation-only).
+   *
    * @public
    */
   AccessType: AccessType | undefined;
 
   /**
-   * <p>The updated list of participant identifiers to exclude from connections.</p>
+   * The updated list of participant identifiers to exclude from connections.
+   *
    * @public
    */
   ExcludedParticipantIdentifiers?: string[] | undefined;
@@ -4068,37 +5114,43 @@ export interface UpdateConnectionPreferencesRequest {
  */
 export interface UpdateConnectionPreferencesResponse {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the updated connection preferences.</p>
+   * The Amazon Resource Name (ARN) of the updated connection preferences.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The updated access type setting for connections.</p>
+   * The updated access type setting for connections.
+   *
    * @public
    */
   AccessType: AccessType | undefined;
 
   /**
-   * <p>A list of participant IDs that are excluded from connection requests or interactions.</p>
+   * A list of participant IDs that are excluded from connection requests or interactions.
+   *
    * @public
    */
   ExcludedParticipantIds?: string[] | undefined;
 
   /**
-   * <p>The timestamp when the connection preferences were last updated.</p>
+   * The timestamp when the connection preferences were last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The updated revision number of the connection preferences.</p>
+   * The updated revision number of the connection preferences.
+   *
    * @public
    */
   Revision: number | undefined;
@@ -4109,13 +5161,15 @@ export interface UpdateConnectionPreferencesResponse {
  */
 export interface GetConnectionRequest {
   /**
-   * <p>The catalog identifier where the connection exists.</p>
+   * The catalog identifier where the connection exists.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection to retrieve.</p>
+   * The unique identifier of the connection to retrieve.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -4126,37 +5180,43 @@ export interface GetConnectionRequest {
  */
 export interface GetConnectionResponse {
   /**
-   * <p>The catalog identifier where the connection exists.</p>
+   * The catalog identifier where the connection exists.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection.</p>
+   * The unique identifier of the connection.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the connection.</p>
+   * The Amazon Resource Name (ARN) of the connection.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The AWS account ID of the other participant in the connection.</p>
+   * The AWS account ID of the other participant in the connection.
+   *
    * @public
    */
   OtherParticipantAccountId: string | undefined;
 
   /**
-   * <p>The timestamp when the connection was last updated.</p>
+   * The timestamp when the connection was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>The list of connection types active between the partners.</p>
+   * The list of connection types active between the partners.
+   *
    * @public
    */
   ConnectionTypes: Partial<Record<ConnectionType, ConnectionTypeDetail>> | undefined;
@@ -4167,91 +5227,106 @@ export interface GetConnectionResponse {
  */
 export interface ListConnectionsRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The token for retrieving the next page of results in paginated responses.</p>
+   * The token for retrieving the next page of results in paginated responses.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Filter results by connection type (e.g., reseller, distributor, technology partner).</p>
+   * Filter results by connection type (e.g., reseller, distributor, technology partner).
+   *
    * @public
    */
   ConnectionType?: string | undefined;
 
   /**
-   * <p>The maximum number of connections to return in a single response.</p>
+   * The maximum number of connections to return in a single response.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Filter results by specific participant identifiers.</p>
+   * Filter results by specific participant identifiers.
+   *
    * @public
    */
   OtherParticipantIdentifiers?: string[] | undefined;
 }
 
 /**
- * <p>Summary information about a specific connection type between partners.</p>
+ * Summary information about a specific connection type between partners.
+ *
  * @public
  */
 export interface ConnectionTypeSummary {
   /**
-   * <p>The current status of this connection type (active, canceled, etc.).</p>
+   * The current status of this connection type (active, canceled, etc.).
+   *
    * @public
    */
   Status: ConnectionTypeStatus | undefined;
 
   /**
-   * <p>Information about the other participant in this connection type.</p>
+   * Information about the other participant in this connection type.
+   *
    * @public
    */
   OtherParticipant: Participant | undefined;
 }
 
 /**
- * <p>A summary view of an active connection between partners containing key information.</p>
+ * A summary view of an active connection between partners containing key information.
+ *
  * @public
  */
 export interface ConnectionSummary {
   /**
-   * <p>The catalog identifier where the connection exists.</p>
+   * The catalog identifier where the connection exists.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the connection.</p>
+   * The unique identifier of the connection.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the connection.</p>
+   * The Amazon Resource Name (ARN) of the connection.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The AWS account ID of the other participant in the connection.</p>
+   * The AWS account ID of the other participant in the connection.
+   *
    * @public
    */
   OtherParticipantAccountId: string | undefined;
 
   /**
-   * <p>The timestamp when the connection was last updated.</p>
+   * The timestamp when the connection was last updated.
+   *
    * @public
    */
   UpdatedAt: Date | undefined;
 
   /**
-   * <p>A map of connection types and their summary information for this connection.</p>
+   * A map of connection types and their summary information for this connection.
+   *
    * @public
    */
   ConnectionTypes: Partial<Record<ConnectionType, ConnectionTypeSummary>> | undefined;
@@ -4262,13 +5337,15 @@ export interface ConnectionSummary {
  */
 export interface ListConnectionsResponse {
   /**
-   * <p>A list of connection summaries matching the specified criteria.</p>
+   * A list of connection summaries matching the specified criteria.
+   *
    * @public
    */
   ConnectionSummaries: ConnectionSummary[] | undefined;
 
   /**
-   * <p>The token for retrieving the next page of results if more results are available.</p>
+   * The token for retrieving the next page of results if more results are available.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -4279,127 +5356,149 @@ export interface ListConnectionsResponse {
  */
 export interface CreatePartnerRequest {
   /**
-   * <p>The catalog identifier where the partner account will be created.</p>
+   * The catalog identifier where the partner account will be created.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The legal name of the organization becoming a partner.</p>
+   * The legal name of the organization becoming a partner.
+   *
    * @public
    */
   LegalName: string | undefined;
 
   /**
-   * <p>The primary type of solution or service the partner provides (e.g., consulting, software, managed services).</p>
+   * The primary type of solution or service the partner provides (e.g., consulting, software, managed services).
+   *
    * @public
    */
   PrimarySolutionType: PrimarySolutionType | undefined;
 
   /**
-   * <p>The primary contact person for alliance and partnership matters.</p>
+   * The primary contact person for alliance and partnership matters.
+   *
    * @public
    */
   AllianceLeadContact: AllianceLeadContact | undefined;
 
   /**
-   * <p>The verification code sent to the alliance lead contact's email to confirm account creation.</p>
+   * The verification code sent to the alliance lead contact's email to confirm account creation.
+   *
    * @public
    */
   EmailVerificationCode: string | undefined;
 
   /**
-   * <p>A list of tags to associate with the partner account for organization and billing purposes.</p>
+   * A list of tags to associate with the partner account for organization and billing purposes.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
 }
 
 /**
- * <p>Represents a verified domain associated with a partner account.</p>
+ * Represents a verified domain associated with a partner account.
+ *
  * @public
  */
 export interface PartnerDomain {
   /**
-   * <p>The domain name that has been verified for the partner account.</p>
+   * The domain name that has been verified for the partner account.
+   *
    * @public
    */
   DomainName: string | undefined;
 
   /**
-   * <p>The timestamp when the domain was registered and verified for the partner account.</p>
+   * The timestamp when the domain was registered and verified for the partner account.
+   *
    * @public
    */
   RegisteredAt: Date | undefined;
 }
 
 /**
- * <p>Contains comprehensive profile information for a partner including public-facing details.</p>
+ * Contains comprehensive profile information for a partner including public-facing details.
+ *
  * @public
  */
 export interface PartnerProfile {
   /**
-   * <p>The public display name for the partner organization.</p>
+   * The public display name for the partner organization.
+   *
    * @public
    */
   DisplayName: string | undefined;
 
   /**
-   * <p>A description of the partner's business, services, and capabilities.</p>
+   * A description of the partner's business, services, and capabilities.
+   *
    * @public
    */
   Description: string | undefined;
 
   /**
-   * <p>The partner's primary website URL.</p>
+   * The partner's primary website URL.
+   *
    * @public
    */
   WebsiteUrl: string | undefined;
 
   /**
-   * <p>The URL to the partner's logo image.</p>
+   * The URL to the partner's logo image.
+   *
    * @public
    */
   LogoUrl: string | undefined;
 
   /**
-   * <p>The primary type of solution or service the partner provides.</p>
+   * The primary type of solution or service the partner provides.
+   *
    * @public
    */
   PrimarySolutionType: PrimarySolutionType | undefined;
 
   /**
-   * <p>The industry segments or verticals that the partner serves.</p>
+   * The industry segments or verticals that the partner serves.
+   *
    * @public
    */
   IndustrySegments: IndustrySegment[] | undefined;
 
   /**
-   * <p>The source locale used for automatic translation of profile content.</p>
+   * The source locale used for automatic translation of profile content.
+   *
    * @public
    */
   TranslationSourceLocale: string | undefined;
 
   /**
-   * <p>A list of localized content versions for different languages and regions.</p>
+   * A list of localized content versions for different languages and regions.
+   *
    * @public
    */
   LocalizedContents?: LocalizedContent[] | undefined;
 
   /**
-   * <p>The ISO 3166 country and subdivision codes for the partner's headquarters location. If no headquarters location is set, this field is not included in the response.</p>
+   * The ISO 3166 country and subdivision codes for the partner's headquarters location. If no headquarters location is set, this field is
+   * not included in the response.
+   *
    * @public
    */
   Headquarters?: Headquarters | undefined;
 
   /**
-   * <p>The unique identifier of the partner profile.</p>
+   * The unique identifier of the partner profile.
+   *
    * @public
    */
   ProfileId?: string | undefined;
@@ -4410,49 +5509,57 @@ export interface PartnerProfile {
  */
 export interface CreatePartnerResponse {
   /**
-   * <p>The catalog identifier where the partner account was created.</p>
+   * The catalog identifier where the partner account was created.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the created partner account.</p>
+   * The Amazon Resource Name (ARN) of the created partner account.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the created partner account.</p>
+   * The unique identifier of the created partner account.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The legal name of the partner organization.</p>
+   * The legal name of the partner organization.
+   *
    * @public
    */
   LegalName: string | undefined;
 
   /**
-   * <p>The timestamp when the partner account was created.</p>
+   * The timestamp when the partner account was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The partner profile information including display name, description, and other public details.</p>
+   * The partner profile information including display name, description, and other public details.
+   *
    * @public
    */
   Profile: PartnerProfile | undefined;
 
   /**
-   * <p>The list of verified email domains associated with AWS training and certification credentials for the partner organization.</p>
+   * The list of verified email domains associated with AWS training and certification credentials for the partner organization.
+   *
    * @public
    */
   AwsTrainingCertificationEmailDomains?: PartnerDomain[] | undefined;
 
   /**
-   * <p>The alliance lead contact information for the partner account.</p>
+   * The alliance lead contact information for the partner account.
+   *
    * @public
    */
   AllianceLeadContact: AllianceLeadContact | undefined;
@@ -4463,25 +5570,29 @@ export interface CreatePartnerResponse {
  */
 export interface DisassociateAwsTrainingCertificationEmailDomainRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The domain name to disassociate from AWS training and certification.</p>
+   * The domain name to disassociate from AWS training and certification.
+   *
    * @public
    */
   DomainName: string | undefined;
@@ -4497,13 +5608,15 @@ export interface DisassociateAwsTrainingCertificationEmailDomainResponse {}
  */
 export interface GetAllianceLeadContactRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -4514,25 +5627,29 @@ export interface GetAllianceLeadContactRequest {
  */
 export interface GetAllianceLeadContactResponse {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the partner account.</p>
+   * The Amazon Resource Name (ARN) of the partner account.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The alliance lead contact information including name, email, and business title.</p>
+   * The alliance lead contact information including name, email, and business title.
+   *
    * @public
    */
   AllianceLeadContact: AllianceLeadContact | undefined;
@@ -4543,7 +5660,11 @@ export interface GetAllianceLeadContactResponse {
  */
 export interface GetBusinessPlanSettingsRequest {
   /**
-   * <p>The catalog to get the settings for. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog to get the settings for. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
@@ -4554,13 +5675,17 @@ export interface GetBusinessPlanSettingsRequest {
  */
 export interface GetBusinessPlanSettingsResponse {
   /**
-   * <p>Indicates whether you allow AWS to make changes to your business plans in the catalog. The value is <code>DISABLED</code> if you have never turned on AWS engagement in the catalog.</p>
+   * Indicates whether you allow AWS to make changes to your business plans in the catalog. The value is `DISABLED` if you have never turned
+   * on AWS engagement in the catalog.
+   *
    * @public
    */
   AllowAwsEngagement: AwsEngagement | undefined;
 
   /**
-   * <p>The date and time when the setting last changed, in ISO 8601 format (UTC). The response doesn't include this field if you have never turned on AWS engagement in the catalog.</p>
+   * The date and time when the setting last changed, in ISO 8601 format (UTC). The response doesn't include this field if you have never
+   * turned on AWS engagement in the catalog.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -4571,13 +5696,15 @@ export interface GetBusinessPlanSettingsResponse {
  */
 export interface GetPartnerRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account to retrieve.</p>
+   * The unique identifier of the partner account to retrieve.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -4588,43 +5715,50 @@ export interface GetPartnerRequest {
  */
 export interface GetPartnerResponse {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the partner account.</p>
+   * The Amazon Resource Name (ARN) of the partner account.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The legal name of the partner organization.</p>
+   * The legal name of the partner organization.
+   *
    * @public
    */
   LegalName: string | undefined;
 
   /**
-   * <p>The timestamp when the partner account was created.</p>
+   * The timestamp when the partner account was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
 
   /**
-   * <p>The partner profile information including display name, description, and other public details.</p>
+   * The partner profile information including display name, description, and other public details.
+   *
    * @public
    */
   Profile: PartnerProfile | undefined;
 
   /**
-   * <p>The list of verified email domains associated with AWS training and certification credentials for the partner organization.</p>
+   * The list of verified email domains associated with AWS training and certification credentials for the partner organization.
+   *
    * @public
    */
   AwsTrainingCertificationEmailDomains?: PartnerDomain[] | undefined;
@@ -4635,13 +5769,15 @@ export interface GetPartnerResponse {
  */
 export interface GetProfileUpdateTaskRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -4652,55 +5788,64 @@ export interface GetProfileUpdateTaskRequest {
  */
 export interface GetProfileUpdateTaskResponse {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the profile update task.</p>
+   * The Amazon Resource Name (ARN) of the profile update task.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The unique identifier of the profile update task.</p>
+   * The unique identifier of the profile update task.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The details of the profile update task including what changes are being made.</p>
+   * The details of the profile update task including what changes are being made.
+   *
    * @public
    */
   TaskDetails: TaskDetails | undefined;
 
   /**
-   * <p>The timestamp when the profile update task was started.</p>
+   * The timestamp when the profile update task was started.
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The current status of the profile update task (in progress, completed, failed, etc.).</p>
+   * The current status of the profile update task (in progress, completed, failed, etc.).
+   *
    * @public
    */
   Status: ProfileTaskStatus | undefined;
 
   /**
-   * <p>The timestamp when the profile update task was completed or failed.</p>
+   * The timestamp when the profile update task was completed or failed.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>A list of error details if any errors occurred during the profile update task.</p>
+   * A list of error details if any errors occurred during the profile update task.
+   *
    * @public
    */
   ErrorDetailList?: ErrorDetail[] | undefined;
@@ -4711,13 +5856,15 @@ export interface GetProfileUpdateTaskResponse {
  */
 export interface GetProfileVisibilityRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -4728,31 +5875,36 @@ export interface GetProfileVisibilityRequest {
  */
 export interface GetProfileVisibilityResponse {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the partner account.</p>
+   * The Amazon Resource Name (ARN) of the partner account.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The visibility setting for the partner profile (public, private, restricted, etc.).</p>
+   * The visibility setting for the partner profile (public, private, restricted, etc.).
+   *
    * @public
    */
   Visibility: ProfileVisibility | undefined;
 
   /**
-   * <p>The unique identifier of the partner profile.</p>
+   * The unique identifier of the partner profile.
+   *
    * @public
    */
   ProfileId: string | undefined;
@@ -4763,13 +5915,16 @@ export interface GetProfileVisibilityResponse {
  */
 export interface GetQualificationsAssociationDetailsRequest {
   /**
-   * <p>The catalog in which to look up the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+   * The catalog in which to look up the qualifications association. Valid values: `AWS`, `Sandbox`.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+   * Your partner identifier. You can provide either a partner ID (for example, `partner-abc123`) or a partner ARN. You must own this
+   * identifier.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -4780,43 +5935,53 @@ export interface GetQualificationsAssociationDetailsRequest {
  */
 export interface GetQualificationsAssociationDetailsResponse {
   /**
-   * <p>The catalog identifier echoed from the request.</p>
+   * The catalog identifier echoed from the request.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies your partner resource.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies your partner resource.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>Your unique partner identifier in the AWS Partner Network.</p>
+   * Your unique partner identifier in the AWS Partner Network.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The current qualifications association status. Valid values: <code>ASSOCIATED</code> (the partner is associated with a primary), <code>NOT_ASSOCIATED</code> (the partner has no active association).</p>
+   * The current qualifications association status. Valid values: `ASSOCIATED` (the partner is associated with a primary), `NOT_ASSOCIATED`
+   * (the partner has no active association).
+   *
    * @public
    */
   Status: QualificationsAssociationStatus | undefined;
 
   /**
-   * <p>The primary partner's profile and account identifiers. This field is null when the status is <code>NOT_ASSOCIATED</code>.</p>
+   * The primary partner's profile and account identifiers. This field is null when the status is `NOT_ASSOCIATED`.
+   *
    * @public
    */
   PrimaryPartner?: QualificationsAssociationPartner | undefined;
 
   /**
-   * <p>The list of all partner profile and account identifiers currently associated under the primary partner. This field is null when the status is <code>NOT_ASSOCIATED</code>.</p>
+   * The list of all partner profile and account identifiers currently associated under the primary partner. This field is null when the
+   * status is `NOT_ASSOCIATED`.
+   *
    * @public
    */
   AssociatedPartners?: QualificationsAssociationPartner[] | undefined;
 
   /**
-   * <p>The timestamp when the qualifications association was last updated, in ISO 8601 format. This field is null when the status is <code>NOT_ASSOCIATED</code>.</p>
+   * The timestamp when the qualifications association was last updated, in ISO 8601 format. This field is null when the status is
+   * `NOT_ASSOCIATED`.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -4827,13 +5992,16 @@ export interface GetQualificationsAssociationDetailsResponse {
  */
 export interface GetQualificationsAssociationTaskRequest {
   /**
-   * <p>The catalog in which to look up the qualifications association task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+   * The catalog in which to look up the qualifications association task. Valid values: `AWS`, `Sandbox`.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+   * Your partner identifier. You can provide either a partner ID (for example, `partner-abc123`) or a partner ARN. You must own this
+   * identifier.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -4844,49 +6012,58 @@ export interface GetQualificationsAssociationTaskRequest {
  */
 export interface GetQualificationsAssociationTaskResponse {
   /**
-   * <p>The catalog identifier echoed from the request.</p>
+   * The catalog identifier echoed from the request.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies your partner resource.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies your partner resource.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>Your unique partner identifier in the AWS Partner Network.</p>
+   * Your unique partner identifier in the AWS Partner Network.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The unique identifier of the qualifications association task, in the format <code>pqatask-[a-z2-7]\{13\}</code>.</p>
+   * The unique identifier of the qualifications association task, in the format `pqatask-[a-z2-7]\{13\}`.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The current status of the qualifications association task. Valid values: <code>IN_PROGRESS</code>, <code>SUCCEEDED</code>.</p>
+   * The current status of the qualifications association task. Valid values: `IN_PROGRESS`, `SUCCEEDED`.
+   *
    * @public
    */
   Status: QualificationsAssociationTaskStatus | undefined;
 
   /**
-   * <p>The primary partner's profile and account identifiers that the task is associating qualifications with.</p>
+   * The primary partner's profile and account identifiers that the task is associating qualifications with.
+   *
    * @public
    */
   PrimaryPartner: QualificationsAssociationPartner | undefined;
 
   /**
-   * <p>The timestamp when the qualifications association task started, in ISO 8601 format.</p>
+   * The timestamp when the qualifications association task started, in ISO 8601 format.
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the qualifications association task ended, in ISO 8601 format. This field is present only when the status is <code>SUCCEEDED</code>.</p>
+   * The timestamp when the qualifications association task ended, in ISO 8601 format. This field is present only when the status is
+   * `SUCCEEDED`.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
@@ -4897,13 +6074,16 @@ export interface GetQualificationsAssociationTaskResponse {
  */
 export interface GetQualificationsDisassociationTaskRequest {
   /**
-   * <p>The catalog in which to look up the qualifications disassociation task. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+   * The catalog in which to look up the qualifications disassociation task. Valid values: `AWS`, `Sandbox`.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+   * Your partner identifier. You can provide either a partner ID (for example, `partner-abc123`) or a partner ARN. You must own this
+   * identifier.
+   *
    * @public
    */
   Identifier: string | undefined;
@@ -4914,49 +6094,58 @@ export interface GetQualificationsDisassociationTaskRequest {
  */
 export interface GetQualificationsDisassociationTaskResponse {
   /**
-   * <p>The catalog identifier echoed from the request.</p>
+   * The catalog identifier echoed from the request.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies your partner resource.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies your partner resource.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>Your unique partner identifier in the AWS Partner Network.</p>
+   * Your unique partner identifier in the AWS Partner Network.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The unique identifier of the qualifications disassociation task, in the format <code>pqdtask-[a-z2-7]\{13\}</code>.</p>
+   * The unique identifier of the qualifications disassociation task, in the format `pqdtask-[a-z2-7]\{13\}`.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The current status of the qualifications disassociation task. Valid values: <code>IN_PROGRESS</code>, <code>SUCCEEDED</code>.</p>
+   * The current status of the qualifications disassociation task. Valid values: `IN_PROGRESS`, `SUCCEEDED`.
+   *
    * @public
    */
   Status: QualificationsDisassociationTaskStatus | undefined;
 
   /**
-   * <p>The primary partner's profile and account identifiers that the task is disassociating qualifications from.</p>
+   * The primary partner's profile and account identifiers that the task is disassociating qualifications from.
+   *
    * @public
    */
   AssociatedPartner: QualificationsAssociationPartner | undefined;
 
   /**
-   * <p>The timestamp when the qualifications disassociation task started, in ISO 8601 format.</p>
+   * The timestamp when the qualifications disassociation task started, in ISO 8601 format.
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the qualifications disassociation task ended, in ISO 8601 format. This field is present only when the status is <code>SUCCEEDED</code>.</p>
+   * The timestamp when the qualifications disassociation task ended, in ISO 8601 format. This field is present only when the status is
+   * `SUCCEEDED`.
+   *
    * @public
    */
   EndedAt?: Date | undefined;
@@ -4967,32 +6156,41 @@ export interface GetQualificationsDisassociationTaskResponse {
  */
 export interface GetVerificationRequest {
   /**
-   * <p>The type of verification to retrieve information for. Valid values include business verification for company registration details and registrant verification for individual identity confirmation.</p>
+   * The type of verification to retrieve information for. Valid values include business verification for company registration details and
+   * registrant verification for individual identity confirmation.
+   *
    * @public
    */
   VerificationType: VerificationType | undefined;
 }
 
 /**
- * <p>Contains the response information from a registrant verification process, including any verification-specific data and next steps for the individual verification workflow.</p>
+ * Contains the response information from a registrant verification process, including any verification-specific data and next steps for
+ * the individual verification workflow.
+ *
  * @public
  */
 export interface RegistrantVerificationResponse {
   /**
-   * <p>A secure URL where the registrant can complete additional verification steps, such as document upload or identity confirmation through a third-party verification service.</p>
+   * A secure URL where the registrant can complete additional verification steps, such as document upload or identity confirmation through
+   * a third-party verification service.
+   *
    * @public
    */
   CompletionUrl: string | undefined;
 
   /**
-   * <p>The timestamp when the completion URL expires and is no longer valid for accessing the verification workflow.</p>
+   * The timestamp when the completion URL expires and is no longer valid for accessing the verification workflow.
+   *
    * @public
    */
   CompletionUrlExpiresAt: Date | undefined;
 }
 
 /**
- * <p>A union structure containing the response details specific to different types of verification processes, providing type-specific information and results.</p>
+ * A union structure containing the response details specific to different types of verification processes, providing type-specific
+ * information and results.
+ *
  * @public
  */
 export type VerificationResponseDetails =
@@ -5005,7 +6203,9 @@ export type VerificationResponseDetails =
  */
 export namespace VerificationResponseDetails {
   /**
-   * <p>The response details from a business verification process, including verification results and any additional business information discovered.</p>
+   * The response details from a business verification process, including verification results and any additional business information
+   * discovered.
+   *
    * @public
    */
   export interface BusinessVerificationResponseMember {
@@ -5015,7 +6215,9 @@ export namespace VerificationResponseDetails {
   }
 
   /**
-   * <p>The response details from a registrant verification process, including verification results and any additional steps required for identity confirmation.</p>
+   * The response details from a registrant verification process, including verification results and any additional steps required for
+   * identity confirmation.
+   *
    * @public
    */
   export interface RegistrantVerificationResponseMember {
@@ -5049,37 +6251,44 @@ export namespace VerificationResponseDetails {
  */
 export interface GetVerificationResponse {
   /**
-   * <p>The type of verification that was requested and processed.</p>
+   * The type of verification that was requested and processed.
+   *
    * @public
    */
   VerificationType: VerificationType | undefined;
 
   /**
-   * <p>The current status of the verification process. Possible values include pending, in-progress, completed, failed, or expired.</p>
+   * The current status of the verification process. Possible values include pending, in-progress, completed, failed, or expired.
+   *
    * @public
    */
   VerificationStatus: VerificationStatus | undefined;
 
   /**
-   * <p>Additional information explaining the current verification status, particularly useful when the status indicates a failure or requires additional action.</p>
+   * Additional information explaining the current verification status, particularly useful when the status indicates a failure or requires
+   * additional action.
+   *
    * @public
    */
   VerificationStatusReason?: string | undefined;
 
   /**
-   * <p>Detailed response information specific to the type of verification performed, including any verification-specific data or results.</p>
+   * Detailed response information specific to the type of verification performed, including any verification-specific data or results.
+   *
    * @public
    */
   VerificationResponseDetails: VerificationResponseDetails | undefined;
 
   /**
-   * <p>The timestamp when the verification process was initiated.</p>
+   * The timestamp when the verification process was initiated.
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the verification process was completed. This field is null if the verification is still in progress.</p>
+   * The timestamp when the verification process was completed. This field is null if the verification is still in progress.
+   *
    * @public
    */
   CompletedAt?: Date | undefined;
@@ -5090,49 +6299,57 @@ export interface GetVerificationResponse {
  */
 export interface ListPartnersRequest {
   /**
-   * <p>The catalog identifier to list partners from.</p>
+   * The catalog identifier to list partners from.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The token for retrieving the next page of results in paginated responses.</p>
+   * The token for retrieving the next page of results in paginated responses.
+   *
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
- * <p>A summary view of a partner account containing basic information for listing purposes.</p>
+ * A summary view of a partner account containing basic information for listing purposes.
+ *
  * @public
  */
 export interface PartnerSummary {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the partner account.</p>
+   * The Amazon Resource Name (ARN) of the partner account.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The legal name of the partner organization.</p>
+   * The legal name of the partner organization.
+   *
    * @public
    */
   LegalName: string | undefined;
 
   /**
-   * <p>The timestamp when the partner account was created.</p>
+   * The timestamp when the partner account was created.
+   *
    * @public
    */
   CreatedAt: Date | undefined;
@@ -5143,13 +6360,15 @@ export interface PartnerSummary {
  */
 export interface ListPartnersResponse {
   /**
-   * <p>A list of partner summaries including basic information about each partner account.</p>
+   * A list of partner summaries including basic information about each partner account.
+   *
    * @public
    */
   PartnerSummaryList: PartnerSummary[] | undefined;
 
   /**
-   * <p>The token for retrieving the next page of results if more results are available.</p>
+   * The token for retrieving the next page of results if more results are available.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -5160,7 +6379,8 @@ export interface ListPartnersResponse {
  */
 export interface ListTagsForResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource to list tags for.</p>
+   * The Amazon Resource Name (ARN) of the resource to list tags for.
+   *
    * @public
    */
   ResourceArn: string | undefined;
@@ -5171,13 +6391,15 @@ export interface ListTagsForResourceRequest {
  */
 export interface ListTagsForResourceResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource that the tags are associated with.</p>
+   * The Amazon Resource Name (ARN) of the resource that the tags are associated with.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>A list of tags associated with the specified resource.</p>
+   * A list of tags associated with the specified resource.
+   *
    * @public
    */
   Tags?: Tag[] | undefined;
@@ -5188,25 +6410,29 @@ export interface ListTagsForResourceResponse {
  */
 export interface PutAllianceLeadContactRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>The alliance lead contact information to set for the partner account.</p>
+   * The alliance lead contact information to set for the partner account.
+   *
    * @public
    */
   AllianceLeadContact: AllianceLeadContact | undefined;
 
   /**
-   * <p>The verification code sent to the alliance lead contact's email to confirm the update.</p>
+   * The verification code sent to the alliance lead contact's email to confirm the update.
+   *
    * @public
    */
   EmailVerificationCode?: string | undefined;
@@ -5217,25 +6443,29 @@ export interface PutAllianceLeadContactRequest {
  */
 export interface PutAllianceLeadContactResponse {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the partner account.</p>
+   * The Amazon Resource Name (ARN) of the partner account.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The updated alliance lead contact information.</p>
+   * The updated alliance lead contact information.
+   *
    * @public
    */
   AllianceLeadContact: AllianceLeadContact | undefined;
@@ -5246,19 +6476,22 @@ export interface PutAllianceLeadContactResponse {
  */
 export interface PutProfileVisibilityRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>The visibility setting to apply to the partner profile.</p>
+   * The visibility setting to apply to the partner profile.
+   *
    * @public
    */
   Visibility: ProfileVisibility | undefined;
@@ -5269,31 +6502,36 @@ export interface PutProfileVisibilityRequest {
  */
 export interface PutProfileVisibilityResponse {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the partner account.</p>
+   * The Amazon Resource Name (ARN) of the partner account.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The updated visibility setting for the partner profile.</p>
+   * The updated visibility setting for the partner profile.
+   *
    * @public
    */
   Visibility: ProfileVisibility | undefined;
 
   /**
-   * <p>The unique identifier of the partner profile.</p>
+   * The unique identifier of the partner profile.
+   *
    * @public
    */
   ProfileId: string | undefined;
@@ -5304,25 +6542,29 @@ export interface PutProfileVisibilityResponse {
  */
 export interface StartProfileUpdateTaskRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The details of the profile updates to be performed.</p>
+   * The details of the profile updates to be performed.
+   *
    * @public
    */
   TaskDetails: TaskDetails | undefined;
@@ -5333,55 +6575,64 @@ export interface StartProfileUpdateTaskRequest {
  */
 export interface StartProfileUpdateTaskResponse {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the started profile update task.</p>
+   * The Amazon Resource Name (ARN) of the started profile update task.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>The unique identifier of the partner account.</p>
+   * The unique identifier of the partner account.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The unique identifier of the started profile update task.</p>
+   * The unique identifier of the started profile update task.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The details of the profile update task that was started.</p>
+   * The details of the profile update task that was started.
+   *
    * @public
    */
   TaskDetails: TaskDetails | undefined;
 
   /**
-   * <p>The timestamp when the profile update task was started.</p>
+   * The timestamp when the profile update task was started.
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The current status of the profile update task (in progress).</p>
+   * The current status of the profile update task (in progress).
+   *
    * @public
    */
   Status: ProfileTaskStatus | undefined;
 
   /**
-   * <p>The timestamp when the profile update task ended (null for in-progress tasks).</p>
+   * The timestamp when the profile update task ended (null for in-progress tasks).
+   *
    * @public
    */
   EndedAt?: Date | undefined;
 
   /**
-   * <p>A list of error details if any errors occurred during the profile update task.</p>
+   * A list of error details if any errors occurred during the profile update task.
+   *
    * @public
    */
   ErrorDetailList?: ErrorDetail[] | undefined;
@@ -5392,25 +6643,31 @@ export interface StartProfileUpdateTaskResponse {
  */
 export interface StartQualificationsAssociationTaskRequest {
   /**
-   * <p>The catalog in which to perform the qualifications association. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+   * The catalog in which to perform the qualifications association. Valid values: `AWS`, `Sandbox`.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+   * Your partner identifier. You can provide either a partner ID (for example, `partner-abc123`) or a partner ARN. You must own this
+   * identifier.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The primary (acquiring) partner's profile and account identifier to associate qualifications with. You must provide at least one of <code>ProfileId</code> or <code>AccountId</code>. You cannot specify yourself as the primary partner.</p>
+   * The primary (acquiring) partner's profile and account identifier to associate qualifications with. You must provide at least one of
+   * `ProfileId` or `AccountId`. You cannot specify yourself as the primary partner.
+   *
    * @public
    */
   PrimaryPartner: QualificationsAssociationPartner | undefined;
@@ -5421,43 +6678,50 @@ export interface StartQualificationsAssociationTaskRequest {
  */
 export interface StartQualificationsAssociationTaskResponse {
   /**
-   * <p>The catalog identifier echoed from the request.</p>
+   * The catalog identifier echoed from the request.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies your partner resource.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies your partner resource.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>Your unique partner identifier in the AWS Partner Network.</p>
+   * Your unique partner identifier in the AWS Partner Network.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The unique identifier of the started qualifications association task, in the format <code>pqatask-[a-z2-7]\{13\}</code>.</p>
+   * The unique identifier of the started qualifications association task, in the format `pqatask-[a-z2-7]\{13\}`.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The current status of the qualifications association task. The initial value is <code>IN_PROGRESS</code>.</p>
+   * The current status of the qualifications association task. The initial value is `IN_PROGRESS`.
+   *
    * @public
    */
   Status: QualificationsAssociationTaskStatus | undefined;
 
   /**
-   * <p>The resolved primary partner's profile and account identifiers, including both <code>ProfileId</code> and <code>AccountId</code>.</p>
+   * The resolved primary partner's profile and account identifiers, including both `ProfileId` and `AccountId`.
+   *
    * @public
    */
   PrimaryPartner: QualificationsAssociationPartner | undefined;
 
   /**
-   * <p>The timestamp when the qualifications association task started, in ISO 8601 format.</p>
+   * The timestamp when the qualifications association task started, in ISO 8601 format.
+   *
    * @public
    */
   StartedAt: Date | undefined;
@@ -5468,25 +6732,31 @@ export interface StartQualificationsAssociationTaskResponse {
  */
 export interface StartQualificationsDisassociationTaskRequest {
   /**
-   * <p>The catalog in which to perform the qualifications disassociation. Valid values: <code>AWS</code>, <code>Sandbox</code>.</p>
+   * The catalog in which to perform the qualifications disassociation. Valid values: `AWS`, `Sandbox`.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>Your partner identifier. You can provide either a partner ID (for example, <code>partner-abc123</code>) or a partner ARN. You must own this identifier.</p>
+   * Your partner identifier. You can provide either a partner ID (for example, `partner-abc123`) or a partner ARN. You must own this
+   * identifier.
+   *
    * @public
    */
   Identifier: string | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The primary partner's profile and account identifier that you are currently associated with and will disassociate from. You must provide at least one of <code>ProfileId</code> or <code>AccountId</code>. The specified partner must match your current primary association.</p>
+   * The primary partner's profile and account identifier that you are currently associated with and will disassociate from. You must
+   * provide at least one of `ProfileId` or `AccountId`. The specified partner must match your current primary association.
+   *
    * @public
    */
   AssociatedPartner: QualificationsAssociationPartner | undefined;
@@ -5497,43 +6767,50 @@ export interface StartQualificationsDisassociationTaskRequest {
  */
 export interface StartQualificationsDisassociationTaskResponse {
   /**
-   * <p>The catalog identifier echoed from the request.</p>
+   * The catalog identifier echoed from the request.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies your partner resource.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies your partner resource.
+   *
    * @public
    */
   Arn: string | undefined;
 
   /**
-   * <p>Your unique partner identifier in the AWS Partner Network.</p>
+   * Your unique partner identifier in the AWS Partner Network.
+   *
    * @public
    */
   Id: string | undefined;
 
   /**
-   * <p>The unique identifier of the started qualifications disassociation task, in the format <code>pqdtask-[a-z2-7]\{13\}</code>.</p>
+   * The unique identifier of the started qualifications disassociation task, in the format `pqdtask-[a-z2-7]\{13\}`.
+   *
    * @public
    */
   TaskId: string | undefined;
 
   /**
-   * <p>The current status of the qualifications disassociation task. The initial value is <code>IN_PROGRESS</code>.</p>
+   * The current status of the qualifications disassociation task. The initial value is `IN_PROGRESS`.
+   *
    * @public
    */
   Status: QualificationsDisassociationTaskStatus | undefined;
 
   /**
-   * <p>The resolved primary partner's profile and account identifiers that the task is disassociating qualifications from.</p>
+   * The resolved primary partner's profile and account identifiers that the task is disassociating qualifications from.
+   *
    * @public
    */
   AssociatedPartner: QualificationsAssociationPartner | undefined;
 
   /**
-   * <p>The timestamp when the qualifications disassociation task started, in ISO 8601 format.</p>
+   * The timestamp when the qualifications disassociation task started, in ISO 8601 format.
+   *
    * @public
    */
   StartedAt: Date | undefined;
@@ -5544,19 +6821,29 @@ export interface StartQualificationsDisassociationTaskResponse {
  */
 export interface PutBusinessPlanSettingsRequest {
   /**
-   * <p>The catalog to update the settings for. The setting applies only to this catalog. Use one of the following values:</p> <ul> <li> <p> <code>AWS</code> - For production.</p> </li> <li> <p> <code>Sandbox</code> - For testing.</p> </li> </ul>
+   * The catalog to update the settings for. The setting applies only to this catalog. Use one of the following values:
+   *
+   * - `AWS` - For production.
+   * - `Sandbox` - For testing.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>Specifies whether you allow AWS to make changes to your business plans in the catalog. If you don't provide a value, the current value doesn't change.</p>
+   * Specifies whether you allow AWS to make changes to your business plans in the catalog. If you don't provide a value, the current value
+   * doesn't change.
+   *
    * @public
    */
   AllowAwsEngagement?: AwsEngagement | undefined;
 
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
+   * A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a
+   * request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first
+   * request. If you use the same token with different parameters, the operation returns a `ConflictException`. If you use an AWS SDK and
+   * don't provide a token, the SDK generates one.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -5567,13 +6854,16 @@ export interface PutBusinessPlanSettingsRequest {
  */
 export interface PutBusinessPlanSettingsResponse {
   /**
-   * <p>Indicates whether you allow AWS to make changes to your business plans in the catalog.</p>
+   * Indicates whether you allow AWS to make changes to your business plans in the catalog.
+   *
    * @public
    */
   AllowAwsEngagement: AwsEngagement | undefined;
 
   /**
-   * <p>The date and time when the setting last changed, in ISO 8601 format (UTC). If the request didn't change the setting, this is the time of the earlier change. The response doesn't include this field if the setting has never been set in the catalog.</p>
+   * The date and time when the setting last changed, in ISO 8601 format (UTC). If the request didn't change the setting, this is the time
+   * of the earlier change. The response doesn't include this field if the setting has never been set in the catalog.
+   *
    * @public
    */
   UpdatedAt?: Date | undefined;
@@ -5584,13 +6874,15 @@ export interface PutBusinessPlanSettingsResponse {
  */
 export interface SendEmailVerificationCodeRequest {
   /**
-   * <p>The catalog identifier for the partner account.</p>
+   * The catalog identifier for the partner account.
+   *
    * @public
    */
   Catalog: string | undefined;
 
   /**
-   * <p>The email address to send the verification code to.</p>
+   * The email address to send the verification code to.
+   *
    * @public
    */
   Email: string | undefined;
@@ -5602,13 +6894,17 @@ export interface SendEmailVerificationCodeRequest {
 export interface SendEmailVerificationCodeResponse {}
 
 /**
- * <p>Contains the personal information required for verifying an individual's identity as part of the partner registration process in AWS Partner Central.</p>
+ * Contains the personal information required for verifying an individual's identity as part of the partner registration process in AWS
+ * Partner Central.
+ *
  * @public
  */
 export interface RegistrantVerificationDetails {}
 
 /**
- * <p>A union structure containing the specific details required for different types of verification processes supported by AWS Partner Central.</p>
+ * A union structure containing the specific details required for different types of verification processes supported by AWS Partner
+ * Central.
+ *
  * @public
  */
 export type VerificationDetails =
@@ -5621,7 +6917,8 @@ export type VerificationDetails =
  */
 export namespace VerificationDetails {
   /**
-   * <p>The business verification details to be used when starting a business verification process.</p>
+   * The business verification details to be used when starting a business verification process.
+   *
    * @public
    */
   export interface BusinessVerificationDetailsMember {
@@ -5631,7 +6928,8 @@ export namespace VerificationDetails {
   }
 
   /**
-   * <p>The registrant verification details to be used when starting an individual identity verification process.</p>
+   * The registrant verification details to be used when starting an individual identity verification process.
+   *
    * @public
    */
   export interface RegistrantVerificationDetailsMember {
@@ -5665,13 +6963,17 @@ export namespace VerificationDetails {
  */
 export interface StartVerificationRequest {
   /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This prevents duplicate verification processes from being started accidentally.</p>
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This prevents duplicate verification
+   * processes from being started accidentally.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 
   /**
-   * <p>The specific details required for the verification process, including business information for business verification or personal information for registrant verification.</p>
+   * The specific details required for the verification process, including business information for business verification or personal
+   * information for registrant verification.
+   *
    * @public
    */
   VerificationDetails?: VerificationDetails | undefined;
@@ -5682,37 +6984,45 @@ export interface StartVerificationRequest {
  */
 export interface StartVerificationResponse {
   /**
-   * <p>The type of verification that was started based on the provided verification details.</p>
+   * The type of verification that was started based on the provided verification details.
+   *
    * @public
    */
   VerificationType: VerificationType | undefined;
 
   /**
-   * <p>The initial status of the verification process after it has been started. Typically this will be pending or in-progress.</p>
+   * The initial status of the verification process after it has been started. Typically this will be pending or in-progress.
+   *
    * @public
    */
   VerificationStatus: VerificationStatus | undefined;
 
   /**
-   * <p>Additional information about the initial verification status, including any immediate feedback about the submitted verification details.</p>
+   * Additional information about the initial verification status, including any immediate feedback about the submitted verification
+   * details.
+   *
    * @public
    */
   VerificationStatusReason?: string | undefined;
 
   /**
-   * <p>Initial response details specific to the type of verification started, which may include next steps or additional requirements.</p>
+   * Initial response details specific to the type of verification started, which may include next steps or additional requirements.
+   *
    * @public
    */
   VerificationResponseDetails: VerificationResponseDetails | undefined;
 
   /**
-   * <p>The timestamp when the verification process was successfully initiated.</p>
+   * The timestamp when the verification process was successfully initiated.
+   *
    * @public
    */
   StartedAt: Date | undefined;
 
   /**
-   * <p>The timestamp when the verification process was completed. This field is typically null for newly started verifications unless they complete immediately.</p>
+   * The timestamp when the verification process was completed. This field is typically null for newly started verifications unless they
+   * complete immediately.
+   *
    * @public
    */
   CompletedAt?: Date | undefined;
@@ -5723,13 +7033,15 @@ export interface StartVerificationResponse {
  */
 export interface TagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource to tag.</p>
+   * The Amazon Resource Name (ARN) of the resource to tag.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>A list of tags to add or update for the specified resource.</p>
+   * A list of tags to add or update for the specified resource.
+   *
    * @public
    */
   Tags: Tag[] | undefined;
@@ -5745,13 +7057,15 @@ export interface TagResourceResponse {}
  */
 export interface UntagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the resource to remove tags from.</p>
+   * The Amazon Resource Name (ARN) of the resource to remove tags from.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>A list of tag keys to remove from the specified resource.</p>
+   * A list of tag keys to remove from the specified resource.
+   *
    * @public
    */
   TagKeys: string[] | undefined;

@@ -62,8 +62,8 @@ export interface GreetingWithErrorsCommandOutput extends GreetingWithErrorsOutpu
  *  This error is thrown when a request is invalid.
  *
  * @throws {@link RestXmlProtocolServiceException}
- * <p>Base exception class for all service exceptions from RestXmlProtocol service.</p>
  *
+ * Base exception class for all service exceptions from RestXmlProtocol service.
  *
  * @public
  */

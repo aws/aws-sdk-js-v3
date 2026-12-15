@@ -23,9 +23,16 @@ export interface CreateSecondarySubnetCommandInput extends CreateSecondarySubnet
 export interface CreateSecondarySubnetCommandOutput extends CreateSecondarySubnetResult, __MetadataBearer {}
 
 /**
- * <p>Creates a secondary subnet in a secondary network.</p>
- *          <p>A secondary subnet CIDR block must not overlap with the CIDR block of an existing secondary subnet in the secondary network. After you create a secondary subnet, you can't change its CIDR block.</p>
- *          <p>For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon Web Services reserves IP addresses in each secondary subnet for internal use. In an <code>rdma</code> secondary subnet, Amazon Web Services reserves the first four IP addresses and the last IP address. In a <code>virtual-edge</code> secondary subnet, Amazon Web Services reserves the first five IP addresses and the last IP address.</p>
+ * Creates a secondary subnet in a secondary network.
+ *
+ * A secondary subnet CIDR block must not overlap with the CIDR block of an existing secondary subnet in the secondary network. After you
+ * create a secondary subnet, you can't change its CIDR block.
+ *
+ * For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For an IPv6 CIDR block, the allowed size is between
+ * /44 netmask and /64 netmask. Amazon Web Services reserves IP addresses in each secondary subnet for internal use. In an `rdma`
+ * secondary subnet, Amazon Web Services reserves the first four IP addresses and the last IP address. In a `virtual-edge` secondary
+ * subnet, Amazon Web Services reserves the first five IP addresses and the last IP address.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -102,8 +109,8 @@ export interface CreateSecondarySubnetCommandOutput extends CreateSecondarySubne
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To create a secondary subnet
  * ```javascript

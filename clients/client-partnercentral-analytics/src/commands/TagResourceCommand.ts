@@ -67,8 +67,8 @@ export interface TagResourceCommandOutput extends TagResourceOutput, __MetadataB
  *  The request was denied due to request throttling. Reduce your request rate and retry with exponential backoff.
  *
  * @throws {@link PartnerCentralAnalyticsServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralAnalytics service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralAnalytics service.
  *
  * @example Adding tags to a data subscription
  * ```javascript

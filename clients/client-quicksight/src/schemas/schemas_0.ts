@@ -6931,7 +6931,7 @@ export var CustomNarrativeOptions$: StaticStructureSchema = [3, n0, _CNO,
 export var CustomParameterValues$: StaticStructureSchema = [3, n0, _CPV,
   0,
   [_SVt, _IV, _DVe, _DTV],
-  [() => StringDefaultValueList, [() => IntegerDefaultValueList, 0], [() => DecimalDefaultValueList, 0], [() => DateTimeDefaultValueList, 0]]
+  [[() => StringDefaultValueList, 0], [() => IntegerDefaultValueList, 0], [() => DecimalDefaultValueList, 0], [() => DateTimeDefaultValueList, 0]]
 ];
 export var CustomPermissions$: StaticStructureSchema = [3, n0, _CPu,
   0,

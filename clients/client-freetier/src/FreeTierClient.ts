@@ -249,7 +249,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -289,12 +290,24 @@ export type FreeTierClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of FreeTierClient class. This is resolved and normalized from the {@link FreeTierClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of FreeTierClient class. This is resolved and normalized from the
+ *  {@link FreeTierClientConfig | constructor configuration interface}.
  */
 export interface FreeTierClientResolvedConfig extends FreeTierClientResolvedConfigType {}
 
 /**
- * <p>You can use the Amazon Web Services Free Tier API to query programmatically your Free Tier usage data.</p> <p>Free Tier tracks your monthly usage data for all free tier offers that are associated with your Amazon Web Services account. You can use the Free Tier API to filter and show only the data that you want.</p> <p>Service endpoint</p> <p>The Free Tier API provides the following endpoint:</p> <ul/> <p>For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-free-tier.html">Using the Amazon Web Services Free Tier</a> in the <i>Billing User Guide</i>.</p>
+ * You can use the Amazon Web Services Free Tier API to query programmatically your Free Tier usage data.
+ *
+ * Free Tier tracks your monthly usage data for all free tier offers that are associated with your Amazon Web Services account. You can
+ * use the Free Tier API to filter and show only the data that you want.
+ *
+ * Service endpoint
+ *
+ * The Free Tier API provides the following endpoint:
+ *
+ * For more information, see [Using the Amazon Web Services Free
+ * Tier](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-free-tier.html) in the *Billing User Guide*.
+ *
  * @public
  */
 export class FreeTierClient extends __Client<
@@ -304,7 +317,8 @@ export class FreeTierClient extends __Client<
   FreeTierClientResolvedConfig
 > {
   /**
-   * The resolved configuration of FreeTierClient class. This is resolved and normalized from the {@link FreeTierClientConfig | constructor configuration interface}.
+   * The resolved configuration of FreeTierClient class. This is resolved and normalized from the
+   * {@link FreeTierClientConfig | constructor configuration interface}.
    */
   readonly config: FreeTierClientResolvedConfig;
 

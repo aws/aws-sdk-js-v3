@@ -360,7 +360,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -400,12 +401,18 @@ export type ComprehendMedicalClientResolvedConfigType = __SmithyResolvedConfigur
 /**
  * @public
  *
- *  The resolved configuration interface of ComprehendMedicalClient class. This is resolved and normalized from the {@link ComprehendMedicalClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ComprehendMedicalClient class. This is resolved and normalized from the
+ *  {@link ComprehendMedicalClientConfig | constructor configuration interface}.
  */
 export interface ComprehendMedicalClientResolvedConfig extends ComprehendMedicalClientResolvedConfigType {}
 
 /**
- * <p>Amazon Comprehend Medical extracts structured information from unstructured clinical text. Use these actions to gain insight in your documents. Amazon Comprehend Medical only detects entities in English language texts. Amazon Comprehend Medical places limits on the sizes of files allowed for different API operations. To learn more, see <a href="https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-quotas.html">Guidelines and quotas</a> in the <i>Amazon Comprehend Medical Developer Guide</i>.</p>
+ * Amazon Comprehend Medical extracts structured information from unstructured clinical text. Use these actions to gain insight in your
+ * documents. Amazon Comprehend Medical only detects entities in English language texts. Amazon Comprehend Medical places limits on the
+ * sizes of files allowed for different API operations. To learn more, see [Guidelines and
+ * quotas](https://docs.aws.amazon.com/comprehend-medical/latest/dev/comprehendmedical-quotas.html) in the *Amazon Comprehend Medical
+ * Developer Guide*.
+ *
  * @public
  */
 export class ComprehendMedicalClient extends __Client<
@@ -415,7 +422,8 @@ export class ComprehendMedicalClient extends __Client<
   ComprehendMedicalClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ComprehendMedicalClient class. This is resolved and normalized from the {@link ComprehendMedicalClientConfig | constructor configuration interface}.
+   * The resolved configuration of ComprehendMedicalClient class. This is resolved and normalized from the
+   * {@link ComprehendMedicalClientConfig | constructor configuration interface}.
    */
   readonly config: ComprehendMedicalClientResolvedConfig;
 

@@ -453,7 +453,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -493,22 +494,24 @@ export type BatchClientResolvedConfigType = __SmithyResolvedConfiguration<__Http
 /**
  * @public
  *
- *  The resolved configuration interface of BatchClient class. This is resolved and normalized from the {@link BatchClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of BatchClient class. This is resolved and normalized from the
+ *  {@link BatchClientConfig | constructor configuration interface}.
  */
 export interface BatchClientResolvedConfig extends BatchClientResolvedConfigType {}
 
 /**
- * <fullname>Batch</fullname>
- *          <p>Using Batch, you can run batch computing workloads on the Amazon Web Services Cloud. Batch computing is a common means for
- *    developers, scientists, and engineers to access large amounts of compute resources. Batch uses the advantages of
- *    the batch computing to remove the undifferentiated heavy lifting of configuring and managing required infrastructure.
- *    At the same time, it also adopts a familiar batch computing software approach. You can use Batch to efficiently
- *    provision resources, and work toward eliminating capacity constraints, reducing your overall compute costs, and
- *    delivering results more quickly.</p>
- *          <p>As a fully managed service, Batch can run batch computing workloads of any scale. Batch automatically
- *    provisions compute resources and optimizes workload distribution based on the quantity and scale of your specific
- *    workloads. With Batch, there's no need to install or manage batch computing software. This means that you can focus
- *    on analyzing results and solving your specific problems instead.</p>
+ * Batch
+ *
+ * Using Batch, you can run batch computing workloads on the Amazon Web Services Cloud. Batch computing is a common means for developers,
+ * scientists, and engineers to access large amounts of compute resources. Batch uses the advantages of the batch computing to remove the
+ * undifferentiated heavy lifting of configuring and managing required infrastructure. At the same time, it also adopts a familiar batch
+ * computing software approach. You can use Batch to efficiently provision resources, and work toward eliminating capacity constraints,
+ * reducing your overall compute costs, and delivering results more quickly.
+ *
+ * As a fully managed service, Batch can run batch computing workloads of any scale. Batch automatically provisions compute resources and
+ * optimizes workload distribution based on the quantity and scale of your specific workloads. With Batch, there's no need to install or
+ * manage batch computing software. This means that you can focus on analyzing results and solving your specific problems instead.
+ *
  * @public
  */
 export class BatchClient extends __Client<
@@ -518,7 +521,8 @@ export class BatchClient extends __Client<
   BatchClientResolvedConfig
 > {
   /**
-   * The resolved configuration of BatchClient class. This is resolved and normalized from the {@link BatchClientConfig | constructor configuration interface}.
+   * The resolved configuration of BatchClient class. This is resolved and normalized from the
+   * {@link BatchClientConfig | constructor configuration interface}.
    */
   readonly config: BatchClientResolvedConfig;
 

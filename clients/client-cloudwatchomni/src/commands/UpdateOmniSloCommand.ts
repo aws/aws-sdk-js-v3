@@ -127,8 +127,8 @@ export interface UpdateOmniSloCommandOutput extends UpdateOmniSloOutput, __Metad
  *  A parameter is specified incorrectly.
  *
  * @throws {@link CloudWatchOmniServiceException}
- * <p>Base exception class for all service exceptions from CloudWatchOmni service.</p>
  *
+ * Base exception class for all service exceptions from CloudWatchOmni service.
  *
  * @example Lower the target of an SLO
  * ```javascript

@@ -49,9 +49,8 @@ export interface Float16CommandOutput extends Float16Output, __MetadataBearer {}
  * @see {@link RpcV2ProtocolClientResolvedConfig | config} for RpcV2ProtocolClient's `config` shape.
  *
  * @throws {@link RpcV2ProtocolServiceException}
- * <p>Base exception class for all service exceptions from RpcV2Protocol service.</p>
  *
- *
+ * Base exception class for all service exceptions from RpcV2Protocol service.
  */
 export class Float16Command extends command<Float16CommandInput, Float16CommandOutput>(
   _ep0,

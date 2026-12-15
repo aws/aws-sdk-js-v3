@@ -162,8 +162,8 @@ export interface CreateProxyCommandOutput extends CreateProxyResponse, __Metadat
  *  An unexpected error occurred while processing the request.
  *
  * @throws {@link ELBProxyServiceException}
- * <p>Base exception class for all service exceptions from ELBProxy service.</p>
  *
+ * Base exception class for all service exceptions from ELBProxy service.
  *
  * @example To create a proxy
  * ```javascript

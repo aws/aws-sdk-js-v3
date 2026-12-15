@@ -264,7 +264,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -320,12 +321,14 @@ export type LexRuntimeV2ClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of LexRuntimeV2Client class. This is resolved and normalized from the {@link LexRuntimeV2ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LexRuntimeV2Client class. This is resolved and normalized from the
+ *  {@link LexRuntimeV2ClientConfig | constructor configuration interface}.
  */
 export interface LexRuntimeV2ClientResolvedConfig extends LexRuntimeV2ClientResolvedConfigType {}
 
 /**
- * <p>This section contains documentation for the Amazon Lex V2 Runtime V2 API operations.</p>
+ * This section contains documentation for the Amazon Lex V2 Runtime V2 API operations.
+ *
  * @public
  */
 export class LexRuntimeV2Client extends __Client<
@@ -335,7 +338,8 @@ export class LexRuntimeV2Client extends __Client<
   LexRuntimeV2ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LexRuntimeV2Client class. This is resolved and normalized from the {@link LexRuntimeV2ClientConfig | constructor configuration interface}.
+   * The resolved configuration of LexRuntimeV2Client class. This is resolved and normalized from the
+   * {@link LexRuntimeV2ClientConfig | constructor configuration interface}.
    */
   readonly config: LexRuntimeV2ClientResolvedConfig;
 

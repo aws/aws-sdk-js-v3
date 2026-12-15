@@ -264,7 +264,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -304,12 +305,21 @@ export type MarketplaceDeploymentClientResolvedConfigType = __SmithyResolvedConf
 /**
  * @public
  *
- *  The resolved configuration interface of MarketplaceDeploymentClient class. This is resolved and normalized from the {@link MarketplaceDeploymentClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of MarketplaceDeploymentClient class. This is resolved and normalized from the
+ *  {@link MarketplaceDeploymentClientConfig | constructor configuration interface}.
  */
 export interface MarketplaceDeploymentClientResolvedConfig extends MarketplaceDeploymentClientResolvedConfigType {}
 
 /**
- * <p>The AWS Marketplace Deployment Service supports the Quick Launch experience, which is a deployment option for software as a service (SaaS) products. Quick Launch simplifies and reduces the time, resources, and steps required to configure, deploy, and launch a product. The AWS Marketplace Deployment Service provides sellers with a secure method for passing deployment parameters, such as API keys and external IDs, to buyers during the Quick Launch experience.</p> <p>You can also use the AWS Marketplace Deployment Service to publish deployment configurations. A deployment configuration defines how buyers access a product's delivery option after they subscribe. For example, for the Data as a Service delivery option, it specifies the seller's fulfillment URL.</p>
+ * The AWS Marketplace Deployment Service supports the Quick Launch experience, which is a deployment option for software as a service
+ * (SaaS) products. Quick Launch simplifies and reduces the time, resources, and steps required to configure, deploy, and launch a
+ * product. The AWS Marketplace Deployment Service provides sellers with a secure method for passing deployment parameters, such as API
+ * keys and external IDs, to buyers during the Quick Launch experience.
+ *
+ * You can also use the AWS Marketplace Deployment Service to publish deployment configurations. A deployment configuration defines how
+ * buyers access a product's delivery option after they subscribe. For example, for the Data as a Service delivery option, it specifies
+ * the seller's fulfillment URL.
+ *
  * @public
  */
 export class MarketplaceDeploymentClient extends __Client<
@@ -319,7 +329,8 @@ export class MarketplaceDeploymentClient extends __Client<
   MarketplaceDeploymentClientResolvedConfig
 > {
   /**
-   * The resolved configuration of MarketplaceDeploymentClient class. This is resolved and normalized from the {@link MarketplaceDeploymentClientConfig | constructor configuration interface}.
+   * The resolved configuration of MarketplaceDeploymentClient class. This is resolved and normalized from the
+   * {@link MarketplaceDeploymentClientConfig | constructor configuration interface}.
    */
   readonly config: MarketplaceDeploymentClientResolvedConfig;
 

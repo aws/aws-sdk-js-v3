@@ -23,7 +23,12 @@ export interface AcceptInvitationCommandInput extends AcceptInvitationInput {}
 export interface AcceptInvitationCommandOutput extends AcceptInvitationOutput, __MetadataBearer {}
 
 /**
- * <p>Accepts a pending invitation to connect your account to an environment. To use this operation, you must have permission to call <code>iam:CreateServiceLinkedRole</code>.</p> <p>The invitation becomes ACTIVE when AWS Assurance can assume its service-linked role in your account. If AWS Assurance can't create or assume the role, the request fails and the invitation stays PENDING.</p>
+ * Accepts a pending invitation to connect your account to an environment. To use this operation, you must have permission to call
+ * `iam:CreateServiceLinkedRole`.
+ *
+ * The invitation becomes ACTIVE when AWS Assurance can assume its service-linked role in your account. If AWS Assurance can't create or
+ * assume the role, the request fails and the invitation stays PENDING.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -50,26 +55,33 @@ export interface AcceptInvitationCommandOutput extends AcceptInvitationOutput, _
  * @see {@link AssuranceClientResolvedConfig | config} for AssuranceClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.</p>
+ *
+ * You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated
+ * but lacks permission to invoke the operation.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>A conflict occurred (for example, resource already exists).</p>
+ *
+ * A conflict occurred (for example, resource already exists).
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal server error occurred.</p>
+ *
+ * An internal server error occurred.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled.</p>
+ *
+ * The request was throttled.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request failed validation.</p>
+ *
+ * The request failed validation.
  *
  * @throws {@link AssuranceServiceException}
- * <p>Base exception class for all service exceptions from Assurance service.</p>
  *
+ * Base exception class for all service exceptions from Assurance service.
  *
  * @example Accept an invitation
  * ```javascript

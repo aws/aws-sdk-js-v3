@@ -228,7 +228,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -268,20 +269,17 @@ export type SageMakerMetricsClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of SageMakerMetricsClient class. This is resolved and normalized from the {@link SageMakerMetricsClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SageMakerMetricsClient class. This is resolved and normalized from the
+ *  {@link SageMakerMetricsClientConfig | constructor configuration interface}.
  */
 export interface SageMakerMetricsClientResolvedConfig extends SageMakerMetricsClientResolvedConfigType {}
 
 /**
- * <p>Contains all data plane API operations and data types for Amazon SageMaker Metrics.
- *          Use these APIs to put and retrieve (get) features related to your training run.</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_metrics_BatchPutMetrics.html">BatchPutMetrics</a>
- *                </p>
- *             </li>
- *          </ul>
+ * Contains all data plane API operations and data types for Amazon SageMaker Metrics. Use these APIs to put and retrieve (get) features
+ * related to your training run.
+ *
+ * - [BatchPutMetrics](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_metrics_BatchPutMetrics.html)
+ *
  * @public
  */
 export class SageMakerMetricsClient extends __Client<
@@ -291,7 +289,8 @@ export class SageMakerMetricsClient extends __Client<
   SageMakerMetricsClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SageMakerMetricsClient class. This is resolved and normalized from the {@link SageMakerMetricsClientConfig | constructor configuration interface}.
+   * The resolved configuration of SageMakerMetricsClient class. This is resolved and normalized from the
+   * {@link SageMakerMetricsClientConfig | constructor configuration interface}.
    */
   readonly config: SageMakerMetricsClientResolvedConfig;
 

@@ -26,7 +26,8 @@ export interface DescribeVirtualEdgeNetworkRouteServerPeersCommandInput extends 
 export interface DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput extends DescribeVirtualEdgeNetworkRouteServerPeersResult, __MetadataBearer {}
 
 /**
- * <p>Describes one or more virtual edge network route server peers.</p>
+ * Describes one or more virtual edge network route server peers.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -96,8 +97,8 @@ export interface DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput extends
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To describe specified route server peers
  * ```javascript

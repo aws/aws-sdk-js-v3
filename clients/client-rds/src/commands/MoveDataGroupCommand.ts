@@ -23,7 +23,12 @@ export interface MoveDataGroupCommandInput extends MoveDataGroupMessage {}
 export interface MoveDataGroupCommandOutput extends MoveDataGroupResult, __MetadataBearer {}
 
 /**
- * <p>Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services account and Amazon Web Services Region.</p> <p>A move has two steps. First, run <code>prepare-move</code>. When the data group status is <code>ready-to-move</code>, run <code>execute-move</code> with the same target DB cluster to complete the move. To cancel a move before you execute it, run <code>cancel-move</code>.</p>
+ * Runs one step of moving a data group from its DB cluster to another Aurora DB cluster in the same Amazon Web Services account and
+ * Amazon Web Services Region.
+ *
+ * A move has two steps. First, run `prepare-move`. When the data group status is `ready-to-move`, run `execute-move` with the same target
+ * DB cluster to complete the move. To cancel a move before you execute it, run `cancel-move`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,32 +79,41 @@ export interface MoveDataGroupCommandOutput extends MoveDataGroupResult, __Metad
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DataGroupEndpointQuotaExceededFault} (client fault)
- *  <p>The request would result in you exceeding the allowed number of data group endpoints.</p>
+ *
+ * The request would result in you exceeding the allowed number of data group endpoints.
  *
  * @throws {@link DataGroupNameInUseFault} (client fault)
- *  <p>The specified data group name is already in use on the DB cluster. For a move, the name is in use on the target DB cluster.</p>
+ *
+ * The specified data group name is already in use on the DB cluster. For a move, the name is in use on the target DB cluster.
  *
  * @throws {@link DataGroupNotFoundFault} (client fault)
- *  <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+ *
+ * Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.
  *
  * @throws {@link DataGroupQuotaExceededFault} (client fault)
- *  <p>The DB cluster already has the maximum number of data groups. For a move, the target DB cluster already has the maximum number of data groups.</p>
+ *
+ * The DB cluster already has the maximum number of data groups. For a move, the target DB cluster already has the maximum number of data
+ * groups.
  *
  * @throws {@link DBClusterNotFoundFault} (client fault)
- *  <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
+ *
+ * `DBClusterIdentifier` doesn't refer to an existing DB cluster.
  *
  * @throws {@link InvalidDataGroupStateFault} (client fault)
- *  <p>The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.</p>
+ *
+ * The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.
  *
  * @throws {@link InvalidDBClusterStateFault} (client fault)
- *  <p>The requested operation can't be performed while the cluster is in this state.</p>
+ *
+ * The requested operation can't be performed while the cluster is in this state.
  *
  * @throws {@link KMSKeyNotAccessibleFault} (client fault)
- *  <p>An error occurred accessing an Amazon Web Services KMS key.</p>
+ *
+ * An error occurred accessing an Amazon Web Services KMS key.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To prepare to move a data group to another DB cluster
  * ```javascript

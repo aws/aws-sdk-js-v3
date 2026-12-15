@@ -456,7 +456,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -496,13 +497,15 @@ export type LookoutEquipmentClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of LookoutEquipmentClient class. This is resolved and normalized from the {@link LookoutEquipmentClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of LookoutEquipmentClient class. This is resolved and normalized from the
+ *  {@link LookoutEquipmentClientConfig | constructor configuration interface}.
  */
 export interface LookoutEquipmentClientResolvedConfig extends LookoutEquipmentClientResolvedConfigType {}
 
 /**
- * <p>Amazon Lookout for Equipment is a machine learning service that uses advanced analytics to identify
- *          anomalies in machines from sensor data for use in predictive maintenance. </p>
+ * Amazon Lookout for Equipment is a machine learning service that uses advanced analytics to identify anomalies in machines from sensor
+ * data for use in predictive maintenance.
+ *
  * @public
  */
 export class LookoutEquipmentClient extends __Client<
@@ -512,7 +515,8 @@ export class LookoutEquipmentClient extends __Client<
   LookoutEquipmentClientResolvedConfig
 > {
   /**
-   * The resolved configuration of LookoutEquipmentClient class. This is resolved and normalized from the {@link LookoutEquipmentClientConfig | constructor configuration interface}.
+   * The resolved configuration of LookoutEquipmentClient class. This is resolved and normalized from the
+   * {@link LookoutEquipmentClientConfig | constructor configuration interface}.
    */
   readonly config: LookoutEquipmentClientResolvedConfig;
 

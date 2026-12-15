@@ -23,7 +23,8 @@ export interface SearchJobsCommandInput extends SearchJobsRequest {}
 export interface SearchJobsCommandOutput extends SearchJobsResponse, __MetadataBearer {}
 
 /**
- * Retrieve a JSON array that includes job details for up to twenty of your most recent jobs. Optionally filter results further according to input file, queue, or status. To retrieve the twenty next most recent jobs, use the nextToken string returned with the array.
+ * Retrieve a JSON array that includes job details for up to twenty of your most recent jobs. Optionally filter results further according
+ * to input file, queue, or status. To retrieve the twenty next most recent jobs, use the nextToken string returned with the array.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -1895,8 +1896,8 @@ export interface SearchJobsCommandOutput extends SearchJobsResponse, __MetadataB
  *  Too many requests have been sent in too short of a time. The service limits the rate at which it will accept requests.
  *
  * @throws {@link MediaConvertServiceException}
- * <p>Base exception class for all service exceptions from MediaConvert service.</p>
  *
+ * Base exception class for all service exceptions from MediaConvert service.
  *
  * @public
  */

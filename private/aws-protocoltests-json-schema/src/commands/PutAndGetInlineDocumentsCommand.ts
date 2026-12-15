@@ -50,8 +50,8 @@ export interface PutAndGetInlineDocumentsCommandOutput extends PutAndGetInlineDo
  * @see {@link JsonProtocolClientResolvedConfig | config} for JsonProtocolClient's `config` shape.
  *
  * @throws {@link JsonProtocolServiceException}
- * <p>Base exception class for all service exceptions from JsonProtocol service.</p>
  *
+ * Base exception class for all service exceptions from JsonProtocol service.
  *
  * @public
  */

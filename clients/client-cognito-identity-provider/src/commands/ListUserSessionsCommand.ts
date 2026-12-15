@@ -23,12 +23,11 @@ export interface ListUserSessionsCommandInput extends ListUserSessionsRequest {}
 export interface ListUserSessionsCommandOutput extends ListUserSessionsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the active sessions for the currently signed-in user. Amazon Cognito authorizes this
- *             operation with the user's access token and returns all of the user's active sessions
- *             across every app client in the user pool, including both token sessions and SSO
- *             sessions. The <code>IsCurrentSession</code> field identifies the session that the
- *             calling access token belongs to. The results are eventually consistent, and new
- *             sessions are typically included within a few seconds.</p>
+ * Lists the active sessions for the currently signed-in user. Amazon Cognito authorizes this operation with the user's access token and
+ * returns all of the user's active sessions across every app client in the user pool, including both token sessions and SSO sessions. The
+ * `IsCurrentSession` field identifies the session that the calling access token belongs to. The results are eventually consistent, and
+ * new sessions are typically included within a few seconds.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -73,42 +72,49 @@ export interface ListUserSessionsCommandOutput extends ListUserSessionsResponse,
  * @see {@link CognitoIdentityProviderClientResolvedConfig | config} for CognitoIdentityProviderClient's `config` shape.
  *
  * @throws {@link ForbiddenException} (client fault)
- *  <p>This exception is thrown when WAF doesn't allow your request based on a web
- *             ACL that's associated with your user pool.</p>
+ *
+ * This exception is thrown when WAF doesn't allow your request based on a web ACL that's associated with your user pool.
  *
  * @throws {@link InternalErrorException} (server fault)
- *  <p>This exception is thrown when Amazon Cognito encounters an internal error.</p>
+ *
+ * This exception is thrown when Amazon Cognito encounters an internal error.
  *
  * @throws {@link InvalidParameterException} (client fault)
- *  <p>This exception is thrown when the Amazon Cognito service encounters an invalid
- *             parameter.</p>
+ *
+ * This exception is thrown when the Amazon Cognito service encounters an invalid parameter.
  *
  * @throws {@link NotAuthorizedException} (client fault)
- *  <p>This exception is thrown when a user isn't authorized.</p>
+ *
+ * This exception is thrown when a user isn't authorized.
  *
  * @throws {@link OperationNotEnabledException} (client fault)
- *  <p>This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can occur when attempting to perform operations that are not supported in secondary replica regions.</p>
+ *
+ * This exception is thrown when an operation is not available in the current region or for the current user pool configuration. This can
+ * occur when attempting to perform operations that are not supported in secondary replica regions.
  *
  * @throws {@link PasswordResetRequiredException} (client fault)
- *  <p>This exception is thrown when a password reset is required.</p>
+ *
+ * This exception is thrown when a password reset is required.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>This exception is thrown when the Amazon Cognito service can't find the requested
- *             resource.</p>
+ *
+ * This exception is thrown when the Amazon Cognito service can't find the requested resource.
  *
  * @throws {@link TooManyRequestsException} (client fault)
- *  <p>This exception is thrown when the user has made too many requests for a given
- *             operation.</p>
+ *
+ * This exception is thrown when the user has made too many requests for a given operation.
  *
  * @throws {@link UserNotConfirmedException} (client fault)
- *  <p>This exception is thrown when a user isn't confirmed successfully.</p>
+ *
+ * This exception is thrown when a user isn't confirmed successfully.
  *
  * @throws {@link UserNotFoundException} (client fault)
- *  <p>This exception is thrown when a user isn't found.</p>
+ *
+ * This exception is thrown when a user isn't found.
  *
  * @throws {@link CognitoIdentityProviderServiceException}
- * <p>Base exception class for all service exceptions from CognitoIdentityProvider service.</p>
  *
+ * Base exception class for all service exceptions from CognitoIdentityProvider service.
  *
  * @example Example list a user's own active sessions
  * ```javascript

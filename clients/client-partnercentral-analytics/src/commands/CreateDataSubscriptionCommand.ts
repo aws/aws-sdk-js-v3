@@ -23,7 +23,9 @@ export interface CreateDataSubscriptionCommandInput extends CreateDataSubscripti
 export interface CreateDataSubscriptionCommandOutput extends CreateDataSubscriptionOutput, __MetadataBearer {}
 
 /**
- * Creates a data subscription that delivers a partner analytics dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.
+ * Creates a data subscription that delivers a partner analytics dataset to an S3 bucket in the caller's AWS account on a schedule. The
+ * delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery
+ * principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -85,8 +87,8 @@ export interface CreateDataSubscriptionCommandOutput extends CreateDataSubscript
  *  The request was denied due to request throttling. Reduce your request rate and retry with exponential backoff.
  *
  * @throws {@link PartnerCentralAnalyticsServiceException}
- * <p>Base exception class for all service exceptions from PartnerCentralAnalytics service.</p>
  *
+ * Base exception class for all service exceptions from PartnerCentralAnalytics service.
  *
  * @example Creating a data subscription
  * ```javascript

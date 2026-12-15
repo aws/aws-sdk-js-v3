@@ -23,7 +23,9 @@ export interface ListWorkspaceEnforcedPoliciesCommandInput extends ListWorkspace
 export interface ListWorkspaceEnforcedPoliciesCommandOutput extends ListWorkspaceEnforcedPoliciesResult, __MetadataBearer {}
 
 /**
- * <p>Lists the WorkSpace-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the next page, pass the <code>NextToken</code> from the previous response.</p>
+ * Lists the WorkSpace-enforced policies that you can use, including policies that Amazon owns. This operation is paginated. To get the
+ * next page, pass the `NextToken` from the previous response.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,17 +61,20 @@ export interface ListWorkspaceEnforcedPoliciesCommandOutput extends ListWorkspac
  * @see {@link WorkSpacesClientResolvedConfig | config} for WorkSpacesClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>The user is not authorized to access a resource.</p>
+ *
+ * The user is not authorized to access a resource.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was throttled. Retry the request with exponential backoff.</p>
+ *
+ * The request was throttled. Retry the request with exponential backoff.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
+ *
+ * Your request failed validation. Check the error message for the parameter that isn't valid.
  *
  * @throws {@link WorkSpacesServiceException}
- * <p>Base exception class for all service exceptions from WorkSpaces service.</p>
  *
+ * Base exception class for all service exceptions from WorkSpaces service.
  *
  * @example Example – Listing your WorkSpace-enforced policies
  * ```javascript

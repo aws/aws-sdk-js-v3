@@ -558,7 +558,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -598,20 +599,22 @@ export type ECRClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of ECRClient class. This is resolved and normalized from the {@link ECRClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ECRClient class. This is resolved and normalized from the
+ *  {@link ECRClientConfig | constructor configuration interface}.
  */
 export interface ECRClientResolvedConfig extends ECRClientResolvedConfigType {}
 
 /**
- * <fullname>Amazon Elastic Container Registry</fullname>
- *          <p>Amazon Elastic Container Registry (Amazon ECR) is a managed container image registry service. Customers can use the
- *             familiar Docker CLI, or their preferred client, to push, pull, and manage images. Amazon ECR
- *             provides a secure, scalable, and reliable registry for your Docker or Open Container
- *             Initiative (OCI) images. Amazon ECR supports private repositories with resource-based
- *             permissions using IAM so that specific users or Amazon EC2 instances can access
- *             repositories and images.</p>
- *          <p>Amazon ECR has service endpoints in each supported Region. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/ecr.html">Amazon ECR endpoints</a> in the
- *                 <i>Amazon Web Services General Reference</i>.</p>
+ * Amazon Elastic Container Registry
+ *
+ * Amazon Elastic Container Registry (Amazon ECR) is a managed container image registry service. Customers can use the familiar Docker
+ * CLI, or their preferred client, to push, pull, and manage images. Amazon ECR provides a secure, scalable, and reliable registry for
+ * your Docker or Open Container Initiative (OCI) images. Amazon ECR supports private repositories with resource-based permissions using
+ * IAM so that specific users or Amazon EC2 instances can access repositories and images.
+ *
+ * Amazon ECR has service endpoints in each supported Region. For more information, see [Amazon ECR
+ * endpoints](https://docs.aws.amazon.com/general/latest/gr/ecr.html) in the *Amazon Web Services General Reference*.
+ *
  * @public
  */
 export class ECRClient extends __Client<
@@ -621,7 +624,8 @@ export class ECRClient extends __Client<
   ECRClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ECRClient class. This is resolved and normalized from the {@link ECRClientConfig | constructor configuration interface}.
+   * The resolved configuration of ECRClient class. This is resolved and normalized from the
+   * {@link ECRClientConfig | constructor configuration interface}.
    */
   readonly config: ECRClientResolvedConfig;
 

@@ -24,17 +24,17 @@ export interface DeleteSubdomainCommandInput extends DeleteSubdomainRequest {}
 export interface DeleteSubdomainCommandOutput extends DeleteSubdomainResult, __MetadataBearer {}
 
 /**
- * <p>Deletes a Lightsail subdomain.</p>
- *          <p>The subdomain must be in the <code>UNATTACHED</code> or <code>CREATE_FAILED</code>
- *       state. To delete a subdomain that's associated with a resource, first disassociate it by using
- *       the <code>UpdateSubdomainAssociation</code> action.</p>
- *          <p>When you delete a top-level subdomain that has nested subdomains, the nested subdomains
- *       continue to work, and the top-level subdomain changes to the <code>IMPLICIT</code>
- *       state.</p>
- *          <note>
- *             <p>After you delete a subdomain that was associated with a resource, the subdomain isn't
- *         available to other accounts for at least 30 days.</p>
- *          </note>
+ * Deletes a Lightsail subdomain.
+ *
+ * The subdomain must be in the `UNATTACHED` or `CREATE_FAILED` state. To delete a subdomain that's associated with a resource, first
+ * disassociate it by using the `UpdateSubdomainAssociation` action.
+ *
+ * When you delete a top-level subdomain that has nested subdomains, the nested subdomains continue to work, and the top-level subdomain
+ * changes to the `IMPLICIT` state.
+ *
+ * > **Note:** After you delete a subdomain that was associated with a resource, the subdomain isn't available to other accounts for at
+ * > least 30 days.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -140,34 +140,35 @@ export interface DeleteSubdomainCommandOutput extends DeleteSubdomainResult, __M
  * @see {@link LightsailClientResolvedConfig | config} for LightsailClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>Lightsail throws this exception when the user cannot be authenticated or uses invalid
- *       credentials to access a resource.</p>
+ *
+ * Lightsail throws this exception when the user cannot be authenticated or uses invalid credentials to access a resource.
  *
  * @throws {@link InvalidInputException} (client fault)
- *  <p>Lightsail throws this exception when user input does not conform to the validation rules
- *       of an input field.</p>
- *          <note>
- *             <p>Domain and distribution APIs are only available in the N. Virginia
- *           (<code>us-east-1</code>) Amazon Web Services Region. Please set your Amazon Web Services
- *         Region configuration to <code>us-east-1</code> to create, view, or edit these
- *         resources.</p>
- *          </note>
+ *
+ * Lightsail throws this exception when user input does not conform to the validation rules of an input field.
+ *
+ * > **Note:** Domain and distribution APIs are only available in the N. Virginia (`us-east-1`) Amazon Web Services Region. Please set
+ * > your Amazon Web Services Region configuration to `us-east-1` to create, view, or edit these resources.
  *
  * @throws {@link NotFoundException} (client fault)
- *  <p>Lightsail throws this exception when it cannot find a resource.</p>
+ *
+ * Lightsail throws this exception when it cannot find a resource.
  *
  * @throws {@link OperationFailureException} (client fault)
- *  <p>Lightsail throws this exception when an operation fails to execute.</p>
+ *
+ * Lightsail throws this exception when an operation fails to execute.
  *
  * @throws {@link ServiceException} (server fault)
- *  <p>A general service exception.</p>
+ *
+ * A general service exception.
  *
  * @throws {@link UnauthenticatedException} (client fault)
- *  <p>Lightsail throws this exception when the user has not been authenticated.</p>
+ *
+ * Lightsail throws this exception when the user has not been authenticated.
  *
  * @throws {@link LightsailServiceException}
- * <p>Base exception class for all service exceptions from Lightsail service.</p>
  *
+ * Base exception class for all service exceptions from Lightsail service.
  *
  * @public
  */

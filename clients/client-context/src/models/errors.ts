@@ -6,7 +6,8 @@ import type { ResourceType, ValidationExceptionReason } from "./enums";
 import type { ValidationExceptionField } from "./models_0";
 
 /**
- * <p>You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.</p>
+ * You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.
+ *
  * @public
  */
 export class AccessDeniedException extends __BaseException {
@@ -27,7 +28,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.</p>
+ * The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.
+ *
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -35,13 +37,25 @@ export class ConflictException extends __BaseException {
   readonly name = "ConflictException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The ID of the resource that caused the conflict. When several resources caused it, a comma-separated list of their IDs.</p>
+   * The ID of the resource that caused the conflict. When several resources caused it, a comma-separated list of their IDs.
+   *
    * @public
    */
   resourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that caused the conflict.</p> <p>Valid values:</p> <ul> <li> <p> <code>agent-context</code> - An agent context.</p> </li> <li> <p> <code>connection</code> - A connection.</p> </li> <li> <p> <code>curation-policy</code> - A curation policy.</p> </li> <li> <p> <code>evaluation</code> - Reserved for future use.</p> </li> <li> <p> <code>ontology</code> - An ontology.</p> </li> <li> <p> <code>ontology-induction</code> - An ontology induction.</p> </li> <li> <p> <code>resource-policy</code> - A resource-based policy.</p> </li> </ul>
+   * The type of the resource that caused the conflict.
+   *
+   * Valid values:
+   *
+   * - `agent-context` - An agent context.
+   * - `connection` - A connection.
+   * - `curation-policy` - A curation policy.
+   * - `evaluation` - Reserved for future use.
+   * - `ontology` - An ontology.
+   * - `ontology-induction` - An ontology induction.
+   * - `resource-policy` - A resource-based policy.
+   *
    * @public
    */
   resourceType?: ResourceType | undefined;
@@ -62,7 +76,8 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>The request failed because of an internal error. Retry the request.</p>
+ * The request failed because of an internal error. Retry the request.
+ *
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -84,7 +99,8 @@ export class InternalServerException extends __BaseException {
 }
 
 /**
- * <p>The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.</p>
+ * The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.
+ *
  * @public
  */
 export class ResourceNotFoundException extends __BaseException {
@@ -92,13 +108,25 @@ export class ResourceNotFoundException extends __BaseException {
   readonly name = "ResourceNotFoundException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The ID of the resource that was not found.</p>
+   * The ID of the resource that was not found.
+   *
    * @public
    */
   resourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that wasn't found.</p> <p>Valid values:</p> <ul> <li> <p> <code>agent-context</code> - An agent context.</p> </li> <li> <p> <code>connection</code> - A connection.</p> </li> <li> <p> <code>curation-policy</code> - A curation policy.</p> </li> <li> <p> <code>evaluation</code> - Reserved for future use.</p> </li> <li> <p> <code>ontology</code> - An ontology.</p> </li> <li> <p> <code>ontology-induction</code> - An ontology induction.</p> </li> <li> <p> <code>resource-policy</code> - A resource-based policy.</p> </li> </ul>
+   * The type of the resource that wasn't found.
+   *
+   * Valid values:
+   *
+   * - `agent-context` - An agent context.
+   * - `connection` - A connection.
+   * - `curation-policy` - A curation policy.
+   * - `evaluation` - Reserved for future use.
+   * - `ontology` - An ontology.
+   * - `ontology-induction` - An ontology induction.
+   * - `resource-policy` - A resource-based policy.
+   *
    * @public
    */
   resourceType?: ResourceType | undefined;
@@ -119,7 +147,8 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The request was denied because it exceeded a request rate quota. Wait, then retry the request.</p>
+ * The request was denied because it exceeded a request rate quota. Wait, then retry the request.
+ *
  * @public
  */
 export class ThrottlingException extends __BaseException {
@@ -130,19 +159,22 @@ export class ThrottlingException extends __BaseException {
     throttling: true,
   };
   /**
-   * <p>The code of the service whose quota throttled the request.</p>
+   * The code of the service whose quota throttled the request.
+   *
    * @public
    */
   serviceCode?: string | undefined;
 
   /**
-   * <p>The code of the quota that throttled the request.</p>
+   * The code of the quota that throttled the request.
+   *
    * @public
    */
   quotaCode?: string | undefined;
 
   /**
-   * <p>The number of seconds to wait before you retry the request, if AWS Context provides one.</p>
+   * The number of seconds to wait before you retry the request, if AWS Context provides one.
+   *
    * @public
    */
   retryAfterSeconds?: number | undefined;
@@ -164,7 +196,8 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.</p>
+ * The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.
+ *
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -172,13 +205,20 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The reason that the input failed validation. Valid values:</p> <ul> <li> <p> <code>unknownOperation</code> - The operation isn't recognized.</p> </li> <li> <p> <code>cannotParse</code> - The request couldn't be parsed.</p> </li> <li> <p> <code>fieldValidationFailed</code> - One or more fields failed validation. <code>fieldList</code> describes them.</p> </li> <li> <p> <code>other</code> - Another reason. <code>message</code> describes it.</p> </li> </ul>
+   * The reason that the input failed validation. Valid values:
+   *
+   * - `unknownOperation` - The operation isn't recognized.
+   * - `cannotParse` - The request couldn't be parsed.
+   * - `fieldValidationFailed` - One or more fields failed validation. `fieldList` describes them.
+   * - `other` - Another reason. `message` describes it.
+   *
    * @public
    */
   reason: ValidationExceptionReason | undefined;
 
   /**
-   * <p>The fields that failed validation, each with a message that describes why.</p>
+   * The fields that failed validation, each with a message that describes why.
+   *
    * @public
    */
   fieldList?: ValidationExceptionField[] | undefined;
@@ -199,7 +239,8 @@ export class ValidationException extends __BaseException {
 }
 
 /**
- * <p>The request would exceed a service quota. Check the quota that <code>quotaCode</code> names, reduce your usage, and then retry the request.</p>
+ * The request would exceed a service quota. Check the quota that `quotaCode` names, reduce your usage, and then retry the request.
+ *
  * @public
  */
 export class ServiceQuotaExceededException extends __BaseException {
@@ -207,25 +248,39 @@ export class ServiceQuotaExceededException extends __BaseException {
   readonly name = "ServiceQuotaExceededException" as const;
   readonly $fault = "client" as const;
   /**
-   * <p>The code of the quota that the request would exceed.</p>
+   * The code of the quota that the request would exceed.
+   *
    * @public
    */
   quotaCode?: string | undefined;
 
   /**
-   * <p>The code of the service that owns the quota.</p>
+   * The code of the service that owns the quota.
+   *
    * @public
    */
   serviceCode?: string | undefined;
 
   /**
-   * <p>The ID of the resource that the quota applies to.</p>
+   * The ID of the resource that the quota applies to.
+   *
    * @public
    */
   resourceId?: string | undefined;
 
   /**
-   * <p>The type of the resource that the quota applies to.</p> <p>Valid values:</p> <ul> <li> <p> <code>agent-context</code> - An agent context.</p> </li> <li> <p> <code>connection</code> - A connection.</p> </li> <li> <p> <code>curation-policy</code> - A curation policy.</p> </li> <li> <p> <code>evaluation</code> - Reserved for future use.</p> </li> <li> <p> <code>ontology</code> - An ontology.</p> </li> <li> <p> <code>ontology-induction</code> - An ontology induction.</p> </li> <li> <p> <code>resource-policy</code> - A resource-based policy.</p> </li> </ul>
+   * The type of the resource that the quota applies to.
+   *
+   * Valid values:
+   *
+   * - `agent-context` - An agent context.
+   * - `connection` - A connection.
+   * - `curation-policy` - A curation policy.
+   * - `evaluation` - Reserved for future use.
+   * - `ontology` - An ontology.
+   * - `ontology-induction` - An ontology induction.
+   * - `resource-policy` - A resource-based policy.
+   *
    * @public
    */
   resourceType?: ResourceType | undefined;

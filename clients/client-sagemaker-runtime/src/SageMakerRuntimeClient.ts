@@ -248,7 +248,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -290,12 +291,14 @@ export type SageMakerRuntimeClientResolvedConfigType = __SmithyResolvedConfigura
 /**
  * @public
  *
- *  The resolved configuration interface of SageMakerRuntimeClient class. This is resolved and normalized from the {@link SageMakerRuntimeClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of SageMakerRuntimeClient class. This is resolved and normalized from the
+ *  {@link SageMakerRuntimeClientConfig | constructor configuration interface}.
  */
 export interface SageMakerRuntimeClientResolvedConfig extends SageMakerRuntimeClientResolvedConfigType {}
 
 /**
- * <p> The Amazon SageMaker AI runtime API. </p>
+ * The Amazon SageMaker AI runtime API.
+ *
  * @public
  */
 export class SageMakerRuntimeClient extends __Client<
@@ -305,7 +308,8 @@ export class SageMakerRuntimeClient extends __Client<
   SageMakerRuntimeClientResolvedConfig
 > {
   /**
-   * The resolved configuration of SageMakerRuntimeClient class. This is resolved and normalized from the {@link SageMakerRuntimeClientConfig | constructor configuration interface}.
+   * The resolved configuration of SageMakerRuntimeClient class. This is resolved and normalized from the
+   * {@link SageMakerRuntimeClientConfig | constructor configuration interface}.
    */
   readonly config: SageMakerRuntimeClientResolvedConfig;
 

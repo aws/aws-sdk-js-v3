@@ -492,7 +492,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -532,23 +533,23 @@ export type DataSyncClientResolvedConfigType = __SmithyResolvedConfiguration<__H
 /**
  * @public
  *
- *  The resolved configuration interface of DataSyncClient class. This is resolved and normalized from the {@link DataSyncClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of DataSyncClient class. This is resolved and normalized from the
+ *  {@link DataSyncClientConfig | constructor configuration interface}.
  */
 export interface DataSyncClientResolvedConfig extends DataSyncClientResolvedConfigType {}
 
 /**
- * <fullname>DataSync</fullname>
- *          <p>In addition to the Amazon Web Services Management Console and Amazon Web Services Command Line Interface,
- *       you can use the DataSync API to configure and manage DataSync with the
- *       <a href="http://aws.amazon.com/developer/tools/">Amazon Web Services SDKs</a>.</p>
- *          <p>DataSync is an online data movement service that simplifies data
- *       migration and helps you quickly, easily, and securely transfer your file or object data to,
- *       from, and between Amazon Web Services storage services.</p>
- *          <p>This API interface reference includes documentation for using DataSync
- *       programmatically. For complete information, see the <i>
- *                <a href="https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html">DataSync User
- *           Guide</a>
- *             </i>.</p>
+ * DataSync
+ *
+ * In addition to the Amazon Web Services Management Console and Amazon Web Services Command Line Interface, you can use the DataSync API
+ * to configure and manage DataSync with the [Amazon Web Services SDKs](http://aws.amazon.com/developer/tools/).
+ *
+ * DataSync is an online data movement service that simplifies data migration and helps you quickly, easily, and securely transfer your
+ * file or object data to, from, and between Amazon Web Services storage services.
+ *
+ * This API interface reference includes documentation for using DataSync programmatically. For complete information, see the *[DataSync
+ * User Guide](https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html)* .
+ *
  * @public
  */
 export class DataSyncClient extends __Client<
@@ -558,7 +559,8 @@ export class DataSyncClient extends __Client<
   DataSyncClientResolvedConfig
 > {
   /**
-   * The resolved configuration of DataSyncClient class. This is resolved and normalized from the {@link DataSyncClientConfig | constructor configuration interface}.
+   * The resolved configuration of DataSyncClient class. This is resolved and normalized from the
+   * {@link DataSyncClientConfig | constructor configuration interface}.
    */
   readonly config: DataSyncClientResolvedConfig;
 

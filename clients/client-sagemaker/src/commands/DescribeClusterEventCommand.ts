@@ -23,7 +23,9 @@ export interface DescribeClusterEventCommandInput extends DescribeClusterEventRe
 export interface DescribeClusterEventCommandOutput extends DescribeClusterEventResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves detailed information about a specific event for a given HyperPod cluster. This functionality is only supported when the <code>NodeProvisioningMode</code> is set to <code>Continuous</code>.</p>
+ * Retrieves detailed information about a specific event for a given HyperPod cluster. This functionality is only supported when the
+ * `NodeProvisioningMode` is set to `Continuous`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -127,11 +129,12 @@ export interface DescribeClusterEventCommandOutput extends DescribeClusterEventR
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

@@ -402,7 +402,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -442,12 +443,20 @@ export type ConnectCasesClientResolvedConfigType = __SmithyResolvedConfiguration
 /**
  * @public
  *
- *  The resolved configuration interface of ConnectCasesClient class. This is resolved and normalized from the {@link ConnectCasesClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ConnectCasesClient class. This is resolved and normalized from the
+ *  {@link ConnectCasesClientConfig | constructor configuration interface}.
  */
 export interface ConnectCasesClientResolvedConfig extends ConnectCasesClientResolvedConfigType {}
 
 /**
- * <ul> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Cases.html">Cases actions</a> </p> </li> <li> <p> <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Cases.html">Cases data types</a> </p> </li> </ul> <p>With Connect Customer Cases, your agents can track and manage customer issues that require multiple interactions, follow-up tasks, and teams in your contact center. A case represents a customer issue. It records the issue, the steps and interactions taken to resolve the issue, and the outcome. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/cases.html">Connect Customer Cases</a> in the <i>Connect Customer Administrator Guide</i>.</p>
+ * - [Cases actions](https://docs.aws.amazon.com/connect/latest/APIReference/API_Operations_Amazon_Connect_Cases.html)
+ * - [Cases data types](https://docs.aws.amazon.com/connect/latest/APIReference/API_Types_Amazon_Connect_Cases.html)
+ *
+ * With Connect Customer Cases, your agents can track and manage customer issues that require multiple interactions, follow-up tasks, and
+ * teams in your contact center. A case represents a customer issue. It records the issue, the steps and interactions taken to resolve the
+ * issue, and the outcome. For more information, see [Connect Customer
+ * Cases](https://docs.aws.amazon.com/connect/latest/adminguide/cases.html) in the *Connect Customer Administrator Guide*.
+ *
  * @public
  */
 export class ConnectCasesClient extends __Client<
@@ -457,7 +466,8 @@ export class ConnectCasesClient extends __Client<
   ConnectCasesClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ConnectCasesClient class. This is resolved and normalized from the {@link ConnectCasesClientConfig | constructor configuration interface}.
+   * The resolved configuration of ConnectCasesClient class. This is resolved and normalized from the
+   * {@link ConnectCasesClientConfig | constructor configuration interface}.
    */
   readonly config: ConnectCasesClientResolvedConfig;
 

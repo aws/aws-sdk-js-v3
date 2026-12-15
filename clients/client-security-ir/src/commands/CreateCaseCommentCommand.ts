@@ -23,7 +23,8 @@ export interface CreateCaseCommentCommandInput extends CreateCaseCommentRequest 
 export interface CreateCaseCommentCommandOutput extends CreateCaseCommentResponse, __MetadataBearer {}
 
 /**
- * <p>Adds a comment to an existing case.</p>
+ * Adds a comment to an existing case.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,35 +53,34 @@ export interface CreateCaseCommentCommandOutput extends CreateCaseCommentRespons
  * @see {@link SecurityIRClientResolvedConfig | config} for SecurityIRClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p/>
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
+ *
+ * Returned when there is a conflict with the current state of the resource.
+ *
+ * For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p/>
  *
  * @throws {@link InvalidTokenException} (client fault)
- *  <p/>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p/>
  *
  * @throws {@link SecurityIncidentResponseNotActiveException} (client fault)
- *  <p/>
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p/>
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p/>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
+ *
+ * Returned when the request contains invalid parameters.
+ *
+ * For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.
  *
  * @throws {@link SecurityIRServiceException}
- * <p>Base exception class for all service exceptions from SecurityIR service.</p>
  *
+ * Base exception class for all service exceptions from SecurityIR service.
  *
  * @example Invoke CreateCaseComment
  * ```javascript

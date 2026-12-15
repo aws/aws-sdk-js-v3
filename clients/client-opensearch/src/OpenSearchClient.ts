@@ -774,7 +774,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -814,16 +815,17 @@ export type OpenSearchClientResolvedConfigType = __SmithyResolvedConfiguration<_
 /**
  * @public
  *
- *  The resolved configuration interface of OpenSearchClient class. This is resolved and normalized from the {@link OpenSearchClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of OpenSearchClient class. This is resolved and normalized from the
+ *  {@link OpenSearchClientConfig | constructor configuration interface}.
  */
 export interface OpenSearchClientResolvedConfig extends OpenSearchClientResolvedConfigType {}
 
 /**
- * <p>Use the Amazon OpenSearch Service configuration API to create, configure, and manage
- *             OpenSearch Service domains. The endpoint for configuration service requests is Region
- *             specific: es.<i>region</i>.amazonaws.com. For example,
- *             es.us-east-1.amazonaws.com. For a current list of supported Regions and endpoints, see
- *                 <a href="https://docs.aws.amazon.com/general/latest/gr/rande.html#service-regions">Amazon Web Services service endpoints</a>.</p>
+ * Use the Amazon OpenSearch Service configuration API to create, configure, and manage OpenSearch Service domains. The endpoint for
+ * configuration service requests is Region specific: es.*region*.amazonaws.com. For example, es.us-east-1.amazonaws.com. For a current
+ * list of supported Regions and endpoints, see [Amazon Web Services service
+ * endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html#service-regions).
+ *
  * @public
  */
 export class OpenSearchClient extends __Client<
@@ -833,7 +835,8 @@ export class OpenSearchClient extends __Client<
   OpenSearchClientResolvedConfig
 > {
   /**
-   * The resolved configuration of OpenSearchClient class. This is resolved and normalized from the {@link OpenSearchClientConfig | constructor configuration interface}.
+   * The resolved configuration of OpenSearchClient class. This is resolved and normalized from the
+   * {@link OpenSearchClientConfig | constructor configuration interface}.
    */
   readonly config: OpenSearchClientResolvedConfig;
 

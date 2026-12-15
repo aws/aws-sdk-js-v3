@@ -23,7 +23,12 @@ export interface DescribeInferenceRouterCommandInput extends DescribeInferenceRo
 export interface DescribeInferenceRouterCommandOutput extends DescribeInferenceRouterOutput, __MetadataBearer {}
 
 /**
- * <p>Returns information about an inference router, including the routing status of each destination.</p> <p>SageMaker AI checks each destination with your permissions when you call this operation, so callers with different permissions can see a different <code>RoutingStatus</code>. To get the router's tags, use <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListTags.html">ListTags</a>.</p>
+ * Returns information about an inference router, including the routing status of each destination.
+ *
+ * SageMaker AI checks each destination with your permissions when you call this operation, so callers with different permissions can see
+ * a different `RoutingStatus`. To get the router's tags, use
+ * [ListTags](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListTags.html).
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -81,11 +86,12 @@ export interface DescribeInferenceRouterCommandOutput extends DescribeInferenceR
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

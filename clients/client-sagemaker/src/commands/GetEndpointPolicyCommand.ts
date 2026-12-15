@@ -23,7 +23,9 @@ export interface GetEndpointPolicyCommandInput extends GetEndpointPolicyRequest 
 export interface GetEndpointPolicyCommandOutput extends GetEndpointPolicyResponse, __MetadataBearer {}
 
 /**
- * <p>Returns the resource-based policy that is attached to an endpoint. If the endpoint doesn't have a policy, you get a <code>ValidationException</code>.</p>
+ * Returns the resource-based policy that is attached to an endpoint. If the endpoint doesn't have a policy, you get a
+ * `ValidationException`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,11 +54,12 @@ export interface GetEndpointPolicyCommandOutput extends GetEndpointPolicyRespons
  * @see {@link SageMakerClientResolvedConfig | config} for SageMakerClient's `config` shape.
  *
  * @throws {@link ResourceNotFound} (client fault)
- *  <p>Resource being access is not found.</p>
+ *
+ * Resource being access is not found.
  *
  * @throws {@link SageMakerServiceException}
- * <p>Base exception class for all service exceptions from SageMaker service.</p>
  *
+ * Base exception class for all service exceptions from SageMaker service.
  *
  * @public
  */

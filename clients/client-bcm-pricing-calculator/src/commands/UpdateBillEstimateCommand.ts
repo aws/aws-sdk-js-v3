@@ -23,7 +23,8 @@ export interface UpdateBillEstimateCommandInput extends UpdateBillEstimateReques
 export interface UpdateBillEstimateCommandOutput extends UpdateBillEstimateResponse, __MetadataBearer {}
 
 /**
- * <p> Updates an existing bill estimate. </p>
+ * Updates an existing bill estimate.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -88,29 +89,38 @@ export interface UpdateBillEstimateCommandOutput extends UpdateBillEstimateRespo
  * @see {@link BCMPricingCalculatorClientResolvedConfig | config} for BCMPricingCalculatorClient's `config` shape.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p> The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request. </p>
+ *
+ * The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the
+ * request.
  *
  * @throws {@link DataUnavailableException} (client fault)
- *  <p> The requested data is currently unavailable. </p>
+ *
+ * The requested data is currently unavailable.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p> The specified resource wasn't found. </p>
+ *
+ * The specified resource wasn't found.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p> The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again. </p>
+ *
+ * The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required
+ * permissions and try again.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p> An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support. </p>
+ *
+ * An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p> The request was denied due to request throttling. </p>
+ *
+ * The request was denied due to request throttling.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p> The input provided fails to satisfy the constraints specified by an Amazon Web Services service. </p>
+ *
+ * The input provided fails to satisfy the constraints specified by an Amazon Web Services service.
  *
  * @throws {@link BCMPricingCalculatorServiceException}
- * <p>Base exception class for all service exceptions from BCMPricingCalculator service.</p>
  *
+ * Base exception class for all service exceptions from BCMPricingCalculator service.
  *
  * @public
  */

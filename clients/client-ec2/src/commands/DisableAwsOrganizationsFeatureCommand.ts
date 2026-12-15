@@ -23,13 +23,16 @@ export interface DisableAwsOrganizationsFeatureCommandInput extends DisableAwsOr
 export interface DisableAwsOrganizationsFeatureCommandOutput extends DisableAwsOrganizationsFeatureResult, __MetadataBearer {}
 
 /**
- * <p>Disables the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations for your
- *       organization in the specified Amazon Web Services Region. Call this operation from the management account
- *       or the delegated administrator for Amazon EC2.</p>
- *          <p>Disabling image organization path stamping stops Amazon EC2 from recording the organization
- *       path on new AMIs. AMIs that already have an organization path keep it.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features">Manage image organization path stamping</a> in the
- *         <i>Amazon EC2 User Guide</i>.</p>
+ * Disables the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the
+ * specified Amazon Web Services Region. Call this operation from the management account or the delegated administrator for Amazon EC2.
+ *
+ * Disabling image organization path stamping stops Amazon EC2 from recording the organization path on new AMIs. AMIs that already have an
+ * organization path keep it.
+ *
+ * For more information, see [Manage image organization path
+ * stamping](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-organizations-enable.html#ec2-organizations-manage-features) in
+ * the *Amazon EC2 User Guide*.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -57,8 +60,8 @@ export interface DisableAwsOrganizationsFeatureCommandOutput extends DisableAwsO
  * @see {@link EC2ClientResolvedConfig | config} for EC2Client's `config` shape.
  *
  * @throws {@link EC2ServiceException}
- * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ * Base exception class for all service exceptions from EC2 service.
  *
  * @example To disable a feature of the EC2 integration with AWS Organizations
  * ```javascript

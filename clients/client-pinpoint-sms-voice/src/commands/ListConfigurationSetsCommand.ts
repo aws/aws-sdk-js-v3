@@ -57,14 +57,15 @@ export interface ListConfigurationSetsCommandOutput extends ListConfigurationSet
  *  The input you provided is invalid.
  *
  * @throws {@link InternalServiceErrorException} (server fault)
- *  The API encountered an unexpected error and couldn't complete the request. You might be able to successfully issue the request again in the future.
+ *  The API encountered an unexpected error and couldn't complete the request. You might be able to successfully issue the request again
+ *  in the future.
  *
  * @throws {@link TooManyRequestsException} (client fault)
  *  You've issued too many requests to the resource. Wait a few minutes, and then try again.
  *
  * @throws {@link PinpointSMSVoiceServiceException}
- * <p>Base exception class for all service exceptions from PinpointSMSVoice service.</p>
  *
+ * Base exception class for all service exceptions from PinpointSMSVoice service.
  *
  * @public
  */

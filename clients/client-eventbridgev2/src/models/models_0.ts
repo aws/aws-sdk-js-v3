@@ -29,24 +29,29 @@ import type {
 } from "./enums";
 
 /**
- * <p>Encryption configuration for an event bus.</p>
+ * Encryption configuration for an event bus.
+ *
  * @public
  */
 export interface EncryptionConfiguration {
   /**
-   * <p>Identifier of the AWS KMS customer managed key used to encrypt events: a key ID, key ARN, alias name, or alias ARN. When absent, events are encrypted with an AWS owned key.</p>
+   * Identifier of the AWS KMS customer managed key used to encrypt events: a key ID, key ARN, alias name, or alias ARN. When absent, events
+   * are encrypted with an AWS owned key.
+   *
    * @public
    */
   KmsKeyIdentifier?: string | undefined;
 }
 
 /**
- * <p>Event storage configuration for an event bus.</p>
+ * Event storage configuration for an event bus.
+ *
  * @public
  */
 export interface StorageConfiguration {
   /**
-   * <p>Number of days events are retained on the event bus.</p>
+   * Number of days events are retained on the event bus.
+   *
    * @public
    */
   RetentionPeriodInDays?: number | undefined;
@@ -57,55 +62,67 @@ export interface StorageConfiguration {
  */
 export interface CreateEventBusRequest {
   /**
-   * <p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>
+   * Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The
+   * grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the
+   * bus's ARN. The same type is used everywhere a bus name appears.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Encryption configuration for an event bus.</p>
+   * Encryption configuration for an event bus.
+   *
    * @public
    */
   EncryptionConfiguration?: EncryptionConfiguration | undefined;
 
   /**
-   * <p>Event storage configuration for an event bus.</p>
+   * Event storage configuration for an event bus.
+   *
    * @public
    */
   StorageConfiguration?: StorageConfiguration | undefined;
 
   /**
-   * <p>Tags attached to a resource, as key-value pairs.</p>
+   * Tags attached to a resource, as key-value pairs.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
+   * Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is
+   * omitted.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Event storage configuration of an event bus, as returned on reads.</p>
+ * Event storage configuration of an event bus, as returned on reads.
+ *
  * @public
  */
 export interface StorageConfigurationOutput {
   /**
-   * <p>Number of days events are retained on the event bus.</p>
+   * Number of days events are retained on the event bus.
+   *
    * @public
    */
   RetentionPeriodInDays?: number | undefined;
 
   /**
-   * <p>The earliest point in time from which stored events are available. Events older than this have expired from retention.</p>
+   * The earliest point in time from which stored events are available. Events older than this have expired from retention.
+   *
    * @public
    */
   RetentionWindowStartTime?: Date | undefined;
@@ -116,236 +133,319 @@ export interface StorageConfigurationOutput {
  */
 export interface CreateEventBusResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>
+   * Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The
+   * grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the
+   * bus's ARN. The same type is used everywhere a bus name appears.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Encryption configuration for an event bus.</p>
+   * Encryption configuration for an event bus.
+   *
    * @public
    */
   EncryptionConfiguration?: EncryptionConfiguration | undefined;
 
   /**
-   * <p>Event storage configuration of an event bus, as returned on reads.</p>
+   * Event storage configuration of an event bus, as returned on reads.
+   *
    * @public
    */
   StorageConfiguration?: StorageConfigurationOutput | undefined;
 
   /**
-   * <p>Lifecycle state of an event bus.</p> <ul> <li> <p>CREATING: Bus creation is in progress.</p> </li> <li> <p>CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with DeleteEventBus, then create a new bus.</p> </li> <li> <p>ACTIVE: Bus is fully operational and can accept events.</p> </li> <li> <p>UPDATING: Bus update is in progress.</p> </li> <li> <p>UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.</p> </li> <li> <p>DELETING: Bus deletion is actively in progress.</p> </li> <li> <p>DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.</p> </li> </ul>
+   * Lifecycle state of an event bus.
+   *
+   * - CREATING: Bus creation is in progress.
+   * - CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with
+   *   DeleteEventBus, then create a new bus.
+   * - ACTIVE: Bus is fully operational and can accept events.
+   * - UPDATING: Bus update is in progress.
+   * - UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.
+   * - DELETING: Bus deletion is actively in progress.
+   * - DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.
+   *
    * @public
    */
   State?: BusState | undefined;
 
   /**
-   * <p>Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE). It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.</p>
+   * Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE).
+   * It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous
+   * lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.
+   *
    * @public
    */
   StateReason?: string | undefined;
 
   /**
-   * <p>The time the event bus was created.</p>
+   * The time the event bus was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 }
 
 /**
- * <p>On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.</p>
+ * On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.
+ *
  * @public
  */
 export interface OnFailureConfiguration {
   /**
-   * <p>The ARN of the destination that receives events that could not be delivered. An Amazon SQS queue is the supported destination.</p>
+   * The ARN of the destination that receives events that could not be delivered. An Amazon SQS queue is the supported destination.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>Configuration for forwarding a single AWS service's events from the account's default event bus.</p>
+ * Configuration for forwarding a single AWS service's events from the account's default event bus.
+ *
  * @public
  */
 export interface AwsServiceEventsSourceConfiguration {
   /**
-   * <p>A single AWS service source identifier, e.g. "aws.s3". Wildcards and lists are rejected.</p>
+   * A single AWS service source identifier, e.g. "aws.s3". Wildcards and lists are rejected.
+   *
    * @public
    */
   AwsService: string | undefined;
 
   /**
-   * <p>A filter pattern, as a JSON string, that defines which of the service's events are forwarded to the event bus. Do not include source, account, or region as top-level fields. If no pattern is specified, all events from the service are forwarded.</p>
+   * A filter pattern, as a JSON string, that defines which of the service's events are forwarded to the event bus. Do not include source,
+   * account, or region as top-level fields. If no pattern is specified, all events from the service are forwarded.
+   *
    * @public
    */
   Pattern?: string | undefined;
 
   /**
-   * <p>The destination for events that could not be forwarded.</p>
+   * The destination for events that could not be forwarded.
+   *
    * @public
    */
   OnFailureConfiguration?: OnFailureConfiguration | undefined;
 }
 
 /**
- * <p>Configuration for forwarding a partner event source's events through a managed partner event bus.</p>
+ * Configuration for forwarding a partner event source's events through a managed partner event bus.
+ *
  * @public
  */
 export interface PartnerEventsSourceConfiguration {
   /**
-   * <p>ARN of the partner event source to forward. It is a partner-owned resource, so the account segment is empty: arn:aws:events:&lt;region&gt;::event-source/aws.partner/&lt;name&gt;.</p>
+   * ARN of the partner event source to forward. It is a partner-owned resource, so the account segment is empty:
+   * arn:aws:events:&lt;region&gt;::event-source/aws.partner/&lt;name&gt;.
+   *
    * @public
    */
   PartnerEventSourceArn: string | undefined;
 
   /**
-   * <p>A filter pattern, as a JSON string, that defines which of the partner event source's events are forwarded to the event bus. If no pattern is specified, all events from the partner event source are forwarded.</p>
+   * A filter pattern, as a JSON string, that defines which of the partner event source's events are forwarded to the event bus. If no
+   * pattern is specified, all events from the partner event source are forwarded.
+   *
    * @public
    */
   Pattern?: string | undefined;
 
   /**
-   * <p>Identifier of the AWS KMS customer managed key used to encrypt events: a key ID, key ARN, alias name, or alias ARN. When absent, events are encrypted with an AWS owned key.</p>
+   * Identifier of the AWS KMS customer managed key used to encrypt events: a key ID, key ARN, alias name, or alias ARN. When absent, events
+   * are encrypted with an AWS owned key.
+   *
    * @public
    */
   PartnerBusKmsKeyIdentifier?: string | undefined;
 
   /**
-   * <p>The destination for events that could not be forwarded, covering both the forwarding target and the managed partner event bus.</p>
+   * The destination for events that could not be forwarded, covering both the forwarding target and the managed partner event bus.
+   *
    * @public
    */
   OnFailureConfiguration?: OnFailureConfiguration | undefined;
 }
 
 /**
- * <p>The provider sends HTTP Basic authentication credentials: an Authorization header with the value "Basic " followed by the Base64 encoding of username:password. Supply both Username and Password, or omit both so that EventBridge generates the pair. Supplying only one fails with InvalidInputException. EventBridge stores both only in AWS Secrets Manager and never returns them, including from DescribeEventSource.</p>
+ * The provider sends HTTP Basic authentication credentials: an Authorization header with the value "Basic " followed by the Base64
+ * encoding of username:password. Supply both Username and Password, or omit both so that EventBridge generates the pair. Supplying only
+ * one fails with InvalidInputException. EventBridge stores both only in AWS Secrets Manager and never returns them, including from
+ * DescribeEventSource.
+ *
  * @public
  */
 export interface WebhookBasicHttpAuthConfiguration {
   /**
-   * <p>The username.</p>
+   * The username.
+   *
    * @public
    */
   Username?: string | undefined;
 
   /**
-   * <p>The password.</p>
+   * The password.
+   *
    * @public
    */
   Password?: string | undefined;
 }
 
 /**
- * <p>The provider signs each request with a hash-based message authentication code (HMAC) of the secret. Amazon EventBridge accepts the request if any signature in SignatureHttpHeader matches.</p>
+ * The provider signs each request with a hash-based message authentication code (HMAC) of the secret. Amazon EventBridge accepts the
+ * request if any signature in SignatureHttpHeader matches.
+ *
  * @public
  */
 export interface WebhookHmacAuthConfiguration {
   /**
-   * <p>The hash algorithm the provider uses to compute the signature.</p>
+   * The hash algorithm the provider uses to compute the signature.
+   *
    * @public
    */
   Algorithm: WebhookHmacAlgorithm | undefined;
 
   /**
-   * <p>How the provider encodes the signature in the header.</p>
+   * How the provider encodes the signature in the header.
+   *
    * @public
    */
   Encoding: WebhookHmacEncoding | undefined;
 
   /**
-   * <p>The name of the header that carries the signature, for example X-Hub-Signature-256. When TimestampHttpHeader names the same header, Delimiter, SignaturePrefix and TimestampPrefix are all required. Reserved names are rejected, as described on StaticTokenAuthConfiguration's TokenHttpHeader.</p>
+   * The name of the header that carries the signature, for example X-Hub-Signature-256. When TimestampHttpHeader names the same header,
+   * Delimiter, SignaturePrefix and TimestampPrefix are all required. Reserved names are rejected, as described on
+   * StaticTokenAuthConfiguration's TokenHttpHeader.
+   *
    * @public
    */
   SignatureHttpHeader: string | undefined;
 
   /**
-   * <p>The text that precedes the signature in the header value, for example sha256=. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.</p>
+   * The text that precedes the signature in the header value, for example sha256=. Required when TimestampHttpHeader is the same header as
+   * SignatureHttpHeader.
+   *
    * @public
    */
   SignaturePrefix?: string | undefined;
 
   /**
-   * <p>The separator between parts of the signature header value, for example a comma for a header value of t=1727816400,v1=&lt;signature&gt;, or a space when the header carries several signatures. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.</p>
+   * The separator between parts of the signature header value, for example a comma for a header value of t=1727816400,v1=&lt;signature&gt;,
+   * or a space when the header carries several signatures. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
+   *
    * @public
    */
   Delimiter?: string | undefined;
 
   /**
-   * <p>The name of the header that carries the request timestamp. Required when SignedMessageComposition is TIMESTAMP_DOT_BODY or MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY, or when TimestampToleranceInSeconds is set. Not allowed when SignedMessageComposition is BODY, because BODY does not sign the timestamp. Reserved names are rejected, as described on StaticTokenAuthConfiguration's TokenHttpHeader.</p>
+   * The name of the header that carries the request timestamp. Required when SignedMessageComposition is TIMESTAMP_DOT_BODY or
+   * MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY, or when TimestampToleranceInSeconds is set. Not allowed when SignedMessageComposition is BODY,
+   * because BODY does not sign the timestamp. Reserved names are rejected, as described on StaticTokenAuthConfiguration's TokenHttpHeader.
+   *
    * @public
    */
   TimestampHttpHeader?: string | undefined;
 
   /**
-   * <p>The text that precedes the timestamp in the header value, for example t=. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.</p>
+   * The text that precedes the timestamp in the header value, for example t=. Required when TimestampHttpHeader is the same header as
+   * SignatureHttpHeader.
+   *
    * @public
    */
   TimestampPrefix?: string | undefined;
 
   /**
-   * <p>The maximum difference, in seconds, allowed between the request timestamp and the time EventBridge receives the request. Requests outside this window are rejected. The default is 300 seconds. Requires TimestampHttpHeader. Not allowed when SignedMessageComposition is BODY, because BODY does not sign the timestamp.</p>
+   * The maximum difference, in seconds, allowed between the request timestamp and the time EventBridge receives the request. Requests
+   * outside this window are rejected. The default is 300 seconds. Requires TimestampHttpHeader. Not allowed when SignedMessageComposition
+   * is BODY, because BODY does not sign the timestamp.
+   *
    * @public
    */
   TimestampToleranceInSeconds?: number | undefined;
 
   /**
-   * <p>The name of the header that carries the message ID. Required when SignedMessageComposition is MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY. Requests whose message ID contains a period (.) are rejected. Reserved names are rejected, as described on StaticTokenAuthConfiguration's TokenHttpHeader.</p>
+   * The name of the header that carries the message ID. Required when SignedMessageComposition is MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY.
+   * Requests whose message ID contains a period (.) are rejected. Reserved names are rejected, as described on
+   * StaticTokenAuthConfiguration's TokenHttpHeader.
+   *
    * @public
    */
   MessageIdHttpHeader?: string | undefined;
 
   /**
-   * <p>How the provider assembles the message it signs from the request.</p> <ul> <li> <p>BODY - The request body alone. BODY provides no replay protection.</p> </li> <li> <p>TIMESTAMP_DOT_BODY - &lt;timestamp&gt;.&lt;body&gt;. Requires TimestampHttpHeader.</p> </li> <li> <p>MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY - &lt;messageId&gt;.&lt;timestamp&gt;.&lt;body&gt;, as in the Standard Webhooks specification. Requires TimestampHttpHeader and MessageIdHttpHeader.</p> </li> </ul>
+   * How the provider assembles the message it signs from the request.
+   *
+   * - BODY - The request body alone. BODY provides no replay protection.
+   * - TIMESTAMP_DOT_BODY - &lt;timestamp&gt;.&lt;body&gt;. Requires TimestampHttpHeader.
+   * - MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY - &lt;messageId&gt;.&lt;timestamp&gt;.&lt;body&gt;, as in the Standard Webhooks specification.
+   *   Requires TimestampHttpHeader and MessageIdHttpHeader.
+   *
    * @public
    */
   SignedMessageComposition: WebhookSignedMessageComposition | undefined;
 
   /**
-   * <p>The signing key shared with the provider. If you omit it, EventBridge generates one. EventBridge stores the key only in AWS Secrets Manager and never returns it, including from DescribeEventSource. The key must be 16 to 512 bytes; with BASE64 SecretEncoding, this is measured after decoding.</p>
+   * The signing key shared with the provider. If you omit it, EventBridge generates one. EventBridge stores the key only in AWS Secrets
+   * Manager and never returns it, including from DescribeEventSource. The key must be 16 to 512 bytes; with BASE64 SecretEncoding, this is
+   * measured after decoding.
+   *
    * @public
    */
   SecretValue?: string | undefined;
 
   /**
-   * <p>How the secret is encoded. RAW uses the secret's characters as the signing key. BASE64 decodes the secret first, as providers that follow the Standard Webhooks specification require. The default is RAW.</p>
+   * How the secret is encoded. RAW uses the secret's characters as the signing key. BASE64 decodes the secret first, as providers that
+   * follow the Standard Webhooks specification require. The default is RAW.
+   *
    * @public
    */
   SecretEncoding?: WebhookSecretEncoding | undefined;
 }
 
 /**
- * <p>The provider sends the secret as the value of an HTTP header.</p>
+ * The provider sends the secret as the value of an HTTP header.
+ *
  * @public
  */
 export interface WebhookStaticTokenAuthConfiguration {
   /**
-   * <p>The name of the header that carries the secret, for example X-Webhook-Secret. Reserved names are rejected: the names EventBridge's edge writes, such as Host and the X-Forwarded-* family, and the hop-by-hop and framing names an HTTP intermediary may rewrite, such as Connection and Content-Length. Authorization is allowed.</p>
+   * The name of the header that carries the secret, for example X-Webhook-Secret. Reserved names are rejected: the names EventBridge's edge
+   * writes, such as Host and the X-Forwarded-* family, and the hop-by-hop and framing names an HTTP intermediary may rewrite, such as
+   * Connection and Content-Length. Authorization is allowed.
+   *
    * @public
    */
   TokenHttpHeader: string | undefined;
 
   /**
-   * <p>The token the provider sends in the header. If you omit it, EventBridge generates one. EventBridge stores the token only in AWS Secrets Manager and never returns it, including from DescribeEventSource. EventBridge compares it against the entire header value, so a provider that sends Authorization: Bearer &lt;token&gt; needs SecretValue to include the "Bearer " prefix.</p>
+   * The token the provider sends in the header. If you omit it, EventBridge generates one. EventBridge stores the token only in AWS Secrets
+   * Manager and never returns it, including from DescribeEventSource. EventBridge compares it against the entire header value, so a
+   * provider that sends Authorization: Bearer &lt;token&gt; needs SecretValue to include the "Bearer " prefix.
+   *
    * @public
    */
   SecretValue?: string | undefined;
 }
 
 /**
- * <p>How the provider authenticates its webhook requests. Exactly one variant must be set.</p>
+ * How the provider authenticates its webhook requests. Exactly one variant must be set.
+ *
  * @public
  */
 export type WebhookAuthConfiguration =
@@ -359,7 +459,8 @@ export type WebhookAuthConfiguration =
  */
 export namespace WebhookAuthConfiguration {
   /**
-   * <p>The provider sends a static token in an HTTP header.</p>
+   * The provider sends a static token in an HTTP header.
+   *
    * @public
    */
   export interface StaticTokenAuthConfigurationMember {
@@ -370,7 +471,8 @@ export namespace WebhookAuthConfiguration {
   }
 
   /**
-   * <p>The provider uses HTTP Basic authentication.</p>
+   * The provider uses HTTP Basic authentication.
+   *
    * @public
    */
   export interface BasicHttpAuthConfigurationMember {
@@ -381,7 +483,8 @@ export namespace WebhookAuthConfiguration {
   }
 
   /**
-   * <p>The provider signs each request with an HMAC of the secret.</p>
+   * The provider signs each request with an HMAC of the secret.
+   *
    * @public
    */
   export interface HmacAuthConfigurationMember {
@@ -414,79 +517,99 @@ export namespace WebhookAuthConfiguration {
 }
 
 /**
- * <p>Deduplication settings for a webhook EventSource's events.</p>
+ * Deduplication settings for a webhook EventSource's events.
+ *
  * @public
  */
 export interface WebhookDeduplicationConfiguration {
   /**
-   * <p>How duplicate events are detected.</p>
+   * How duplicate events are detected.
+   *
    * @public
    */
   DeduplicationType: WebhookDeduplicationType | undefined;
 }
 
 /**
- * <p>Log configuration for a resource that delivers vended logs: a subscriber or a webhook EventSource.</p>
+ * Log configuration for a resource that delivers vended logs: a subscriber or a webhook EventSource.
+ *
  * @public
  */
 export interface LogConfiguration {
   /**
-   * <p>Minimum log level. Records below this level are not emitted. Defaults to OFF.</p>
+   * Minimum log level. Records below this level are not emitted. Defaults to OFF.
+   *
    * @public
    */
   Level?: LogLevel | undefined;
 
   /**
-   * <p>Whether the customer event payload is embedded in log records. Defaults to ON_ERROR_ONLY.</p>
+   * Whether the customer event payload is embedded in log records. Defaults to ON_ERROR_ONLY.
+   *
    * @public
    */
   IncludePayload?: IncludePayload | undefined;
 }
 
 /**
- * <p>Configuration for receiving events from an external provider, such as a SaaS application, that sends them as HTTPS POST requests to a webhook URL. The provider authenticates with an HTTP scheme instead of AWS credentials.</p>
+ * Configuration for receiving events from an external provider, such as a SaaS application, that sends them as HTTPS POST requests to a
+ * webhook URL. The provider authenticates with an HTTP scheme instead of AWS credentials.
+ *
  * @public
  */
 export interface WebhookEventsSourceConfiguration {
   /**
-   * <p>How the provider authenticates its requests. Exactly one authentication type must be set, and it can't be changed after the EventSource is created.</p>
+   * How the provider authenticates its requests. Exactly one authentication type must be set, and it can't be changed after the EventSource
+   * is created.
+   *
    * @public
    */
   AuthConfiguration: WebhookAuthConfiguration | undefined;
 
   /**
-   * <p>Optional. The AWS KMS key that encrypts the EventSource's secret in AWS Secrets Manager. Omit it to encrypt the secret with the AWS managed key aws/secretsmanager. A key you supply must be an enabled customer managed key in your account and Region. Changing it re-encrypts the secret under the new key. The previous key can still decrypt the stored versions until the credential is next rotated.</p>
+   * Optional. The AWS KMS key that encrypts the EventSource's secret in AWS Secrets Manager. Omit it to encrypt the secret with the AWS
+   * managed key aws/secretsmanager. A key you supply must be an enabled customer managed key in your account and Region. Changing it
+   * re-encrypts the secret under the new key. The previous key can still decrypt the stored versions until the credential is next rotated.
+   *
    * @public
    */
   KmsKeyIdentifier?: string | undefined;
 
   /**
-   * <p>IAM role the service assumes to put the webhook's events on the event bus. Must belong to the calling account.</p>
+   * IAM role the service assumes to put the webhook's events on the event bus. Must belong to the calling account.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>The HTTP request headers to add to each event's metadata, up to 20. Header names are case-insensitive and can't repeat. Each header is added under its lowercase name. Omit the list to add no headers. Headers that carry credentials or that describe the network path, and the header that carries the static token, can't be listed.</p>
+   * The HTTP request headers to add to each event's metadata, up to 20. Header names are case-insensitive and can't repeat. Each header is
+   * added under its lowercase name. Omit the list to add no headers. Headers that carry credentials or that describe the network path, and
+   * the header that carries the static token, can't be listed.
+   *
    * @public
    */
   MetadataHttpHeaders?: string[] | undefined;
 
   /**
-   * <p>Optional. Deduplicates this EventSource's events on the event bus. Omit it to deduplicate nothing.</p>
+   * Optional. Deduplicates this EventSource's events on the event bus. Omit it to deduplicate nothing.
+   *
    * @public
    */
   DeduplicationConfiguration?: WebhookDeduplicationConfiguration | undefined;
 
   /**
-   * <p>Optional. Controls the log records EventBridge delivers for this EventSource's webhook requests. Omit it to deliver no logs. Logs are delivered to the destinations you configure with Amazon CloudWatch Logs vended log delivery.</p>
+   * Optional. Controls the log records EventBridge delivers for this EventSource's webhook requests. Omit it to deliver no logs. Logs are
+   * delivered to the destinations you configure with Amazon CloudWatch Logs vended log delivery.
+   *
    * @public
    */
   LogConfiguration?: LogConfiguration | undefined;
 }
 
 /**
- * <p>Discriminated EventSource configuration. Exactly one variant must be set.</p>
+ * Discriminated EventSource configuration. Exactly one variant must be set.
+ *
  * @public
  */
 export type EventSourceConfiguration =
@@ -500,7 +623,8 @@ export type EventSourceConfiguration =
  */
 export namespace EventSourceConfiguration {
   /**
-   * <p>Configuration for forwarding a single AWS service's events from the account's default event bus.</p>
+   * Configuration for forwarding a single AWS service's events from the account's default event bus.
+   *
    * @public
    */
   export interface AwsServiceEventsConfigurationMember {
@@ -511,7 +635,8 @@ export namespace EventSourceConfiguration {
   }
 
   /**
-   * <p>Configuration for forwarding a partner event source's events through a managed partner event bus.</p>
+   * Configuration for forwarding a partner event source's events through a managed partner event bus.
+   *
    * @public
    */
   export interface PartnerEventsConfigurationMember {
@@ -522,7 +647,8 @@ export namespace EventSourceConfiguration {
   }
 
   /**
-   * <p>Configuration for receiving events that a third-party provider sends to an HTTPS webhook URL.</p>
+   * Configuration for receiving events that a third-party provider sends to an HTTPS webhook URL.
+   *
    * @public
    */
   export interface WebhookEventsConfigurationMember {
@@ -559,67 +685,82 @@ export namespace EventSourceConfiguration {
  */
 export interface CreateEventSourceRequest {
   /**
-   * <p>EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.</p>
+   * EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix.
+   * The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring
+   * EventBusName, so a name the ARN cannot represent cannot be created.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn: string | undefined;
 
   /**
-   * <p>Discriminated EventSource configuration. Exactly one variant must be set.</p>
+   * Discriminated EventSource configuration. Exactly one variant must be set.
+   *
    * @public
    */
   Configuration: EventSourceConfiguration | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Tags attached to a resource, as key-value pairs.</p>
+   * Tags attached to a resource, as key-value pairs.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
+   * Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is
+   * omitted.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Values EventBridge generated for a webhook EventSource.</p>
+ * Values EventBridge generated for a webhook EventSource.
+ *
  * @public
  */
 export interface WebhookDetails {
   /**
-   * <p>The HTTPS URL to configure in the provider. The URL doesn't change for the life of the EventSource.</p>
+   * The HTTPS URL to configure in the provider. The URL doesn't change for the life of the EventSource.
+   *
    * @public
    */
   WebhookUrl?: string | undefined;
 
   /**
-   * <p>The ARN of the AWS Secrets Manager secret, in your account, that holds the secret.</p>
+   * The ARN of the AWS Secrets Manager secret, in your account, that holds the secret.
+   *
    * @public
    */
   SecretArn?: string | undefined;
 }
 
 /**
- * <p>Values EventBridge generated for an EventSource that depend on its type. Only the member for the EventSource's type is set. Returned in responses only. You never supply these values.</p>
+ * Values EventBridge generated for an EventSource that depend on its type. Only the member for the EventSource's type is set. Returned in
+ * responses only. You never supply these values.
+ *
  * @public
  */
 export interface EventSourceDetails {
   /**
-   * <p>Values generated for a webhook EventSource.</p>
+   * Values generated for a webhook EventSource.
+   *
    * @public
    */
   WebhookDetails?: WebhookDetails | undefined;
@@ -630,613 +771,753 @@ export interface EventSourceDetails {
  */
 export interface CreateEventSourceResponse {
   /**
-   * <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
+   * EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS
+   * service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a
+   * 25-character identifier generated by the service.
+   *
    * @public
    */
   EventSourceArn?: string | undefined;
 
   /**
-   * <p>EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.</p>
+   * EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix.
+   * The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring
+   * EventBusName, so a name the ARN cannot represent cannot be created.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.</p>
+   * Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.
+   *
    * @public
    */
   State?: EventSourceState | undefined;
 
   /**
-   * <p>Values EventBridge generated for this EventSource type, such as a webhook's URL and the ARN of its secret. Absent for EventSource types that have no generated values.</p>
+   * Values EventBridge generated for this EventSource type, such as a webhook's URL and the ARN of its secret. Absent for EventSource types
+   * that have no generated values.
+   *
    * @public
    */
   EventSourceDetails?: EventSourceDetails | undefined;
 
   /**
-   * <p>The time the EventSource was created.</p>
+   * The time the EventSource was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 }
 
 /**
- * <p>Batching configuration for a subscriber.</p>
+ * Batching configuration for a subscriber.
+ *
  * @public
  */
 export interface BatchConfiguration {
   /**
-   * <p>The maximum number of events to include in a single batch delivered to the target. The service delivers up to this many events per batch; fewer may be delivered when the batch window elapses or the target's per-batch limit is smaller. This is a maximum, not a guaranteed count. Valid range is 1-500 (default: 10, or the target API's per-batch maximum). The resolved value applied by the service is returned on read.</p>
+   * The maximum number of events to include in a single batch delivered to the target. The service delivers up to this many events per
+   * batch; fewer may be delivered when the batch window elapses or the target's per-batch limit is smaller. This is a maximum, not a
+   * guaranteed count. Valid range is 1-500 (default: 10, or the target API's per-batch maximum). The resolved value applied by the service
+   * is returned on read.
+   *
    * @public
    */
   MaxBatchSize?: number | undefined;
 
   /**
-   * <p>The maximum time in seconds to wait for a batch to fill before delivering it to the target. This is a maximum; a batch may be delivered sooner if it reaches MaxBatchSize or another delivery condition is met. Valid range is 0-300 (default: 0, meaning no wait). The resolved value applied by the service is always returned on read.</p>
+   * The maximum time in seconds to wait for a batch to fill before delivering it to the target. This is a maximum; a batch may be delivered
+   * sooner if it reaches MaxBatchSize or another delivery condition is met. Valid range is 0-300 (default: 0, meaning no wait). The
+   * resolved value applied by the service is always returned on read.
+   *
    * @public
    */
   MaxBatchWindowInSeconds?: number | undefined;
 }
 
 /**
- * <p>A single filter entry within a FilterConfiguration.</p>
+ * A single filter entry within a FilterConfiguration.
+ *
  * @public
  */
 export interface Filter {
   /**
-   * <p>An event pattern, as a JSON string, that selects which events match.</p>
+   * An event pattern, as a JSON string, that selects which events match.
+   *
    * @public
    */
   Pattern: string | undefined;
 
   /**
-   * <p>Scope of a filter pattern within a FilterConfiguration.</p>
+   * Scope of a filter pattern within a FilterConfiguration.
+   *
    * @public
    */
   Scope: FilterScope | undefined;
 }
 
 /**
- * <p>Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty <code>FilterConfiguration:\{\}</code> clears the existing filter. Any non-empty shape (including <code>\{Language:X\}</code> without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.</p>
+ * Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one
+ * Filter with a non-empty Pattern. On UpdateSubscriber, an empty `FilterConfiguration:\{\}` clears the existing filter. Any non-empty
+ * shape (including `\{Language:X\}` without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty
+ * Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must
+ * match every Filter to be delivered.
+ *
  * @public
  */
 export interface FilterConfiguration {
   /**
-   * <p>Defaults to EVENT_BRIDGE_PATTERN when not specified.</p>
+   * Defaults to EVENT_BRIDGE_PATTERN when not specified.
+   *
    * @public
    */
   Language?: FilterLanguage | undefined;
 
   /**
-   * <p>List of filters. An event must match every filter to be delivered.</p>
+   * List of filters. An event must match every filter to be delivered.
+   *
    * @public
    */
   Filters?: Filter[] | undefined;
 }
 
 /**
- * <p>Deduplication settings for a publish request.</p>
+ * Deduplication settings for a publish request.
+ *
  * @public
  */
 export interface DeduplicationConfiguration {
   /**
-   * <p>How duplicate events are detected: by a hash of the event content (CONTENT_BASED). To deduplicate by a caller-supplied token instead, omit DeduplicationConfiguration and set DeduplicationId on each entry.</p>
+   * How duplicate events are detected: by a hash of the event content (CONTENT_BASED). To deduplicate by a caller-supplied token instead,
+   * omit DeduplicationConfiguration and set DeduplicationId on each entry.
+   *
    * @public
    */
   DeduplicationType: DeduplicationType | undefined;
 }
 
 /**
- * <p>Customer-controllable system metadata attached to events forwarded to the downstream event bus.</p>
+ * Customer-controllable system metadata attached to events forwarded to the downstream event bus.
+ *
  * @public
  */
 export interface EventBusV2SystemMetadata {
   /**
-   * <p>Event group ID for FIFO ordering on the downstream bus. Accepts a literal or a JSONata expression.</p>
+   * Event group ID for FIFO ordering on the downstream bus. Accepts a literal or a JSONata expression.
+   *
    * @public
    */
   EventGroupId?: string | undefined;
 
   /**
-   * <p>Deduplication ID for FIFO deduplication on the downstream bus. Accepts a literal or a JSONata expression.</p>
+   * Deduplication ID for FIFO deduplication on the downstream bus. Accepts a literal or a JSONata expression.
+   *
    * @public
    */
   DeduplicationId?: string | undefined;
 }
 
 /**
- * <p>Parameters for forwarding events to another EventBridge event bus.</p>
+ * Parameters for forwarding events to another EventBridge event bus.
+ *
  * @public
  */
 export interface EventBusV2Parameters {
   /**
-   * <p>Customer-defined metadata forwarded with each event.</p>
+   * Customer-defined metadata forwarded with each event.
+   *
    * @public
    */
   Metadata?: Record<string, string> | undefined;
 
   /**
-   * <p>Customer-controllable system metadata attached to each forwarded event.</p>
+   * Customer-controllable system metadata attached to each forwarded event.
+   *
    * @public
    */
   SystemMetadata?: EventBusV2SystemMetadata | undefined;
 
   /**
-   * <p>Deduplication settings applied to the forwarded events on the downstream bus.</p>
+   * Deduplication settings applied to the forwarded events on the downstream bus.
+   *
    * @public
    */
   DeduplicationConfiguration?: DeduplicationConfiguration | undefined;
 }
 
 /**
- * <p>HTTP invocation parameters for subscribers (API Gateway / API Destination). Values are forwarded to the HTTP endpoint.</p>
+ * HTTP invocation parameters for subscribers (API Gateway / API Destination). Values are forwarded to the HTTP endpoint.
+ *
  * @public
  */
 export interface HttpParameters {
   /**
-   * <p>Values substituted, in order, for the path-parameter placeholders in an HTTP target's endpoint path.</p>
+   * Values substituted, in order, for the path-parameter placeholders in an HTTP target's endpoint path.
+   *
    * @public
    */
   PathParameterValues?: string[] | undefined;
 
   /**
-   * <p>Map of HTTP header names to values, sent with the request to an HTTP target.</p>
+   * Map of HTTP header names to values, sent with the request to an HTTP target.
+   *
    * @public
    */
   HeaderParameters?: Record<string, string> | undefined;
 
   /**
-   * <p>Map of query-string parameter names to values, appended to the request to an HTTP target.</p>
+   * Map of query-string parameter names to values, appended to the request to an HTTP target.
+   *
    * @public
    */
   QueryStringParameters?: Record<string, string> | undefined;
 
   /**
-   * <p>Timeout in seconds for each invocation of the target (1-30). String-typed (not integer) so the value may be a JSONata expression.</p>
+   * Timeout in seconds for each invocation of the target (1-30). String-typed (not integer) so the value may be a JSONata expression.
+   *
    * @public
    */
   InvocationTimeoutSeconds?: string | undefined;
 }
 
 /**
- * <p>Kinesis Data Streams invocation parameters for subscribers. Values are forwarded to the Kinesis PutRecords API. All scalar values accept a literal or a JSONata expression (e.g. "\{% $events.Data.partitionKey %\}").</p>
+ * Kinesis Data Streams invocation parameters for subscribers. Values are forwarded to the Kinesis PutRecords API. All scalar values
+ * accept a literal or a JSONata expression (e.g. "\{% $events.Data.partitionKey %\}").
+ *
  * @public
  */
 export interface KinesisParameters {
   /**
-   * <p>Required by PutRecords even when an explicit hash key is supplied. Accepts JSONata expression.</p>
+   * Required by PutRecords even when an explicit hash key is supplied. Accepts JSONata expression.
+   *
    * @public
    */
   PartitionKey?: string | undefined;
 
   /**
-   * <p>Explicit hash key forwarded to PutRecords unchanged. Accepts JSONata expression.</p>
+   * Explicit hash key forwarded to PutRecords unchanged. Accepts JSONata expression.
+   *
    * @public
    */
   ExplicitHashKey?: string | undefined;
 }
 
 /**
- * <p>Lambda invocation parameters for subscribers. Values are forwarded to the Lambda Invoke API. Every string member accepts a literal or a JSONata expression (e.g. "\{% $events.Data.qualifier %\}").</p>
+ * Lambda invocation parameters for subscribers. Values are forwarded to the Lambda Invoke API. Every string member accepts a literal or a
+ * JSONata expression (e.g. "\{% $events.Data.qualifier %\}").
+ *
  * @public
  */
 export interface LambdaParameters {
   /**
-   * <p>Lambda invocation type. EVENT invokes the function asynchronously; REQUEST_RESPONSE waits for its result.</p>
+   * Lambda invocation type. EVENT invokes the function asynchronously; REQUEST_RESPONSE waits for its result.
+   *
    * @public
    */
   InvocationType?: InvocationType | undefined;
 
   /**
-   * <p>Lambda qualifier: $LATEST, $LATEST.PUBLISHED, a numeric version, or an alias. Accepts a JSONata expression.</p>
+   * Lambda qualifier: $LATEST, $LATEST.PUBLISHED, a numeric version, or an alias. Accepts a JSONata expression.
+   *
    * @public
    */
   Qualifier?: string | undefined;
 
   /**
-   * <p>Durable execution name. Accepts a JSONata expression.</p>
+   * Durable execution name. Accepts a JSONata expression.
+   *
    * @public
    */
   DurableExecutionName?: string | undefined;
 
   /**
-   * <p>Tenant identifier. Accepts a JSONata expression.</p>
+   * Tenant identifier. Accepts a JSONata expression.
+   *
    * @public
    */
   TenantId?: string | undefined;
 
   /**
-   * <p>Timeout in seconds for each invocation of the target. String-typed so the value may be a JSONata expression.</p>
+   * Timeout in seconds for each invocation of the target. String-typed so the value may be a JSONata expression.
+   *
    * @public
    */
   InvocationTimeoutSeconds?: string | undefined;
 }
 
 /**
- * <p>A single Kafka record header. Both Key and Value accept a literal or a JSONata expression (e.g. "\{% $events.metadata.source %\}") resolved once per delivered event.</p>
+ * A single Kafka record header. Both Key and Value accept a literal or a JSONata expression (e.g. "\{% $events.metadata.source %\}")
+ * resolved once per delivered event.
+ *
  * @public
  */
 export interface MskHeader {
   /**
-   * <p>The header key. Accepts a literal or a JSONata expression.</p>
+   * The header key. Accepts a literal or a JSONata expression.
+   *
    * @public
    */
   Key: string | undefined;
 
   /**
-   * <p>The header value. Accepts a literal or a JSONata expression.</p>
+   * The header value. Accepts a literal or a JSONata expression.
+   *
    * @public
    */
   Value?: string | undefined;
 }
 
 /**
- * <p>MSK (Apache Kafka) invocation parameters for subscribers targeting an Amazon MSK cluster.</p>
+ * MSK (Apache Kafka) invocation parameters for subscribers targeting an Amazon MSK cluster.
+ *
  * @public
  */
 export interface MskParameters {
   /**
-   * <p>Name of the Kafka topic events are produced to. Accepts a literal or a JSONata expression resolved once per delivered event.</p>
+   * Name of the Kafka topic events are produced to. Accepts a literal or a JSONata expression resolved once per delivered event.
+   *
    * @public
    */
   TopicName: string | undefined;
 
   /**
-   * <p>Producer compression codec applied to the record batch. Defaults to NONE.</p>
+   * Producer compression codec applied to the record batch. Defaults to NONE.
+   *
    * @public
    */
   Compression?: MskCompression | undefined;
 
   /**
-   * <p>Producer acknowledgement mode. Defaults to ALL.</p>
+   * Producer acknowledgement mode. Defaults to ALL.
+   *
    * @public
    */
   Acks?: MskAcks | undefined;
 
   /**
-   * <p>Kafka record key. Accepts a literal or a JSONata expression (e.g. "\{% $events.data.customerId %\}") resolved once per delivered event; the resolved value selects the destination partition. If you omit it, the producer selects the partition; on an ordered (FIFO) subscriber, EventBridge instead uses the event group ID as the record key to preserve ordering.</p>
+   * Kafka record key. Accepts a literal or a JSONata expression (e.g. "\{% $events.data.customerId %\}") resolved once per delivered event;
+   * the resolved value selects the destination partition. If you omit it, the producer selects the partition; on an ordered (FIFO)
+   * subscriber, EventBridge instead uses the event group ID as the record key to preserve ordering.
+   *
    * @public
    */
   PartitionKey?: string | undefined;
 
   /**
-   * <p>Kafka record headers attached to each produced record.</p>
+   * Kafka record headers attached to each produced record.
+   *
    * @public
    */
   Headers?: MskHeader[] | undefined;
 
   /**
-   * <p>Producer client.id passed to the Kafka broker. Identifies the producer in broker-side logs, metrics, and quota enforcement. A literal, not a JSONata expression: it is a connection-level setting resolved once when the producer is created, not per event. If you do not set it, EventBridge uses the subscriber ARN.</p>
+   * Producer client.id passed to the Kafka broker. Identifies the producer in broker-side logs, metrics, and quota enforcement. A literal,
+   * not a JSONata expression: it is a connection-level setting resolved once when the producer is created, not per event. If you do not set
+   * it, EventBridge uses the subscriber ARN.
+   *
    * @public
    */
   ClientId?: string | undefined;
 
   /**
-   * <p>How the service connects to the cluster. A cluster can have public access and multi-VPC private connectivity turned on at the same time, so the subscriber names the one to use. That path must be turned on, with IAM access control, on the cluster.</p>
+   * How the service connects to the cluster. A cluster can have public access and multi-VPC private connectivity turned on at the same
+   * time, so the subscriber names the one to use. That path must be turned on, with IAM access control, on the cluster.
+   *
    * @public
    */
   Connectivity: MskConnectivity | undefined;
 }
 
 /**
- * <p>A custom SNS message attribute (data type plus string or binary value).</p>
+ * A custom SNS message attribute (data type plus string or binary value).
+ *
  * @public
  */
 export interface SnsMessageAttributeValue {
   /**
-   * <p>Attribute data type. Requiredness and the accepted vocabulary belong to SNS, which rejects an attribute without a data type on delivery.</p>
+   * Attribute data type. Requiredness and the accepted vocabulary belong to SNS, which rejects an attribute without a data type on
+   * delivery.
+   *
    * @public
    */
   DataType?: string | undefined;
 
   /**
-   * <p>String attribute value. A JSONata expression resolves once per delivered event.</p>
+   * String attribute value. A JSONata expression resolves once per delivered event.
+   *
    * @public
    */
   StringValue?: string | undefined;
 
   /**
-   * <p>Base64-encoded literal binary attribute value.</p>
+   * Base64-encoded literal binary attribute value.
+   *
    * @public
    */
   BinaryValue?: string | undefined;
 }
 
 /**
- * <p>SNS invocation parameters for subscribers. Values are forwarded to the SNS PublishBatch API. All scalar values accept a literal or a JSONata expression (e.g. "\{% $events.Data.groupId %\}").</p>
+ * SNS invocation parameters for subscribers. Values are forwarded to the SNS PublishBatch API. All scalar values accept a literal or a
+ * JSONata expression (e.g. "\{% $events.Data.groupId %\}").
+ *
  * @public
  */
 export interface SnsParameters {
   /**
-   * <p>Message group ID for FIFO topics. Accepts JSONata expression.</p>
+   * Message group ID for FIFO topics. Accepts JSONata expression.
+   *
    * @public
    */
   MessageGroupId?: string | undefined;
 
   /**
-   * <p>Message deduplication ID for FIFO topics. Accepts JSONata expression.</p>
+   * Message deduplication ID for FIFO topics. Accepts JSONata expression.
+   *
    * @public
    */
   MessageDeduplicationId?: string | undefined;
 
   /**
-   * <p>Subject line for email protocol subscriptions. Accepts JSONata expression.</p>
+   * Subject line for email protocol subscriptions. Accepts JSONata expression.
+   *
    * @public
    */
   Subject?: string | undefined;
 
   /**
-   * <p>Per-protocol message formatting mode, forwarded to SNS Publish unchanged. Accepts JSONata expression.</p>
+   * Per-protocol message formatting mode, forwarded to SNS Publish unchanged. Accepts JSONata expression.
+   *
    * @public
    */
   MessageStructure?: string | undefined;
 
   /**
-   * <p>Custom message attributes for SNS filtering.</p>
+   * Custom message attributes for SNS filtering.
+   *
    * @public
    */
   MessageAttributes?: Record<string, SnsMessageAttributeValue> | undefined;
 }
 
 /**
- * <p>A custom SQS message attribute (data type plus string or binary value).</p>
+ * A custom SQS message attribute (data type plus string or binary value).
+ *
  * @public
  */
 export interface SqsMessageAttributeValue {
   /**
-   * <p>Attribute data type. Requiredness, the accepted vocabulary, and any custom label belong to SQS, which rejects an attribute without a data type on delivery.</p>
+   * Attribute data type. Requiredness, the accepted vocabulary, and any custom label belong to SQS, which rejects an attribute without a
+   * data type on delivery.
+   *
    * @public
    */
   DataType?: string | undefined;
 
   /**
-   * <p>String attribute value. A JSONata expression resolves once per delivered event.</p>
+   * String attribute value. A JSONata expression resolves once per delivered event.
+   *
    * @public
    */
   StringValue?: string | undefined;
 
   /**
-   * <p>Base64-encoded literal binary attribute value.</p>
+   * Base64-encoded literal binary attribute value.
+   *
    * @public
    */
   BinaryValue?: string | undefined;
 }
 
 /**
- * <p>SQS invocation parameters for subscribers. Values are forwarded to the SQS SendMessageBatch API. All scalar values accept a literal or a JSONata expression (e.g. "\{% $events.Data.groupId %\}").</p>
+ * SQS invocation parameters for subscribers. Values are forwarded to the SQS SendMessageBatch API. All scalar values accept a literal or
+ * a JSONata expression (e.g. "\{% $events.Data.groupId %\}").
+ *
  * @public
  */
 export interface SqsParameters {
   /**
-   * <p>Message group ID for FIFO queues. Accepts JSONata expression.</p>
+   * Message group ID for FIFO queues. Accepts JSONata expression.
+   *
    * @public
    */
   MessageGroupId?: string | undefined;
 
   /**
-   * <p>Message deduplication ID for FIFO queues. Accepts JSONata expression.</p>
+   * Message deduplication ID for FIFO queues. Accepts JSONata expression.
+   *
    * @public
    */
   MessageDeduplicationId?: string | undefined;
 
   /**
-   * <p>Delay in seconds before the message becomes visible, standard queues only. Accepts JSONata expression.</p>
+   * Delay in seconds before the message becomes visible, standard queues only. Accepts JSONata expression.
+   *
    * @public
    */
   DelaySeconds?: string | undefined;
 
   /**
-   * <p>Custom message attributes (name/type/value).</p>
+   * Custom message attributes (name/type/value).
+   *
    * @public
    */
   MessageAttributes?: Record<string, SqsMessageAttributeValue> | undefined;
 
   /**
-   * <p>System message attributes (e.g., AWSTraceHeader).</p>
+   * System message attributes (e.g., AWSTraceHeader).
+   *
    * @public
    */
   MessageSystemAttributes?: Record<string, SqsMessageAttributeValue> | undefined;
 }
 
 /**
- * <p>Step Functions invocation parameters for subscribers. Values are forwarded to the Step Functions StartExecution or StartSyncExecution API. Every string member accepts a literal or a JSONata expression (e.g. "\{% $events.Data.executionName %\}").</p>
+ * Step Functions invocation parameters for subscribers. Values are forwarded to the Step Functions StartExecution or StartSyncExecution
+ * API. Every string member accepts a literal or a JSONata expression (e.g. "\{% $events.Data.executionName %\}").
+ *
  * @public
  */
 export interface StepFunctionsParameters {
   /**
-   * <p>Selects StartExecution (EVENT) or StartSyncExecution (REQUEST_RESPONSE) at delivery.</p>
+   * Selects StartExecution (EVENT) or StartSyncExecution (REQUEST_RESPONSE) at delivery.
+   *
    * @public
    */
   InvocationType?: InvocationType | undefined;
 
   /**
-   * <p>Name for the execution. Must be unique per account/region/state machine. Accepts JSONata expression.</p>
+   * Name for the execution. Must be unique per account/region/state machine. Accepts JSONata expression.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>X-Ray trace header for distributed tracing. Accepts JSONata expression.</p>
+   * X-Ray trace header for distributed tracing. Accepts JSONata expression.
+   *
    * @public
    */
   TraceHeader?: string | undefined;
 
   /**
-   * <p>Timeout in seconds for each invocation of the target (1-30). String-typed (not integer) so the value may be a JSONata expression.</p>
+   * Timeout in seconds for each invocation of the target (1-30). String-typed (not integer) so the value may be a JSONata expression.
+   *
    * @public
    */
   InvocationTimeoutSeconds?: string | undefined;
 }
 
 /**
- * <p>Parameters for USI (Universal Service Integration) targets. Used when TargetArn is in the format arn:aws:events:::aws-sdk:\{service\}:\{apiAction\}</p>
+ * Parameters for USI (Universal Service Integration) targets. Used when TargetArn is in the format
+ * arn:aws:events:::aws-sdk:\{service\}:\{apiAction\}
+ *
  * @public
  */
 export interface UniversalTargetParameters {
   /**
-   * <p>JSON string or JSONata expression that produces the API request. Supports \{% ... %\} JSONata expressions for dynamic values from the event.</p>
+   * JSON string or JSONata expression that produces the API request. Supports \{% ... %\} JSONata expressions for dynamic values from the
+   * event.
+   *
    * @public
    */
   Input: string | undefined;
 
   /**
-   * <p>Timeout in seconds for each invocation of the target (1-30, default 30). Must be a literal integer; JSONata expressions are not supported for this field. String-typed to match the other targets' timeout fields. Defaults to 30s when unset.</p>
+   * Timeout in seconds for each invocation of the target (1-30, default 30). Must be a literal integer; JSONata expressions are not
+   * supported for this field. String-typed to match the other targets' timeout fields. Defaults to 30s when unset.
+   *
    * @public
    */
   InvocationTimeoutSeconds?: string | undefined;
 }
 
 /**
- * <p>Configuration for how the subscriber invokes its target.</p>
+ * Configuration for how the subscriber invokes its target.
+ *
  * @public
  */
 export interface InvokeConfiguration {
   /**
-   * <p>IAM role the service assumes to invoke the target. Must belong to the calling account.</p>
+   * IAM role the service assumes to invoke the target. Must belong to the calling account.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>Lambda invocation parameters for subscribers. Values are forwarded to the Lambda Invoke API. Every string member accepts a literal or a JSONata expression (e.g. "\{% $events.Data.qualifier %\}").</p>
+   * Lambda invocation parameters for subscribers. Values are forwarded to the Lambda Invoke API. Every string member accepts a literal or a
+   * JSONata expression (e.g. "\{% $events.Data.qualifier %\}").
+   *
    * @public
    */
   LambdaParameters?: LambdaParameters | undefined;
 
   /**
-   * <p>SQS invocation parameters for subscribers. Values are forwarded to the SQS SendMessageBatch API. All scalar values accept a literal or a JSONata expression (e.g. "\{% $events.Data.groupId %\}").</p>
+   * SQS invocation parameters for subscribers. Values are forwarded to the SQS SendMessageBatch API. All scalar values accept a literal or
+   * a JSONata expression (e.g. "\{% $events.Data.groupId %\}").
+   *
    * @public
    */
   SqsParameters?: SqsParameters | undefined;
 
   /**
-   * <p>SNS invocation parameters for subscribers. Values are forwarded to the SNS PublishBatch API. All scalar values accept a literal or a JSONata expression (e.g. "\{% $events.Data.groupId %\}").</p>
+   * SNS invocation parameters for subscribers. Values are forwarded to the SNS PublishBatch API. All scalar values accept a literal or a
+   * JSONata expression (e.g. "\{% $events.Data.groupId %\}").
+   *
    * @public
    */
   SnsParameters?: SnsParameters | undefined;
 
   /**
-   * <p>Kinesis Data Streams invocation parameters for subscribers. Values are forwarded to the Kinesis PutRecords API. All scalar values accept a literal or a JSONata expression (e.g. "\{% $events.Data.partitionKey %\}").</p>
+   * Kinesis Data Streams invocation parameters for subscribers. Values are forwarded to the Kinesis PutRecords API. All scalar values
+   * accept a literal or a JSONata expression (e.g. "\{% $events.Data.partitionKey %\}").
+   *
    * @public
    */
   KinesisParameters?: KinesisParameters | undefined;
 
   /**
-   * <p>Step Functions invocation parameters for subscribers. Values are forwarded to the Step Functions StartExecution or StartSyncExecution API. Every string member accepts a literal or a JSONata expression (e.g. "\{% $events.Data.executionName %\}").</p>
+   * Step Functions invocation parameters for subscribers. Values are forwarded to the Step Functions StartExecution or StartSyncExecution
+   * API. Every string member accepts a literal or a JSONata expression (e.g. "\{% $events.Data.executionName %\}").
+   *
    * @public
    */
   StepFunctionsParameters?: StepFunctionsParameters | undefined;
 
   /**
-   * <p>HTTP invocation parameters for subscribers (API Gateway / API Destination). Values are forwarded to the HTTP endpoint.</p>
+   * HTTP invocation parameters for subscribers (API Gateway / API Destination). Values are forwarded to the HTTP endpoint.
+   *
    * @public
    */
   HttpParameters?: HttpParameters | undefined;
 
   /**
-   * <p>Parameters for USI (Universal Service Integration) targets. Used when TargetArn is in the format arn:aws:events:::aws-sdk:\{service\}:\{apiAction\}</p>
+   * Parameters for USI (Universal Service Integration) targets. Used when TargetArn is in the format
+   * arn:aws:events:::aws-sdk:\{service\}:\{apiAction\}
+   *
    * @public
    */
   UniversalTargetParameters?: UniversalTargetParameters | undefined;
 
   /**
-   * <p>Parameters for forwarding events to another EventBridge event bus.</p>
+   * Parameters for forwarding events to another EventBridge event bus.
+   *
    * @public
    */
   EventBusV2Parameters?: EventBusV2Parameters | undefined;
 
   /**
-   * <p>MSK (Apache Kafka) invocation parameters for subscribers targeting an Amazon MSK cluster.</p>
+   * MSK (Apache Kafka) invocation parameters for subscribers targeting an Amazon MSK cluster.
+   *
    * @public
    */
   MskParameters?: MskParameters | undefined;
 
   /**
-   * <p>ARN of the target a subscriber invokes. The resource grammar is service-neutral because target services use different separators and the USI form omits region and account.</p>
+   * ARN of the target a subscriber invokes. The resource grammar is service-neutral because target services use different separators and
+   * the USI form omits region and account.
+   *
    * @public
    */
   TargetArn: string | undefined;
 }
 
 /**
- * <p>Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.</p>
+ * Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.
+ *
  * @public
  */
 export interface PointInTimeConfiguration {
   /**
-   * <p>Whether to start from the horizon or a specific timestamp.</p>
+   * Whether to start from the horizon or a specific timestamp.
+   *
    * @public
    */
   PointType: PointType | undefined;
 
   /**
-   * <p>Timestamp to start from. Required when PointType is TIMESTAMP.</p>
+   * Timestamp to start from. Required when PointType is TIMESTAMP.
+   *
    * @public
    */
   StartingPoint?: Date | undefined;
 
   /**
-   * <p>Timestamp to stop at. Optional.</p>
+   * Timestamp to stop at. Optional.
+   *
    * @public
    */
   EndPoint?: Date | undefined;
 }
 
 /**
- * <p>Retry policy for a subscriber.</p>
+ * Retry policy for a subscriber.
+ *
  * @public
  */
 export interface RetryPolicy {
   /**
-   * <p>Maximum number of retry attempts (0-185, default: 5).</p>
+   * Maximum number of retry attempts (0-185, default: 5).
+   *
    * @public
    */
   MaxRetryAttempts?: number | undefined;
 
   /**
-   * <p>Maximum age of an event in seconds before it is discarded (60-86400, default: 300).</p>
+   * Maximum age of an event in seconds before it is discarded (60-86400, default: 300).
+   *
    * @public
    */
   MaxEventAgeInSeconds?: number | undefined;
 
   /**
-   * <p>Strategy for determining which exceptions are retried. Default: ALL.</p>
+   * Strategy for determining which exceptions are retried. Default: ALL.
+   *
    * @public
    */
   RetryStrategy?: RetryStrategy | undefined;
 }
 
 /**
- * <p>JSONata transform settings for a subscriber.</p>
+ * JSONata transform settings for a subscriber.
+ *
  * @public
  */
 export interface JsonataConfiguration {
   /**
-   * <p>JSONata expression to transform the event. Must be wrapped in \{% %\} delimiters.</p>
+   * JSONata expression to transform the event. Must be wrapped in \{% %\} delimiters.
+   *
    * @public
    */
   Expression: string | undefined;
 }
 
 /**
- * <p>Transformer configuration for a subscriber.</p>
+ * Transformer configuration for a subscriber.
+ *
  * @public
  */
 export interface Transformer {
   /**
-   * <p>Transform type.</p>
+   * Transform type.
+   *
    * @public
    */
   Type?: TransformerType | undefined;
 
   /**
-   * <p>JSONata expression configuration. Required when Type is JSONATA.</p>
+   * JSONata expression configuration. Required when Type is JSONATA.
+   *
    * @public
    */
   JsonataConfiguration?: JsonataConfiguration | undefined;
@@ -1247,133 +1528,165 @@ export interface Transformer {
  */
 export interface CreateSubscriberRequest {
   /**
-   * <p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>
+   * Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
+   *
    * @public
    */
   Name: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn: string | undefined;
 
   /**
-   * <p>Configuration for how the subscriber invokes its target.</p>
+   * Configuration for how the subscriber invokes its target.
+   *
    * @public
    */
   InvokeConfiguration: InvokeConfiguration | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty <code>FilterConfiguration:\{\}</code> clears the existing filter. Any non-empty shape (including <code>\{Language:X\}</code> without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.</p>
+   * Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one
+   * Filter with a non-empty Pattern. On UpdateSubscriber, an empty `FilterConfiguration:\{\}` clears the existing filter. Any non-empty
+   * shape (including `\{Language:X\}` without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty
+   * Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must
+   * match every Filter to be delivered.
+   *
    * @public
    */
   FilterConfiguration?: FilterConfiguration | undefined;
 
   /**
-   * <p>Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.</p>
+   * Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering
+   * guarantee.
+   *
    * @public
    */
   Type?: OrderingType | undefined;
 
   /**
-   * <p>Starting position for a subscriber.</p>
+   * Starting position for a subscriber.
+   *
    * @public
    */
   StartingPosition?: StartingPosition | undefined;
 
   /**
-   * <p>Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.</p>
+   * Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.
+   *
    * @public
    */
   PointInTimeConfiguration?: PointInTimeConfiguration | undefined;
 
   /**
-   * <p>Batching configuration for a subscriber.</p>
+   * Batching configuration for a subscriber.
+   *
    * @public
    */
   BatchConfiguration?: BatchConfiguration | undefined;
 
   /**
-   * <p>Transformer configuration for a subscriber.</p>
+   * Transformer configuration for a subscriber.
+   *
    * @public
    */
   Transformer?: Transformer | undefined;
 
   /**
-   * <p>Retry policy for a subscriber.</p>
+   * Retry policy for a subscriber.
+   *
    * @public
    */
   RetryPolicy?: RetryPolicy | undefined;
 
   /**
-   * <p>On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.</p>
+   * On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.
+   *
    * @public
    */
   OnFailureConfiguration?: OnFailureConfiguration | undefined;
 
   /**
-   * <p>Log configuration for a subscriber.</p>
+   * Log configuration for a subscriber.
+   *
    * @public
    */
   LogConfiguration?: LogConfiguration | undefined;
 
   /**
-   * <p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>
+   * Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means
+   * "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
+   *
    * @public
    */
   State?: SubscriberState | undefined;
 
   /**
-   * <p>Tags attached to a resource, as key-value pairs.</p>
+   * Tags attached to a resource, as key-value pairs.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
+   * Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is
+   * omitted.
+   *
    * @public
    */
   ClientToken?: string | undefined;
 }
 
 /**
- * <p>Values EventBridge manages for a subscriber that targets an Amazon MSK cluster.</p>
+ * Values EventBridge manages for a subscriber that targets an Amazon MSK cluster.
+ *
  * @public
  */
 export interface MskDetails {
   /**
-   * <p>Provisioning state of the connectivity EventBridge sets up to the cluster. Distinct from the subscriber's State, which the customer controls.</p>
+   * Provisioning state of the connectivity EventBridge sets up to the cluster. Distinct from the subscriber's State, which the customer
+   * controls.
+   *
    * @public
    */
   ConnectivityState?: ConnectivityState | undefined;
 
   /**
-   * <p>Why provisioning failed. Present only when ConnectivityState is PROVISION_FAILED.</p>
+   * Why provisioning failed. Present only when ConnectivityState is PROVISION_FAILED.
+   *
    * @public
    */
   StateReason?: string | undefined;
 
   /**
-   * <p>ARN of the VPC connection EventBridge uses to reach the cluster. Present only for PRIVATE connectivity, once the connection exists. It is the connection the cluster owner sees through the MSK ListClientVpcConnections API.</p>
+   * ARN of the VPC connection EventBridge uses to reach the cluster. Present only for PRIVATE connectivity, once the connection exists. It
+   * is the connection the cluster owner sees through the MSK ListClientVpcConnections API.
+   *
    * @public
    */
   VpcConnectionArn?: string | undefined;
 }
 
 /**
- * <p>Values EventBridge manages for a subscriber that depend on its target type. Only the member for the subscriber's target type is set. Returned in responses only; the customer never supplies these values.</p>
+ * Values EventBridge manages for a subscriber that depend on its target type. Only the member for the subscriber's target type is set.
+ * Returned in responses only; the customer never supplies these values.
+ *
  * @public
  */
 export interface SubscriberDetails {
   /**
-   * <p>Values EventBridge manages for a subscriber that targets an Amazon MSK cluster.</p>
+   * Values EventBridge manages for a subscriber that targets an Amazon MSK cluster.
+   *
    * @public
    */
   MskDetails?: MskDetails | undefined;
@@ -1384,55 +1697,67 @@ export interface SubscriberDetails {
  */
 export interface CreateSubscriberResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
+   *
    * @public
    */
   SubscriberArn?: string | undefined;
 
   /**
-   * <p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>
+   * Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.</p>
+   * Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering
+   * guarantee.
+   *
    * @public
    */
   Type?: OrderingType | undefined;
 
   /**
-   * <p>Starting position for a subscriber.</p>
+   * Starting position for a subscriber.
+   *
    * @public
    */
   StartingPosition?: StartingPosition | undefined;
 
   /**
-   * <p>Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.</p>
+   * Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.
+   *
    * @public
    */
   PointInTimeConfiguration?: PointInTimeConfiguration | undefined;
 
   /**
-   * <p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>
+   * Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means
+   * "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
+   *
    * @public
    */
   State?: SubscriberState | undefined;
 
   /**
-   * <p>The time the subscriber was created.</p>
+   * The time the subscriber was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>Values EventBridge manages for a subscriber that depend on its target type. Only the member for the subscriber's target type is set. Returned in responses only; the customer never supplies these values.</p>
+   * Values EventBridge manages for a subscriber that depend on its target type. Only the member for the subscriber's target type is set.
+   * Returned in responses only; the customer never supplies these values.
+   *
    * @public
    */
   SubscriberDetails?: SubscriberDetails | undefined;
@@ -1443,7 +1768,8 @@ export interface CreateSubscriberResponse {
  */
 export interface DeleteEventBusRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn: string | undefined;
@@ -1459,7 +1785,10 @@ export interface DeleteEventBusResponse {}
  */
 export interface DeleteEventSourceRequest {
   /**
-   * <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
+   * EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS
+   * service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a
+   * 25-character identifier generated by the service.
+   *
    * @public
    */
   EventSourceArn: string | undefined;
@@ -1475,19 +1804,29 @@ export interface DeleteEventSourceResponse {}
  */
 export interface DeleteResourcePolicyRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>Which named policy to delete. Defaults to "default" when omitted (a delete AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). The two writers are exclusive in both directions — only Resource Access Manager can delete "AWS_RAM", and only the bus owner can delete "default" — so naming the other party's policy fails with AccessDeniedException. A well-formed name that is neither of the two fails with InvalidInputException.</p>
+   * Which named policy to delete. Defaults to "default" when omitted (a delete AWS Resource Access Manager makes on the owner's behalf
+   * resolves to "AWS_RAM" instead). The two writers are exclusive in both directions — only Resource Access Manager can delete "AWS_RAM",
+   * and only the bus owner can delete "default" — so naming the other party's policy fails with AccessDeniedException. A well-formed name
+   * that is neither of the two fails with InvalidInputException.
+   *
    * @public
    */
   PolicyName?: string | undefined;
 
   /**
-   * <p>The delete succeeds only if the named policy's current revision ID matches this value; if it differs or the policy does not exist, the operation fails with ConflictException. The "NO_POLICY" sentinel is not valid here. When omitted, deleting an absent policy is an idempotent success. Supplying this value makes the delete non-idempotent: once it succeeds the expected revision no longer exists, so retrying an unanswered request fails with ConflictException even though the policy was deleted. To establish the outcome, read the policy back: ResourceNotFoundException means the delete took effect.</p>
+   * The delete succeeds only if the named policy's current revision ID matches this value; if it differs or the policy does not exist, the
+   * operation fails with ConflictException. The "NO_POLICY" sentinel is not valid here. When omitted, deleting an absent policy is an
+   * idempotent success. Supplying this value makes the delete non-idempotent: once it succeeds the expected revision no longer exists, so
+   * retrying an unanswered request fails with ConflictException even though the policy was deleted. To establish the outcome, read the
+   * policy back: ResourceNotFoundException means the delete took effect.
+   *
    * @public
    */
   ExpectedRevisionId?: string | undefined;
@@ -1498,7 +1837,8 @@ export interface DeleteResourcePolicyRequest {
  */
 export interface DeleteResourcePolicyResponse {
   /**
-   * <p>Revision ID of the policy that was deleted. Absent when no policy was deleted.</p>
+   * Revision ID of the policy that was deleted. Absent when no policy was deleted.
+   *
    * @public
    */
   RevisionId?: string | undefined;
@@ -1509,7 +1849,8 @@ export interface DeleteResourcePolicyResponse {
  */
 export interface DeleteSubscriberRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
+   *
    * @public
    */
   SubscriberArn: string | undefined;
@@ -1525,7 +1866,8 @@ export interface DeleteSubscriberResponse {}
  */
 export interface DescribeEventBusRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn: string | undefined;
@@ -1536,55 +1878,77 @@ export interface DescribeEventBusRequest {
  */
 export interface DescribeEventBusResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>
+   * Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The
+   * grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the
+   * bus's ARN. The same type is used everywhere a bus name appears.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Encryption configuration for an event bus.</p>
+   * Encryption configuration for an event bus.
+   *
    * @public
    */
   EncryptionConfiguration?: EncryptionConfiguration | undefined;
 
   /**
-   * <p>Event storage configuration of an event bus, as returned on reads.</p>
+   * Event storage configuration of an event bus, as returned on reads.
+   *
    * @public
    */
   StorageConfiguration?: StorageConfigurationOutput | undefined;
 
   /**
-   * <p>The time the event bus was created.</p>
+   * The time the event bus was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The time the event bus was last modified.</p>
+   * The time the event bus was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>Lifecycle state of an event bus.</p> <ul> <li> <p>CREATING: Bus creation is in progress.</p> </li> <li> <p>CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with DeleteEventBus, then create a new bus.</p> </li> <li> <p>ACTIVE: Bus is fully operational and can accept events.</p> </li> <li> <p>UPDATING: Bus update is in progress.</p> </li> <li> <p>UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.</p> </li> <li> <p>DELETING: Bus deletion is actively in progress.</p> </li> <li> <p>DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.</p> </li> </ul>
+   * Lifecycle state of an event bus.
+   *
+   * - CREATING: Bus creation is in progress.
+   * - CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with
+   *   DeleteEventBus, then create a new bus.
+   * - ACTIVE: Bus is fully operational and can accept events.
+   * - UPDATING: Bus update is in progress.
+   * - UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.
+   * - DELETING: Bus deletion is actively in progress.
+   * - DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.
+   *
    * @public
    */
   State?: BusState | undefined;
 
   /**
-   * <p>Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE). It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.</p>
+   * Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE).
+   * It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous
+   * lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.
+   *
    * @public
    */
   StateReason?: string | undefined;
@@ -1595,7 +1959,10 @@ export interface DescribeEventBusResponse {
  */
 export interface DescribeEventSourceRequest {
   /**
-   * <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
+   * EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS
+   * service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a
+   * 25-character identifier generated by the service.
+   *
    * @public
    */
   EventSourceArn: string | undefined;
@@ -1606,61 +1973,78 @@ export interface DescribeEventSourceRequest {
  */
 export interface DescribeEventSourceResponse {
   /**
-   * <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
+   * EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS
+   * service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a
+   * 25-character identifier generated by the service.
+   *
    * @public
    */
   EventSourceArn?: string | undefined;
 
   /**
-   * <p>EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.</p>
+   * EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix.
+   * The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring
+   * EventBusName, so a name the ARN cannot represent cannot be created.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Discriminated EventSource configuration. Exactly one variant must be set.</p>
+   * Discriminated EventSource configuration. Exactly one variant must be set.
+   *
    * @public
    */
   Configuration?: EventSourceConfiguration | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.</p>
+   * Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.
+   *
    * @public
    */
   State?: EventSourceState | undefined;
 
   /**
-   * <p>True when the bus owner has withdrawn this EventSource. Present only when true, so an absent member means the EventSource is not revoked. Revocation is terminal: it never returns to false. Mutating operations on a revoked EventSource fail with InvalidStateException, except DeleteEventSource, which stays available so a revoked EventSource can still be cleaned up.</p>
+   * True when the bus owner has withdrawn this EventSource. Present only when true, so an absent member means the EventSource is not
+   * revoked. Revocation is terminal: it never returns to false. Mutating operations on a revoked EventSource fail with
+   * InvalidStateException, except DeleteEventSource, which stays available so a revoked EventSource can still be cleaned up.
+   *
    * @public
    */
   Revoked?: boolean | undefined;
 
   /**
-   * <p>Values EventBridge generated for this EventSource type, such as a webhook's URL and the ARN of its secret. Absent for EventSource types that have no generated values.</p>
+   * Values EventBridge generated for this EventSource type, such as a webhook's URL and the ARN of its secret. Absent for EventSource types
+   * that have no generated values.
+   *
    * @public
    */
   EventSourceDetails?: EventSourceDetails | undefined;
 
   /**
-   * <p>The time the EventSource was created.</p>
+   * The time the EventSource was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The time the EventSource was last modified.</p>
+   * The time the EventSource was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
@@ -1671,7 +2055,8 @@ export interface DescribeEventSourceResponse {
  */
 export interface DescribeSubscriberRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
+   *
    * @public
    */
   SubscriberArn: string | undefined;
@@ -1682,115 +2067,143 @@ export interface DescribeSubscriberRequest {
  */
 export interface DescribeSubscriberResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
+   *
    * @public
    */
   SubscriberArn?: string | undefined;
 
   /**
-   * <p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>
+   * Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Configuration for how the subscriber invokes its target.</p>
+   * Configuration for how the subscriber invokes its target.
+   *
    * @public
    */
   InvokeConfiguration?: InvokeConfiguration | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty <code>FilterConfiguration:\{\}</code> clears the existing filter. Any non-empty shape (including <code>\{Language:X\}</code> without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.</p>
+   * Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one
+   * Filter with a non-empty Pattern. On UpdateSubscriber, an empty `FilterConfiguration:\{\}` clears the existing filter. Any non-empty
+   * shape (including `\{Language:X\}` without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty
+   * Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must
+   * match every Filter to be delivered.
+   *
    * @public
    */
   FilterConfiguration?: FilterConfiguration | undefined;
 
   /**
-   * <p>Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.</p>
+   * Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering
+   * guarantee.
+   *
    * @public
    */
   Type?: OrderingType | undefined;
 
   /**
-   * <p>Starting position for a subscriber.</p>
+   * Starting position for a subscriber.
+   *
    * @public
    */
   StartingPosition?: StartingPosition | undefined;
 
   /**
-   * <p>Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.</p>
+   * Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.
+   *
    * @public
    */
   PointInTimeConfiguration?: PointInTimeConfiguration | undefined;
 
   /**
-   * <p>Batching configuration for a subscriber.</p>
+   * Batching configuration for a subscriber.
+   *
    * @public
    */
   BatchConfiguration?: BatchConfiguration | undefined;
 
   /**
-   * <p>Transformer configuration for a subscriber.</p>
+   * Transformer configuration for a subscriber.
+   *
    * @public
    */
   Transformer?: Transformer | undefined;
 
   /**
-   * <p>Retry policy for a subscriber.</p>
+   * Retry policy for a subscriber.
+   *
    * @public
    */
   RetryPolicy?: RetryPolicy | undefined;
 
   /**
-   * <p>On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.</p>
+   * On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.
+   *
    * @public
    */
   OnFailureConfiguration?: OnFailureConfiguration | undefined;
 
   /**
-   * <p>Log configuration for a subscriber.</p>
+   * Log configuration for a subscriber.
+   *
    * @public
    */
   LogConfiguration?: LogConfiguration | undefined;
 
   /**
-   * <p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>
+   * Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means
+   * "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
+   *
    * @public
    */
   State?: SubscriberState | undefined;
 
   /**
-   * <p>True when the bus owner has revoked this subscriber. Present only when true, so an absent member means the subscriber is not revoked. Revocation is terminal: it never returns to false. Mutating operations on a revoked subscriber fail with InvalidStateException, except DeleteSubscriber, which stays available so a revoked subscriber can still be cleaned up.</p>
+   * True when the bus owner has revoked this subscriber. Present only when true, so an absent member means the subscriber is not revoked.
+   * Revocation is terminal: it never returns to false. Mutating operations on a revoked subscriber fail with InvalidStateException, except
+   * DeleteSubscriber, which stays available so a revoked subscriber can still be cleaned up.
+   *
    * @public
    */
   Revoked?: boolean | undefined;
 
   /**
-   * <p>The time the subscriber was created.</p>
+   * The time the subscriber was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The time the subscriber was last modified.</p>
+   * The time the subscriber was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>Values EventBridge manages for a subscriber that depend on its target type. Only the member for the subscriber's target type is set. Returned in responses only; the customer never supplies these values.</p>
+   * Values EventBridge manages for a subscriber that depend on its target type. Only the member for the subscriber's target type is set.
+   * Returned in responses only; the customer never supplies these values.
+   *
    * @public
    */
   SubscriberDetails?: SubscriberDetails | undefined;
@@ -1801,43 +2214,55 @@ export interface DescribeSubscriberResponse {
  */
 export interface GetResourcePolicyRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>Which named policy to read. Defaults to "default" when omitted (a read AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). Unlike writing, neither name is reserved on a read: the bus owner can read both. There is no fallback between the two, so a bus shared only through Resource Access Manager fails with ResourceNotFoundException until "AWS_RAM" is named explicitly. A well-formed name that is neither of the two fails with InvalidInputException.</p>
+   * Which named policy to read. Defaults to "default" when omitted (a read AWS Resource Access Manager makes on the owner's behalf resolves
+   * to "AWS_RAM" instead). Unlike writing, neither name is reserved on a read: the bus owner can read both. There is no fallback between
+   * the two, so a bus shared only through Resource Access Manager fails with ResourceNotFoundException until "AWS_RAM" is named explicitly.
+   * A well-formed name that is neither of the two fails with InvalidInputException.
+   *
    * @public
    */
   PolicyName?: string | undefined;
 }
 
 /**
- * <p>Returned only when the named policy exists. A missing event bus or a missing named policy fails with ResourceNotFoundException rather than returning an empty or null policy document. Every member is therefore always present on a successful response.</p>
+ * Returned only when the named policy exists. A missing event bus or a missing named policy fails with ResourceNotFoundException rather
+ * than returning an empty or null policy document. Every member is therefore always present on a successful response.
+ *
  * @public
  */
 export interface GetResourcePolicyResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>A resource policy document, as a JSON string. The maximum size is 389,120 bytes of UTF-8; the byte limit is enforced by the service.</p>
+   * A resource policy document, as a JSON string. The maximum size is 389,120 bytes of UTF-8; the byte limit is enforced by the service.
+   *
    * @public
    */
   PolicyDocument: string | undefined;
 
   /**
-   * <p>Name of a policy attached to a resource. Valid values: "default" (the customer-managed policy) and "AWS_RAM" (managed exclusively by AWS Resource Access Manager). Any other value is rejected.</p>
+   * Name of a policy attached to a resource. Valid values: "default" (the customer-managed policy) and "AWS_RAM" (managed exclusively by
+   * AWS Resource Access Manager). Any other value is rejected.
+   *
    * @public
    */
   PolicyName: string | undefined;
 
   /**
-   * <p>Revision ID of a resource policy. A new revision ID is generated on every successful write.</p>
+   * Revision ID of a resource policy. A new revision ID is generated on every successful write.
+   *
    * @public
    */
   RevisionId: string | undefined;
@@ -1848,79 +2273,107 @@ export interface GetResourcePolicyResponse {
  */
 export interface ListEventBusesRequest {
   /**
-   * <p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>
+   * Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The
+   * grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the
+   * bus's ARN. The same type is used everywhere a bus name appears.
+   *
    * @public
    */
   NamePrefix?: string | undefined;
 
   /**
-   * <p>AWS Account Id.</p>
+   * AWS Account Id.
+   *
    * @public
    */
   EventBusAccountId?: string | undefined;
 
   /**
-   * <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+   * Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Maximum number of results to return in one page of a List operation.</p>
+   * Maximum number of results to return in one page of a List operation.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Summary of an event bus, as returned by ListEventBuses.</p>
+ * Summary of an event bus, as returned by ListEventBuses.
+ *
  * @public
  */
 export interface EventBusSummary {
   /**
-   * <p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>
+   * Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The
+   * grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the
+   * bus's ARN. The same type is used everywhere a bus name appears.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>The time the event bus was created.</p>
+   * The time the event bus was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The time the event bus was last modified.</p>
+   * The time the event bus was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>Lifecycle state of an event bus.</p> <ul> <li> <p>CREATING: Bus creation is in progress.</p> </li> <li> <p>CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with DeleteEventBus, then create a new bus.</p> </li> <li> <p>ACTIVE: Bus is fully operational and can accept events.</p> </li> <li> <p>UPDATING: Bus update is in progress.</p> </li> <li> <p>UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.</p> </li> <li> <p>DELETING: Bus deletion is actively in progress.</p> </li> <li> <p>DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.</p> </li> </ul>
+   * Lifecycle state of an event bus.
+   *
+   * - CREATING: Bus creation is in progress.
+   * - CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with
+   *   DeleteEventBus, then create a new bus.
+   * - ACTIVE: Bus is fully operational and can accept events.
+   * - UPDATING: Bus update is in progress.
+   * - UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.
+   * - DELETING: Bus deletion is actively in progress.
+   * - DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.
+   *
    * @public
    */
   State?: BusState | undefined;
 
   /**
-   * <p>Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE). It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.</p>
+   * Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE).
+   * It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous
+   * lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.
+   *
    * @public
    */
   StateReason?: string | undefined;
 
   /**
-   * <p>AWS Account Id.</p>
+   * AWS Account Id.
+   *
    * @public
    */
   EventBusAccountId?: string | undefined;
@@ -1931,13 +2384,15 @@ export interface EventBusSummary {
  */
 export interface ListEventBusesResponse {
   /**
-   * <p>List of event bus summaries.</p>
+   * List of event bus summaries.
+   *
    * @public
    */
   EventBuses?: EventBusSummary[] | undefined;
 
   /**
-   * <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+   * Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -1948,85 +2403,110 @@ export interface ListEventBusesResponse {
  */
 export interface ListEventSourcesRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.</p>
+   * EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix.
+   * The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring
+   * EventBusName, so a name the ARN cannot represent cannot be created.
+   *
    * @public
    */
   NamePrefix?: string | undefined;
 
   /**
-   * <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+   * Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Maximum number of results to return in one page of a List operation.</p>
+   * Maximum number of results to return in one page of a List operation.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Summary of an EventSource, as returned by ListEventSources.</p>
+ * Summary of an EventSource, as returned by ListEventSources.
+ *
  * @public
  */
 export interface EventSourceSummary {
   /**
-   * <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
+   * EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS
+   * service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a
+   * 25-character identifier generated by the service.
+   *
    * @public
    */
   EventSourceArn?: string | undefined;
 
   /**
-   * <p>EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.</p>
+   * EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix.
+   * The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring
+   * EventBusName, so a name the ARN cannot represent cannot be created.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Origin type of an EventSource.</p> <ul> <li> <p>AWS_SERVICE_EVENTS - Events from an AWS service.</p> </li> <li> <p>PARTNER_EVENTS - Events from a partner event source.</p> </li> <li> <p>WEBHOOK_EVENTS - Events that a third-party provider sends to a webhook URL.</p> </li> </ul>
+   * Origin type of an EventSource.
+   *
+   * - AWS_SERVICE_EVENTS - Events from an AWS service.
+   * - PARTNER_EVENTS - Events from a partner event source.
+   * - WEBHOOK_EVENTS - Events that a third-party provider sends to a webhook URL.
+   *
    * @public
    */
   Type?: EventSourceType | undefined;
 
   /**
-   * <p>Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.</p>
+   * Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.
+   *
    * @public
    */
   State?: EventSourceState | undefined;
 
   /**
-   * <p>True when the bus owner has withdrawn this EventSource. Present only when true, so a bus owner listing EventSources sees at a glance which ones they revoked. See DescribeEventSourceResponse$Revoked.</p>
+   * True when the bus owner has withdrawn this EventSource. Present only when true, so a bus owner listing EventSources sees at a glance
+   * which ones they revoked. See DescribeEventSourceResponse$Revoked.
+   *
    * @public
    */
   Revoked?: boolean | undefined;
 
   /**
-   * <p>The time the EventSource was created.</p>
+   * The time the EventSource was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The time the EventSource was last modified.</p>
+   * The time the EventSource was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>AWS Account Id.</p>
+   * AWS Account Id.
+   *
    * @public
    */
   EventSourceAccountId?: string | undefined;
@@ -2037,13 +2517,15 @@ export interface EventSourceSummary {
  */
 export interface ListEventSourcesResponse {
   /**
-   * <p>List of EventSource summaries.</p>
+   * List of EventSource summaries.
+   *
    * @public
    */
   EventSources?: EventSourceSummary[] | undefined;
 
   /**
-   * <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+   * Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2054,55 +2536,65 @@ export interface ListEventSourcesResponse {
  */
 export interface ListResourcePoliciesRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+   * Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Maximum number of results to return in one page of a List operation.</p>
+   * Maximum number of results to return in one page of a List operation.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Summary of a policy attached to a resource: its name and revision ID.</p>
+ * Summary of a policy attached to a resource: its name and revision ID.
+ *
  * @public
  */
 export interface ResourcePolicySummary {
   /**
-   * <p>Name of a policy attached to a resource. Valid values: "default" (the customer-managed policy) and "AWS_RAM" (managed exclusively by AWS Resource Access Manager). Any other value is rejected.</p>
+   * Name of a policy attached to a resource. Valid values: "default" (the customer-managed policy) and "AWS_RAM" (managed exclusively by
+   * AWS Resource Access Manager). Any other value is rejected.
+   *
    * @public
    */
   PolicyName: string | undefined;
 
   /**
-   * <p>Revision ID of a resource policy. A new revision ID is generated on every successful write.</p>
+   * Revision ID of a resource policy. A new revision ID is generated on every successful write.
+   *
    * @public
    */
   RevisionId: string | undefined;
 }
 
 /**
- * <p>Summaries only (policy name and revision ID). Use GetResourcePolicy to retrieve a policy document.</p>
+ * Summaries only (policy name and revision ID). Use GetResourcePolicy to retrieve a policy document.
+ *
  * @public
  */
 export interface ListResourcePoliciesResponse {
   /**
-   * <p>List of resource policy summaries.</p>
+   * List of resource policy summaries.
+   *
    * @public
    */
   PolicySummaries?: ResourcePolicySummary[] | undefined;
 
   /**
-   * <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+   * Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2113,91 +2605,110 @@ export interface ListResourcePoliciesResponse {
  */
 export interface ListSubscribersRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>
+   * Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
+   *
    * @public
    */
   NamePrefix?: string | undefined;
 
   /**
-   * <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+   * Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
 
   /**
-   * <p>Maximum number of results to return in one page of a List operation.</p>
+   * Maximum number of results to return in one page of a List operation.
+   *
    * @public
    */
   MaxResults?: number | undefined;
 }
 
 /**
- * <p>Summary of a subscriber, as returned by ListSubscribers.</p>
+ * Summary of a subscriber, as returned by ListSubscribers.
+ *
  * @public
  */
 export interface SubscriberSummary {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
+   *
    * @public
    */
   SubscriberArn?: string | undefined;
 
   /**
-   * <p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>
+   * Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>ARN of the target a subscriber invokes. The resource grammar is service-neutral because target services use different separators and the USI form omits region and account.</p>
+   * ARN of the target a subscriber invokes. The resource grammar is service-neutral because target services use different separators and
+   * the USI form omits region and account.
+   *
    * @public
    */
   TargetArn?: string | undefined;
 
   /**
-   * <p>Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.</p>
+   * Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering
+   * guarantee.
+   *
    * @public
    */
   Type?: OrderingType | undefined;
 
   /**
-   * <p>True when the bus owner has revoked this subscriber. Present only when true, so a bus owner listing subscribers sees at a glance which ones they revoked. See DescribeSubscriberResponse$Revoked.</p>
+   * True when the bus owner has revoked this subscriber. Present only when true, so a bus owner listing subscribers sees at a glance which
+   * ones they revoked. See DescribeSubscriberResponse$Revoked.
+   *
    * @public
    */
   Revoked?: boolean | undefined;
 
   /**
-   * <p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>
+   * Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means
+   * "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
+   *
    * @public
    */
   State?: SubscriberState | undefined;
 
   /**
-   * <p>The time the subscriber was created.</p>
+   * The time the subscriber was created.
+   *
    * @public
    */
   CreationTime?: Date | undefined;
 
   /**
-   * <p>The time the subscriber was last modified.</p>
+   * The time the subscriber was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>AWS Account Id.</p>
+   * AWS Account Id.
+   *
    * @public
    */
   SubscriberAccountId?: string | undefined;
@@ -2208,13 +2719,15 @@ export interface SubscriberSummary {
  */
 export interface ListSubscribersResponse {
   /**
-   * <p>List of subscriber summaries.</p>
+   * List of subscriber summaries.
+   *
    * @public
    */
   Subscribers?: SubscriberSummary[] | undefined;
 
   /**
-   * <p>Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.</p>
+   * Opaque pagination token returned by a List operation. Pass it back in the next request to retrieve the next page of results.
+   *
    * @public
    */
   NextToken?: string | undefined;
@@ -2225,7 +2738,8 @@ export interface ListSubscribersResponse {
  */
 export interface ListTagsForResourceRequest {
   /**
-   * <p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>
+   * ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.
+   *
    * @public
    */
   ResourceArn: string | undefined;
@@ -2236,67 +2750,78 @@ export interface ListTagsForResourceRequest {
  */
 export interface ListTagsForResourceResponse {
   /**
-   * <p>Tags attached to a resource, as key-value pairs.</p>
+   * Tags attached to a resource, as key-value pairs.
+   *
    * @public
    */
   Tags?: Record<string, string> | undefined;
 }
 
 /**
- * <p>System metadata for PutEvents entries. ContentType is not applicable (always application/eventbridge+json, set server-side).</p>
+ * System metadata for PutEvents entries. ContentType is not applicable (always application/eventbridge+json, set server-side).
+ *
  * @public
  */
 export interface PutEventsSystemMetadata {
   /**
-   * <p>Event group ID for FIFO ordering.</p>
+   * Event group ID for FIFO ordering.
+   *
    * @public
    */
   EventGroupId?: string | undefined;
 
   /**
-   * <p>Deduplication ID for FIFO deduplication.</p>
+   * Deduplication ID for FIFO deduplication.
+   *
    * @public
    */
   DeduplicationId?: string | undefined;
 }
 
 /**
- * <p>A single event entry in a PutEvents request.</p>
+ * A single event entry in a PutEvents request.
+ *
  * @public
  */
 export interface PutEventsRequestEntry {
   /**
-   * <p>The source of the event. The <code>aws.</code> value prefix is service-reserved and cannot be used as a value.</p>
+   * The source of the event. The `aws.` value prefix is service-reserved and cannot be used as a value.
+   *
    * @public
    */
   Source: string | undefined;
 
   /**
-   * <p>Free-form detail-type classifying an event within its source.</p>
+   * Free-form detail-type classifying an event within its source.
+   *
    * @public
    */
   DetailType: string | undefined;
 
   /**
-   * <p>The event payload, as a valid JSON string.</p>
+   * The event payload, as a valid JSON string.
+   *
    * @public
    */
   Detail?: string | undefined;
 
   /**
-   * <p>ARNs of resources the event concerns. Included in the event delivered to subscribers.</p>
+   * ARNs of resources the event concerns. Included in the event delivered to subscribers.
+   *
    * @public
    */
   Resources?: string[] | undefined;
 
   /**
-   * <p>The time the event occurred. Defaults to the time the service receives the event when omitted.</p>
+   * The time the event occurred. Defaults to the time the service receives the event when omitted.
+   *
    * @public
    */
   Time?: Date | undefined;
 
   /**
-   * <p>System metadata for PutEvents entries. ContentType is not applicable (always application/eventbridge+json, set server-side).</p>
+   * System metadata for PutEvents entries. ContentType is not applicable (always application/eventbridge+json, set server-side).
+   *
    * @public
    */
   SystemMetadata?: PutEventsSystemMetadata | undefined;
@@ -2307,55 +2832,64 @@ export interface PutEventsRequestEntry {
  */
 export interface PutEventsRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn: string | undefined;
 
   /**
-   * <p>List of event entries to publish. Must contain at least one entry.</p>
+   * List of event entries to publish. Must contain at least one entry.
+   *
    * @public
    */
   Entries: PutEventsRequestEntry[] | undefined;
 
   /**
-   * <p>Request-level deduplication settings, applied to every entry in the batch.</p>
+   * Request-level deduplication settings, applied to every entry in the batch.
+   *
    * @public
    */
   DeduplicationConfiguration?: DeduplicationConfiguration | undefined;
 }
 
 /**
- * <p>Result entry for a published event. The position of each entry in the response list aligns 1:1 with the corresponding request entry.</p>
+ * Result entry for a published event. The position of each entry in the response list aligns 1:1 with the corresponding request entry.
+ *
  * @public
  */
 export interface PutEventsResultEntry {
   /**
-   * <p>Unique event ID assigned by the service.</p>
+   * Unique event ID assigned by the service.
+   *
    * @public
    */
   EventId?: string | undefined;
 
   /**
-   * <p>Sequence number assigned to the message for ordering within the message group.</p>
+   * Sequence number assigned to the message for ordering within the message group.
+   *
    * @public
    */
   SequenceNumber?: string | undefined;
 
   /**
-   * <p>Indicates the outcome for a successfully processed publish entry.</p>
+   * Indicates the outcome for a successfully processed publish entry.
+   *
    * @public
    */
   SuccessCode?: SuccessCode | undefined;
 
   /**
-   * <p>Error code if the entry failed.</p>
+   * Error code if the entry failed.
+   *
    * @public
    */
   ErrorCode?: string | undefined;
 
   /**
-   * <p>Error message if the entry failed.</p>
+   * Error message if the entry failed.
+   *
    * @public
    */
   ErrorMessage?: string | undefined;
@@ -2366,91 +2900,107 @@ export interface PutEventsResultEntry {
  */
 export interface PutEventsResponse {
   /**
-   * <p>The number of entries in the batch that failed to be published.</p>
+   * The number of entries in the batch that failed to be published.
+   *
    * @public
    */
   FailedEntryCount?: number | undefined;
 
   /**
-   * <p>List of per-entry publish results, in the same order as the request entries.</p>
+   * List of per-entry publish results, in the same order as the request entries.
+   *
    * @public
    */
   Entries?: PutEventsResultEntry[] | undefined;
 }
 
 /**
- * <p>System metadata for PutRawEvents entries. ContentType is required because PutRawEvents supports arbitrary binary formats.</p>
+ * System metadata for PutRawEvents entries. ContentType is required because PutRawEvents supports arbitrary binary formats.
+ *
  * @public
  */
 export interface PutRawEventsSystemMetadata {
   /**
-   * <p>Content type of the event data. Valid values: <code>application/json</code>, <code>application/avro</code>, <code>application/protobuf</code>, <code>application/octet-stream</code>.</p>
+   * Content type of the event data. Valid values: `application/json`, `application/avro`, `application/protobuf`,
+   * `application/octet-stream`.
+   *
    * @public
    */
   ContentType: string | undefined;
 
   /**
-   * <p>Deduplication ID for FIFO deduplication.</p>
+   * Deduplication ID for FIFO deduplication.
+   *
    * @public
    */
   DeduplicationId?: string | undefined;
 
   /**
-   * <p>Event group ID for FIFO ordering.</p>
+   * Event group ID for FIFO ordering.
+   *
    * @public
    */
   EventGroupId?: string | undefined;
 }
 
 /**
- * <p>A single event entry in a raw publish request.</p>
+ * A single event entry in a raw publish request.
+ *
  * @public
  */
 export interface PutRawEventsRequestEntry {
   /**
-   * <p>The event data as a base64-encoded blob. Supports binary formats.</p>
+   * The event data as a base64-encoded blob. Supports binary formats.
+   *
    * @public
    */
   Data: Uint8Array | undefined;
 
   /**
-   * <p>Metadata key-value pairs you define. Keys must be 1-128 characters and must not contain "/".</p>
+   * Metadata key-value pairs you define. Keys must be 1-128 characters and must not contain "/".
+   *
    * @public
    */
   Metadata?: Record<string, string> | undefined;
 
   /**
-   * <p>Structured system metadata with defined properties.</p>
+   * Structured system metadata with defined properties.
+   *
    * @public
    */
   SystemMetadata: PutRawEventsSystemMetadata | undefined;
 }
 
 /**
- * <p>Authentication configuration for public Confluent Schema Registry via EventBridge Connection.</p>
+ * Authentication configuration for public Confluent Schema Registry via EventBridge Connection.
+ *
  * @public
  */
 export interface ConfluentPublicRegistryConfiguration {
   /**
-   * <p>EventBridge Connection ARN that provides API Key or OAuth credentials for the registry.</p>
+   * EventBridge Connection ARN that provides API Key or OAuth credentials for the registry.
+   *
    * @public
    */
   ConnectionArn: string | undefined;
 }
 
 /**
- * <p>Schema registry settings used to encode open-format (Avro/Protobuf) events.</p>
+ * Schema registry settings used to encode open-format (Avro/Protobuf) events.
+ *
  * @public
  */
 export interface SchemaRegistryConfiguration {
   /**
-   * <p>Glue Schema Registry ARN, or Confluent Cloud HTTPS URL.</p>
+   * Glue Schema Registry ARN, or Confluent Cloud HTTPS URL.
+   *
    * @public
    */
   RegistryUri: string | undefined;
 
   /**
-   * <p>Required when RegistryUri is an HTTPS URL. Provides Connection-based auth for Confluent Cloud.</p>
+   * Required when RegistryUri is an HTTPS URL. Provides Connection-based auth for Confluent Cloud.
+   *
    * @public
    */
   ConfluentPublicRegistryConfiguration?: ConfluentPublicRegistryConfiguration | undefined;
@@ -2461,61 +3011,73 @@ export interface SchemaRegistryConfiguration {
  */
 export interface PutRawEventsRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn: string | undefined;
 
   /**
-   * <p>List of event entries to publish. Must contain at least one entry.</p>
+   * List of event entries to publish. Must contain at least one entry.
+   *
    * @public
    */
   Entries: PutRawEventsRequestEntry[] | undefined;
 
   /**
-   * <p>Schema-registry settings for encoding open-format (Avro/Protobuf) events. Required for open-format entries; ignored for JSON entries. The registry is read with the caller's credentials, so the caller needs read access to the registry it references.</p>
+   * Schema-registry settings for encoding open-format (Avro/Protobuf) events. Required for open-format entries; ignored for JSON entries.
+   * The registry is read with the caller's credentials, so the caller needs read access to the registry it references.
+   *
    * @public
    */
   SchemaRegistryConfiguration?: SchemaRegistryConfiguration | undefined;
 
   /**
-   * <p>Request-level deduplication settings, applied to every entry in the batch.</p>
+   * Request-level deduplication settings, applied to every entry in the batch.
+   *
    * @public
    */
   DeduplicationConfiguration?: DeduplicationConfiguration | undefined;
 }
 
 /**
- * <p>Result entry for a published event. The position of each entry in the response list aligns 1:1 with the corresponding request entry, enabling co-location by index.</p>
+ * Result entry for a published event. The position of each entry in the response list aligns 1:1 with the corresponding request entry,
+ * enabling co-location by index.
+ *
  * @public
  */
 export interface PutRawEventsResultEntry {
   /**
-   * <p>Unique event ID assigned by the service. Present on successful entries.</p>
+   * Unique event ID assigned by the service. Present on successful entries.
+   *
    * @public
    */
   EventId?: string | undefined;
 
   /**
-   * <p>Sequence number for ordering within the event group.</p>
+   * Sequence number for ordering within the event group.
+   *
    * @public
    */
   SequenceNumber?: string | undefined;
 
   /**
-   * <p>Indicates how the entry was processed. Present only on successful entries.</p>
+   * Indicates how the entry was processed. Present only on successful entries.
+   *
    * @public
    */
   SuccessCode?: SuccessCode | undefined;
 
   /**
-   * <p>Error code if the entry failed.</p>
+   * Error code if the entry failed.
+   *
    * @public
    */
   ErrorCode?: string | undefined;
 
   /**
-   * <p>Error message if the entry failed.</p>
+   * Error message if the entry failed.
+   *
    * @public
    */
   ErrorMessage?: string | undefined;
@@ -2526,13 +3088,15 @@ export interface PutRawEventsResultEntry {
  */
 export interface PutRawEventsResponse {
   /**
-   * <p>The number of entries in the batch that failed to be published.</p>
+   * The number of entries in the batch that failed to be published.
+   *
    * @public
    */
   FailedEntryCount?: number | undefined;
 
   /**
-   * <p>List of per-entry publish results, in the same order as the request entries.</p>
+   * List of per-entry publish results, in the same order as the request entries.
+   *
    * @public
    */
   Entries?: PutRawEventsResultEntry[] | undefined;
@@ -2543,25 +3107,35 @@ export interface PutRawEventsResponse {
  */
 export interface PutResourcePolicyRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>A resource policy document, as a JSON string. The maximum size is 389,120 bytes of UTF-8; the byte limit is enforced by the service.</p>
+   * A resource policy document, as a JSON string. The maximum size is 389,120 bytes of UTF-8; the byte limit is enforced by the service.
+   *
    * @public
    */
   PolicyDocument: string | undefined;
 
   /**
-   * <p>Which named policy to write. Defaults to "default", the customer-managed policy, when omitted (a write AWS Resource Access Manager makes on the owner's behalf resolves to "AWS_RAM" instead). The two writers are exclusive in both directions — only Resource Access Manager can write "AWS_RAM", and only the bus owner can write "default" — so naming the other party's policy fails with AccessDeniedException. A well-formed name that is neither of the two fails with InvalidInputException.</p>
+   * Which named policy to write. Defaults to "default", the customer-managed policy, when omitted (a write AWS Resource Access Manager
+   * makes on the owner's behalf resolves to "AWS_RAM" instead). The two writers are exclusive in both directions — only Resource Access
+   * Manager can write "AWS_RAM", and only the bus owner can write "default" — so naming the other party's policy fails with
+   * AccessDeniedException. A well-formed name that is neither of the two fails with InvalidInputException.
+   *
    * @public
    */
   PolicyName?: string | undefined;
 
   /**
-   * <p>The write succeeds only if the named policy's current revision ID matches this value; a policy that does not exist yet matches only the sentinel "NO_POLICY" (create-only). On mismatch the operation fails with ConflictException. When omitted, the write is unconditional. Every attempt stores a newly generated revision ID, so retrying an unanswered request can conflict with the caller's own earlier attempt; read the policy back and compare it with the one you intended before treating a conflict as another writer's change.</p>
+   * The write succeeds only if the named policy's current revision ID matches this value; a policy that does not exist yet matches only the
+   * sentinel "NO_POLICY" (create-only). On mismatch the operation fails with ConflictException. When omitted, the write is unconditional.
+   * Every attempt stores a newly generated revision ID, so retrying an unanswered request can conflict with the caller's own earlier
+   * attempt; read the policy back and compare it with the one you intended before treating a conflict as another writer's change.
+   *
    * @public
    */
   ExpectedRevisionId?: string | undefined;
@@ -2572,19 +3146,23 @@ export interface PutResourcePolicyRequest {
  */
 export interface PutResourcePolicyResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>Name of a policy attached to a resource. Valid values: "default" (the customer-managed policy) and "AWS_RAM" (managed exclusively by AWS Resource Access Manager). Any other value is rejected.</p>
+   * Name of a policy attached to a resource. Valid values: "default" (the customer-managed policy) and "AWS_RAM" (managed exclusively by
+   * AWS Resource Access Manager). Any other value is rejected.
+   *
    * @public
    */
   PolicyName: string | undefined;
 
   /**
-   * <p>Absent when the write removed the policy; a removal produces no new revision.</p>
+   * Absent when the write removed the policy; a removal produces no new revision.
+   *
    * @public
    */
   RevisionId?: string | undefined;
@@ -2595,7 +3173,9 @@ export interface PutResourcePolicyResponse {
  */
 export interface RevokeResourceRequest {
   /**
-   * <p>ARN of a resource a bus owner can revoke: a subscriber or an EventSource. The pattern is the revocable subset of TaggableResourceArn; buses are not revocable.</p>
+   * ARN of a resource a bus owner can revoke: a subscriber or an EventSource. The pattern is the revocable subset of TaggableResourceArn;
+   * buses are not revocable.
+   *
    * @public
    */
   Arn: string | undefined;
@@ -2606,14 +3186,17 @@ export interface RevokeResourceRequest {
  */
 export interface RevokeResourceResponse {
   /**
-   * <p>ARN of a resource a bus owner can revoke: a subscriber or an EventSource. The pattern is the revocable subset of TaggableResourceArn; buses are not revocable.</p>
+   * ARN of a resource a bus owner can revoke: a subscriber or an EventSource. The pattern is the revocable subset of TaggableResourceArn;
+   * buses are not revocable.
+   *
    * @public
    */
   Arn?: string | undefined;
 }
 
 /**
- * <p>A new webhook credential. Exactly one variant must be set.</p>
+ * A new webhook credential. Exactly one variant must be set.
+ *
  * @public
  */
 export type WebhookCredential =
@@ -2627,7 +3210,8 @@ export type WebhookCredential =
  */
 export namespace WebhookCredential {
   /**
-   * <p>The new token for static token authentication.</p>
+   * The new token for static token authentication.
+   *
    * @public
    */
   export interface StaticTokenSecretValueMember {
@@ -2638,7 +3222,8 @@ export namespace WebhookCredential {
   }
 
   /**
-   * <p>The new password for HTTP Basic authentication. The username does not change.</p>
+   * The new password for HTTP Basic authentication. The username does not change.
+   *
    * @public
    */
   export interface BasicHttpPasswordMember {
@@ -2649,7 +3234,9 @@ export namespace WebhookCredential {
   }
 
   /**
-   * <p>The new HMAC secret, in the SecretEncoding of the EventSource. With BASE64, EventBridge removes a leading "whsec_". The key must be 16 to 512 bytes; with BASE64 SecretEncoding, this is measured after decoding.</p>
+   * The new HMAC secret, in the SecretEncoding of the EventSource. With BASE64, EventBridge removes a leading "whsec_". The key must be 16
+   * to 512 bytes; with BASE64 SecretEncoding, this is measured after decoding.
+   *
    * @public
    */
   export interface HmacSecretValueMember {
@@ -2686,19 +3273,24 @@ export namespace WebhookCredential {
  */
 export interface RotateWebhookCredentialsRequest {
   /**
-   * <p>The ARN of the webhook EventSource.</p>
+   * The ARN of the webhook EventSource.
+   *
    * @public
    */
   EventSourceArn: string | undefined;
 
   /**
-   * <p>The new credential. Set the member that matches the authentication type of the EventSource. If you set a member that does not match the authentication type, EventBridge returns InvalidInputException. If you omit Credential, EventBridge generates a value.</p>
+   * The new credential. Set the member that matches the authentication type of the EventSource. If you set a member that does not match the
+   * authentication type, EventBridge returns InvalidInputException. If you omit Credential, EventBridge generates a value.
+   *
    * @public
    */
   Credential?: WebhookCredential | undefined;
 
   /**
-   * <p>Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is omitted.</p>
+   * Unique, case-sensitive identifier that ensures the idempotency of the request. The SDK generates one automatically when the field is
+   * omitted.
+   *
    * @public
    */
   ClientToken?: string | undefined;
@@ -2709,7 +3301,8 @@ export interface RotateWebhookCredentialsRequest {
  */
 export interface RotateWebhookCredentialsResponse {
   /**
-   * <p>The ARN of the AWS Secrets Manager secret that holds the credential. It doesn't change when the credential is rotated.</p>
+   * The ARN of the AWS Secrets Manager secret that holds the credential. It doesn't change when the credential is rotated.
+   *
    * @public
    */
   SecretArn: string | undefined;
@@ -2720,13 +3313,15 @@ export interface RotateWebhookCredentialsResponse {
  */
 export interface TagResourceRequest {
   /**
-   * <p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>
+   * ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>Tags attached to a resource, as key-value pairs.</p>
+   * Tags attached to a resource, as key-value pairs.
+   *
    * @public
    */
   Tags: Record<string, string> | undefined;
@@ -2742,13 +3337,15 @@ export interface TagResourceResponse {}
  */
 export interface UntagResourceRequest {
   /**
-   * <p>ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.</p>
+   * ARN for an EventBridge resource that supports tagging: event buses, subscribers, and event sources.
+   *
    * @public
    */
   ResourceArn: string | undefined;
 
   /**
-   * <p>List of tag keys.</p>
+   * List of tag keys.
+   *
    * @public
    */
   TagKeys: string[] | undefined;
@@ -2764,25 +3361,29 @@ export interface UntagResourceResponse {}
  */
 export interface UpdateEventBusRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn: string | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Encryption configuration for an event bus.</p>
+   * Encryption configuration for an event bus.
+   *
    * @public
    */
   EncryptionConfiguration?: EncryptionConfiguration | undefined;
 
   /**
-   * <p>Event storage configuration for an event bus.</p>
+   * Event storage configuration for an event bus.
+   *
    * @public
    */
   StorageConfiguration?: StorageConfiguration | undefined;
@@ -2793,49 +3394,70 @@ export interface UpdateEventBusRequest {
  */
 export interface UpdateEventBusResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the bus's ARN. The same type is used everywhere a bus name appears.</p>
+   * Name of an event bus. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'. The
+   * grammar matches the name segment of EventBusArn (event-busv2/&lt;name&gt;/&lt;id&gt;), so every valid name can be represented in the
+   * bus's ARN. The same type is used everywhere a bus name appears.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Encryption configuration for an event bus.</p>
+   * Encryption configuration for an event bus.
+   *
    * @public
    */
   EncryptionConfiguration?: EncryptionConfiguration | undefined;
 
   /**
-   * <p>Event storage configuration of an event bus, as returned on reads.</p>
+   * Event storage configuration of an event bus, as returned on reads.
+   *
    * @public
    */
   StorageConfiguration?: StorageConfigurationOutput | undefined;
 
   /**
-   * <p>Lifecycle state of an event bus.</p> <ul> <li> <p>CREATING: Bus creation is in progress.</p> </li> <li> <p>CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with DeleteEventBus, then create a new bus.</p> </li> <li> <p>ACTIVE: Bus is fully operational and can accept events.</p> </li> <li> <p>UPDATING: Bus update is in progress.</p> </li> <li> <p>UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.</p> </li> <li> <p>DELETING: Bus deletion is actively in progress.</p> </li> <li> <p>DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.</p> </li> </ul>
+   * Lifecycle state of an event bus.
+   *
+   * - CREATING: Bus creation is in progress.
+   * - CREATE_FAILED: Bus creation failed; see StateReason. The bus cannot be recovered or recreated in place: delete it with
+   *   DeleteEventBus, then create a new bus.
+   * - ACTIVE: Bus is fully operational and can accept events.
+   * - UPDATING: Bus update is in progress.
+   * - UPDATE_FAILED: Bus update failed; the bus remains operational with its previous configuration.
+   * - DELETING: Bus deletion is actively in progress.
+   * - DELETE_FAILED: Bus deletion failed; see StateReason. Retry DeleteEventBus after removing subscribers and event sources.
+   *
    * @public
    */
   State?: BusState | undefined;
 
   /**
-   * <p>Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE). It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.</p>
+   * Human-readable explanation of why an event bus is in its current State. Omitted when the bus is in a normal operational state (ACTIVE).
+   * It stands in for the error response an asynchronous failure cannot return, so it applies only to resources with an asynchronous
+   * lifecycle: event buses. EventSources and subscribers are provisioned synchronously and report failures directly on the request.
+   *
    * @public
    */
   StateReason?: string | undefined;
 
   /**
-   * <p>The time the event bus was last modified.</p>
+   * The time the event bus was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
@@ -2846,19 +3468,24 @@ export interface UpdateEventBusResponse {
  */
 export interface UpdateEventSourceRequest {
   /**
-   * <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
+   * EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS
+   * service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a
+   * 25-character identifier generated by the service.
+   *
    * @public
    */
   EventSourceArn: string | undefined;
 
   /**
-   * <p>Discriminated EventSource configuration. Exactly one variant must be set.</p>
+   * Discriminated EventSource configuration. Exactly one variant must be set.
+   *
    * @public
    */
   Configuration?: EventSourceConfiguration | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
@@ -2869,97 +3496,123 @@ export interface UpdateEventSourceRequest {
  */
 export interface UpdateEventSourceResponse {
   /**
-   * <p>EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a 25-character identifier generated by the service.</p>
+   * EventSource ARN: event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;. The type segment is set by the service (aws.service for AWS
+   * service events, aws.partner for partner events, webhook for webhook events) and is not part of the resource's name. The id segment is a
+   * 25-character identifier generated by the service.
+   *
    * @public
    */
   EventSourceArn?: string | undefined;
 
   /**
-   * <p>EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix. The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring EventBusName, so a name the ARN cannot represent cannot be created.</p>
+   * EventSource name. First character alphanumeric; the rest may add '.', '-', '_'. Names may not begin with the reserved "aws." prefix.
+   * The grammar matches the ARN local-name segment in EventSourceArn (event-sourcev2/&lt;type&gt;/&lt;name&gt;/&lt;id&gt;), mirroring
+   * EventBusName, so a name the ARN cannot represent cannot be created.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.</p>
+   * Lifecycle state of an EventSource. Revocation is reported by the Revoked flag.
+   *
    * @public
    */
   State?: EventSourceState | undefined;
 
   /**
-   * <p>The time the EventSource was last modified.</p>
+   * The time the EventSource was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 }
 
 /**
- * <p>Update-able configuration for how the subscriber invokes its target.</p>
+ * Update-able configuration for how the subscriber invokes its target.
+ *
  * @public
  */
 export interface UpdateInvokeConfiguration {
   /**
-   * <p>IAM role the service assumes to invoke the target. Must belong to the calling account.</p>
+   * IAM role the service assumes to invoke the target. Must belong to the calling account.
+   *
    * @public
    */
   RoleArn: string | undefined;
 
   /**
-   * <p>Lambda invocation parameters for subscribers. Values are forwarded to the Lambda Invoke API. Every string member accepts a literal or a JSONata expression (e.g. "\{% $events.Data.qualifier %\}").</p>
+   * Lambda invocation parameters for subscribers. Values are forwarded to the Lambda Invoke API. Every string member accepts a literal or a
+   * JSONata expression (e.g. "\{% $events.Data.qualifier %\}").
+   *
    * @public
    */
   LambdaParameters?: LambdaParameters | undefined;
 
   /**
-   * <p>SQS invocation parameters for subscribers. Values are forwarded to the SQS SendMessageBatch API. All scalar values accept a literal or a JSONata expression (e.g. "\{% $events.Data.groupId %\}").</p>
+   * SQS invocation parameters for subscribers. Values are forwarded to the SQS SendMessageBatch API. All scalar values accept a literal or
+   * a JSONata expression (e.g. "\{% $events.Data.groupId %\}").
+   *
    * @public
    */
   SqsParameters?: SqsParameters | undefined;
 
   /**
-   * <p>SNS invocation parameters for subscribers. Values are forwarded to the SNS PublishBatch API. All scalar values accept a literal or a JSONata expression (e.g. "\{% $events.Data.groupId %\}").</p>
+   * SNS invocation parameters for subscribers. Values are forwarded to the SNS PublishBatch API. All scalar values accept a literal or a
+   * JSONata expression (e.g. "\{% $events.Data.groupId %\}").
+   *
    * @public
    */
   SnsParameters?: SnsParameters | undefined;
 
   /**
-   * <p>Kinesis Data Streams invocation parameters for subscribers. Values are forwarded to the Kinesis PutRecords API. All scalar values accept a literal or a JSONata expression (e.g. "\{% $events.Data.partitionKey %\}").</p>
+   * Kinesis Data Streams invocation parameters for subscribers. Values are forwarded to the Kinesis PutRecords API. All scalar values
+   * accept a literal or a JSONata expression (e.g. "\{% $events.Data.partitionKey %\}").
+   *
    * @public
    */
   KinesisParameters?: KinesisParameters | undefined;
 
   /**
-   * <p>Step Functions invocation parameters for subscribers. Values are forwarded to the Step Functions StartExecution or StartSyncExecution API. Every string member accepts a literal or a JSONata expression (e.g. "\{% $events.Data.executionName %\}").</p>
+   * Step Functions invocation parameters for subscribers. Values are forwarded to the Step Functions StartExecution or StartSyncExecution
+   * API. Every string member accepts a literal or a JSONata expression (e.g. "\{% $events.Data.executionName %\}").
+   *
    * @public
    */
   StepFunctionsParameters?: StepFunctionsParameters | undefined;
 
   /**
-   * <p>HTTP invocation parameters for subscribers (API Gateway / API Destination). Values are forwarded to the HTTP endpoint.</p>
+   * HTTP invocation parameters for subscribers (API Gateway / API Destination). Values are forwarded to the HTTP endpoint.
+   *
    * @public
    */
   HttpParameters?: HttpParameters | undefined;
 
   /**
-   * <p>Parameters for USI (Universal Service Integration) targets. Used when TargetArn is in the format arn:aws:events:::aws-sdk:\{service\}:\{apiAction\}</p>
+   * Parameters for USI (Universal Service Integration) targets. Used when TargetArn is in the format
+   * arn:aws:events:::aws-sdk:\{service\}:\{apiAction\}
+   *
    * @public
    */
   UniversalTargetParameters?: UniversalTargetParameters | undefined;
 
   /**
-   * <p>Parameters for forwarding events to another EventBridge event bus.</p>
+   * Parameters for forwarding events to another EventBridge event bus.
+   *
    * @public
    */
   EventBusV2Parameters?: EventBusV2Parameters | undefined;
 
   /**
-   * <p>MSK (Apache Kafka) invocation parameters for subscribers targeting an Amazon MSK cluster.</p>
+   * MSK (Apache Kafka) invocation parameters for subscribers targeting an Amazon MSK cluster.
+   *
    * @public
    */
   MskParameters?: MskParameters | undefined;
@@ -2970,67 +3623,84 @@ export interface UpdateInvokeConfiguration {
  */
 export interface UpdateSubscriberRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
+   *
    * @public
    */
   SubscriberArn: string | undefined;
 
   /**
-   * <p>Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.</p>
+   * Free-text description. Used by every resource type that has one: event buses, subscribers, and event sources.
+   *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * <p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>
+   * Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means
+   * "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
+   *
    * @public
    */
   State?: SubscriberState | undefined;
 
   /**
-   * <p>Position from which delivery resumes when a subscriber is unpaused. Honored only on an UpdateSubscriber call that transitions State from STOPPED to RUNNING (unpause); ignored on any other call and not accepted on Create. Defaults to LAST_PROCESSED when omitted.</p>
+   * Position from which delivery resumes when a subscriber is unpaused. Honored only on an UpdateSubscriber call that transitions State
+   * from STOPPED to RUNNING (unpause); ignored on any other call and not accepted on Create. Defaults to LAST_PROCESSED when omitted.
+   *
    * @public
    */
   ResumePosition?: ResumePosition | undefined;
 
   /**
-   * <p>Update-able configuration for how the subscriber invokes its target.</p>
+   * Update-able configuration for how the subscriber invokes its target.
+   *
    * @public
    */
   InvokeConfiguration?: UpdateInvokeConfiguration | undefined;
 
   /**
-   * <p>Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one Filter with a non-empty Pattern. On UpdateSubscriber, an empty <code>FilterConfiguration:\{\}</code> clears the existing filter. Any non-empty shape (including <code>\{Language:X\}</code> without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must match every Filter to be delivered.</p>
+   * Configuration for filtering events delivered to a subscriber. On CreateSubscriber, Filters is required and must contain at least one
+   * Filter with a non-empty Pattern. On UpdateSubscriber, an empty `FilterConfiguration:\{\}` clears the existing filter. Any non-empty
+   * shape (including `\{Language:X\}` without Filters) must contain a valid Filters list — same contract as CreateSubscriber. A non-empty
+   * Filters list overwrites; an omitted FilterConfiguration preserves existing state. All Filters are implicitly ANDed — an event must
+   * match every Filter to be delivered.
+   *
    * @public
    */
   FilterConfiguration?: FilterConfiguration | undefined;
 
   /**
-   * <p>Batching configuration for a subscriber.</p>
+   * Batching configuration for a subscriber.
+   *
    * @public
    */
   BatchConfiguration?: BatchConfiguration | undefined;
 
   /**
-   * <p>Transformer configuration for a subscriber.</p>
+   * Transformer configuration for a subscriber.
+   *
    * @public
    */
   Transformer?: Transformer | undefined;
 
   /**
-   * <p>Retry policy for a subscriber.</p>
+   * Retry policy for a subscriber.
+   *
    * @public
    */
   RetryPolicy?: RetryPolicy | undefined;
 
   /**
-   * <p>On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.</p>
+   * On-failure configuration: where a failed delivery is sent. Shared by the subscriber and the EventSource.
+   *
    * @public
    */
   OnFailureConfiguration?: OnFailureConfiguration | undefined;
 
   /**
-   * <p>Log configuration for a subscriber.</p>
+   * Log configuration for a subscriber.
+   *
    * @public
    */
   LogConfiguration?: LogConfiguration | undefined;
@@ -3041,55 +3711,67 @@ export interface UpdateSubscriberRequest {
  */
 export interface UpdateSubscriberResponse {
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies a subscriber.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies a subscriber.
+   *
    * @public
    */
   SubscriberArn?: string | undefined;
 
   /**
-   * <p>Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.</p>
+   * Name of a subscriber. The first character must be alphanumeric; the remaining characters may also include '.', '-', and '_'.
+   *
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) that uniquely identifies an event bus.</p>
+   * The Amazon Resource Name (ARN) that uniquely identifies an event bus.
+   *
    * @public
    */
   EventBusArn?: string | undefined;
 
   /**
-   * <p>Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering guarantee.</p>
+   * Delivery ordering mode of a subscriber: FIFO delivers events in order within an event group; UNORDERED delivers without an ordering
+   * guarantee.
+   *
    * @public
    */
   Type?: OrderingType | undefined;
 
   /**
-   * <p>Starting position for a subscriber.</p>
+   * Starting position for a subscriber.
+   *
    * @public
    */
   StartingPosition?: StartingPosition | undefined;
 
   /**
-   * <p>Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.</p>
+   * Point-in-time configuration for a subscriber. Only applicable when StartingPosition is POINT_IN_TIME.
+   *
    * @public
    */
   PointInTimeConfiguration?: PointInTimeConfiguration | undefined;
 
   /**
-   * <p>Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.</p>
+   * Customer-controlled run state of a subscriber, set on create or update. Distinct from the bus lifecycle vocabulary, where ACTIVE means
+   * "provisioned and healthy". Delivery requires State RUNNING on a subscriber that is not revoked.
+   *
    * @public
    */
   State?: SubscriberState | undefined;
 
   /**
-   * <p>The time the subscriber was last modified.</p>
+   * The time the subscriber was last modified.
+   *
    * @public
    */
   LastModifiedTime?: Date | undefined;
 
   /**
-   * <p>Values EventBridge manages for a subscriber that depend on its target type. Only the member for the subscriber's target type is set. Returned in responses only; the customer never supplies these values.</p>
+   * Values EventBridge manages for a subscriber that depend on its target type. Only the member for the subscriber's target type is set.
+   * Returned in responses only; the customer never supplies these values.
+   *
    * @public
    */
   SubscriberDetails?: SubscriberDetails | undefined;

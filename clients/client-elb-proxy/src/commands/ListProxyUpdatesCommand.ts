@@ -78,8 +78,8 @@ export interface ListProxyUpdatesCommandOutput extends ListProxyUpdatesResponse,
  *  An unexpected error occurred while processing the request.
  *
  * @throws {@link ELBProxyServiceException}
- * <p>Base exception class for all service exceptions from ELBProxy service.</p>
  *
+ * Base exception class for all service exceptions from ELBProxy service.
  *
  * @example To list the updates for a proxy
  * ```javascript

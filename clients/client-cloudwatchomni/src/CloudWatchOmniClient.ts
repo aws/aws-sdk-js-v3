@@ -618,7 +618,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -658,7 +659,8 @@ export type CloudWatchOmniClientResolvedConfigType = __SmithyResolvedConfigurati
 /**
  * @public
  *
- *  The resolved configuration interface of CloudWatchOmniClient class. This is resolved and normalized from the {@link CloudWatchOmniClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of CloudWatchOmniClient class. This is resolved and normalized from the
+ *  {@link CloudWatchOmniClientConfig | constructor configuration interface}.
  */
 export interface CloudWatchOmniClientResolvedConfig extends CloudWatchOmniClientResolvedConfigType {}
 
@@ -676,7 +678,8 @@ export class CloudWatchOmniClient extends __Client<
   CloudWatchOmniClientResolvedConfig
 > {
   /**
-   * The resolved configuration of CloudWatchOmniClient class. This is resolved and normalized from the {@link CloudWatchOmniClientConfig | constructor configuration interface}.
+   * The resolved configuration of CloudWatchOmniClient class. This is resolved and normalized from the
+   * {@link CloudWatchOmniClientConfig | constructor configuration interface}.
    */
   readonly config: CloudWatchOmniClientResolvedConfig;
 

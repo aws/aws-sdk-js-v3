@@ -288,7 +288,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -328,12 +329,22 @@ export type PaymentCryptographyDataClientResolvedConfigType = __SmithyResolvedCo
 /**
  * @public
  *
- *  The resolved configuration interface of PaymentCryptographyDataClient class. This is resolved and normalized from the {@link PaymentCryptographyDataClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of PaymentCryptographyDataClient class. This is resolved and normalized from the
+ *  {@link PaymentCryptographyDataClientConfig | constructor configuration interface}.
  */
 export interface PaymentCryptographyDataClientResolvedConfig extends PaymentCryptographyDataClientResolvedConfigType {}
 
 /**
- * <p>You use the Amazon Web Services Payment Cryptography Data Plane to manage how encryption keys are used for payment-related transaction processing and associated cryptographic operations. You can encrypt, decrypt, generate, verify, and translate payment-related cryptographic operations in Amazon Web Services Payment Cryptography. For more information, see <a href="https://docs.aws.amazon.com/payment-cryptography/latest/userguide/data-operations.html">Data operations</a> in the <i>Amazon Web Services Payment Cryptography User Guide</i>.</p> <p>To manage your encryption keys, you use the <a href="https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/Welcome.html">Amazon Web Services Payment Cryptography Control Plane</a>. You can create, import, export, share, manage, and delete keys. You can also manage Identity and Access Management (IAM) policies for keys. </p>
+ * You use the Amazon Web Services Payment Cryptography Data Plane to manage how encryption keys are used for payment-related transaction
+ * processing and associated cryptographic operations. You can encrypt, decrypt, generate, verify, and translate payment-related
+ * cryptographic operations in Amazon Web Services Payment Cryptography. For more information, see [Data
+ * operations](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/data-operations.html) in the *Amazon Web Services Payment
+ * Cryptography User Guide*.
+ *
+ * To manage your encryption keys, you use the [Amazon Web Services Payment Cryptography Control
+ * Plane](https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/Welcome.html). You can create, import, export, share,
+ * manage, and delete keys. You can also manage Identity and Access Management (IAM) policies for keys.
+ *
  * @public
  */
 export class PaymentCryptographyDataClient extends __Client<
@@ -343,7 +354,8 @@ export class PaymentCryptographyDataClient extends __Client<
   PaymentCryptographyDataClientResolvedConfig
 > {
   /**
-   * The resolved configuration of PaymentCryptographyDataClient class. This is resolved and normalized from the {@link PaymentCryptographyDataClientConfig | constructor configuration interface}.
+   * The resolved configuration of PaymentCryptographyDataClient class. This is resolved and normalized from the
+   * {@link PaymentCryptographyDataClientConfig | constructor configuration interface}.
    */
   readonly config: PaymentCryptographyDataClientResolvedConfig;
 

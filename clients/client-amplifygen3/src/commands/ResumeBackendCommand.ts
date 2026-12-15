@@ -23,7 +23,15 @@ export interface ResumeBackendCommandInput extends ResumeBackendRequest {}
 export interface ResumeBackendCommandOutput extends ResumeBackendResponse, __MetadataBearer {}
 
 /**
- * <p>Resumes the paused backend of an app by restoring its database from a snapshot. The resume runs asynchronously. Call GetApp until the backend status is READY. You can resume only a backend that is PAUSED or PAUSING. For any other status, the request fails with a ConflictException. The operation isn't idempotent: repeating the request after the backend is RESUMING or READY fails with a ConflictException. A backend that was paused because a database reached its storage limit can't be resumed until the plan covers the size of the database or the database is deleted. A backend that used its plan's monthly allowance can't be resumed until the plan is upgraded or the allowance resets at the start of the next month (UTC). In both cases, the request fails with a ConflictException. If the account already has the maximum number of backends and the resume needs a new backend, the request fails with a ServiceQuotaExceededException.</p>
+ * Resumes the paused backend of an app by restoring its database from a snapshot. The resume runs asynchronously. Call GetApp until the
+ * backend status is READY. You can resume only a backend that is PAUSED or PAUSING. For any other status, the request fails with a
+ * ConflictException. The operation isn't idempotent: repeating the request after the backend is RESUMING or READY fails with a
+ * ConflictException. A backend that was paused because a database reached its storage limit can't be resumed until the plan covers the
+ * size of the database or the database is deleted. A backend that used its plan's monthly allowance can't be resumed until the plan is
+ * upgraded or the allowance resets at the start of the next month (UTC). In both cases, the request fails with a ConflictException. If
+ * the account already has the maximum number of backends and the resume needs a new backend, the request fails with a
+ * ServiceQuotaExceededException.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -50,29 +58,36 @@ export interface ResumeBackendCommandOutput extends ResumeBackendResponse, __Met
  * @see {@link AmplifyGen3ClientResolvedConfig | config} for AmplifyGen3Client's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient permissions to perform this action.</p>
+ *
+ * You do not have sufficient permissions to perform this action.
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The request conflicts with the current state of the resource.</p>
+ *
+ * The request conflicts with the current state of the resource.
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>An internal error occurred. Retry the request.</p>
+ *
+ * An internal error occurred. Retry the request.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The requested resource was not found.</p>
+ *
+ * The requested resource was not found.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  <p>The request would exceed a service quota for your account.</p>
+ *
+ * The request would exceed a service quota for your account.
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied because the request rate exceeds the allowed limit.</p>
+ *
+ * The request was denied because the request rate exceeds the allowed limit.
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request contains invalid parameters or is otherwise malformed.</p>
+ *
+ * The request contains invalid parameters or is otherwise malformed.
  *
  * @throws {@link AmplifyGen3ServiceException}
- * <p>Base exception class for all service exceptions from AmplifyGen3 service.</p>
  *
+ * Base exception class for all service exceptions from AmplifyGen3 service.
  *
  * @public
  */

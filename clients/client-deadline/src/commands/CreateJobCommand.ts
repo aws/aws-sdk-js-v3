@@ -23,7 +23,8 @@ export interface CreateJobCommandInput extends CreateJobRequest {}
 export interface CreateJobCommandOutput extends CreateJobResponse, __MetadataBearer {}
 
 /**
- * Creates a job. A job is a set of instructions that Deadline Cloud uses to schedule and run work on available workers. For more information, see <a href="https://docs.aws.amazon.com/deadline-cloud/latest/userguide/deadline-cloud-jobs.html">Deadline Cloud jobs</a>.
+ * Creates a job. A job is a set of instructions that Deadline Cloud uses to schedule and run work on available workers. For more
+ * information, see [Deadline Cloud jobs](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/deadline-cloud-jobs.html).
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -120,7 +121,8 @@ export interface CreateJobCommandOutput extends CreateJobResponse, __MetadataBea
  *  The requested resource can't be found.
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  You exceeded your service quota. Service quotas, also referred to as limits, are the maximum number of service resources or operations for your Amazon Web Services account.
+ *  You exceeded your service quota. Service quotas, also referred to as limits, are the maximum number of service resources or operations
+ *  for your Amazon Web Services account.
  *
  * @throws {@link ThrottlingException} (client fault)
  *  Your request exceeded a request rate quota.
@@ -129,8 +131,8 @@ export interface CreateJobCommandOutput extends CreateJobResponse, __MetadataBea
  *  The request isn't valid. This can occur if your request contains malformed JSON or unsupported characters.
  *
  * @throws {@link DeadlineServiceException}
- * <p>Base exception class for all service exceptions from Deadline service.</p>
  *
+ * Base exception class for all service exceptions from Deadline service.
  *
  * @public
  */

@@ -23,7 +23,8 @@ export interface StopInputDeviceCommandInput extends StopInputDeviceRequest {}
 export interface StopInputDeviceCommandOutput extends StopInputDeviceResponse, __MetadataBearer {}
 
 /**
- * Stop an input device that is attached to a MediaConnect flow. (There is no need to stop a device that is attached to a MediaLive input; MediaLive automatically stops the device when the channel stops.)
+ * Stop an input device that is attached to a MediaConnect flow. (There is no need to stop a device that is attached to a MediaLive input;
+ * MediaLive automatically stops the device when the channel stops.)
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -72,8 +73,8 @@ export interface StopInputDeviceCommandOutput extends StopInputDeviceResponse, _
  *  Placeholder documentation for UnprocessableEntityException
  *
  * @throws {@link MediaLiveServiceException}
- * <p>Base exception class for all service exceptions from MediaLive service.</p>
  *
+ * Base exception class for all service exceptions from MediaLive service.
  *
  * @public
  */

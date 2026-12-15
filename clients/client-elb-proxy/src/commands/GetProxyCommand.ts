@@ -108,8 +108,8 @@ export interface GetProxyCommandOutput extends GetProxyResponse, __MetadataBeare
  *  The limit on the number of requests per second was exceeded.
  *
  * @throws {@link ELBProxyServiceException}
- * <p>Base exception class for all service exceptions from ELBProxy service.</p>
  *
+ * Base exception class for all service exceptions from ELBProxy service.
  *
  * @example To get information about a proxy
  * ```javascript

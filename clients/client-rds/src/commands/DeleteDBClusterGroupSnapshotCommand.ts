@@ -23,7 +23,8 @@ export interface DeleteDBClusterGroupSnapshotCommandInput extends DeleteDBCluste
 export interface DeleteDBClusterGroupSnapshotCommandOutput extends DeleteDBClusterGroupSnapshotResult, __MetadataBearer {}
 
 /**
- * <p>Deletes a DB cluster group snapshot.</p>
+ * Deletes a DB cluster group snapshot.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -78,14 +79,16 @@ export interface DeleteDBClusterGroupSnapshotCommandOutput extends DeleteDBClust
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
  * @throws {@link DBClusterGroupSnapshotNotFoundFault} (client fault)
- *  <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
+ *
+ * The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.
  *
  * @throws {@link InvalidDBClusterGroupSnapshotStateFault} (client fault)
- *  <p>The DB cluster group snapshot isn't in a valid state.</p>
+ *
+ * The DB cluster group snapshot isn't in a valid state.
  *
  * @throws {@link RDSServiceException}
- * <p>Base exception class for all service exceptions from RDS service.</p>
  *
+ * Base exception class for all service exceptions from RDS service.
  *
  * @example To delete a DB cluster group snapshot
  * ```javascript
