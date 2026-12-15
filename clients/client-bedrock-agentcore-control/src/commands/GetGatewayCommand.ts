@@ -65,6 +65,7 @@ export interface GetGatewayCommandOutput extends GetGatewayResponse, __MetadataB
  * //         enableResponseStreaming: true || false,
  * //       },
  * //       disableMcpListToolsPagination: true || false,
+ * //       listingFailureMode: "FAIL_FAST" || "SKIP_FAILED",
  * //     },
  * //   },
  * //   authorizerType: "CUSTOM_JWT" || "AWS_IAM" || "NONE" || "AUTHENTICATE_ONLY", // required

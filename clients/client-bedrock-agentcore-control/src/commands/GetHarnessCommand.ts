@@ -127,6 +127,7 @@ export interface GetHarnessCommandOutput extends GetHarnessResponse, __MetadataB
  * //                 },
  * //                 grantType: "CLIENT_CREDENTIALS" || "AUTHORIZATION_CODE" || "TOKEN_EXCHANGE",
  * //                 defaultReturnUrl: "STRING_VALUE",
+ * //                 enableScopeDiscovery: true || false,
  * //               },
  * //             },
  * //           },

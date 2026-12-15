@@ -1439,6 +1439,7 @@ const _eRC = "episodicReflectionConfiguration";
 const _eRO = "episodicReflectionOverride";
 const _eRS = "enableResponseStreaming";
 const _eS = "enablementStatus";
+const _eSD = "enableScopeDiscovery";
 const _eSx = "executionStatus";
 const _eT = "evaluatorType";
 const _eTx = "extractionType";
@@ -1556,6 +1557,7 @@ const _lCa = "lambdaConfig";
 const _lEC = "llmExtractionConfig";
 const _lEI = "llmExtractionInstruction";
 const _lFM = "lockedForModification";
+const _lFMi = "listingFailureMode";
 const _lGN = "logGroupNames";
 const _lGNP = "logGroupNamePrefixes";
 const _lGNo = "logGroupName";
@@ -4532,8 +4534,8 @@ export var McpDescriptor$: StaticStructureSchema = [3, n0, _MD,
 ];
 export var MCPGatewayConfiguration$: StaticStructureSchema = [3, n0, _MCPGC,
   0,
-  [_sVu, _ins, _sTe, _sCe, _sCtr, _dMLTP],
-  [64 | 0, [() => McpInstructions, 0], 0, () => SessionConfiguration$, () => StreamingConfiguration$, 2]
+  [_sVu, _ins, _sTe, _sCe, _sCtr, _dMLTP, _lFMi],
+  [64 | 0, [() => McpInstructions, 0], 0, () => SessionConfiguration$, () => StreamingConfiguration$, 2, 0]
 ];
 export var McpLambdaTargetConfiguration$: StaticStructureSchema = [3, n0, _MLTC,
   0,
@@ -4672,8 +4674,8 @@ export var Oauth2CredentialProviderItem$: StaticStructureSchema = [3, n0, _OCPI,
 ];
 export var OAuthCredentialProvider$: StaticStructureSchema = [3, n0, _OACP,
   0,
-  [_pAr, _sc, _cPu, _gT, _dRU],
-  [0, 64 | 0, [() => OAuthCustomParameters, 0], 0, 0], 2
+  [_pAr, _sc, _cPu, _gT, _dRU, _eSD],
+  [0, 64 | 0, [() => OAuthCustomParameters, 0], 0, 0, 2], 2
 ];
 export var OnBehalfOfAuthenticationConfig$: StaticStructureSchema = [3, n0, _OBOAC,
   0,

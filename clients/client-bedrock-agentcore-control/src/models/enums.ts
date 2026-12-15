@@ -856,6 +856,25 @@ export type GatewayPolicyEngineMode = (typeof GatewayPolicyEngineMode)[keyof typ
  * @public
  * @enum
  */
+export const ListingFailureMode = {
+  /**
+   * <p>The gateway stops listing at the failed target and returns an error without a pagination cursor. Targets after the failed target aren't listed.</p>
+   */
+  FAIL_FAST: "FAIL_FAST",
+  /**
+   * <p>The gateway skips the failed target and continues listing the remaining targets. The response that skips a target returns no items for that target, includes a pagination cursor, and identifies the skipped target in <code>_meta.skippedTargets</code>.</p>
+   */
+  SKIP_FAILED: "SKIP_FAILED",
+} as const;
+/**
+ * @public
+ */
+export type ListingFailureMode = (typeof ListingFailureMode)[keyof typeof ListingFailureMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const SearchType = {
   SEMANTIC: "SEMANTIC",
 } as const;
@@ -1713,7 +1732,13 @@ export type AmazonPayEnvironmentType = (typeof AmazonPayEnvironmentType)[keyof t
  * @enum
  */
 export const PayPalEnvironmentType = {
+  /**
+   * <p>The PayPal production environment.</p>
+   */
   LIVE: "LIVE",
+  /**
+   * <p>The PayPal sandbox environment, for testing.</p>
+   */
   SANDBOX: "SANDBOX",
 } as const;
 /**
@@ -1771,10 +1796,19 @@ export type PaymentConnectorProvisionMode =
  * @enum
  */
 export const PaymentConnectorType = {
+  /**
+   * <p>An Amazon Pay payment connector.</p>
+   */
   AMAZON_PAY: "AmazonPay",
   AWS_BILLING: "AwsBilling",
   COINBASE_CDP: "CoinbaseCDP",
+  /**
+   * <p>A PayPal payment connector.</p>
+   */
   PAYPAL: "PayPal",
+  /**
+   * <p>A Stripe payment connector.</p>
+   */
   STRIPE: "Stripe",
   STRIPE_PRIVY: "StripePrivy",
 } as const;

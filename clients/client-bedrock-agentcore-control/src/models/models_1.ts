@@ -26,6 +26,7 @@ import type {
   HarnessToolType,
   HarnessTruncationStrategy,
   KeyType,
+  ListingFailureMode,
   ListingMode,
   MatchOperator,
   MemoryStatus,
@@ -135,6 +136,12 @@ export interface MCPGatewayConfiguration {
    * @public
    */
   disableMcpListToolsPagination?: boolean | undefined;
+
+  /**
+   * <p>Specifies what the gateway does when an MCP server target that lists its capabilities dynamically fails during a Model Context Protocol (MCP) list operation (<code>tools/list</code>, <code>prompts/list</code>, <code>resources/list</code>, or <code>resources/templates/list</code>). The setting applies to all such targets on the gateway. If you don't specify a value, the gateway uses <code>FAIL_FAST</code>.</p>
+   * @public
+   */
+  listingFailureMode?: ListingFailureMode | undefined;
 }
 
 /**
@@ -1700,6 +1707,12 @@ export interface OAuthCredentialProvider {
    * @public
    */
   defaultReturnUrl?: string | undefined;
+
+  /**
+   * <p>Specifies whether the gateway discovers the OAuth scopes that an MCP server target requires. When set to <code>true</code>, the gateway sends unauthenticated requests to the MCP server before it requests an access token. It adds the scopes from the <code>WWW-Authenticate</code> header of each <code>401</code> response to the scopes in <code>scopes</code>. When set to <code>false</code> or omitted, the gateway uses only the scopes in <code>scopes</code>. This setting has no effect on other target types.</p>
+   * @public
+   */
+  enableScopeDiscovery?: boolean | undefined;
 }
 
 /**
@@ -4245,7 +4258,7 @@ export namespace HarnessGatewayOutboundAuth {
   }
 
   /**
-   * <p>Use OAuth credentials for outbound authentication to the gateway.</p> <p>The <code>AUTHORIZATION_CODE</code> grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when <code>defaultReturnUrl</code> is specified.</p>
+   * <p>Use OAuth credentials for outbound authentication to the gateway.</p> <p>The <code>AUTHORIZATION_CODE</code> grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when <code>defaultReturnUrl</code> is specified.</p> <p>Scope discovery (<code>enableScopeDiscovery</code>) is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>
    * @public
    */
   export interface OauthMember {

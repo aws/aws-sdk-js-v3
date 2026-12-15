@@ -557,37 +557,30 @@ export interface UpdateOnlineEvaluationConfigResponse {
 }
 
 /**
- * Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The merchant grants SP
- * access in Seller Central out of band, then shares merchantId, storeId, and authorizationToken:
- * either the MWSAuthToken (amzn.mws.) from the grant, or the delegated token from the V2
- * authorization-token exchange. The vend exchanges an MWSAuthToken with the AgentCore Payments
- * live SP key, signs each call (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend
- * request, and sends the delegated token in the X-Amz-Pay-AuthToken header.
- * https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+ * <p>Amazon Pay configuration. The merchant grants AgentCore access to its Amazon Pay account in Seller Central, and then provides its merchant ID, store ID, and authorization token.</p>
  * @public
  */
 export interface AmazonPayConfigurationInput {
   /**
-   * Amazon Pay merchant ID (Seller ID) of the merchant account.
+   * <p>The Amazon Pay merchant ID (Seller ID) of the merchant account.</p>
    * @public
    */
   merchantId: string | undefined;
 
   /**
-   * Amazon Pay client store ID of the merchant's store.
+   * <p>The Amazon Pay client store ID of the merchant's store.</p>
    * @public
    */
   storeId: string | undefined;
 
   /**
-   * Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually exclusive with
-   * authorizationTokenConfig. AgentCore stores it as given and exchanges an MWSAuthToken at vend.
+   * <p>The authorization token, provided inline: either the MWS authorization token from the Seller Central grant or a delegated authorization token. AgentCore stores it for you. Mutually exclusive with <code>authorizationTokenConfig</code>.</p>
    * @public
    */
   authorizationToken?: string | undefined;
 
   /**
-   * Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+   * <p>Where the authorization token is stored. If you provide <code>authorizationToken</code> and omit this field, <code>MANAGED</code> is used.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the authorization token that you provide in <code>authorizationToken</code>.</p> </li> <li> <p> <code>EXTERNAL</code> - The authorization token is in your own Amazon Web Services Secrets Manager secret, referenced by <code>authorizationTokenConfig</code>.</p> </li> </ul>
    * @public
    */
   authorizationTokenSource?: SecretSourceType | undefined;
@@ -600,14 +593,13 @@ export interface AmazonPayConfigurationInput {
   authorizationTokenConfig?: SecretReference | undefined;
 
   /**
-   * Amazon Pay environment: LIVE or SANDBOX.
+   * <p>The Amazon Pay environment of the merchant account.</p> <ul> <li> <p> <code>LIVE</code> - The Amazon Pay production environment.</p> </li> <li> <p> <code>SANDBOX</code> - The Amazon Pay sandbox environment, for testing.</p> </li> </ul>
    * @public
    */
   environment: AmazonPayEnvironmentType | undefined;
 
   /**
-   * The Amazon Pay region the merchant's authorization token belongs to (NA or EU). AgentCore
-   * uses it to pick the Amazon Pay API host and the x-amz-pay-region value.
+   * <p>The Amazon Pay region that the merchant's authorization token belongs to. AgentCore uses it to select the Amazon Pay API endpoint.</p> <ul> <li> <p> <code>NA</code> - North America.</p> </li> <li> <p> <code>EU</code> - Europe.</p> </li> </ul>
    * @public
    */
   amazonPayRegion: AmazonPayRegionType | undefined;
@@ -662,9 +654,7 @@ export interface CoinbaseCdpConfigurationInput {
 }
 
 /**
- * PayPal configuration - the merchant's own PayPal REST app (clientId/clientSecret created in the
- * PayPal Developer Dashboard). AgentCore mints a short-lived OAuth2 access token from these
- * credentials when you request a token. https://developer.paypal.com/api/rest/
+ * <p>PayPal configuration: the client ID and client secret of the merchant's own PayPal REST app, which you create in the PayPal Developer Dashboard. AgentCore uses them to get a short-lived OAuth 2.0 access token when you request a payment token.</p>
  * @public
  */
 export interface PayPalConfigurationInput {
@@ -682,7 +672,7 @@ export interface PayPalConfigurationInput {
   clientSecret?: string | undefined;
 
   /**
-   * Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * <p>Where the client secret is stored. If you provide <code>clientSecret</code> and omit this field, <code>MANAGED</code> is used.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the client secret that you provide in <code>clientSecret</code>.</p> </li> <li> <p> <code>EXTERNAL</code> - The client secret is in your own Amazon Web Services Secrets Manager secret, referenced by <code>clientSecretConfig</code>.</p> </li> </ul>
    * @public
    */
   clientSecretSource?: SecretSourceType | undefined;
@@ -695,19 +685,14 @@ export interface PayPalConfigurationInput {
   clientSecretConfig?: SecretReference | undefined;
 
   /**
-   * PayPal environment: LIVE or SANDBOX.
+   * <p>The PayPal environment that the REST app belongs to.</p> <ul> <li> <p> <code>LIVE</code> - The PayPal production environment.</p> </li> <li> <p> <code>SANDBOX</code> - The PayPal sandbox environment, for testing.</p> </li> </ul>
    * @public
    */
   environment: PayPalEnvironmentType | undefined;
 }
 
 /**
- * Stripe configuration - a restricted key the merchant creates in the Stripe Dashboard.
- * Stripe documents these as restricted API keys: https://docs.stripe.com/keys/restricted-api-keys
- *
- * The key is supplied only as a Secrets Manager reference. AgentCore accepts a restricted key
- * (`rk_live_*` or `rk_test_*`) and rejects a secret key (`sk_*`) or a publishable key (`pk_*`).
- * Rotate by pointing restrictedKeyConfig at a new secret version.
+ * <p>Stripe configuration: a restricted API key for the merchant's own Stripe account. You create the restricted key in the Stripe Dashboard. The key must be a restricted key (<code>rk_live_</code> or <code>rk_test_</code>); a secret key (<code>sk_</code>) or a publishable key (<code>pk_</code>) is rejected.</p>
  * @public
  */
 export interface StripeConfigurationInput {
@@ -720,9 +705,7 @@ export interface StripeConfigurationInput {
   restrictedKey?: string | undefined;
 
   /**
-   * Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the merchant.
-   * Optional — supply restrictedKey inline and MANAGED is implied, matching CoinbaseCDP
-   * and StripePrivy.
+   * <p>Where the restricted key is stored. If you provide <code>restrictedKey</code> and omit this field, <code>MANAGED</code> is used.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the restricted key that you provide in <code>restrictedKey</code>.</p> </li> <li> <p> <code>EXTERNAL</code> - The restricted key is in your own Amazon Web Services Secrets Manager secret, referenced by <code>restrictedKeyConfig</code>.</p> </li> </ul>
    * @public
    */
   restrictedKeySource?: SecretSourceType | undefined;
@@ -736,9 +719,7 @@ export interface StripeConfigurationInput {
   restrictedKeyConfig?: SecretReference | undefined;
 
   /**
-   * Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's design, so it
-   * is stored as a plain attribute on the provider record, never in Secrets Manager. Its mode
-   * must match the restricted key's (pk_test_ with rk_test_, pk_live_ with rk_live_).
+   * <p>The Stripe publishable key, which begins with <code>pk_live_</code> or <code>pk_test_</code>. Optional. Its mode must match the restricted key's: use <code>pk_test_</code> with <code>rk_test_</code> and <code>pk_live_</code> with <code>rk_live_</code>.</p>
    * @public
    */
   publishableKey?: string | undefined;
@@ -841,7 +822,7 @@ export namespace PaymentProviderConfigurationInput {
   }
 
   /**
-   * Configuration for a Stripe payment credential provider.
+   * <p>The Stripe configuration.</p>
    * @public
    */
   export interface StripeConfigurationMember {
@@ -854,7 +835,7 @@ export namespace PaymentProviderConfigurationInput {
   }
 
   /**
-   * Configuration for a PayPal payment credential provider.
+   * <p>The PayPal configuration.</p>
    * @public
    */
   export interface PayPalConfigurationMember {
@@ -867,7 +848,7 @@ export namespace PaymentProviderConfigurationInput {
   }
 
   /**
-   * Configuration for an Amazon Pay payment credential provider.
+   * <p>The Amazon Pay configuration.</p>
    * @public
    */
   export interface AmazonPayConfigurationMember {
@@ -935,19 +916,18 @@ export interface CreatePaymentCredentialProviderRequest {
 }
 
 /**
- * Amazon Pay configuration output with secret ARNs. No SP key pair (service-owned) and no raw
- * token value.
+ * <p>Amazon Pay configuration output, with the ARN of the secret that holds the authorization token.</p>
  * @public
  */
 export interface AmazonPayConfigurationOutput {
   /**
-   * Amazon Pay merchant ID (Seller ID) of the merchant account.
+   * <p>The Amazon Pay merchant ID (Seller ID) of the merchant account.</p>
    * @public
    */
   merchantId: string | undefined;
 
   /**
-   * Amazon Pay client store ID of the merchant's store.
+   * <p>The Amazon Pay client store ID of the merchant's store.</p>
    * @public
    */
   storeId: string | undefined;
@@ -959,25 +939,25 @@ export interface AmazonPayConfigurationOutput {
   authorizationTokenArn: Secret | undefined;
 
   /**
-   * JSON key of the authorization token inside the secret value, for an EXTERNAL secret.
+   * <p>The key in the secret's JSON value that holds the authorization token. Present only when the secret stores the authorization token under a named key.</p>
    * @public
    */
   authorizationTokenJsonKey?: string | undefined;
 
   /**
-   * Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+   * <p>Where the authorization token is stored.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the authorization token.</p> </li> <li> <p> <code>EXTERNAL</code> - The authorization token is in your own Amazon Web Services Secrets Manager secret.</p> </li> </ul>
    * @public
    */
   authorizationTokenSource?: SecretSourceType | undefined;
 
   /**
-   * Amazon Pay environment: LIVE or SANDBOX.
+   * <p>The Amazon Pay environment of the merchant account.</p> <ul> <li> <p> <code>LIVE</code> - The Amazon Pay production environment.</p> </li> <li> <p> <code>SANDBOX</code> - The Amazon Pay sandbox environment, for testing.</p> </li> </ul>
    * @public
    */
   environment: AmazonPayEnvironmentType | undefined;
 
   /**
-   * The Amazon Pay region the merchant's authorization token belongs to (NA or EU).
+   * <p>The Amazon Pay region that the merchant's authorization token belongs to.</p> <ul> <li> <p> <code>NA</code> - North America.</p> </li> <li> <p> <code>EU</code> - Europe.</p> </li> </ul>
    * @public
    */
   amazonPayRegion?: AmazonPayRegionType | undefined;
@@ -1032,7 +1012,7 @@ export interface CoinbaseCdpConfigurationOutput {
 }
 
 /**
- * PayPal configuration output with secret ARNs
+ * <p>PayPal configuration output, with the ARN of the secret that holds the client secret.</p>
  * @public
  */
 export interface PayPalConfigurationOutput {
@@ -1049,33 +1029,26 @@ export interface PayPalConfigurationOutput {
   clientSecretArn: Secret | undefined;
 
   /**
-   * The key within the Secrets Manager secret's JSON payload that holds the client secret.
-   * Present only when the secret stores the value under a named key rather than as the whole payload.
+   * <p>The key in the secret's JSON value that holds the client secret. Present only when the secret stores the client secret under a named key.</p>
    * @public
    */
   clientSecretJsonKey?: string | undefined;
 
   /**
-   * Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * <p>Where the client secret is stored.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the client secret.</p> </li> <li> <p> <code>EXTERNAL</code> - The client secret is in your own Amazon Web Services Secrets Manager secret.</p> </li> </ul>
    * @public
    */
   clientSecretSource?: SecretSourceType | undefined;
 
   /**
-   * PayPal environment: LIVE or SANDBOX.
+   * <p>The PayPal environment that the REST app belongs to.</p> <ul> <li> <p> <code>LIVE</code> - The PayPal production environment.</p> </li> <li> <p> <code>SANDBOX</code> - The PayPal sandbox environment, for testing.</p> </li> </ul>
    * @public
    */
   environment: PayPalEnvironmentType | undefined;
 }
 
 /**
- * Stripe configuration output with secret ARNs
- * Stripe configuration output for a MANUAL provider.
- *
- * Scoped to MANUAL on purpose. A QUICK_CREATE provider holds an OAuth access and refresh token and
- * no restricted key, so it needs its own output shape rather than reusing this one — sharing it
- * would leave a caller unable to tell which credential members to expect, since neither shape
- * carries a mode discriminator.
+ * <p>Stripe configuration output, with the ARN of the secret that holds the restricted key.</p>
  * @public
  */
 export interface StripeConfigurationOutput {
@@ -1087,14 +1060,13 @@ export interface StripeConfigurationOutput {
   restrictedKeyArn: Secret | undefined;
 
   /**
-   * The key within the Secrets Manager secret's JSON payload that holds the restricted key.
-   * Present only when the secret stores the value under a named key rather than as the whole payload.
+   * <p>The key in the secret's JSON value that holds the restricted key. Present only when the secret stores the restricted key under a named key.</p>
    * @public
    */
   restrictedKeyJsonKey?: string | undefined;
 
   /**
-   * Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * <p>Where the restricted key is stored.</p> <ul> <li> <p> <code>MANAGED</code> - AgentCore stores the restricted key.</p> </li> <li> <p> <code>EXTERNAL</code> - The restricted key is in your own Amazon Web Services Secrets Manager secret.</p> </li> </ul>
    * @public
    */
   restrictedKeySource?: SecretSourceType | undefined;
@@ -1111,8 +1083,7 @@ export interface StripeConfigurationOutput {
   connectedAccountId?: string | undefined;
 
   /**
-   * Stripe publishable key stored on the provider record. Present only when the merchant supplied
-   * one at create/update. Public by design, so it is echoed in plaintext, not as a secret ARN.
+   * <p>The Stripe publishable key. Present only if you provided one.</p>
    * @public
    */
   publishableKey?: string | undefined;
@@ -1215,7 +1186,7 @@ export namespace PaymentProviderConfigurationOutput {
   }
 
   /**
-   * Configuration of a Stripe payment credential provider.
+   * <p>The Stripe configuration.</p>
    * @public
    */
   export interface StripeConfigurationMember {
@@ -1228,7 +1199,7 @@ export namespace PaymentProviderConfigurationOutput {
   }
 
   /**
-   * Configuration of a PayPal payment credential provider.
+   * <p>The PayPal configuration.</p>
    * @public
    */
   export interface PayPalConfigurationMember {
@@ -1241,7 +1212,7 @@ export namespace PaymentProviderConfigurationOutput {
   }
 
   /**
-   * Configuration of an Amazon Pay payment credential provider.
+   * <p>The Amazon Pay configuration.</p>
    * @public
    */
   export interface AmazonPayConfigurationMember {
@@ -1938,7 +1909,7 @@ export namespace CredentialsProviderConfiguration {
   }
 
   /**
-   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * <p>The credential provider configuration for a Stripe payment connector.</p>
    * @public
    */
   export interface StripeMember {
@@ -1952,7 +1923,7 @@ export namespace CredentialsProviderConfiguration {
   }
 
   /**
-   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * <p>The credential provider configuration for a PayPal payment connector.</p>
    * @public
    */
   export interface PayPalMember {
@@ -1966,7 +1937,7 @@ export namespace CredentialsProviderConfiguration {
   }
 
   /**
-   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * <p>The credential provider configuration for an Amazon Pay payment connector.</p>
    * @public
    */
   export interface AmazonPayMember {

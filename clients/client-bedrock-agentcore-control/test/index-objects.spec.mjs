@@ -812,6 +812,7 @@ import {
   ListHarnessVersionsCommand,
   ListHarnessVersionsRequest$,
   ListHarnessVersionsResponse$,
+  ListingFailureMode,
   ListingMode,
   ListMemories$,
   ListMemoriesCommand,
@@ -2618,6 +2619,7 @@ assert(typeof InboundTokenClaimValueType === "object");
 assert(typeof IncludedData === "object");
 assert(typeof InterceptorPayloadExclusion === "object");
 assert(typeof KeyType === "object");
+assert(typeof ListingFailureMode === "object");
 assert(typeof ListingMode === "object");
 assert(typeof MatchOperator === "object");
 assert(typeof MemoryStatus === "object");

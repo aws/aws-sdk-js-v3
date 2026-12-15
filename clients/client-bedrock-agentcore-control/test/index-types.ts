@@ -595,6 +595,7 @@ export type {
   IncludedData,
   InterceptorPayloadExclusion,
   KeyType,
+  ListingFailureMode,
   ListingMode,
   MatchOperator,
   MemoryStatus,

@@ -248,6 +248,7 @@ export interface SynchronizeGatewayTargetsCommandOutput extends SynchronizeGatew
  * //               },
  * //               grantType: "CLIENT_CREDENTIALS" || "AUTHORIZATION_CODE" || "TOKEN_EXCHANGE",
  * //               defaultReturnUrl: "STRING_VALUE",
+ * //               enableScopeDiscovery: true || false,
  * //             },
  * //             apiKeyCredentialProvider: { // GatewayApiKeyCredentialProvider
  * //               providerArn: "STRING_VALUE", // required

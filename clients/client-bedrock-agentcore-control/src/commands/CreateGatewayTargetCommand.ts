@@ -231,6 +231,7 @@ export interface CreateGatewayTargetCommandOutput extends CreateGatewayTargetRes
  *           },
  *           grantType: "CLIENT_CREDENTIALS" || "AUTHORIZATION_CODE" || "TOKEN_EXCHANGE",
  *           defaultReturnUrl: "STRING_VALUE",
+ *           enableScopeDiscovery: true || false,
  *         },
  *         apiKeyCredentialProvider: { // GatewayApiKeyCredentialProvider
  *           providerArn: "STRING_VALUE", // required
@@ -500,6 +501,7 @@ export interface CreateGatewayTargetCommandOutput extends CreateGatewayTargetRes
  * //           },
  * //           grantType: "CLIENT_CREDENTIALS" || "AUTHORIZATION_CODE" || "TOKEN_EXCHANGE",
  * //           defaultReturnUrl: "STRING_VALUE",
+ * //           enableScopeDiscovery: true || false,
  * //         },
  * //         apiKeyCredentialProvider: { // GatewayApiKeyCredentialProvider
  * //           providerArn: "STRING_VALUE", // required

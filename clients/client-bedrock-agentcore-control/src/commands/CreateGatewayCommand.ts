@@ -52,6 +52,7 @@ export interface CreateGatewayCommandOutput extends CreateGatewayResponse, __Met
  *         enableResponseStreaming: true || false,
  *       },
  *       disableMcpListToolsPagination: true || false,
+ *       listingFailureMode: "FAIL_FAST" || "SKIP_FAILED",
  *     },
  *   },
  *   authorizerType: "CUSTOM_JWT" || "AWS_IAM" || "NONE" || "AUTHENTICATE_ONLY", // required
@@ -222,6 +223,7 @@ export interface CreateGatewayCommandOutput extends CreateGatewayResponse, __Met
  * //         enableResponseStreaming: true || false,
  * //       },
  * //       disableMcpListToolsPagination: true || false,
+ * //       listingFailureMode: "FAIL_FAST" || "SKIP_FAILED",
  * //     },
  * //   },
  * //   authorizerType: "CUSTOM_JWT" || "AWS_IAM" || "NONE" || "AUTHENTICATE_ONLY", // required
