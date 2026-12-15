@@ -77,6 +77,9 @@ export interface CreateDirectoryConfigCommandOutput extends CreateDirectoryConfi
  * @throws {@link InvalidAccountStatusException} (client fault)
  *  <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
  *
+ * @throws {@link InvalidParameterCombinationException} (client fault)
+ *  <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
+ *
  * @throws {@link InvalidRoleException} (client fault)
  *  <p>The specified role is invalid.</p>
  *

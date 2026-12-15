@@ -375,6 +375,8 @@ import {
   ListTagsForResourceResponse$,
   MessageAction,
   NetworkAccessConfiguration$,
+  NetworkOptimizerConfiguration$,
+  NetworkOptimizerStatus,
   OperationNotPermittedException,
   OperationNotPermittedException$,
   PackagingType,
@@ -881,6 +883,7 @@ assert(typeof ListExportImageTasksResult$ === "object");
 assert(typeof ListTagsForResourceRequest$ === "object");
 assert(typeof ListTagsForResourceResponse$ === "object");
 assert(typeof NetworkAccessConfiguration$ === "object");
+assert(typeof NetworkOptimizerConfiguration$ === "object");
 assert(typeof ResourceError$ === "object");
 assert(typeof RuntimeValidationConfig$ === "object");
 assert(typeof S3Location$ === "object");
@@ -970,6 +973,7 @@ assert(typeof ImageType === "object");
 assert(typeof InstanceDrainStatus === "object");
 assert(typeof LatestAppstreamAgentVersion === "object");
 assert(typeof MessageAction === "object");
+assert(typeof NetworkOptimizerStatus === "object");
 assert(typeof PackagingType === "object");
 assert(typeof Permission === "object");
 assert(typeof PlatformType === "object");

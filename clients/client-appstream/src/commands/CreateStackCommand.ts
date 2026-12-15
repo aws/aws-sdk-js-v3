@@ -109,6 +109,9 @@ export interface CreateStackCommandOutput extends CreateStackResult, __MetadataB
  *     UserControlMode: "VIEW_ONLY" || "VIEW_STOP" || "DISABLED",
  *   },
  *   StorageConnectorAuthentication: "FORCE_REAUTHENTICATION" || "REUSE_CREDENTIALS",
+ *   NetworkOptimizerConfiguration: { // NetworkOptimizerConfiguration
+ *     Status: "ENABLED" || "DISABLED", // required
+ *   },
  * };
  * const command = new CreateStackCommand(input);
  * const response = await client.send(command);
@@ -196,6 +199,9 @@ export interface CreateStackCommandOutput extends CreateStackResult, __MetadataB
  * //       UserControlMode: "VIEW_ONLY" || "VIEW_STOP" || "DISABLED",
  * //     },
  * //     StorageConnectorAuthentication: "FORCE_REAUTHENTICATION" || "REUSE_CREDENTIALS",
+ * //     NetworkOptimizerConfiguration: { // NetworkOptimizerConfiguration
+ * //       Status: "ENABLED" || "DISABLED", // required
+ * //     },
  * //   },
  * // };
  *

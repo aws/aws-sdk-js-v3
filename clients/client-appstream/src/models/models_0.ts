@@ -29,6 +29,7 @@ import type {
   InstanceDrainStatus,
   LatestAppstreamAgentVersion,
   MessageAction,
+  NetworkOptimizerStatus,
   PackagingType,
   Permission,
   PlatformType,
@@ -1468,6 +1469,9 @@ export interface CreateAppBlockBuilderRequest {
 
   /**
    * <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
+   *          <note>
+   *             <p>Starting July 8, 2026, app block builders default to IMDSv2 only when this parameter is not explicitly set. To retain IMDSv1 access, explicitly set this parameter to false.</p>
+   *          </note>
    * @public
    */
   DisableIMDSV1?: boolean | undefined;
@@ -1478,7 +1482,7 @@ export interface CreateAppBlockBuilderRequest {
  */
 export interface CreateAppBlockBuilderResult {
   /**
-   * <p>Describes an app block builder.</p>
+   * <p>The app block builder.</p>
    * @public
    */
   AppBlockBuilder?: AppBlockBuilder | undefined;
@@ -1595,7 +1599,7 @@ export interface CreateApplicationRequest {
  */
 export interface CreateApplicationResult {
   /**
-   * <p>Describes an application in the application catalog.</p>
+   * <p>The application.</p>
    * @public
    */
   Application?: Application | undefined;
@@ -2241,7 +2245,7 @@ export interface CreateFleetRequest {
 
   /**
    * <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p>
-   *          <p>Specify a value between 60 and 36000.</p>
+   *          <p>Specify a value between 60 and 432000.</p>
    * @public
    */
   DisconnectTimeoutInSeconds?: number | undefined;
@@ -2346,19 +2350,19 @@ export interface CreateFleetRequest {
   MaxSessionsPerInstance?: number | undefined;
 
   /**
-   * <p>The configuration for the root volume of fleet instances. Use this to customize storage capacity from 200 GB up to 500 GB based on your application requirements.</p>
-   * @public
-   */
-  RootVolumeConfig?: VolumeConfig | undefined;
-
-  /**
    * <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
    *          <note>
-   *             <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
+   *             <p>Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible image uses a base image or managed image update released on or after January 16, 2024. Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly set this parameter to false.</p>
    *          </note>
    * @public
    */
   DisableIMDSV1?: boolean | undefined;
+
+  /**
+   * <p>The configuration for the root volume of fleet instances. Use this to customize storage capacity from 200 GB up to 500 GB based on your application requirements.</p>
+   * @public
+   */
+  RootVolumeConfig?: VolumeConfig | undefined;
 }
 
 /**
@@ -2611,14 +2615,14 @@ export interface Fleet {
 
   /**
    * <p>The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance. </p>
-   *          <p>Specify a value between 600 and 360000.</p>
+   *          <p>Specify a value between 600 and 432000.</p>
    * @public
    */
   MaxUserDurationInSeconds?: number | undefined;
 
   /**
    * <p>The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.</p>
-   *          <p>Specify a value between 60 and 36000.</p>
+   *          <p>Specify a value between 60 and 432000.</p>
    * @public
    */
   DisconnectTimeoutInSeconds?: number | undefined;
@@ -2723,16 +2727,16 @@ export interface Fleet {
   MaxSessionsPerInstance?: number | undefined;
 
   /**
-   * <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
-   * @public
-   */
-  RootVolumeConfig?: VolumeConfig | undefined;
-
-  /**
    * <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the fleet.</p>
    * @public
    */
   DisableIMDSV1?: boolean | undefined;
+
+  /**
+   * <p>The current configuration of the root volume for fleet instances, including the storage size in GB.</p>
+   * @public
+   */
+  RootVolumeConfig?: VolumeConfig | undefined;
 }
 
 /**
@@ -3064,6 +3068,15 @@ export interface CreateImageBuilderRequest {
   RootVolumeConfig?: VolumeConfig | undefined;
 
   /**
+   * <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
+   *          <note>
+   *             <p>Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.</p>
+   *          </note>
+   * @public
+   */
+  DisableIMDSV1?: boolean | undefined;
+
+  /**
    * <p>The list of license included applications to install on the image builder during creation.</p>
    *          <p>Possible values include the following:</p>
    *          <ul>
@@ -3224,15 +3237,6 @@ export interface CreateImageBuilderRequest {
    * @public
    */
   SoftwaresToUninstall?: string[] | undefined;
-
-  /**
-   * <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
-   *          <note>
-   *             <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
-   *          </note>
-   * @public
-   */
-  DisableIMDSV1?: boolean | undefined;
 
   /**
    * <p>The configuration for agent access on the image builder. If specified, agent access is enabled for the image builder.</p>
@@ -3532,7 +3536,7 @@ export interface ImageBuilder {
   DomainJoinInfo?: DomainJoinInfo | undefined;
 
   /**
-   * <p>Describes the network details of the fleet or image builder instance.</p>
+   * <p>The network details for the image builder.</p>
    * @public
    */
   NetworkAccessConfiguration?: NetworkAccessConfiguration | undefined;
@@ -3562,16 +3566,16 @@ export interface ImageBuilder {
   RootVolumeConfig?: VolumeConfig | undefined;
 
   /**
-   * <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
-   * @public
-   */
-  LatestAppstreamAgentVersion?: LatestAppstreamAgentVersion | undefined;
-
-  /**
    * <p>Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the image builder.</p>
    * @public
    */
   DisableIMDSV1?: boolean | undefined;
+
+  /**
+   * <p>Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.</p>
+   * @public
+   */
+  LatestAppstreamAgentVersion?: LatestAppstreamAgentVersion | undefined;
 
   /**
    * <p>The agent access configuration of the image builder, if agent access is enabled.</p>
@@ -3861,6 +3865,12 @@ export interface Image {
   ImagePermissions?: ImagePermissions | undefined;
 
   /**
+   * <p>The configuration of the root volume for the image, including the storage size in GB.</p>
+   * @public
+   */
+  RootVolumeConfig?: VolumeConfig | undefined;
+
+  /**
    * <p>Describes the errors that are returned when a new image can't be created.</p>
    * @public
    */
@@ -3911,12 +3921,6 @@ export interface Image {
   ImageSharedWithOthers?: ImageSharedWithOthers | undefined;
 
   /**
-   * <p>Indicates whether the image includes license-included applications.</p>
-   * @public
-   */
-  ManagedSoftwareIncluded?: boolean | undefined;
-
-  /**
    * <p>The type of the image. Images created through AMI import have type "custom", while WorkSpaces Applications provided images have type "native". Custom images support additional instance types including GeneralPurpose, MemoryOptimized, ComputeOptimized, and Accelerated instance families.</p>
    * @public
    */
@@ -3927,6 +3931,12 @@ export interface Image {
    * @public
    */
   ImageSoftwareMetadata?: ImageSoftwareMetadata | undefined;
+
+  /**
+   * <p>Indicates whether the image includes license-included applications.</p>
+   * @public
+   */
+  ManagedSoftwareIncluded?: boolean | undefined;
 }
 
 /**
@@ -3934,10 +3944,23 @@ export interface Image {
  */
 export interface CreateImportedImageResult {
   /**
-   * <p>Describes an image.</p>
+   * <p>Information about the image.</p>
    * @public
    */
   Image?: Image | undefined;
+}
+
+/**
+ * <p>Describes the network optimization configuration for a stack. When network optimization is enabled, WorkSpaces Applications automatically routes streaming traffic over the AWS global network if the connection can benefit. Traffic may be routed through other AWS Regions, including commercial and opt-in Regions.</p>
+ *          <p>If you don't specify a network optimization configuration for a stack, the AWS default applies. The AWS default is currently disabled.</p>
+ * @public
+ */
+export interface NetworkOptimizerConfiguration {
+  /**
+   * <p>Specifies whether network optimization is enabled for the stack. ENABLED corresponds to Always on in the console, and DISABLED corresponds to Always off.</p>
+   * @public
+   */
+  Status: NetworkOptimizerStatus | undefined;
 }
 
 /**
@@ -4171,6 +4194,12 @@ export interface CreateStackRequest {
    * @public
    */
   StorageConnectorAuthentication?: StorageConnectorAuthentication | undefined;
+
+  /**
+   * <p>The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.</p>
+   * @public
+   */
+  NetworkOptimizerConfiguration?: NetworkOptimizerConfiguration | undefined;
 }
 
 /**
@@ -4303,6 +4332,12 @@ export interface Stack {
    * @public
    */
   StorageConnectorAuthentication?: StorageConnectorAuthentication | undefined;
+
+  /**
+   * <p>The network optimization configuration of the stack. This value is returned only if network optimization is configured for the stack. If it isn't returned, the AWS default applies.</p>
+   * @public
+   */
+  NetworkOptimizerConfiguration?: NetworkOptimizerConfiguration | undefined;
 }
 
 /**
@@ -4550,7 +4585,7 @@ export interface CreateUpdatedImageRequest {
  */
 export interface CreateUpdatedImageResult {
   /**
-   * <p>Describes an image.</p>
+   * <p>Information about the image.</p>
    * @public
    */
   image?: Image | undefined;
@@ -6616,7 +6651,7 @@ export interface StartAppBlockBuilderRequest {
  */
 export interface StartAppBlockBuilderResult {
   /**
-   * <p>Describes an app block builder.</p>
+   * <p>The app block builder.</p>
    * @public
    */
   AppBlockBuilder?: AppBlockBuilder | undefined;
@@ -6704,7 +6739,7 @@ export interface StopAppBlockBuilderRequest {
  */
 export interface StopAppBlockBuilderResult {
   /**
-   * <p>Describes an app block builder.</p>
+   * <p>The app block builder.</p>
    * @public
    */
   AppBlockBuilder?: AppBlockBuilder | undefined;
@@ -6898,7 +6933,7 @@ export interface UpdateAppBlockBuilderRequest {
  */
 export interface UpdateAppBlockBuilderResult {
   /**
-   * <p>Describes an app block builder.</p>
+   * <p>The app block builder.</p>
    * @public
    */
   AppBlockBuilder?: AppBlockBuilder | undefined;
@@ -6968,7 +7003,7 @@ export interface UpdateApplicationRequest {
  */
 export interface UpdateApplicationResult {
   /**
-   * <p>Describes an application in the application catalog.</p>
+   * <p>The application.</p>
    * @public
    */
   Application?: Application | undefined;
@@ -7297,7 +7332,7 @@ export interface UpdateFleetRequest {
 
   /**
    * <p>The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. </p>
-   *          <p>Specify a value between 60 and 36000.</p>
+   *          <p>Specify a value between 60 and 432000.</p>
    * @public
    */
   DisconnectTimeoutInSeconds?: number | undefined;
@@ -7404,12 +7439,6 @@ export interface UpdateFleetRequest {
   MaxSessionsPerInstance?: number | undefined;
 
   /**
-   * <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
-   * @public
-   */
-  RootVolumeConfig?: VolumeConfig | undefined;
-
-  /**
    * <p>Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.</p>
    *          <note>
    *             <p>Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.</p>
@@ -7417,6 +7446,12 @@ export interface UpdateFleetRequest {
    * @public
    */
   DisableIMDSV1?: boolean | undefined;
+
+  /**
+   * <p>The updated configuration for the root volume of fleet instances. Note that volume size cannot be decreased below the image volume size.</p>
+   * @public
+   */
+  RootVolumeConfig?: VolumeConfig | undefined;
 }
 
 /**
@@ -7611,6 +7646,12 @@ export interface UpdateStackRequest {
    * @public
    */
   StorageConnectorAuthentication?: StorageConnectorAuthentication | undefined;
+
+  /**
+   * <p>The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.</p>
+   * @public
+   */
+  NetworkOptimizerConfiguration?: NetworkOptimizerConfiguration | undefined;
 }
 
 /**

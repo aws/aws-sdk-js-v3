@@ -80,6 +80,9 @@ export interface UpdateDirectoryConfigCommandOutput extends UpdateDirectoryConfi
  * @throws {@link IncompatibleImageException} (client fault)
  *  <p>The image can't be updated because it's not compatible for updates.</p>
  *
+ * @throws {@link InvalidParameterCombinationException} (client fault)
+ *  <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
+ *
  * @throws {@link InvalidRoleException} (client fault)
  *  <p>The specified role is invalid.</p>
  *

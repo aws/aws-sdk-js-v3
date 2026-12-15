@@ -418,6 +418,7 @@ const _MUDIS = "MaxUserDurationInSeconds";
 const _Me = "Metadata";
 const _N = "Name";
 const _NAC = "NetworkAccessConfiguration";
+const _NOC = "NetworkOptimizerConfiguration";
 const _NT = "NextToken";
 const _Na = "Names";
 const _OAWSAI = "OwnerAWSAccountId";
@@ -1011,8 +1012,8 @@ export var CreateExportImageTaskResult$: StaticStructureSchema = [3, n0, _CEITRr
 ];
 export var CreateFleetRequest$: StaticStructureSchema = [3, n0, _CFR,
   0,
-  [_N, _IT, _IN, _IA, _FT, _CC, _VC, _MUDIS, _DTIS, _D, _DN, _EDIA, _DJI, _T, _IDTIS, _IRA, _SV, _Pl, _MCS, _UDFS, _SSSL, _MSPI, _RVC, _DIMDSV],
-  [0, 0, 0, 0, 0, () => ComputeCapacity$, () => VpcConfig$, 1, 1, 0, 0, 2, () => DomainJoinInfo$, 128 | 0, 1, 0, 0, 0, 1, 64 | 0, () => S3Location$, 1, () => VolumeConfig$, 2], 2
+  [_N, _IT, _IN, _IA, _FT, _CC, _VC, _MUDIS, _DTIS, _D, _DN, _EDIA, _DJI, _T, _IDTIS, _IRA, _SV, _Pl, _MCS, _UDFS, _SSSL, _MSPI, _DIMDSV, _RVC],
+  [0, 0, 0, 0, 0, () => ComputeCapacity$, () => VpcConfig$, 1, 1, 0, 0, 2, () => DomainJoinInfo$, 128 | 0, 1, 0, 0, 0, 1, 64 | 0, () => S3Location$, 1, 2, () => VolumeConfig$], 2
 ];
 export var CreateFleetResult$: StaticStructureSchema = [3, n0, _CFRr,
   0,
@@ -1021,8 +1022,8 @@ export var CreateFleetResult$: StaticStructureSchema = [3, n0, _CFRr,
 ];
 export var CreateImageBuilderRequest$: StaticStructureSchema = [3, n0, _CIBR,
   0,
-  [_N, _IT, _IN, _IA, _D, _DN, _VC, _IRA, _EDIA, _DJI, _AAV, _T, _AEc, _RVC, _STI, _STU, _DIMDSV, _AAC],
-  [0, 0, 0, 0, 0, 0, () => VpcConfig$, 0, 2, () => DomainJoinInfo$, 0, 128 | 0, () => AccessEndpointList, () => VolumeConfig$, 64 | 0, 64 | 0, 2, () => ImageBuilderAgentAccessConfig$], 2
+  [_N, _IT, _IN, _IA, _D, _DN, _VC, _IRA, _EDIA, _DJI, _AAV, _T, _AEc, _RVC, _DIMDSV, _STI, _STU, _AAC],
+  [0, 0, 0, 0, 0, 0, () => VpcConfig$, 0, 2, () => DomainJoinInfo$, 0, 128 | 0, () => AccessEndpointList, () => VolumeConfig$, 2, 64 | 0, 64 | 0, () => ImageBuilderAgentAccessConfig$], 2
 ];
 export var CreateImageBuilderResult$: StaticStructureSchema = [3, n0, _CIBRr,
   0,
@@ -1051,8 +1052,8 @@ export var CreateImportedImageResult$: StaticStructureSchema = [3, n0, _CIIRr,
 ];
 export var CreateStackRequest$: StaticStructureSchema = [3, n0, _CSR,
   0,
-  [_N, _D, _DN, _SC, _RURL, _FURL, _US, _AS, _T, _AEc, _EHD, _SES, _CR, _WAR, _AAC, _SCA],
-  [0, 0, 0, () => StorageConnectorList, 0, 0, () => UserSettingList, () => ApplicationSettings$, 128 | 0, () => AccessEndpointList, 64 | 0, () => StreamingExperienceSettings$, () => ContentRedirection$, () => WebAuthnRedirection$, () => AgentAccessConfig$, 0], 1
+  [_N, _D, _DN, _SC, _RURL, _FURL, _US, _AS, _T, _AEc, _EHD, _SES, _CR, _WAR, _AAC, _SCA, _NOC],
+  [0, 0, 0, () => StorageConnectorList, 0, 0, () => UserSettingList, () => ApplicationSettings$, 128 | 0, () => AccessEndpointList, 64 | 0, () => StreamingExperienceSettings$, () => ContentRedirection$, () => WebAuthnRedirection$, () => AgentAccessConfig$, 0, () => NetworkOptimizerConfiguration$], 1
 ];
 export var CreateStackResult$: StaticStructureSchema = [3, n0, _CSRr,
   0,
@@ -1561,8 +1562,8 @@ export var Filter$: StaticStructureSchema = [3, n0, _Fi,
 ];
 export var Fleet$: StaticStructureSchema = [3, n0, _F,
   0,
-  [_A, _N, _IT, _CCS, _St, _DN, _D, _IN, _IA, _FT, _MUDIS, _DTIS, _VC, _CT, _FE, _EDIA, _DJI, _IDTIS, _IRA, _SV, _Pl, _MCS, _UDFS, _SSSL, _MSPI, _RVC, _DIMDSV],
-  [0, 0, 0, () => ComputeCapacityStatus$, 0, 0, 0, 0, 0, 0, 1, 1, () => VpcConfig$, 4, () => FleetErrors, 2, () => DomainJoinInfo$, 1, 0, 0, 0, 1, 64 | 0, () => S3Location$, 1, () => VolumeConfig$, 2], 5
+  [_A, _N, _IT, _CCS, _St, _DN, _D, _IN, _IA, _FT, _MUDIS, _DTIS, _VC, _CT, _FE, _EDIA, _DJI, _IDTIS, _IRA, _SV, _Pl, _MCS, _UDFS, _SSSL, _MSPI, _DIMDSV, _RVC],
+  [0, 0, 0, () => ComputeCapacityStatus$, 0, 0, 0, 0, 0, 0, 1, 1, () => VpcConfig$, 4, () => FleetErrors, 2, () => DomainJoinInfo$, 1, 0, 0, 0, 1, 64 | 0, () => S3Location$, 1, 2, () => VolumeConfig$], 5
 ];
 export var FleetError$: StaticStructureSchema = [3, n0, _FEl,
   0,
@@ -1581,13 +1582,13 @@ export var GetExportImageTaskResult$: StaticStructureSchema = [3, n0, _GEITRe,
 ];
 export var Image$: StaticStructureSchema = [3, n0, _I,
   0,
-  [_N, _A, _BIA, _DN, _St, _Vi, _IBS, _IBN, _Pl, _D, _SCR, _App, _CT, _PBIRD, _AAV, _IP, _IE, _LAAV, _SIFu, _DAPE, _ISWO, _MSI, _ITm, _ISM],
-  [0, 0, 0, 0, 0, 0, 2, 0, 0, 0, () => ImageStateChangeReason$, () => Applications, 4, 4, 0, () => ImagePermissions$, () => ResourceErrors, 0, 64 | 0, 0, 0, 2, 0, () => ImageSoftwareMetadata$], 1
+  [_N, _A, _BIA, _DN, _St, _Vi, _IBS, _IBN, _Pl, _D, _SCR, _App, _CT, _PBIRD, _AAV, _IP, _RVC, _IE, _LAAV, _SIFu, _DAPE, _ISWO, _ITm, _ISM, _MSI],
+  [0, 0, 0, 0, 0, 0, 2, 0, 0, 0, () => ImageStateChangeReason$, () => Applications, 4, 4, 0, () => ImagePermissions$, () => VolumeConfig$, () => ResourceErrors, 0, 64 | 0, 0, 0, 0, () => ImageSoftwareMetadata$, 2], 1
 ];
 export var ImageBuilder$: StaticStructureSchema = [3, n0, _IB,
   0,
-  [_N, _A, _IA, _D, _DN, _VC, _IT, _Pl, _IRA, _St, _SCR, _CT, _EDIA, _DJI, _NAC, _IBE, _AAV, _AEc, _RVC, _LAAV, _DIMDSV, _AAC],
-  [0, 0, 0, 0, 0, () => VpcConfig$, 0, 0, 0, 0, () => ImageBuilderStateChangeReason$, 4, 2, () => DomainJoinInfo$, () => NetworkAccessConfiguration$, () => ResourceErrors, 0, () => AccessEndpointList, () => VolumeConfig$, 0, 2, () => ImageBuilderAgentAccessConfig$], 1
+  [_N, _A, _IA, _D, _DN, _VC, _IT, _Pl, _IRA, _St, _SCR, _CT, _EDIA, _DJI, _NAC, _IBE, _AAV, _AEc, _RVC, _DIMDSV, _LAAV, _AAC],
+  [0, 0, 0, 0, 0, () => VpcConfig$, 0, 0, 0, 0, () => ImageBuilderStateChangeReason$, 4, 2, () => DomainJoinInfo$, () => NetworkAccessConfiguration$, () => ResourceErrors, 0, () => AccessEndpointList, () => VolumeConfig$, 2, 0, () => ImageBuilderAgentAccessConfig$], 1
 ];
 export var ImageBuilderAgentAccessConfig$: StaticStructureSchema = [3, n0, _IBAAC,
   0,
@@ -1679,6 +1680,11 @@ export var NetworkAccessConfiguration$: StaticStructureSchema = [3, n0, _NAC,
   [_EPIA, _EIA, _EI],
   [0, 64 | 0, 0]
 ];
+export var NetworkOptimizerConfiguration$: StaticStructureSchema = [3, n0, _NOC,
+  0,
+  [_Sta],
+  [0], 1
+];
 export var ResourceError$: StaticStructureSchema = [3, n0, _RE,
   0,
   [_EC, _EM, _ETr],
@@ -1721,8 +1727,8 @@ export var SoftwareAssociations$: StaticStructureSchema = [3, n0, _SA,
 ];
 export var Stack$: StaticStructureSchema = [3, n0, _Stac,
   0,
-  [_N, _A, _D, _DN, _CT, _SC, _RURL, _FURL, _SE, _US, _AS, _AEc, _EHD, _SES, _CR, _WAR, _AAC, _SCA],
-  [0, 0, 0, 0, 4, () => StorageConnectorList, 0, 0, () => StackErrors, () => UserSettingList, () => ApplicationSettingsResponse$, () => AccessEndpointList, 64 | 0, () => StreamingExperienceSettings$, () => ContentRedirection$, () => WebAuthnRedirection$, () => AgentAccessConfig$, 0], 1
+  [_N, _A, _D, _DN, _CT, _SC, _RURL, _FURL, _SE, _US, _AS, _AEc, _EHD, _SES, _CR, _WAR, _AAC, _SCA, _NOC],
+  [0, 0, 0, 0, 4, () => StorageConnectorList, 0, 0, () => StackErrors, () => UserSettingList, () => ApplicationSettingsResponse$, () => AccessEndpointList, 64 | 0, () => StreamingExperienceSettings$, () => ContentRedirection$, () => WebAuthnRedirection$, () => AgentAccessConfig$, 0, () => NetworkOptimizerConfiguration$], 1
 ];
 export var StackError$: StaticStructureSchema = [3, n0, _SEt,
   0,
@@ -1881,8 +1887,8 @@ export var UpdateEntitlementResult$: StaticStructureSchema = [3, n0, _UERp,
 ];
 export var UpdateFleetRequest$: StaticStructureSchema = [3, n0, _UFR,
   0,
-  [_IN, _IA, _N, _IT, _CC, _VC, _MUDIS, _DTIS, _DVC, _D, _DN, _EDIA, _DJI, _IDTIS, _ATD, _IRA, _SV, _Pl, _MCS, _UDFS, _SSSL, _MSPI, _RVC, _DIMDSV],
-  [0, 0, 0, 0, () => ComputeCapacity$, () => VpcConfig$, 1, 1, 2, 0, 0, 2, () => DomainJoinInfo$, 1, 64 | 0, 0, 0, 0, 1, 64 | 0, () => S3Location$, 1, () => VolumeConfig$, 2]
+  [_IN, _IA, _N, _IT, _CC, _VC, _MUDIS, _DTIS, _DVC, _D, _DN, _EDIA, _DJI, _IDTIS, _ATD, _IRA, _SV, _Pl, _MCS, _UDFS, _SSSL, _MSPI, _DIMDSV, _RVC],
+  [0, 0, 0, 0, () => ComputeCapacity$, () => VpcConfig$, 1, 1, 2, 0, 0, 2, () => DomainJoinInfo$, 1, 64 | 0, 0, 0, 0, 1, 64 | 0, () => S3Location$, 1, 2, () => VolumeConfig$]
 ];
 export var UpdateFleetResult$: StaticStructureSchema = [3, n0, _UFRp,
   0,
@@ -1911,8 +1917,8 @@ export var UpdateImagePermissionsResult$: StaticStructureSchema = [3, n0, _UIPRp
 ];
 export var UpdateStackRequest$: StaticStructureSchema = [3, n0, _USR,
   0,
-  [_N, _DN, _D, _SC, _DSC, _RURL, _FURL, _ATD, _US, _AS, _AEc, _EHD, _SES, _CR, _WAR, _AAC, _SCA],
-  [0, 0, 0, () => StorageConnectorList, 2, 0, 0, 64 | 0, () => UserSettingList, () => ApplicationSettings$, () => AccessEndpointList, 64 | 0, () => StreamingExperienceSettings$, () => ContentRedirection$, () => WebAuthnRedirection$, () => AgentAccessConfigForUpdate$, 0], 1
+  [_N, _DN, _D, _SC, _DSC, _RURL, _FURL, _ATD, _US, _AS, _AEc, _EHD, _SES, _CR, _WAR, _AAC, _SCA, _NOC],
+  [0, 0, 0, () => StorageConnectorList, 2, 0, 0, 64 | 0, () => UserSettingList, () => ApplicationSettings$, () => AccessEndpointList, 64 | 0, () => StreamingExperienceSettings$, () => ContentRedirection$, () => WebAuthnRedirection$, () => AgentAccessConfigForUpdate$, 0, () => NetworkOptimizerConfiguration$], 1
 ];
 export var UpdateStackResult$: StaticStructureSchema = [3, n0, _USRp,
   0,

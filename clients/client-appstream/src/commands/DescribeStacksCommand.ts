@@ -125,6 +125,9 @@ export interface DescribeStacksCommandOutput extends DescribeStacksResult, __Met
  * //         UserControlMode: "VIEW_ONLY" || "VIEW_STOP" || "DISABLED",
  * //       },
  * //       StorageConnectorAuthentication: "FORCE_REAUTHENTICATION" || "REUSE_CREDENTIALS",
+ * //       NetworkOptimizerConfiguration: { // NetworkOptimizerConfiguration
+ * //         Status: "ENABLED" || "DISABLED", // required
+ * //       },
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

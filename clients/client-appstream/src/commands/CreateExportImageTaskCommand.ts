@@ -78,6 +78,9 @@ export interface CreateExportImageTaskCommandOutput extends CreateExportImageTas
  * @throws {@link InvalidAccountStatusException} (client fault)
  *  <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
  *
+ * @throws {@link InvalidParameterCombinationException} (client fault)
+ *  <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
+ *
  * @throws {@link InvalidRoleException} (client fault)
  *  <p>The specified role is invalid.</p>
  *
@@ -86,6 +89,9 @@ export interface CreateExportImageTaskCommandOutput extends CreateExportImageTas
  *
  * @throws {@link OperationNotPermittedException} (client fault)
  *  <p>The attempted operation is not permitted.</p>
+ *
+ * @throws {@link RequestLimitExceededException} (client fault)
+ *  <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
  *
  * @throws {@link ResourceNotAvailableException} (client fault)
  *  <p>The specified resource exists and is not in use, but isn't available.</p>

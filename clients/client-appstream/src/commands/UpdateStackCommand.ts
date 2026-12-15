@@ -52,7 +52,7 @@ export interface UpdateStackCommandOutput extends UpdateStackResult, __MetadataB
  *   RedirectURL: "STRING_VALUE",
  *   FeedbackURL: "STRING_VALUE",
  *   AttributesToDelete: [ // StackAttributes
- *     "STORAGE_CONNECTORS" || "STORAGE_CONNECTOR_HOMEFOLDERS" || "STORAGE_CONNECTOR_GOOGLE_DRIVE" || "STORAGE_CONNECTOR_ONE_DRIVE" || "REDIRECT_URL" || "FEEDBACK_URL" || "THEME_NAME" || "USER_SETTINGS" || "EMBED_HOST_DOMAINS" || "IAM_ROLE_ARN" || "ACCESS_ENDPOINTS" || "STREAMING_EXPERIENCE_SETTINGS" || "CONTENT_REDIRECTION" || "WEB_AUTHN_REDIRECTION" || "AGENT_ACCESS_CONFIG" || "STORAGE_CONNECTOR_AUTHENTICATION" || "AGENT_ACCESS_CONFIG_KMS_KEY_ARN",
+ *     "STORAGE_CONNECTORS" || "STORAGE_CONNECTOR_HOMEFOLDERS" || "STORAGE_CONNECTOR_GOOGLE_DRIVE" || "STORAGE_CONNECTOR_ONE_DRIVE" || "REDIRECT_URL" || "FEEDBACK_URL" || "THEME_NAME" || "USER_SETTINGS" || "EMBED_HOST_DOMAINS" || "IAM_ROLE_ARN" || "ACCESS_ENDPOINTS" || "STREAMING_EXPERIENCE_SETTINGS" || "CONTENT_REDIRECTION" || "WEB_AUTHN_REDIRECTION" || "AGENT_ACCESS_CONFIG" || "AGENT_ACCESS_CONFIG_KMS_KEY_ARN" || "STORAGE_CONNECTOR_AUTHENTICATION" || "NETWORK_OPTIMIZER_CONFIGURATION",
  *   ],
  *   UserSettings: [ // UserSettingList
  *     { // UserSetting
@@ -110,6 +110,9 @@ export interface UpdateStackCommandOutput extends UpdateStackResult, __MetadataB
  *     UserControlMode: "VIEW_ONLY" || "VIEW_STOP" || "DISABLED",
  *   },
  *   StorageConnectorAuthentication: "FORCE_REAUTHENTICATION" || "REUSE_CREDENTIALS",
+ *   NetworkOptimizerConfiguration: { // NetworkOptimizerConfiguration
+ *     Status: "ENABLED" || "DISABLED", // required
+ *   },
  * };
  * const command = new UpdateStackCommand(input);
  * const response = await client.send(command);
@@ -197,6 +200,9 @@ export interface UpdateStackCommandOutput extends UpdateStackResult, __MetadataB
  * //       UserControlMode: "VIEW_ONLY" || "VIEW_STOP" || "DISABLED",
  * //     },
  * //     StorageConnectorAuthentication: "FORCE_REAUTHENTICATION" || "REUSE_CREDENTIALS",
+ * //     NetworkOptimizerConfiguration: { // NetworkOptimizerConfiguration
+ * //       Status: "ENABLED" || "DISABLED", // required
+ * //     },
  * //   },
  * // };
  *

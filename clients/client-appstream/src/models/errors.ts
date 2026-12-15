@@ -220,6 +220,33 @@ export class InvalidAccountStatusException extends __BaseException {
 }
 
 /**
+ * <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
+ * @public
+ */
+export class RequestLimitExceededException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.appstream#RequestLimitExceededException";
+  readonly name = "RequestLimitExceededException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * <p>The error message in the exception.</p>
+   * @public
+   */
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<RequestLimitExceededException, __BaseException>) {
+    super({
+      name: "RequestLimitExceededException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, RequestLimitExceededException.prototype);
+    this.Message = opts.Message;
+  }
+}
+
+/**
  * <p>The specified resource already exists.</p>
  * @public
  */
@@ -296,33 +323,6 @@ export class InvalidRoleException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, InvalidRoleException.prototype);
-    this.Message = opts.Message;
-  }
-}
-
-/**
- * <p>WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.</p>
- * @public
- */
-export class RequestLimitExceededException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.appstream#RequestLimitExceededException";
-  readonly name = "RequestLimitExceededException" as const;
-  readonly $fault = "client" as const;
-  /**
-   * <p>The error message in the exception.</p>
-   * @public
-   */
-  Message?: string | undefined;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<RequestLimitExceededException, __BaseException>) {
-    super({
-      name: "RequestLimitExceededException",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, RequestLimitExceededException.prototype);
     this.Message = opts.Message;
   }
 }

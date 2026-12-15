@@ -58,8 +58,17 @@ export interface CopyImageCommandOutput extends CopyImageResponse, __MetadataBea
  * @throws {@link InvalidAccountStatusException} (client fault)
  *  <p>The resource cannot be created because your AWS account is suspended. For assistance, contact AWS Support. </p>
  *
+ * @throws {@link InvalidParameterCombinationException} (client fault)
+ *  <p>Indicates an incorrect combination of parameters, or a missing parameter.</p>
+ *
  * @throws {@link LimitExceededException} (client fault)
  *  <p>The requested limit exceeds the permitted limit for an account.</p>
+ *
+ * @throws {@link OperationNotPermittedException} (client fault)
+ *  <p>The attempted operation is not permitted.</p>
+ *
+ * @throws {@link RequestLimitExceededException} (client fault)
+ *  <p>WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.</p>
  *
  * @throws {@link ResourceAlreadyExistsException} (client fault)
  *  <p>The specified resource already exists.</p>
