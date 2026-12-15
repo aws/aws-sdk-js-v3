@@ -1347,6 +1347,10 @@ import {
   VpcEncryptionControlViolationException,
   VpcEncryptionControlViolationException$,
   VpcSecurityGroupMembership$,
+  waitForBranchAvailable,
+  waitForBranchDeleted,
+  waitForDataGroupActive,
+  waitForDataGroupDeleted,
   waitForDBClusterAvailable,
   waitForDBClusterDeleted,
   waitForDBClusterSnapshotAvailable,
@@ -1357,6 +1361,10 @@ import {
   waitForDBSnapshotDeleted,
   waitForTenantDatabaseAvailable,
   waitForTenantDatabaseDeleted,
+  waitUntilBranchAvailable,
+  waitUntilBranchDeleted,
+  waitUntilDataGroupActive,
+  waitUntilDataGroupDeleted,
   waitUntilDBClusterAvailable,
   waitUntilDBClusterDeleted,
   waitUntilDBClusterSnapshotAvailable,
@@ -2674,6 +2682,8 @@ assert(VpcEncryptionControlViolationException.prototype instanceof RDSServiceExc
 assert(typeof VpcEncryptionControlViolationException$ === "object");
 assert(RDSServiceException.prototype instanceof Error);
 // waiters
+assert(typeof waitForBranchAvailable === "function");
+assert(typeof waitForBranchDeleted === "function");
 assert(typeof waitForDBClusterAvailable === "function");
 assert(typeof waitForDBClusterDeleted === "function");
 assert(typeof waitForDBClusterSnapshotAvailable === "function");
@@ -2682,8 +2692,12 @@ assert(typeof waitForDBInstanceAvailable === "function");
 assert(typeof waitForDBInstanceDeleted === "function");
 assert(typeof waitForDBSnapshotAvailable === "function");
 assert(typeof waitForDBSnapshotDeleted === "function");
+assert(typeof waitForDataGroupActive === "function");
+assert(typeof waitForDataGroupDeleted === "function");
 assert(typeof waitForTenantDatabaseAvailable === "function");
 assert(typeof waitForTenantDatabaseDeleted === "function");
+assert(typeof waitUntilBranchAvailable === "function");
+assert(typeof waitUntilBranchDeleted === "function");
 assert(typeof waitUntilDBClusterAvailable === "function");
 assert(typeof waitUntilDBClusterDeleted === "function");
 assert(typeof waitUntilDBClusterSnapshotAvailable === "function");
@@ -2692,6 +2706,8 @@ assert(typeof waitUntilDBInstanceAvailable === "function");
 assert(typeof waitUntilDBInstanceDeleted === "function");
 assert(typeof waitUntilDBSnapshotAvailable === "function");
 assert(typeof waitUntilDBSnapshotDeleted === "function");
+assert(typeof waitUntilDataGroupActive === "function");
+assert(typeof waitUntilDataGroupDeleted === "function");
 assert(typeof waitUntilTenantDatabaseAvailable === "function");
 assert(typeof waitUntilTenantDatabaseDeleted === "function");
 // paginators

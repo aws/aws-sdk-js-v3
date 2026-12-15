@@ -112,6 +112,55 @@ export interface CreateDataGroupCommandOutput extends CreateDataGroupResult, __M
  * <p>Base exception class for all service exceptions from RDS service.</p>
  *
  *
+ * @example To create a data group in a DB cluster
+ * ```javascript
+ * // The following AWS CLI example creates a data group named tenanta in the Aurora PostgreSQL DB cluster my-cluster. The data group is encrypted with its own AWS KMS key and has an endpoint named tenantaep.
+ * const input = {
+ *   AdditionalEncryptionContext: {
+ *     team: "dev"
+ *   },
+ *   DBClusterIdentifier: "my-cluster",
+ *   DataGroupEndpointName: "tenantaep",
+ *   DataGroupName: "tenanta",
+ *   EnableEndpoint: true,
+ *   KmsKeyId: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+ *   Tags: [
+ *     {
+ *       Key: "tenant",
+ *       Value: "a"
+ *     }
+ *   ]
+ * };
+ * const command = new CreateDataGroupCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   DataGroup: {
+ *     AdditionalEncryptionContext: {
+ *       team: "dev"
+ *     },
+ *     DBClusterIdentifier: "my-cluster",
+ *     DataGroupArn: "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+ *     DataGroupCreateTime: "2026-12-02T17:20:20.629Z",
+ *     DataGroupIdentifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+ *     DataGroupName: "tenanta",
+ *     Endpoint: "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+ *     HostedZoneId: "Z2R2ITUGPM61AM",
+ *     KmsKeyId: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+ *     ReaderEndpoint: "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+ *     Status: "creating",
+ *     StorageEncryptionType: "sse-kms",
+ *     TagList: [
+ *       {
+ *         Key: "tenant",
+ *         Value: "a"
+ *       }
+ *     ]
+ *   }
+ * }
+ * *\/
+ * ```
+ *
  * @public
  */
 export class CreateDataGroupCommand extends command<CreateDataGroupCommandInput, CreateDataGroupCommandOutput>(

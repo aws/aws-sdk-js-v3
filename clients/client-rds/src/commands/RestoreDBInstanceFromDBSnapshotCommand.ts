@@ -115,6 +115,7 @@ export interface RestoreDBInstanceFromDBSnapshotCommandOutput extends RestoreDBI
  *       ],
  *     },
  *   ],
+ *   KmsKeyId: "STRING_VALUE",
  *   ManageMasterUserPassword: true || false,
  *   MasterUserSecretKmsKeyId: "STRING_VALUE",
  * };

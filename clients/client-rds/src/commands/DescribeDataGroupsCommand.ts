@@ -95,6 +95,44 @@ export interface DescribeDataGroupsCommandOutput extends DescribeDataGroupsRespo
  * <p>Base exception class for all service exceptions from RDS service.</p>
  *
  *
+ * @example To describe a data group
+ * ```javascript
+ * // The following AWS CLI example describes the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab.
+ * const input = {
+ *   DataGroupIdentifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+ * };
+ * const command = new DescribeDataGroupsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   DataGroups: [
+ *     {
+ *       AdditionalEncryptionContext: {
+ *         team: "dev"
+ *       },
+ *       DBClusterIdentifier: "my-cluster",
+ *       DataGroupArn: "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+ *       DataGroupCreateTime: "2026-12-02T17:20:20.629Z",
+ *       DataGroupIdentifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+ *       DataGroupName: "tenanta",
+ *       Endpoint: "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+ *       HostedZoneId: "Z2R2ITUGPM61AM",
+ *       KmsKeyId: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+ *       ReaderEndpoint: "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+ *       Status: "active",
+ *       StorageEncryptionType: "sse-kms",
+ *       TagList: [
+ *         {
+ *           Key: "tenant",
+ *           Value: "a"
+ *         }
+ *       ]
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
+ *
  * @public
  */
 export class DescribeDataGroupsCommand extends command<DescribeDataGroupsCommandInput, DescribeDataGroupsCommandOutput>(

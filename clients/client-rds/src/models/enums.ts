@@ -287,6 +287,7 @@ export const DBClusterGroupStatus = {
   DELETING: "deleting",
   INCOMPATIBLE_RESTORE: "incompatible-restore",
   MODIFYING: "modifying",
+  UPGRADING: "upgrading",
 } as const;
 /**
  * @public

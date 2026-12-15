@@ -43,7 +43,7 @@ export interface DeleteDBClusterGroupCommandOutput extends DeleteDBClusterGroupR
  * //     DBClusterGroupIdentifier: "STRING_VALUE",
  * //     DBClusterGroupResourceId: "STRING_VALUE",
  * //     DBClusterGroupArn: "STRING_VALUE",
- * //     Status: "creating" || "available" || "deleting" || "modifying" || "incompatible-restore",
+ * //     Status: "creating" || "available" || "deleting" || "modifying" || "incompatible-restore" || "upgrading",
  * //     Engine: "STRING_VALUE",
  * //     MinEngineVersion: "STRING_VALUE",
  * //     MaxEngineVersion: "STRING_VALUE",

@@ -119,6 +119,7 @@ export interface RestoreDBInstanceToPointInTimeCommandOutput extends RestoreDBIn
  *       ],
  *     },
  *   ],
+ *   KmsKeyId: "STRING_VALUE",
  *   ManageMasterUserPassword: true || false,
  *   MasterUserSecretKmsKeyId: "STRING_VALUE",
  * };

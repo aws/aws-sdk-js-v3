@@ -79,6 +79,34 @@ export interface DescribeDBClusterSnapshotDataGroupsCommandOutput extends Descri
  * <p>Base exception class for all service exceptions from RDS service.</p>
  *
  *
+ * @example To describe the data groups in a DB cluster snapshot
+ * ```javascript
+ * // The following AWS CLI example describes the data groups in the DB cluster snapshot my-cluster-snapshot.
+ * const input = {
+ *   DBClusterSnapshotIdentifier: "my-cluster-snapshot"
+ * };
+ * const command = new DescribeDBClusterSnapshotDataGroupsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   DBClusterSnapshotDataGroups: [
+ *     {
+ *       AdditionalEncryptionContext: {
+ *         team: "dev"
+ *       },
+ *       DBClusterIdentifier: "my-cluster",
+ *       DBClusterSnapshotCreateTime: "2026-12-02T18:05:42.117Z",
+ *       DBClusterSnapshotIdentifier: "my-cluster-snapshot",
+ *       DataGroupIdentifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+ *       DataGroupName: "tenanta",
+ *       KmsKeyId: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+ *       StorageEncryptionType: "sse-kms"
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
+ *
  * @public
  */
 export class DescribeDBClusterSnapshotDataGroupsCommand extends command<DescribeDBClusterSnapshotDataGroupsCommandInput, DescribeDBClusterSnapshotDataGroupsCommandOutput>(

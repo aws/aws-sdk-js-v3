@@ -974,6 +974,8 @@ import {
   SwitchoverReadReplicaCommand,
 } from "./commands/SwitchoverReadReplicaCommand";
 import type {
+  BranchNotFoundFault,
+  DataGroupNotFoundFault,
   DBClusterNotFoundFault,
   DBClusterSnapshotNotFoundFault,
   DBInstanceNotFoundFault,
@@ -1042,6 +1044,10 @@ import { paginateDescribeSourceRegions } from "./pagination/DescribeSourceRegion
 import { paginateDescribeTenantDatabases } from "./pagination/DescribeTenantDatabasesPaginator";
 import { paginateDownloadDBLogFilePortion } from "./pagination/DownloadDBLogFilePortionPaginator";
 import { RDSClient } from "./RDSClient";
+import { waitUntilBranchAvailable } from "./waiters/waitForBranchAvailable";
+import { waitUntilBranchDeleted } from "./waiters/waitForBranchDeleted";
+import { waitUntilDataGroupActive } from "./waiters/waitForDataGroupActive";
+import { waitUntilDataGroupDeleted } from "./waiters/waitForDataGroupDeleted";
 import { waitUntilDBClusterAvailable } from "./waiters/waitForDBClusterAvailable";
 import { waitUntilDBClusterDeleted } from "./waiters/waitForDBClusterDeleted";
 import { waitUntilDBClusterSnapshotAvailable } from "./waiters/waitForDBClusterSnapshotAvailable";
@@ -1302,6 +1308,10 @@ const paginators = {
   paginateDownloadDBLogFilePortion,
 };
 const waiters = {
+  waitUntilBranchAvailable,
+  waitUntilBranchDeleted,
+  waitUntilDataGroupActive,
+  waitUntilDataGroupDeleted,
   waitUntilDBClusterAvailable,
   waitUntilDBClusterDeleted,
   waitUntilDBClusterSnapshotAvailable,
@@ -5209,6 +5219,46 @@ export interface RDS {
     args: DownloadDBLogFilePortionCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<DownloadDBLogFilePortionCommandOutput>;
+
+  /**
+   * @see {@link DescribeBranchesCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilBranchAvailable(
+    args: DescribeBranchesCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<RDS>, "client">
+  ): Promise<WaiterResult<DescribeBranchesCommandOutput>>;
+
+  /**
+   * @see {@link DescribeBranchesCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilBranchDeleted(
+    args: DescribeBranchesCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<RDS>, "client">
+  ): Promise<WaiterResult<DescribeBranchesCommandOutput | BranchNotFoundFault>>;
+
+  /**
+   * @see {@link DescribeDataGroupsCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilDataGroupActive(
+    args: DescribeDataGroupsCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<RDS>, "client">
+  ): Promise<WaiterResult<DescribeDataGroupsCommandOutput>>;
+
+  /**
+   * @see {@link DescribeDataGroupsCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilDataGroupDeleted(
+    args: DescribeDataGroupsCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<RDS>, "client">
+  ): Promise<WaiterResult<DescribeDataGroupsCommandOutput | DataGroupNotFoundFault>>;
 
   /**
    * @see {@link DescribeDBClustersCommand}

@@ -101,6 +101,45 @@ export interface MoveDataGroupCommandOutput extends MoveDataGroupResult, __Metad
  * <p>Base exception class for all service exceptions from RDS service.</p>
  *
  *
+ * @example To prepare to move a data group to another DB cluster
+ * ```javascript
+ * // The following AWS CLI example prepares to move the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab from the DB cluster my-cluster to the DB cluster my-target-cluster. Preparing the move typically takes a few minutes. When the data group status is ready-to-move, run the command again with the execute-move operation to complete the move.
+ * const input = {
+ *   DataGroupIdentifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+ *   MoveOperation: "prepare-move",
+ *   TargetDBClusterIdentifier: "my-target-cluster"
+ * };
+ * const command = new MoveDataGroupCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   DataGroup: {
+ *     AdditionalEncryptionContext: {
+ *       team: "dev"
+ *     },
+ *     DBClusterIdentifier: "my-cluster",
+ *     DataGroupArn: "arn:aws:rds:aa-example-1:111122223333:data-group:dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+ *     DataGroupCreateTime: "2026-12-02T17:20:20.629Z",
+ *     DataGroupIdentifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+ *     DataGroupName: "tenanta",
+ *     Endpoint: "tenantaep.abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+ *     HostedZoneId: "Z2R2ITUGPM61AM",
+ *     KmsKeyId: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+ *     ReaderEndpoint: "tenantaep.ro-abcdefghijkl.data-group.aa-example-1.rds.amazonaws.com",
+ *     Status: "preparing-for-move",
+ *     StorageEncryptionType: "sse-kms",
+ *     TagList: [
+ *       {
+ *         Key: "tenant",
+ *         Value: "a"
+ *       }
+ *     ],
+ *     TargetDBClusterIdentifier: "my-target-cluster"
+ *   }
+ * }
+ * *\/
+ * ```
+ *
  * @public
  */
 export class MoveDataGroupCommand extends command<MoveDataGroupCommandInput, MoveDataGroupCommandOutput>(

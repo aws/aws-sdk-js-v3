@@ -81,6 +81,35 @@ export interface DescribeDataGroupRestoreWindowsCommandOutput extends DescribeDa
  * <p>Base exception class for all service exceptions from RDS service.</p>
  *
  *
+ * @example To describe the restore window of a data group
+ * ```javascript
+ * // The following AWS CLI example describes the times that the data group dg-a1b2c3d4-5678-90ab-cdef-0123456789ab can be restored to.
+ * const input = {
+ *   DataGroupIdentifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab"
+ * };
+ * const command = new DescribeDataGroupRestoreWindowsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   DataGroupRestoreWindows: [
+ *     {
+ *       AdditionalEncryptionContext: {
+ *         team: "dev"
+ *       },
+ *       DBClusterAutomatedBackupsArn: "arn:aws:rds:aa-example-1:111122223333:cluster-auto-backup:cluster-backup-EXAMPLEa1b2c3d4e5f6a7b8c9d0",
+ *       DataGroupIdentifier: "dg-a1b2c3d4-5678-90ab-cdef-0123456789ab",
+ *       KmsKeyId: "arn:aws:kms:aa-example-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+ *       RestoreWindow: {
+ *         EarliestTime: "2026-12-02T17:20:20.629Z",
+ *         LatestTime: "2026-12-03T09:45:00.000Z"
+ *       },
+ *       StorageEncryptionType: "sse-kms"
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
+ *
  * @public
  */
 export class DescribeDataGroupRestoreWindowsCommand extends command<DescribeDataGroupRestoreWindowsCommandInput, DescribeDataGroupRestoreWindowsCommandOutput>(

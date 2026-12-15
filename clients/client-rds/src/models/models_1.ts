@@ -6669,6 +6669,12 @@ export interface RestoreDBInstanceFromDBSnapshotMessage {
   TagSpecifications?: TagSpecification[] | undefined;
 
   /**
+   * <p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p> <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN.</p> <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p> <ul> <li> <p>Encrypt a DB instance that you restore from an unencrypted DB snapshot.</p> </li> <li> <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.</p> </li> </ul> <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p> <ul> <li> <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.</p> </li> <li> <p>If the DB snapshot in <code>DBSnapshotIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p> </li> </ul> <note> <p>If you restore from an encrypted DB snapshot that's shared from another Amazon Web Services account, then you must specify a value for this parameter.</p> </note>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+
+  /**
    * <p>Specifies whether to manage the master user password with Amazon Web Services Secrets Manager in the restored DB instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html">Password management with Amazon Web Services Secrets Manager</a> in the <i>Amazon RDS User Guide</i>.</p> <p>Constraints:</p> <ul> <li> <p>Applies to RDS for Oracle only.</p> </li> </ul>
    * @public
    */
@@ -7348,6 +7354,12 @@ export interface RestoreDBInstanceToPointInTimeMessage {
    * @public
    */
   TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>The Amazon Web Services KMS key identifier to use to encrypt the restored DB instance.</p> <p>The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.</p> <p>If you specify a value for the <code>KmsKeyId</code> parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:</p> <ul> <li> <p>Encrypt a DB instance that you restore from an unencrypted source DB instance or automated backup.</p> </li> <li> <p>Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the source DB instance or automated backup.</p> </li> </ul> <p>If you don't specify a value for the <code>KmsKeyId</code> parameter, the following occurs:</p> <ul> <li> <p>If the source DB instance in <code>SourceDBInstanceIdentifier</code> is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the source DB instance.</p> </li> <li> <p>If the source DB instance in <code>SourceDBInstanceIdentifier</code> isn't encrypted, then the restored DB instance isn't encrypted.</p> </li> </ul>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
 
   /**
    * <p>Specifies whether to manage the master user password with Amazon Web Services Secrets Manager in the restored DB instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html">Password management with Amazon Web Services Secrets Manager</a> in the <i>Amazon RDS User Guide</i>.</p> <p>Constraints:</p> <ul> <li> <p>Applies to RDS for Oracle only.</p> </li> </ul>

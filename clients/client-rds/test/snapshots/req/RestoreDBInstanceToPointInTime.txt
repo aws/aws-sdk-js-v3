@@ -2,14 +2,14 @@ POST https://rds.us-east-1.amazonaws.com
 /
 
 content-type: application/x-www-form-urlencoded
-content-length: 3651
+content-length: 3673
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/rds#_.__ m/E,e
 host: rds.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: a2ebb496e1bd2b7bcb0b66b293d925eb2841094f29ac2ef94308d4e3b37d7ba6
+x-amz-content-sha256: 60afe27679e8d7424cf1c3b51d7ddc04b65693a22221ed88b795e2f86fbb9b88
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/rds/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
 
 [string (query)]
@@ -101,5 +101,6 @@ AdditionalStorageVolumes.member.3.StorageType=__StorageType__&
 TagSpecifications.item.1.ResourceType=__ResourceType__&
 TagSpecifications.item.2.ResourceType=__ResourceType__&
 TagSpecifications.item.3.ResourceType=__ResourceType__&
+KmsKeyId=__KmsKeyId__&
 ManageMasterUserPassword=false&
 MasterUserSecretKmsKeyId=__MasterUserSecretKmsKeyId__
