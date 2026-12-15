@@ -8410,8 +8410,7 @@ export interface CoinbaseCdpTokenRequestInput {
 }
 
 /**
- * PayPal token request. Takes no parameters. The service mints a short-lived OAuth2 bearer from
- * the credential provider's PayPal client ID and client secret.
+ * <p>PayPal token request parameters. This structure has no members. Set it to request a short-lived PayPal OAuth 2.0 access token, which the service creates from the client ID and client secret that the payment credential provider stores.</p>
  * @public
  */
 export interface PayPalTokenRequestInput {}
@@ -8447,18 +8446,7 @@ export interface StripePrivyTokenRequestInput {
 }
 
 /**
- * Stripe token request. Intentionally empty: the vend takes no parameters.
- *
- * The member exists because paymentTokenRequest is @required and a union needs exactly one member
- * set, so a Stripe caller has to select this one. Nothing about the request varies the result.
- *
- * No requestPath: unlike Coinbase and Privy, Stripe is a bearer partner, so the declared path
- * cannot constrain anything. A signature is valid only over the call it was computed for; a
- * restricted key is not, and the caller can send it to any path Stripe accepts. What limits a
- * restricted key is the scope the merchant set on it in the Stripe Dashboard.
- *
- * No requestHost: there is a single Stripe host, api.stripe.com, in live and test mode alike, and
- * the mode comes from the key rather than from the caller.
+ * <p>Stripe token request parameters. This structure has no members. Set it to request the Stripe restricted key that the payment credential provider stores.</p> <p>A Stripe restricted key can access only the resources that the merchant granted it in the Stripe Dashboard.</p>
  * @public
  */
 export interface StripeTokenRequestInput {}
@@ -8503,7 +8491,7 @@ export namespace PaymentTokenRequestInput {
   }
 
   /**
-   * Request for the Stripe restricted key that the credential provider stores.
+   * <p>The Stripe token request. Returns the Stripe restricted key that the payment credential provider stores.</p>
    * @public
    */
   export interface StripeTokenRequestMember {
@@ -8515,7 +8503,7 @@ export namespace PaymentTokenRequestInput {
   }
 
   /**
-   * Request for a short-lived PayPal OAuth2 access token.
+   * <p>The PayPal token request. Returns a short-lived PayPal OAuth 2.0 access token.</p>
    * @public
    */
   export interface PayPalTokenRequestMember {
@@ -8592,33 +8580,30 @@ export interface CoinbaseCdpTokenResponseOutput {
 }
 
 /**
- * PayPal token response carrying the short-lived OAuth2 bearer and the environment it is valid in.
+ * <p>PayPal token response, containing a short-lived OAuth 2.0 access token and the PayPal environment that the token is valid in.</p>
  * @public
  */
 export interface PayPalTokenResponseOutput {
   /**
-   * Bearer credential for the Authorization header. A short-lived OAuth2 access token minted
-   * from the merchant's clientId/clientSecret. The caller applies it as
-   * `Authorization: Bearer <bearerToken>`.
+   * <p>A short-lived PayPal OAuth 2.0 access token, created from the client ID and client secret that the payment credential provider stores. Send it in the <code>Authorization</code> header of PayPal API requests as a bearer token.</p>
    * @public
    */
   bearerToken: string | undefined;
 
   /**
-   * Unix timestamp (seconds) when the bearer token expires.
+   * <p>The time when the access token expires, as a Unix timestamp in seconds.</p>
    * @public
    */
   tokenExpiry?: number | undefined;
 
   /**
-   * Space-delimited OAuth2 scopes granted to the token, when PayPal returns them.
+   * <p>The OAuth 2.0 scopes granted to the access token, separated by spaces. Returned when PayPal provides them.</p>
    * @public
    */
   scope?: string | undefined;
 
   /**
-   * The provider's PayPal environment. The bearer is valid only against this environment's API:
-   * https://api-m.paypal.com for LIVE, https://api-m.sandbox.paypal.com for SANDBOX.
+   * <p>The PayPal environment that the access token is valid in. Use the token only with that environment's API. Valid values:</p> <ul> <li> <p> <code>LIVE</code> - The PayPal live environment (<code>https://api-m.paypal.com</code>).</p> </li> <li> <p> <code>SANDBOX</code> - The PayPal sandbox environment (<code>https://api-m.sandbox.paypal.com</code>).</p> </li> </ul>
    * @public
    */
   environment?: PayPalEnvironmentType | undefined;
@@ -8655,25 +8640,18 @@ export interface StripePrivyTokenResponseOutput {
 }
 
 /**
- * Stripe token response carrying the bearer credential for the Authorization header.
- *
- * One member, because that is all a bearer partner needs. A MANUAL restricted key does not expire
- * and only the merchant can revoke it, so there is no expiry to report. Task 06's QUICK_CREATE
- * tokens do expire; adding an optional expiry member then is additive and breaks no client.
+ * <p>Stripe token response, containing the restricted key and, when the payment credential provider stores one, the publishable key.</p>
  * @public
  */
 export interface StripeTokenResponseOutput {
   /**
-   * Bearer credential for the Authorization header. A merchant-created restricted key
-   * (rk_live_* or rk_test_*) for a MANUAL connector. The caller applies it as
-   * `Authorization: Bearer <bearerToken>`.
+   * <p>The Stripe restricted key that the payment credential provider stores, with the <code>rk_live_</code> or <code>rk_test_</code> prefix. Send it in the <code>Authorization</code> header of Stripe API requests as a bearer token.</p>
    * @public
    */
   bearerToken: string | undefined;
 
   /**
-   * Stripe publishable key (pk_live_* or pk_test_*). Present only when one is stored on the
-   * provider. Public by design, so the caller returns it to the browser for the Payment Element.
+   * <p>The Stripe publishable key, with the <code>pk_live_</code> or <code>pk_test_</code> prefix. Returned only when the payment credential provider stores one. A publishable key is meant for browser code, such as the Stripe Payment Element.</p>
    * @public
    */
   publishableKey?: string | undefined;
@@ -8719,7 +8697,7 @@ export namespace PaymentTokenResponseOutput {
   }
 
   /**
-   * The Stripe restricted key that the credential provider stores.
+   * <p>The Stripe token response, containing the Stripe restricted key.</p>
    * @public
    */
   export interface StripeTokenResponseMember {
@@ -8731,7 +8709,7 @@ export namespace PaymentTokenResponseOutput {
   }
 
   /**
-   * The short-lived PayPal OAuth2 access token and the environment it is valid in.
+   * <p>The PayPal token response, containing a short-lived OAuth 2.0 access token and its PayPal environment.</p>
    * @public
    */
   export interface PayPalTokenResponseMember {

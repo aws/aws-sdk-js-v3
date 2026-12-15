@@ -23,12 +23,7 @@ export interface InitiatePaymentIntentCommandInput extends InitiatePaymentIntent
 export interface InitiatePaymentIntentCommandOutput extends InitiatePaymentIntentResponse, __MetadataBearer {}
 
 /**
- * Initiate the approved payment intent with its stored payment connector.
- *
- * Creates a partner-side payment session only after Buyer Approval is confirmed for the current
- * PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded by the service.
- *
- * Authentication: IAM or OAuth
+ * <p>Initiates a payment intent with its payment connector after the buyer approves it. This operation creates a payment session with the payment provider, and it succeeds only after buyer approval is confirmed for the current version of the payment intent. The payment connector is the one that you specified when you created the payment intent.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

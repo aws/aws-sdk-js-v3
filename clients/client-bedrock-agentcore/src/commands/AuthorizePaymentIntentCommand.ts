@@ -23,19 +23,7 @@ export interface AuthorizePaymentIntentCommandInput extends AuthorizePaymentInte
 export interface AuthorizePaymentIntentCommandOutput extends AuthorizePaymentIntentResponse, __MetadataBearer {}
 
 /**
- * Authorize a payment intent with its stored payment connector.
- *
- * Completes provider authorization and transitions the intent to AUTHORIZED
- * (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT — funds captured).
- * For Stripe this is a server-side verify of the browser-confirmed authorization; for
- * PayPal/Amazon Pay it is a mandatory server call that produces the authorization/charge-permission.
- *
- * The partnerCallbackResult varies by partner:
- * - Stripe: not required (confirmed client-side)
- * - PayPal: not required
- * - Amazon Pay: amazonCheckoutSessionId (required)
- *
- * Authentication: IAM or OAuth
+ * <p>Authorizes a payment intent with its payment connector. For the <code>FUTURE</code> capture strategy, the funds are held and the payment intent moves to <code>AUTHORIZED</code>. For the <code>INSTANT</code> capture strategy, the funds are captured and the payment intent moves to <code>CAPTURED</code>.</p> <p>For Stripe, this operation verifies the authorization that the buyer confirmed in the browser. For PayPal and Amazon Pay, this operation creates the authorization with the payment provider.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

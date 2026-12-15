@@ -23,19 +23,7 @@ export interface CapturePaymentIntentCommandInput extends CapturePaymentIntentRe
 export interface CapturePaymentIntentCommandOutput extends CapturePaymentIntentResponse, __MetadataBearer {}
 
 /**
- * Capture previously-authorized funds for a payment intent (FUTURE capture strategy).
- *
- * Settles funds held at Authorize using the intent's partnerAuthorizationReference.
- * Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for
- * INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal.
- *
- * If the provider accepts the capture but has not settled it yet (e.g. PayPal capture status
- * PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted in the intent's
- * capturedAmount, and the intent status is unchanged. Do not retry with a new clientToken: the
- * capture already exists at the provider. Any later CapturePaymentIntent call first refreshes
- * pending captures, and GetPaymentIntent lists them.
- *
- * Authentication: IAM or OAuth
+ * <p>Captures funds for a payment intent. For the <code>FUTURE</code> capture strategy, this operation captures funds that were held at authorization. For the <code>SETUP</code> capture strategy, it charges the saved payment method off-session. You don't call this operation for the <code>INSTANT</code> capture strategy, which captures the funds at authorization.</p> <p>The payment intent moves to <code>CAPTURED</code> when the full amount is captured, or to <code>PARTIALLY_CAPTURED</code> when part of it is. Supported for Stripe, PayPal, and Amazon Pay payment connectors. Amazon Pay supports one capture per authorization.</p> <p>If the payment provider accepts the capture but hasn't settled it yet, for example a PayPal capture with the status <code>PENDING</code>, the capture is returned with the status <code>CAPTURE_PENDING</code>. A pending capture isn't counted in the payment intent's <code>capturedAmount</code>, and the payment intent status doesn't change. Don't retry with a new <code>clientToken</code>, because the capture already exists with the payment provider. Later <code>CapturePaymentIntent</code> calls refresh pending captures, and <code>GetPaymentIntent</code> lists them.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

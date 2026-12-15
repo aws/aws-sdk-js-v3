@@ -23,11 +23,7 @@ export interface GetPaymentIntentCommandInput extends GetPaymentIntentRequest {}
 export interface GetPaymentIntentCommandOutput extends GetPaymentIntentResponse, __MetadataBearer {}
 
 /**
- * Get a payment intent by ID.
- *
- * Returns the full payment intent record from the database.
- *
- * Authentication: IAM or OAuth
+ * <p>Gets a payment intent, including its checkout details, status, and captures.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

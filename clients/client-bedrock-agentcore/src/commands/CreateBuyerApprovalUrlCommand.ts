@@ -23,9 +23,7 @@ export interface CreateBuyerApprovalUrlCommandInput extends CreateBuyerApprovalU
 export interface CreateBuyerApprovalUrlCommandOutput extends CreateBuyerApprovalUrlResponse, __MetadataBearer {}
 
 /**
- * Create an opaque URL for collecting buyer approval of the current PaymentIntent version.
- *
- * Authentication: IAM or OAuth
+ * <p>Creates a URL that the buyer opens to approve the current version of a payment intent. The URL is opaque, and it must first be opened before the time in <code>expiresAt</code>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

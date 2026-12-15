@@ -923,6 +923,7 @@ const _eR = "evaluationResults";
 const _eRI = "evaluationReferenceInputs";
 const _eRx = "expectedResponse";
 const _eS = "executionStatus";
+const _eSD = "enableScopeDiscovery";
 const _eSR = "executionSummaryResult";
 const _eSv = "evaluatorSummaries";
 const _eSx = "executionSummaries";
@@ -3082,8 +3083,8 @@ export var OAuth2Authentication$: StaticStructureSchema = [3, n0, _OAA,
 ];
 export var OAuthCredentialProvider$: StaticStructureSchema = [3, n0, _OACP,
   0,
-  [_pA, _sc, _cP, _gT, _dRU],
-  [0, 64 | 0, [() => OAuthCustomParameters, 0], 0, 0], 2
+  [_pA, _sc, _cP, _gT, _dRU, _eSD],
+  [0, 64 | 0, [() => OAuthCustomParameters, 0], 0, 0, 2], 2
 ];
 export var OnlineEvaluationConfigSource$: StaticStructureSchema = [3, n0, _OECS,
   0,

@@ -23,13 +23,7 @@ export interface CancelPaymentIntentCommandInput extends CancelPaymentIntentRequ
 export interface CancelPaymentIntentCommandOutput extends CancelPaymentIntentResponse, __MetadataBearer {}
 
 /**
- * Cancel a payment intent.
- *
- * Cancels an intent that has not been captured: a pre-authorization intent is abandoned
- * (CANCELLED), and an authorized (held) intent has its authorization released / voided.
- * Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled.
- *
- * Authentication: IAM or OAuth
+ * <p>Cancels a payment intent that hasn't been captured. You can cancel a payment intent in the <code>CREATED</code>, <code>INITIATED</code>, or <code>AUTHORIZED</code> status. A payment intent that the payment provider has authorized has its authorization released (voided). The payment intent moves to <code>CANCELLED</code>.</p> <p>Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the <code>SETUP</code> capture strategy, cancellation is supported for Stripe only.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

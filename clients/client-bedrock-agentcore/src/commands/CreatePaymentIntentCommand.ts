@@ -23,13 +23,7 @@ export interface CreatePaymentIntentCommandInput extends CreatePaymentIntentRequ
 export interface CreatePaymentIntentCommandOutput extends CreatePaymentIntentResponse, __MetadataBearer {}
 
 /**
- * Create a new payment intent.
- *
- * A payment intent represents a customer's intention to make a payment. It captures the
- * checkout details (line items, total amount, return URL) and serves as the entry point
- * for the traditional payment flow before a specific connector is selected.
- *
- * Authentication: IAM or OAuth
+ * <p>Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage payment intents, which represent a buyer's intention to pay a merchant. <code>CreatePaymentIntent</code> creates a payment intent that records the checkout details, such as the line items, the total amount, and the return URL, and the payment connector that processes the payment.</p> <p>Before the payment can proceed, the buyer approves the payment intent through the URL that <code>CreateBuyerApprovalUrl</code> returns.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

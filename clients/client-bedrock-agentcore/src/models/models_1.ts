@@ -246,6 +246,12 @@ export interface OAuthCredentialProvider {
    * @public
    */
   defaultReturnUrl?: string | undefined;
+
+  /**
+   * <p>Scope discovery is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>
+   * @public
+   */
+  enableScopeDiscovery?: boolean | undefined;
 }
 
 /**
@@ -285,7 +291,7 @@ export namespace HarnessGatewayOutboundAuth {
   }
 
   /**
-   * <p>OAuth 2.0 authentication via AgentCore Identity.</p> <p>The <code>AUTHORIZATION_CODE</code> grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when <code>defaultReturnUrl</code> is specified.</p>
+   * <p>OAuth 2.0 authentication via AgentCore Identity.</p> <p>The <code>AUTHORIZATION_CODE</code> grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when <code>defaultReturnUrl</code> is specified.</p> <p>Scope discovery (<code>enableScopeDiscovery</code>) is not supported for outbound authentication from a harness to an AgentCore Gateway.</p>
    * @public
    */
   export interface OauthMember {
@@ -4389,712 +4395,684 @@ export interface ListPaymentInstrumentsResponse {
 }
 
 /**
- * Request structure for authorizing a payment intent
+ * <p>Request structure for authorizing a payment intent.</p>
  * @public
  */
 export interface AuthorizePaymentIntentRequest {
   /**
-   * The user ID associated with this payment intent.
+   * <p>The user ID associated with this payment intent.</p>
    * @public
    */
   userId?: string | undefined;
 
   /**
-   * The agent name associated with this request, used for observability.
+   * <p>The agent name associated with this request, used for observability.</p>
    * @public
    */
   agentName?: string | undefined;
 
   /**
-   * The ARN of the payment manager that owns this payment intent.
+   * <p>The ARN of the payment manager that owns this payment intent.</p>
    * @public
    */
   paymentManagerArn: string | undefined;
 
   /**
-   * The ID of the payment intent to authorize (must be in INITIATED status).
+   * <p>The ID of the payment intent to authorize. The payment intent must be in the <code>INITIATED</code> status.</p>
    * @public
    */
   paymentIntentId: string | undefined;
 
   /**
-   * Optional callback result returned by the payment partner after browser interaction.
-   * Stripe and PayPal do not require it in the current flow; Amazon Pay uses it.
+   * <p>The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider:</p> <ul> <li> <p>Amazon Pay - Required. The Amazon Pay checkout session ID.</p> </li> <li> <p>PayPal - Not required.</p> </li> <li> <p>Stripe - Not required. The buyer confirms the payment in the browser.</p> </li> </ul>
    * @public
    */
   partnerCallbackResult?: string | undefined;
 
   /**
-   * Idempotency token to ensure request uniqueness.
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * Money amount with currency for payment intents, captures, and the mandates and buyer
- * approvals that bind to them. Separate from `Amount`, which payment sessions use, so the
- * currencies supported for traditional commerce can grow without widening session budgets.
+ * <p>A monetary amount and its currency, for a payment intent or a capture.</p>
  * @public
  */
 export interface PaymentIntentAmount {
   /**
-   * The numeric value of the amount.
+   * <p>The numeric value of the amount.</p>
    * @public
    */
   value: string | undefined;
 
   /**
-   * The currency code for this amount.
+   * <p>The currency of the amount. Valid values:</p> <ul> <li> <p> <code>USD</code> - US dollar.</p> </li> <li> <p> <code>EUR</code> - Euro.</p> </li> </ul>
    * @public
    */
   currency: PaymentIntentCurrency | undefined;
 }
 
 /**
- * A capture of previously-authorized funds against a payment intent.
- * Created by CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).
+ * <p>A capture of funds for a payment intent. <code>CapturePaymentIntent</code> creates a capture, and so does <code>AuthorizePaymentIntent</code> for the <code>INSTANT</code> capture strategy.</p>
  * @public
  */
 export interface Capture {
   /**
-   * The AgentCore identifier for this capture.
+   * <p>The ID of the capture.</p>
    * @public
    */
   captureId: string | undefined;
 
   /**
-   * The amount captured.
+   * <p>The amount captured.</p>
    * @public
    */
   captureAmount: PaymentIntentAmount | undefined;
 
   /**
-   * The status of this capture.
+   * <p>The status of the capture. Valid values:</p> <ul> <li> <p> <code>CAPTURE_PENDING</code> - The payment provider accepted the capture but hasn't confirmed it yet, for example a PayPal capture with the status <code>PENDING</code> or an Amazon Pay capture with the status <code>Pending</code>. A pending capture isn't counted in the payment intent's <code>capturedAmount</code> until it settles.</p> </li> <li> <p> <code>CAPTURED</code> - The funds were captured.</p> </li> <li> <p> <code>FAILED</code> - The capture failed.</p> </li> </ul>
    * @public
    */
   status: CaptureStatus | undefined;
 
   /**
-   * The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture id).
+   * <p>The payment provider's reference for the capture, such as the Stripe PaymentIntent or charge ID, or the PayPal or Amazon Pay capture ID.</p>
    * @public
    */
   partnerCaptureReference?: string | undefined;
 
   /**
-   * The timestamp when this capture was created.
+   * <p>The time when the capture was created.</p>
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * The timestamp when this capture was last updated.
+   * <p>The time when the capture was last updated.</p>
    * @public
    */
   updatedAt: Date | undefined;
 }
 
 /**
- * The non-item parts of a payment intent's total. Each amount is optional, must be zero or
- * more, and must be in the same currency as `totalAmount`.
+ * <p>The parts of a payment intent's total that aren't line items. Each amount is optional, must be zero or more, and must be in the same currency as <code>totalAmount</code>.</p>
  * @public
  */
 export interface PaymentIntentAmountBreakdown {
   /**
-   * The shipping charge for the order.
+   * <p>The shipping charge for the order.</p>
    * @public
    */
   shipping?: PaymentIntentAmount | undefined;
 
   /**
-   * The tax charged on the order.
+   * <p>The tax charged on the order.</p>
    * @public
    */
   tax?: PaymentIntentAmount | undefined;
 
   /**
-   * The discount applied to the order, as a positive amount that is subtracted from the total.
+   * <p>The discount applied to the order, as a positive amount that is subtracted from the total.</p>
    * @public
    */
   discount?: PaymentIntentAmount | undefined;
 }
 
 /**
- * A line item in a payment intent
+ * <p>A line item in a payment intent.</p>
  * @public
  */
 export interface PaymentLineItem {
   /**
-   * The SKU identifier for this line item.
+   * <p>The SKU of this line item.</p>
    * @public
    */
   sku: string | undefined;
 
   /**
-   * The quantity of this line item. Defaults to 1 if not specified.
+   * <p>The quantity of this line item. Must be at least 1.</p>
    * @public
    */
   quantity: number | undefined;
 
   /**
-   * The unit price of one item. The line total is `amount` × `quantity`.
+   * <p>The unit price of one item. The line total is <code>amount</code> × <code>quantity</code>.</p>
    * @public
    */
   amount: PaymentIntentAmount | undefined;
 }
 
 /**
- * A merchant (payee) that receives the payment. Copied into the Payment Mandate `payee`
- * from trusted server state when the buyer confirms; the agent does not supply it at
- * authorization.
+ * <p>The merchant (payee) that receives a payment.</p>
  * @public
  */
 export interface Merchant {
   /**
-   * The merchant name. The widget shows it to the buyer on the Trusted Surface.
+   * <p>The name of the merchant. The buyer approval widget shows it to the buyer.</p>
    * @public
    */
   name: string | undefined;
 
   /**
-   * The optional website URL. The widget shows it so the buyer can confirm the payee.
+   * <p>The website URL of the merchant. The buyer approval widget shows it so that the buyer can confirm who they are paying.</p>
    * @public
    */
   website?: string | undefined;
 }
 
 /**
- * Checkout details for a payment intent
+ * <p>The checkout details for a payment intent.</p>
  * @public
  */
 export interface PaymentIntentCheckoutDetails {
   /**
-   * The line items included in this payment intent. When present, the service requires
-   * the sum of `amount` × `quantity` across them, plus `amountBreakdown.shipping` and
-   * `amountBreakdown.tax`, minus `amountBreakdown.discount`, to equal `totalAmount`, or,
-   * for a SETUP intent whose `totalAmount` is an UPTO ceiling, not to exceed it.
+   * <p>The line items in this payment intent. When you provide line items, the sum of <code>amount</code> × <code>quantity</code> across them, plus <code>amountBreakdown.shipping</code> and <code>amountBreakdown.tax</code>, minus <code>amountBreakdown.discount</code>, must equal <code>totalAmount</code>. For a payment intent that uses the <code>UPTO</code> amount mode, where <code>totalAmount</code> is a maximum, the sum must not exceed it.</p>
    * @public
    */
   lineItems?: PaymentLineItem[] | undefined;
 
   /**
-   * The total amount for this payment intent.
+   * <p>The total amount of this payment intent.</p>
    * @public
    */
   totalAmount: PaymentIntentAmount | undefined;
 
   /**
-   * The shipping, tax and discount that make up `totalAmount` alongside the line items.
-   * Optional; absent means none of them apply.
+   * <p>The shipping, tax, and discount that make up <code>totalAmount</code> together with the line items. If you omit it, none of them apply.</p>
    * @public
    */
   amountBreakdown?: PaymentIntentAmountBreakdown | undefined;
 
   /**
-   * How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO treats
-   * totalAmount as a ceiling for the save-and-reuse flow: off-session charges accumulate up to it,
-   * and the service rejects any charge that would take the total above it. Optional; absent means
-   * EXACT, so existing callers are unaffected.
+   * <p>How the service interprets <code>totalAmount</code>. If you omit it, the default is <code>EXACT</code>. Valid values:</p> <ul> <li> <p> <code>EXACT</code> - Charges exactly the total amount. This is the default, for a purchase that the buyer completes now.</p> </li> <li> <p> <code>UPTO</code> - Treats the total amount as a maximum. Off-session charges can add up to this amount, and the service rejects any charge that would take the total above it. Use it with the <code>SETUP</code> capture strategy.</p> </li> </ul>
    * @public
    */
   amountMode?: AmountMode | undefined;
 
   /**
-   * The URL to redirect to after payment selection.
+   * <p>The URL to redirect the buyer to after they select a payment method.</p>
    * @public
    */
   returnUrl?: string | undefined;
 
   /**
-   * The merchant's reference identifier. The service sends it to the payment provider. Optional.
+   * <p>Your reference for this payment intent, such as an order number. The service sends it to the payment provider.</p>
    * @public
    */
   referenceId?: string | undefined;
 
   /**
-   * The merchant (payee) that receives this payment. The service copies it into the
-   * Payment Mandate `payee` when the buyer confirms, so the payee is trusted server
-   * state — the agent does not supply it at authorization.
+   * <p>The merchant (payee) that receives this payment. The service records the merchant when the buyer approves the payment intent, so the agent doesn't provide it at authorization.</p>
    * @public
    */
   merchant: Merchant | undefined;
 }
 
 /**
- * Represents a payment intent
+ * <p>A payment intent, which represents a buyer's intention to pay a merchant.</p>
  * @public
  */
 export interface PaymentIntent {
   /**
-   * The unique identifier for this payment intent.
+   * <p>The ID of the payment intent.</p>
    * @public
    */
   paymentIntentId: string | undefined;
 
   /**
-   * The ARN of the payment manager that owns this payment intent.
+   * <p>The ARN of the payment manager that owns this payment intent.</p>
    * @public
    */
   paymentManagerArn: string | undefined;
 
   /**
-   * The immutable version represented by this response.
+   * <p>The version of the payment intent that this response represents. Buyer approval applies to a specific version.</p>
    * @public
    */
   version: number | undefined;
 
   /**
-   * Buyer Approval state for the current PaymentIntent version.
+   * <p>The buyer approval status of the current version of the payment intent. Valid values:</p> <ul> <li> <p> <code>BUYER_APPROVAL_REQUIRED</code> - The buyer hasn't started approving the current version of the payment intent.</p> </li> <li> <p> <code>BUYER_APPROVAL_IN_PROGRESS</code> - The buyer opened the buyer approval URL and hasn't decided yet.</p> </li> <li> <p> <code>BUYER_APPROVAL_CONFIRMED</code> - The buyer approved the current version of the payment intent.</p> </li> <li> <p> <code>BUYER_APPROVAL_REJECTED</code> - The buyer declined the current version of the payment intent.</p> </li> <li> <p> <code>BUYER_APPROVAL_EXPIRED</code> - The buyer approval expired before the buyer decided.</p> </li> </ul>
    * @public
    */
   buyerApprovalStatus: BuyerApprovalStatus | undefined;
 
   /**
-   * The single connector selected when this payment intent was created.
+   * <p>The ID of the payment connector that you specified when you created the payment intent.</p>
    * @public
    */
   paymentConnectorId: string | undefined;
 
   /**
-   * The checkout details for this payment intent.
+   * <p>The checkout details for this payment intent.</p>
    * @public
    */
   checkoutDetails: PaymentIntentCheckoutDetails | undefined;
 
   /**
-   * The current status of this payment intent.
+   * <p>The status of the payment intent. Valid values:</p> <ul> <li> <p> <code>CREATED</code> - The payment intent was created.</p> </li> <li> <p> <code>INITIATED</code> - The payment intent was initiated with the payment provider.</p> </li> <li> <p> <code>AUTHORIZED</code> - The funds are authorized (held) but not yet captured. Applies to the <code>FUTURE</code> capture strategy.</p> </li> <li> <p> <code>PARTIALLY_CAPTURED</code> - Part of the authorized funds was captured, and more captures can follow. For the <code>SETUP</code> capture strategy, part of the total amount was charged off-session, and more charges can follow until the total amount is reached.</p> </li> <li> <p> <code>CAPTURED</code> - The funds were captured.</p> </li> <li> <p> <code>FAILED</code> - The payment failed, for example because it was declined, the authorization expired, or a terminal error occurred.</p> </li> <li> <p> <code>CANCELLED</code> - The payment intent was cancelled before authorization, or its authorization was voided.</p> </li> <li> <p> <code>SAVE_PENDING</code> - For the <code>SETUP</code> capture strategy, the Stripe-hosted setup Checkout Session was created and is waiting for the buyer to save a payment method.</p> </li> <li> <p> <code>SAVED</code> - For the <code>SETUP</code> capture strategy, a payment method was saved and can be charged off-session.</p> </li> <li> <p> <code>SAVE_FAILED</code> - For the <code>SETUP</code> capture strategy, the buyer abandoned or failed to save a payment method. This status is terminal.</p> </li> <li> <p> <code>REAUTH_REQUIRED</code> - For the <code>SETUP</code> capture strategy, the first off-session charge requires the buyer to authenticate again. This status is terminal. A later charge that requires authentication fails without changing a <code>PARTIALLY_CAPTURED</code> payment intent.</p> </li> <li> <p> <code>PAYMENT_DECLINED</code> - For the <code>SETUP</code> capture strategy, the first off-session charge against the saved payment method was declined. This status is terminal. A later declined charge fails without changing a <code>PARTIALLY_CAPTURED</code> payment intent.</p> </li> </ul>
    * @public
    */
   status: PaymentIntentStatus | undefined;
 
   /**
-   * The capture timing strategy for this intent (INSTANT | FUTURE). Set at CreatePaymentIntent.
+   * <p>When the funds are captured. You set it when you create the payment intent. Valid values:</p> <ul> <li> <p> <code>INSTANT</code> - Captures the funds when the payment intent is authorized.</p> </li> <li> <p> <code>FUTURE</code> - Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p> </li> <li> <p> <code>SETUP</code> - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p> </li> </ul>
    * @public
    */
   captureStrategy?: CaptureStrategy | undefined;
 
   /**
-   * The amount held at Authorize (for FUTURE); normally equal to checkoutDetails.totalAmount.
+   * <p>The amount held at authorization, for the <code>FUTURE</code> capture strategy. It is normally equal to <code>checkoutDetails.totalAmount</code>.</p>
    * @public
    */
   authorizedAmount?: PaymentIntentAmount | undefined;
 
   /**
-   * The cumulative amount captured across all captures (aggregate roll-up).
+   * <p>The total amount captured across all captures.</p>
    * @public
    */
   capturedAmount?: PaymentIntentAmount | undefined;
 
   /**
-   * The PSP session reference created by InitiatePaymentIntent.
+   * <p>The payment provider's reference for the payment session that <code>InitiatePaymentIntent</code> created.</p>
    * @public
    */
   partnerIntentReference?: string | undefined;
 
   /**
-   * The provider authorization reference produced at Authorize (Stripe pi_, PayPal authorization_id,
-   * Amazon Pay chargeId). Consumed by CapturePaymentIntent and CancelPaymentIntent.
+   * <p>The payment provider's authorization reference, such as the Stripe PaymentIntent ID, the PayPal authorization ID, or the Amazon Pay charge ID. It is used to capture or cancel the payment intent.</p>
    * @public
    */
   partnerAuthorizationReference?: string | undefined;
 
   /**
-   * The captures created against this intent (populated on Get). Empty until first capture.
+   * <p>The captures of this payment intent, returned by <code>GetPaymentIntent</code>. The list is empty until the first capture.</p>
    * @public
    */
   captures?: Capture[] | undefined;
 
   /**
-   * The timestamp when this payment intent was created.
+   * <p>The time when the payment intent was created.</p>
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * The timestamp when this payment intent was last updated.
+   * <p>The time when the payment intent was last updated.</p>
    * @public
    */
   updatedAt: Date | undefined;
 }
 
 /**
- * Response structure for authorizing a payment intent
+ * <p>Response structure for authorizing a payment intent.</p>
  * @public
  */
 export interface AuthorizePaymentIntentResponse {
   /**
-   * The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for INSTANT). For INSTANT,
-   * if the provider accepted the capture but has not settled it (capture status CAPTURE_PENDING),
-   * the intent stays INITIATED; call AuthorizePaymentIntent again to refresh it.
-   * Its partnerAuthorizationReference carries the provider authorization reference.
+   * <p>The updated payment intent. Its status is <code>AUTHORIZED</code> for the <code>FUTURE</code> capture strategy and <code>CAPTURED</code> for the <code>INSTANT</code> capture strategy. Its <code>partnerAuthorizationReference</code> contains the payment provider's authorization reference.</p> <p>For the <code>INSTANT</code> capture strategy, if the payment provider accepted the capture but hasn't settled it (capture status <code>CAPTURE_PENDING</code>), the payment intent stays <code>INITIATED</code>. Call <code>AuthorizePaymentIntent</code> again to refresh it.</p>
    * @public
    */
   paymentIntent: PaymentIntent | undefined;
 
   /**
-   * The capture created when captureStrategy=INSTANT (funds captured at authorization).
+   * <p>The capture created at authorization, for the <code>INSTANT</code> capture strategy.</p>
    * @public
    */
   capture?: Capture | undefined;
 }
 
 /**
- * Request structure for cancelling a payment intent
+ * <p>Request structure for cancelling a payment intent.</p>
  * @public
  */
 export interface CancelPaymentIntentRequest {
   /**
-   * The user ID associated with this payment intent.
+   * <p>The user ID associated with this payment intent.</p>
    * @public
    */
   userId?: string | undefined;
 
   /**
-   * The agent name associated with this request, used for observability.
+   * <p>The agent name associated with this request, used for observability.</p>
    * @public
    */
   agentName?: string | undefined;
 
   /**
-   * The ARN of the payment manager that owns this payment intent.
+   * <p>The ARN of the payment manager that owns this payment intent.</p>
    * @public
    */
   paymentManagerArn: string | undefined;
 
   /**
-   * The ID of the payment intent to cancel.
+   * <p>The ID of the payment intent to cancel.</p>
    * @public
    */
   paymentIntentId: string | undefined;
 
   /**
-   * Idempotency token to ensure request uniqueness.
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * Response structure for cancelling a payment intent
+ * <p>Response structure for cancelling a payment intent.</p>
  * @public
  */
 export interface CancelPaymentIntentResponse {
   /**
-   * The updated payment intent (status CANCELLED).
+   * <p>The updated payment intent, with the status <code>CANCELLED</code>.</p>
    * @public
    */
   paymentIntent: PaymentIntent | undefined;
 }
 
 /**
- * Request structure for capturing a payment intent
+ * <p>Request structure for capturing a payment intent.</p>
  * @public
  */
 export interface CapturePaymentIntentRequest {
   /**
-   * The user ID associated with this payment intent.
+   * <p>The user ID associated with this payment intent.</p>
    * @public
    */
   userId?: string | undefined;
 
   /**
-   * The agent name associated with this request, used for observability.
+   * <p>The agent name associated with this request, used for observability.</p>
    * @public
    */
   agentName?: string | undefined;
 
   /**
-   * The ARN of the payment manager that owns this payment intent.
+   * <p>The ARN of the payment manager that owns this payment intent.</p>
    * @public
    */
   paymentManagerArn: string | undefined;
 
   /**
-   * The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status).
+   * <p>The ID of the payment intent to capture. The payment intent must be in the <code>AUTHORIZED</code> or <code>PARTIALLY_CAPTURED</code> status, or, for the <code>SETUP</code> capture strategy, in the <code>SAVED</code> status.</p>
    * @public
    */
   paymentIntentId: string | undefined;
 
   /**
-   * The amount to capture. Omit to capture the remaining authorized amount.
+   * <p>The amount to capture. If you omit it, the service captures the remaining authorized amount, or, for the <code>SETUP</code> capture strategy, charges the rest of the total amount.</p>
    * @public
    */
   captureAmount?: PaymentIntentAmount | undefined;
 
   /**
-   * Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically.
-   *
-   * An intent can be captured more than once (partial captures), so the service cannot tell a
-   * retry from a new capture on its own: the token is what makes them distinguishable. Reuse the
-   * same clientToken when retrying the same capture (the original result is returned and the
-   * provider is not charged again); a new clientToken always requests a new capture.
+   * <p>A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one automatically.</p> <p>Because you can capture a payment intent more than once, the token is what distinguishes a retry from a new capture. To retry a capture, use the same <code>clientToken</code>: the original result is returned, and the payment provider doesn't charge the buyer again. A new <code>clientToken</code> always requests a new capture.</p>
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * Response structure for capturing a payment intent
+ * <p>Response structure for capturing a payment intent.</p>
  * @public
  */
 export interface CapturePaymentIntentResponse {
   /**
-   * The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED; capturedAmount rolled up).
+   * <p>The updated payment intent, with the status <code>CAPTURED</code> or <code>PARTIALLY_CAPTURED</code> and the updated <code>capturedAmount</code>.</p>
    * @public
    */
   paymentIntent: PaymentIntent | undefined;
 
   /**
-   * The capture that was created.
+   * <p>The capture that was created.</p>
    * @public
    */
   capture: Capture | undefined;
 }
 
 /**
- * Request structure for creating a Buyer Approval URL.
+ * <p>Request structure for creating a buyer approval URL.</p>
  * @public
  */
 export interface CreateBuyerApprovalUrlRequest {
   /**
-   * The user ID associated with this payment intent.
+   * <p>The user ID associated with this payment intent.</p>
    * @public
    */
   userId?: string | undefined;
 
   /**
-   * The agent name associated with this request, used for observability.
+   * <p>The agent name associated with this request, used for observability.</p>
    * @public
    */
   agentName?: string | undefined;
 
   /**
-   * The ARN of the payment manager that owns this payment intent.
+   * <p>The ARN of the payment manager that owns this payment intent.</p>
    * @public
    */
   paymentManagerArn: string | undefined;
 
   /**
-   * The ID of the payment intent whose current version requires approval.
+   * <p>The ID of the payment intent whose current version the buyer approves.</p>
    * @public
    */
   paymentIntentId: string | undefined;
 
   /**
-   * The exact origin that is permitted to embed the Buyer Approval widget.
+   * <p>The exact origin of the web page that is permitted to embed the buyer approval widget.</p>
    * @public
    */
   parentOrigin: string | undefined;
 
   /**
-   * Idempotency token used to replay the original created URL response.
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. A retry with the same token returns the original URL.</p>
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * Response structure containing the opaque Buyer Approval URL.
+ * <p>Response structure for creating a buyer approval URL.</p>
  * @public
  */
 export interface CreateBuyerApprovalUrlResponse {
   /**
-   * The ID of the payment intent the buyer approval URL is for.
+   * <p>The ID of the payment intent that the buyer approval URL is for.</p>
    * @public
    */
   paymentIntentId: string | undefined;
 
   /**
-   * The version of the payment intent that the buyer approves through this URL.
+   * <p>The version of the payment intent that the buyer approves through this URL.</p>
    * @public
    */
   paymentIntentVersion: number | undefined;
 
   /**
-   * The URL that opens buyer approval for the payment intent.
+   * <p>The URL that opens buyer approval for the payment intent.</p>
    * @public
    */
   buyerApprovalUrl: string | undefined;
 
   /**
-   * Deadline for the first redemption of this URL.
+   * <p>The time by which the URL must first be opened.</p>
    * @public
    */
   expiresAt: Date | undefined;
 }
 
 /**
- * Request structure for creating a payment intent
+ * <p>Request structure for creating a payment intent.</p>
  * @public
  */
 export interface CreatePaymentIntentRequest {
   /**
-   * The user ID associated with this payment intent.
+   * <p>The user ID associated with this payment intent.</p>
    * @public
    */
   userId?: string | undefined;
 
   /**
-   * The agent name associated with this request, used for observability.
+   * <p>The agent name associated with this request, used for observability.</p>
    * @public
    */
   agentName?: string | undefined;
 
   /**
-   * The ARN of the payment manager that owns this payment intent.
+   * <p>The ARN of the payment manager that owns this payment intent.</p>
    * @public
    */
   paymentManagerArn: string | undefined;
 
   /**
-   * The connector used for this payment intent.
+   * <p>The ID of the payment connector that processes this payment intent.</p>
    * @public
    */
   paymentConnectorId: string | undefined;
 
   /**
-   * The checkout details for this payment intent including line items and total amount.
+   * <p>The checkout details for this payment intent, including the line items and the total amount.</p>
    * @public
    */
   checkoutDetails: PaymentIntentCheckoutDetails | undefined;
 
   /**
-   * The capture timing strategy (INSTANT | FUTURE).
+   * <p>When the funds are captured. Valid values:</p> <ul> <li> <p> <code>INSTANT</code> - Captures the funds when the payment intent is authorized.</p> </li> <li> <p> <code>FUTURE</code> - Holds the funds when the payment intent is authorized, so that you can capture them later with <code>CapturePaymentIntent</code>.</p> </li> <li> <p> <code>SETUP</code> - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later <code>CapturePaymentIntent</code> calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the <code>UPTO</code> amount mode. Supported for Stripe payment connectors only.</p> </li> </ul>
    * @public
    */
   captureStrategy: CaptureStrategy | undefined;
 
   /**
-   * Idempotency token to ensure request uniqueness.
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * Response structure for creating a payment intent
+ * <p>Response structure for creating a payment intent.</p>
  * @public
  */
 export interface CreatePaymentIntentResponse {
   /**
-   * The payment intent that you created.
+   * <p>The payment intent that you created.</p>
    * @public
    */
   paymentIntent: PaymentIntent | undefined;
 }
 
 /**
- * Request structure for getting a payment intent
+ * <p>Request structure for getting a payment intent.</p>
  * @public
  */
 export interface GetPaymentIntentRequest {
   /**
-   * The user ID associated with this payment intent.
+   * <p>The user ID associated with this payment intent.</p>
    * @public
    */
   userId?: string | undefined;
 
   /**
-   * The agent name associated with this request, used for observability.
+   * <p>The agent name associated with this request, used for observability.</p>
    * @public
    */
   agentName?: string | undefined;
 
   /**
-   * The ARN of the payment manager that owns this payment intent.
+   * <p>The ARN of the payment manager that owns this payment intent.</p>
    * @public
    */
   paymentManagerArn: string | undefined;
 
   /**
-   * The ID of the payment intent to retrieve.
+   * <p>The ID of the payment intent to get.</p>
    * @public
    */
   paymentIntentId: string | undefined;
 }
 
 /**
- * Response structure for getting a payment intent
+ * <p>Response structure for getting a payment intent.</p>
  * @public
  */
 export interface GetPaymentIntentResponse {
   /**
-   * The requested payment intent.
+   * <p>The requested payment intent.</p>
    * @public
    */
   paymentIntent: PaymentIntent | undefined;
 }
 
 /**
- * Request structure for initiating a payment intent with a connector
+ * <p>Request structure for initiating a payment intent.</p>
  * @public
  */
 export interface InitiatePaymentIntentRequest {
   /**
-   * The user ID associated with this payment intent.
+   * <p>The user ID associated with this payment intent.</p>
    * @public
    */
   userId?: string | undefined;
 
   /**
-   * The agent name associated with this request, used for observability.
+   * <p>The agent name associated with this request, used for observability.</p>
    * @public
    */
   agentName?: string | undefined;
 
   /**
-   * The ARN of the payment manager that owns this payment intent.
+   * <p>The ARN of the payment manager that owns this payment intent.</p>
    * @public
    */
   paymentManagerArn: string | undefined;
 
   /**
-   * The ID of the payment intent to initiate.
+   * <p>The ID of the payment intent to initiate.</p>
    * @public
    */
   paymentIntentId: string | undefined;
 
   /**
-   * Idempotency token to ensure request uniqueness.
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * Response structure for initiating a payment intent
+ * <p>Response structure for initiating a payment intent.</p>
  * @public
  */
 export interface InitiatePaymentIntentResponse {
   /**
-   * The ARN of the payment manager.
+   * <p>The ARN of the payment manager.</p>
    * @public
    */
   paymentManagerArn: string | undefined;
 
   /**
-   * The ID of the payment connector that was initiated.
+   * <p>The ID of the payment connector that the payment intent was initiated with.</p>
    * @public
    */
   paymentConnectorId: string | undefined;
 
   /**
-   * The ID of the payment intent that was initiated.
+   * <p>The ID of the payment intent that was initiated.</p>
    * @public
    */
   paymentIntentId: string | undefined;
 
   /**
-   * The partner reference identifier needed for frontend rendering.
+   * <p>The payment provider's reference for the payment session, which your checkout page uses to show the provider's payment experience.</p>
    * @public
    */
   partnerIntentReference: string | undefined;
 
   /**
-   * Partner intent data needed for frontend rendering (stringified JSON or encrypted string).
-   * For the SETUP capture strategy (save-and-reuse), this carries the Stripe-hosted Checkout
-   * Session URL the buyer opens to save a payment method with no charge — the setup Checkout
-   * Session is created here, during InitiatePaymentIntent, not at CreatePaymentIntent.
+   * <p>The data that your checkout page needs to show the payment provider's payment experience.</p> <p>For the <code>SETUP</code> capture strategy, this contains the URL of the Stripe-hosted Checkout Session where the buyer saves a payment method without being charged. <code>InitiatePaymentIntent</code> creates this Checkout Session; <code>CreatePaymentIntent</code> doesn't.</p>
    * @public
    */
   partnerIntentData: __DocumentType | undefined;
