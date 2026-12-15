@@ -1,5 +1,13 @@
 // smithy-typescript generated code
 import type {
+  ApiAuthorizationType,
+  ApiEndpointSchemaType,
+  ApiEndpointType,
+  ApiIntegrationProtocolType,
+  ApiPaymentProtocol,
+  ApiQuickLaunchStatus,
+  ApiType,
+  BatchGetErrorCode,
   BillingPeriodType,
   CaseStudyResourceType,
   DeployedOnAwsStatus,
@@ -8,6 +16,8 @@ import type {
   LegalDocumentType,
   ListingAttributeType,
   ListingBadgeType,
+  PaymentProtocolType,
+  PriceProtection,
   PricingModelType,
   PricingUnitType,
   PurchaseIndicatorType,
@@ -222,6 +232,292 @@ export interface AmazonMachineImageFulfillmentOption {
 }
 
 /**
+ * <p>Describes a JSON Web Key Set (JWKS) that the seller hosts to publish the public key for its signed payment quotes.</p>
+ * @public
+ */
+export interface ApiJwksKeySource {
+  /**
+   * <p>The HTTPS URL of the seller's JSON Web Key Set.</p>
+   * @public
+   */
+  jwksUri: string | undefined;
+}
+
+/**
+ * <p>Describes an AWS KMS key in the seller's AWS account that signs the seller's payment quotes.</p>
+ * @public
+ */
+export interface ApiKmsKeySource {
+  /**
+   * <p>The ARN of the AWS KMS alias that identifies the seller's signing key.</p>
+   * @public
+   */
+  aliasArn: string | undefined;
+
+  /**
+   * <p>The ARN of the IAM role in the seller's AWS account.</p>
+   * @public
+   */
+  roleArn: string | undefined;
+}
+
+/**
+ * <p>Identifies the seller's public key that verifies the seller's signed payment quotes.</p>
+ * @public
+ */
+export type ApiPublicKeySource =
+  | ApiPublicKeySource.JwksKeySourceMember
+  | ApiPublicKeySource.KmsKeySourceMember
+  | ApiPublicKeySource.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ApiPublicKeySource {
+  /**
+   * <p>The public key is published in a JSON Web Key Set (JWKS) that the seller hosts.</p>
+   * @public
+   */
+  export interface JwksKeySourceMember {
+    jwksKeySource: ApiJwksKeySource;
+    kmsKeySource?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The key pair is held in AWS Key Management Service (AWS KMS) in the seller's AWS account.</p>
+   * @public
+   */
+  export interface KmsKeySourceMember {
+    jwksKeySource?: never;
+    kmsKeySource: ApiKmsKeySource;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    jwksKeySource?: never;
+    kmsKeySource?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    jwksKeySource: (value: ApiJwksKeySource) => T;
+    kmsKeySource: (value: ApiKmsKeySource) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Describes how your agent interacts with the endpoints of this fulfillment option.</p>
+ * @public
+ */
+export interface ApiAgenticCommerceConfiguration {
+  /**
+   * <p>The payment protocols that the endpoints of this fulfillment option accept.</p>
+   * @public
+   */
+  paymentProtocols: ApiPaymentProtocol[] | undefined;
+
+  /**
+   * <p>The public key that verifies the seller's signed payment quotes.</p>
+   * @public
+   */
+  publicKeySource: ApiPublicKeySource | undefined;
+}
+
+/**
+ * <p>Describes how you register with the seller to access the endpoints of an API fulfillment option.</p>
+ * @public
+ */
+export interface ApiRegistrationWithSellerConfiguration {
+  /**
+   * <p>The URL of the seller's software registration landing page.</p>
+   * @public
+   */
+  fulfillmentUrl: string | undefined;
+}
+
+/**
+ * <p>Describes one way that you can access the endpoints of an API fulfillment option: by registering with the seller, or by paying per request.</p>
+ * @public
+ */
+export type ApiAccessConfiguration =
+  | ApiAccessConfiguration.AgenticCommerceMember
+  | ApiAccessConfiguration.RegistrationWithSellerMember
+  | ApiAccessConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ApiAccessConfiguration {
+  /**
+   * <p>You register with the seller and call the endpoints with credentials that the seller issues.</p>
+   * @public
+   */
+  export interface RegistrationWithSellerMember {
+    registrationWithSeller: ApiRegistrationWithSellerConfiguration;
+    agenticCommerce?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Your agent pays for each request through a supported payment protocol. You don't register with the seller or use credentials that the seller issues.</p>
+   * @public
+   */
+  export interface AgenticCommerceMember {
+    registrationWithSeller?: never;
+    agenticCommerce: ApiAgenticCommerceConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    registrationWithSeller?: never;
+    agenticCommerce?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    registrationWithSeller: (value: ApiRegistrationWithSellerConfiguration) => T;
+    agenticCommerce: (value: ApiAgenticCommerceConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>A parameter that defines a placeholder variable in a dynamic endpoint URL.</p>
+ * @public
+ */
+export interface ApiEndpointUrlParameter {
+  /**
+   * <p>The name of the parameter. Must match a placeholder in the endpoint URL.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>A human-readable description of the parameter.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The default value for the parameter if you do not provide one.</p>
+   * @public
+   */
+  defaultValue?: string | undefined;
+}
+
+/**
+ * <p>An integration protocol supported by an endpoint.</p>
+ * @public
+ */
+export interface ApiIntegrationProtocol {
+  /**
+   * <p>The protocol type.</p>
+   * @public
+   */
+  integrationProtocolType: ApiIntegrationProtocolType | undefined;
+
+  /**
+   * <p>The instructions for using this protocol with the endpoint.</p>
+   * @public
+   */
+  usageInstructions: string | undefined;
+}
+
+/**
+ * <p>Contains information about a schema, such as its type and URL, that describes the shape of data exchanged with an endpoint.</p>
+ * @public
+ */
+export interface ApiEndpointSchema {
+  /**
+   * <p>The schema type.</p>
+   * @public
+   */
+  endpointSchemaType: ApiEndpointSchemaType | undefined;
+
+  /**
+   * <p>The URL of the schema.</p>
+   * @public
+   */
+  schemaUrl: string | undefined;
+}
+
+/**
+ * <p>Contains information about an endpoint through which you access an API fulfillment option, including its URL, authorization types, integration protocols, and schemas.</p>
+ * @public
+ */
+export interface ApiEndpoint {
+  /**
+   * <p>The name of this endpoint.</p>
+   * @public
+   */
+  name?: string | undefined;
+
+  /**
+   * <p>The behavior of this endpoint, which determines whether the URL is static or contains placeholder variables.</p>
+   * @public
+   */
+  endpointType?: ApiEndpointType | undefined;
+
+  /**
+   * <p>The URL of this endpoint. It can include Request for Comments (RFC) 6570 Level 1 placeholders when <code>endpointType</code> is <code>DYNAMIC</code>.</p>
+   * @public
+   */
+  endpointUrl?: string | undefined;
+
+  /**
+   * <p>A description of this endpoint.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The authorization types supported by this endpoint.</p>
+   * @public
+   */
+  authorizationTypes?: ApiAuthorizationType[] | undefined;
+
+  /**
+   * <p>The integration protocols supported by this endpoint.</p>
+   * @public
+   */
+  integrationProtocols?: ApiIntegrationProtocol[] | undefined;
+
+  /**
+   * <p>The schemas describing this endpoint.</p>
+   * @public
+   */
+  schemas?: ApiEndpointSchema[] | undefined;
+
+  /**
+   * <p>The parameters that define placeholder variables in a dynamic endpoint URL. Required when <code>endpointType</code> is <code>DYNAMIC</code>.</p>
+   * @public
+   */
+  endpointUrlParameters?: ApiEndpointUrlParameter[] | undefined;
+
+  /**
+   * <p>A seller-provided, free-form description of the estimated cost of a request to this endpoint.</p>
+   * @public
+   */
+  estimatedCostDescription?: string | undefined;
+}
+
+/**
  * <p>Describes an AWS service supported by a fulfillment option.</p>
  * @public
  */
@@ -279,12 +575,43 @@ export interface ApiFulfillmentOption {
    * @public
    */
   awsSupportedServices: AwsSupportedService[] | undefined;
+
+  /**
+   * <p>The date and time when the fulfillment option became available.</p>
+   * @public
+   */
+  availableFromTime?: Date | undefined;
+
+  /**
+   * <p>The type of API, such as an agent, an MCP server, or a knowledge base.</p>
+   * @public
+   */
+  apiType?: ApiType | undefined;
+
+  /**
+   * <p>Specifies whether the fulfillment option supports Quick Launch.</p>
+   * @public
+   */
+  quickLaunch?: ApiQuickLaunchStatus | undefined;
+
+  /**
+   * <p>The endpoints for this API fulfillment option.</p>
+   * @public
+   */
+  endpoints: ApiEndpoint[] | undefined;
+
+  /**
+   * <p>The ways that you can access this fulfillment option.</p>
+   * @public
+   */
+  accessModels: ApiAccessConfiguration[] | undefined;
 }
 
 /**
+ * <p>A request to retrieve one offer. It takes the same fields as the <code>GetOffer</code> input.</p>
  * @public
  */
-export interface GetListingInput {
+export interface BatchGetOfferRequestEntry {
   /**
    * <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
    * @public
@@ -292,10 +619,45 @@ export interface GetListingInput {
   locale?: string | undefined;
 
   /**
-   * <p>The unique identifier of the listing to retrieve.</p>
+   * <p>The unique identifier of the offer to retrieve.</p>
    * @public
    */
-  listingId: string | undefined;
+  offerId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetOfferInput {
+  /**
+   * <p>The offers to retrieve. Each entry contains an offer ID and its own locale. Offer IDs must be unique within a request.</p>
+   * @public
+   */
+  requests: BatchGetOfferRequestEntry[] | undefined;
+}
+
+/**
+ * <p>A failure for one ID requested in a batch operation. Match each error to its request entry by <code>identifier</code>, not by position in the list.</p>
+ * @public
+ */
+export interface BatchGetError {
+  /**
+   * <p>The ID from the request entry that failed.</p>
+   * @public
+   */
+  identifier: string | undefined;
+
+  /**
+   * <p>The category of the failure.</p>
+   * @public
+   */
+  code: BatchGetErrorCode | undefined;
+
+  /**
+   * <p>A human-readable description of the failure.</p>
+   * @public
+   */
+  message: string | undefined;
 }
 
 /**
@@ -317,24 +679,18 @@ export interface SellerInformation {
 }
 
 /**
- * <p>Summary information about an offer, including the offer identifier, name, and seller of record.</p>
+ * <p>Summary information about an offer set, including the identifier and seller of record.</p>
  * @public
  */
-export interface OfferInformation {
+export interface OfferSetInformation {
   /**
-   * <p>The unique identifier of the offer.</p>
+   * <p>The unique identifier of the offer set.</p>
    * @public
    */
-  offerId: string | undefined;
+  offerSetId: string | undefined;
 
   /**
-   * <p>The display name of the offer.</p>
-   * @public
-   */
-  offerName?: string | undefined;
-
-  /**
-   * <p>The entity responsible for selling the product under this offer.</p>
+   * <p>The entity responsible for selling the products under this offer set.</p>
    * @public
    */
   sellerOfRecord: SellerInformation | undefined;
@@ -365,28 +721,28 @@ export interface ProductInformation {
 }
 
 /**
- * <p>A product and offer associated with a listing.</p>
+ * <p>A product and optional offer set associated with an offer.</p>
  * @public
  */
-export interface ListingAssociatedEntity {
+export interface OfferAssociatedEntity {
   /**
-   * <p>Information about the product associated with the listing.</p>
+   * <p>Information about the product associated with the offer.</p>
    * @public
    */
-  product?: ProductInformation | undefined;
+  product: ProductInformation | undefined;
 
   /**
-   * <p>Information about the default offer associated with the listing.</p>
+   * <p>Information about the offer set, if the offer is part of a bundled offer set.</p>
    * @public
    */
-  offer?: OfferInformation | undefined;
+  offerSet?: OfferSetInformation | undefined;
 }
 
 /**
- * <p>A badge indicating a special attribute of a listing, such as free tier eligibility or Quick Launch support.</p>
+ * <p>A badge indicating a special attribute of a purchase option, such as private pricing or future-dated.</p>
  * @public
  */
-export interface ListingBadge {
+export interface PurchaseOptionBadge {
   /**
    * <p>The human-readable name of the badge.</p>
    * @public
@@ -394,10 +750,194 @@ export interface ListingBadge {
   displayName: string | undefined;
 
   /**
-   * <p>The machine-readable type of the badge. See <code>ListingBadgeType</code> for the values.</p>
+   * <p>The machine-readable type of the badge. See <code>PurchaseOptionBadgeType</code> for the values.</p>
    * @public
    */
-  badgeType: ListingBadgeType | undefined;
+  badgeType: PurchaseOptionBadgeType | undefined;
+}
+
+/**
+ * <p>A pricing model that determines how you are charged for a listing, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>
+ * @public
+ */
+export interface PricingModel {
+  /**
+   * <p>The machine-readable type of the pricing model. See <code>PricingModelType</code> for the values.</p>
+   * @public
+   */
+  pricingModelType: PricingModelType | undefined;
+
+  /**
+   * <p>The human-readable name of the pricing model.</p>
+   * @public
+   */
+  displayName: string | undefined;
+}
+
+/**
+ * <p>A tax or regulatory compliance document that the seller provides.</p>
+ * @public
+ */
+export interface SellerComplianceDocument {
+  /**
+   * <p>The format of the document value.</p>
+   * @public
+   */
+  contentType: ResourceContentType | undefined;
+
+  /**
+   * <p>The document value.</p>
+   * @public
+   */
+  value: string | undefined;
+
+  /**
+   * <p>The document name.</p>
+   * @public
+   */
+  displayName?: string | undefined;
+
+  /**
+   * <p>The type of compliance document.</p>
+   * @public
+   */
+  documentType: SellerComplianceDocumentType | undefined;
+}
+
+/**
+ * <p>Information about an offer. It has the same fields as the <code>GetOffer</code> output.</p>
+ * @public
+ */
+export interface GetOfferResult {
+  /**
+   * <p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>
+   * @public
+   */
+  locale?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the offer.</p>
+   * @public
+   */
+  offerId: string | undefined;
+
+  /**
+   * <p>The name of the catalog that the offer belongs to.</p>
+   * @public
+   */
+  catalog: string | undefined;
+
+  /**
+   * <p>The display name of the offer. The seller provides this free-form text.</p>
+   * @public
+   */
+  offerName?: string | undefined;
+
+  /**
+   * <p>The date and time until which you can procure the offer. This value is null for offers that never expire.</p>
+   * @public
+   */
+  expirationTime?: Date | undefined;
+
+  /**
+   * <p>The date and time when the offer became available to you.</p>
+   * @public
+   */
+  availableFromTime?: Date | undefined;
+
+  /**
+   * <p>The entity responsible for selling the product under this offer.</p>
+   * @public
+   */
+  sellerOfRecord: SellerInformation | undefined;
+
+  /**
+   * <p>The products and offer sets associated with this offer.</p>
+   * @public
+   */
+  associatedEntities: OfferAssociatedEntity[] | undefined;
+
+  /**
+   * <p>An encoded string that you pass when you accept the terms and create an agreement.</p>
+   * @public
+   */
+  agreementProposalId: string | undefined;
+
+  /**
+   * <p>The identifier of the existing agreement that this offer would replace.</p>
+   * @public
+   */
+  replacementAgreementId?: string | undefined;
+
+  /**
+   * <p>The identifier of the existing agreement that this offer would amend.</p>
+   * @public
+   */
+  amendmentAgreementId?: string | undefined;
+
+  /**
+   * <p>The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>
+   * @public
+   */
+  pricingModel: PricingModel | undefined;
+
+  /**
+   * <p>Badges indicating special attributes of the offer, such as private pricing, future-dated, or replacement offer.</p>
+   * @public
+   */
+  badges: PurchaseOptionBadge[] | undefined;
+
+  /**
+   * <p>Compliance documents provided by the seller.</p>
+   * @public
+   */
+  sellerComplianceDocuments?: Record<string, SellerComplianceDocument[]> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetOfferOutput {
+  /**
+   * <p>The offers that were found. Each item matches the <code>GetOffer</code> output for that offer and includes its own locale.</p>
+   * @public
+   */
+  offers: GetOfferResult[] | undefined;
+
+  /**
+   * <p>Failures for individual offer IDs. The list is empty when every requested offer was returned. Each requested offer ID appears either in <code>offers</code> or in <code>errors</code>, never both.</p>
+   * @public
+   */
+  errors: BatchGetError[] | undefined;
+}
+
+/**
+ * <p>A request to retrieve one product. It takes the same fields as the <code>GetProduct</code> input.</p>
+ * @public
+ */
+export interface BatchGetProductRequestEntry {
+  /**
+   * <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
+   * @public
+   */
+  locale?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the product to retrieve.</p>
+   * @public
+   */
+  productId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetProductInput {
+  /**
+   * <p>The products to retrieve. Each entry contains a product ID and its own locale. Product IDs must be unique within a request.</p>
+   * @public
+   */
+  requests: BatchGetProductRequestEntry[] | undefined;
 }
 
 /**
@@ -431,42 +971,6 @@ export interface FulfillmentOptionSummary {
 
   /**
    * <p>The human-readable name of the fulfillment option type.</p>
-   * @public
-   */
-  displayName: string | undefined;
-}
-
-/**
- * <p>A pricing model that determines how you are charged for a listing, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>
- * @public
- */
-export interface PricingModel {
-  /**
-   * <p>The machine-readable type of the pricing model. See <code>PricingModelType</code> for the values.</p>
-   * @public
-   */
-  pricingModelType: PricingModelType | undefined;
-
-  /**
-   * <p>The human-readable name of the pricing model.</p>
-   * @public
-   */
-  displayName: string | undefined;
-}
-
-/**
- * <p>A pricing unit that defines the billing dimension for a listing, such as users, hosts, bandwidth, or data.</p>
- * @public
- */
-export interface PricingUnit {
-  /**
-   * <p>The machine-readable type of the pricing unit.</p>
-   * @public
-   */
-  pricingUnitType: PricingUnitType | undefined;
-
-  /**
-   * <p>The human-readable name of the pricing unit.</p>
    * @public
    */
   displayName: string | undefined;
@@ -628,6 +1132,250 @@ export interface Resource {
 }
 
 /**
+ * <p>A way you can engage with the seller of a product, such as requesting a private offer or a demo.</p>
+ * @public
+ */
+export interface SellerEngagement {
+  /**
+   * <p>The type of engagement. This field has one of the following values:</p> <dl> <dt>BUY_NOW</dt> <dd> <p>The product is available for immediate purchase.</p> </dd> <dt>EXPRESS_PRIVATE_OFFER</dt> <dd> <p>You can request an express private offer and accept it immediately.</p> </dd> <dt>REQUEST_FOR_DEMO</dt> <dd> <p>You can request a demo from the seller.</p> </dd> <dt>REQUEST_FOR_PRIVATE_OFFER</dt> <dd> <p>You can request a private offer from the seller.</p> </dd> <dt>TRY_FOR_FREE</dt> <dd> <p>The product offers a free trial.</p> </dd> </dl>
+   * @public
+   */
+  engagementType: SellerEngagementType | undefined;
+
+  /**
+   * <p>The format of the engagement value, such as a URL.</p>
+   * @public
+   */
+  contentType: SellerEngagementContentType | undefined;
+
+  /**
+   * <p>The engagement value, such as a URL to the engagement form.</p>
+   * @public
+   */
+  value: string | undefined;
+}
+
+/**
+ * <p>Information about a product. It has the same fields as the <code>GetProduct</code> output.</p>
+ * @public
+ */
+export interface GetProductResult {
+  /**
+   * <p>The locale of the returned content. This value indicates whether the response contains content in the requested locale or fell back to the default locale. See <code>Locale</code> for details.</p>
+   * @public
+   */
+  locale?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the product.</p>
+   * @public
+   */
+  productId: string | undefined;
+
+  /**
+   * <p>The name of the catalog that the product belongs to.</p>
+   * @public
+   */
+  catalog: string | undefined;
+
+  /**
+   * <p>The human-readable display name of the product.</p>
+   * @public
+   */
+  productName: string | undefined;
+
+  /**
+   * <p>The entity who manufactured the product.</p>
+   * @public
+   */
+  manufacturer: SellerInformation | undefined;
+
+  /**
+   * <p>Specifies whether the product is deployed on AWS infrastructure.</p>
+   * @public
+   */
+  deployedOnAws: DeployedOnAwsStatus | undefined;
+
+  /**
+   * <p>A 1–3 sentence summary describing the key aspects of the product.</p>
+   * @public
+   */
+  shortDescription: string | undefined;
+
+  /**
+   * <p>A detailed description of what the product does, in paragraph format.</p>
+   * @public
+   */
+  longDescription: string | undefined;
+
+  /**
+   * <p>The URL of the logo thumbnail image for the product.</p>
+   * @public
+   */
+  logoThumbnailUrl: string | undefined;
+
+  /**
+   * <p>A summary of fulfillment options available for deploying or accessing the product, such as Amazon Machine Image (AMI), Software as a Service (SaaS), or Container.</p>
+   * @public
+   */
+  fulfillmentOptionSummaries: FulfillmentOptionSummary[] | undefined;
+
+  /**
+   * <p>The categories that classify this product into logical groups.</p>
+   * @public
+   */
+  categories: Category[] | undefined;
+
+  /**
+   * <p>A list of key features that the product offers to customers.</p>
+   * @public
+   */
+  highlights: string[] | undefined;
+
+  /**
+   * <p>Embedded promotional media provided by the creator of the product, such as images and videos.</p>
+   * @public
+   */
+  promotionalMedia: PromotionalMedia[] | undefined;
+
+  /**
+   * <p>Resources that provide further information about using the product or requesting support, such as documentation links, support contacts, and usage instructions.</p>
+   * @public
+   */
+  resources: Resource[] | undefined;
+
+  /**
+   * <p>The engagement options available to you, such as buying now, requesting a private offer, or requesting a demo.</p>
+   * @public
+   */
+  sellerEngagements: SellerEngagement[] | undefined;
+
+  /**
+   * <p>The default listing identifier associated with the product.</p>
+   * @public
+   */
+  listingId: string | undefined;
+
+  /**
+   * <p>Indicators describing purchase characteristics of this product, such as whether you can subscribe to it or use it without a subscription. The list is empty when no special purchase conditions apply.</p>
+   * @public
+   */
+  purchaseIndicators: PurchaseIndicator[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetProductOutput {
+  /**
+   * <p>The products that were found. Each item matches the <code>GetProduct</code> output for that product and includes its own locale.</p>
+   * @public
+   */
+  products: GetProductResult[] | undefined;
+
+  /**
+   * <p>Failures for individual product IDs. The list is empty when every requested product was returned. Each requested product ID appears either in <code>products</code> or in <code>errors</code>, never both.</p>
+   * @public
+   */
+  errors: BatchGetError[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetListingInput {
+  /**
+   * <p>The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See <code>Locale</code> for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.</p>
+   * @public
+   */
+  locale?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the listing to retrieve.</p>
+   * @public
+   */
+  listingId: string | undefined;
+}
+
+/**
+ * <p>Summary information about an offer, including the offer identifier, name, and seller of record.</p>
+ * @public
+ */
+export interface OfferInformation {
+  /**
+   * <p>The unique identifier of the offer.</p>
+   * @public
+   */
+  offerId: string | undefined;
+
+  /**
+   * <p>The display name of the offer.</p>
+   * @public
+   */
+  offerName?: string | undefined;
+
+  /**
+   * <p>The entity responsible for selling the product under this offer.</p>
+   * @public
+   */
+  sellerOfRecord: SellerInformation | undefined;
+}
+
+/**
+ * <p>A product and offer associated with a listing.</p>
+ * @public
+ */
+export interface ListingAssociatedEntity {
+  /**
+   * <p>Information about the product associated with the listing.</p>
+   * @public
+   */
+  product?: ProductInformation | undefined;
+
+  /**
+   * <p>Information about the default offer associated with the listing.</p>
+   * @public
+   */
+  offer?: OfferInformation | undefined;
+}
+
+/**
+ * <p>A badge indicating a special attribute of a listing, such as free tier eligibility or Quick Launch support.</p>
+ * @public
+ */
+export interface ListingBadge {
+  /**
+   * <p>The human-readable name of the badge.</p>
+   * @public
+   */
+  displayName: string | undefined;
+
+  /**
+   * <p>The machine-readable type of the badge. See <code>ListingBadgeType</code> for the values.</p>
+   * @public
+   */
+  badgeType: ListingBadgeType | undefined;
+}
+
+/**
+ * <p>A pricing unit that defines the billing dimension for a listing, such as users, hosts, bandwidth, or data.</p>
+ * @public
+ */
+export interface PricingUnit {
+  /**
+   * <p>The machine-readable type of the pricing unit.</p>
+   * @public
+   */
+  pricingUnitType: PricingUnitType | undefined;
+
+  /**
+   * <p>The human-readable name of the pricing unit.</p>
+   * @public
+   */
+  displayName: string | undefined;
+}
+
+/**
  * <p>A review summary from a specific source, including the average rating and total review count.</p>
  * @public
  */
@@ -673,30 +1421,6 @@ export interface ReviewSummary {
    * @public
    */
   reviewSourceSummaries: ReviewSourceSummary[] | undefined;
-}
-
-/**
- * <p>A way you can engage with the seller of a product, such as requesting a private offer or a demo.</p>
- * @public
- */
-export interface SellerEngagement {
-  /**
-   * <p>The type of engagement. This field has one of the following values:</p> <dl> <dt>BUY_NOW</dt> <dd> <p>The product is available for immediate purchase.</p> </dd> <dt>EXPRESS_PRIVATE_OFFER</dt> <dd> <p>You can request an express private offer and accept it immediately.</p> </dd> <dt>REQUEST_FOR_DEMO</dt> <dd> <p>You can request a demo from the seller.</p> </dd> <dt>REQUEST_FOR_PRIVATE_OFFER</dt> <dd> <p>You can request a private offer from the seller.</p> </dd> <dt>TRY_FOR_FREE</dt> <dd> <p>The product offers a free trial.</p> </dd> </dl>
-   * @public
-   */
-  engagementType: SellerEngagementType | undefined;
-
-  /**
-   * <p>The format of the engagement value, such as a URL.</p>
-   * @public
-   */
-  contentType: SellerEngagementContentType | undefined;
-
-  /**
-   * <p>The engagement value, such as a URL to the engagement form.</p>
-   * @public
-   */
-  value: string | undefined;
 }
 
 /**
@@ -887,90 +1611,6 @@ export interface GetOfferInput {
    * @public
    */
   offerId: string | undefined;
-}
-
-/**
- * <p>Summary information about an offer set, including the identifier and seller of record.</p>
- * @public
- */
-export interface OfferSetInformation {
-  /**
-   * <p>The unique identifier of the offer set.</p>
-   * @public
-   */
-  offerSetId: string | undefined;
-
-  /**
-   * <p>The entity responsible for selling the products under this offer set.</p>
-   * @public
-   */
-  sellerOfRecord: SellerInformation | undefined;
-}
-
-/**
- * <p>A product and optional offer set associated with an offer.</p>
- * @public
- */
-export interface OfferAssociatedEntity {
-  /**
-   * <p>Information about the product associated with the offer.</p>
-   * @public
-   */
-  product: ProductInformation | undefined;
-
-  /**
-   * <p>Information about the offer set, if the offer is part of a bundled offer set.</p>
-   * @public
-   */
-  offerSet?: OfferSetInformation | undefined;
-}
-
-/**
- * <p>A badge indicating a special attribute of a purchase option, such as private pricing or future-dated.</p>
- * @public
- */
-export interface PurchaseOptionBadge {
-  /**
-   * <p>The human-readable name of the badge.</p>
-   * @public
-   */
-  displayName: string | undefined;
-
-  /**
-   * <p>The machine-readable type of the badge. See <code>PurchaseOptionBadgeType</code> for the values.</p>
-   * @public
-   */
-  badgeType: PurchaseOptionBadgeType | undefined;
-}
-
-/**
- * <p>A tax or regulatory compliance document that the seller provides.</p>
- * @public
- */
-export interface SellerComplianceDocument {
-  /**
-   * <p>The format of the document value.</p>
-   * @public
-   */
-  contentType: ResourceContentType | undefined;
-
-  /**
-   * <p>The document value.</p>
-   * @public
-   */
-  value: string | undefined;
-
-  /**
-   * <p>The document name.</p>
-   * @public
-   */
-  displayName?: string | undefined;
-
-  /**
-   * <p>The type of compliance document.</p>
-   * @public
-   */
-  documentType: SellerComplianceDocumentType | undefined;
 }
 
 /**
@@ -1207,6 +1847,36 @@ export interface ByolPricingTerm {
    * @public
    */
   type: TermType | undefined;
+}
+
+/**
+ * <p>Describes a commitment term that provides the total pre-tax amount that the buyer commits to spend over the duration of the agreement.</p>
+ * @public
+ */
+export interface CommitmentTerm {
+  /**
+   * <p>The unique identifier of the term.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The category of the term.</p>
+   * @public
+   */
+  type: TermType | undefined;
+
+  /**
+   * <p>Defines the currency for the prices in this term.</p>
+   * @public
+   */
+  currencyCode: string | undefined;
+
+  /**
+   * <p>The total amount committed for the duration of the agreement, before tax, in the currency given by <code>currencyCode</code>.</p>
+   * @public
+   */
+  totalAmount: string | undefined;
 }
 
 /**
@@ -2021,6 +2691,7 @@ export interface VariablePaymentTerm {
  */
 export type OfferTerm =
   | OfferTerm.ByolPricingTermMember
+  | OfferTerm.CommitmentTermMember
   | OfferTerm.ConfigurableUpfrontPricingTermMember
   | OfferTerm.FixedUpfrontPricingTermMember
   | OfferTerm.FreeTrialPricingTermMember
@@ -2057,6 +2728,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2078,6 +2750,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2099,6 +2772,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2120,6 +2794,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2141,6 +2816,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2162,6 +2838,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2183,6 +2860,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2204,6 +2882,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2225,6 +2904,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2246,6 +2926,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2267,6 +2948,7 @@ export namespace OfferTerm {
     validityTerm: ValidityTerm;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2288,6 +2970,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm: VariablePaymentTerm;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown?: never;
   }
 
@@ -2309,6 +2992,29 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm: NetPaymentTerm;
+    commitmentTerm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Describes a commitment term that provides the total pre-tax amount that the buyer commits to spend over the duration of the agreement.</p>
+   * @public
+   */
+  export interface CommitmentTermMember {
+    byolPricingTerm?: never;
+    configurableUpfrontPricingTerm?: never;
+    fixedUpfrontPricingTerm?: never;
+    freeTrialPricingTerm?: never;
+    legalTerm?: never;
+    paymentScheduleTerm?: never;
+    recurringPaymentTerm?: never;
+    renewalTerm?: never;
+    supportTerm?: never;
+    usageBasedPricingTerm?: never;
+    validityTerm?: never;
+    variablePaymentTerm?: never;
+    netPaymentTerm?: never;
+    commitmentTerm: CommitmentTerm;
     $unknown?: never;
   }
 
@@ -2329,6 +3035,7 @@ export namespace OfferTerm {
     validityTerm?: never;
     variablePaymentTerm?: never;
     netPaymentTerm?: never;
+    commitmentTerm?: never;
     $unknown: [string, any];
   }
 
@@ -2350,6 +3057,7 @@ export namespace OfferTerm {
     validityTerm: (value: ValidityTerm) => T;
     variablePaymentTerm: (value: VariablePaymentTerm) => T;
     netPaymentTerm: (value: NetPaymentTerm) => T;
+    commitmentTerm: (value: CommitmentTerm) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -2369,6 +3077,305 @@ export interface GetOfferTermsOutput {
    * @public
    */
   offerTerms: OfferTerm[] | undefined;
+
+  /**
+   * <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetPrincipalOfferInput {
+  /**
+   * <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>
+   * @public
+   */
+  locale?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the principal offer to retrieve.</p>
+   * @public
+   */
+  principalOfferId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetPrincipalOfferOutput {
+  /**
+   * <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>
+   * @public
+   */
+  locale?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the principal offer.</p>
+   * @public
+   */
+  principalOfferId: string | undefined;
+
+  /**
+   * <p>The name of the catalog that the principal offer belongs to.</p>
+   * @public
+   */
+  catalog: string | undefined;
+
+  /**
+   * <p>The display name of the principal offer. The seller provides this free-form text.</p>
+   * @public
+   */
+  principalOfferName?: string | undefined;
+
+  /**
+   * <p>The date and time when the principal offer became available to you.</p>
+   * @public
+   */
+  availableFromTime?: Date | undefined;
+
+  /**
+   * <p>The date and time until which you can accept the principal offer. This value is null for principal offers that never expire.</p>
+   * @public
+   */
+  expirationTime?: Date | undefined;
+
+  /**
+   * <p>The entity responsible for selling this principal offer.</p>
+   * @public
+   */
+  sellerOfRecord: SellerInformation | undefined;
+
+  /**
+   * <p>An encoded string that you pass when you accept the terms and create an agreement.</p>
+   * @public
+   */
+  agreementProposalId: string | undefined;
+
+  /**
+   * <p>Badges indicating special attributes of the principal offer, such as private pricing.</p>
+   * @public
+   */
+  badges: PurchaseOptionBadge[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetPrincipalOfferTermsInput {
+  /**
+   * <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>
+   * @public
+   */
+  locale?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the principal offer whose terms to retrieve.</p>
+   * @public
+   */
+  principalOfferId: string | undefined;
+
+  /**
+   * <p>The maximum number of terms to return in each call. If you omit this field, the default is 10. Use <code>nextToken</code> to retrieve the next page.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>A product that a discount rule applies to.</p>
+ * @public
+ */
+export interface DiscountProduct {
+  /**
+   * <p>The unique identifier of the product.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The display name of the product.</p>
+   * @public
+   */
+  productName: string | undefined;
+}
+
+/**
+ * <p>The scope of a discount rule.</p>
+ * @public
+ */
+export interface DiscountAppliesTo {
+  /**
+   * <p>The products that the discount rule applies to.</p>
+   * @public
+   */
+  products: DiscountProduct[] | undefined;
+}
+
+/**
+ * <p>The discount for one dimension.</p>
+ * @public
+ */
+export interface DimensionDiscount {
+  /**
+   * <p>The key of the dimension that the discount applies to.</p>
+   * @public
+   */
+  dimensionKey: string | undefined;
+
+  /**
+   * <p>The human-readable name of the dimension.</p>
+   * @public
+   */
+  displayName: string | undefined;
+
+  /**
+   * <p>The discount percentage, from <code>0.00</code> to <code>100.00</code>, with up to two decimal places.</p>
+   * @public
+   */
+  discountPercentage: string | undefined;
+}
+
+/**
+ * <p>A discount rule that applies per-dimension discounts to a set of products.</p>
+ * @public
+ */
+export interface DiscountRule {
+  /**
+   * <p>The products that the discount rule applies to.</p>
+   * @public
+   */
+  appliesTo: DiscountAppliesTo | undefined;
+
+  /**
+   * <p>The discount percentage for each dimension that the rule covers.</p>
+   * @public
+   */
+  dimensionDiscounts: DimensionDiscount[] | undefined;
+
+  /**
+   * <p>Indicates whether price protection is enabled for this discount rule.</p>
+   * @public
+   */
+  priceProtection: PriceProtection | undefined;
+}
+
+/**
+ * <p>Defines a discount pricing term.</p>
+ * @public
+ */
+export interface DiscountPricingTerm {
+  /**
+   * <p>The unique identifier of the term.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The category of the term.</p>
+   * @public
+   */
+  type: TermType | undefined;
+
+  /**
+   * <p>The discount rules for this term.</p>
+   * @public
+   */
+  discounts: DiscountRule[] | undefined;
+}
+
+/**
+ * <p>A term attached to a principal offer. Each element contains exactly one term type, such as a discount pricing term, validity term, or legal term.</p>
+ * @public
+ */
+export type PrincipalOfferTerm =
+  | PrincipalOfferTerm.DiscountPricingTermMember
+  | PrincipalOfferTerm.LegalTermMember
+  | PrincipalOfferTerm.ValidityTermMember
+  | PrincipalOfferTerm.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PrincipalOfferTerm {
+  /**
+   * <p>A discount pricing term defining per-product, per-dimension discount percentages.</p>
+   * @public
+   */
+  export interface DiscountPricingTermMember {
+    discountPricingTerm: DiscountPricingTerm;
+    validityTerm?: never;
+    legalTerm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A validity term specifying the duration or date range of the agreement.</p>
+   * @public
+   */
+  export interface ValidityTermMember {
+    discountPricingTerm?: never;
+    validityTerm: ValidityTerm;
+    legalTerm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A legal term containing documents proposed to you.</p>
+   * @public
+   */
+  export interface LegalTermMember {
+    discountPricingTerm?: never;
+    validityTerm?: never;
+    legalTerm: LegalTerm;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    discountPricingTerm?: never;
+    validityTerm?: never;
+    legalTerm?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    discountPricingTerm: (value: DiscountPricingTerm) => T;
+    validityTerm: (value: ValidityTerm) => T;
+    legalTerm: (value: LegalTerm) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface GetPrincipalOfferTermsOutput {
+  /**
+   * <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>
+   * @public
+   */
+  locale?: string | undefined;
+
+  /**
+   * <p>The terms attached to the principal offer. Each element contains exactly one term type.</p>
+   * @public
+   */
+  terms: PrincipalOfferTerm[] | undefined;
 
   /**
    * <p>If the service returns <code>nextToken</code>, more results are available. The value of <code>nextToken</code> is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a <code>ValidationException</code>.</p>
@@ -4543,13 +5550,13 @@ export interface ListListingAttributesOutput {
  */
 export interface PurchaseOptionFilter {
   /**
-   * <p>The type of filter to apply. This field has one of the following values:</p> <dl> <dt>AVAILABILITY_STATUS</dt> <dd> <p>Filters by whether the purchase option is available or expired.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>Filters by product.</p> </dd> <dt>PURCHASE_OPTION_TYPE</dt> <dd> <p>Filters by offer or offer set.</p> </dd> <dt>SELLER_OF_RECORD_PROFILE_ID</dt> <dd> <p>Filters by seller.</p> </dd> <dt>VISIBILITY_SCOPE</dt> <dd> <p>Filters by visibility.</p> </dd> </dl> <p>See <code>filterValues</code> for the values that each type accepts.</p>
+   * <p>The type of filter to apply. This field has one of the following values:</p> <dl> <dt>AVAILABILITY_STATUS</dt> <dd> <p>Filters by whether the purchase option is available or expired.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>Filters by product.</p> </dd> <dt>PURCHASE_OPTION_TYPE</dt> <dd> <p>Filters by offer, offer set, or principal offer.</p> </dd> <dt>SELLER_OF_RECORD_PROFILE_ID</dt> <dd> <p>Filters by seller.</p> </dd> <dt>VISIBILITY_SCOPE</dt> <dd> <p>Filters by visibility.</p> </dd> </dl> <p>See <code>filterValues</code> for the values that each type accepts.</p>
    * @public
    */
   filterType: PurchaseOptionFilterType | undefined;
 
   /**
-   * <p>The values to filter by. Supported values depend on <code>filterType</code>:</p> <dl> <dt>AVAILABILITY_STATUS</dt> <dd> <p>One or more availability statuses to filter by: <code>AVAILABLE</code> or <code>EXPIRED</code>.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers to filter by.</p> </dd> <dt>PURCHASE_OPTION_TYPE</dt> <dd> <p>One or more purchase option types to filter by: <code>OFFER</code> or <code>OFFERSET</code>.</p> </dd> <dt>SELLER_OF_RECORD_PROFILE_ID</dt> <dd> <p>One or more seller profile identifiers to filter by.</p> </dd> <dt>VISIBILITY_SCOPE</dt> <dd> <p>The visibility scope to filter by: <code>PRIVATE</code>.</p> </dd> </dl> <p>To retrieve private offers and offer sets visible to you, use <code>VISIBILITY_SCOPE</code> with <code>PRIVATE</code>. Within one filter, a result matches if it has any of the values.</p>
+   * <p>The values to filter by. Supported values depend on <code>filterType</code>:</p> <dl> <dt>AVAILABILITY_STATUS</dt> <dd> <p>One or more availability statuses to filter by: <code>AVAILABLE</code> or <code>EXPIRED</code>.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers to filter by.</p> </dd> <dt>PURCHASE_OPTION_TYPE</dt> <dd> <p>One or more purchase option types to filter by: <code>OFFER</code>, <code>OFFERSET</code>, or <code>PRINCIPAL_OFFER</code>.</p> </dd> <dt>SELLER_OF_RECORD_PROFILE_ID</dt> <dd> <p>One or more seller profile identifiers to filter by.</p> </dd> <dt>VISIBILITY_SCOPE</dt> <dd> <p>The visibility scope to filter by: <code>PRIVATE</code>.</p> </dd> </dl> <p>To retrieve private offers and offer sets visible to you, use <code>VISIBILITY_SCOPE</code> with <code>PRIVATE</code>. Within one filter, a result matches if it has any of the values.</p>
    * @public
    */
   filterValues: string[] | undefined;
@@ -4609,7 +5616,7 @@ export interface PurchaseOptionAssociatedEntity {
 }
 
 /**
- * <p>Summary information about a purchase option (offer or offer set) available to you, including the seller, badges, and associated products.</p>
+ * <p>Summary information about a purchase option (offer, offer set, or principal offer) available to you, including the seller and badges.</p>
  * @public
  */
 export interface PurchaseOptionSummary {
@@ -4626,7 +5633,7 @@ export interface PurchaseOptionSummary {
   catalog: string | undefined;
 
   /**
-   * <p>The type of purchase option. This field has one of the following values:</p> <dl> <dt>OFFER</dt> <dd> <p>An offer for a single product.</p> </dd> <dt>OFFERSET</dt> <dd> <p>An offer set that bundles offers for several products.</p> </dd> </dl>
+   * <p>The type of purchase option. This field has one of the following values:</p> <dl> <dt>OFFER</dt> <dd> <p>An offer for a single product.</p> </dd> <dt>OFFERSET</dt> <dd> <p>An offer set that bundles offers for several products.</p> </dd> <dt>PRINCIPAL_OFFER</dt> <dd> <p>An offer whose terms apply across multiple products.</p> </dd> </dl>
    * @public
    */
   purchaseOptionType: PurchaseOptionType | undefined;
@@ -4662,7 +5669,7 @@ export interface PurchaseOptionSummary {
   badges?: PurchaseOptionBadge[] | undefined;
 
   /**
-   * <p>The products, offers, and offer sets associated with this purchase option.</p>
+   * <p>The products, offers, and offer sets associated with this purchase option. For <code>PRINCIPAL_OFFER</code> purchase options, this list is empty.</p>
    * @public
    */
   associatedEntities: PurchaseOptionAssociatedEntity[] | undefined;
@@ -4673,7 +5680,7 @@ export interface PurchaseOptionSummary {
  */
 export interface ListPurchaseOptionsOutput {
   /**
-   * <p>The purchase options available to you. Each option is either an offer for a single product or an offer set spanning multiple products.</p>
+   * <p>The purchase options available to you. Each option is an offer for a single product, an offer set spanning multiple products, or a principal offer whose terms apply across multiple products.</p>
    * @public
    */
   purchaseOptions?: PurchaseOptionSummary[] | undefined;
@@ -4697,7 +5704,7 @@ export interface SearchFilter {
   filterType: SearchFilterType | undefined;
 
   /**
-   * <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or more fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings that you can deploy or access in those ways.</p> </dd> <dt>MAX_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or below that value.</p> </dd> <dt>MIN_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or above that value.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>One or more of <code>BYOL</code>, <code>CONTRACT</code>, <code>FREE</code>, and <code>USAGE</code>. Matches listings with offers that use those pricing models.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>One or more pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>. Matches listings that bill by those units.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers. Matches listings that contain those products.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>One or more publisher identifiers. Matches listings from those sellers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>One or more <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>. Matches listings that offer those ways to engage with the seller.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>One or more specialization identifiers. Matches listings that earned those specializations.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>One or more specialization category identifiers. Matches listings that earned a category under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p> </dd> </dl>
+   * <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or more fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings that you can deploy or access in those ways.</p> </dd> <dt>MAX_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or below that value.</p> </dd> <dt>MIN_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or above that value.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p> </dd> <dt>PAYMENT_PROTOCOL</dt> <dd> <p>One or more <code>PaymentProtocolType</code> values, such as <code>X402</code>. Matches listings that support those payment protocols.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>One or more of <code>BYOL</code>, <code>CONTRACT</code>, <code>FREE</code>, and <code>USAGE</code>. Matches listings with offers that use those pricing models.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>One or more pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>. Matches listings that bill by those units.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers. Matches listings that contain those products.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>One or more publisher identifiers. Matches listings from those sellers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>One or more <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>. Matches listings that offer those ways to engage with the seller.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>One or more specialization identifiers. Matches listings that earned those specializations.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>One or more specialization category identifiers. Matches listings that earned a category under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p> </dd> </dl>
    * @public
    */
   filterValues: string[] | undefined;
@@ -4726,7 +5733,7 @@ export interface SearchFacetsInput {
   filters?: SearchFilter[] | undefined;
 
   /**
-   * <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p> <dl> <dt>AVERAGE_CUSTOMER_RATING</dt> <dd> <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p> </dd> <dt>CATEGORY</dt> <dd> <p>Category identifiers.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>Publisher identifiers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p> <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>Specialization identifiers.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>Specialization category identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p> </dd> </dl>
+   * <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p> <dl> <dt>AVERAGE_CUSTOMER_RATING</dt> <dd> <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p> </dd> <dt>CATEGORY</dt> <dd> <p>Category identifiers.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p> </dd> <dt>PAYMENT_PROTOCOL</dt> <dd> <p> <code>PaymentProtocolType</code> values, such as <code>X402</code>.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>Publisher identifiers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p> <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>Specialization identifiers.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>Specialization category identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p> </dd> </dl>
    * @public
    */
   facetTypes?: SearchFacetType[] | undefined;
@@ -4860,6 +5867,24 @@ export interface CaseStudiesSummary {
    * @public
    */
   caseStudyCount: number | undefined;
+}
+
+/**
+ * <p>A payment protocol that a listing supports.</p>
+ * @public
+ */
+export interface PaymentProtocol {
+  /**
+   * <p>The machine-readable value of the payment protocol.</p>
+   * @public
+   */
+  paymentProtocolType: PaymentProtocolType | undefined;
+
+  /**
+   * <p>The human-readable name of the payment protocol.</p>
+   * @public
+   */
+  displayName: string | undefined;
 }
 
 /**
@@ -5088,6 +6113,12 @@ export interface ListingSummary {
    * @public
    */
   sellerEngagements?: SellerEngagement[] | undefined;
+
+  /**
+   * <p>The payment protocols that the listing supports.</p>
+   * @public
+   */
+  paymentProtocols?: PaymentProtocol[] | undefined;
 }
 
 /**

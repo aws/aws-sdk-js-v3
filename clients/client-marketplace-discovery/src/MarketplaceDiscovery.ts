@@ -8,6 +8,16 @@ import type {
 } from "@smithy/types";
 
 import {
+  type BatchGetOfferCommandInput,
+  type BatchGetOfferCommandOutput,
+  BatchGetOfferCommand,
+} from "./commands/BatchGetOfferCommand";
+import {
+  type BatchGetProductCommandInput,
+  type BatchGetProductCommandOutput,
+  BatchGetProductCommand,
+} from "./commands/BatchGetProductCommand";
+import {
   type GetListingCommandInput,
   type GetListingCommandOutput,
   GetListingCommand,
@@ -23,6 +33,16 @@ import {
   type GetOfferTermsCommandOutput,
   GetOfferTermsCommand,
 } from "./commands/GetOfferTermsCommand";
+import {
+  type GetPrincipalOfferCommandInput,
+  type GetPrincipalOfferCommandOutput,
+  GetPrincipalOfferCommand,
+} from "./commands/GetPrincipalOfferCommand";
+import {
+  type GetPrincipalOfferTermsCommandInput,
+  type GetPrincipalOfferTermsCommandOutput,
+  GetPrincipalOfferTermsCommand,
+} from "./commands/GetPrincipalOfferTermsCommand";
 import {
   type GetProductCommandInput,
   type GetProductCommandOutput,
@@ -55,6 +75,7 @@ import {
 } from "./commands/SearchListingsCommand";
 import { MarketplaceDiscoveryClient } from "./MarketplaceDiscoveryClient";
 import { paginateGetOfferTerms } from "./pagination/GetOfferTermsPaginator";
+import { paginateGetPrincipalOfferTerms } from "./pagination/GetPrincipalOfferTermsPaginator";
 import { paginateListFulfillmentOptions } from "./pagination/ListFulfillmentOptionsPaginator";
 import { paginateListListingAttributes } from "./pagination/ListListingAttributesPaginator";
 import { paginateListPurchaseOptions } from "./pagination/ListPurchaseOptionsPaginator";
@@ -62,10 +83,14 @@ import { paginateSearchFacets } from "./pagination/SearchFacetsPaginator";
 import { paginateSearchListings } from "./pagination/SearchListingsPaginator";
 
 const commands = {
+  BatchGetOfferCommand,
+  BatchGetProductCommand,
   GetListingCommand,
   GetOfferCommand,
   GetOfferSetCommand,
   GetOfferTermsCommand,
+  GetPrincipalOfferCommand,
+  GetPrincipalOfferTermsCommand,
   GetProductCommand,
   ListFulfillmentOptionsCommand,
   ListListingAttributesCommand,
@@ -75,6 +100,7 @@ const commands = {
 };
 const paginators = {
   paginateGetOfferTerms,
+  paginateGetPrincipalOfferTerms,
   paginateListFulfillmentOptions,
   paginateListListingAttributes,
   paginateListPurchaseOptions,
@@ -90,6 +116,40 @@ export interface MarketplaceDiscoveryRequestOptions extends __HttpHandlerOptions
 }
 
 export interface MarketplaceDiscovery {
+  /**
+   * @see {@link BatchGetOfferCommand}
+   */
+  batchGetOffer(
+    args: BatchGetOfferCommandInput,
+    options?: MarketplaceDiscoveryRequestOptions
+  ): Promise<BatchGetOfferCommandOutput>;
+  batchGetOffer(
+    args: BatchGetOfferCommandInput,
+    cb: (err: any, data?: BatchGetOfferCommandOutput) => void
+  ): void;
+  batchGetOffer(
+    args: BatchGetOfferCommandInput,
+    options: MarketplaceDiscoveryRequestOptions,
+    cb: (err: any, data?: BatchGetOfferCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link BatchGetProductCommand}
+   */
+  batchGetProduct(
+    args: BatchGetProductCommandInput,
+    options?: MarketplaceDiscoveryRequestOptions
+  ): Promise<BatchGetProductCommandOutput>;
+  batchGetProduct(
+    args: BatchGetProductCommandInput,
+    cb: (err: any, data?: BatchGetProductCommandOutput) => void
+  ): void;
+  batchGetProduct(
+    args: BatchGetProductCommandInput,
+    options: MarketplaceDiscoveryRequestOptions,
+    cb: (err: any, data?: BatchGetProductCommandOutput) => void
+  ): void;
+
   /**
    * @see {@link GetListingCommand}
    */
@@ -156,6 +216,40 @@ export interface MarketplaceDiscovery {
     args: GetOfferTermsCommandInput,
     options: MarketplaceDiscoveryRequestOptions,
     cb: (err: any, data?: GetOfferTermsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetPrincipalOfferCommand}
+   */
+  getPrincipalOffer(
+    args: GetPrincipalOfferCommandInput,
+    options?: MarketplaceDiscoveryRequestOptions
+  ): Promise<GetPrincipalOfferCommandOutput>;
+  getPrincipalOffer(
+    args: GetPrincipalOfferCommandInput,
+    cb: (err: any, data?: GetPrincipalOfferCommandOutput) => void
+  ): void;
+  getPrincipalOffer(
+    args: GetPrincipalOfferCommandInput,
+    options: MarketplaceDiscoveryRequestOptions,
+    cb: (err: any, data?: GetPrincipalOfferCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetPrincipalOfferTermsCommand}
+   */
+  getPrincipalOfferTerms(
+    args: GetPrincipalOfferTermsCommandInput,
+    options?: MarketplaceDiscoveryRequestOptions
+  ): Promise<GetPrincipalOfferTermsCommandOutput>;
+  getPrincipalOfferTerms(
+    args: GetPrincipalOfferTermsCommandInput,
+    cb: (err: any, data?: GetPrincipalOfferTermsCommandOutput) => void
+  ): void;
+  getPrincipalOfferTerms(
+    args: GetPrincipalOfferTermsCommandInput,
+    options: MarketplaceDiscoveryRequestOptions,
+    cb: (err: any, data?: GetPrincipalOfferTermsCommandOutput) => void
   ): void;
 
   /**
@@ -273,6 +367,17 @@ export interface MarketplaceDiscovery {
     args: GetOfferTermsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<GetOfferTermsCommandOutput>;
+
+  /**
+   * @see {@link GetPrincipalOfferTermsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link GetPrincipalOfferTermsCommandOutput}.
+   */
+  paginateGetPrincipalOfferTerms(
+    args: GetPrincipalOfferTermsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<GetPrincipalOfferTermsCommandOutput>;
 
   /**
    * @see {@link ListFulfillmentOptionsCommand}

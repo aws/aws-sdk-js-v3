@@ -96,6 +96,61 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //             description: "STRING_VALUE", // required
  * //           },
  * //         ],
+ * //         availableFromTime: new Date("TIMESTAMP"),
+ * //         apiType: "AGENT" || "GUARDRAIL" || "KNOWLEDGE_BASE" || "MCP_SERVER" || "OTHER",
+ * //         quickLaunch: "ENABLED" || "DISABLED",
+ * //         endpoints: [ // ApiEndpointList // required
+ * //           { // ApiEndpoint
+ * //             name: "STRING_VALUE",
+ * //             endpointType: "STATIC" || "DYNAMIC",
+ * //             endpointUrl: "STRING_VALUE",
+ * //             description: "STRING_VALUE",
+ * //             authorizationTypes: [ // ApiAuthorizationTypeList
+ * //               "API_KEY" || "OAUTH2" || "PAYMENT_TOKEN",
+ * //             ],
+ * //             integrationProtocols: [ // ApiIntegrationProtocolList
+ * //               { // ApiIntegrationProtocol
+ * //                 integrationProtocolType: "A2A" || "MCP", // required
+ * //                 usageInstructions: "STRING_VALUE", // required
+ * //               },
+ * //             ],
+ * //             schemas: [ // ApiEndpointSchemaList
+ * //               { // ApiEndpointSchema
+ * //                 endpointSchemaType: "OPEN_API" || "SMITHY_AST", // required
+ * //                 schemaUrl: "STRING_VALUE", // required
+ * //               },
+ * //             ],
+ * //             endpointUrlParameters: [ // ApiEndpointUrlParameterList
+ * //               { // ApiEndpointUrlParameter
+ * //                 name: "STRING_VALUE", // required
+ * //                 description: "STRING_VALUE",
+ * //                 defaultValue: "STRING_VALUE",
+ * //               },
+ * //             ],
+ * //             estimatedCostDescription: "STRING_VALUE",
+ * //           },
+ * //         ],
+ * //         accessModels: [ // ApiAccessConfigurationList // required
+ * //           { // ApiAccessConfiguration Union: only one key present
+ * //             registrationWithSeller: { // ApiRegistrationWithSellerConfiguration
+ * //               fulfillmentUrl: "STRING_VALUE", // required
+ * //             },
+ * //             agenticCommerce: { // ApiAgenticCommerceConfiguration
+ * //               paymentProtocols: [ // ApiPaymentProtocolList // required
+ * //                 "X402",
+ * //               ],
+ * //               publicKeySource: { // ApiPublicKeySource Union: only one key present
+ * //                 jwksKeySource: { // ApiJwksKeySource
+ * //                   jwksUri: "STRING_VALUE", // required
+ * //                 },
+ * //                 kmsKeySource: { // ApiKmsKeySource
+ * //                   aliasArn: "STRING_VALUE", // required
+ * //                   roleArn: "STRING_VALUE", // required
+ * //                 },
+ * //               },
+ * //             },
+ * //           },
+ * //         ],
  * //       },
  * //       cloudFormationFulfillmentOption: { // CloudFormationFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
@@ -402,6 +457,15 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  *   fulfillmentOptions: [
  *     {
  *       apiFulfillmentOption: {
+ *         accessModels: [
+ *           {
+ *             registrationWithSeller: {
+ *               fulfillmentUrl: "https://example.com/register"
+ *             }
+ *           }
+ *         ],
+ *         apiType: "MCP_SERVER",
+ *         availableFromTime: 1719792000,
  *         awsSupportedServices: [
  *           {
  *             description: "A managed service that enables you to develop, deploy, and maintain AI agents seamlessly.",
@@ -409,10 +473,157 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  *             supportedServiceType: "BEDROCK_AGENTCORE"
  *           }
  *         ],
+ *         endpoints: [
+ *           {
+ *             authorizationTypes: [
+ *               "API_KEY"
+ *             ],
+ *             description: "Primary endpoint for MCP server interactions.",
+ *             endpointType: "STATIC",
+ *             endpointUrl: "https://api.example.com/mcp/v1",
+ *             integrationProtocols: [
+ *               {
+ *                 integrationProtocolType: "MCP",
+ *                 usageInstructions: "Use an API key in the Authorization header."
+ *               }
+ *             ],
+ *             name: "Primary MCP Endpoint",
+ *             schemas: [
+ *               {
+ *                 endpointSchemaType: "OPEN_API",
+ *                 schemaUrl: "https://api.example.com/schemas/mcp-v1.json"
+ *               }
+ *             ]
+ *           }
+ *         ],
  *         fulfillmentOptionDisplayName: "API-Based Agents & Tools",
  *         fulfillmentOptionId: "fo-sampleApiId",
  *         fulfillmentOptionType: "API",
+ *         quickLaunch: "ENABLED",
  *         usageInstructions: "Please refer to the MCP usage instructions."
+ *       }
+ *     }
+ *   ],
+ *   locale: "en-US"
+ * }
+ * *\/
+ * ```
+ *
+ * @example List API Fulfillment Options with Agentic Commerce
+ * ```javascript
+ * //
+ * const input = {
+ *   locale: "en-US",
+ *   productId: "prod-sampleApiAgenticCommerceId"
+ * };
+ * const command = new ListFulfillmentOptionsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   fulfillmentOptions: [
+ *     {
+ *       apiFulfillmentOption: {
+ *         accessModels: [
+ *           {
+ *             agenticCommerce: {
+ *               paymentProtocols: [
+ *                 "X402"
+ *               ],
+ *               publicKeySource: {
+ *                 jwksKeySource: {
+ *                   jwksUri: "https://example.com/.well-known/x402-jwks.json"
+ *                 }
+ *               }
+ *             }
+ *           }
+ *         ],
+ *         apiType: "AGENT",
+ *         awsSupportedServices:         [],
+ *         endpoints: [
+ *           {
+ *             authorizationTypes: [
+ *               "PAYMENT_TOKEN"
+ *             ],
+ *             description: "Pay-per-request search endpoint for AI agents.",
+ *             endpointType: "STATIC",
+ *             endpointUrl: "https://api.example.com/v1/search",
+ *             estimatedCostDescription: "About $0.01 per search request",
+ *             integrationProtocols: [
+ *               {
+ *                 integrationProtocolType: "MCP",
+ *                 usageInstructions: "Call the endpoint using the x402 protocol."
+ *               }
+ *             ],
+ *             name: "Search Endpoint"
+ *           }
+ *         ],
+ *         fulfillmentOptionDisplayName: "API-Based Agents & Tools",
+ *         fulfillmentOptionId: "fo-sampleApiAgenticCommerceId",
+ *         fulfillmentOptionType: "API",
+ *         quickLaunch: "DISABLED",
+ *         usageInstructions: "Call the endpoints using the x402 protocol."
+ *       }
+ *     }
+ *   ],
+ *   locale: "en-US"
+ * }
+ * *\/
+ * ```
+ *
+ * @example List API Fulfillment Options with Agentic Commerce using an AWS KMS key
+ * ```javascript
+ * //
+ * const input = {
+ *   locale: "en-US",
+ *   productId: "prod-sampleApiAgenticCommerceKmsId"
+ * };
+ * const command = new ListFulfillmentOptionsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   fulfillmentOptions: [
+ *     {
+ *       apiFulfillmentOption: {
+ *         accessModels: [
+ *           {
+ *             agenticCommerce: {
+ *               paymentProtocols: [
+ *                 "X402"
+ *               ],
+ *               publicKeySource: {
+ *                 kmsKeySource: {
+ *                   aliasArn: "arn:aws:kms:us-east-1:111122223333:alias/example-quote-signing-key",
+ *                   roleArn: "arn:aws:iam::111122223333:role/ExampleAgentPayKeyAccessRole"
+ *                 }
+ *               }
+ *             }
+ *           }
+ *         ],
+ *         apiType: "AGENT",
+ *         awsSupportedServices:         [],
+ *         endpoints: [
+ *           {
+ *             authorizationTypes: [
+ *               "PAYMENT_TOKEN"
+ *             ],
+ *             description: "Pay-per-request search endpoint for AI agents.",
+ *             endpointType: "STATIC",
+ *             endpointUrl: "https://api.example.com/v1/search",
+ *             estimatedCostDescription: "About $0.01 per search request",
+ *             integrationProtocols: [
+ *               {
+ *                 integrationProtocolType: "MCP",
+ *                 usageInstructions: "Call the endpoint using the x402 protocol."
+ *               }
+ *             ],
+ *             name: "Search Endpoint"
+ *           }
+ *         ],
+ *         fulfillmentOptionDisplayName: "API-Based Agents & Tools",
+ *         fulfillmentOptionId: "fo-sampleApiAgenticCommerceKmsId",
+ *         fulfillmentOptionType: "API",
+ *         quickLaunch: "DISABLED",
+ *         usageInstructions: "Call the endpoints using the x402 protocol."
  *       }
  *     }
  *   ],

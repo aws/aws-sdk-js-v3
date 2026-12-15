@@ -181,6 +181,20 @@ see LICENSE for more information.
 
 <details>
 <summary>
+BatchGetOffer
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/marketplace-discovery/command/BatchGetOfferCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-marketplace-discovery/Interface/BatchGetOfferCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-marketplace-discovery/Interface/BatchGetOfferCommandOutput/)
+</details>
+<details>
+<summary>
+BatchGetProduct
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/marketplace-discovery/command/BatchGetProductCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-marketplace-discovery/Interface/BatchGetProductCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-marketplace-discovery/Interface/BatchGetProductCommandOutput/)
+</details>
+<details>
+<summary>
 GetListing
 </summary>
 
@@ -206,6 +220,20 @@ GetOfferTerms
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/marketplace-discovery/command/GetOfferTermsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-marketplace-discovery/Interface/GetOfferTermsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-marketplace-discovery/Interface/GetOfferTermsCommandOutput/)
+</details>
+<details>
+<summary>
+GetPrincipalOffer
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/marketplace-discovery/command/GetPrincipalOfferCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-marketplace-discovery/Interface/GetPrincipalOfferCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-marketplace-discovery/Interface/GetPrincipalOfferCommandOutput/)
+</details>
+<details>
+<summary>
+GetPrincipalOfferTerms
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/marketplace-discovery/command/GetPrincipalOfferTermsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-marketplace-discovery/Interface/GetPrincipalOfferTermsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-marketplace-discovery/Interface/GetPrincipalOfferTermsCommandOutput/)
 </details>
 <details>
 <summary>

@@ -46,11 +46,11 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * //     { // OfferTerm Union: only one key present
  * //       byolPricingTerm: { // ByolPricingTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //       },
  * //       configurableUpfrontPricingTerm: { // ConfigurableUpfrontPricingTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         currencyCode: "STRING_VALUE", // required
  * //         rateCards: [ // ConfigurableUpfrontRateCardList
  * //           { // ConfigurableUpfrontRateCardItem
@@ -90,7 +90,7 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * //       },
  * //       fixedUpfrontPricingTerm: { // FixedUpfrontPricingTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         currencyCode: "STRING_VALUE", // required
  * //         duration: "STRING_VALUE",
  * //         price: "STRING_VALUE", // required
@@ -113,7 +113,7 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * //       },
  * //       freeTrialPricingTerm: { // FreeTrialPricingTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         duration: "STRING_VALUE",
  * //         grants: [ // required
  * //           {
@@ -134,7 +134,7 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * //       },
  * //       legalTerm: { // LegalTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         documents: [ // DocumentList // required
  * //           { // DocumentItem
  * //             type: "CustomEula" || "CustomDsa" || "EnterpriseEula" || "StandardEula" || "StandardDsa", // required
@@ -145,7 +145,7 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * //       },
  * //       paymentScheduleTerm: { // PaymentScheduleTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         currencyCode: "STRING_VALUE", // required
  * //         schedule: [ // ScheduleList // required
  * //           { // ScheduleItem
@@ -156,14 +156,14 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * //       },
  * //       recurringPaymentTerm: { // RecurringPaymentTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         currencyCode: "STRING_VALUE", // required
  * //         billingPeriod: "Monthly", // required
  * //         price: "STRING_VALUE", // required
  * //       },
  * //       renewalTerm: { // RenewalTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         maxRenewals: Number("int"),
  * //         lockoutPeriod: "STRING_VALUE",
  * //         adjustmentDeadline: "STRING_VALUE",
@@ -193,12 +193,12 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * //       },
  * //       supportTerm: { // SupportTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         refundPolicy: "STRING_VALUE", // required
  * //       },
  * //       usageBasedPricingTerm: { // UsageBasedPricingTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         currencyCode: "STRING_VALUE", // required
  * //         rateCards: [ // UsageBasedRateCardList // required
  * //           { // UsageBasedRateCardItem
@@ -230,14 +230,14 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * //       },
  * //       validityTerm: { // ValidityTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         agreementDuration: "STRING_VALUE",
  * //         agreementEndDate: new Date("TIMESTAMP"),
  * //         agreementStartDate: new Date("TIMESTAMP"),
  * //       },
  * //       variablePaymentTerm: { // VariablePaymentTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         currencyCode: "STRING_VALUE", // required
  * //         maxTotalChargeAmount: "STRING_VALUE", // required
  * //         paymentRequestApprovalStrategies: [ // VariablePaymentRequestApprovalStrategyList // required
@@ -246,8 +246,14 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * //       },
  * //       netPaymentTerm: { // NetPaymentTerm
  * //         id: "STRING_VALUE", // required
- * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
  * //         paymentDuePeriod: "STRING_VALUE", // required
+ * //       },
+ * //       commitmentTerm: { // CommitmentTerm
+ * //         id: "STRING_VALUE", // required
+ * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm" || "DiscountPricingTerm" || "CommitmentTerm", // required
+ * //         currencyCode: "STRING_VALUE", // required
+ * //         totalAmount: "STRING_VALUE", // required
  * //       },
  * //     },
  * //   ],
@@ -949,6 +955,82 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  *         id: "term-netpay-001",
  *         paymentDuePeriod: "P30D",
  *         type: "NetPaymentTerm"
+ *       }
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
+ *
+ * @example GetOfferTerms for commitment term with usage-based and configurable upfront pricing
+ * ```javascript
+ * //
+ * const input = {
+ *   locale: "en-US",
+ *   offerId: "offer-sampleCommitmentId"
+ * };
+ * const command = new GetOfferTermsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   locale: "en-US",
+ *   offerTerms: [
+ *     {
+ *       configurableUpfrontPricingTerm: {
+ *         currencyCode: "USD",
+ *         id: "term-commitment-cupt-001",
+ *         rateCards: [
+ *           {
+ *             constraints: {
+ *               multipleDimensionSelection: "Allowed",
+ *               quantityConfiguration: "Allowed"
+ *             },
+ *             rateCard: [
+ *               {
+ *                 dimensionKey: "api_calls",
+ *                 dimensionLabels:                 [],
+ *                 displayName: "API Calls",
+ *                 price: "3.00000000",
+ *                 regionalPrices:                 [],
+ *                 unit: "Requests"
+ *               }
+ *             ],
+ *             selector: {
+ *               type: "Duration",
+ *               value: "P12M"
+ *             }
+ *           }
+ *         ],
+ *         type: "ConfigurableUpfrontPricingTerm"
+ *       }
+ *     },
+ *     {
+ *       usageBasedPricingTerm: {
+ *         currencyCode: "USD",
+ *         id: "term-commitment-ubpt-001",
+ *         rateCards: [
+ *           {
+ *             rateCard: [
+ *               {
+ *                 dimensionKey: "api_calls",
+ *                 dimensionLabels:                 [],
+ *                 displayName: "API Calls",
+ *                 price: "4.00000000",
+ *                 regionalPrices:                 [],
+ *                 unit: "Requests"
+ *               }
+ *             ]
+ *           }
+ *         ],
+ *         type: "UsageBasedPricingTerm"
+ *       }
+ *     },
+ *     {
+ *       commitmentTerm: {
+ *         currencyCode: "USD",
+ *         id: "term-commitment-001",
+ *         totalAmount: "1000000.00",
+ *         type: "CommitmentTerm"
  *       }
  *     }
  *   ]

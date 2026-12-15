@@ -170,8 +170,8 @@ export interface GetProductCommandOutput extends GetProductOutput, __MetadataBea
  *   ],
  *   listingId: "listing-sampleSaasId",
  *   locale: "en-US",
- *   logoThumbnailUrl: "https://d7umqicpi7263.cloudfront.net/img/product/07afb7c8-32f1-4851-8289-7e200d817ab1.png",
- *   longDescription: "Gitpod is a developer platform that provides on-demand, pre-configured cloud development environments (CDEs) that automatically integrate into any tool, library, or dependency required for creating software.",
+ *   logoThumbnailUrl: "https://example.com/logos/sample-logo.png",
+ *   longDescription: "sample long description",
  *   manufacturer: {
  *     displayName: "sample SaaS seller",
  *     sellerProfileId: "seller-sampleSaasId"
@@ -193,13 +193,13 @@ export interface GetProductCommandOutput extends GetProductOutput, __MetadataBea
  *       contentType: "LINK",
  *       displayName: "Blog",
  *       resourceType: "MANUFACTURER_SUPPORT",
- *       value: "https://www.gitpod.io/blog"
+ *       value: "https://example.com/blog"
  *     },
  *     {
  *       contentType: "EMAIL",
  *       displayName: "Email Support",
  *       resourceType: "MANUFACTURER_SUPPORT",
- *       value: "support@gitpod.io"
+ *       value: "support@example.com"
  *     }
  *   ],
  *   sellerEngagements: [
@@ -209,7 +209,7 @@ export interface GetProductCommandOutput extends GetProductOutput, __MetadataBea
  *       value: "https://aws.amazon.com/marketplace/customer-connect/demo/prodview-sampleSaasId"
  *     }
  *   ],
- *   shortDescription: "Gitpod provides on-demand, secure cloud development environments or CDEs."
+ *   shortDescription: "sample short description"
  * }
  * *\/
  * ```

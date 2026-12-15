@@ -1,5 +1,18 @@
+const _AAC = "ApiAccessConfiguration";
+const _AACC = "ApiAgenticCommerceConfiguration";
+const _AACL = "ApiAccessConfigurationList";
 const _ADE = "AccessDeniedException";
+const _AE = "ApiEndpoint";
+const _AEL = "ApiEndpointList";
+const _AES = "ApiEndpointSchema";
+const _AESL = "ApiEndpointSchemaList";
+const _AEUP = "ApiEndpointUrlParameter";
+const _AEUPL = "ApiEndpointUrlParameterList";
 const _AFO = "ApiFulfillmentOption";
+const _AIP = "ApiIntegrationProtocol";
+const _AIPL = "ApiIntegrationProtocolList";
+const _AJKS = "ApiJwksKeySource";
+const _AKKS = "ApiKmsKeySource";
 const _AMIEV = "AmazonMachineImageEbsVolume";
 const _AMIFO = "AmazonMachineImageFulfillmentOption";
 const _AMIOS = "AmazonMachineImageOperatingSystem";
@@ -7,9 +20,25 @@ const _AMIOSL = "AmazonMachineImageOperatingSystemList";
 const _AMIR = "AmazonMachineImageRecommendation";
 const _AMISG = "AmazonMachineImageSecurityGroup";
 const _AMISGL = "AmazonMachineImageSecurityGroupList";
+const _APKS = "ApiPublicKeySource";
+const _ARWSC = "ApiRegistrationWithSellerConfiguration";
 const _ASS = "AwsSupportedService";
 const _ASSL = "AwsSupportedServiceList";
 const _AVSCFO = "AwsVpcSseConnectFulfillmentOption";
+const _BGE = "BatchGetError";
+const _BGEL = "BatchGetErrorList";
+const _BGO = "BatchGetOffer";
+const _BGOI = "BatchGetOfferInput";
+const _BGOO = "BatchGetOfferOutput";
+const _BGORE = "BatchGetOfferRequestEntry";
+const _BGOREL = "BatchGetOfferRequestEntryList";
+const _BGORL = "BatchGetOfferResultList";
+const _BGP = "BatchGetProduct";
+const _BGPI = "BatchGetProductInput";
+const _BGPO = "BatchGetProductOutput";
+const _BGPRE = "BatchGetProductRequestEntry";
+const _BGPREL = "BatchGetProductRequestEntryList";
+const _BGPRL = "BatchGetProductResultList";
 const _BPT = "ByolPricingTerm";
 const _C = "Category";
 const _CFFO = "CloudFormationFulfillmentOption";
@@ -21,6 +50,7 @@ const _CS = "CaseStudy";
 const _CSR = "CaseStudyResource";
 const _CSRL = "CaseStudyResourceList";
 const _CSS = "CaseStudiesSummary";
+const _CT = "CommitmentTerm";
 const _CUPT = "ConfigurableUpfrontPricingTerm";
 const _CURCI = "ConfigurableUpfrontRateCardItem";
 const _CURCL = "ConfigurableUpfrontRateCardList";
@@ -28,11 +58,18 @@ const _Co = "Constraints";
 const _DA = "DataArtifact";
 const _DAASFO = "DataAsAServiceFulfillmentOption";
 const _DAL = "DataArtifactList";
+const _DAT = "DiscountAppliesTo";
+const _DD = "DimensionDiscount";
+const _DDL = "DimensionDiscountList";
 const _DEFO = "DataExchangeFulfillmentOption";
 const _DI = "DocumentItem";
 const _DL = "DimensionLabel";
 const _DLL = "DimensionLabelList";
 const _DLo = "DocumentList";
+const _DP = "DiscountProduct";
+const _DPT = "DiscountPricingTerm";
+const _DR = "DiscountRule";
+const _DRL = "DiscountRuleList";
 const _EAOFO = "EksAddOnFulfillmentOption";
 const _EAOOS = "EksAddOnOperatingSystem";
 const _EAOOSL = "EksAddOnOperatingSystemList";
@@ -54,6 +91,7 @@ const _GLe = "GetListing";
 const _GO = "GetOffer";
 const _GOI = "GetOfferInput";
 const _GOO = "GetOfferOutput";
+const _GOR = "GetOfferResult";
 const _GOS = "GetOfferSet";
 const _GOSI = "GetOfferSetInput";
 const _GOSO = "GetOfferSetOutput";
@@ -63,6 +101,13 @@ const _GOTO = "GetOfferTermsOutput";
 const _GP = "GetProduct";
 const _GPI = "GetProductInput";
 const _GPO = "GetProductOutput";
+const _GPOI = "GetPrincipalOfferInput";
+const _GPOO = "GetPrincipalOfferOutput";
+const _GPOT = "GetPrincipalOfferTerms";
+const _GPOTI = "GetPrincipalOfferTermsInput";
+const _GPOTO = "GetPrincipalOfferTermsOutput";
+const _GPOe = "GetPrincipalOffer";
+const _GPR = "GetProductResult";
 const _HFO = "HelmFulfillmentOption";
 const _HOS = "HelmOperatingSystem";
 const _HOSL = "HelmOperatingSystemList";
@@ -104,6 +149,7 @@ const _PI = "ProductInformation";
 const _PIL = "PurchaseIndicatorList";
 const _PIr = "PriceIncrease";
 const _PIu = "PurchaseIndicator";
+const _PL = "ProductList";
 const _PM = "PricingModel";
 const _PML = "PricingModelList";
 const _PMLr = "PromotionalMediaList";
@@ -116,6 +162,10 @@ const _POF = "PurchaseOptionFilter";
 const _POFL = "PurchaseOptionFilterList";
 const _POS = "PurchaseOptionSummary";
 const _POSL = "PurchaseOptionSummaryList";
+const _POT = "PrincipalOfferTerm";
+const _POTL = "PrincipalOfferTermsList";
+const _PP = "PaymentProtocol";
+const _PPL = "PaymentProtocolList";
 const _PR = "PercentageRange";
 const _PSE = "PaymentScheduleEntry";
 const _PSEL = "PaymentScheduleEntryList";
@@ -199,6 +249,8 @@ const _VT = "ValidityTerm";
 const _a = "architecture";
 const _aA = "amiAlias";
 const _aAI = "amendmentAgreementId";
+const _aAl = "aliasArn";
+const _aC = "agenticCommerce";
 const _aD = "adjustmentDeadline";
 const _aDU = "architectureDiagramUrl";
 const _aDg = "agreementDuration";
@@ -206,13 +258,17 @@ const _aE = "associatedEntities";
 const _aED = "agreementEndDate";
 const _aFO = "apiFulfillmentOption";
 const _aFT = "availableFromTime";
+const _aM = "accessModels";
 const _aMIFO = "amazonMachineImageFulfillmentOption";
 const _aPI = "agreementProposalId";
 const _aR = "averageRating";
 const _aSD = "agreementStartDate";
 const _aSS = "awsSupportedServices";
-const _aT = "attributeTypes";
+const _aT = "authorizationTypes";
 const _aTc = "accessType";
+const _aTp = "apiType";
+const _aTpp = "appliesTo";
+const _aTt = "attributeTypes";
 const _aUT = "accessUrlTemplate";
 const _aVSCFO = "awsVpcSseConnectFulfillmentOption";
 const _an = "answer";
@@ -242,40 +298,53 @@ const _cSS = "caseStudiesSummary";
 const _cSa = "caseStudy";
 const _cT = "contentType";
 const _cTe = "certificationType";
+const _cTo = "commitmentTerm";
 const _cUPT = "configurableUpfrontPricingTerm";
 const _ca = "catalog";
 const _cat = "categories";
 const _ch = "challenge";
-const _co = "constraints";
+const _co = "code";
+const _con = "constraints";
 const _cou = "count";
 const _d = "description";
 const _dA = "dataArtifacts";
 const _dAASFO = "dataAsAServiceFulfillmentOption";
 const _dC = "dataClassification";
+const _dD = "dimensionDiscounts";
 const _dEFO = "dataExchangeFulfillmentOption";
 const _dK = "dimensionKey";
 const _dL = "dimensionLabels";
 const _dN = "displayName";
 const _dOA = "deployedOnAws";
 const _dOM = "dayOfMonth";
+const _dP = "discountPercentage";
+const _dPT = "discountPricingTerm";
 const _dSN = "defaultStackName";
 const _dT = "deploymentTemplates";
 const _dTU = "deploymentTemplateUrl";
 const _dTo = "documentType";
 const _dV = "defaultValue";
+const _di = "discounts";
 const _do = "documents";
 const _dom = "domains";
 const _du = "duration";
 const _e = "error";
 const _eAOFO = "eksAddOnFulfillmentOption";
+const _eCD = "estimatedCostDescription";
 const _eD = "engagementDates";
 const _eI = "embeddedImage";
 const _eIBCFO = "ec2ImageBuilderComponentFulfillmentOption";
 const _ePFO = "ecrPublicFulfillmentOption";
-const _eT = "expirationTime";
+const _eST = "endpointSchemaType";
+const _eT = "endpointType";
 const _eTn = "engagementType";
+const _eTx = "expirationTime";
+const _eU = "endpointUrl";
+const _eUP = "endpointUrlParameters";
 const _eV = "ebsVolume";
 const _eVm = "embeddedVideo";
+const _en = "endpoints";
+const _er = "errors";
 const _f = "filters";
 const _fO = "fulfillmentOptions";
 const _fODN = "fulfillmentOptionDisplayName";
@@ -300,10 +369,16 @@ const _ht = "http";
 const _i = "iops";
 const _iA = "implementationApproach";
 const _iG = "integrationGuide";
-const _iP = "iamPolicy";
+const _iP = "integrationProtocols";
+const _iPT = "integrationProtocolType";
+const _iPa = "iamPolicy";
 const _iT = "instanceType";
 const _iTn = "indicatorType";
-const _id = "id";
+const _id = "identifier";
+const _id_ = "id";
+const _jKS = "jwksKeySource";
+const _jU = "jwksUri";
+const _kKS = "kmsKeySource";
 const _l = "locale";
 const _lA = "listingAttributes";
 const _lD = "longDescription";
@@ -330,7 +405,7 @@ const _ma = "manufacturer";
 const _n = "name";
 const _nPT = "netPaymentTerm";
 const _nT = "nextToken";
-const _o = "outcome";
+const _o = "offers";
 const _oI = "offerId";
 const _oN = "offerName";
 const _oS = "operatingSystems";
@@ -342,20 +417,27 @@ const _oSV = "operatingSystemVersion";
 const _oSf = "offerSet";
 const _oT = "offerTerms";
 const _of = "offer";
+const _ou = "outcome";
 const _p = "protocol";
 const _pDP = "paymentDuePeriod";
-const _pI = "purchaseIndicators";
-const _pIr = "productId";
-const _pIri = "priceIncrease";
+const _pI = "productId";
+const _pIr = "priceIncrease";
+const _pIu = "purchaseIndicators";
+const _pKS = "publicKeySource";
 const _pM = "pricingModels";
 const _pMT = "pricingModelType";
 const _pMr = "promotionalMedia";
 const _pMri = "pricingModel";
 const _pN = "productName";
 const _pO = "purchaseOptions";
-const _pOI = "purchaseOptionId";
-const _pON = "purchaseOptionName";
+const _pOI = "principalOfferId";
+const _pOIu = "purchaseOptionId";
+const _pON = "principalOfferName";
+const _pONu = "purchaseOptionName";
 const _pOT = "purchaseOptionType";
+const _pP = "paymentProtocols";
+const _pPT = "paymentProtocolType";
+const _pPr = "priceProtection";
 const _pR = "percentageRange";
 const _pRAS = "paymentRequestApprovalStrategies";
 const _pSFO = "professionalServicesFulfillmentOption";
@@ -367,8 +449,9 @@ const _pU = "pricingUnits";
 const _pUT = "pricingUnitType";
 const _pV = "percentageValue";
 const _pa = "parent";
-const _pr = "price";
+const _pr = "products";
 const _pre = "preview";
+const _pri = "price";
 const _pro = "product";
 const _prov = "provider";
 const _pu = "publisher";
@@ -376,8 +459,9 @@ const _q = "question";
 const _qC = "quantityConfiguration";
 const _qL = "quickLaunch";
 const _r = "reason";
-const _rA = "resourceArn";
+const _rA = "roleArn";
 const _rAI = "replacementAgreementId";
+const _rAe = "resourceArn";
 const _rBTIT = "recommendedBatchTransformInstanceType";
 const _rC = "rateCards";
 const _rCa = "rateCard";
@@ -392,8 +476,10 @@ const _rSS = "reviewSourceSummaries";
 const _rT = "resourceType";
 const _rTIT = "recommendedTrainingInstanceType";
 const _rTe = "renewalTerm";
+const _rWS = "registrationWithSeller";
 const _re = "recommendation";
 const _reg = "region";
+const _req = "requests";
 const _res = "resolution";
 const _reso = "resources";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.marketplacediscovery";
@@ -426,12 +512,15 @@ const _sT = "searchText";
 const _sTp = "specializationTypes";
 const _sTpe = "specializationType";
 const _sTu = "supportTerm";
-const _sU = "sourceUrl";
-const _sc = "schedule";
+const _sU = "schemaUrl";
+const _sUo = "sourceUrl";
+const _sc = "schemas";
+const _sch = "schedule";
 const _se = "server";
 const _sel = "selector";
 const _sp = "specialization";
 const _t = "type";
+const _tA = "totalAmount";
 const _tCC = "totalCertificationCount";
 const _tCCr = "trustCenterCertification";
 const _tCCru = "trustCenterControl";
@@ -446,6 +535,7 @@ const _tR = "totalReviews";
 const _tRo = "totalResults";
 const _tT = "termTemplates";
 const _tU = "templateUrl";
+const _te = "terms";
 const _th = "thumbnail";
 const _ti = "title";
 const _u = "url";
@@ -551,10 +641,50 @@ export var AmazonMachineImageSecurityGroup$: StaticStructureSchema = [3, n0, _AM
   [_p, _fP, _tP, _cIA],
   [0, 1, 1, 64 | 0], 4
 ];
+export var ApiAgenticCommerceConfiguration$: StaticStructureSchema = [3, n0, _AACC,
+  0,
+  [_pP, _pKS],
+  [64 | 0, () => ApiPublicKeySource$], 2
+];
+export var ApiEndpoint$: StaticStructureSchema = [3, n0, _AE,
+  0,
+  [_n, _eT, _eU, _d, _aT, _iP, _sc, _eUP, _eCD],
+  [0, 0, 0, 0, 64 | 0, () => ApiIntegrationProtocolList, () => ApiEndpointSchemaList, () => ApiEndpointUrlParameterList, 0]
+];
+export var ApiEndpointSchema$: StaticStructureSchema = [3, n0, _AES,
+  0,
+  [_eST, _sU],
+  [0, 0], 2
+];
+export var ApiEndpointUrlParameter$: StaticStructureSchema = [3, n0, _AEUP,
+  0,
+  [_n, _d, _dV],
+  [0, 0, 0], 1
+];
 export var ApiFulfillmentOption$: StaticStructureSchema = [3, n0, _AFO,
   0,
-  [_fOI, _fOT, _fODN, _aSS, _uI],
-  [0, 0, 0, () => AwsSupportedServiceList, 0], 4
+  [_fOI, _fOT, _fODN, _aSS, _en, _aM, _uI, _aFT, _aTp, _qL],
+  [0, 0, 0, () => AwsSupportedServiceList, () => ApiEndpointList, () => ApiAccessConfigurationList, 0, 4, 0, 0], 6
+];
+export var ApiIntegrationProtocol$: StaticStructureSchema = [3, n0, _AIP,
+  0,
+  [_iPT, _uI],
+  [0, 0], 2
+];
+export var ApiJwksKeySource$: StaticStructureSchema = [3, n0, _AJKS,
+  0,
+  [_jU],
+  [0], 1
+];
+export var ApiKmsKeySource$: StaticStructureSchema = [3, n0, _AKKS,
+  0,
+  [_aAl, _rA],
+  [0, 0], 2
+];
+export var ApiRegistrationWithSellerConfiguration$: StaticStructureSchema = [3, n0, _ARWSC,
+  0,
+  [_fU],
+  [0], 1
 ];
 export var AwsSupportedService$: StaticStructureSchema = [3, n0, _ASS,
   0,
@@ -566,9 +696,44 @@ export var AwsVpcSseConnectFulfillmentOption$: StaticStructureSchema = [3, n0, _
   [_fOI, _fOT, _fODN, _uI, _fU],
   [0, 0, 0, 0, 0], 3
 ];
+export var BatchGetError$: StaticStructureSchema = [3, n0, _BGE,
+  0,
+  [_id, _co, _m],
+  [0, 0, 0], 3
+];
+export var BatchGetOfferInput$: StaticStructureSchema = [3, n0, _BGOI,
+  0,
+  [_req],
+  [() => BatchGetOfferRequestEntryList], 1
+];
+export var BatchGetOfferOutput$: StaticStructureSchema = [3, n0, _BGOO,
+  0,
+  [_o, _er],
+  [() => BatchGetOfferResultList, () => BatchGetErrorList], 2
+];
+export var BatchGetOfferRequestEntry$: StaticStructureSchema = [3, n0, _BGORE,
+  0,
+  [_oI, _l],
+  [0, 0], 1
+];
+export var BatchGetProductInput$: StaticStructureSchema = [3, n0, _BGPI,
+  0,
+  [_req],
+  [() => BatchGetProductRequestEntryList], 1
+];
+export var BatchGetProductOutput$: StaticStructureSchema = [3, n0, _BGPO,
+  0,
+  [_pr, _er],
+  [() => BatchGetProductResultList, () => BatchGetErrorList], 2
+];
+export var BatchGetProductRequestEntry$: StaticStructureSchema = [3, n0, _BGPRE,
+  0,
+  [_pI, _l],
+  [0, 0], 1
+];
 export var ByolPricingTerm$: StaticStructureSchema = [3, n0, _BPT,
   0,
-  [_id, _t],
+  [_id_, _t],
   [0, 0], 2
 ];
 export var CaseStudiesSummary$: StaticStructureSchema = [3, n0, _CSS,
@@ -578,7 +743,7 @@ export var CaseStudiesSummary$: StaticStructureSchema = [3, n0, _CSS,
 ];
 export var CaseStudy$: StaticStructureSchema = [3, n0, _CS,
   0,
-  [_cSI, _cSN, _sD, _eD, _ch, _res, _iA, _o, _reso],
+  [_cSI, _cSN, _sD, _eD, _ch, _res, _iA, _ou, _reso],
   [0, 0, 0, () => EngagementDates$, 0, 0, 0, 0, () => CaseStudyResourceList], 3
 ];
 export var CaseStudyResource$: StaticStructureSchema = [3, n0, _CSR,
@@ -596,14 +761,19 @@ export var CloudFormationFulfillmentOption$: StaticStructureSchema = [3, n0, _CF
   [_fOI, _fON, _fOT, _fODN, _fOV, _rN, _uI, _aFT, _aDU, _dTU, _sD, _lD],
   [0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0], 4
 ];
+export var CommitmentTerm$: StaticStructureSchema = [3, n0, _CT,
+  0,
+  [_id_, _t, _cC, _tA],
+  [0, 0, 0, 0], 4
+];
 export var ConfigurableUpfrontPricingTerm$: StaticStructureSchema = [3, n0, _CUPT,
   0,
-  [_id, _t, _cC, _rC],
+  [_id_, _t, _cC, _rC],
   [0, 0, 0, () => ConfigurableUpfrontRateCardList], 3
 ];
 export var ConfigurableUpfrontRateCardItem$: StaticStructureSchema = [3, n0, _CURCI,
   0,
-  [_sel, _co, _rCa],
+  [_sel, _con, _rCa],
   [() => Selector$, () => Constraints$, () => RateCardList], 3
 ];
 export var Constraints$: StaticStructureSchema = [3, n0, _Co,
@@ -623,7 +793,7 @@ export var ContainerOperatingSystem$: StaticStructureSchema = [3, n0, _COS,
 ];
 export var DataArtifact$: StaticStructureSchema = [3, n0, _DA,
   0,
-  [_rT, _dC, _d, _rA],
+  [_rT, _dC, _d, _rAe],
   [0, 0, 0, 0], 2
 ];
 export var DataAsAServiceFulfillmentOption$: StaticStructureSchema = [3, n0, _DAASFO,
@@ -636,10 +806,35 @@ export var DataExchangeFulfillmentOption$: StaticStructureSchema = [3, n0, _DEFO
   [_fOI, _fOT, _fODN, _dA],
   [0, 0, 0, () => DataArtifactList], 3
 ];
+export var DimensionDiscount$: StaticStructureSchema = [3, n0, _DD,
+  0,
+  [_dK, _dN, _dP],
+  [0, 0, 0], 3
+];
 export var DimensionLabel$: StaticStructureSchema = [3, n0, _DL,
   0,
   [_lT, _lV, _dN],
   [0, 0, 0], 2
+];
+export var DiscountAppliesTo$: StaticStructureSchema = [3, n0, _DAT,
+  0,
+  [_pr],
+  [() => ProductList], 1
+];
+export var DiscountPricingTerm$: StaticStructureSchema = [3, n0, _DPT,
+  0,
+  [_id_, _t, _di],
+  [0, 0, () => DiscountRuleList], 3
+];
+export var DiscountProduct$: StaticStructureSchema = [3, n0, _DP,
+  0,
+  [_id_, _pN],
+  [0, 0], 2
+];
+export var DiscountRule$: StaticStructureSchema = [3, n0, _DR,
+  0,
+  [_aTpp, _dD, _pPr],
+  [() => DiscountAppliesTo$, () => DimensionDiscountList, 0], 3
 ];
 export var DocumentItem$: StaticStructureSchema = [3, n0, _DI,
   0,
@@ -678,12 +873,12 @@ export var FixedPercentage$: StaticStructureSchema = [3, n0, _FP,
 ];
 export var FixedUpfrontPricingTerm$: StaticStructureSchema = [3, n0, _FUPT,
   0,
-  [_id, _t, _cC, _pr, _g, _du],
+  [_id_, _t, _cC, _pri, _g, _du],
   [0, 0, 0, 0, () => GrantList, 0], 5
 ];
 export var FreeTrialPricingTerm$: StaticStructureSchema = [3, n0, _FTPT,
   0,
-  [_id, _t, _g, _du],
+  [_id_, _t, _g, _du],
   [0, 0, () => GrantList, 0], 3
 ];
 export var FulfillmentOptionSummary$: StaticStructureSchema = [3, n0, _FOS,
@@ -698,7 +893,7 @@ export var GetListingInput$: StaticStructureSchema = [3, n0, _GLI,
 ];
 export var GetListingOutput$: StaticStructureSchema = [3, n0, _GLO,
   0,
-  [_aE, _b, _ca, _cat, _fOS, _h, _lI, _lN, _lTU, _lD, _pM, _pU, _pMr, _pu, _reso, _sE, _sD, _uC, _pI, _l, _iG, _rS],
+  [_aE, _b, _ca, _cat, _fOS, _h, _lI, _lN, _lTU, _lD, _pM, _pU, _pMr, _pu, _reso, _sE, _sD, _uC, _pIu, _l, _iG, _rS],
   [() => ListingAssociatedEntityList, () => ListingBadgeList, 0, () => CategoryList, () => FulfillmentOptionSummaryList, 64 | 0, 0, 0, 0, 0, () => PricingModelList, () => PricingUnitList, () => PromotionalMediaList, () => SellerInformation$, () => ResourceList, () => SellerEngagementList, 0, () => UseCaseList, () => PurchaseIndicatorList, 0, 0, () => ReviewSummary$], 19
 ];
 export var GetOfferInput$: StaticStructureSchema = [3, n0, _GOI,
@@ -708,7 +903,12 @@ export var GetOfferInput$: StaticStructureSchema = [3, n0, _GOI,
 ];
 export var GetOfferOutput$: StaticStructureSchema = [3, n0, _GOO,
   0,
-  [_oI, _ca, _sOR, _aE, _aPI, _pMri, _b, _l, _oN, _eT, _aFT, _rAI, _aAI, _sCD],
+  [_oI, _ca, _sOR, _aE, _aPI, _pMri, _b, _l, _oN, _eTx, _aFT, _rAI, _aAI, _sCD],
+  [0, 0, () => SellerInformation$, () => OfferAssociatedEntityList, 0, () => PricingModel$, () => PurchaseOptionBadgeList, 0, 0, 4, 4, 0, 0, () => SellerComplianceDocumentMap], 7
+];
+export var GetOfferResult$: StaticStructureSchema = [3, n0, _GOR,
+  0,
+  [_oI, _ca, _sOR, _aE, _aPI, _pMri, _b, _l, _oN, _eTx, _aFT, _rAI, _aAI, _sCD],
   [0, 0, () => SellerInformation$, () => OfferAssociatedEntityList, 0, () => PricingModel$, () => PurchaseOptionBadgeList, 0, 0, 4, 4, 0, 0, () => SellerComplianceDocumentMap], 7
 ];
 export var GetOfferSetInput$: StaticStructureSchema = [3, n0, _GOSI,
@@ -718,7 +918,7 @@ export var GetOfferSetInput$: StaticStructureSchema = [3, n0, _GOSI,
 ];
 export var GetOfferSetOutput$: StaticStructureSchema = [3, n0, _GOSO,
   0,
-  [_oSI, _ca, _sOR, _b, _aE, _l, _oSNf, _aFT, _eT, _bN],
+  [_oSI, _ca, _sOR, _b, _aE, _l, _oSNf, _aFT, _eTx, _bN],
   [0, 0, () => SellerInformation$, () => PurchaseOptionBadgeList, () => OfferSetAssociatedEntityList, 0, 0, 4, 4, 0], 5
 ];
 export var GetOfferTermsInput$: StaticStructureSchema = [3, n0, _GOTI,
@@ -731,14 +931,39 @@ export var GetOfferTermsOutput$: StaticStructureSchema = [3, n0, _GOTO,
   [_oT, _l, _nT],
   [() => OfferTermsList, 0, 0], 1
 ];
+export var GetPrincipalOfferInput$: StaticStructureSchema = [3, n0, _GPOI,
+  0,
+  [_pOI, _l],
+  [0, 0], 1
+];
+export var GetPrincipalOfferOutput$: StaticStructureSchema = [3, n0, _GPOO,
+  0,
+  [_pOI, _ca, _sOR, _aPI, _b, _l, _pON, _aFT, _eTx],
+  [0, 0, () => SellerInformation$, 0, () => PurchaseOptionBadgeList, 0, 0, 4, 4], 5
+];
+export var GetPrincipalOfferTermsInput$: StaticStructureSchema = [3, n0, _GPOTI,
+  0,
+  [_pOI, _l, _mR, _nT],
+  [0, 0, 1, 0], 1
+];
+export var GetPrincipalOfferTermsOutput$: StaticStructureSchema = [3, n0, _GPOTO,
+  0,
+  [_te, _l, _nT],
+  [() => PrincipalOfferTermsList, 0, 0], 1
+];
 export var GetProductInput$: StaticStructureSchema = [3, n0, _GPI,
   0,
-  [_pIr, _l],
+  [_pI, _l],
   [0, 0], 1
 ];
 export var GetProductOutput$: StaticStructureSchema = [3, n0, _GPO,
   0,
-  [_pIr, _ca, _pN, _ma, _dOA, _sD, _lD, _lTU, _fOS, _cat, _h, _pMr, _reso, _sE, _lI, _pI, _l],
+  [_pI, _ca, _pN, _ma, _dOA, _sD, _lD, _lTU, _fOS, _cat, _h, _pMr, _reso, _sE, _lI, _pIu, _l],
+  [0, 0, 0, () => SellerInformation$, 0, 0, 0, 0, () => FulfillmentOptionSummaryList, () => CategoryList, 64 | 0, () => PromotionalMediaList, () => ResourceList, () => SellerEngagementList, 0, () => PurchaseIndicatorList, 0], 16
+];
+export var GetProductResult$: StaticStructureSchema = [3, n0, _GPR,
+  0,
+  [_pI, _ca, _pN, _ma, _dOA, _sD, _lD, _lTU, _fOS, _cat, _h, _pMr, _reso, _sE, _lI, _pIu, _l],
   [0, 0, 0, () => SellerInformation$, 0, 0, 0, 0, () => FulfillmentOptionSummaryList, () => CategoryList, 64 | 0, () => PromotionalMediaList, () => ResourceList, () => SellerEngagementList, 0, () => PurchaseIndicatorList, 0], 16
 ];
 export var GrantItem$: StaticStructureSchema = [3, n0, _GI,
@@ -758,12 +983,12 @@ export var HelmOperatingSystem$: StaticStructureSchema = [3, n0, _HOS,
 ];
 export var LegalTerm$: StaticStructureSchema = [3, n0, _LT,
   0,
-  [_id, _t, _do],
+  [_id_, _t, _do],
   [0, 0, () => DocumentList], 3
 ];
 export var ListFulfillmentOptionsInput$: StaticStructureSchema = [3, n0, _LFOI,
   0,
-  [_pIr, _l, _mR, _nT],
+  [_pI, _l, _mR, _nT],
   [0, 0, 1, 0], 1
 ];
 export var ListFulfillmentOptionsOutput$: StaticStructureSchema = [3, n0, _LFOO,
@@ -788,8 +1013,8 @@ export var ListingFacet$: StaticStructureSchema = [3, n0, _LF,
 ];
 export var ListingSummary$: StaticStructureSchema = [3, n0, _LS,
   0,
-  [_lI, _lN, _pu, _fOS, _ca, _sD, _lTU, _cat, _b, _rS, _pM, _pU, _aE, _tCS, _cSS, _uCS, _sE],
-  [0, 0, () => SellerInformation$, () => FulfillmentOptionSummaryList, 0, 0, 0, () => CategoryList, () => ListingBadgeList, () => ReviewSummary$, () => PricingModelList, () => PricingUnitList, () => ListingSummaryAssociatedEntityList, () => TrustCenterSummary$, () => CaseStudiesSummary$, () => UseCaseSummary$, () => SellerEngagementList], 13
+  [_lI, _lN, _pu, _fOS, _ca, _sD, _lTU, _cat, _b, _rS, _pM, _pU, _aE, _tCS, _cSS, _uCS, _sE, _pP],
+  [0, 0, () => SellerInformation$, () => FulfillmentOptionSummaryList, 0, 0, 0, () => CategoryList, () => ListingBadgeList, () => ReviewSummary$, () => PricingModelList, () => PricingUnitList, () => ListingSummaryAssociatedEntityList, () => TrustCenterSummary$, () => CaseStudiesSummary$, () => UseCaseSummary$, () => SellerEngagementList, () => PaymentProtocolList], 13
 ];
 export var ListingSummaryAssociatedEntity$: StaticStructureSchema = [3, n0, _LSAE,
   0,
@@ -798,7 +1023,7 @@ export var ListingSummaryAssociatedEntity$: StaticStructureSchema = [3, n0, _LSA
 ];
 export var ListListingAttributesInput$: StaticStructureSchema = [3, n0, _LLAI,
   0,
-  [_lI, _aT, _l, _mR, _nT],
+  [_lI, _aTt, _l, _mR, _nT],
   [0, 64 | 0, 0, 1, 0], 2
 ];
 export var ListListingAttributesOutput$: StaticStructureSchema = [3, n0, _LLAO,
@@ -818,7 +1043,7 @@ export var ListPurchaseOptionsOutput$: StaticStructureSchema = [3, n0, _LPOO,
 ];
 export var NetPaymentTerm$: StaticStructureSchema = [3, n0, _NPT,
   0,
-  [_id, _t, _pDP],
+  [_id_, _t, _pDP],
   [0, 0, 0], 3
 ];
 export var OfferAssociatedEntity$: StaticStructureSchema = [3, n0, _OAE,
@@ -841,6 +1066,11 @@ export var OfferSetInformation$: StaticStructureSchema = [3, n0, _OSI,
   [_oSI, _sOR],
   [0, () => SellerInformation$], 2
 ];
+export var PaymentProtocol$: StaticStructureSchema = [3, n0, _PP,
+  0,
+  [_pPT, _dN],
+  [0, 0], 2
+];
 export var PaymentScheduleEntry$: StaticStructureSchema = [3, n0, _PSE,
   0,
   [_cDO, _cP, _dOM],
@@ -848,12 +1078,12 @@ export var PaymentScheduleEntry$: StaticStructureSchema = [3, n0, _PSE,
 ];
 export var PaymentScheduleTerm$: StaticStructureSchema = [3, n0, _PST,
   0,
-  [_id, _t, _cC, _sc],
+  [_id_, _t, _cC, _sch],
   [0, 0, 0, () => ScheduleList], 4
 ];
 export var PaymentScheduleTermTemplate$: StaticStructureSchema = [3, n0, _PSTT,
   0,
-  [_sc],
+  [_sch],
   [() => PaymentScheduleEntryList], 1
 ];
 export var PercentageRange$: StaticStructureSchema = [3, n0, _PR,
@@ -873,7 +1103,7 @@ export var PricingUnit$: StaticStructureSchema = [3, n0, _PU,
 ];
 export var ProductInformation$: StaticStructureSchema = [3, n0, _PI,
   0,
-  [_pIr, _pN, _ma],
+  [_pI, _pN, _ma],
   [0, 0, () => SellerInformation$], 3
 ];
 export var ProfessionalServicesFulfillmentOption$: StaticStructureSchema = [3, n0, _PSFO,
@@ -913,27 +1143,27 @@ export var PurchaseOptionFilter$: StaticStructureSchema = [3, n0, _POF,
 ];
 export var PurchaseOptionSummary$: StaticStructureSchema = [3, n0, _POS,
   0,
-  [_pOI, _ca, _pOT, _sOR, _aE, _pON, _aFT, _eT, _b],
+  [_pOIu, _ca, _pOT, _sOR, _aE, _pONu, _aFT, _eTx, _b],
   [0, 0, 0, () => SellerInformation$, () => PurchaseOptionAssociatedEntityList, 0, 4, 4, () => PurchaseOptionBadgeList], 5
 ];
 export var RateCardItem$: StaticStructureSchema = [3, n0, _RCI,
   0,
-  [_dK, _dN, _un, _pr, _rP, _d, _dL],
+  [_dK, _dN, _un, _pri, _rP, _d, _dL],
   [0, 0, 0, 0, () => RegionalPriceList, 0, () => DimensionLabelList], 5
 ];
 export var RecurringPaymentTerm$: StaticStructureSchema = [3, n0, _RPT,
   0,
-  [_id, _t, _cC, _bP, _pr],
+  [_id_, _t, _cC, _bP, _pri],
   [0, 0, 0, 0, 0], 5
 ];
 export var RegionalPrice$: StaticStructureSchema = [3, n0, _RP,
   0,
-  [_reg, _dN, _pr],
+  [_reg, _dN, _pri],
   [0, 0, 0], 3
 ];
 export var RenewalTerm$: StaticStructureSchema = [3, n0, _RT,
   0,
-  [_id, _t, _mRa, _lP, _aD, _pIri, _tT],
+  [_id_, _t, _mRa, _lP, _aD, _pIr, _tT],
   [0, 0, 1, 0, 0, () => PriceIncrease$, () => TermTemplateList], 2
 ];
 export var Resource$: StaticStructureSchema = [3, n0, _R,
@@ -943,7 +1173,7 @@ export var Resource$: StaticStructureSchema = [3, n0, _R,
 ];
 export var ReviewSourceSummary$: StaticStructureSchema = [3, n0, _RSS,
   0,
-  [_sN, _sI, _aR, _tR, _sU],
+  [_sN, _sI, _aR, _tR, _sUo],
   [0, 0, 0, 1, 0], 4
 ];
 export var ReviewSummary$: StaticStructureSchema = [3, n0, _RS,
@@ -958,7 +1188,7 @@ export var RtbModuleFulfillmentOption$: StaticStructureSchema = [3, n0, _RMFO,
 ];
 export var SaasCloudFormationDeploymentTemplate$: StaticStructureSchema = [3, n0, _SCFDT,
   0,
-  [_tN, _dSN, _tU, _iP, _d],
+  [_tN, _dSN, _tU, _iPa, _d],
   [0, 0, 0, 0, 0], 4
 ];
 export var SaasFulfillmentOption$: StaticStructureSchema = [3, n0, _SFO,
@@ -1053,7 +1283,7 @@ export var SpecializationTypeDetail$: StaticStructureSchema = [3, n0, _STD,
 ];
 export var SupportTerm$: StaticStructureSchema = [3, n0, _ST,
   0,
-  [_id, _t, _rPe],
+  [_id_, _t, _rPe],
   [0, 0, 0], 3
 ];
 export var TrustCenterCertificationAttribute$: StaticStructureSchema = [3, n0, _TCCA,
@@ -1103,7 +1333,7 @@ export var TrustCenterUpdateAttribute$: StaticStructureSchema = [3, n0, _TCUA,
 ];
 export var UsageBasedPricingTerm$: StaticStructureSchema = [3, n0, _UBPT,
   0,
-  [_id, _t, _cC, _rC],
+  [_id_, _t, _cC, _rC],
   [0, 0, 0, () => UsageBasedRateCardList], 4
 ];
 export var UsageBasedRateCardItem$: StaticStructureSchema = [3, n0, _UBRCI,
@@ -1138,12 +1368,12 @@ export var UseCaseSummaryEntry$: StaticStructureSchema = [3, n0, _UCSE,
 ];
 export var ValidityTerm$: StaticStructureSchema = [3, n0, _VT,
   0,
-  [_id, _t, _aDg, _aED, _aSD],
+  [_id_, _t, _aDg, _aED, _aSD],
   [0, 0, 0, 4, 4], 2
 ];
 export var VariablePaymentTerm$: StaticStructureSchema = [3, n0, _VPT,
   0,
-  [_id, _t, _cC, _mTCA, _pRAS],
+  [_id_, _t, _cC, _mTCA, _pRAS],
   [0, 0, 0, 0, 64 | 0], 5
 ];
 var AmazonMachineImageCidrIpAddressList = 64 | 0;
@@ -1154,8 +1384,40 @@ var AmazonMachineImageOperatingSystemList: StaticListSchema = [1, n0, _AMIOSL,
 var AmazonMachineImageSecurityGroupList: StaticListSchema = [1, n0, _AMISGL,
   0, () => AmazonMachineImageSecurityGroup$
 ];
+var ApiAccessConfigurationList: StaticListSchema = [1, n0, _AACL,
+  0, () => ApiAccessConfiguration$
+];
+var ApiAuthorizationTypeList = 64 | 0;
+var ApiEndpointList: StaticListSchema = [1, n0, _AEL,
+  0, () => ApiEndpoint$
+];
+var ApiEndpointSchemaList: StaticListSchema = [1, n0, _AESL,
+  0, () => ApiEndpointSchema$
+];
+var ApiEndpointUrlParameterList: StaticListSchema = [1, n0, _AEUPL,
+  0, () => ApiEndpointUrlParameter$
+];
+var ApiIntegrationProtocolList: StaticListSchema = [1, n0, _AIPL,
+  0, () => ApiIntegrationProtocol$
+];
+var ApiPaymentProtocolList = 64 | 0;
 var AwsSupportedServiceList: StaticListSchema = [1, n0, _ASSL,
   0, () => AwsSupportedService$
+];
+var BatchGetErrorList: StaticListSchema = [1, n0, _BGEL,
+  0, () => BatchGetError$
+];
+var BatchGetOfferRequestEntryList: StaticListSchema = [1, n0, _BGOREL,
+  0, () => BatchGetOfferRequestEntry$
+];
+var BatchGetOfferResultList: StaticListSchema = [1, n0, _BGORL,
+  0, () => GetOfferResult$
+];
+var BatchGetProductRequestEntryList: StaticListSchema = [1, n0, _BGPREL,
+  0, () => BatchGetProductRequestEntry$
+];
+var BatchGetProductResultList: StaticListSchema = [1, n0, _BGPRL,
+  0, () => GetProductResult$
 ];
 var CaseStudyIdList = 64 | 0;
 var CaseStudyResourceList: StaticListSchema = [1, n0, _CSRL,
@@ -1173,8 +1435,14 @@ var ContainerOperatingSystemList: StaticListSchema = [1, n0, _COSL,
 var DataArtifactList: StaticListSchema = [1, n0, _DAL,
   0, () => DataArtifact$
 ];
+var DimensionDiscountList: StaticListSchema = [1, n0, _DDL,
+  0, () => DimensionDiscount$
+];
 var DimensionLabelList: StaticListSchema = [1, n0, _DLL,
   0, () => DimensionLabel$
+];
+var DiscountRuleList: StaticListSchema = [1, n0, _DRL,
+  0, () => DiscountRule$
 ];
 var DocumentList: StaticListSchema = [1, n0, _DLo,
   0, () => DocumentItem$
@@ -1224,6 +1492,9 @@ var OfferSetAssociatedEntityList: StaticListSchema = [1, n0, _OSAEL,
 var OfferTermsList: StaticListSchema = [1, n0, _OTL,
   0, () => OfferTerm$
 ];
+var PaymentProtocolList: StaticListSchema = [1, n0, _PPL,
+  0, () => PaymentProtocol$
+];
 var PaymentScheduleEntryList: StaticListSchema = [1, n0, _PSEL,
   0, () => PaymentScheduleEntry$
 ];
@@ -1232,6 +1503,12 @@ var PricingModelList: StaticListSchema = [1, n0, _PML,
 ];
 var PricingUnitList: StaticListSchema = [1, n0, _PUL,
   0, () => PricingUnit$
+];
+var PrincipalOfferTermsList: StaticListSchema = [1, n0, _POTL,
+  0, () => PrincipalOfferTerm$
+];
+var ProductList: StaticListSchema = [1, n0, _PL,
+  0, () => DiscountProduct$
 ];
 var PromotionalMediaList: StaticListSchema = [1, n0, _PMLr,
   0, () => PromotionalMedia$
@@ -1311,6 +1588,16 @@ var SellerComplianceDocumentMap: StaticMapSchema = [2, n0, _SCDM,
 var TypeToFacetMap: StaticMapSchema = [2, n0, _TTFM,
   0, 0, () => ListingFacetList
 ];
+export var ApiAccessConfiguration$: StaticUnionSchema = [4, n0, _AAC,
+  0,
+  [_rWS, _aC],
+  [() => ApiRegistrationWithSellerConfiguration$, () => ApiAgenticCommerceConfiguration$]
+];
+export var ApiPublicKeySource$: StaticUnionSchema = [4, n0, _APKS,
+  0,
+  [_jKS, _kKS],
+  [() => ApiJwksKeySource$, () => ApiKmsKeySource$]
+];
 export var FulfillmentOption$: StaticUnionSchema = [4, n0, _FO,
   0,
   [_aMIFO, _aFO, _cFFO, _cFO, _hFO, _eAOFO, _eIBCFO, _dEFO, _pSFO, _sFO, _sMAFO, _sMMFO, _rMFO, _ePFO, _dAASFO, _aVSCFO],
@@ -1323,13 +1610,18 @@ export var ListingAttributeResults$: StaticUnionSchema = [4, n0, _LAR,
 ];
 export var OfferTerm$: StaticUnionSchema = [4, n0, _OT,
   0,
-  [_bPT, _cUPT, _fUPT, _fTPT, _lTe, _pST, _rPT, _rTe, _sTu, _uBPT, _vTa, _vPT, _nPT],
-  [() => ByolPricingTerm$, () => ConfigurableUpfrontPricingTerm$, () => FixedUpfrontPricingTerm$, () => FreeTrialPricingTerm$, () => LegalTerm$, () => PaymentScheduleTerm$, () => RecurringPaymentTerm$, () => RenewalTerm$, () => SupportTerm$, () => UsageBasedPricingTerm$, () => ValidityTerm$, () => VariablePaymentTerm$, () => NetPaymentTerm$]
+  [_bPT, _cUPT, _fUPT, _fTPT, _lTe, _pST, _rPT, _rTe, _sTu, _uBPT, _vTa, _vPT, _nPT, _cTo],
+  [() => ByolPricingTerm$, () => ConfigurableUpfrontPricingTerm$, () => FixedUpfrontPricingTerm$, () => FreeTrialPricingTerm$, () => LegalTerm$, () => PaymentScheduleTerm$, () => RecurringPaymentTerm$, () => RenewalTerm$, () => SupportTerm$, () => UsageBasedPricingTerm$, () => ValidityTerm$, () => VariablePaymentTerm$, () => NetPaymentTerm$, () => CommitmentTerm$]
 ];
 export var PriceIncrease$: StaticUnionSchema = [4, n0, _PIr,
   0,
   [_fPi, _pR],
   [() => FixedPercentage$, () => PercentageRange$]
+];
+export var PrincipalOfferTerm$: StaticUnionSchema = [4, n0, _POT,
+  0,
+  [_dPT, _vTa, _lTe],
+  [() => DiscountPricingTerm$, () => ValidityTerm$, () => LegalTerm$]
 ];
 export var PromotionalMedia$: StaticUnionSchema = [4, n0, _PMr,
   0,
@@ -1351,6 +1643,12 @@ export var TermTemplate$: StaticUnionSchema = [4, n0, _TT,
   [_pSTT],
   [() => PaymentScheduleTermTemplate$]
 ];
+export var BatchGetOffer$: StaticOperationSchema = [9, n0, _BGO,
+  { [_ht]: ["POST", "/2026-02-05/batchGetOffer", 200] }, () => BatchGetOfferInput$, () => BatchGetOfferOutput$
+];
+export var BatchGetProduct$: StaticOperationSchema = [9, n0, _BGP,
+  { [_ht]: ["POST", "/2026-02-05/batchGetProduct", 200] }, () => BatchGetProductInput$, () => BatchGetProductOutput$
+];
 export var GetListing$: StaticOperationSchema = [9, n0, _GLe,
   { [_ht]: ["POST", "/2026-02-05/getListing", 200] }, () => GetListingInput$, () => GetListingOutput$
 ];
@@ -1362,6 +1660,12 @@ export var GetOfferSet$: StaticOperationSchema = [9, n0, _GOS,
 ];
 export var GetOfferTerms$: StaticOperationSchema = [9, n0, _GOT,
   { [_ht]: ["POST", "/2026-02-05/getOfferTerms", 200] }, () => GetOfferTermsInput$, () => GetOfferTermsOutput$
+];
+export var GetPrincipalOffer$: StaticOperationSchema = [9, n0, _GPOe,
+  { [_ht]: ["POST", "/2026-02-05/getPrincipalOffer", 200] }, () => GetPrincipalOfferInput$, () => GetPrincipalOfferOutput$
+];
+export var GetPrincipalOfferTerms$: StaticOperationSchema = [9, n0, _GPOT,
+  { [_ht]: ["POST", "/2026-02-05/getPrincipalOfferTerms", 200] }, () => GetPrincipalOfferTermsInput$, () => GetPrincipalOfferTermsOutput$
 ];
 export var GetProduct$: StaticOperationSchema = [9, n0, _GP,
   { [_ht]: ["POST", "/2026-02-05/getProduct", 200] }, () => GetProductInput$, () => GetProductOutput$

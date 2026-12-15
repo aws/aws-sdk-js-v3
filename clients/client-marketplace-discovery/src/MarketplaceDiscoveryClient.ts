@@ -54,10 +54,20 @@ import {
   defaultMarketplaceDiscoveryHttpAuthSchemeParametersProvider,
   resolveHttpAuthSchemeConfig,
 } from "./auth/httpAuthSchemeProvider";
+import type { BatchGetOfferCommandInput, BatchGetOfferCommandOutput } from "./commands/BatchGetOfferCommand";
+import type { BatchGetProductCommandInput, BatchGetProductCommandOutput } from "./commands/BatchGetProductCommand";
 import type { GetListingCommandInput, GetListingCommandOutput } from "./commands/GetListingCommand";
 import type { GetOfferCommandInput, GetOfferCommandOutput } from "./commands/GetOfferCommand";
 import type { GetOfferSetCommandInput, GetOfferSetCommandOutput } from "./commands/GetOfferSetCommand";
 import type { GetOfferTermsCommandInput, GetOfferTermsCommandOutput } from "./commands/GetOfferTermsCommand";
+import type {
+  GetPrincipalOfferCommandInput,
+  GetPrincipalOfferCommandOutput,
+} from "./commands/GetPrincipalOfferCommand";
+import type {
+  GetPrincipalOfferTermsCommandInput,
+  GetPrincipalOfferTermsCommandOutput,
+} from "./commands/GetPrincipalOfferTermsCommand";
 import type { GetProductCommandInput, GetProductCommandOutput } from "./commands/GetProductCommand";
 import type {
   ListFulfillmentOptionsCommandInput,
@@ -88,10 +98,14 @@ export { __Client };
  * @public
  */
 export type ServiceInputTypes =
+  | BatchGetOfferCommandInput
+  | BatchGetProductCommandInput
   | GetListingCommandInput
   | GetOfferCommandInput
   | GetOfferSetCommandInput
   | GetOfferTermsCommandInput
+  | GetPrincipalOfferCommandInput
+  | GetPrincipalOfferTermsCommandInput
   | GetProductCommandInput
   | ListFulfillmentOptionsCommandInput
   | ListListingAttributesCommandInput
@@ -103,10 +117,14 @@ export type ServiceInputTypes =
  * @public
  */
 export type ServiceOutputTypes =
+  | BatchGetOfferCommandOutput
+  | BatchGetProductCommandOutput
   | GetListingCommandOutput
   | GetOfferCommandOutput
   | GetOfferSetCommandOutput
   | GetOfferTermsCommandOutput
+  | GetPrincipalOfferCommandOutput
+  | GetPrincipalOfferTermsCommandOutput
   | GetProductCommandOutput
   | ListFulfillmentOptionsCommandOutput
   | ListListingAttributesCommandOutput

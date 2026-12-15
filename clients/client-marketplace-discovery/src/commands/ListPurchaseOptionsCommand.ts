@@ -23,7 +23,7 @@ export interface ListPurchaseOptionsCommandInput extends ListPurchaseOptionsInpu
 export interface ListPurchaseOptionsCommandOutput extends ListPurchaseOptionsOutput, __MetadataBearer {}
 
 /**
- * <p>Retrieves the purchase options (offers and offer sets) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <note> <p>You must include at least one of the following filters in the request: a <code>PRODUCT_ID</code> filter to specify the product for which to retrieve purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by visibility.</p> </note>
+ * <p>Retrieves the purchase options (offers, offer sets, and principal offers) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p> <note> <p>You must include at least one of the following filters in the request: a <code>PRODUCT_ID</code> filter to specify the product for which to retrieve purchase options, or a <code>VISIBILITY_SCOPE</code> filter to retrieve purchase options by visibility.</p> </note>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,7 +52,7 @@ export interface ListPurchaseOptionsCommandOutput extends ListPurchaseOptionsOut
  * //     { // PurchaseOptionSummary
  * //       purchaseOptionId: "STRING_VALUE", // required
  * //       catalog: "STRING_VALUE", // required
- * //       purchaseOptionType: "OFFER" || "OFFERSET", // required
+ * //       purchaseOptionType: "OFFER" || "OFFERSET" || "PRINCIPAL_OFFER", // required
  * //       purchaseOptionName: "STRING_VALUE",
  * //       availableFromTime: new Date("TIMESTAMP"),
  * //       expirationTime: new Date("TIMESTAMP"),
@@ -260,6 +260,55 @@ export interface ListPurchaseOptionsCommandOutput extends ListPurchaseOptionsOut
  *       sellerOfRecord: {
  *         displayName: "sample reseller",
  *         sellerProfileId: "seller-sampleResellerId"
+ *       }
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
+ *
+ * @example Filter by Seller with Principal Offer
+ * ```javascript
+ * //
+ * const input = {
+ *   filters: [
+ *     {
+ *       filterType: "SELLER_OF_RECORD_PROFILE_ID",
+ *       filterValues: [
+ *         "seller-sampleSellerId"
+ *       ]
+ *     },
+ *     {
+ *       filterType: "PURCHASE_OPTION_TYPE",
+ *       filterValues: [
+ *         "PRINCIPAL_OFFER"
+ *       ]
+ *     }
+ *   ],
+ *   locale: "en-US"
+ * };
+ * const command = new ListPurchaseOptionsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   purchaseOptions: [
+ *     {
+ *       associatedEntities:       [],
+ *       availableFromTime: "2026-09-01T00:00:00.000Z",
+ *       badges: [
+ *         {
+ *           badgeType: "PRIVATE_PRICING",
+ *           displayName: "Private Pricing"
+ *         }
+ *       ],
+ *       catalog: "AWS_MARKETPLACE",
+ *       expirationTime: "2027-08-31T23:59:59.000Z",
+ *       purchaseOptionId: "po-samplePrincipalOfferId",
+ *       purchaseOptionName: "sample principal offer",
+ *       purchaseOptionType: "PRINCIPAL_OFFER",
+ *       sellerOfRecord: {
+ *         displayName: "sample seller",
+ *         sellerProfileId: "seller-sampleSellerId"
  *       }
  *     }
  *   ]

@@ -6,9 +6,38 @@ import {
   AmazonMachineImageOperatingSystem$,
   AmazonMachineImageRecommendation$,
   AmazonMachineImageSecurityGroup$,
+  ApiAccessConfiguration$,
+  ApiAgenticCommerceConfiguration$,
+  ApiAuthorizationType,
+  ApiEndpoint$,
+  ApiEndpointSchema$,
+  ApiEndpointSchemaType,
+  ApiEndpointType,
+  ApiEndpointUrlParameter$,
   ApiFulfillmentOption$,
+  ApiIntegrationProtocol$,
+  ApiIntegrationProtocolType,
+  ApiJwksKeySource$,
+  ApiKmsKeySource$,
+  ApiPaymentProtocol,
+  ApiPublicKeySource$,
+  ApiQuickLaunchStatus,
+  ApiRegistrationWithSellerConfiguration$,
+  ApiType,
   AwsSupportedService$,
   AwsVpcSseConnectFulfillmentOption$,
+  BatchGetError$,
+  BatchGetErrorCode,
+  BatchGetOffer$,
+  BatchGetOfferCommand,
+  BatchGetOfferInput$,
+  BatchGetOfferOutput$,
+  BatchGetOfferRequestEntry$,
+  BatchGetProduct$,
+  BatchGetProductCommand,
+  BatchGetProductInput$,
+  BatchGetProductOutput$,
+  BatchGetProductRequestEntry$,
   BillingPeriodType,
   ByolPricingTerm$,
   CaseStudiesSummary$,
@@ -17,6 +46,7 @@ import {
   CaseStudyResourceType,
   Category$,
   CloudFormationFulfillmentOption$,
+  CommitmentTerm$,
   ConfigurableUpfrontPricingTerm$,
   ConfigurableUpfrontRateCardItem$,
   Constraints$,
@@ -26,8 +56,13 @@ import {
   DataAsAServiceFulfillmentOption$,
   DataExchangeFulfillmentOption$,
   DeployedOnAwsStatus,
+  DimensionDiscount$,
   DimensionLabel$,
   DimensionLabelType,
+  DiscountAppliesTo$,
+  DiscountPricingTerm$,
+  DiscountProduct$,
+  DiscountRule$,
   DocumentItem$,
   Ec2ImageBuilderComponentFulfillmentOption$,
   EcrPublicFulfillmentOption$,
@@ -48,6 +83,7 @@ import {
   GetOfferCommand,
   GetOfferInput$,
   GetOfferOutput$,
+  GetOfferResult$,
   GetOfferSet$,
   GetOfferSetCommand,
   GetOfferSetInput$,
@@ -56,10 +92,19 @@ import {
   GetOfferTermsCommand,
   GetOfferTermsInput$,
   GetOfferTermsOutput$,
+  GetPrincipalOffer$,
+  GetPrincipalOfferCommand,
+  GetPrincipalOfferInput$,
+  GetPrincipalOfferOutput$,
+  GetPrincipalOfferTerms$,
+  GetPrincipalOfferTermsCommand,
+  GetPrincipalOfferTermsInput$,
+  GetPrincipalOfferTermsOutput$,
   GetProduct$,
   GetProductCommand,
   GetProductInput$,
   GetProductOutput$,
+  GetProductResult$,
   GrantItem$,
   HelmFulfillmentOption$,
   HelmOperatingSystem$,
@@ -97,20 +142,25 @@ import {
   OfferSetInformation$,
   OfferTerm$,
   paginateGetOfferTerms,
+  paginateGetPrincipalOfferTerms,
   paginateListFulfillmentOptions,
   paginateListListingAttributes,
   paginateListPurchaseOptions,
   paginateSearchFacets,
   paginateSearchListings,
+  PaymentProtocol$,
+  PaymentProtocolType,
   PaymentScheduleEntry$,
   PaymentScheduleTerm$,
   PaymentScheduleTermTemplate$,
   PercentageRange$,
   PriceIncrease$,
+  PriceProtection,
   PricingModel$,
   PricingModelType,
   PricingUnit$,
   PricingUnitType,
+  PrincipalOfferTerm$,
   ProductInformation$,
   ProfessionalServicesFulfillmentOption$,
   PromotionalEmbeddedImage$,
@@ -210,6 +260,10 @@ import assert from "node:assert";
 assert(typeof MarketplaceDiscoveryClient === "function");
 assert(typeof MarketplaceDiscovery === "function");
 // commands
+assert(typeof BatchGetOfferCommand === "function");
+assert(typeof BatchGetOffer$ === "object");
+assert(typeof BatchGetProductCommand === "function");
+assert(typeof BatchGetProduct$ === "object");
 assert(typeof GetListingCommand === "function");
 assert(typeof GetListing$ === "object");
 assert(typeof GetOfferCommand === "function");
@@ -218,6 +272,10 @@ assert(typeof GetOfferSetCommand === "function");
 assert(typeof GetOfferSet$ === "object");
 assert(typeof GetOfferTermsCommand === "function");
 assert(typeof GetOfferTerms$ === "object");
+assert(typeof GetPrincipalOfferCommand === "function");
+assert(typeof GetPrincipalOffer$ === "object");
+assert(typeof GetPrincipalOfferTermsCommand === "function");
+assert(typeof GetPrincipalOfferTerms$ === "object");
 assert(typeof GetProductCommand === "function");
 assert(typeof GetProduct$ === "object");
 assert(typeof ListFulfillmentOptionsCommand === "function");
@@ -236,15 +294,33 @@ assert(typeof AmazonMachineImageFulfillmentOption$ === "object");
 assert(typeof AmazonMachineImageOperatingSystem$ === "object");
 assert(typeof AmazonMachineImageRecommendation$ === "object");
 assert(typeof AmazonMachineImageSecurityGroup$ === "object");
+assert(typeof ApiAccessConfiguration$ === "object");
+assert(typeof ApiAgenticCommerceConfiguration$ === "object");
+assert(typeof ApiEndpoint$ === "object");
+assert(typeof ApiEndpointSchema$ === "object");
+assert(typeof ApiEndpointUrlParameter$ === "object");
 assert(typeof ApiFulfillmentOption$ === "object");
+assert(typeof ApiIntegrationProtocol$ === "object");
+assert(typeof ApiJwksKeySource$ === "object");
+assert(typeof ApiKmsKeySource$ === "object");
+assert(typeof ApiPublicKeySource$ === "object");
+assert(typeof ApiRegistrationWithSellerConfiguration$ === "object");
 assert(typeof AwsSupportedService$ === "object");
 assert(typeof AwsVpcSseConnectFulfillmentOption$ === "object");
+assert(typeof BatchGetError$ === "object");
+assert(typeof BatchGetOfferInput$ === "object");
+assert(typeof BatchGetOfferOutput$ === "object");
+assert(typeof BatchGetOfferRequestEntry$ === "object");
+assert(typeof BatchGetProductInput$ === "object");
+assert(typeof BatchGetProductOutput$ === "object");
+assert(typeof BatchGetProductRequestEntry$ === "object");
 assert(typeof ByolPricingTerm$ === "object");
 assert(typeof CaseStudiesSummary$ === "object");
 assert(typeof CaseStudy$ === "object");
 assert(typeof CaseStudyResource$ === "object");
 assert(typeof Category$ === "object");
 assert(typeof CloudFormationFulfillmentOption$ === "object");
+assert(typeof CommitmentTerm$ === "object");
 assert(typeof ConfigurableUpfrontPricingTerm$ === "object");
 assert(typeof ConfigurableUpfrontRateCardItem$ === "object");
 assert(typeof Constraints$ === "object");
@@ -253,7 +329,12 @@ assert(typeof ContainerOperatingSystem$ === "object");
 assert(typeof DataArtifact$ === "object");
 assert(typeof DataAsAServiceFulfillmentOption$ === "object");
 assert(typeof DataExchangeFulfillmentOption$ === "object");
+assert(typeof DimensionDiscount$ === "object");
 assert(typeof DimensionLabel$ === "object");
+assert(typeof DiscountAppliesTo$ === "object");
+assert(typeof DiscountPricingTerm$ === "object");
+assert(typeof DiscountProduct$ === "object");
+assert(typeof DiscountRule$ === "object");
 assert(typeof DocumentItem$ === "object");
 assert(typeof Ec2ImageBuilderComponentFulfillmentOption$ === "object");
 assert(typeof EcrPublicFulfillmentOption$ === "object");
@@ -269,12 +350,18 @@ assert(typeof GetListingInput$ === "object");
 assert(typeof GetListingOutput$ === "object");
 assert(typeof GetOfferInput$ === "object");
 assert(typeof GetOfferOutput$ === "object");
+assert(typeof GetOfferResult$ === "object");
 assert(typeof GetOfferSetInput$ === "object");
 assert(typeof GetOfferSetOutput$ === "object");
 assert(typeof GetOfferTermsInput$ === "object");
 assert(typeof GetOfferTermsOutput$ === "object");
+assert(typeof GetPrincipalOfferInput$ === "object");
+assert(typeof GetPrincipalOfferOutput$ === "object");
+assert(typeof GetPrincipalOfferTermsInput$ === "object");
+assert(typeof GetPrincipalOfferTermsOutput$ === "object");
 assert(typeof GetProductInput$ === "object");
 assert(typeof GetProductOutput$ === "object");
+assert(typeof GetProductResult$ === "object");
 assert(typeof GrantItem$ === "object");
 assert(typeof HelmFulfillmentOption$ === "object");
 assert(typeof HelmOperatingSystem$ === "object");
@@ -297,6 +384,7 @@ assert(typeof OfferInformation$ === "object");
 assert(typeof OfferSetAssociatedEntity$ === "object");
 assert(typeof OfferSetInformation$ === "object");
 assert(typeof OfferTerm$ === "object");
+assert(typeof PaymentProtocol$ === "object");
 assert(typeof PaymentScheduleEntry$ === "object");
 assert(typeof PaymentScheduleTerm$ === "object");
 assert(typeof PaymentScheduleTermTemplate$ === "object");
@@ -304,6 +392,7 @@ assert(typeof PercentageRange$ === "object");
 assert(typeof PriceIncrease$ === "object");
 assert(typeof PricingModel$ === "object");
 assert(typeof PricingUnit$ === "object");
+assert(typeof PrincipalOfferTerm$ === "object");
 assert(typeof ProductInformation$ === "object");
 assert(typeof ProfessionalServicesFulfillmentOption$ === "object");
 assert(typeof PromotionalEmbeddedImage$ === "object");
@@ -364,6 +453,14 @@ assert(typeof UseCaseSummaryEntry$ === "object");
 assert(typeof ValidityTerm$ === "object");
 assert(typeof VariablePaymentTerm$ === "object");
 // enums
+assert(typeof ApiAuthorizationType === "object");
+assert(typeof ApiEndpointSchemaType === "object");
+assert(typeof ApiEndpointType === "object");
+assert(typeof ApiIntegrationProtocolType === "object");
+assert(typeof ApiPaymentProtocol === "object");
+assert(typeof ApiQuickLaunchStatus === "object");
+assert(typeof ApiType === "object");
+assert(typeof BatchGetErrorCode === "object");
 assert(typeof BillingPeriodType === "object");
 assert(typeof CaseStudyResourceType === "object");
 assert(typeof DeployedOnAwsStatus === "object");
@@ -372,6 +469,8 @@ assert(typeof FulfillmentOptionType === "object");
 assert(typeof LegalDocumentType === "object");
 assert(typeof ListingAttributeType === "object");
 assert(typeof ListingBadgeType === "object");
+assert(typeof PaymentProtocolType === "object");
+assert(typeof PriceProtection === "object");
 assert(typeof PricingModelType === "object");
 assert(typeof PricingUnitType === "object");
 assert(typeof PurchaseIndicatorType === "object");
@@ -412,6 +511,7 @@ assert(typeof ValidationException$ === "object");
 assert(MarketplaceDiscoveryServiceException.prototype instanceof Error);
 // paginators
 assert(typeof paginateGetOfferTerms === "function");
+assert(typeof paginateGetPrincipalOfferTerms === "function");
 assert(typeof paginateListFulfillmentOptions === "function");
 assert(typeof paginateListListingAttributes === "function");
 assert(typeof paginateListPurchaseOptions === "function");

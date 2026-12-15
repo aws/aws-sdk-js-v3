@@ -30,17 +30,124 @@ export type FulfillmentOptionType = (typeof FulfillmentOptionType)[keyof typeof 
  * @public
  * @enum
  */
-export const ListingBadgeType = {
-  AWS_FREE_TIER: "AWS_FREE_TIER",
-  DEPLOYED_ON_AWS: "DEPLOYED_ON_AWS",
-  FREE_TRIAL: "FREE_TRIAL",
-  MULTI_PRODUCT: "MULTI_PRODUCT",
-  QUICK_LAUNCH: "QUICK_LAUNCH",
+export const ApiPaymentProtocol = {
+  X402: "X402",
 } as const;
 /**
  * @public
  */
-export type ListingBadgeType = (typeof ListingBadgeType)[keyof typeof ListingBadgeType];
+export type ApiPaymentProtocol = (typeof ApiPaymentProtocol)[keyof typeof ApiPaymentProtocol];
+
+/**
+ * @public
+ * @enum
+ */
+export const ApiAuthorizationType = {
+  API_KEY: "API_KEY",
+  OAUTH2: "OAUTH2",
+  PAYMENT_TOKEN: "PAYMENT_TOKEN",
+} as const;
+/**
+ * @public
+ */
+export type ApiAuthorizationType = (typeof ApiAuthorizationType)[keyof typeof ApiAuthorizationType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ApiEndpointType = {
+  DYNAMIC: "DYNAMIC",
+  STATIC: "STATIC",
+} as const;
+/**
+ * @public
+ */
+export type ApiEndpointType = (typeof ApiEndpointType)[keyof typeof ApiEndpointType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ApiIntegrationProtocolType = {
+  A2A: "A2A",
+  MCP: "MCP",
+} as const;
+/**
+ * @public
+ */
+export type ApiIntegrationProtocolType = (typeof ApiIntegrationProtocolType)[keyof typeof ApiIntegrationProtocolType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ApiEndpointSchemaType = {
+  OPEN_API: "OPEN_API",
+  SMITHY_AST: "SMITHY_AST",
+} as const;
+/**
+ * @public
+ */
+export type ApiEndpointSchemaType = (typeof ApiEndpointSchemaType)[keyof typeof ApiEndpointSchemaType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ApiType = {
+  AGENT: "AGENT",
+  GUARDRAIL: "GUARDRAIL",
+  KNOWLEDGE_BASE: "KNOWLEDGE_BASE",
+  MCP_SERVER: "MCP_SERVER",
+  OTHER: "OTHER",
+} as const;
+/**
+ * @public
+ */
+export type ApiType = (typeof ApiType)[keyof typeof ApiType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ApiQuickLaunchStatus = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type ApiQuickLaunchStatus = (typeof ApiQuickLaunchStatus)[keyof typeof ApiQuickLaunchStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const BatchGetErrorCode = {
+  INTERNAL_SERVICE_ERROR: "INTERNAL_SERVICE_ERROR",
+  RESOURCE_NOT_FOUND: "RESOURCE_NOT_FOUND",
+} as const;
+/**
+ * @public
+ */
+export type BatchGetErrorCode = (typeof BatchGetErrorCode)[keyof typeof BatchGetErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const PurchaseOptionBadgeType = {
+  AMENDMENT: "AMENDMENT",
+  AUTO_RENEW: "AUTO_RENEW",
+  FUTURE_DATED: "FUTURE_DATED",
+  PRIVATE_PRICING: "PRIVATE_PRICING",
+  REPLACEMENT_OFFER: "REPLACEMENT_OFFER",
+} as const;
+/**
+ * @public
+ */
+export type PurchaseOptionBadgeType = (typeof PurchaseOptionBadgeType)[keyof typeof PurchaseOptionBadgeType];
 
 /**
  * @public
@@ -61,19 +168,59 @@ export type PricingModelType = (typeof PricingModelType)[keyof typeof PricingMod
  * @public
  * @enum
  */
-export const PricingUnitType = {
-  BANDWIDTH: "BANDWIDTH",
-  DATA: "DATA",
-  HOSTS: "HOSTS",
-  REQUESTS: "REQUESTS",
-  TIERS: "TIERS",
-  UNITS: "UNITS",
-  USERS: "USERS",
+export const ResourceContentType = {
+  EMAIL: "EMAIL",
+  LINK: "LINK",
+  OTHER: "OTHER",
+  PHONE_NUMBER: "PHONE_NUMBER",
 } as const;
 /**
  * @public
  */
-export type PricingUnitType = (typeof PricingUnitType)[keyof typeof PricingUnitType];
+export type ResourceContentType = (typeof ResourceContentType)[keyof typeof ResourceContentType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SellerComplianceDocumentType = {
+  IN_FORM_41: "IN_FORM_41",
+  IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION: "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION",
+  IN_TAX_RESIDENCY_CERTIFICATE: "IN_TAX_RESIDENCY_CERTIFICATE",
+} as const;
+/**
+ * @public
+ */
+export type SellerComplianceDocumentType =
+  (typeof SellerComplianceDocumentType)[keyof typeof SellerComplianceDocumentType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ValidationExceptionReason = {
+  INVALID_PAGINATION_TOKEN: "INVALID_PAGINATION_TOKEN",
+  MALFORMED_REQUEST_PARAMETERS: "MALFORMED_REQUEST_PARAMETERS",
+  PAGINATION_LIMIT_EXCEEDED: "PAGINATION_LIMIT_EXCEEDED",
+} as const;
+/**
+ * @public
+ */
+export type ValidationExceptionReason = (typeof ValidationExceptionReason)[keyof typeof ValidationExceptionReason];
+
+/**
+ * @public
+ * @enum
+ */
+export const DeployedOnAwsStatus = {
+  DEPLOYED: "DEPLOYED",
+  NOT_APPLICABLE: "NOT_APPLICABLE",
+  NOT_DEPLOYED: "NOT_DEPLOYED",
+} as const;
+/**
+ * @public
+ */
+export type DeployedOnAwsStatus = (typeof DeployedOnAwsStatus)[keyof typeof DeployedOnAwsStatus];
 
 /**
  * @public
@@ -92,21 +239,6 @@ export type PurchaseIndicatorType = (typeof PurchaseIndicatorType)[keyof typeof 
  * @public
  * @enum
  */
-export const ResourceContentType = {
-  EMAIL: "EMAIL",
-  LINK: "LINK",
-  OTHER: "OTHER",
-  PHONE_NUMBER: "PHONE_NUMBER",
-} as const;
-/**
- * @public
- */
-export type ResourceContentType = (typeof ResourceContentType)[keyof typeof ResourceContentType];
-
-/**
- * @public
- * @enum
- */
 export const ResourceType = {
   MANUFACTURER_INSTRUCTIONS: "MANUFACTURER_INSTRUCTIONS",
   MANUFACTURER_SUPPORT: "MANUFACTURER_SUPPORT",
@@ -115,20 +247,6 @@ export const ResourceType = {
  * @public
  */
 export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType];
-
-/**
- * @public
- * @enum
- */
-export const ReviewSourceId = {
-  AWS_MARKETPLACE: "AWS_MARKETPLACE",
-  G2: "G2",
-  PEERSPOT: "PEERSPOT",
-} as const;
-/**
- * @public
- */
-export type ReviewSourceId = (typeof ReviewSourceId)[keyof typeof ReviewSourceId];
 
 /**
  * @public
@@ -163,46 +281,49 @@ export type SellerEngagementType = (typeof SellerEngagementType)[keyof typeof Se
  * @public
  * @enum
  */
-export const ValidationExceptionReason = {
-  INVALID_PAGINATION_TOKEN: "INVALID_PAGINATION_TOKEN",
-  MALFORMED_REQUEST_PARAMETERS: "MALFORMED_REQUEST_PARAMETERS",
-  PAGINATION_LIMIT_EXCEEDED: "PAGINATION_LIMIT_EXCEEDED",
+export const ListingBadgeType = {
+  AWS_FREE_TIER: "AWS_FREE_TIER",
+  DEPLOYED_ON_AWS: "DEPLOYED_ON_AWS",
+  FREE_TRIAL: "FREE_TRIAL",
+  MULTI_PRODUCT: "MULTI_PRODUCT",
+  QUICK_LAUNCH: "QUICK_LAUNCH",
 } as const;
 /**
  * @public
  */
-export type ValidationExceptionReason = (typeof ValidationExceptionReason)[keyof typeof ValidationExceptionReason];
+export type ListingBadgeType = (typeof ListingBadgeType)[keyof typeof ListingBadgeType];
 
 /**
  * @public
  * @enum
  */
-export const PurchaseOptionBadgeType = {
-  AMENDMENT: "AMENDMENT",
-  AUTO_RENEW: "AUTO_RENEW",
-  FUTURE_DATED: "FUTURE_DATED",
-  PRIVATE_PRICING: "PRIVATE_PRICING",
-  REPLACEMENT_OFFER: "REPLACEMENT_OFFER",
+export const PricingUnitType = {
+  BANDWIDTH: "BANDWIDTH",
+  DATA: "DATA",
+  HOSTS: "HOSTS",
+  REQUESTS: "REQUESTS",
+  TIERS: "TIERS",
+  UNITS: "UNITS",
+  USERS: "USERS",
 } as const;
 /**
  * @public
  */
-export type PurchaseOptionBadgeType = (typeof PurchaseOptionBadgeType)[keyof typeof PurchaseOptionBadgeType];
+export type PricingUnitType = (typeof PricingUnitType)[keyof typeof PricingUnitType];
 
 /**
  * @public
  * @enum
  */
-export const SellerComplianceDocumentType = {
-  IN_FORM_41: "IN_FORM_41",
-  IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION: "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION",
-  IN_TAX_RESIDENCY_CERTIFICATE: "IN_TAX_RESIDENCY_CERTIFICATE",
+export const ReviewSourceId = {
+  AWS_MARKETPLACE: "AWS_MARKETPLACE",
+  G2: "G2",
+  PEERSPOT: "PEERSPOT",
 } as const;
 /**
  * @public
  */
-export type SellerComplianceDocumentType =
-  (typeof SellerComplianceDocumentType)[keyof typeof SellerComplianceDocumentType];
+export type ReviewSourceId = (typeof ReviewSourceId)[keyof typeof ReviewSourceId];
 
 /**
  * @public
@@ -210,7 +331,9 @@ export type SellerComplianceDocumentType =
  */
 export const TermType = {
   BYOL_PRICING_TERM: "ByolPricingTerm",
+  COMMITMENT_TERM: "CommitmentTerm",
   CONFIGURABLE_UPFRONT_PRICING_TERM: "ConfigurableUpfrontPricingTerm",
+  DISCOUNT_PRICING_TERM: "DiscountPricingTerm",
   FIXED_UPFRONT_PRICING_TERM: "FixedUpfrontPricingTerm",
   FREE_TRIAL_PRICING_TERM: "FreeTrialPricingTerm",
   LEGAL_TERM: "LegalTerm",
@@ -313,15 +436,14 @@ export type VariablePaymentRequestApprovalStrategy =
  * @public
  * @enum
  */
-export const DeployedOnAwsStatus = {
-  DEPLOYED: "DEPLOYED",
-  NOT_APPLICABLE: "NOT_APPLICABLE",
-  NOT_DEPLOYED: "NOT_DEPLOYED",
+export const PriceProtection = {
+  DISABLED: "Disabled",
+  ENABLED: "Enabled",
 } as const;
 /**
  * @public
  */
-export type DeployedOnAwsStatus = (typeof DeployedOnAwsStatus)[keyof typeof DeployedOnAwsStatus];
+export type PriceProtection = (typeof PriceProtection)[keyof typeof PriceProtection];
 
 /**
  * @public
@@ -447,6 +569,7 @@ export type PurchaseOptionFilterType = (typeof PurchaseOptionFilterType)[keyof t
 export const PurchaseOptionType = {
   OFFER: "OFFER",
   OFFERSET: "OFFERSET",
+  PRINCIPAL_OFFER: "PRINCIPAL_OFFER",
 } as const;
 /**
  * @public
@@ -464,6 +587,7 @@ export const SearchFacetType = {
   DEPLOYED_ON_AWS: "DEPLOYED_ON_AWS",
   FULFILLMENT_OPTION_TYPE: "FULFILLMENT_OPTION_TYPE",
   NUMBER_OF_PRODUCTS: "NUMBER_OF_PRODUCTS",
+  PAYMENT_PROTOCOL: "PAYMENT_PROTOCOL",
   PRICING_MODEL: "PRICING_MODEL",
   PRICING_UNIT: "PRICING_UNIT",
   PUBLISHER: "PUBLISHER",
@@ -489,6 +613,7 @@ export const SearchFilterType = {
   MAX_AVERAGE_CUSTOMER_RATING: "MAX_AVERAGE_CUSTOMER_RATING",
   MIN_AVERAGE_CUSTOMER_RATING: "MIN_AVERAGE_CUSTOMER_RATING",
   NUMBER_OF_PRODUCTS: "NUMBER_OF_PRODUCTS",
+  PAYMENT_PROTOCOL: "PAYMENT_PROTOCOL",
   PRICING_MODEL: "PRICING_MODEL",
   PRICING_UNIT: "PRICING_UNIT",
   PRODUCT_ID: "PRODUCT_ID",
@@ -528,3 +653,15 @@ export const SearchListingsSortOrder = {
  * @public
  */
 export type SearchListingsSortOrder = (typeof SearchListingsSortOrder)[keyof typeof SearchListingsSortOrder];
+
+/**
+ * @public
+ * @enum
+ */
+export const PaymentProtocolType = {
+  X402: "X402",
+} as const;
+/**
+ * @public
+ */
+export type PaymentProtocolType = (typeof PaymentProtocolType)[keyof typeof PaymentProtocolType];

@@ -37,7 +37,7 @@ export interface SearchListingsCommandOutput extends SearchListingsOutput, __Met
  *   searchText: "STRING_VALUE",
  *   filters: [ // SearchFilterList
  *     { // SearchFilter
- *       filterType: "MIN_AVERAGE_CUSTOMER_RATING" || "MAX_AVERAGE_CUSTOMER_RATING" || "CATEGORY" || "PUBLISHER" || "FULFILLMENT_OPTION_TYPE" || "PRICING_MODEL" || "PRICING_UNIT" || "DEPLOYED_ON_AWS" || "NUMBER_OF_PRODUCTS" || "CERTIFICATES" || "PRODUCT_ID" || "SPECIALIZATION" || "SPECIALIZATION_CATEGORY" || "SELLER_ENGAGEMENT" || "TRUST_CENTER", // required
+ *       filterType: "MIN_AVERAGE_CUSTOMER_RATING" || "MAX_AVERAGE_CUSTOMER_RATING" || "CATEGORY" || "PUBLISHER" || "FULFILLMENT_OPTION_TYPE" || "PRICING_MODEL" || "PRICING_UNIT" || "DEPLOYED_ON_AWS" || "NUMBER_OF_PRODUCTS" || "CERTIFICATES" || "PRODUCT_ID" || "SPECIALIZATION" || "SPECIALIZATION_CATEGORY" || "SELLER_ENGAGEMENT" || "PAYMENT_PROTOCOL" || "TRUST_CENTER", // required
  *       filterValues: [ // SearchFilterValueList // required
  *         "STRING_VALUE",
  *       ],
@@ -154,6 +154,12 @@ export interface SearchListingsCommandOutput extends SearchListingsOutput, __Met
  * //           value: "STRING_VALUE", // required
  * //         },
  * //       ],
+ * //       paymentProtocols: [ // PaymentProtocolList
+ * //         { // PaymentProtocol
+ * //           paymentProtocolType: "X402", // required
+ * //           displayName: "STRING_VALUE", // required
+ * //         },
+ * //       ],
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",
@@ -256,6 +262,12 @@ export interface SearchListingsCommandOutput extends SearchListingsOutput, __Met
  *       listingId: "prodview-sampleSearchId",
  *       listingName: "sample search listing",
  *       logoThumbnailUrl: "https://awsmp-logos.s3.amazonaws.com/product-logos/ai-vision-pro.png",
+ *       paymentProtocols: [
+ *         {
+ *           displayName: "x402",
+ *           paymentProtocolType: "X402"
+ *         }
+ *       ],
  *       pricingModels: [
  *         {
  *           displayName: "Usage",
