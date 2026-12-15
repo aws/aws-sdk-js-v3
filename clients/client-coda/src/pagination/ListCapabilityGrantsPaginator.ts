@@ -1,0 +1,24 @@
+// smithy-typescript generated code
+import { createPaginator } from "@smithy/core";
+import type { Paginator } from "@smithy/types";
+
+import { CODAClient } from "../CODAClient";
+import {
+  ListCapabilityGrantsCommand,
+  ListCapabilityGrantsCommandInput,
+  ListCapabilityGrantsCommandOutput,
+} from "../commands/ListCapabilityGrantsCommand";
+import type { CODAPaginationConfiguration } from "./Interfaces";
+
+/**
+ * @public
+ */
+export const paginateListCapabilityGrants: (
+  config: CODAPaginationConfiguration,
+  input: ListCapabilityGrantsCommandInput,
+  ...rest: any[]
+) => Paginator<ListCapabilityGrantsCommandOutput> = createPaginator<
+  CODAPaginationConfiguration,
+  ListCapabilityGrantsCommandInput,
+  ListCapabilityGrantsCommandOutput
+>(CODAClient, ListCapabilityGrantsCommand, "NextToken", "NextToken", "MaxResults");
