@@ -13,10 +13,12 @@ import {
 import { buildCommands } from "./command/buildCommands";
 import { ModelQueries } from "./customizations/ModelQueries";
 import { selectCustomizations } from "./customizations/registry";
+import { buildPaginators } from "./pagination/buildPaginators";
 import { defaultProtocolCandidatesFor } from "./protocol/defaultProtocols";
 import { candidatesFromConstructors, selectProtocol } from "./protocol/selectProtocol";
 import type { ClientProtocolCtor } from "./protocol/types";
 import { SchemaBuilder } from "./schema/SchemaBuilder";
+import { buildWaiters } from "./waiters/buildWaiters";
 
 export type { ClientProtocolCtor };
 
@@ -114,7 +116,9 @@ export function createDynamicClient(ast: SmithyAst, options: DynamicClientOption
       return (this as any)[method](input, options);
     }
   };
-  createAggregatedClient(commands, AggregatedClass as any);
+  const paginators = buildPaginators(model, commands, ClientClass as any);
+  const waiters = buildWaiters(model, commands);
+  createAggregatedClient(commands, AggregatedClass as any, { paginators, waiters });
 
   const exports = {
     [clientName]: ClientClass,
@@ -130,6 +134,7 @@ export function createDynamicClient(ast: SmithyAst, options: DynamicClientOption
     }
     exports[commandName] = commands[commandName];
   }
+  Object.assign(exports, paginators, waiters);
   for (const schemaSymbol in built.schemas) {
     if (!hasOwn(built.schemas, schemaSymbol)) {
       continue;
