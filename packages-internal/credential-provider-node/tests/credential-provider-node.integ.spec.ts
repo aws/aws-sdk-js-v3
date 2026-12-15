@@ -1859,6 +1859,26 @@ describe("credential-provider-node integration test", () => {
       expect(daemonRequests).toEqual([]);
     });
 
+    it("no-daemon-credential-key: moves on to the next provider without dialing the daemon", async () => {
+      await startDaemon();
+      process.env.AWS_PROFILE = "dev";
+      process.env.AWS_WEB_IDENTITY_TOKEN_FILE = "token-filepath";
+      process.env.AWS_ROLE_ARN = "ROLE_ARN";
+      setIniProfileData({
+        dev: {
+          region: "us-west-2",
+        },
+      });
+
+      await sts.getCallerIdentity({});
+      const credentials = await sts.config.credentials();
+      expect(credentials).toMatchObject({
+        accessKeyId: "STS_ARWI_ACCESS_KEY_ID",
+        $source: { CREDENTIALS_ENV_VARS_STS_WEB_ID_TOKEN: "h" },
+      });
+      expect(daemonRequests).toEqual([]);
+    });
+
     it("uses the credential daemon over environment credentials when AWS_PROFILE is set", async () => {
       await startDaemon("default");
       process.env.AWS_ACCESS_KEY_ID = "ENV_ACCESS_KEY";

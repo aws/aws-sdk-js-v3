@@ -289,11 +289,16 @@ describe(fromCredentialDaemon.name, () => {
       });
     });
 
-    it.each([0, -1, NaN, Infinity])("falls back to the default timeout for %s", async (timeout) => {
+    it.each([undefined, 0, -1, NaN, Infinity])("uses the 1 s connect and 5 s call timeouts for %s", async (timeout) => {
       await start(sessionReply());
       await expect(
         fromCredentialDaemon({ credential: "dev", timeout, connectTimeout: timeout })()
       ).resolves.toMatchObject({ accessKeyId: "ASIADAEMON" });
+      expect(requestCredentialDaemon).toHaveBeenLastCalledWith(
+        daemon!.socketPath,
+        expect.anything(),
+        expect.objectContaining({ connectTimeout: 1000, timeout: 5000 })
+      );
     });
 
     it("gives the daemon's mapped error", async () => {

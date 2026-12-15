@@ -6,6 +6,9 @@ import {
   parseKnownFiles,
   TokenProviderError,
 } from "@smithy/core/config";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test as it, vi } from "vitest";
 
 import { EXPIRE_WINDOW_MS, REFRESH_MESSAGE } from "./constants";
@@ -27,6 +30,14 @@ vi.mock("./getNewSsoOidcToken");
 vi.mock("./validateTokenExpiry");
 vi.mock("./validateTokenKey");
 vi.mock("./writeSSOTokenToFile");
+
+const restoreEnv = (name: string, value: string | undefined) => {
+  if (value === undefined) {
+    delete process.env[name];
+  } else {
+    process.env[name] = value;
+  }
+};
 
 describe(fromSso.name, () => {
   const mockDateNow = Date.now();
@@ -109,12 +120,8 @@ describe(fromSso.name, () => {
         sso_role_name: "Admin",
       };
 
-      it("treats a credential_daemon from the config file as no sso_session", async () => {
+      it("treats a credential_daemon in the resolved profile as no sso_session", async () => {
         vi.mocked(parseKnownFiles as any).mockReturnValue({ [mockProfileName]: daemonSsoProfile });
-        vi.mocked(loadSharedConfigFiles).mockResolvedValue({
-          configFile: { [mockProfileName]: daemonSsoProfile },
-          credentialsFile: {},
-        });
         const error = await fromSso(mockInit)().catch((e) => e);
         expect(error).toBeInstanceOf(TokenProviderError);
         expect(error.tryNextLink).toBe(true);
@@ -123,23 +130,37 @@ describe(fromSso.name, () => {
             `so it has no sso_session for bearer-token authentication. Services that use bearer tokens need an ` +
             `SSO session stored in the shared config and SSO token cache files.`
         );
-        expect(loadSharedConfigFiles).toHaveBeenCalledWith(mockInit);
+        expect(loadSharedConfigFiles).not.toHaveBeenCalled();
         expect(loadSsoSessionData).not.toHaveBeenCalled();
         expect(getSSOTokenFromFile).not.toHaveBeenCalled();
       });
 
-      it("uses the normal flow when credential_daemon comes only from the credentials file", async () => {
-        vi.mocked(parseKnownFiles as any).mockReturnValue({ [mockProfileName]: daemonSsoProfile });
-        vi.mocked(loadSharedConfigFiles).mockResolvedValue({
-          configFile: { [mockProfileName]: mockSsoProfile },
-          credentialsFile: { [mockProfileName]: { credential_daemon: "dev" } },
-        });
-        const expiresAt = new Date(mockDateNow + EXPIRE_WINDOW_MS + 1000).toISOString();
-        vi.mocked(getSSOTokenFromFile).mockResolvedValueOnce({ ...mockSsoToken, expiresAt });
-        await expect(fromSso(mockInit)()).resolves.toStrictEqual({
-          token: mockSsoToken.accessToken,
-          expiration: new Date(expiresAt),
-        });
+      it("reads credential_daemon from the shared credentials file", async () => {
+        const actual = await vi.importActual<{ parseKnownFiles: typeof parseKnownFiles }>("@smithy/core/config");
+        vi.mocked(parseKnownFiles).mockImplementation(actual.parseKnownFiles);
+        const dir = mkdtempSync(join(tmpdir(), "fromSso-"));
+        const { AWS_CONFIG_FILE, AWS_SHARED_CREDENTIALS_FILE } = process.env;
+        const configFilepath = (process.env.AWS_CONFIG_FILE = join(dir, "config"));
+        const credentialsFilepath = (process.env.AWS_SHARED_CREDENTIALS_FILE = join(dir, "credentials"));
+        try {
+          writeFileSync(
+            configFilepath,
+            `[profile ${mockProfileName}]\nsso_session = ${mockSsoSessionName}\n` +
+              `sso_account_id = 123456789012\nsso_role_name = Admin\n`
+          );
+          writeFileSync(credentialsFilepath, `[${mockProfileName}]\ncredential_daemon = dev\n`);
+          await expect(fromSso(mockInit)()).rejects.toMatchObject({
+            name: "TokenProviderError",
+            tryNextLink: true,
+            message: expect.stringContaining("gets its SSO session from the credential daemon"),
+          });
+          expect(loadSsoSessionData).not.toHaveBeenCalled();
+          expect(getSSOTokenFromFile).not.toHaveBeenCalled();
+        } finally {
+          restoreEnv("AWS_CONFIG_FILE", AWS_CONFIG_FILE);
+          restoreEnv("AWS_SHARED_CREDENTIALS_FILE", AWS_SHARED_CREDENTIALS_FILE);
+          rmSync(dir, { recursive: true, force: true });
+        }
       });
 
       it.each([
