@@ -106,6 +106,8 @@ export interface GetDataQualityResultCommandOutput extends GetDataQualityResultR
  * //             Number("int"),
  * //           ],
  * //           DataType: "STRING_VALUE",
+ * //           NullCount: Number("int"),
+ * //           TailCount: Number("int"),
  * //         },
  * //       },
  * //     },

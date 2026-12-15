@@ -1770,6 +1770,7 @@ const _Mo = "Mode";
 const _Mod = "Model";
 const _Mu = "Multiline";
 const _N = "Name";
+const _NC = "NullCount";
 const _NCBL = "NullCheckBoxList";
 const _NDA = "NotifyDelayAfter";
 const _NDT = "NativeDataType";
@@ -2471,6 +2472,7 @@ const _TCPL = "TransformConfigParameterList";
 const _TCR = "TestConnectionRequest";
 const _TCRe = "TestConnectionResponse";
 const _TCa = "TablesCreated";
+const _TCai = "TailCount";
 const _TCe = "TestConnection";
 const _TD = "TempDir";
 const _TDIAMR = "TmpDirIAMRole";
@@ -5119,8 +5121,8 @@ export var DisassociateGlossaryTermsResponse$: StaticStructureSchema = [3, n0, _
 ];
 export var DistributionData$: StaticStructureSchema = [3, n0, _DDi,
   0,
-  [_BEi, _Cou, _DTa],
-  [64 | 0, 64 | 1, 0]
+  [_BEi, _Cou, _DTa, _NC, _TCai],
+  [64 | 0, 64 | 1, 0, 1, 1]
 ];
 export var DistributionResultsOptions$: StaticStructureSchema = [3, n0, _DRO,
   0,

@@ -63,6 +63,8 @@ export interface ListDataQualityStatisticsCommandOutput extends ListDataQualityS
  * //           Number("int"),
  * //         ],
  * //         DataType: "STRING_VALUE",
+ * //         NullCount: Number("int"),
+ * //         TailCount: Number("int"),
  * //       },
  * //       EvaluationLevel: "Dataset" || "Column" || "Multicolumn",
  * //       ColumnsReferenced: [ // ColumnNameList

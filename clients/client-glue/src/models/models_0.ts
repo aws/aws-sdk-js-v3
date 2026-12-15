@@ -2761,6 +2761,20 @@ export interface DistributionData {
    * @public
    */
   DataType?: string | undefined;
+
+  /**
+   * <p>The number of rows with a null value in the column. Null values are not included in
+   *       any bin.</p>
+   * @public
+   */
+  NullCount?: number | undefined;
+
+  /**
+   * <p>The number of rows in values that are not included in the bins because they are
+   *       less frequent than the values returned. Applies only to value distributions.</p>
+   * @public
+   */
+  TailCount?: number | undefined;
 }
 
 /**

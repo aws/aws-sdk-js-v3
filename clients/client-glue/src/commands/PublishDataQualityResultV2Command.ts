@@ -80,6 +80,8 @@ export interface PublishDataQualityResultV2CommandOutput extends PublishDataQual
  *             Number("int"),
  *           ],
  *           DataType: "STRING_VALUE",
+ *           NullCount: Number("int"),
+ *           TailCount: Number("int"),
  *         },
  *       },
  *     },
@@ -128,6 +130,8 @@ export interface PublishDataQualityResultV2CommandOutput extends PublishDataQual
  *           Number("int"),
  *         ],
  *         DataType: "STRING_VALUE",
+ *         NullCount: Number("int"),
+ *         TailCount: Number("int"),
  *       },
  *       EvaluationLevel: "Dataset" || "Column" || "Multicolumn",
  *       ColumnsReferenced: [ // ColumnNameList

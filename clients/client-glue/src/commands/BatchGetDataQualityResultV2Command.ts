@@ -111,6 +111,8 @@ export interface BatchGetDataQualityResultV2CommandOutput extends BatchGetDataQu
  * //                 Number("int"),
  * //               ],
  * //               DataType: "STRING_VALUE",
+ * //               NullCount: Number("int"),
+ * //               TailCount: Number("int"),
  * //             },
  * //           },
  * //         },
