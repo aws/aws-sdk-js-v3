@@ -191,6 +191,26 @@ import {
   paginateListAssessments,
   paginateListChangeSets,
   paginateListEntities,
+  PrincipalOfferAcceptanceStrategyFilter$,
+  PrincipalOfferAcceptanceStrategyString,
+  PrincipalOfferAvailabilityEndDateFilter$,
+  PrincipalOfferAvailabilityEndDateFilterDateRange$,
+  PrincipalOfferBuyerAccountsFilter$,
+  PrincipalOfferEntityIdFilter$,
+  PrincipalOfferFilters$,
+  PrincipalOfferLastModifiedDateFilter$,
+  PrincipalOfferLastModifiedDateFilterDateRange$,
+  PrincipalOfferNameFilter$,
+  PrincipalOfferReleaseDateFilter$,
+  PrincipalOfferReleaseDateFilterDateRange$,
+  PrincipalOfferSort$,
+  PrincipalOfferSortBy,
+  PrincipalOfferStateFilter$,
+  PrincipalOfferStateString,
+  PrincipalOfferSummary$,
+  PrincipalOfferTargetAgreementIdFilter$,
+  PrincipalOfferTargetAgreementIntentFilter$,
+  PrincipalOfferTargetAgreementIntentString,
   ProductContentRecommendations$,
   PutResourcePolicy$,
   PutResourcePolicyCommand,
@@ -460,6 +480,22 @@ assert(typeof OfferSummary$ === "object");
 assert(typeof OfferTargetAgreementIdFilter$ === "object");
 assert(typeof OfferTargetAgreementIntentFilter$ === "object");
 assert(typeof OfferTargetingFilter$ === "object");
+assert(typeof PrincipalOfferAcceptanceStrategyFilter$ === "object");
+assert(typeof PrincipalOfferAvailabilityEndDateFilter$ === "object");
+assert(typeof PrincipalOfferAvailabilityEndDateFilterDateRange$ === "object");
+assert(typeof PrincipalOfferBuyerAccountsFilter$ === "object");
+assert(typeof PrincipalOfferEntityIdFilter$ === "object");
+assert(typeof PrincipalOfferFilters$ === "object");
+assert(typeof PrincipalOfferLastModifiedDateFilter$ === "object");
+assert(typeof PrincipalOfferLastModifiedDateFilterDateRange$ === "object");
+assert(typeof PrincipalOfferNameFilter$ === "object");
+assert(typeof PrincipalOfferReleaseDateFilter$ === "object");
+assert(typeof PrincipalOfferReleaseDateFilterDateRange$ === "object");
+assert(typeof PrincipalOfferSort$ === "object");
+assert(typeof PrincipalOfferStateFilter$ === "object");
+assert(typeof PrincipalOfferSummary$ === "object");
+assert(typeof PrincipalOfferTargetAgreementIdFilter$ === "object");
+assert(typeof PrincipalOfferTargetAgreementIntentFilter$ === "object");
 assert(typeof ProductContentRecommendations$ === "object");
 assert(typeof PutResourcePolicyRequest$ === "object");
 assert(typeof PutResourcePolicyResponse$ === "object");
@@ -549,6 +585,10 @@ assert(typeof OfferStateString === "object");
 assert(typeof OfferTargetAgreementIntentString === "object");
 assert(typeof OfferTargetingString === "object");
 assert(typeof OwnershipType === "object");
+assert(typeof PrincipalOfferAcceptanceStrategyString === "object");
+assert(typeof PrincipalOfferSortBy === "object");
+assert(typeof PrincipalOfferStateString === "object");
+assert(typeof PrincipalOfferTargetAgreementIntentString === "object");
 assert(typeof RecommendationSeverity === "object");
 assert(typeof RecommendedFeatureId === "object");
 assert(typeof RecommendedFeatureStatus === "object");

@@ -28,6 +28,10 @@ import type {
   OfferTargetAgreementIntentString,
   OfferTargetingString,
   OwnershipType,
+  PrincipalOfferAcceptanceStrategyString,
+  PrincipalOfferSortBy,
+  PrincipalOfferStateString,
+  PrincipalOfferTargetAgreementIntentString,
   RecommendationSeverity,
   RecommendedFeatureId,
   RecommendedFeatureStatus,
@@ -3088,6 +3092,252 @@ export interface OfferSetFilters {
 }
 
 /**
+ * <p>Allows filtering on the <code>AcceptanceStrategy</code> of a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferAcceptanceStrategyFilter {
+  /**
+   * <p>Allows filtering on the <code>AcceptanceStrategy</code> of a principal offer with list input.</p>
+   * @public
+   */
+  ValueList?: PrincipalOfferAcceptanceStrategyString[] | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer with date range as input.</p>
+ * @public
+ */
+export interface PrincipalOfferAvailabilityEndDateFilterDateRange {
+  /**
+   * <p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer after a date.</p>
+   * @public
+   */
+  AfterValue?: string | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer before a date.</p>
+   * @public
+   */
+  BeforeValue?: string | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferAvailabilityEndDateFilter {
+  /**
+   * <p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer with date range as input.</p>
+   * @public
+   */
+  DateRange?: PrincipalOfferAvailabilityEndDateFilterDateRange | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>BuyerAccounts</code> of a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferBuyerAccountsFilter {
+  /**
+   * <p>Allows filtering on the <code>BuyerAccounts</code> of a principal offer with wild card input.</p>
+   * @public
+   */
+  WildCardValue?: string | undefined;
+}
+
+/**
+ * <p>Allows filtering on the entity id of a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferEntityIdFilter {
+  /**
+   * <p>Allows filtering on entity id of a principal offer with list input.</p>
+   * @public
+   */
+  ValueList?: string[] | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer with date range as input.</p>
+ * @public
+ */
+export interface PrincipalOfferLastModifiedDateFilterDateRange {
+  /**
+   * <p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer after a date.</p>
+   * @public
+   */
+  AfterValue?: string | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer before a date.</p>
+   * @public
+   */
+  BeforeValue?: string | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferLastModifiedDateFilter {
+  /**
+   * <p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer with date range as input.</p>
+   * @public
+   */
+  DateRange?: PrincipalOfferLastModifiedDateFilterDateRange | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>Name</code> of a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferNameFilter {
+  /**
+   * <p>Allows filtering on the <code>Name</code> of a principal offer with list input.</p>
+   * @public
+   */
+  ValueList?: string[] | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>Name</code> of a principal offer with wild card input.</p>
+   * @public
+   */
+  WildCardValue?: string | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>ReleaseDate</code> of a principal offer with date range as input.</p>
+ * @public
+ */
+export interface PrincipalOfferReleaseDateFilterDateRange {
+  /**
+   * <p>Allows filtering on the <code>ReleaseDate</code> of principal offers after a date.</p>
+   * @public
+   */
+  AfterValue?: string | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>ReleaseDate</code> of principal offers before a date.</p>
+   * @public
+   */
+  BeforeValue?: string | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>ReleaseDate</code> of a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferReleaseDateFilter {
+  /**
+   * <p>Allows filtering on the <code>ReleaseDate</code> of a principal offer with date range as input.</p>
+   * @public
+   */
+  DateRange?: PrincipalOfferReleaseDateFilterDateRange | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>State</code> of a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferStateFilter {
+  /**
+   * <p>Allows filtering on the <code>State</code> of a principal offer with list input.</p>
+   * @public
+   */
+  ValueList?: PrincipalOfferStateString[] | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>TargetAgreementId</code> of a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferTargetAgreementIdFilter {
+  /**
+   * <p>Allows filtering on the <code>TargetAgreementId</code> of a principal offer with list input.</p>
+   * @public
+   */
+  ValueList?: string[] | undefined;
+}
+
+/**
+ * <p>Allows filtering on the <code>TargetAgreementIntent</code> of a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferTargetAgreementIntentFilter {
+  /**
+   * <p>Allows filtering on the <code>TargetAgreementIntent</code> of a principal offer with list input.</p>
+   * @public
+   */
+  ValueList?: PrincipalOfferTargetAgreementIntentString[] | undefined;
+}
+
+/**
+ * <p>Object containing all the filter fields for principal offers entity. Client can add only one wildcard filter and a maximum of 8 filters in a single <code>ListEntities</code> request.</p>
+ * @public
+ */
+export interface PrincipalOfferFilters {
+  /**
+   * <p>Allows filtering on <code>EntityId</code> of a principal offer.</p>
+   * @public
+   */
+  EntityId?: PrincipalOfferEntityIdFilter | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>Name</code> of a principal offer.</p>
+   * @public
+   */
+  Name?: PrincipalOfferNameFilter | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>ReleaseDate</code> of a principal offer.</p>
+   * @public
+   */
+  ReleaseDate?: PrincipalOfferReleaseDateFilter | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>AvailabilityEndDate</code> of a principal offer.</p>
+   * @public
+   */
+  AvailabilityEndDate?: PrincipalOfferAvailabilityEndDateFilter | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>BuyerAccounts</code> of a principal offer.</p>
+   * @public
+   */
+  BuyerAccounts?: PrincipalOfferBuyerAccountsFilter | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>State</code> of a principal offer.</p>
+   * @public
+   */
+  State?: PrincipalOfferStateFilter | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>LastModifiedDate</code> of a principal offer.</p>
+   * @public
+   */
+  LastModifiedDate?: PrincipalOfferLastModifiedDateFilter | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>TargetAgreementId</code> of a principal offer.</p>
+   * @public
+   */
+  TargetAgreementId?: PrincipalOfferTargetAgreementIdFilter | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>TargetAgreementIntent</code> of a principal offer.</p>
+   * @public
+   */
+  TargetAgreementIntent?: PrincipalOfferTargetAgreementIntentFilter | undefined;
+
+  /**
+   * <p>Allows filtering on the <code>AcceptanceStrategy</code> of a principal offer.</p>
+   * @public
+   */
+  AcceptanceStrategy?: PrincipalOfferAcceptanceStrategyFilter | undefined;
+}
+
+/**
  * <p>Allows filtering on <code>AvailabilityEndDate</code> of a ResaleAuthorization with date range as input.</p>
  * @public
  */
@@ -3845,6 +4095,7 @@ export type EntityTypeFilters =
   | EntityTypeFilters.MachineLearningProductFiltersMember
   | EntityTypeFilters.OfferFiltersMember
   | EntityTypeFilters.OfferSetFiltersMember
+  | EntityTypeFilters.PrincipalOfferFiltersMember
   | EntityTypeFilters.ResaleAuthorizationFiltersMember
   | EntityTypeFilters.SaaSProductFiltersMember
   | EntityTypeFilters.SubsidiaryAuthorizationFiltersMember
@@ -3863,6 +4114,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters?: never;
     AmiProductFilters?: never;
     OfferFilters?: never;
+    PrincipalOfferFilters?: never;
     ContainerProductFilters?: never;
     ResaleAuthorizationFilters?: never;
     MachineLearningProductFilters?: never;
@@ -3881,6 +4133,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters: SaaSProductFilters;
     AmiProductFilters?: never;
     OfferFilters?: never;
+    PrincipalOfferFilters?: never;
     ContainerProductFilters?: never;
     ResaleAuthorizationFilters?: never;
     MachineLearningProductFilters?: never;
@@ -3899,6 +4152,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters?: never;
     AmiProductFilters: AmiProductFilters;
     OfferFilters?: never;
+    PrincipalOfferFilters?: never;
     ContainerProductFilters?: never;
     ResaleAuthorizationFilters?: never;
     MachineLearningProductFilters?: never;
@@ -3917,6 +4171,26 @@ export namespace EntityTypeFilters {
     SaaSProductFilters?: never;
     AmiProductFilters?: never;
     OfferFilters: OfferFilters;
+    PrincipalOfferFilters?: never;
+    ContainerProductFilters?: never;
+    ResaleAuthorizationFilters?: never;
+    MachineLearningProductFilters?: never;
+    OfferSetFilters?: never;
+    ExpressPrivateOfferConfigurationFilters?: never;
+    SubsidiaryAuthorizationFilters?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A filter for principal offers.</p>
+   * @public
+   */
+  export interface PrincipalOfferFiltersMember {
+    DataProductFilters?: never;
+    SaaSProductFilters?: never;
+    AmiProductFilters?: never;
+    OfferFilters?: never;
+    PrincipalOfferFilters: PrincipalOfferFilters;
     ContainerProductFilters?: never;
     ResaleAuthorizationFilters?: never;
     MachineLearningProductFilters?: never;
@@ -3935,6 +4209,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters?: never;
     AmiProductFilters?: never;
     OfferFilters?: never;
+    PrincipalOfferFilters?: never;
     ContainerProductFilters: ContainerProductFilters;
     ResaleAuthorizationFilters?: never;
     MachineLearningProductFilters?: never;
@@ -3953,6 +4228,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters?: never;
     AmiProductFilters?: never;
     OfferFilters?: never;
+    PrincipalOfferFilters?: never;
     ContainerProductFilters?: never;
     ResaleAuthorizationFilters: ResaleAuthorizationFilters;
     MachineLearningProductFilters?: never;
@@ -3972,6 +4248,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters?: never;
     AmiProductFilters?: never;
     OfferFilters?: never;
+    PrincipalOfferFilters?: never;
     ContainerProductFilters?: never;
     ResaleAuthorizationFilters?: never;
     MachineLearningProductFilters: MachineLearningProductFilters;
@@ -3990,6 +4267,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters?: never;
     AmiProductFilters?: never;
     OfferFilters?: never;
+    PrincipalOfferFilters?: never;
     ContainerProductFilters?: never;
     ResaleAuthorizationFilters?: never;
     MachineLearningProductFilters?: never;
@@ -4008,6 +4286,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters?: never;
     AmiProductFilters?: never;
     OfferFilters?: never;
+    PrincipalOfferFilters?: never;
     ContainerProductFilters?: never;
     ResaleAuthorizationFilters?: never;
     MachineLearningProductFilters?: never;
@@ -4026,6 +4305,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters?: never;
     AmiProductFilters?: never;
     OfferFilters?: never;
+    PrincipalOfferFilters?: never;
     ContainerProductFilters?: never;
     ResaleAuthorizationFilters?: never;
     MachineLearningProductFilters?: never;
@@ -4043,6 +4323,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters?: never;
     AmiProductFilters?: never;
     OfferFilters?: never;
+    PrincipalOfferFilters?: never;
     ContainerProductFilters?: never;
     ResaleAuthorizationFilters?: never;
     MachineLearningProductFilters?: never;
@@ -4061,6 +4342,7 @@ export namespace EntityTypeFilters {
     SaaSProductFilters: (value: SaaSProductFilters) => T;
     AmiProductFilters: (value: AmiProductFilters) => T;
     OfferFilters: (value: OfferFilters) => T;
+    PrincipalOfferFilters: (value: PrincipalOfferFilters) => T;
     ContainerProductFilters: (value: ContainerProductFilters) => T;
     ResaleAuthorizationFilters: (value: ResaleAuthorizationFilters) => T;
     MachineLearningProductFilters: (value: MachineLearningProductFilters) => T;
@@ -4180,6 +4462,24 @@ export interface OfferSort {
 }
 
 /**
+ * <p>Allows to sort principal offers.</p>
+ * @public
+ */
+export interface PrincipalOfferSort {
+  /**
+   * <p>Allows to sort principal offers.</p>
+   * @public
+   */
+  SortBy?: PrincipalOfferSortBy | undefined;
+
+  /**
+   * <p>Allows to sort principal offers.</p>
+   * @public
+   */
+  SortOrder?: SortOrder | undefined;
+}
+
+/**
  * <p>Allows to sort ResaleAuthorization.</p>
  * @public
  */
@@ -4249,6 +4549,7 @@ export type EntityTypeSort =
   | EntityTypeSort.MachineLearningProductSortMember
   | EntityTypeSort.OfferSetSortMember
   | EntityTypeSort.OfferSortMember
+  | EntityTypeSort.PrincipalOfferSortMember
   | EntityTypeSort.ResaleAuthorizationSortMember
   | EntityTypeSort.SaaSProductSortMember
   | EntityTypeSort.SubsidiaryAuthorizationSortMember
@@ -4267,6 +4568,7 @@ export namespace EntityTypeSort {
     SaaSProductSort?: never;
     AmiProductSort?: never;
     OfferSort?: never;
+    PrincipalOfferSort?: never;
     ContainerProductSort?: never;
     ResaleAuthorizationSort?: never;
     MachineLearningProductSort?: never;
@@ -4285,6 +4587,7 @@ export namespace EntityTypeSort {
     SaaSProductSort: SaaSProductSort;
     AmiProductSort?: never;
     OfferSort?: never;
+    PrincipalOfferSort?: never;
     ContainerProductSort?: never;
     ResaleAuthorizationSort?: never;
     MachineLearningProductSort?: never;
@@ -4303,6 +4606,7 @@ export namespace EntityTypeSort {
     SaaSProductSort?: never;
     AmiProductSort: AmiProductSort;
     OfferSort?: never;
+    PrincipalOfferSort?: never;
     ContainerProductSort?: never;
     ResaleAuthorizationSort?: never;
     MachineLearningProductSort?: never;
@@ -4321,6 +4625,26 @@ export namespace EntityTypeSort {
     SaaSProductSort?: never;
     AmiProductSort?: never;
     OfferSort: OfferSort;
+    PrincipalOfferSort?: never;
+    ContainerProductSort?: never;
+    ResaleAuthorizationSort?: never;
+    MachineLearningProductSort?: never;
+    OfferSetSort?: never;
+    ExpressPrivateOfferConfigurationSort?: never;
+    SubsidiaryAuthorizationSort?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A sort for principal offers.</p>
+   * @public
+   */
+  export interface PrincipalOfferSortMember {
+    DataProductSort?: never;
+    SaaSProductSort?: never;
+    AmiProductSort?: never;
+    OfferSort?: never;
+    PrincipalOfferSort: PrincipalOfferSort;
     ContainerProductSort?: never;
     ResaleAuthorizationSort?: never;
     MachineLearningProductSort?: never;
@@ -4339,6 +4663,7 @@ export namespace EntityTypeSort {
     SaaSProductSort?: never;
     AmiProductSort?: never;
     OfferSort?: never;
+    PrincipalOfferSort?: never;
     ContainerProductSort: ContainerProductSort;
     ResaleAuthorizationSort?: never;
     MachineLearningProductSort?: never;
@@ -4357,6 +4682,7 @@ export namespace EntityTypeSort {
     SaaSProductSort?: never;
     AmiProductSort?: never;
     OfferSort?: never;
+    PrincipalOfferSort?: never;
     ContainerProductSort?: never;
     ResaleAuthorizationSort: ResaleAuthorizationSort;
     MachineLearningProductSort?: never;
@@ -4375,6 +4701,7 @@ export namespace EntityTypeSort {
     SaaSProductSort?: never;
     AmiProductSort?: never;
     OfferSort?: never;
+    PrincipalOfferSort?: never;
     ContainerProductSort?: never;
     ResaleAuthorizationSort?: never;
     MachineLearningProductSort: MachineLearningProductSort;
@@ -4393,6 +4720,7 @@ export namespace EntityTypeSort {
     SaaSProductSort?: never;
     AmiProductSort?: never;
     OfferSort?: never;
+    PrincipalOfferSort?: never;
     ContainerProductSort?: never;
     ResaleAuthorizationSort?: never;
     MachineLearningProductSort?: never;
@@ -4411,6 +4739,7 @@ export namespace EntityTypeSort {
     SaaSProductSort?: never;
     AmiProductSort?: never;
     OfferSort?: never;
+    PrincipalOfferSort?: never;
     ContainerProductSort?: never;
     ResaleAuthorizationSort?: never;
     MachineLearningProductSort?: never;
@@ -4429,6 +4758,7 @@ export namespace EntityTypeSort {
     SaaSProductSort?: never;
     AmiProductSort?: never;
     OfferSort?: never;
+    PrincipalOfferSort?: never;
     ContainerProductSort?: never;
     ResaleAuthorizationSort?: never;
     MachineLearningProductSort?: never;
@@ -4446,6 +4776,7 @@ export namespace EntityTypeSort {
     SaaSProductSort?: never;
     AmiProductSort?: never;
     OfferSort?: never;
+    PrincipalOfferSort?: never;
     ContainerProductSort?: never;
     ResaleAuthorizationSort?: never;
     MachineLearningProductSort?: never;
@@ -4464,6 +4795,7 @@ export namespace EntityTypeSort {
     SaaSProductSort: (value: SaaSProductSort) => T;
     AmiProductSort: (value: AmiProductSort) => T;
     OfferSort: (value: OfferSort) => T;
+    PrincipalOfferSort: (value: PrincipalOfferSort) => T;
     ContainerProductSort: (value: ContainerProductSort) => T;
     ResaleAuthorizationSort: (value: ResaleAuthorizationSort) => T;
     MachineLearningProductSort: (value: MachineLearningProductSort) => T;
@@ -4757,6 +5089,60 @@ export interface OfferSummary {
 }
 
 /**
+ * <p>Summarized information about a principal offer.</p>
+ * @public
+ */
+export interface PrincipalOfferSummary {
+  /**
+   * <p>The name of the principal offer.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The release date of the principal offer.</p>
+   * @public
+   */
+  ReleaseDate?: string | undefined;
+
+  /**
+   * <p>The availability end date of the principal offer.</p>
+   * @public
+   */
+  AvailabilityEndDate?: string | undefined;
+
+  /**
+   * <p>The buyer accounts in the principal offer.</p>
+   * @public
+   */
+  BuyerAccounts?: string[] | undefined;
+
+  /**
+   * <p>The status of the principal offer.</p>
+   * @public
+   */
+  State?: PrincipalOfferStateString | undefined;
+
+  /**
+   * <p>The target agreement ID of the principal offer.</p>
+   * @public
+   */
+  TargetAgreementId?: string | undefined;
+
+  /**
+   * <p>The target agreement intent of the principal offer.</p>
+   * @public
+   */
+  TargetAgreementIntent?: PrincipalOfferTargetAgreementIntentString | undefined;
+
+  /**
+   * <p>The acceptance strategy of the principal offer.</p>
+   * @public
+   */
+  AcceptanceStrategy?: PrincipalOfferAcceptanceStrategyString | undefined;
+}
+
+/**
  * <p>Summarized information about a Resale Authorization.</p>
  * @public
  */
@@ -5005,6 +5391,12 @@ export interface EntitySummary {
    * @public
    */
   OfferSummary?: OfferSummary | undefined;
+
+  /**
+   * <p>An object that contains summary information about the principal offer.</p>
+   * @public
+   */
+  PrincipalOfferSummary?: PrincipalOfferSummary | undefined;
 
   /**
    * <p>An object that contains summary information about the Resale Authorization.</p>

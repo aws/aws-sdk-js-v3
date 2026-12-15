@@ -202,6 +202,60 @@ export interface ListEntitiesCommandOutput extends ListEntitiesResponse, __Metad
  *         ],
  *       },
  *     },
+ *     PrincipalOfferFilters: { // PrincipalOfferFilters
+ *       EntityId: { // PrincipalOfferEntityIdFilter
+ *         ValueList: [ // PrincipalOfferEntityIdFilterValueList
+ *           "STRING_VALUE",
+ *         ],
+ *       },
+ *       Name: { // PrincipalOfferNameFilter
+ *         ValueList: [ // PrincipalOfferNameFilterValueList
+ *           "STRING_VALUE",
+ *         ],
+ *         WildCardValue: "STRING_VALUE",
+ *       },
+ *       ReleaseDate: { // PrincipalOfferReleaseDateFilter
+ *         DateRange: { // PrincipalOfferReleaseDateFilterDateRange
+ *           AfterValue: "STRING_VALUE",
+ *           BeforeValue: "STRING_VALUE",
+ *         },
+ *       },
+ *       AvailabilityEndDate: { // PrincipalOfferAvailabilityEndDateFilter
+ *         DateRange: { // PrincipalOfferAvailabilityEndDateFilterDateRange
+ *           AfterValue: "STRING_VALUE",
+ *           BeforeValue: "STRING_VALUE",
+ *         },
+ *       },
+ *       BuyerAccounts: { // PrincipalOfferBuyerAccountsFilter
+ *         WildCardValue: "STRING_VALUE",
+ *       },
+ *       State: { // PrincipalOfferStateFilter
+ *         ValueList: [ // PrincipalOfferStateFilterValueList
+ *           "Draft" || "Released",
+ *         ],
+ *       },
+ *       LastModifiedDate: { // PrincipalOfferLastModifiedDateFilter
+ *         DateRange: { // PrincipalOfferLastModifiedDateFilterDateRange
+ *           AfterValue: "STRING_VALUE",
+ *           BeforeValue: "STRING_VALUE",
+ *         },
+ *       },
+ *       TargetAgreementId: { // PrincipalOfferTargetAgreementIdFilter
+ *         ValueList: [ // PrincipalOfferTargetAgreementIdFilterValueList
+ *           "STRING_VALUE",
+ *         ],
+ *       },
+ *       TargetAgreementIntent: { // PrincipalOfferTargetAgreementIntentFilter
+ *         ValueList: [ // PrincipalOfferTargetAgreementIntentFilterValueList
+ *           "Amend",
+ *         ],
+ *       },
+ *       AcceptanceStrategy: { // PrincipalOfferAcceptanceStrategyFilter
+ *         ValueList: [ // PrincipalOfferAcceptanceStrategyFilterValueList
+ *           "AutoAcceptance",
+ *         ],
+ *       },
+ *     },
  *     ContainerProductFilters: { // ContainerProductFilters
  *       EntityId: { // ContainerProductEntityIdFilter
  *         ValueList: [ // ContainerProductEntityIdFilterValueList
@@ -468,6 +522,10 @@ export interface ListEntitiesCommandOutput extends ListEntitiesResponse, __Metad
  *       SortBy: "EntityId" || "Name" || "ProductId" || "ResaleAuthorizationId" || "SubsidiaryAuthorizationId" || "ReleaseDate" || "AvailabilityEndDate" || "BuyerAccounts" || "State" || "Targeting" || "LastModifiedDate" || "OfferSetId" || "TargetAgreementId" || "TargetAgreementIntent" || "CreatedBySource",
  *       SortOrder: "ASCENDING" || "DESCENDING",
  *     },
+ *     PrincipalOfferSort: { // PrincipalOfferSort
+ *       SortBy: "EntityId" || "Name" || "ReleaseDate" || "AvailabilityEndDate" || "BuyerAccounts" || "State" || "LastModifiedDate" || "TargetAgreementId" || "TargetAgreementIntent" || "AcceptanceStrategy",
+ *       SortOrder: "ASCENDING" || "DESCENDING",
+ *     },
  *     ContainerProductSort: { // ContainerProductSort
  *       SortBy: "EntityId" || "LastModifiedDate" || "ProductTitle" || "Visibility" || "CompatibleAWSServices",
  *       SortOrder: "ASCENDING" || "DESCENDING",
@@ -539,6 +597,18 @@ export interface ListEntitiesCommandOutput extends ListEntitiesResponse, __Metad
  * //         TargetAgreementId: "STRING_VALUE",
  * //         TargetAgreementIntent: "Renew" || "Amend",
  * //         CreatedBySource: "Seller" || "AwsMarketplace",
+ * //       },
+ * //       PrincipalOfferSummary: { // PrincipalOfferSummary
+ * //         Name: "STRING_VALUE",
+ * //         ReleaseDate: "STRING_VALUE",
+ * //         AvailabilityEndDate: "STRING_VALUE",
+ * //         BuyerAccounts: [ // PrincipalOfferBuyerAccountsList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         State: "Draft" || "Released",
+ * //         TargetAgreementId: "STRING_VALUE",
+ * //         TargetAgreementIntent: "Amend",
+ * //         AcceptanceStrategy: "AutoAcceptance",
  * //       },
  * //       ResaleAuthorizationSummary: { // ResaleAuthorizationSummary
  * //         Name: "STRING_VALUE",

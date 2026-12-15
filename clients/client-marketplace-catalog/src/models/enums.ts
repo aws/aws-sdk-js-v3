@@ -359,6 +359,45 @@ export type OfferSetStateString = (typeof OfferSetStateString)[keyof typeof Offe
  * @public
  * @enum
  */
+export const PrincipalOfferAcceptanceStrategyString = {
+  AutoAcceptance: "AutoAcceptance",
+} as const;
+/**
+ * @public
+ */
+export type PrincipalOfferAcceptanceStrategyString =
+  (typeof PrincipalOfferAcceptanceStrategyString)[keyof typeof PrincipalOfferAcceptanceStrategyString];
+
+/**
+ * @public
+ * @enum
+ */
+export const PrincipalOfferStateString = {
+  Draft: "Draft",
+  Released: "Released",
+} as const;
+/**
+ * @public
+ */
+export type PrincipalOfferStateString = (typeof PrincipalOfferStateString)[keyof typeof PrincipalOfferStateString];
+
+/**
+ * @public
+ * @enum
+ */
+export const PrincipalOfferTargetAgreementIntentString = {
+  Amend: "Amend",
+} as const;
+/**
+ * @public
+ */
+export type PrincipalOfferTargetAgreementIntentString =
+  (typeof PrincipalOfferTargetAgreementIntentString)[keyof typeof PrincipalOfferTargetAgreementIntentString];
+
+/**
+ * @public
+ * @enum
+ */
 export const ResaleAuthorizationResellerRoleString = {
   ChannelPartner: "ChannelPartner",
   Distributor: "Distributor",
@@ -520,6 +559,27 @@ export const OfferSortBy = {
  * @public
  */
 export type OfferSortBy = (typeof OfferSortBy)[keyof typeof OfferSortBy];
+
+/**
+ * @public
+ * @enum
+ */
+export const PrincipalOfferSortBy = {
+  AcceptanceStrategy: "AcceptanceStrategy",
+  AvailabilityEndDate: "AvailabilityEndDate",
+  BuyerAccounts: "BuyerAccounts",
+  EntityId: "EntityId",
+  LastModifiedDate: "LastModifiedDate",
+  Name: "Name",
+  ReleaseDate: "ReleaseDate",
+  State: "State",
+  TargetAgreementId: "TargetAgreementId",
+  TargetAgreementIntent: "TargetAgreementIntent",
+} as const;
+/**
+ * @public
+ */
+export type PrincipalOfferSortBy = (typeof PrincipalOfferSortBy)[keyof typeof PrincipalOfferSortBy];
 
 /**
  * @public

@@ -23,6 +23,7 @@ const _ARd = "AdditionalResources";
 const _ARs = "AssessmentResult";
 const _AS = "AssessmentSummary";
 const _ASL = "AssessmentSummaryList";
+const _ASc = "AcceptanceStrategy";
 const _ATF = "AssessmentTargetFilter";
 const _ATS = "AssessmentTargetSummary";
 const _AV = "AfterValue";
@@ -247,6 +248,22 @@ const _P = "Policy";
 const _PCR = "ProductContentRecommendations";
 const _PI = "ProductId";
 const _PN = "ProductName";
+const _POAEDF = "PrincipalOfferAvailabilityEndDateFilter";
+const _POAEDFDR = "PrincipalOfferAvailabilityEndDateFilterDateRange";
+const _POASF = "PrincipalOfferAcceptanceStrategyFilter";
+const _POBAF = "PrincipalOfferBuyerAccountsFilter";
+const _POEIF = "PrincipalOfferEntityIdFilter";
+const _POF = "PrincipalOfferFilters";
+const _POLMDF = "PrincipalOfferLastModifiedDateFilter";
+const _POLMDFDR = "PrincipalOfferLastModifiedDateFilterDateRange";
+const _PONF = "PrincipalOfferNameFilter";
+const _PORDF = "PrincipalOfferReleaseDateFilter";
+const _PORDFDR = "PrincipalOfferReleaseDateFilterDateRange";
+const _POS = "PrincipalOfferSummary";
+const _POSF = "PrincipalOfferStateFilter";
+const _POSr = "PrincipalOfferSort";
+const _POTAIF = "PrincipalOfferTargetAgreementIdFilter";
+const _POTAIFr = "PrincipalOfferTargetAgreementIntentFilter";
 const _PRP = "PutResourcePolicy";
 const _PRPR = "PutResourcePolicyRequest";
 const _PRPRu = "PutResourcePolicyResponse";
@@ -758,8 +775,8 @@ export var EntityRequest$: StaticStructureSchema = [3, n0, _ER,
 ];
 export var EntitySummary$: StaticStructureSchema = [3, n0, _ES,
   0,
-  [_N, _ETnt, _EI, _EAn, _LMD, _Vi, _APSm, _CPSo, _DPSa, _SSPS, _OS, _RAS, _MLPS, _OSS, _EPOCS, _SAS],
-  [0, 0, 0, 0, 0, 0, () => AmiProductSummary$, () => ContainerProductSummary$, () => DataProductSummary$, () => SaaSProductSummary$, () => OfferSummary$, () => ResaleAuthorizationSummary$, () => MachineLearningProductSummary$, () => OfferSetSummary$, () => ExpressPrivateOfferConfigurationSummary$, () => SubsidiaryAuthorizationSummary$]
+  [_N, _ETnt, _EI, _EAn, _LMD, _Vi, _APSm, _CPSo, _DPSa, _SSPS, _OS, _POS, _RAS, _MLPS, _OSS, _EPOCS, _SAS],
+  [0, 0, 0, 0, 0, 0, () => AmiProductSummary$, () => ContainerProductSummary$, () => DataProductSummary$, () => SaaSProductSummary$, () => OfferSummary$, () => PrincipalOfferSummary$, () => ResaleAuthorizationSummary$, () => MachineLearningProductSummary$, () => OfferSetSummary$, () => ExpressPrivateOfferConfigurationSummary$, () => SubsidiaryAuthorizationSummary$]
 ];
 export var ErrorDetail$: StaticStructureSchema = [3, n0, _EDr,
   0,
@@ -1097,6 +1114,86 @@ export var OfferTargetAgreementIntentFilter$: StaticStructureSchema = [3, n0, _O
   [64 | 0]
 ];
 export var OfferTargetingFilter$: StaticStructureSchema = [3, n0, _OTF,
+  0,
+  [_VL],
+  [64 | 0]
+];
+export var PrincipalOfferAcceptanceStrategyFilter$: StaticStructureSchema = [3, n0, _POASF,
+  0,
+  [_VL],
+  [64 | 0]
+];
+export var PrincipalOfferAvailabilityEndDateFilter$: StaticStructureSchema = [3, n0, _POAEDF,
+  0,
+  [_DR],
+  [() => PrincipalOfferAvailabilityEndDateFilterDateRange$]
+];
+export var PrincipalOfferAvailabilityEndDateFilterDateRange$: StaticStructureSchema = [3, n0, _POAEDFDR,
+  0,
+  [_AV, _BV],
+  [0, 0]
+];
+export var PrincipalOfferBuyerAccountsFilter$: StaticStructureSchema = [3, n0, _POBAF,
+  0,
+  [_WCV],
+  [0]
+];
+export var PrincipalOfferEntityIdFilter$: StaticStructureSchema = [3, n0, _POEIF,
+  0,
+  [_VL],
+  [64 | 0]
+];
+export var PrincipalOfferFilters$: StaticStructureSchema = [3, n0, _POF,
+  0,
+  [_EI, _N, _RD, _AED, _BA, _St, _LMD, _TAI, _TAIa, _ASc],
+  [() => PrincipalOfferEntityIdFilter$, () => PrincipalOfferNameFilter$, () => PrincipalOfferReleaseDateFilter$, () => PrincipalOfferAvailabilityEndDateFilter$, () => PrincipalOfferBuyerAccountsFilter$, () => PrincipalOfferStateFilter$, () => PrincipalOfferLastModifiedDateFilter$, () => PrincipalOfferTargetAgreementIdFilter$, () => PrincipalOfferTargetAgreementIntentFilter$, () => PrincipalOfferAcceptanceStrategyFilter$]
+];
+export var PrincipalOfferLastModifiedDateFilter$: StaticStructureSchema = [3, n0, _POLMDF,
+  0,
+  [_DR],
+  [() => PrincipalOfferLastModifiedDateFilterDateRange$]
+];
+export var PrincipalOfferLastModifiedDateFilterDateRange$: StaticStructureSchema = [3, n0, _POLMDFDR,
+  0,
+  [_AV, _BV],
+  [0, 0]
+];
+export var PrincipalOfferNameFilter$: StaticStructureSchema = [3, n0, _PONF,
+  0,
+  [_VL, _WCV],
+  [64 | 0, 0]
+];
+export var PrincipalOfferReleaseDateFilter$: StaticStructureSchema = [3, n0, _PORDF,
+  0,
+  [_DR],
+  [() => PrincipalOfferReleaseDateFilterDateRange$]
+];
+export var PrincipalOfferReleaseDateFilterDateRange$: StaticStructureSchema = [3, n0, _PORDFDR,
+  0,
+  [_AV, _BV],
+  [0, 0]
+];
+export var PrincipalOfferSort$: StaticStructureSchema = [3, n0, _POSr,
+  0,
+  [_SB, _SO],
+  [0, 0]
+];
+export var PrincipalOfferStateFilter$: StaticStructureSchema = [3, n0, _POSF,
+  0,
+  [_VL],
+  [64 | 0]
+];
+export var PrincipalOfferSummary$: StaticStructureSchema = [3, n0, _POS,
+  0,
+  [_N, _RD, _AED, _BA, _St, _TAI, _TAIa, _ASc],
+  [0, 0, 0, 64 | 0, 0, 0, 0, 0]
+];
+export var PrincipalOfferTargetAgreementIdFilter$: StaticStructureSchema = [3, n0, _POTAIF,
+  0,
+  [_VL],
+  [64 | 0]
+];
+export var PrincipalOfferTargetAgreementIntentFilter$: StaticStructureSchema = [3, n0, _POTAIFr,
   0,
   [_VL],
   [64 | 0]
@@ -1504,6 +1601,13 @@ var OfferTargetAgreementIdFilterValueList = 64 | 0;
 var OfferTargetAgreementIntentFilterValueList = 64 | 0;
 var OfferTargetingFilterValueList = 64 | 0;
 var OfferTargetingList = 64 | 0;
+var PrincipalOfferAcceptanceStrategyFilterValueList = 64 | 0;
+var PrincipalOfferBuyerAccountsList = 64 | 0;
+var PrincipalOfferEntityIdFilterValueList = 64 | 0;
+var PrincipalOfferNameFilterValueList = 64 | 0;
+var PrincipalOfferStateFilterValueList = 64 | 0;
+var PrincipalOfferTargetAgreementIdFilterValueList = 64 | 0;
+var PrincipalOfferTargetAgreementIntentFilterValueList = 64 | 0;
 var RequestedChangeList: StaticListSchema = [1, n0, _RCL,
   0, () => Change$
 ];
@@ -1571,13 +1675,13 @@ export var ControlSummary$: StaticUnionSchema = [4, n0, _CSo,
 ];
 export var EntityTypeFilters$: StaticUnionSchema = [4, n0, _ETF,
   0,
-  [_DPF, _SSPF, _APF, _OF, _CPF, _RAF, _MLPF, _OSF, _EPOCF, _SAF],
-  [() => DataProductFilters$, () => SaaSProductFilters$, () => AmiProductFilters$, () => OfferFilters$, () => ContainerProductFilters$, () => ResaleAuthorizationFilters$, () => MachineLearningProductFilters$, () => OfferSetFilters$, () => ExpressPrivateOfferConfigurationFilters$, () => SubsidiaryAuthorizationFilters$]
+  [_DPF, _SSPF, _APF, _OF, _POF, _CPF, _RAF, _MLPF, _OSF, _EPOCF, _SAF],
+  [() => DataProductFilters$, () => SaaSProductFilters$, () => AmiProductFilters$, () => OfferFilters$, () => PrincipalOfferFilters$, () => ContainerProductFilters$, () => ResaleAuthorizationFilters$, () => MachineLearningProductFilters$, () => OfferSetFilters$, () => ExpressPrivateOfferConfigurationFilters$, () => SubsidiaryAuthorizationFilters$]
 ];
 export var EntityTypeSort$: StaticUnionSchema = [4, n0, _ETS,
   0,
-  [_DPS, _SSPSa, _APS, _OSf, _CPS, _RASe, _MLPSa, _OSSf, _EPOCSx, _SASu],
-  [() => DataProductSort$, () => SaaSProductSort$, () => AmiProductSort$, () => OfferSort$, () => ContainerProductSort$, () => ResaleAuthorizationSort$, () => MachineLearningProductSort$, () => OfferSetSort$, () => ExpressPrivateOfferConfigurationSort$, () => SubsidiaryAuthorizationSort$]
+  [_DPS, _SSPSa, _APS, _OSf, _POSr, _CPS, _RASe, _MLPSa, _OSSf, _EPOCSx, _SASu],
+  [() => DataProductSort$, () => SaaSProductSort$, () => AmiProductSort$, () => OfferSort$, () => PrincipalOfferSort$, () => ContainerProductSort$, () => ResaleAuthorizationSort$, () => MachineLearningProductSort$, () => OfferSetSort$, () => ExpressPrivateOfferConfigurationSort$, () => SubsidiaryAuthorizationSort$]
 ];
 export var FrameworkFilters$: StaticUnionSchema = [4, n0, _FF,
   0,
