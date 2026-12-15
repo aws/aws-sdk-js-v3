@@ -22,6 +22,9 @@ import type {
   MCPServerAuthorizationMethod,
   MonitorAccountType,
   NewRelicRegion,
+  NotificationDeliveryStatus,
+  NotificationFilterPriority,
+  NotificationFilterTriageOutcome,
   OrderType,
   OrgSourceAccountReasonCode,
   PostRegisterServiceSupportedService,
@@ -2605,6 +2608,48 @@ export namespace ServiceConfiguration {
 }
 
 /**
+ * <p>Criteria that choose which investigations post to an integration, by priority, source integration and triage outcome. A field that you omit doesn't filter.</p>
+ * @public
+ */
+export interface NotificationFilter {
+  /**
+   * <p>The investigation priorities that post to the integration. AWS DevOps Agent doesn't post updates about an investigation whose priority isn't in this list.</p>
+   * @public
+   */
+  priorities?: NotificationFilterPriority[] | undefined;
+
+  /**
+   * <p>The IDs of the associations, in the same agent space, whose investigations post to the integration. An investigation's source is the integration that started it. An investigation without a source always matches. Valid only on Slack and Microsoft Teams associations.</p>
+   * @public
+   */
+  sourceAssociationIds?: string[] | undefined;
+
+  /**
+   * <p>The triage outcomes whose notices AWS DevOps Agent leaves out. <code>LINKED</code> leaves out notices that triage linked an incident to another investigation, and <code>SKIPPED</code> leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled.</p>
+   * @public
+   */
+  excludedTriageOutcomes?: NotificationFilterTriageOutcome[] | undefined;
+}
+
+/**
+ * <p>Controls the notifications that AWS DevOps Agent posts to an integration: whether it posts, and which investigations it posts. An association without a notification policy receives every notification.</p>
+ * @public
+ */
+export interface NotificationPolicy {
+  /**
+   * <p>Whether AWS DevOps Agent posts notifications to the integration. <code>DISABLED</code> stops investigation updates, mitigation updates, custom agent notifications and triage notices. If you omit this field, notifications are on.</p>
+   * @public
+   */
+  delivery?: NotificationDeliveryStatus | undefined;
+
+  /**
+   * <p>Chooses which investigations post to the integration. A post goes to the integration only when it matches every field that you set. If you omit this field, every investigation posts. The filter doesn't apply to custom agent notifications.</p>
+   * @public
+   */
+  filter?: NotificationFilter | undefined;
+}
+
+/**
  * <p>Input for creating a new service association within an AgentSpace.</p>
  * @public
  */
@@ -2632,6 +2677,12 @@ export interface AssociateServiceInput {
    * @public
    */
   capabilities?: Partial<Record<CapabilityType, CapabilityConfiguration>> | undefined;
+
+  /**
+   * <p>The notification policy to set on the new association. If you omit it, the association receives every notification.</p>
+   * @public
+   */
+  notificationPolicy?: NotificationPolicy | undefined;
 }
 
 /**
@@ -2686,6 +2737,12 @@ export interface Association {
    * @public
    */
   capabilities?: Partial<Record<CapabilityType, CapabilityConfiguration>> | undefined;
+
+  /**
+   * <p>The notification policy stored on the association, if it has one.</p>
+   * @public
+   */
+  notificationPolicy?: NotificationPolicy | undefined;
 }
 
 /**
@@ -2944,6 +3001,12 @@ export interface UpdateAssociationInput {
    * @public
    */
   capabilities?: Partial<Record<CapabilityType, CapabilityConfiguration>> | undefined;
+
+  /**
+   * <p>The notification policy to set on the association. It replaces the stored policy: a policy without <code>delivery</code> turns notifications on, and one without <code>filter</code> removes the filter. If you omit this field, the stored policy doesn't change.</p>
+   * @public
+   */
+  notificationPolicy?: NotificationPolicy | undefined;
 }
 
 /**

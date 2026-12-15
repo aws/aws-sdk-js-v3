@@ -248,6 +248,20 @@ export interface GetAssociationCommandOutput extends GetAssociationOutput, __Met
  * //         ],
  * //       },
  * //     },
+ * //     notificationPolicy: { // NotificationPolicy
+ * //       delivery: "ENABLED" || "DISABLED",
+ * //       filter: { // NotificationFilter
+ * //         priorities: [ // NotificationFilterPriorityList
+ * //           "CRITICAL" || "HIGH" || "MEDIUM" || "LOW" || "MINIMAL",
+ * //         ],
+ * //         sourceAssociationIds: [ // NotificationFilterAssociationIdList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         excludedTriageOutcomes: [ // NotificationFilterTriageOutcomeList
+ * //           "LINKED" || "SKIPPED",
+ * //         ],
+ * //       },
+ * //     },
  * //   },
  * // };
  *

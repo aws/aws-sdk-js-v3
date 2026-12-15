@@ -237,6 +237,20 @@ export interface UpdateAssociationCommandOutput extends UpdateAssociationOutput,
  *       ],
  *     },
  *   },
+ *   notificationPolicy: { // NotificationPolicy
+ *     delivery: "ENABLED" || "DISABLED",
+ *     filter: { // NotificationFilter
+ *       priorities: [ // NotificationFilterPriorityList
+ *         "CRITICAL" || "HIGH" || "MEDIUM" || "LOW" || "MINIMAL",
+ *       ],
+ *       sourceAssociationIds: [ // NotificationFilterAssociationIdList
+ *         "STRING_VALUE",
+ *       ],
+ *       excludedTriageOutcomes: [ // NotificationFilterTriageOutcomeList
+ *         "LINKED" || "SKIPPED",
+ *       ],
+ *     },
+ *   },
  * };
  * const command = new UpdateAssociationCommand(input);
  * const response = await client.send(command);
@@ -447,6 +461,20 @@ export interface UpdateAssociationCommandOutput extends UpdateAssociationOutput,
  * //               ],
  * //             },
  * //           },
+ * //         ],
+ * //       },
+ * //     },
+ * //     notificationPolicy: { // NotificationPolicy
+ * //       delivery: "ENABLED" || "DISABLED",
+ * //       filter: { // NotificationFilter
+ * //         priorities: [ // NotificationFilterPriorityList
+ * //           "CRITICAL" || "HIGH" || "MEDIUM" || "LOW" || "MINIMAL",
+ * //         ],
+ * //         sourceAssociationIds: [ // NotificationFilterAssociationIdList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         excludedTriageOutcomes: [ // NotificationFilterTriageOutcomeList
+ * //           "LINKED" || "SKIPPED",
  * //         ],
  * //       },
  * //     },

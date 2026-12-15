@@ -273,6 +273,49 @@ export type OrgSourceAccountReasonCode = (typeof OrgSourceAccountReasonCode)[key
  * @public
  * @enum
  */
+export const NotificationDeliveryStatus = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type NotificationDeliveryStatus = (typeof NotificationDeliveryStatus)[keyof typeof NotificationDeliveryStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const NotificationFilterTriageOutcome = {
+  LINKED: "LINKED",
+  SKIPPED: "SKIPPED",
+} as const;
+/**
+ * @public
+ */
+export type NotificationFilterTriageOutcome =
+  (typeof NotificationFilterTriageOutcome)[keyof typeof NotificationFilterTriageOutcome];
+
+/**
+ * @public
+ * @enum
+ */
+export const NotificationFilterPriority = {
+  CRITICAL: "CRITICAL",
+  HIGH: "HIGH",
+  LOW: "LOW",
+  MEDIUM: "MEDIUM",
+  MINIMAL: "MINIMAL",
+} as const;
+/**
+ * @public
+ */
+export type NotificationFilterPriority = (typeof NotificationFilterPriority)[keyof typeof NotificationFilterPriority];
+
+/**
+ * @public
+ * @enum
+ */
 export const WebhookType = {
   /**
    * <p>API key-based webhook authentication</p>

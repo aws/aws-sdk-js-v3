@@ -301,6 +301,11 @@ import {
   NewRelicRegion,
   NewRelicServiceAuthorizationConfig$,
   NewRelicServiceDetails$,
+  NotificationDeliveryStatus,
+  NotificationFilter$,
+  NotificationFilterPriority,
+  NotificationFilterTriageOutcome,
+  NotificationPolicy$,
   OAuthAdditionalStepDetails$,
   OrderType,
   OrgSourceAccountReasonCode,
@@ -804,6 +809,8 @@ assert(typeof NetworkAccessConfiguration$ === "object");
 assert(typeof NewRelicApiKeyConfig$ === "object");
 assert(typeof NewRelicServiceAuthorizationConfig$ === "object");
 assert(typeof NewRelicServiceDetails$ === "object");
+assert(typeof NotificationFilter$ === "object");
+assert(typeof NotificationPolicy$ === "object");
 assert(typeof OAuthAdditionalStepDetails$ === "object");
 assert(typeof OrgSourceDeploymentState$ === "object");
 assert(typeof OrgSourceIssue$ === "object");
@@ -946,6 +953,9 @@ assert(typeof IpAddressType === "object");
 assert(typeof MCPServerAuthorizationMethod === "object");
 assert(typeof MonitorAccountType === "object");
 assert(typeof NewRelicRegion === "object");
+assert(typeof NotificationDeliveryStatus === "object");
+assert(typeof NotificationFilterPriority === "object");
+assert(typeof NotificationFilterTriageOutcome === "object");
 assert(typeof OrderType === "object");
 assert(typeof OrgSourceAccountReasonCode === "object");
 assert(typeof PostRegisterServiceSupportedService === "object");

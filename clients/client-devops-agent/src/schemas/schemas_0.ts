@@ -243,6 +243,8 @@ const _MSTC = "MSTeamsChannel";
 const _MSTCe = "MSTeamsConfiguration";
 const _MSTTT = "MSTeamsTransmissionTarget";
 const _NAC = "NetworkAccessConfiguration";
+const _NF = "NotificationFilter";
+const _NP = "NotificationPolicy";
 const _NRAK = "NewRelicApiKey";
 const _NRAKC = "NewRelicApiKeyConfig";
 const _NRSAC = "NewRelicServiceAuthorizationConfig";
@@ -490,7 +492,8 @@ const _dOW = "dayOfWeek";
 const _dR = "dnsResolution";
 const _dS = "deploymentState";
 const _da = "daily";
-const _de = "delta";
+const _de = "delivery";
+const _del = "delta";
 const _dy = "dynatrace";
 const _e = "error";
 const _eA = "expiresAt";
@@ -505,6 +508,7 @@ const _eM = "errorMessage";
 const _eP = "exchangeParameters";
 const _eS = "executionStatus";
 const _eSv = "evaluationSchedule";
+const _eTO = "excludedTriageOutcomes";
 const _eU = "exchangeUrl";
 const _eUPCN = "exchangeUrlPrivateConnectionName";
 const _en = "enabled";
@@ -587,6 +591,7 @@ const _mon = "monthly";
 const _ms = "msteams";
 const _n = "name";
 const _nA = "networkAccess";
+const _nP = "notificationPolicy";
 const _nT = "nextToken";
 const _o = "owner";
 const _oACC = "oAuthClientCredentials";
@@ -620,6 +625,7 @@ const _pa = "path";
 const _pag = "pagerduty";
 const _pat = "patterns";
 const _pr = "priority";
+const _pri = "priorities";
 const _pro = "provider";
 const _r = "reason";
 const _rA = "resourceArn";
@@ -658,6 +664,7 @@ const _remo = "remoteagentsigv4";
 const _res = "resources";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.devopsagent";
 const _sA = "startAfter";
+const _sAI = "sourceAssociationIds";
 const _sAO = "sourceAwsOrg";
 const _sAo = "sourceAws";
 const _sB = "startBefore";
@@ -939,8 +946,8 @@ export var AssetZipContent$: StaticStructureSchema = [3, n0, _AZC,
 ];
 export var AssociateServiceInput$: StaticStructureSchema = [3, n0, _ASI,
   0,
-  [_aSI, _sI, _con, _ca],
-  [[0, 1], 0, [() => ServiceConfiguration$, 0], () => AssociationCapabilities], 3
+  [_aSI, _sI, _con, _ca, _nP],
+  [[0, 1], 0, [() => ServiceConfiguration$, 0], () => AssociationCapabilities, () => NotificationPolicy$], 3
 ];
 export var AssociateServiceOutput$: StaticStructureSchema = [3, n0, _ASO,
   0,
@@ -949,8 +956,8 @@ export var AssociateServiceOutput$: StaticStructureSchema = [3, n0, _ASO,
 ];
 export var Association$: StaticStructureSchema = [3, n0, _As,
   0,
-  [_aSI, _cA, _uA, _aIss, _sI, _con, _st, _ca],
-  [0, 5, 5, 0, 0, [() => ServiceConfiguration$, 0], 0, () => AssociationCapabilities], 6
+  [_aSI, _cA, _uA, _aIss, _sI, _con, _st, _ca, _nP],
+  [0, 5, 5, 0, 0, [() => ServiceConfiguration$, 0], 0, () => AssociationCapabilities, () => NotificationPolicy$], 6
 ];
 export var AWSConfiguration$: StaticStructureSchema = [3, n0, _AWSC,
   0,
@@ -1667,6 +1674,16 @@ export var NewRelicServiceDetails$: StaticStructureSchema = [3, n0, _NRSD,
   [_aC],
   [[() => NewRelicServiceAuthorizationConfig$, 0]], 1
 ];
+export var NotificationFilter$: StaticStructureSchema = [3, n0, _NF,
+  0,
+  [_pri, _sAI, _eTO],
+  [64 | 0, 64 | 0, 64 | 0]
+];
+export var NotificationPolicy$: StaticStructureSchema = [3, n0, _NP,
+  0,
+  [_de, _fi],
+  [0, () => NotificationFilter$]
+];
 export var OAuthAdditionalStepDetails$: StaticStructureSchema = [3, n0, _OAASD,
   0,
   [_aUu],
@@ -1879,7 +1896,7 @@ export var SelfManagedInput$: StaticStructureSchema = [3, n0, _SMI,
 ];
 export var SendMessageContentBlockDeltaEvent$: StaticStructureSchema = [3, n0, _SMCBDE,
   0,
-  [_in, _de, _sN],
+  [_in, _del, _sN],
   [1, () => SendMessageContentBlockDelta$, 1]
 ];
 export var SendMessageContentBlockStartEvent$: StaticStructureSchema = [3, n0, _SMCBSE,
@@ -2094,8 +2111,8 @@ export var UpdateAssetResponse$: StaticStructureSchema = [3, n0, _UARp,
 ];
 export var UpdateAssociationInput$: StaticStructureSchema = [3, n0, _UAI,
   0,
-  [_aSI, _aIss, _con, _ca],
-  [[0, 1], [0, 1], [() => ServiceConfiguration$, 0], () => AssociationCapabilities], 3
+  [_aSI, _aIss, _con, _ca, _nP],
+  [[0, 1], [0, 1], [() => ServiceConfiguration$, 0], () => AssociationCapabilities, () => NotificationPolicy$], 3
 ];
 export var UpdateAssociationOutput$: StaticStructureSchema = [3, n0, _UAO,
   0,
@@ -2257,6 +2274,9 @@ var MCPToolsList = 64 | 0;
 var NewRelicAlertPolicyIds = 64 | 0;
 var NewRelicApplicationIds = 64 | 0;
 var NewRelicEntityGuids = 64 | 0;
+var NotificationFilterAssociationIdList = 64 | 0;
+var NotificationFilterPriorityList = 64 | 0;
+var NotificationFilterTriageOutcomeList = 64 | 0;
 var OrgSourceIssueList: StaticListSchema = [1, n0, _OSIL,
   0, [() => OrgSourceIssue$,
     0]
