@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ModifyVolumeAttributeRequest } from "../models/models_7";
+import type { ModifyVolumeAttributeRequest } from "../models/models_8";
 import { ModifyVolumeAttribute$ } from "../schemas/schemas_0";
 
 /**

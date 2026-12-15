@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateCoreNetworkRequest, UpdateCoreNetworkResponse } from "../models/models_0";
+import type { UpdateCoreNetworkRequest, UpdateCoreNetworkResponse } from "../models/models_1";
 import { UpdateCoreNetwork$ } from "../schemas/schemas_0";
 
 /**

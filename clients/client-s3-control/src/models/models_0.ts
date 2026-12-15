@@ -142,7 +142,7 @@ export interface AccessGrantsLocationConfiguration {
 }
 
 /**
- * <p>The user, group, or role to which you are granting access. You can grant access to an IAM user or role. If you have added your corporate directory to Amazon Web Services IAM Identity Center and associated your Identity Center instance with your S3 Access Grants instance, the grantee can also be a corporate directory user or group.</p>
+ * <p>The user, group, role, or attribute to which you are granting access. The grantee can be an IAM user or role, a directory user or group, or an attribute. A directory user or group comes from your corporate directory. Your users can sign in through IAM Identity Center or through <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html">IAM federation with trusted identity propagation (TIP)</a>. IAM Identity Center instances use the legacy experience until you turn on the <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html">simplified experience for trusted identity propagation</a>. If your instance uses the legacy experience, associate it with your S3 Access Grants instance.</p>
  * @public
  */
 export interface Grantee {
@@ -155,11 +155,15 @@ export interface Grantee {
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>DIRECTORY_USER</code> - Your corporate directory user. You can use this option if you have added your corporate identity directory to IAM Identity Center and associated the IAM Identity Center instance with your S3 Access Grants instance.</p>
+   *                   <code>DIRECTORY_USER</code> - A user from your corporate directory. The user can sign in through IAM Identity Center or through IAM federation with your external identity provider.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>DIRECTORY_GROUP</code> - Your corporate directory group. You can use this option if you have added your corporate identity directory to IAM Identity Center and associated the IAM Identity Center instance with your S3 Access Grants instance.</p>
+   *                   <code>DIRECTORY_GROUP</code> - A group from your corporate directory. Group grants match users who sign in through IAM Identity Center. They also match users who sign in through IAM federation when the IAM identity provider is configured for <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html">group-based access</a>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ATTRIBUTE</code> - A runtime claim that you map on your IAM identity provider, such as a department. The grant matches every user who signs in through IAM federation with this runtime claim and value.</p>
    *             </li>
    *          </ul>
    * @public
@@ -167,7 +171,28 @@ export interface Grantee {
   GranteeType?: GranteeType | undefined;
 
   /**
-   * <p>The unique identifier of the <code>Grantee</code>. If the grantee type is <code>IAM</code>, the identifier is the IAM Amazon Resource Name (ARN) of the user or role. If the grantee type is a directory user or group, the identifier is 128-bit universally unique identifier (UUID) in the format <code>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</code>. You can obtain this UUID from your Amazon Web Services IAM Identity Center instance.</p>
+   * <p>The unique identifier of the <code>Grantee</code>. The format depends on the grantee type:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IAM</code> - The IAM Amazon Resource Name (ARN) of the user or role.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DIRECTORY_USER</code> - The user's name, or the ID that IAM Identity Center uses for the user, for example, <code>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</code>. For IAM federation, the name is the subject that IAM sets from your identity provider token, for example, the user ID <code>00u1a2b3c4EXAMPLE</code>. For IAM Identity Center, the name is the user's username.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DIRECTORY_GROUP</code> - The group's display name in IAM Identity Center, for example, <code>finance-analysts</code>, or the group's IAM Identity Center ID.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ATTRIBUTE</code> - One runtime claim and its value, in the form <code>aws:TransactionContext/IdentityProvider/<i>key</i>=<i>value</i>
+   *                   </code>, for example, <code>aws:TransactionContext/IdentityProvider/department=Finance</code>. Each attribute grant contains one key and one value.</p>
+   *             </li>
+   *          </ul>
+   *          <p>S3 Access Grants stores the identifier exactly as you enter it. It compares identifiers exactly, and the comparison is case sensitive. S3 Access Grants doesn't check that the user, group, or attribute exists when you create the grant.</p>
+   *          <p>User names can be up to 128 characters long. They can contain letters, numbers, spaces, and the characters <code>_ . : / = + - @</code>. Group names can be up to 128 characters long. They can contain any character that IAM Identity Center allows in a group display name, such as <code>R&D</code> or <code>Finance (EU)</code>. Attribute keys and values can each be up to 128 characters long. Both can contain letters, numbers, and the characters <code>_ . : / + - @</code>. Values can also contain spaces and <code>=</code>. As a best practice, use an immutable user ID from your identity provider instead of an email address.</p>
    * @public
    */
   GranteeIdentifier?: string | undefined;
@@ -197,7 +222,7 @@ export interface ListAccessGrantEntry {
   AccessGrantArn?: string | undefined;
 
   /**
-   * <p>The user, group, or role to which you are granting access. You can grant access to an IAM user or role. If you have added your corporate directory to Amazon Web Services IAM Identity Center and associated your Identity Center instance with your S3 Access Grants instance, the grantee can also be a corporate directory user or group.</p>
+   * <p>The user, group, role, or attribute to which you are granting access. The grantee can be an IAM user or role, a directory user or group, or an attribute. A directory user or group comes from your corporate directory. Your users can sign in through IAM Identity Center or through <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html">IAM federation with trusted identity propagation (TIP)</a>. IAM Identity Center instances use the legacy experience until you turn on the <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html">simplified experience for trusted identity propagation</a>. If your instance uses the legacy experience, associate it with your S3 Access Grants instance.</p>
    * @public
    */
   Grantee?: Grantee | undefined;
@@ -242,6 +267,7 @@ export interface ListAccessGrantEntry {
 
   /**
    * <p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application. </p>
+   *          <p>Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.</p>
    * @public
    */
   ApplicationArn?: string | undefined;
@@ -1003,7 +1029,7 @@ export interface CreateAccessGrantRequest {
   AccessGrantsLocationConfiguration?: AccessGrantsLocationConfiguration | undefined;
 
   /**
-   * <p>The user, group, or role to which you are granting access. You can grant access to an IAM user or role. If you have added your corporate directory to Amazon Web Services IAM Identity Center and associated your Identity Center instance with your S3 Access Grants instance, the grantee can also be a corporate directory user or group.</p>
+   * <p>The user, group, role, or attribute to which you are granting access. The grantee can be an IAM user or role, a directory user or group, or an attribute. A directory user or group comes from your corporate directory. Your users can sign in through IAM Identity Center or through <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html">IAM federation with trusted identity propagation (TIP)</a>. IAM Identity Center instances use the legacy experience until you turn on the <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html">simplified experience for trusted identity propagation</a>. If your instance uses the legacy experience, associate it with your S3 Access Grants instance.</p>
    * @public
    */
   Grantee: Grantee | undefined;
@@ -1029,7 +1055,7 @@ export interface CreateAccessGrantRequest {
   Permission: Permission | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If an application ARN is included in the request to create an access grant, the grantee can only access the S3 data through this application. </p>
+   * <p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If you include an application ARN in the request, the grantee can access the S3 data only through this application. This is an application-scoped grant. You can create one only for a directory user or group. Your S3 Access Grants instance must also be associated with an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation. Otherwise, the request fails with an <code>InvalidRequest</code> error.</p>
    * @public
    */
   ApplicationArn?: string | undefined;
@@ -1070,7 +1096,7 @@ export interface CreateAccessGrantResult {
   AccessGrantArn?: string | undefined;
 
   /**
-   * <p>The user, group, or role to which you are granting access. You can grant access to an IAM user or role. If you have added your corporate directory to Amazon Web Services IAM Identity Center and associated your Identity Center instance with your S3 Access Grants instance, the grantee can also be a corporate directory user or group.</p>
+   * <p>The user, group, role, or attribute to which you are granting access. The grantee can be an IAM user or role, a directory user or group, or an attribute. A directory user or group comes from your corporate directory. Your users can sign in through IAM Identity Center or through <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html">IAM federation with trusted identity propagation (TIP)</a>. IAM Identity Center instances use the legacy experience until you turn on the <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html">simplified experience for trusted identity propagation</a>. If your instance uses the legacy experience, associate it with your S3 Access Grants instance.</p>
    * @public
    */
   Grantee?: Grantee | undefined;
@@ -1109,6 +1135,7 @@ export interface CreateAccessGrantResult {
 
   /**
    * <p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application. </p>
+   *          <p>Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.</p>
    * @public
    */
   ApplicationArn?: string | undefined;
@@ -1131,7 +1158,7 @@ export interface CreateAccessGrantsInstanceRequest {
   AccountId?: string | undefined;
 
   /**
-   * <p>If you would like to associate your S3 Access Grants instance with an Amazon Web Services IAM Identity Center instance, use this field to pass the Amazon Resource Name (ARN) of the Amazon Web Services IAM Identity Center instance that you are associating with your S3 Access Grants instance. An IAM Identity Center instance is your corporate identity directory that you added to the IAM Identity Center. You can use the <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_ListInstances.html">ListInstances</a> API operation to retrieve a list of your Identity Center instances and their ARNs. </p>
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services IAM Identity Center instance that you are associating with your S3 Access Grants instance. Pass this field only if your IAM Identity Center instance uses the legacy experience. IAM Identity Center instances, including new ones, use the legacy experience until you turn on the simplified experience for trusted identity propagation. Instances that use the simplified experience don't need an association. Neither do users who sign in through IAM federation. An IAM Identity Center instance is your corporate identity directory that you added to the IAM Identity Center. You can use the <a href="https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_ListInstances.html">ListInstances</a> API operation to retrieve a list of your Identity Center instances and their ARNs. </p>
    * @public
    */
   IdentityCenterArn?: string | undefined;
@@ -4195,7 +4222,7 @@ export interface GetAccessGrantResult {
   AccessGrantArn?: string | undefined;
 
   /**
-   * <p>The user, group, or role to which you are granting access. You can grant access to an IAM user or role. If you have added a corporate directory to Amazon Web Services IAM Identity Center and associated this Identity Center instance with the S3 Access Grants instance, the grantee can also be a corporate directory user or group.</p>
+   * <p>The user, group, role, or attribute to which you are granting access. The grantee can be an IAM user or role, a directory user or group, or an attribute. A directory user or group comes from your corporate directory. Your users can sign in through IAM Identity Center or through <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html">IAM federation with trusted identity propagation (TIP)</a>. IAM Identity Center instances use the legacy experience until you turn on the <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html">simplified experience for trusted identity propagation</a>. If your instance uses the legacy experience, associate it with your S3 Access Grants instance.</p>
    * @public
    */
   Grantee?: Grantee | undefined;
@@ -4240,6 +4267,7 @@ export interface GetAccessGrantResult {
 
   /**
    * <p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.  </p>
+   *          <p>Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.</p>
    * @public
    */
   ApplicationArn?: string | undefined;
@@ -5809,7 +5837,7 @@ export interface GetDataAccessResult {
   MatchedGrantTarget?: string | undefined;
 
   /**
-   * <p>The user, group, or role that was granted access to the S3 location scope. For directory identities, this API also returns the grants of the IAM role used for the identity-aware request. For more information on identity-aware sessions, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_sts-setcontext.html">Granting permissions to use identity-aware console sessions</a>.
+   * <p>The user, group, role, or attribute that you granted access to the S3 location scope. For directory identities, this API also returns the grants of the IAM role used for the identity-aware request. For more information on identity-aware sessions, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_sts-setcontext.html">Granting permissions to use identity-aware console sessions</a>.
    *       </p>
    * @public
    */
@@ -6728,11 +6756,15 @@ export interface ListAccessGrantsRequest {
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>DIRECTORY_USER</code> - Your corporate directory user. You can use this option if you have added your corporate identity directory to IAM Identity Center and associated the IAM Identity Center instance with your S3 Access Grants instance.</p>
+   *                   <code>DIRECTORY_USER</code> - A user from your corporate directory. The user can sign in through IAM Identity Center or through IAM federation with your external identity provider.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>DIRECTORY_GROUP</code> - Your corporate directory group. You can use this option if you have added your corporate identity directory to IAM Identity Center and associated the IAM Identity Center instance with your S3 Access Grants instance.</p>
+   *                   <code>DIRECTORY_GROUP</code> - A group from your corporate directory. Group grants match users who sign in through IAM Identity Center. They also match users who sign in through IAM federation when the IAM identity provider is configured for <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html">group-based access</a>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ATTRIBUTE</code> - A runtime claim that you map on your IAM identity provider, such as a department. The grant matches every user who signs in through IAM federation with this runtime claim and value.</p>
    *             </li>
    *          </ul>
    * @public
@@ -6740,7 +6772,29 @@ export interface ListAccessGrantsRequest {
   GranteeType?: GranteeType | undefined;
 
   /**
-   * <p>The unique identifer of the <code>Grantee</code>. If the grantee type is <code>IAM</code>, the identifier is the IAM Amazon Resource Name (ARN) of the user or role. If the grantee type is a directory user or group, the identifier is 128-bit universally unique identifier (UUID) in the format <code>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</code>. You can obtain this UUID from your Amazon Web Services IAM Identity Center instance.</p>
+   * <p>The unique identifier of the <code>Grantee</code>. The format depends on the grantee type:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IAM</code> - The IAM Amazon Resource Name (ARN) of the user or role.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DIRECTORY_USER</code> - The user's name, or the ID that IAM Identity Center uses for the user, for example, <code>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</code>. For IAM federation, the name is the subject that IAM sets from your identity provider token, for example, the user ID <code>00u1a2b3c4EXAMPLE</code>. For IAM Identity Center, the name is the user's username.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DIRECTORY_GROUP</code> - The group's display name in IAM Identity Center, for example, <code>finance-analysts</code>, or the group's IAM Identity Center ID.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ATTRIBUTE</code> - One runtime claim and its value, in the form <code>aws:TransactionContext/IdentityProvider/<i>key</i>=<i>value</i>
+   *                   </code>, for example, <code>aws:TransactionContext/IdentityProvider/department=Finance</code>. Each attribute grant contains one key and one value.</p>
+   *             </li>
+   *          </ul>
+   *          <p>S3 Access Grants stores the identifier exactly as you enter it. It compares identifiers exactly, and the comparison is case sensitive. S3 Access Grants doesn't check that the user, group, or attribute exists when you create the grant.</p>
+   *          <p>User names can be up to 128 characters long. They can contain letters, numbers, spaces, and the characters <code>_ . : / = + - @</code>. Group names can be up to 128 characters long. They can contain any character that IAM Identity Center allows in a group display name, such as <code>R&D</code> or <code>Finance (EU)</code>. Attribute keys and values can each be up to 128 characters long. Both can contain letters, numbers, and the characters <code>_ . : / + - @</code>. Values can also contain spaces and <code>=</code>. As a best practice, use an immutable user ID from your identity provider instead of an email address.</p>
+   *          <p>The filter matches the identifier stored in the grant. A grant for a user's name and a grant for the same user's IAM Identity Center user ID are separate grants.</p>
    * @public
    */
   GranteeIdentifier?: string | undefined;
@@ -6773,6 +6827,7 @@ export interface ListAccessGrantsRequest {
 
   /**
    * <p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application. </p>
+   *          <p>Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.</p>
    * @public
    */
   ApplicationArn?: string | undefined;
@@ -7096,6 +7151,7 @@ export interface ListCallerAccessGrantsRequest {
 
   /**
    * <p>A pagination token to request the next page of results. Pass this value into a subsequent <code>List Caller Access Grants</code> request in order to retrieve the next page of results.</p>
+   *          <p>If the caller's identity changes between requests, the request fails with an <code>InvalidNextToken</code> error. For example, this happens when the user is renamed. Start a new request without <code>NextToken</code>.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -7108,6 +7164,7 @@ export interface ListCallerAccessGrantsRequest {
 
   /**
    * <p>If this optional parameter is passed in the request, a filter is applied to the results. The results will include only the access grants for the caller's Identity Center application or for any other applications (<code>ALL</code>).</p>
+   *          <p>Some sessions come from IAM federation or from an IAM Identity Center instance that uses the simplified experience for trusted identity propagation. The results for these sessions never include grants with an application ARN, so this filter doesn't change them.</p>
    * @public
    */
   AllowedByApplication?: boolean | undefined;
@@ -7163,6 +7220,7 @@ export interface ListCallerAccessGrantsEntry {
 
   /**
    * <p>The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application. </p>
+   *          <p>Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.</p>
    * @public
    */
   ApplicationArn?: string | undefined;

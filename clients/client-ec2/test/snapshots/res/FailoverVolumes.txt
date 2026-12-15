@@ -1,0 +1,361 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<FailoverVolumesResult xmlns="https://placeholder.amazonaws.com"/>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<FailoverVolumesResult xmlns="https://placeholder.amazonaws.com">
+    <volumeFailoverSet>
+        <item>
+            <volumeId>
+                __VolumeId__
+            </volumeId>
+            <sourceActiveAvailabilityZone>
+                __SourceActiveAvailabilityZone__
+            </sourceActiveAvailabilityZone>
+            <sourceActiveAvailabilityZoneId>
+                __SourceActiveAvailabilityZoneId__
+            </sourceActiveAvailabilityZoneId>
+            <sourceStandbyAvailabilityZoneSet>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+            </sourceStandbyAvailabilityZoneSet>
+            <targetActiveAvailabilityZone>
+                __TargetActiveAvailabilityZone__
+            </targetActiveAvailabilityZone>
+            <targetActiveAvailabilityZoneId>
+                __TargetActiveAvailabilityZoneId__
+            </targetActiveAvailabilityZoneId>
+            <targetStandbyAvailabilityZoneSet>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+            </targetStandbyAvailabilityZoneSet>
+        </item>
+        <item>
+            <volumeId>
+                __VolumeId__
+            </volumeId>
+            <sourceActiveAvailabilityZone>
+                __SourceActiveAvailabilityZone__
+            </sourceActiveAvailabilityZone>
+            <sourceActiveAvailabilityZoneId>
+                __SourceActiveAvailabilityZoneId__
+            </sourceActiveAvailabilityZoneId>
+            <sourceStandbyAvailabilityZoneSet>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+            </sourceStandbyAvailabilityZoneSet>
+            <targetActiveAvailabilityZone>
+                __TargetActiveAvailabilityZone__
+            </targetActiveAvailabilityZone>
+            <targetActiveAvailabilityZoneId>
+                __TargetActiveAvailabilityZoneId__
+            </targetActiveAvailabilityZoneId>
+            <targetStandbyAvailabilityZoneSet>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+            </targetStandbyAvailabilityZoneSet>
+        </item>
+        <item>
+            <volumeId>
+                __VolumeId__
+            </volumeId>
+            <sourceActiveAvailabilityZone>
+                __SourceActiveAvailabilityZone__
+            </sourceActiveAvailabilityZone>
+            <sourceActiveAvailabilityZoneId>
+                __SourceActiveAvailabilityZoneId__
+            </sourceActiveAvailabilityZoneId>
+            <sourceStandbyAvailabilityZoneSet>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+            </sourceStandbyAvailabilityZoneSet>
+            <targetActiveAvailabilityZone>
+                __TargetActiveAvailabilityZone__
+            </targetActiveAvailabilityZone>
+            <targetActiveAvailabilityZoneId>
+                __TargetActiveAvailabilityZoneId__
+            </targetActiveAvailabilityZoneId>
+            <targetStandbyAvailabilityZoneSet>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+                <item>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                </item>
+            </targetStandbyAvailabilityZoneSet>
+        </item>
+    </volumeFailoverSet>
+</FailoverVolumesResult>
+
+
+--- [output object] ---
+{
+  VolumeFailovers: [
+    {
+      VolumeId: "__VolumeId__",
+      SourceActiveAvailabilityZone: "__SourceActiveAvailabilityZone__",
+      SourceActiveAvailabilityZoneId: "__SourceActiveAvailabilityZoneId__",
+      SourceStandbyAvailabilityZones: [
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        }
+      ],
+      TargetActiveAvailabilityZone: "__TargetActiveAvailabilityZone__",
+      TargetActiveAvailabilityZoneId: "__TargetActiveAvailabilityZoneId__",
+      TargetStandbyAvailabilityZones: [
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        }
+      ]
+    },
+    {
+      VolumeId: "__VolumeId__",
+      SourceActiveAvailabilityZone: "__SourceActiveAvailabilityZone__",
+      SourceActiveAvailabilityZoneId: "__SourceActiveAvailabilityZoneId__",
+      SourceStandbyAvailabilityZones: [
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        }
+      ],
+      TargetActiveAvailabilityZone: "__TargetActiveAvailabilityZone__",
+      TargetActiveAvailabilityZoneId: "__TargetActiveAvailabilityZoneId__",
+      TargetStandbyAvailabilityZones: [
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        }
+      ]
+    },
+    {
+      VolumeId: "__VolumeId__",
+      SourceActiveAvailabilityZone: "__SourceActiveAvailabilityZone__",
+      SourceActiveAvailabilityZoneId: "__SourceActiveAvailabilityZoneId__",
+      SourceStandbyAvailabilityZones: [
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        }
+      ],
+      TargetActiveAvailabilityZone: "__TargetActiveAvailabilityZone__",
+      TargetActiveAvailabilityZoneId: "__TargetActiveAvailabilityZoneId__",
+      TargetStandbyAvailabilityZones: [
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        },
+        {
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__"
+        }
+      ]
+    }
+  ],
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

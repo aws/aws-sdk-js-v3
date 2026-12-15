@@ -327,6 +327,10 @@ import type {
   UpdateSMBFileShareVisibilityCommandOutput,
 } from "./commands/UpdateSMBFileShareVisibilityCommand";
 import type {
+  UpdateSMBLdapsSettingsCommandInput,
+  UpdateSMBLdapsSettingsCommandOutput,
+} from "./commands/UpdateSMBLdapsSettingsCommand";
+import type {
   UpdateSMBLocalGroupsCommandInput,
   UpdateSMBLocalGroupsCommandOutput,
 } from "./commands/UpdateSMBLocalGroupsCommand";
@@ -449,6 +453,7 @@ export type ServiceInputTypes =
   | UpdateNFSFileShareCommandInput
   | UpdateSMBFileShareCommandInput
   | UpdateSMBFileShareVisibilityCommandInput
+  | UpdateSMBLdapsSettingsCommandInput
   | UpdateSMBLocalGroupsCommandInput
   | UpdateSMBSecurityStrategyCommandInput
   | UpdateSnapshotScheduleCommandInput
@@ -550,6 +555,7 @@ export type ServiceOutputTypes =
   | UpdateNFSFileShareCommandOutput
   | UpdateSMBFileShareCommandOutput
   | UpdateSMBFileShareVisibilityCommandOutput
+  | UpdateSMBLdapsSettingsCommandOutput
   | UpdateSMBLocalGroupsCommandOutput
   | UpdateSMBSecurityStrategyCommandOutput
   | UpdateSnapshotScheduleCommandOutput

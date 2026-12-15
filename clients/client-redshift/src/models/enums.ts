@@ -16,6 +16,20 @@ export type ReservedNodeOfferingType = (typeof ReservedNodeOfferingType)[keyof t
  * @public
  * @enum
  */
+export const IdentityFederationValue = {
+  DEFAULT: "DEFAULT",
+  FEDERATED: "FEDERATED",
+  FEDERATED_WITH_GROUPS: "FEDERATED_WITH_GROUPS",
+} as const;
+/**
+ * @public
+ */
+export type IdentityFederationValue = (typeof IdentityFederationValue)[keyof typeof IdentityFederationValue];
+
+/**
+ * @public
+ * @enum
+ */
 export const ActionType = {
   RECOMMEND_NODE_CONFIG: "recommend-node-config",
   RESIZE_CLUSTER: "resize-cluster",

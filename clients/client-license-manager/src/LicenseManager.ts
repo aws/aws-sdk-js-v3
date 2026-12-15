@@ -1454,7 +1454,8 @@ export interface LicenseManager {
 }
 
 /**
- * <p>License Manager makes it easier to manage licenses from software vendors across multiple
+ * <p>
+ *             License Manager makes it easier to manage licenses from software vendors across multiple
  *          Amazon Web Services accounts and on-premises servers.</p>
  * @public
  */

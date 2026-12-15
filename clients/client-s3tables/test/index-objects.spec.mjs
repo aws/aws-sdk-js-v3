@@ -3,6 +3,9 @@ import {
   AccessDeniedException$,
   BadRequestException,
   BadRequestException$,
+  ChannelErrorCode,
+  ChannelState,
+  ChecksumAlgorithm,
   CompleteTableMigration$,
   CompleteTableMigrationCommand,
   CompleteTableMigrationRequest$,
@@ -27,6 +30,9 @@ import {
   DeleteNamespace$,
   DeleteNamespaceCommand,
   DeleteNamespaceRequest$,
+  DeleteStorageLensConfiguration$,
+  DeleteStorageLensConfigurationCommand,
+  DeleteStorageLensConfigurationRequest$,
   DeleteTable$,
   DeleteTableBucket$,
   DeleteTableBucketCommand,
@@ -52,14 +58,26 @@ import {
   DeleteTableReplicationRequest$,
   DeleteTableRequest$,
   DestinationTable$,
+  DisassociateTableReplication$,
+  DisassociateTableReplicationCommand,
+  DisassociateTableReplicationRequest$,
+  DisassociateTableReplicationResponse$,
   EncryptionConfiguration$,
   FindingCategory,
   ForbiddenException,
   ForbiddenException$,
+  GetChannel$,
+  GetChannelCommand,
+  GetChannelRequest$,
+  GetChannelResponse$,
   GetNamespace$,
   GetNamespaceCommand,
   GetNamespaceRequest$,
   GetNamespaceResponse$,
+  GetStorageLensConfiguration$,
+  GetStorageLensConfigurationCommand,
+  GetStorageLensConfigurationRequest$,
+  GetStorageLensConfigurationResponse$,
   GetTable$,
   GetTableBucket$,
   GetTableBucketCommand,
@@ -163,6 +181,10 @@ import {
   ListNamespacesCommand,
   ListNamespacesRequest$,
   ListNamespacesResponse$,
+  ListStorageLensConfigurations$,
+  ListStorageLensConfigurationsCommand,
+  ListStorageLensConfigurationsRequest$,
+  ListStorageLensConfigurationsResponse$,
   ListTableBuckets$,
   ListTableBucketsCommand,
   ListTableBucketsRequest$,
@@ -205,12 +227,22 @@ import {
   NotFoundException$,
   OpenTableFormat,
   paginateListNamespaces,
+  paginateListStorageLensConfigurations,
   paginateListTableBuckets,
   paginateListTableMigrations,
   paginateListTables,
   PartitionDateSource,
   PartitionedPrefix$,
+  PayloadFormat,
   PlanningStats$,
+  PutRows$,
+  PutRowsCommand,
+  PutRowsRequest$,
+  PutRowsResponse$,
+  PutStorageLensConfiguration$,
+  PutStorageLensConfigurationCommand,
+  PutStorageLensConfigurationRequest$,
+  PutStorageLensConfigurationResponse$,
   PutTableBucketEncryption$,
   PutTableBucketEncryptionCommand,
   PutTableBucketEncryptionRequest$,
@@ -252,14 +284,19 @@ import {
   ReplicationDestination$,
   ReplicationDestinationStatusModel$,
   ReplicationInformation$,
+  ReplicationMetrics$,
+  ReplicationMetricsStatus,
   ReplicationStatus,
   ReportOverview$,
+  S3BucketDestination$,
   S3Tables,
   S3TablesClient,
   S3TablesServiceException,
   SchemaField$,
   SchemaV2Field$,
   SchemaV2FieldType,
+  ServiceUnavailableException,
+  ServiceUnavailableException$,
   SourceConfiguration$,
   SSEAlgorithm,
   StartTableMigration$,
@@ -268,6 +305,16 @@ import {
   StartTableMigrationResponse$,
   StorageClass,
   StorageClassConfiguration$,
+  StorageLensAwsOrg$,
+  StorageLensConfiguration$,
+  StorageLensConfigurationItem$,
+  StorageLensConfigurationSummary$,
+  StorageLensDataExport$,
+  StorageLensMetricsCategoryType,
+  StorageLensOutputFormat,
+  StorageLensOutputSchemaVersion,
+  StorageLensScope$,
+  StorageLensTableDestination$,
   SyncTableMigration$,
   SyncTableMigrationCommand,
   SyncTableMigrationRequest$,
@@ -331,6 +378,8 @@ assert(typeof CreateTableBucketCommand === "function");
 assert(typeof CreateTableBucket$ === "object");
 assert(typeof DeleteNamespaceCommand === "function");
 assert(typeof DeleteNamespace$ === "object");
+assert(typeof DeleteStorageLensConfigurationCommand === "function");
+assert(typeof DeleteStorageLensConfiguration$ === "object");
 assert(typeof DeleteTableCommand === "function");
 assert(typeof DeleteTable$ === "object");
 assert(typeof DeleteTableBucketCommand === "function");
@@ -347,8 +396,14 @@ assert(typeof DeleteTablePolicyCommand === "function");
 assert(typeof DeleteTablePolicy$ === "object");
 assert(typeof DeleteTableReplicationCommand === "function");
 assert(typeof DeleteTableReplication$ === "object");
+assert(typeof DisassociateTableReplicationCommand === "function");
+assert(typeof DisassociateTableReplication$ === "object");
+assert(typeof GetChannelCommand === "function");
+assert(typeof GetChannel$ === "object");
 assert(typeof GetNamespaceCommand === "function");
 assert(typeof GetNamespace$ === "object");
+assert(typeof GetStorageLensConfigurationCommand === "function");
+assert(typeof GetStorageLensConfiguration$ === "object");
 assert(typeof GetTableCommand === "function");
 assert(typeof GetTable$ === "object");
 assert(typeof GetTableBucketCommand === "function");
@@ -391,6 +446,8 @@ assert(typeof GetTableStorageClassCommand === "function");
 assert(typeof GetTableStorageClass$ === "object");
 assert(typeof ListNamespacesCommand === "function");
 assert(typeof ListNamespaces$ === "object");
+assert(typeof ListStorageLensConfigurationsCommand === "function");
+assert(typeof ListStorageLensConfigurations$ === "object");
 assert(typeof ListTableBucketsCommand === "function");
 assert(typeof ListTableBuckets$ === "object");
 assert(typeof ListTableMigrationsCommand === "function");
@@ -399,6 +456,10 @@ assert(typeof ListTablesCommand === "function");
 assert(typeof ListTables$ === "object");
 assert(typeof ListTagsForResourceCommand === "function");
 assert(typeof ListTagsForResource$ === "object");
+assert(typeof PutRowsCommand === "function");
+assert(typeof PutRows$ === "object");
+assert(typeof PutStorageLensConfigurationCommand === "function");
+assert(typeof PutStorageLensConfiguration$ === "object");
 assert(typeof PutTableBucketEncryptionCommand === "function");
 assert(typeof PutTableBucketEncryption$ === "object");
 assert(typeof PutTableBucketLoggingCommand === "function");
@@ -446,6 +507,7 @@ assert(typeof CreateTableResponse$ === "object");
 assert(typeof DataMigrationOverview$ === "object");
 assert(typeof DataMigrationSettings$ === "object");
 assert(typeof DeleteNamespaceRequest$ === "object");
+assert(typeof DeleteStorageLensConfigurationRequest$ === "object");
 assert(typeof DeleteTableBucketEncryptionRequest$ === "object");
 assert(typeof DeleteTableBucketMetricsConfigurationRequest$ === "object");
 assert(typeof DeleteTableBucketPolicyRequest$ === "object");
@@ -455,9 +517,15 @@ assert(typeof DeleteTablePolicyRequest$ === "object");
 assert(typeof DeleteTableReplicationRequest$ === "object");
 assert(typeof DeleteTableRequest$ === "object");
 assert(typeof DestinationTable$ === "object");
+assert(typeof DisassociateTableReplicationRequest$ === "object");
+assert(typeof DisassociateTableReplicationResponse$ === "object");
 assert(typeof EncryptionConfiguration$ === "object");
+assert(typeof GetChannelRequest$ === "object");
+assert(typeof GetChannelResponse$ === "object");
 assert(typeof GetNamespaceRequest$ === "object");
 assert(typeof GetNamespaceResponse$ === "object");
+assert(typeof GetStorageLensConfigurationRequest$ === "object");
+assert(typeof GetStorageLensConfigurationResponse$ === "object");
 assert(typeof GetTableBucketEncryptionRequest$ === "object");
 assert(typeof GetTableBucketEncryptionResponse$ === "object");
 assert(typeof GetTableBucketLoggingRequest$ === "object");
@@ -512,6 +580,8 @@ assert(typeof IcebergUnreferencedFileRemovalSettings$ === "object");
 assert(typeof LastSuccessfulReplicatedUpdate$ === "object");
 assert(typeof ListNamespacesRequest$ === "object");
 assert(typeof ListNamespacesResponse$ === "object");
+assert(typeof ListStorageLensConfigurationsRequest$ === "object");
+assert(typeof ListStorageLensConfigurationsResponse$ === "object");
 assert(typeof ListTableBucketsRequest$ === "object");
 assert(typeof ListTableBucketsResponse$ === "object");
 assert(typeof ListTableMigrationsRequest$ === "object");
@@ -536,6 +606,10 @@ assert(typeof MigrationTableProperties$ === "object");
 assert(typeof NamespaceSummary$ === "object");
 assert(typeof PartitionedPrefix$ === "object");
 assert(typeof PlanningStats$ === "object");
+assert(typeof PutRowsRequest$ === "object");
+assert(typeof PutRowsResponse$ === "object");
+assert(typeof PutStorageLensConfigurationRequest$ === "object");
+assert(typeof PutStorageLensConfigurationResponse$ === "object");
 assert(typeof PutTableBucketEncryptionRequest$ === "object");
 assert(typeof PutTableBucketLoggingRequest$ === "object");
 assert(typeof PutTableBucketMaintenanceConfigurationRequest$ === "object");
@@ -553,13 +627,22 @@ assert(typeof RenameTableRequest$ === "object");
 assert(typeof ReplicationDestination$ === "object");
 assert(typeof ReplicationDestinationStatusModel$ === "object");
 assert(typeof ReplicationInformation$ === "object");
+assert(typeof ReplicationMetrics$ === "object");
 assert(typeof ReportOverview$ === "object");
+assert(typeof S3BucketDestination$ === "object");
 assert(typeof SchemaField$ === "object");
 assert(typeof SchemaV2Field$ === "object");
 assert(typeof SourceConfiguration$ === "object");
 assert(typeof StartTableMigrationRequest$ === "object");
 assert(typeof StartTableMigrationResponse$ === "object");
 assert(typeof StorageClassConfiguration$ === "object");
+assert(typeof StorageLensAwsOrg$ === "object");
+assert(typeof StorageLensConfiguration$ === "object");
+assert(typeof StorageLensConfigurationItem$ === "object");
+assert(typeof StorageLensConfigurationSummary$ === "object");
+assert(typeof StorageLensDataExport$ === "object");
+assert(typeof StorageLensScope$ === "object");
+assert(typeof StorageLensTableDestination$ === "object");
 assert(typeof SyncTableMigrationRequest$ === "object");
 assert(typeof SyncTableMigrationResponse$ === "object");
 assert(typeof TableBucketLoggingStatus$ === "object");
@@ -588,6 +671,9 @@ assert(typeof UpdateTableMetadataLocationResponse$ === "object");
 assert(typeof UpdateTableMigrationRequest$ === "object");
 assert(typeof UpdateTableMigrationResponse$ === "object");
 // enums
+assert(typeof ChannelErrorCode === "object");
+assert(typeof ChannelState === "object");
+assert(typeof ChecksumAlgorithm === "object");
 assert(typeof CompressionCodec === "object");
 assert(typeof DataFileFormat === "object");
 assert(typeof FindingCategory === "object");
@@ -604,10 +690,15 @@ assert(typeof MigrationState === "object");
 assert(typeof MigrationType === "object");
 assert(typeof OpenTableFormat === "object");
 assert(typeof PartitionDateSource === "object");
+assert(typeof PayloadFormat === "object");
+assert(typeof ReplicationMetricsStatus === "object");
 assert(typeof ReplicationStatus === "object");
 assert(typeof SchemaV2FieldType === "object");
 assert(typeof SSEAlgorithm === "object");
 assert(typeof StorageClass === "object");
+assert(typeof StorageLensMetricsCategoryType === "object");
+assert(typeof StorageLensOutputFormat === "object");
+assert(typeof StorageLensOutputSchemaVersion === "object");
 assert(typeof TableBucketMaintenanceType === "object");
 assert(typeof TableBucketType === "object");
 assert(typeof TableMaintenanceJobType === "object");
@@ -631,11 +722,14 @@ assert(MethodNotAllowedException.prototype instanceof S3TablesServiceException);
 assert(typeof MethodNotAllowedException$ === "object");
 assert(NotFoundException.prototype instanceof S3TablesServiceException);
 assert(typeof NotFoundException$ === "object");
+assert(ServiceUnavailableException.prototype instanceof S3TablesServiceException);
+assert(typeof ServiceUnavailableException$ === "object");
 assert(TooManyRequestsException.prototype instanceof S3TablesServiceException);
 assert(typeof TooManyRequestsException$ === "object");
 assert(S3TablesServiceException.prototype instanceof Error);
 // paginators
 assert(typeof paginateListNamespaces === "function");
+assert(typeof paginateListStorageLensConfigurations === "function");
 assert(typeof paginateListTableBuckets === "function");
 assert(typeof paginateListTableMigrations === "function");
 assert(typeof paginateListTables === "function");

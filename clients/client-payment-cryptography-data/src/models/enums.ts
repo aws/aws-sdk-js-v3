@@ -153,6 +153,18 @@ export type EncryptionMode = (typeof EncryptionMode)[keyof typeof EncryptionMode
  * @public
  * @enum
  */
+export const ZkaEncryptionMode = {
+  CBC: "CBC",
+} as const;
+/**
+ * @public
+ */
+export type ZkaEncryptionMode = (typeof ZkaEncryptionMode)[keyof typeof ZkaEncryptionMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const KeyCheckValueAlgorithm = {
   ANSI_X9_24: "ANSI_X9_24",
   CMAC: "CMAC",
@@ -266,6 +278,18 @@ export const SessionKeyDerivationMode = {
  * @public
  */
 export type SessionKeyDerivationMode = (typeof SessionKeyDerivationMode)[keyof typeof SessionKeyDerivationMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const ZkaMacAlgorithm = {
+  ISO9797_ALGORITHM3: "ISO9797_ALGORITHM3",
+} as const;
+/**
+ * @public
+ */
+export type ZkaMacAlgorithm = (typeof ZkaMacAlgorithm)[keyof typeof ZkaMacAlgorithm];
 
 /**
  * @public

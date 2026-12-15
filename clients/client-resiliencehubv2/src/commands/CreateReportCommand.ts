@@ -35,6 +35,7 @@ export interface CreateReportCommandOutput extends CreateReportResponse, __Metad
  * const input = { // CreateReportRequest
  *   serviceArn: "STRING_VALUE", // required
  *   reportType: "FAILURE_MODE" || "TESTING", // required
+ *   testRunId: "STRING_VALUE",
  *   clientToken: "STRING_VALUE",
  * };
  * const command = new CreateReportCommand(input);

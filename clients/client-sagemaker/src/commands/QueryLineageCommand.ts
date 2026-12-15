@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { QueryLineageRequest, QueryLineageResponse } from "../models/models_4";
+import type { QueryLineageRequest, QueryLineageResponse } from "../models/models_5";
 import { QueryLineage$ } from "../schemas/schemas_0";
 
 /**
@@ -38,6 +38,7 @@ export interface QueryLineageCommandOutput extends QueryLineageResponse, __Metad
  *   ],
  *   Direction: "Both" || "Ascendants" || "Descendants",
  *   IncludeEdges: true || false,
+ *   IncludeSource: true || false,
  *   Filters: { // QueryFilters
  *     Types: [ // QueryTypes
  *       "STRING_VALUE",
@@ -65,6 +66,9 @@ export interface QueryLineageCommandOutput extends QueryLineageResponse, __Metad
  * //       Arn: "STRING_VALUE",
  * //       Type: "STRING_VALUE",
  * //       LineageType: "TrialComponent" || "Artifact" || "Context" || "Action",
+ * //       Source: { // VertexSource
+ * //         SourceUri: "STRING_VALUE",
+ * //       },
  * //     },
  * //   ],
  * //   Edges: [ // Edges

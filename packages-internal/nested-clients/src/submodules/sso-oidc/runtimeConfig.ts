@@ -6,6 +6,7 @@ import {
   createDefaultUserAgentProvider,
   emitWarningIfUnsupportedVersion as awsCheckVersion,
   getDefaultSocketTimeout,
+  ncDefaultConfigProvider,
   NODE_APP_ID_CONFIG_OPTIONS,
 } from "@aws-sdk/core/client";
 import { NODE_AUTH_SCHEME_PREFERENCE_OPTIONS } from "@aws-sdk/core/httpAuthSchemes";
@@ -56,7 +57,7 @@ export const getRuntimeConfig = (config: SSOOIDCClientConfig) => {
         NODE_REGION_CONFIG_OPTIONS,
         {...NODE_REGION_CONFIG_FILE_OPTIONS, ...loaderConfig}
     ),
-    requestHandler: RequestHandler.create(config?.requestHandler ?? defaultConfigProvider),
+    requestHandler: RequestHandler.create(config?.requestHandler ?? ncDefaultConfigProvider(defaultConfigProvider)),
     retryMode:
       config?.retryMode ??
       loadNodeConfig(

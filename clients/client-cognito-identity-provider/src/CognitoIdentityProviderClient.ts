@@ -165,6 +165,10 @@ import type {
   AssociateSoftwareTokenCommandInput,
   AssociateSoftwareTokenCommandOutput,
 } from "./commands/AssociateSoftwareTokenCommand";
+import type {
+  CancelPointInTimeRecoveryCommandInput,
+  CancelPointInTimeRecoveryCommandOutput,
+} from "./commands/CancelPointInTimeRecoveryCommand";
 import type { ChangePasswordCommandInput, ChangePasswordCommandOutput } from "./commands/ChangePasswordCommand";
 import type {
   CompleteWebAuthnRegistrationCommandInput,
@@ -176,6 +180,7 @@ import type {
   ConfirmForgotPasswordCommandOutput,
 } from "./commands/ConfirmForgotPasswordCommand";
 import type { ConfirmSignUpCommandInput, ConfirmSignUpCommandOutput } from "./commands/ConfirmSignUpCommand";
+import type { CreateCIMDPolicyCommandInput, CreateCIMDPolicyCommandOutput } from "./commands/CreateCIMDPolicyCommand";
 import type { CreateGroupCommandInput, CreateGroupCommandOutput } from "./commands/CreateGroupCommand";
 import type {
   CreateIdentityProviderCommandInput,
@@ -207,6 +212,7 @@ import type {
   CreateUserPoolReplicaCommandInput,
   CreateUserPoolReplicaCommandOutput,
 } from "./commands/CreateUserPoolReplicaCommand";
+import type { DeleteCIMDPolicyCommandInput, DeleteCIMDPolicyCommandOutput } from "./commands/DeleteCIMDPolicyCommand";
 import type { DeleteGroupCommandInput, DeleteGroupCommandOutput } from "./commands/DeleteGroupCommand";
 import type {
   DeleteIdentityProviderCommandInput,
@@ -248,6 +254,10 @@ import type {
   DeleteWebAuthnCredentialCommandOutput,
 } from "./commands/DeleteWebAuthnCredentialCommand";
 import type {
+  DescribeCIMDPolicyCommandInput,
+  DescribeCIMDPolicyCommandOutput,
+} from "./commands/DescribeCIMDPolicyCommand";
+import type {
   DescribeIdentityProviderCommandInput,
   DescribeIdentityProviderCommandOutput,
 } from "./commands/DescribeIdentityProviderCommand";
@@ -259,6 +269,10 @@ import type {
   DescribeManagedLoginBrandingCommandInput,
   DescribeManagedLoginBrandingCommandOutput,
 } from "./commands/DescribeManagedLoginBrandingCommand";
+import type {
+  DescribePointInTimeRecoveryCommandInput,
+  DescribePointInTimeRecoveryCommandOutput,
+} from "./commands/DescribePointInTimeRecoveryCommand";
 import type {
   DescribeResourceServerCommandInput,
   DescribeResourceServerCommandOutput,
@@ -339,12 +353,25 @@ import type {
 } from "./commands/GetUserPoolSessionConfigurationCommand";
 import type { GlobalSignOutCommandInput, GlobalSignOutCommandOutput } from "./commands/GlobalSignOutCommand";
 import type { InitiateAuthCommandInput, InitiateAuthCommandOutput } from "./commands/InitiateAuthCommand";
+import type {
+  InitiatePointInTimeRecoveryCommandInput,
+  InitiatePointInTimeRecoveryCommandOutput,
+} from "./commands/InitiatePointInTimeRecoveryCommand";
+import type { ListCIMDPoliciesCommandInput, ListCIMDPoliciesCommandOutput } from "./commands/ListCIMDPoliciesCommand";
+import type {
+  ListClientMetadataURLsCommandInput,
+  ListClientMetadataURLsCommandOutput,
+} from "./commands/ListClientMetadataURLsCommand";
 import type { ListDevicesCommandInput, ListDevicesCommandOutput } from "./commands/ListDevicesCommand";
 import type { ListGroupsCommandInput, ListGroupsCommandOutput } from "./commands/ListGroupsCommand";
 import type {
   ListIdentityProvidersCommandInput,
   ListIdentityProvidersCommandOutput,
 } from "./commands/ListIdentityProvidersCommand";
+import type {
+  ListPointInTimeRecoveriesCommandInput,
+  ListPointInTimeRecoveriesCommandOutput,
+} from "./commands/ListPointInTimeRecoveriesCommand";
 import type {
   ListResourceServersCommandInput,
   ListResourceServersCommandOutput,
@@ -422,6 +449,10 @@ import type {
 import type { SetUserSettingsCommandInput, SetUserSettingsCommandOutput } from "./commands/SetUserSettingsCommand";
 import type { SignUpCommandInput, SignUpCommandOutput } from "./commands/SignUpCommand";
 import type {
+  StartPointInTimeRecoveryCommandInput,
+  StartPointInTimeRecoveryCommandOutput,
+} from "./commands/StartPointInTimeRecoveryCommand";
+import type {
   StartUserImportJobCommandInput,
   StartUserImportJobCommandOutput,
 } from "./commands/StartUserImportJobCommand";
@@ -439,6 +470,11 @@ import type {
   UpdateAuthEventFeedbackCommandInput,
   UpdateAuthEventFeedbackCommandOutput,
 } from "./commands/UpdateAuthEventFeedbackCommand";
+import type { UpdateCIMDPolicyCommandInput, UpdateCIMDPolicyCommandOutput } from "./commands/UpdateCIMDPolicyCommand";
+import type {
+  UpdateClientMetadataURLStateCommandInput,
+  UpdateClientMetadataURLStateCommandOutput,
+} from "./commands/UpdateClientMetadataURLStateCommand";
 import type {
   UpdateDeviceStatusCommandInput,
   UpdateDeviceStatusCommandOutput,
@@ -534,11 +570,13 @@ export type ServiceInputTypes =
   | AdminUpdateUserAttributesCommandInput
   | AdminUserGlobalSignOutCommandInput
   | AssociateSoftwareTokenCommandInput
+  | CancelPointInTimeRecoveryCommandInput
   | ChangePasswordCommandInput
   | CompleteWebAuthnRegistrationCommandInput
   | ConfirmDeviceCommandInput
   | ConfirmForgotPasswordCommandInput
   | ConfirmSignUpCommandInput
+  | CreateCIMDPolicyCommandInput
   | CreateGroupCommandInput
   | CreateIdentityProviderCommandInput
   | CreateManagedLoginBrandingCommandInput
@@ -549,6 +587,7 @@ export type ServiceInputTypes =
   | CreateUserPoolCommandInput
   | CreateUserPoolDomainCommandInput
   | CreateUserPoolReplicaCommandInput
+  | DeleteCIMDPolicyCommandInput
   | DeleteGroupCommandInput
   | DeleteIdentityProviderCommandInput
   | DeleteManagedLoginBrandingCommandInput
@@ -562,9 +601,11 @@ export type ServiceInputTypes =
   | DeleteUserPoolDomainCommandInput
   | DeleteUserPoolReplicaCommandInput
   | DeleteWebAuthnCredentialCommandInput
+  | DescribeCIMDPolicyCommandInput
   | DescribeIdentityProviderCommandInput
   | DescribeManagedLoginBrandingByClientCommandInput
   | DescribeManagedLoginBrandingCommandInput
+  | DescribePointInTimeRecoveryCommandInput
   | DescribeResourceServerCommandInput
   | DescribeRiskConfigurationCommandInput
   | DescribeTermsByClientCommandInput
@@ -594,9 +635,13 @@ export type ServiceInputTypes =
   | GetUserPoolSessionConfigurationCommandInput
   | GlobalSignOutCommandInput
   | InitiateAuthCommandInput
+  | InitiatePointInTimeRecoveryCommandInput
+  | ListCIMDPoliciesCommandInput
+  | ListClientMetadataURLsCommandInput
   | ListDevicesCommandInput
   | ListGroupsCommandInput
   | ListIdentityProvidersCommandInput
+  | ListPointInTimeRecoveriesCommandInput
   | ListResourceServersCommandInput
   | ListTagsForResourceCommandInput
   | ListTermsCommandInput
@@ -622,12 +667,15 @@ export type ServiceInputTypes =
   | SetUserPoolSessionConfigurationCommandInput
   | SetUserSettingsCommandInput
   | SignUpCommandInput
+  | StartPointInTimeRecoveryCommandInput
   | StartUserImportJobCommandInput
   | StartWebAuthnRegistrationCommandInput
   | StopUserImportJobCommandInput
   | TagResourceCommandInput
   | UntagResourceCommandInput
   | UpdateAuthEventFeedbackCommandInput
+  | UpdateCIMDPolicyCommandInput
+  | UpdateClientMetadataURLStateCommandInput
   | UpdateDeviceStatusCommandInput
   | UpdateGroupCommandInput
   | UpdateIdentityProviderCommandInput
@@ -680,11 +728,13 @@ export type ServiceOutputTypes =
   | AdminUpdateUserAttributesCommandOutput
   | AdminUserGlobalSignOutCommandOutput
   | AssociateSoftwareTokenCommandOutput
+  | CancelPointInTimeRecoveryCommandOutput
   | ChangePasswordCommandOutput
   | CompleteWebAuthnRegistrationCommandOutput
   | ConfirmDeviceCommandOutput
   | ConfirmForgotPasswordCommandOutput
   | ConfirmSignUpCommandOutput
+  | CreateCIMDPolicyCommandOutput
   | CreateGroupCommandOutput
   | CreateIdentityProviderCommandOutput
   | CreateManagedLoginBrandingCommandOutput
@@ -695,6 +745,7 @@ export type ServiceOutputTypes =
   | CreateUserPoolCommandOutput
   | CreateUserPoolDomainCommandOutput
   | CreateUserPoolReplicaCommandOutput
+  | DeleteCIMDPolicyCommandOutput
   | DeleteGroupCommandOutput
   | DeleteIdentityProviderCommandOutput
   | DeleteManagedLoginBrandingCommandOutput
@@ -708,9 +759,11 @@ export type ServiceOutputTypes =
   | DeleteUserPoolDomainCommandOutput
   | DeleteUserPoolReplicaCommandOutput
   | DeleteWebAuthnCredentialCommandOutput
+  | DescribeCIMDPolicyCommandOutput
   | DescribeIdentityProviderCommandOutput
   | DescribeManagedLoginBrandingByClientCommandOutput
   | DescribeManagedLoginBrandingCommandOutput
+  | DescribePointInTimeRecoveryCommandOutput
   | DescribeResourceServerCommandOutput
   | DescribeRiskConfigurationCommandOutput
   | DescribeTermsByClientCommandOutput
@@ -740,9 +793,13 @@ export type ServiceOutputTypes =
   | GetUserPoolSessionConfigurationCommandOutput
   | GlobalSignOutCommandOutput
   | InitiateAuthCommandOutput
+  | InitiatePointInTimeRecoveryCommandOutput
+  | ListCIMDPoliciesCommandOutput
+  | ListClientMetadataURLsCommandOutput
   | ListDevicesCommandOutput
   | ListGroupsCommandOutput
   | ListIdentityProvidersCommandOutput
+  | ListPointInTimeRecoveriesCommandOutput
   | ListResourceServersCommandOutput
   | ListTagsForResourceCommandOutput
   | ListTermsCommandOutput
@@ -768,12 +825,15 @@ export type ServiceOutputTypes =
   | SetUserPoolSessionConfigurationCommandOutput
   | SetUserSettingsCommandOutput
   | SignUpCommandOutput
+  | StartPointInTimeRecoveryCommandOutput
   | StartUserImportJobCommandOutput
   | StartWebAuthnRegistrationCommandOutput
   | StopUserImportJobCommandOutput
   | TagResourceCommandOutput
   | UntagResourceCommandOutput
   | UpdateAuthEventFeedbackCommandOutput
+  | UpdateCIMDPolicyCommandOutput
+  | UpdateClientMetadataURLStateCommandOutput
   | UpdateDeviceStatusCommandOutput
   | UpdateGroupCommandOutput
   | UpdateIdentityProviderCommandOutput

@@ -23,8 +23,9 @@ export interface UpdateWorkspaceVisibilityCommandInput extends UpdateWorkspaceVi
 export interface UpdateWorkspaceVisibilityCommandOutput extends UpdateWorkspaceVisibilityResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the visibility setting of a workspace, controlling whether it is available to all users, assigned users
- *    only, or none.</p>
+ * <p>Updates the visibility setting of a workspace. The setting controls whether the workspace is available to all
+ *    users, only to assigned users and routing profiles, to end customers who sign in with a customer profile, or to no
+ *    one.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -36,7 +37,7 @@ export interface UpdateWorkspaceVisibilityCommandOutput extends UpdateWorkspaceV
  * const input = { // UpdateWorkspaceVisibilityRequest
  *   InstanceId: "STRING_VALUE", // required
  *   WorkspaceId: "STRING_VALUE", // required
- *   Visibility: "ALL" || "ASSIGNED" || "NONE", // required
+ *   Visibility: "ALL" || "ASSIGNED" || "PUBLIC" || "NONE", // required
  * };
  * const command = new UpdateWorkspaceVisibilityCommand(input);
  * const response = await client.send(command);

@@ -40,7 +40,7 @@ export interface DescribeWorkspaceCommandOutput extends DescribeWorkspaceRespons
  * const response = await client.send(command);
  * // { // DescribeWorkspaceResponse
  * //   Workspace: { // Workspace
- * //     Visibility: "ALL" || "ASSIGNED" || "NONE",
+ * //     Visibility: "ALL" || "ASSIGNED" || "PUBLIC" || "NONE",
  * //     Id: "STRING_VALUE", // required
  * //     Name: "STRING_VALUE", // required
  * //     Arn: "STRING_VALUE", // required

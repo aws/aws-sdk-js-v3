@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/checksums",
-  "version": "3.1002.5",
+  "version": "3.1002.10",
   "description": "Checksum algorithms and flexible checksums middleware for the AWS SDK",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/checksums",
   "license": "Apache-2.0",
@@ -122,10 +122,10 @@
     "test:e2e:watch": "yarn g:vitest watch -c vitest.config.e2e.mts"
   },
   "dependencies": {
-    "@aws-sdk/core": "workspace:^3.981.0",
-    "@aws-sdk/types": "workspace:^3.975.1",
-    "@smithy/core": "^3.40.0",
-    "@smithy/types": "^4.20.0",
+    "@aws-sdk/core": "workspace:^3.982.0",
+    "@aws-sdk/types": "workspace:^3.975.2",
+    "@smithy/core": "^3.42.0",
+    "@smithy/types": "^4.21.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {

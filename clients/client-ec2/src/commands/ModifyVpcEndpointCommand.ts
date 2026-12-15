@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ModifyVpcEndpointRequest, ModifyVpcEndpointResult } from "../models/models_7";
+import type { ModifyVpcEndpointRequest, ModifyVpcEndpointResult } from "../models/models_8";
 import { ModifyVpcEndpoint$ } from "../schemas/schemas_0";
 
 /**

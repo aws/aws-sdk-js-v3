@@ -44,6 +44,7 @@ export type FrameSamplingMode = (typeof FrameSamplingMode)[keyof typeof FrameSam
  * @enum
  */
 export const TranscriptionLanguage = {
+  ARA: "ara",
   DEU: "deu",
   ENG: "eng",
   ENG_AU: "eng-au",
@@ -118,6 +119,7 @@ export type ContextType = (typeof ContextType)[keyof typeof ContextType];
  * @enum
  */
 export const DictionaryLanguage = {
+  ARA: "ara",
   DEU: "deu",
   ENG: "eng",
   FRA: "fra",
@@ -227,6 +229,8 @@ export type ScheduleActionStatus = (typeof ScheduleActionStatus)[keyof typeof Sc
 export const DataSourceSport = {
   AMERICAN_FOOTBALL: "american-football",
   BASKETBALL: "basketball",
+  ICE_HOCKEY: "ice-hockey",
+  SOCCER: "soccer",
 } as const;
 /**
  * @public

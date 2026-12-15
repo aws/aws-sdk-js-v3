@@ -89,6 +89,14 @@ export interface DescribeScheduleCommandOutput extends DescribeScheduleResponse,
  * //           PasswordParam: "STRING_VALUE",
  * //           Url: "STRING_VALUE",
  * //           Username: "STRING_VALUE",
+ * //           Overlays: [ // __listOfMotionGraphicsOverlayActivateSettings
+ * //             { // MotionGraphicsOverlayActivateSettings
+ * //               Name: "STRING_VALUE", // required
+ * //               PasswordParam: "STRING_VALUE",
+ * //               Url: "STRING_VALUE", // required
+ * //               Username: "STRING_VALUE",
+ * //             },
+ * //           ],
  * //         },
  * //         MotionGraphicsImageDeactivateSettings: {},
  * //         PauseStateSettings: { // PauseStateScheduleActionSettings

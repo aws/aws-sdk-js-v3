@@ -73,6 +73,14 @@ import type {
 import type { CreateSystemCommandInput, CreateSystemCommandOutput } from "./commands/CreateSystemCommand";
 import type { CreateTestCommandInput, CreateTestCommandOutput } from "./commands/CreateTestCommand";
 import type {
+  CreateTestTemplateCommandInput,
+  CreateTestTemplateCommandOutput,
+} from "./commands/CreateTestTemplateCommand";
+import type {
+  CreateTestTemplateVersionCommandInput,
+  CreateTestTemplateVersionCommandOutput,
+} from "./commands/CreateTestTemplateVersionCommand";
+import type {
   CreateUserJourneyCommandInput,
   CreateUserJourneyCommandOutput,
 } from "./commands/CreateUserJourneyCommand";
@@ -98,6 +106,10 @@ import type {
   DeleteTestSourcesCommandOutput,
 } from "./commands/DeleteTestSourcesCommand";
 import type {
+  DeleteTestTemplateCommandInput,
+  DeleteTestTemplateCommandOutput,
+} from "./commands/DeleteTestTemplateCommand";
+import type {
   DeleteUserJourneyCommandInput,
   DeleteUserJourneyCommandOutput,
 } from "./commands/DeleteUserJourneyCommand";
@@ -110,6 +122,14 @@ import type {
   GetFailureModeFindingCommandOutput,
 } from "./commands/GetFailureModeFindingCommand";
 import type { GetPolicyCommandInput, GetPolicyCommandOutput } from "./commands/GetPolicyCommand";
+import type {
+  GetResilienceScoreCommandInput,
+  GetResilienceScoreCommandOutput,
+} from "./commands/GetResilienceScoreCommand";
+import type {
+  GetScoringConfigurationCommandInput,
+  GetScoringConfigurationCommandOutput,
+} from "./commands/GetScoringConfigurationCommand";
 import type { GetServiceCommandInput, GetServiceCommandOutput } from "./commands/GetServiceCommand";
 import type { GetSystemCommandInput, GetSystemCommandOutput } from "./commands/GetSystemCommand";
 import type { GetTestCommandInput, GetTestCommandOutput } from "./commands/GetTestCommand";
@@ -147,6 +167,10 @@ import type {
 } from "./commands/ListServiceFunctionsCommand";
 import type { ListServicesCommandInput, ListServicesCommandOutput } from "./commands/ListServicesCommand";
 import type {
+  ListServiceScoreEventsCommandInput,
+  ListServiceScoreEventsCommandOutput,
+} from "./commands/ListServiceScoreEventsCommand";
+import type {
   ListServiceTopologyEdgesCommandInput,
   ListServiceTopologyEdgesCommandOutput,
 } from "./commands/ListServiceTopologyEdgesCommand";
@@ -179,7 +203,15 @@ import type {
   ListTestTemplatesCommandInput,
   ListTestTemplatesCommandOutput,
 } from "./commands/ListTestTemplatesCommand";
+import type {
+  ListTestTemplateVersionsCommandInput,
+  ListTestTemplateVersionsCommandOutput,
+} from "./commands/ListTestTemplateVersionsCommand";
 import type { ListUserJourneysCommandInput, ListUserJourneysCommandOutput } from "./commands/ListUserJourneysCommand";
+import type {
+  PutScoringConfigurationCommandInput,
+  PutScoringConfigurationCommandOutput,
+} from "./commands/PutScoringConfigurationCommand";
 import type { PutTestSourcesCommandInput, PutTestSourcesCommandOutput } from "./commands/PutTestSourcesCommand";
 import type {
   StartDependencyInsightsCommandInput,
@@ -208,6 +240,10 @@ import type {
 import type { UpdateSystemCommandInput, UpdateSystemCommandOutput } from "./commands/UpdateSystemCommand";
 import type { UpdateTestCommandInput, UpdateTestCommandOutput } from "./commands/UpdateTestCommand";
 import type {
+  UpdateTestTemplateCommandInput,
+  UpdateTestTemplateCommandOutput,
+} from "./commands/UpdateTestTemplateCommand";
+import type {
   UpdateUserJourneyCommandInput,
   UpdateUserJourneyCommandOutput,
 } from "./commands/UpdateUserJourneyCommand";
@@ -235,6 +271,8 @@ export type ServiceInputTypes =
   | CreateServiceFunctionResourcesCommandInput
   | CreateSystemCommandInput
   | CreateTestCommandInput
+  | CreateTestTemplateCommandInput
+  | CreateTestTemplateVersionCommandInput
   | CreateUserJourneyCommandInput
   | DeleteAssertionCommandInput
   | DeleteInputSourceCommandInput
@@ -245,10 +283,13 @@ export type ServiceInputTypes =
   | DeleteSystemCommandInput
   | DeleteTestCommandInput
   | DeleteTestSourcesCommandInput
+  | DeleteTestTemplateCommandInput
   | DeleteUserJourneyCommandInput
   | GetDependencyInsightsCommandInput
   | GetFailureModeFindingCommandInput
   | GetPolicyCommandInput
+  | GetResilienceScoreCommandInput
+  | GetScoringConfigurationCommandInput
   | GetServiceCommandInput
   | GetSystemCommandInput
   | GetTestCommandInput
@@ -269,6 +310,7 @@ export type ServiceInputTypes =
   | ListResourcesCommandInput
   | ListServiceEventsCommandInput
   | ListServiceFunctionsCommandInput
+  | ListServiceScoreEventsCommandInput
   | ListServiceTopologyEdgesCommandInput
   | ListServicesCommandInput
   | ListSystemEventsCommandInput
@@ -280,9 +322,11 @@ export type ServiceInputTypes =
   | ListTestRunSourcesCommandInput
   | ListTestRunsCommandInput
   | ListTestSourcesCommandInput
+  | ListTestTemplateVersionsCommandInput
   | ListTestTemplatesCommandInput
   | ListTestsCommandInput
   | ListUserJourneysCommandInput
+  | PutScoringConfigurationCommandInput
   | PutTestSourcesCommandInput
   | StartDependencyInsightsCommandInput
   | StartFailureModeAssessmentCommandInput
@@ -298,6 +342,7 @@ export type ServiceInputTypes =
   | UpdateServiceFunctionCommandInput
   | UpdateSystemCommandInput
   | UpdateTestCommandInput
+  | UpdateTestTemplateCommandInput
   | UpdateUserJourneyCommandInput;
 
 /**
@@ -313,6 +358,8 @@ export type ServiceOutputTypes =
   | CreateServiceFunctionResourcesCommandOutput
   | CreateSystemCommandOutput
   | CreateTestCommandOutput
+  | CreateTestTemplateCommandOutput
+  | CreateTestTemplateVersionCommandOutput
   | CreateUserJourneyCommandOutput
   | DeleteAssertionCommandOutput
   | DeleteInputSourceCommandOutput
@@ -323,10 +370,13 @@ export type ServiceOutputTypes =
   | DeleteSystemCommandOutput
   | DeleteTestCommandOutput
   | DeleteTestSourcesCommandOutput
+  | DeleteTestTemplateCommandOutput
   | DeleteUserJourneyCommandOutput
   | GetDependencyInsightsCommandOutput
   | GetFailureModeFindingCommandOutput
   | GetPolicyCommandOutput
+  | GetResilienceScoreCommandOutput
+  | GetScoringConfigurationCommandOutput
   | GetServiceCommandOutput
   | GetSystemCommandOutput
   | GetTestCommandOutput
@@ -347,6 +397,7 @@ export type ServiceOutputTypes =
   | ListResourcesCommandOutput
   | ListServiceEventsCommandOutput
   | ListServiceFunctionsCommandOutput
+  | ListServiceScoreEventsCommandOutput
   | ListServiceTopologyEdgesCommandOutput
   | ListServicesCommandOutput
   | ListSystemEventsCommandOutput
@@ -358,9 +409,11 @@ export type ServiceOutputTypes =
   | ListTestRunSourcesCommandOutput
   | ListTestRunsCommandOutput
   | ListTestSourcesCommandOutput
+  | ListTestTemplateVersionsCommandOutput
   | ListTestTemplatesCommandOutput
   | ListTestsCommandOutput
   | ListUserJourneysCommandOutput
+  | PutScoringConfigurationCommandOutput
   | PutTestSourcesCommandOutput
   | StartDependencyInsightsCommandOutput
   | StartFailureModeAssessmentCommandOutput
@@ -376,6 +429,7 @@ export type ServiceOutputTypes =
   | UpdateServiceFunctionCommandOutput
   | UpdateSystemCommandOutput
   | UpdateTestCommandOutput
+  | UpdateTestTemplateCommandOutput
   | UpdateUserJourneyCommandOutput;
 
 /**

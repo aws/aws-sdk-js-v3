@@ -138,10 +138,22 @@ export interface DescribeProgramCommandOutput extends DescribeProgramResponse, _
  * //             },
  * //           ],
  * //           DurationMillis: Number("long"),
+ * //           Scte35Markers: { // Scte35Markers
+ * //             ProgramStartEndMarkers: { // ProgramStartEndMarkers
+ * //               SegmentationUpidType: Number("int"), // required
+ * //               SegmentationUpid: "STRING_VALUE", // required
+ * //             },
+ * //           },
  * //         },
  * //       ],
  * //     },
  * //   ],
+ * //   Scte35Markers: {
+ * //     ProgramStartEndMarkers: {
+ * //       SegmentationUpidType: Number("int"), // required
+ * //       SegmentationUpid: "STRING_VALUE", // required
+ * //     },
+ * //   },
  * //   Tags: { // __mapOf__string
  * //     "<keys>": "STRING_VALUE",
  * //   },

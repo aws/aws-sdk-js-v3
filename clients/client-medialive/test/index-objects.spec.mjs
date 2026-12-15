@@ -9,7 +9,10 @@ import {
   AacVbrQuality,
   AbWatermarkerIdLength,
   AbWatermarkingCustomProfile$,
+  AbWatermarkingFrequencyMode,
   AbWatermarkingProfile,
+  AbWatermarkingVmaskPreset,
+  AbWatermarkingVmaskProfile$,
   Ac3AttenuationControl,
   Ac3BitstreamMode,
   Ac3CodingMode,
@@ -403,6 +406,7 @@ import {
   DisabledLockingSettings$,
   DolbyEProgramSelection,
   DolbyVision81Settings$,
+  DolbyVision84Settings$,
   DvbDashAccessibility,
   DvbNitSettings$,
   DvbSdtOutputSdt,
@@ -444,6 +448,7 @@ import {
   EmbeddedConvert608To708,
   EmbeddedDestinationSettings$,
   EmbeddedDestinationStyleControl,
+  EmbeddedModeType,
   EmbeddedPlusScte20DestinationSettings$,
   EmbeddedScte20Detection,
   EmbeddedSourceSettings$,
@@ -677,6 +682,9 @@ import {
   IpPool$,
   IpPoolCreateRequest$,
   IpPoolUpdateRequest$,
+  JpegXsInputMaximumBitrate,
+  JpegXsInputResolution,
+  JpegXsInputSpecification$,
   KeyProviderSettings$,
   LastFrameClippingBehavior,
   LinkedChannelSettings$,
@@ -836,6 +844,8 @@ import {
   MotionGraphicsConfiguration$,
   MotionGraphicsDeactivateScheduleActionSettings$,
   MotionGraphicsInsertion,
+  MotionGraphicsOverlay$,
+  MotionGraphicsOverlayActivateSettings$,
   MotionGraphicsSettings$,
   Mp2CodingMode,
   Mp2Settings$,
@@ -1289,6 +1299,7 @@ import {
   WavSettings$,
   WebvttDestinationSettings$,
   WebvttDestinationStyleControl,
+  WebvttSourceSettings$,
 } from "../dist-cjs/index.js";
 import assert from "node:assert";
 // clients
@@ -1544,6 +1555,7 @@ assert(typeof UpdateSdiSource$ === "object");
 // structural schemas
 assert(typeof AacSettings$ === "object");
 assert(typeof AbWatermarkingCustomProfile$ === "object");
+assert(typeof AbWatermarkingVmaskProfile$ === "object");
 assert(typeof Ac3Settings$ === "object");
 assert(typeof AcceptInputDeviceTransferRequest$ === "object");
 assert(typeof AcceptInputDeviceTransferResponse$ === "object");
@@ -1742,6 +1754,7 @@ assert(typeof DescribeThumbnailsRequest$ === "object");
 assert(typeof DescribeThumbnailsResponse$ === "object");
 assert(typeof DisabledLockingSettings$ === "object");
 assert(typeof DolbyVision81Settings$ === "object");
+assert(typeof DolbyVision84Settings$ === "object");
 assert(typeof DvbNitSettings$ === "object");
 assert(typeof DvbSdtSettings$ === "object");
 assert(typeof DvbSubDestinationSettings$ === "object");
@@ -1849,6 +1862,7 @@ assert(typeof InterfaceMappingUpdateRequest$ === "object");
 assert(typeof IpPool$ === "object");
 assert(typeof IpPoolCreateRequest$ === "object");
 assert(typeof IpPoolUpdateRequest$ === "object");
+assert(typeof JpegXsInputSpecification$ === "object");
 assert(typeof KeyProviderSettings$ === "object");
 assert(typeof LinkedChannelSettings$ === "object");
 assert(typeof ListAlertsRequest$ === "object");
@@ -1926,6 +1940,8 @@ assert(typeof MonitorDeployment$ === "object");
 assert(typeof MotionGraphicsActivateScheduleActionSettings$ === "object");
 assert(typeof MotionGraphicsConfiguration$ === "object");
 assert(typeof MotionGraphicsDeactivateScheduleActionSettings$ === "object");
+assert(typeof MotionGraphicsOverlay$ === "object");
+assert(typeof MotionGraphicsOverlayActivateSettings$ === "object");
 assert(typeof MotionGraphicsSettings$ === "object");
 assert(typeof Mp2Settings$ === "object");
 assert(typeof Mpeg2FilterSettings$ === "object");
@@ -2148,6 +2164,7 @@ assert(typeof VpcOutputSettings$ === "object");
 assert(typeof VpcOutputSettingsDescription$ === "object");
 assert(typeof WavSettings$ === "object");
 assert(typeof WebvttDestinationSettings$ === "object");
+assert(typeof WebvttSourceSettings$ === "object");
 // enums
 assert(typeof AacCodingMode === "object");
 assert(typeof AacInputType === "object");
@@ -2157,7 +2174,9 @@ assert(typeof AacRawFormat === "object");
 assert(typeof AacSpec === "object");
 assert(typeof AacVbrQuality === "object");
 assert(typeof AbWatermarkerIdLength === "object");
+assert(typeof AbWatermarkingFrequencyMode === "object");
 assert(typeof AbWatermarkingProfile === "object");
+assert(typeof AbWatermarkingVmaskPreset === "object");
 assert(typeof Ac3AttenuationControl === "object");
 assert(typeof Ac3BitstreamMode === "object");
 assert(typeof Ac3CodingMode === "object");
@@ -2258,6 +2277,7 @@ assert(typeof EbuTtDDestinationStyleControl === "object");
 assert(typeof EbuTtDFillLineGapControl === "object");
 assert(typeof EmbeddedConvert608To708 === "object");
 assert(typeof EmbeddedDestinationStyleControl === "object");
+assert(typeof EmbeddedModeType === "object");
 assert(typeof EmbeddedScte20Detection === "object");
 assert(typeof EnrichmentMethod === "object");
 assert(typeof EventBridgeRuleTemplateEventType === "object");
@@ -2378,6 +2398,8 @@ assert(typeof InputSourceType === "object");
 assert(typeof InputState === "object");
 assert(typeof InputTimecodeSource === "object");
 assert(typeof InputType === "object");
+assert(typeof JpegXsInputMaximumBitrate === "object");
+assert(typeof JpegXsInputResolution === "object");
 assert(typeof LastFrameClippingBehavior === "object");
 assert(typeof LinkedChannelType === "object");
 assert(typeof LogLevel === "object");

@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   ModifyTransitGatewayPolicyTableEntryRequest,
   ModifyTransitGatewayPolicyTableEntryResult,
-} from "../models/models_7";
+} from "../models/models_8";
 import { ModifyTransitGatewayPolicyTableEntry$ } from "../schemas/schemas_0";
 
 /**

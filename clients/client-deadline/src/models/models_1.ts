@@ -17,6 +17,8 @@ import type {
   QueueLimitAssociationStatus,
   QueueStatus,
   SearchTermMatchingType,
+  SessionActionStatus,
+  SessionLifecycleStatus,
   SessionLifecycleTargetStatus,
   SessionsStatisticsAggregationStatus,
   SortOrder,
@@ -46,9 +48,194 @@ import type {
   JobRunAsUser,
   ParameterSpace,
   SchedulingConfiguration,
+  SessionActionDefinitionSummary,
   StorageProfileSummary,
   TaskParameterValue,
+  TaskRunManifestPropertiesResponse,
 } from "./models_0";
+
+/**
+ * The details of a session action.
+ * @public
+ */
+export interface SessionActionSummary {
+  /**
+   * The session action ID.
+   * @public
+   */
+  sessionActionId: string | undefined;
+
+  /**
+   * The status of the session action.
+   * @public
+   */
+  status: SessionActionStatus | undefined;
+
+  /**
+   * The date and time the resource started running.
+   * @public
+   */
+  startedAt?: Date | undefined;
+
+  /**
+   * The date and time the resource ended running.
+   * @public
+   */
+  endedAt?: Date | undefined;
+
+  /**
+   * The Linux timestamp of the last date and time that the session action was updated.
+   * @public
+   */
+  workerUpdatedAt?: Date | undefined;
+
+  /**
+   * The completion percentage for the session action.
+   * @public
+   */
+  progressPercent?: number | undefined;
+
+  /**
+   * The list of manifest properties that describe file attachments for the task run.
+   * @public
+   */
+  manifests?: TaskRunManifestPropertiesResponse[] | undefined;
+
+  /**
+   * The session action definition.
+   * @public
+   */
+  definition: SessionActionDefinitionSummary | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSessionActionsResponse {
+  /**
+   * The session actions.
+   * @public
+   */
+  sessionActions: SessionActionSummary[] | undefined;
+
+  /**
+   * If Deadline Cloud returns <code>nextToken</code>, then there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. To retrieve the next page, call the operation again using the returned token. Keep all other arguments unchanged. If no results remain, then <code>nextToken</code> is set to <code>null</code>. Each pagination token expires after 24 hours. If you provide a token that isn't valid, then you receive an HTTP 400 <code>ValidationException</code> error.
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSessionsRequest {
+  /**
+   * The farm ID for the list of sessions.
+   * @public
+   */
+  farmId: string | undefined;
+
+  /**
+   * The queue ID for the list of sessions
+   * @public
+   */
+  queueId: string | undefined;
+
+  /**
+   * The job ID for the list of sessions.
+   * @public
+   */
+  jobId: string | undefined;
+
+  /**
+   * The token for the next set of results, or <code>null</code> to start from the beginning.
+   * @public
+   */
+  nextToken?: string | undefined;
+
+  /**
+   * The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
+   * @public
+   */
+  maxResults?: number | undefined;
+}
+
+/**
+ * The summary of a session.
+ * @public
+ */
+export interface SessionSummary {
+  /**
+   * The session ID.
+   * @public
+   */
+  sessionId: string | undefined;
+
+  /**
+   * The fleet ID.
+   * @public
+   */
+  fleetId: string | undefined;
+
+  /**
+   * The worker ID.
+   * @public
+   */
+  workerId: string | undefined;
+
+  /**
+   * The date and time the resource started running.
+   * @public
+   */
+  startedAt: Date | undefined;
+
+  /**
+   * The life cycle status for the session.
+   * @public
+   */
+  lifecycleStatus: SessionLifecycleStatus | undefined;
+
+  /**
+   * The date and time the resource ended running.
+   * @public
+   */
+  endedAt?: Date | undefined;
+
+  /**
+   * The target life cycle status for the session.
+   * @public
+   */
+  targetLifecycleStatus?: SessionLifecycleTargetStatus | undefined;
+
+  /**
+   * The date and time the resource was updated.
+   * @public
+   */
+  updatedAt?: Date | undefined;
+
+  /**
+   * The user or system that updated this resource.
+   * @public
+   */
+  updatedBy?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSessionsResponse {
+  /**
+   * The sessions on the list.
+   * @public
+   */
+  sessions: SessionSummary[] | undefined;
+
+  /**
+   * If Deadline Cloud returns <code>nextToken</code>, then there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. To retrieve the next page, call the operation again using the returned token. Keep all other arguments unchanged. If no results remain, then <code>nextToken</code> is set to <code>null</code>. Each pagination token expires after 24 hours. If you provide a token that isn't valid, then you receive an HTTP 400 <code>ValidationException</code> error.
+   * @public
+   */
+  nextToken?: string | undefined;
+}
 
 /**
  * @public
@@ -1604,6 +1791,12 @@ export interface Statistics {
    * @public
    */
   aggregationEndTime?: Date | undefined;
+
+  /**
+   * The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the usage occurred.
+   * @public
+   */
+  region?: string | undefined;
 }
 
 /**

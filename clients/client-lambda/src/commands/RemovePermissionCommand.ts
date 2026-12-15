@@ -59,6 +59,9 @@ export interface RemovePermissionCommandOutput extends __MetadataBearer {}
  * @throws {@link PublicPolicyException} (client fault)
  *  <p>The resource-based policy you tried to add to the Lambda resource would grant public access to it, which isn't allowed.</p>
  *
+ * @throws {@link ResourceConflictException} (client fault)
+ *  <p>The resource already exists, or another operation is in progress.</p>
+ *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  <p>The resource specified in the request does not exist.</p>
  *

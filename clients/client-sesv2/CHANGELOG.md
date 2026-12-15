@@ -3,6 +3,164 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
+
+
+### Features
+
+* **client-sesv2:** Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set. ([d1aa04e](https://github.com/aws/aws-sdk-js-v3/commit/d1aa04e87740d7ee09dbc0e8f2791176eeba410f))
+
+
+
+
+
+# [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1184.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1183.0...v3.1184.0) (2026-12-02)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1183.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1182.0...v3.1183.0) (2026-12-01)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1181.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1180.0...v3.1181.0) (2026-11-30)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1178.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1177.0...v3.1178.0) (2026-11-25)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1177.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1176.0...v3.1177.0) (2026-11-24)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1176.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1175.0...v3.1176.0) (2026-11-23)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1175.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1174.0...v3.1175.0) (2026-11-21)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1174.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1173.0...v3.1174.0) (2026-11-20)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1173.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1172.0...v3.1173.0) (2026-11-19)
+
+**Note:** Version bump only for package @aws-sdk/client-sesv2
+
+
+
+
+
+# [3.1172.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1171.0...v3.1172.0) (2026-11-18)
+
+
+### Features
+
+* **client-sesv2:** This release adds support for Spillover Routing in Amazon SES. ([f3c70a6](https://github.com/aws/aws-sdk-js-v3/commit/f3c70a6962453fb1c374b1ca95c34dd2c9de061a))
+
+
+
+
+
 # [3.1171.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1170.0...v3.1171.0) (2026-11-17)
 
 **Note:** Version bump only for package @aws-sdk/client-sesv2

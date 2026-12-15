@@ -5,8 +5,11 @@ const _CCO = "CreateClusterOutput";
 const _CE = "ConflictException";
 const _CL = "ClusterList";
 const _CS = "ClusterSummary";
+const _CSD = "ClusterSourceDetails";
 const _CSI = "CreateStreamInput";
 const _CSO = "CreateStreamOutput";
+const _CSR = "ClusterStatusReason";
+const _CSl = "ClusterSource";
 const _CSr = "CreateStream";
 const _DC = "DeleteCluster";
 const _DCI = "DeleteClusterInput";
@@ -49,12 +52,17 @@ const _MRP = "MultiRegionProperties";
 const _PCP = "PutClusterPolicy";
 const _PCPI = "PutClusterPolicyInput";
 const _PCPO = "PutClusterPolicyOutput";
+const _PITS = "PointInTimeSource";
+const _PITSD = "PointInTimeSourceDetails";
+const _PITT = "PointInTimeTarget";
 const _RA = "Retry-After";
+const _RD = "RecoveryDetails";
 const _RNFE = "ResourceNotFoundException";
 const _SL = "StreamList";
 const _SQEE = "ServiceQuotaExceededException";
 const _SR = "StatusReason";
 const _SS = "StreamSummary";
+const _T = "Timespec";
 const _TD = "TargetDefinition";
 const _TE = "ThrottlingException";
 const _TR = "TagResource";
@@ -71,15 +79,18 @@ const _a = "arn";
 const _bPLSC = "bypassPolicyLockoutSafetyCheck";
 const _c = "client";
 const _cI = "clusterIdentifier";
+const _cPP = "creationProgressPercent";
 const _cT = "clientToken";
 const _cTr = "creationTime";
 const _cVE = "clusterVpcEndpoint";
 const _cl = "clusters";
 const _ct = "client-token";
 const _dPE = "deletionProtectionEnabled";
+const _dT = "deletionTime";
 const _e = "error";
 const _eD = "encryptionDetails";
 const _ePV = "expectedPolicyVersion";
+const _eRT = "earliestRecoverableTime";
 const _eS = "encryptionStatus";
 const _eT = "encryptionType";
 const _en = "endpoint";
@@ -91,7 +102,9 @@ const _hE = "httpError";
 const _hH = "httpHeader";
 const _hQ = "httpQuery";
 const _i = "identifier";
+const _iD = "includeDeleted";
 const _iT = "idempotencyToken";
+const _id = "include-deleted";
 const _k = "kinesis";
 const _kEK = "kmsEncryptionKey";
 const _kKA = "kmsKeyArn";
@@ -101,31 +114,43 @@ const _mGe = "metricGroup";
 const _mR = "maxResults";
 const _mRP = "multiRegionProperties";
 const _mr = "max-results";
-const _n = "name";
+const _n = "nanoseconds";
 const _nT = "nextToken";
+const _na = "name";
 const _nt = "next-token";
 const _o = "ordering";
 const _p = "policy";
+const _pIT = "pointInTime";
 const _pV = "policyVersion";
 const _qC = "quotaCode";
 const _r = "reason";
 const _rA = "roleArn";
 const _rAS = "retryAfterSeconds";
 const _rAe = "resourceArn";
+const _rD = "recoveryDetails";
 const _rI = "resourceId";
+const _rPID = "recoveryPeriodInDays";
 const _rT = "resourceType";
+const _rU = "recoverableUntil";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.dsql";
 const _sA = "streamArn";
 const _sC = "serviceCode";
+const _sCA = "sourceClusterArn";
+const _sCI = "sourceClusterIdentifier";
 const _sI = "streamIdentifier";
 const _sN = "serviceName";
 const _sR = "statusReason";
 const _se = "server";
+const _sec = "seconds";
+const _so = "source";
 const _st = "status";
 const _str = "streams";
 const _t = "tags";
 const _tD = "targetDefinition";
 const _tK = "tagKeys";
+const _ta = "target";
+const _ti = "timestamp";
+const _tim = "timespec";
 const _uA = "updatedAt";
 const _wR = "witnessRegion";
 const n0 = "com.amazonaws.dsql";
@@ -208,6 +233,11 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+export var ClusterStatusReason$: StaticStructureSchema = [3, n0, _CSR,
+  0,
+  [_e],
+  [0], 1
+];
 export var ClusterSummary$: StaticStructureSchema = [3, n0, _CS,
   0,
   [_i, _a],
@@ -215,13 +245,13 @@ export var ClusterSummary$: StaticStructureSchema = [3, n0, _CS,
 ];
 export var CreateClusterInput$: StaticStructureSchema = [3, n0, _CCI,
   0,
-  [_dPE, _kEK, _t, _cT, _mRP, _p, _mG, _bPLSC],
-  [2, 0, 128 | 0, [0, 4], () => MultiRegionProperties$, 0, () => MetricGroupRequestList, 2]
+  [_dPE, _kEK, _t, _cT, _mRP, _p, _rPID, _so, _mG, _bPLSC],
+  [2, 0, 128 | 0, [0, 4], () => MultiRegionProperties$, 0, 1, () => ClusterSource$, () => MetricGroupRequestList, 2]
 ];
 export var CreateClusterOutput$: StaticStructureSchema = [3, n0, _CCO,
   0,
-  [_i, _a, _st, _cTr, _dPE, _mRP, _eD, _en, _mG],
-  [0, 0, 0, 4, 2, () => MultiRegionProperties$, () => EncryptionDetails$, 0, () => MetricGroupResponseList], 5
+  [_i, _a, _st, _cTr, _dPE, _mRP, _eD, _en, _rD, _so, _mG],
+  [0, 0, 0, 4, 2, () => MultiRegionProperties$, () => EncryptionDetails$, 0, () => RecoveryDetails$, () => ClusterSourceDetails$, () => MetricGroupResponseList], 5
 ];
 export var CreateStreamInput$: StaticStructureSchema = [3, n0, _CSI,
   0,
@@ -270,13 +300,13 @@ export var EncryptionDetails$: StaticStructureSchema = [3, n0, _ED,
 ];
 export var GetClusterInput$: StaticStructureSchema = [3, n0, _GCI,
   0,
-  [_i],
-  [[0, 1]], 1
+  [_i, _iD],
+  [[0, 1], [2, { [_hQ]: _id }]], 1
 ];
 export var GetClusterOutput$: StaticStructureSchema = [3, n0, _GCO,
   0,
-  [_i, _a, _st, _cTr, _dPE, _mRP, _t, _eD, _en, _mG],
-  [0, 0, 0, 4, 2, () => MultiRegionProperties$, 128 | 0, () => EncryptionDetails$, 0, () => MetricGroupResponseList], 5
+  [_i, _a, _st, _cTr, _dPE, _dT, _mRP, _t, _eD, _en, _rD, _so, _cPP, _sR, _mG],
+  [0, 0, 0, 4, 2, 4, () => MultiRegionProperties$, 128 | 0, () => EncryptionDetails$, 0, () => RecoveryDetails$, () => ClusterSourceDetails$, 1, () => ClusterStatusReason$, () => MetricGroupResponseList], 5
 ];
 export var GetClusterPolicyInput$: StaticStructureSchema = [3, n0, _GCPI,
   0,
@@ -315,8 +345,8 @@ export var KinesisTargetDefinition$: StaticStructureSchema = [3, n0, _KTD,
 ];
 export var ListClustersInput$: StaticStructureSchema = [3, n0, _LCI,
   0,
-  [_mR, _nT],
-  [[1, { [_hQ]: _mr }], [0, { [_hQ]: _nt }]]
+  [_mR, _nT, _iD],
+  [[1, { [_hQ]: _mr }], [0, { [_hQ]: _nt }], [2, { [_hQ]: _id }]]
 ];
 export var ListClustersOutput$: StaticStructureSchema = [3, n0, _LCO,
   0,
@@ -358,6 +388,16 @@ export var MultiRegionProperties$: StaticStructureSchema = [3, n0, _MRP,
   [_wR, _cl],
   [0, 64 | 0]
 ];
+export var PointInTimeSource$: StaticStructureSchema = [3, n0, _PITS,
+  0,
+  [_sCI, _ta],
+  [0, () => PointInTimeTarget$], 2
+];
+export var PointInTimeSourceDetails$: StaticStructureSchema = [3, n0, _PITSD,
+  0,
+  [_sCA],
+  [0], 1
+];
 export var PutClusterPolicyInput$: StaticStructureSchema = [3, n0, _PCPI,
   0,
   [_i, _p, _bPLSC, _ePV, _cT],
@@ -367,6 +407,11 @@ export var PutClusterPolicyOutput$: StaticStructureSchema = [3, n0, _PCPO,
   0,
   [_pV],
   [0], 1
+];
+export var RecoveryDetails$: StaticStructureSchema = [3, n0, _RD,
+  0,
+  [_rPID, _eRT, _rU],
+  [1, 4, 4], 1
 ];
 export var StatusReason$: StaticStructureSchema = [3, n0, _SR,
   0,
@@ -383,6 +428,11 @@ export var TagResourceInput$: StaticStructureSchema = [3, n0, _TRI,
   [_rAe, _t],
   [[0, 1], 128 | 0], 2
 ];
+export var Timespec$: StaticStructureSchema = [3, n0, _T,
+  0,
+  [_sec, _n],
+  [1, 1], 1
+];
 export var UntagResourceInput$: StaticStructureSchema = [3, n0, _URI,
   0,
   [_rAe, _tK],
@@ -390,8 +440,8 @@ export var UntagResourceInput$: StaticStructureSchema = [3, n0, _URI,
 ];
 export var UpdateClusterInput$: StaticStructureSchema = [3, n0, _UCI,
   0,
-  [_i, _dPE, _kEK, _cT, _mRP, _mG],
-  [[0, 1], 2, 0, [0, 4], () => MultiRegionProperties$, () => MetricGroupRequestList], 1
+  [_i, _dPE, _kEK, _cT, _mRP, _rPID, _mG],
+  [[0, 1], 2, 0, [0, 4], () => MultiRegionProperties$, 1, () => MetricGroupRequestList], 1
 ];
 export var UpdateClusterOutput$: StaticStructureSchema = [3, n0, _UCO,
   0,
@@ -400,7 +450,7 @@ export var UpdateClusterOutput$: StaticStructureSchema = [3, n0, _UCO,
 ];
 export var ValidationExceptionField$: StaticStructureSchema = [3, n0, _VEF,
   0,
-  [_n, _m],
+  [_na, _m],
   [0, 0], 2
 ];
 var __Unit = "unit" as const;
@@ -422,6 +472,21 @@ var ValidationExceptionFieldList: StaticListSchema = [1, n0, _VEFL,
   0, () => ValidationExceptionField$
 ];
 var TagMap = 128 | 0;
+export var ClusterSource$: StaticUnionSchema = [4, n0, _CSl,
+  0,
+  [_pIT],
+  [() => PointInTimeSource$]
+];
+export var ClusterSourceDetails$: StaticUnionSchema = [4, n0, _CSD,
+  0,
+  [_pIT],
+  [() => PointInTimeSourceDetails$]
+];
+export var PointInTimeTarget$: StaticUnionSchema = [4, n0, _PITT,
+  0,
+  [_ti, _tim],
+  [4, () => Timespec$]
+];
 export var TargetDefinition$: StaticUnionSchema = [4, n0, _TD,
   0,
   [_k],

@@ -147,6 +147,10 @@ export interface UpdateSubscriptionRequestCommandOutput extends UpdateSubscripti
  * //       content: "STRING_VALUE",
  * //     },
  * //   ],
+ * //   defaultSubscribedLocation: { // SubscribedLocation
+ * //     accountId: "STRING_VALUE", // required
+ * //     region: "STRING_VALUE", // required
+ * //   },
  * // };
  *
  * ```

@@ -10,6 +10,7 @@ import type {
   DataSourceRunType,
   DataSourceStatus,
   DataZoneEntityType,
+  DeploymentMode,
   DesignationType,
   DomainStatus,
   DomainVersion,
@@ -76,6 +77,7 @@ import type {
   AssetScope,
   AssetTargetNameMap,
   AssetTypesForRule,
+  AwsAccount,
   ConfigurableEnvironmentAction,
   Configuration,
   ConnectionCredentials,
@@ -90,7 +92,6 @@ import type {
   DeploymentProperties,
   DetailedGlossaryTerm,
   DomainUnitOwnerProperties,
-  EnvironmentConfiguration,
   EnvironmentConfigurationUserParameter,
   EnvironmentDeploymentDetails,
   FormInput,
@@ -105,17 +106,156 @@ import type {
   ProjectDeletionError,
   ProvisioningProperties,
   RecommendationConfiguration,
+  Region,
   Resource,
   ResourceTag,
-  ResourceTagParameter,
   ScheduleConfiguration,
   SingleSignOn,
   SubscribedListing,
+  SubscribedLocation,
   SubscribedPrincipal,
   TermRelations,
   TimeSeriesDataPointSummaryFormOutput,
   UserProfileDetails,
 } from "./models_0";
+
+/**
+ * <p>The environment configuration parameter.</p>
+ * @public
+ */
+export interface EnvironmentConfigurationParameter {
+  /**
+   * <p>The name of the environment configuration parameter.</p>
+   * @public
+   */
+  name?: string | undefined;
+
+  /**
+   * <p>The value of the environment configuration parameter.</p>
+   * @public
+   */
+  value?: string | undefined;
+
+  /**
+   * <p>Specifies whether the environment parameter is editable.</p>
+   * @public
+   */
+  isEditable?: boolean | undefined;
+}
+
+/**
+ * <p>The details of the environment configuration parameter.</p>
+ * @public
+ */
+export interface EnvironmentConfigurationParametersDetails {
+  /**
+   * <p>Ssm path environment configuration parameters.</p>
+   * @public
+   */
+  ssmPath?: string | undefined;
+
+  /**
+   * <p>The parameter overrides.</p>
+   * @public
+   */
+  parameterOverrides?: EnvironmentConfigurationParameter[] | undefined;
+
+  /**
+   * <p>The resolved environment configuration parameters.</p>
+   * @public
+   */
+  resolvedParameters?: EnvironmentConfigurationParameter[] | undefined;
+}
+
+/**
+ * <p>The configuration of an environment.</p>
+ * @public
+ */
+export interface EnvironmentConfiguration {
+  /**
+   * <p>The environment name.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The environment ID.</p>
+   * @public
+   */
+  id?: string | undefined;
+
+  /**
+   * <p>The environment blueprint ID.</p>
+   * @public
+   */
+  environmentBlueprintId: string | undefined;
+
+  /**
+   * <p>The environment description.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The deployment mode of the environment.</p>
+   * @public
+   */
+  deploymentMode?: DeploymentMode | undefined;
+
+  /**
+   * <p>The configuration parameters of the environment.</p>
+   * @public
+   */
+  configurationParameters?: EnvironmentConfigurationParametersDetails | undefined;
+
+  /**
+   * <p>The Amazon Web Services account of the environment.</p>
+   * @public
+   */
+  awsAccount?: AwsAccount | undefined;
+
+  /**
+   * <p>The account pools used by a custom project profile.</p>
+   * @public
+   */
+  accountPools?: string[] | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region of the environment.</p>
+   * @public
+   */
+  awsRegion?: Region | undefined;
+
+  /**
+   * <p>The deployment order of the environment.</p>
+   * @public
+   */
+  deploymentOrder?: number | undefined;
+}
+
+/**
+ * <p>The resource tag parameter of the project profile.</p>
+ * @public
+ */
+export interface ResourceTagParameter {
+  /**
+   * <p>The key of the resource tag parameter of the project profile.</p>
+   * @public
+   */
+  key: string | undefined;
+
+  /**
+   * <p>The value of the resource tag parameter key of the project profile.</p>
+   * @public
+   */
+  value: string | undefined;
+
+  /**
+   * <p>Specifies whether the value of the resource tag parameter of the project profile is editable at the project level.</p>
+   * @public
+   */
+  isValueEditable: boolean | undefined;
+}
 
 /**
  * @public
@@ -635,6 +775,141 @@ export namespace GrantedEntityInput {
 }
 
 /**
+ * <p>The details of the subscribed group.</p>
+ * @public
+ */
+export interface SubscribedGroupInput {
+  /**
+   * <p>The ID of the subscribed group.</p>
+   * @public
+   */
+  identifier?: string | undefined;
+}
+
+/**
+ * <p>The details of the subscribed IAM principal.</p>
+ * @public
+ */
+export interface SubscribedIamPrincipalInput {
+  /**
+   * <p>The ARN of the subscribed IAM principal.</p>
+   * @public
+   */
+  identifier?: string | undefined;
+}
+
+/**
+ * <p>The project that is to be given a subscription grant.</p>
+ * @public
+ */
+export interface SubscribedProjectInput {
+  /**
+   * <p>The identifier of the project that is to be given a subscription grant.</p>
+   * @public
+   */
+  identifier?: string | undefined;
+}
+
+/**
+ * <p>The subscribed user.</p>
+ * @public
+ */
+export interface SubscribedUserInput {
+  /**
+   * <p>The ID of the subscribed user.</p>
+   * @public
+   */
+  identifier?: string | undefined;
+}
+
+/**
+ * <p>The principal that is to be given a subscriptiong grant.</p>
+ * @public
+ */
+export type SubscribedPrincipalInput =
+  | SubscribedPrincipalInput.GroupMember
+  | SubscribedPrincipalInput.IamMember
+  | SubscribedPrincipalInput.ProjectMember
+  | SubscribedPrincipalInput.UserMember
+  | SubscribedPrincipalInput.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace SubscribedPrincipalInput {
+  /**
+   * <p>The project that is to be given a subscription grant.</p>
+   * @public
+   */
+  export interface ProjectMember {
+    project: SubscribedProjectInput;
+    user?: never;
+    group?: never;
+    iam?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The subscribed user.</p>
+   * @public
+   */
+  export interface UserMember {
+    project?: never;
+    user: SubscribedUserInput;
+    group?: never;
+    iam?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The subscribed group.</p>
+   * @public
+   */
+  export interface GroupMember {
+    project?: never;
+    user?: never;
+    group: SubscribedGroupInput;
+    iam?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The subscribed IAM principal.</p>
+   * @public
+   */
+  export interface IamMember {
+    project?: never;
+    user?: never;
+    group?: never;
+    iam: SubscribedIamPrincipalInput;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    project?: never;
+    user?: never;
+    group?: never;
+    iam?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    project: (value: SubscribedProjectInput) => T;
+    user: (value: SubscribedUserInput) => T;
+    group: (value: SubscribedGroupInput) => T;
+    iam: (value: SubscribedIamPrincipalInput) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
  * @public
  */
 export interface CreateSubscriptionGrantInput {
@@ -673,6 +948,18 @@ export interface CreateSubscriptionGrantInput {
    * @public
    */
   clientToken?: string | undefined;
+
+  /**
+   * <p>The principal to which the subscription grant is given.</p>
+   * @public
+   */
+  subscribedPrincipal?: SubscribedPrincipalInput | undefined;
+
+  /**
+   * <p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>
+   * @public
+   */
+  subscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -875,6 +1162,18 @@ export interface CreateSubscriptionGrantOutput {
   assets?: SubscribedAsset[] | undefined;
 
   /**
+   * <p>The principal that has the subscription grant.</p>
+   * @public
+   */
+  subscribedPrincipal?: SubscribedPrincipal | undefined;
+
+  /**
+   * <p>The location in which the subscription grant is fulfilled.</p>
+   * @public
+   */
+  subscribedLocation?: SubscribedLocation | undefined;
+
+  /**
    * <p>The identifier of the subscription grant.</p>
    *
    * @deprecated Multiple subscriptions can exist for a single grant.
@@ -893,141 +1192,6 @@ export interface SubscribedListingInput {
    * @public
    */
   identifier: string | undefined;
-}
-
-/**
- * <p>The details of the subscribed group.</p>
- * @public
- */
-export interface SubscribedGroupInput {
-  /**
-   * <p>The ID of the subscribed group.</p>
-   * @public
-   */
-  identifier?: string | undefined;
-}
-
-/**
- * <p>The details of the subscribed IAM principal.</p>
- * @public
- */
-export interface SubscribedIamPrincipalInput {
-  /**
-   * <p>The ARN of the subscribed IAM principal.</p>
-   * @public
-   */
-  identifier?: string | undefined;
-}
-
-/**
- * <p>The project that is to be given a subscription grant.</p>
- * @public
- */
-export interface SubscribedProjectInput {
-  /**
-   * <p>The identifier of the project that is to be given a subscription grant.</p>
-   * @public
-   */
-  identifier?: string | undefined;
-}
-
-/**
- * <p>The subscribed user.</p>
- * @public
- */
-export interface SubscribedUserInput {
-  /**
-   * <p>The ID of the subscribed user.</p>
-   * @public
-   */
-  identifier?: string | undefined;
-}
-
-/**
- * <p>The principal that is to be given a subscriptiong grant.</p>
- * @public
- */
-export type SubscribedPrincipalInput =
-  | SubscribedPrincipalInput.GroupMember
-  | SubscribedPrincipalInput.IamMember
-  | SubscribedPrincipalInput.ProjectMember
-  | SubscribedPrincipalInput.UserMember
-  | SubscribedPrincipalInput.$UnknownMember;
-
-/**
- * @public
- */
-export namespace SubscribedPrincipalInput {
-  /**
-   * <p>The project that is to be given a subscription grant.</p>
-   * @public
-   */
-  export interface ProjectMember {
-    project: SubscribedProjectInput;
-    user?: never;
-    group?: never;
-    iam?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>The subscribed user.</p>
-   * @public
-   */
-  export interface UserMember {
-    project?: never;
-    user: SubscribedUserInput;
-    group?: never;
-    iam?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>The subscribed group.</p>
-   * @public
-   */
-  export interface GroupMember {
-    project?: never;
-    user?: never;
-    group: SubscribedGroupInput;
-    iam?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>The subscribed IAM principal.</p>
-   * @public
-   */
-  export interface IamMember {
-    project?: never;
-    user?: never;
-    group?: never;
-    iam: SubscribedIamPrincipalInput;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    project?: never;
-    user?: never;
-    group?: never;
-    iam?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    project: (value: SubscribedProjectInput) => T;
-    user: (value: SubscribedUserInput) => T;
-    group: (value: SubscribedGroupInput) => T;
-    iam: (value: SubscribedIamPrincipalInput) => T;
-    _: (name: string, value: any) => T;
-  }
 }
 
 /**
@@ -1081,6 +1245,12 @@ export interface CreateSubscriptionRequestInput {
    * @public
    */
   assetScopes?: AcceptedAssetScope[] | undefined;
+
+  /**
+   * <p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -1170,6 +1340,12 @@ export interface CreateSubscriptionRequestOutput {
    * @public
    */
   metadataForms?: FormOutput[] | undefined;
+
+  /**
+   * <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -3586,6 +3762,18 @@ export interface DeleteSubscriptionGrantOutput {
    * @public
    */
   assets?: SubscribedAsset[] | undefined;
+
+  /**
+   * <p>The principal that has the subscription grant.</p>
+   * @public
+   */
+  subscribedPrincipal?: SubscribedPrincipal | undefined;
+
+  /**
+   * <p>The location in which the subscription grant is fulfilled.</p>
+   * @public
+   */
+  subscribedLocation?: SubscribedLocation | undefined;
 
   /**
    * <p>The identifier of the subsctiption whose subscription grant is to be deleted.</p>
@@ -6651,6 +6839,12 @@ export interface GetSubscriptionOutput {
    * @public
    */
   retainPermissions?: boolean | undefined;
+
+  /**
+   * <p>The default location in which grants for this subscription are fulfilled.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -6739,6 +6933,18 @@ export interface GetSubscriptionGrantOutput {
    * @public
    */
   assets?: SubscribedAsset[] | undefined;
+
+  /**
+   * <p>The principal that has the subscription grant.</p>
+   * @public
+   */
+  subscribedPrincipal?: SubscribedPrincipal | undefined;
+
+  /**
+   * <p>The location in which the subscription grant is fulfilled.</p>
+   * @public
+   */
+  subscribedLocation?: SubscribedLocation | undefined;
 
   /**
    * <p>The identifier of the subscription.</p>
@@ -6853,6 +7059,12 @@ export interface GetSubscriptionRequestDetailsOutput {
    * @public
    */
   metadataForms?: FormOutput[] | undefined;
+
+  /**
+   * <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -10126,6 +10338,12 @@ export interface ListSubscriptionGrantsInput {
   owningGroupId?: string | undefined;
 
   /**
+   * <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.</p>
+   * @public
+   */
+  requesterId?: string | undefined;
+
+  /**
    * <p>Specifies the way of sorting the results of this action.</p>
    *
    * @deprecated (since Jan 31 2026) Results are always sorted by updatedAt.
@@ -10224,6 +10442,18 @@ export interface SubscriptionGrantSummary {
   assets?: SubscribedAsset[] | undefined;
 
   /**
+   * <p>The principal that has the subscription grant.</p>
+   * @public
+   */
+  subscribedPrincipal?: SubscribedPrincipal | undefined;
+
+  /**
+   * <p>The location in which the subscription grant is fulfilled.</p>
+   * @public
+   */
+  subscribedLocation?: SubscribedLocation | undefined;
+
+  /**
    * <p>The ID of the subscription.</p>
    *
    * @deprecated Multiple subscriptions can exist for a single grant.
@@ -10300,6 +10530,12 @@ export interface ListSubscriptionRequestsInput {
    * @public
    */
   owningGroupId?: string | undefined;
+
+  /**
+   * <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.</p>
+   * @public
+   */
+  requesterId?: string | undefined;
 
   /**
    * <p>Specifies the way to sort the results of this action.</p>
@@ -10440,6 +10676,12 @@ export interface SubscriptionRequestSummary {
    * @public
    */
   metadataFormsSummary?: MetadataFormSummary[] | undefined;
+
+  /**
+   * <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -10516,6 +10758,12 @@ export interface ListSubscriptionsInput {
    * @public
    */
   approverProjectId?: string | undefined;
+
+  /**
+   * <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscriptions that the caller submitted, either for themselves or on behalf of a group.</p>
+   * @public
+   */
+  requesterId?: string | undefined;
 
   /**
    * <p>Specifies the way in which the results of this action are to be sorted.</p>
@@ -10614,6 +10862,12 @@ export interface SubscriptionSummary {
    * @public
    */
   retainPermissions?: boolean | undefined;
+
+  /**
+   * <p>The default location in which grants for this subscription are fulfilled.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -11124,136 +11378,4 @@ export interface MetadataGenerationRunItem {
    * @public
    */
   owningProjectId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListMetadataGenerationRunsOutput {
-  /**
-   * <p>The results of the ListMetadataGenerationRuns action.</p>
-   * @public
-   */
-  items?: MetadataGenerationRunItem[] | undefined;
-
-  /**
-   * <p>When the number of metadata generation runs is greater than the default value for the MaxResults parameter, or if you explicitly specify a value for MaxResults that is less than the number of metadata generation runs, the response includes a pagination token named NextToken. You can specify this NextToken value in a subsequent call to ListMetadataGenerationRuns to list the next set of revisions.</p>
-   * @public
-   */
-  nextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StartMetadataGenerationRunInput {
-  /**
-   * <p>The ID of the Amazon DataZone domain where you want to start a metadata generation run.</p>
-   * @public
-   */
-  domainIdentifier: string | undefined;
-
-  /**
-   * <p>The type of the metadata generation run.</p>
-   *
-   * @deprecated (since 2025-11-21) This field is going to be deprecated, please use the 'types' field to provide the MetadataGenerationRun types.
-   * @public
-   */
-  type?: MetadataGenerationRunType | undefined;
-
-  /**
-   * <p>The types of the metadata generation run.</p>
-   * @public
-   */
-  types?: MetadataGenerationRunType[] | undefined;
-
-  /**
-   * <p>The asset for which you want to start a metadata generation run.</p>
-   * @public
-   */
-  target: MetadataGenerationRunTarget | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * <p>The ID of the project that owns the asset for which you want to start a metadata generation run.</p>
-   * @public
-   */
-  owningProjectIdentifier: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StartMetadataGenerationRunOutput {
-  /**
-   * <p>The ID of the Amazon DataZone domain in which the metadata generation run was started.</p>
-   * @public
-   */
-  domainId: string | undefined;
-
-  /**
-   * <p>The ID of the metadata generation run.</p>
-   * @public
-   */
-  id: string | undefined;
-
-  /**
-   * <p>The status of the metadata generation run.</p>
-   * @public
-   */
-  status?: MetadataGenerationRunStatus | undefined;
-
-  /**
-   * <p>The type of the metadata generation run.</p>
-   *
-   * @deprecated (since 2025-11-21) This field is going to be deprecated, please use the 'types' field to provide the MetadataGenerationRun types.
-   * @public
-   */
-  type?: MetadataGenerationRunType | undefined;
-
-  /**
-   * <p>The types of the metadata generation run.</p>
-   * @public
-   */
-  types?: MetadataGenerationRunType[] | undefined;
-
-  /**
-   * <p>The timestamp at which the metadata generation run was started.</p>
-   * @public
-   */
-  createdAt?: Date | undefined;
-
-  /**
-   * <p>The ID of the user who started the metadata generation run.</p>
-   * @public
-   */
-  createdBy?: string | undefined;
-
-  /**
-   * <p>The ID of the project that owns the asset for which the metadata generation run was started.</p>
-   * @public
-   */
-  owningProjectId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteNotebookInput {
-  /**
-   * <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
-   * @public
-   */
-  domainIdentifier: string | undefined;
-
-  /**
-   * <p>The identifier of the notebook to delete.</p>
-   * @public
-   */
-  identifier: string | undefined;
 }

@@ -40,7 +40,7 @@ export interface StartTestRunCommandOutput extends StartTestRunResponse, __Metad
  * const response = await client.send(command);
  * // { // StartTestRunResponse
  * //   testRunId: "STRING_VALUE", // required
- * //   status: "INITIALIZING" || "RUNNING" || "STOPPING" || "PASSED" || "FAILED" || "STOPPED" || "ERROR", // required
+ * //   status: "INITIALIZING" || "RUNNING" || "STOPPING" || "PASSED" || "FAILED" || "STOPPED" || "ERROR" || "FAILED_TO_COMPLETE", // required
  * //   experimentArns: [ // ExperimentArnList // required
  * //     "STRING_VALUE",
  * //   ],

@@ -529,7 +529,9 @@ const _TCD = "TextContentDoc";
 const _TCo = "ToolChoice";
 const _TE = "ThrottlingException";
 const _TF = "TransformationFunction";
-const _TIS = "ToolInputSchema";
+const _TIS = "TrustedIdentitySources";
+const _TISo = "ToolInputSchema";
+const _TISr = "TrustedIdentitySource";
 const _TLC = "TransformationLambdaConfiguration";
 const _TP = "TextPrompt";
 const _TPTC = "TextPromptTemplateConfiguration";
@@ -817,7 +819,9 @@ const _iN = "indexName";
 const _iNN = "incompatibleNodeName";
 const _iNT = "incompatibleNodeType";
 const _iP = "inclusionPrefixes";
+const _iPA = "identityProviderArn";
 const _iS = "intermediateStorage";
+const _iSA = "identityStoreArn";
 const _iSTTLIS = "idleSessionTTLInSeconds";
 const _iSn = "inputSchema";
 const _iV = "inputVariables";
@@ -1050,6 +1054,7 @@ const _tF = "textField";
 const _tFr = "transformationFunction";
 const _tI = "targetInput";
 const _tIN = "textIndexName";
+const _tIS = "trustedIdentitySources";
 const _tIe = "tenantId";
 const _tK = "topK";
 const _tKa = "tagKeys";
@@ -1077,6 +1082,7 @@ const _uAs = "userAgent";
 const _uC = "urlConfiguration";
 const _uCC = "unknownConnectionCondition";
 const _uCCn = "unsatisfiedConnectionConditions";
+const _uCMFR = "userContextModeForRetrieval";
 const _uCS = "unknownConnectionSource";
 const _uCSO = "unknownConnectionSourceOutput";
 const _uCT = "unknownConnectionTarget";
@@ -1491,8 +1497,8 @@ export var CreateFlowVersionResponse$: StaticStructureSchema = [3, n0, _CFVRr,
 ];
 export var CreateKnowledgeBaseRequest$: StaticStructureSchema = [3, n0, _CKBR,
   0,
-  [_n, _rAo, _kBC, _cT, _d, _sCt, _ta],
-  [0, 0, [() => KnowledgeBaseConfiguration$, 0], [0, 4], 0, [() => StorageConfiguration$, 0], 128 | 0], 3
+  [_n, _rAo, _kBC, _cT, _d, _sCt, _uCMFR, _tIS, _ta],
+  [0, 0, [() => KnowledgeBaseConfiguration$, 0], [0, 4], 0, [() => StorageConfiguration$, 0], 0, () => TrustedIdentitySources, 128 | 0], 3
 ];
 export var CreateKnowledgeBaseResponse$: StaticStructureSchema = [3, n0, _CKBRr,
   0,
@@ -2166,8 +2172,8 @@ export var KendraKnowledgeBaseConfiguration$: StaticStructureSchema = [3, n0, _K
 ];
 export var KnowledgeBase$: StaticStructureSchema = [3, n0, _KB,
   0,
-  [_kBI, _n, _kBA, _rAo, _kBC, _st, _cA, _uA, _d, _sCt, _fR, _mCe],
-  [0, 0, 0, 0, [() => KnowledgeBaseConfiguration$, 0], 0, 5, 5, 0, [() => StorageConfiguration$, 0], 64 | 0, [() => MetadataConfigurations, 0]], 8
+  [_kBI, _n, _kBA, _rAo, _kBC, _st, _cA, _uA, _d, _sCt, _fR, _mCe, _uCMFR, _tIS],
+  [0, 0, 0, 0, [() => KnowledgeBaseConfiguration$, 0], 0, 5, 5, 0, [() => StorageConfiguration$, 0], 64 | 0, [() => MetadataConfigurations, 0], 0, () => TrustedIdentitySources], 8
 ];
 export var KnowledgeBaseConfiguration$: StaticStructureSchema = [3, n0, _KBC,
   0,
@@ -3156,8 +3162,8 @@ export var UpdateFlowResponse$: StaticStructureSchema = [3, n0, _UFRp,
 ];
 export var UpdateKnowledgeBaseRequest$: StaticStructureSchema = [3, n0, _UKBR,
   0,
-  [_kBI, _n, _rAo, _kBC, _d, _sCt, _mCe],
-  [[0, 1], 0, 0, [() => KnowledgeBaseConfiguration$, 0], 0, [() => StorageConfiguration$, 0], [() => MetadataConfigurations, 0]], 4
+  [_kBI, _n, _rAo, _kBC, _d, _sCt, _mCe, _uCMFR, _tIS],
+  [[0, 1], 0, 0, [() => KnowledgeBaseConfiguration$, 0], 0, [() => StorageConfiguration$, 0], [() => MetadataConfigurations, 0], 0, () => TrustedIdentitySources], 4
 ];
 export var UpdateKnowledgeBaseResponse$: StaticStructureSchema = [3, n0, _UKBRp,
   0,
@@ -3473,6 +3479,9 @@ var Tools: StaticListSchema = [1, n0, _To,
 var Transformations: StaticListSchema = [1, n0, _Tr,
   0, () => Transformation$
 ];
+var TrustedIdentitySources: StaticListSchema = [1, n0, _TIS,
+  0, () => TrustedIdentitySource$
+];
 var ValidationExceptionFieldList: StaticListSchema = [1, n0, _VEFL,
   0, () => ValidationExceptionField$
 ];
@@ -3588,10 +3597,15 @@ export var ToolChoice$: StaticUnionSchema = [4, n0, _TCo,
   [_aut, _an, _too],
   [() => AutoToolChoice$, () => AnyToolChoice$, () => SpecificToolChoice$]
 ];
-export var ToolInputSchema$: StaticUnionSchema = [4, n0, _TIS,
+export var ToolInputSchema$: StaticUnionSchema = [4, n0, _TISo,
   0,
   [_j],
   [15]
+];
+export var TrustedIdentitySource$: StaticUnionSchema = [4, n0, _TISr,
+  0,
+  [_iSA, _iPA],
+  [0, 0]
 ];
 export var AssociateAgentCollaborator$: StaticOperationSchema = [9, n0, _AAC,
   { [_h]: ["PUT", "/agents/{agentId}/agentversions/{agentVersion}/agentcollaborators/", 200] }, () => AssociateAgentCollaboratorRequest$, () => AssociateAgentCollaboratorResponse$

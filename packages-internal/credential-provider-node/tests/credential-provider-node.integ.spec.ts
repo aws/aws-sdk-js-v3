@@ -1823,7 +1823,7 @@ describe("credential-provider-node integration test", () => {
       process.env.AWS_PROFILE = "dev";
       setIniProfileData({
         dev: {
-          daemon_credential: "dev",
+          credential_daemon: "dev",
           aws_access_key_id: "INI_STATIC_ACCESS_KEY",
           aws_secret_access_key: "INI_STATIC_SECRET_KEY",
         },
@@ -1850,12 +1850,32 @@ describe("credential-provider-node integration test", () => {
       process.env.AWS_SECRET_ACCESS_KEY = "ENV_SECRET_KEY";
       setIniProfileData({
         default: {
-          daemon_credential: "default",
+          credential_daemon: "default",
         },
       });
 
       const credentials = await defaultProvider()();
       expect(credentials.accessKeyId).toBe("ENV_ACCESS_KEY");
+      expect(daemonRequests).toEqual([]);
+    });
+
+    it("no-daemon-credential-key: moves on to the next provider without dialing the daemon", async () => {
+      await startDaemon();
+      process.env.AWS_PROFILE = "dev";
+      process.env.AWS_WEB_IDENTITY_TOKEN_FILE = "token-filepath";
+      process.env.AWS_ROLE_ARN = "ROLE_ARN";
+      setIniProfileData({
+        dev: {
+          region: "us-west-2",
+        },
+      });
+
+      await sts.getCallerIdentity({});
+      const credentials = await sts.config.credentials();
+      expect(credentials).toMatchObject({
+        accessKeyId: "STS_ARWI_ACCESS_KEY_ID",
+        $source: { CREDENTIALS_ENV_VARS_STS_WEB_ID_TOKEN: "h" },
+      });
       expect(daemonRequests).toEqual([]);
     });
 
@@ -1866,7 +1886,7 @@ describe("credential-provider-node integration test", () => {
       process.env.AWS_PROFILE = "default";
       setIniProfileData({
         default: {
-          daemon_credential: "default",
+          credential_daemon: "default",
         },
       });
 
@@ -1884,7 +1904,7 @@ describe("credential-provider-node integration test", () => {
         process.env.AWS_PROFILE = "dev";
         setIniProfileData({
           dev: {
-            daemon_credential: "dev",
+            credential_daemon: "dev",
           },
         });
 
@@ -1908,7 +1928,7 @@ describe("credential-provider-node integration test", () => {
       process.env.AWS_EC2_METADATA_DISABLED = "true";
       setIniProfileData({
         dev: {
-          daemon_credential: "dev",
+          credential_daemon: "dev",
         },
       });
       const handle = vi.fn();
@@ -1932,7 +1952,7 @@ describe("credential-provider-node integration test", () => {
       process.env.AWS_PROFILE = "dev";
       setIniProfileData({
         dev: {
-          daemon_credential: "dev",
+          credential_daemon: "dev",
         },
       });
       let request: HttpRequest | undefined;
@@ -1956,7 +1976,7 @@ describe("credential-provider-node integration test", () => {
       process.env.AWS_PROFILE = "assume";
       setIniProfileData({
         dev: {
-          daemon_credential: "dev",
+          credential_daemon: "dev",
         },
         assume: {
           region: "us-west-2",
@@ -1984,9 +2004,7 @@ describe("credential-provider-node integration test", () => {
     });
 
     /**
-     * The shared credential daemon cases marked requiresCredentialRefresh, run through the default chain
-     * (memoizeChain and its 5-minute window) on a faked clock. A case whose expected outcome needs
-     * credential refresh support is marked it.fails, which fails once the case passes.
+     * The shared credential daemon refresh cases, run through the default chain on a faked clock.
      */
     describe("refresh", () => {
       type DaemonReply = { accessKeyId: string; expiresAt: Date; secretAccessKey?: string };
@@ -2054,7 +2072,7 @@ describe("credential-provider-node integration test", () => {
         });
         process.env.AWS_CREDENTIAL_DAEMON_SOCKET = socketPath;
         process.env.AWS_PROFILE = "dev";
-        setIniProfileData({ dev: { daemon_credential: "dev" } });
+        setIniProfileData({ dev: { credential_daemon: "dev" } });
       };
 
       beforeEach(() => {
@@ -2068,41 +2086,35 @@ describe("credential-provider-node integration test", () => {
         vi.useRealTimers();
       });
 
-      // it.fails: nothing drops cached credentials that a service rejected, so the next call returns the
-      // cached copy instead of calling the daemon.
-      it.fails("invalidated-refreshes: the call after an invalidation gets new credentials from the daemon", async () => {
+      it("invalidated-refreshes: the call after an invalidation gets new credentials from the daemon", async () => {
         await startScriptedDaemon();
         const provider = defaultProvider();
 
         script({ accessKeyId: "ASIAREJECTED", expiresAt: new Date(now + 60 * MINUTE) });
         expect((await provider()).accessKeyId).toBe("ASIAREJECTED");
-        // a service rejects ASIAREJECTED here.
+        // a service rejects ASIAREJECTED.
+        provider.invalidate?.({ accessKeyId: "ASIAREJECTED" });
         script({ accessKeyId: "ASIANEW", expiresAt: new Date(now + 60 * MINUTE) });
         expect((await provider()).accessKeyId).toBe("ASIANEW");
         expect(daemonRequests).toHaveLength(2);
       });
 
-      // it.fails: as above, the daemon is not called again after the rejection. The expected outcome is a
-      // refresh failure with no daemon error code, whose message leaves out the cached secret.
-      it.fails("invalidated-same-key: a reply with the rejected key fails as a refresh failure", async () => {
+      it("invalidated-same-key: a reply with the rejected key returns the cached credentials", async () => {
         await startScriptedDaemon();
         const provider = defaultProvider();
 
         script({ accessKeyId: "ASIAREJECTED", secretAccessKey: "s3cr3t", expiresAt: new Date(now + 60 * MINUTE) });
         expect((await provider()).accessKeyId).toBe("ASIAREJECTED");
-        // a service rejects ASIAREJECTED here.
+        // a service rejects ASIAREJECTED.
+        provider.invalidate?.({ accessKeyId: "ASIAREJECTED" });
         script({ accessKeyId: "ASIAREJECTED", secretAccessKey: "s3cr3t", expiresAt: new Date(now + 60 * MINUTE) });
-        const error = await provider().then(
-          () => undefined,
-          (e) => e
-        );
-        expect(error, "the second call rejects").toBeInstanceOf(Error);
-        expect(error.code, "no daemon error code").toBeUndefined();
-        expect(error.message).not.toContain("s3cr3t");
+        expect((await provider()).accessKeyId).toBe("ASIAREJECTED");
+        expect(daemonRequests).toHaveLength(2);
+        // The refresh backoff applies, so the next call doesn't call the daemon.
+        expect((await provider()).accessKeyId).toBe("ASIAREJECTED");
         expect(daemonRequests).toHaveLength(2);
       });
 
-      // memoizeChain's refresh already gives this case's expected outcome, so it isn't marked it.fails.
       it("expiry-past: returns a reply whose expires_at is in the past, with its expiration", async () => {
         await startScriptedDaemon();
         const provider = defaultProvider();

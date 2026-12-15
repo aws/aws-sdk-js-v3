@@ -1,8 +1,9 @@
 const _AC = "AndCondition";
 const _ADE = "AccessDeniedException";
+const _AIS = "AutomatedInteractionSummary";
 const _BOC = "BeginOffsetChar";
 const _BOM = "BeginOffsetMillis";
-const _C = "Categories";
+const _C = "Content";
 const _CAAC = "CategoriesAttributeAndCondition";
 const _CAF = "CategoriesAttributeFilter";
 const _CAOCL = "CategoriesAttributeOrConditionList";
@@ -10,7 +11,7 @@ const _CD = "CategoryDetails";
 const _CI = "ContactId";
 const _CO = "CharacterOffsets";
 const _CT = "ComparisonType";
-const _Co = "Content";
+const _Ca = "Categories";
 const _EDDL = "ExtractionDefinitionDisplayLabel";
 const _EDI = "ExtractionDefinitionId";
 const _EDN = "ExtractionDefinitionName";
@@ -26,7 +27,9 @@ const _ID = "IssueDetected";
 const _IDs = "IssuesDetected";
 const _II = "InstanceId";
 const _IRE = "InvalidRequestException";
+const _IS = "InteractionStage";
 const _ISE = "InternalServiceException";
+const _IT = "InputType";
 const _LC = "LanguageCode";
 const _LF = "ListFilter";
 const _LRCAS = "ListRealtimeContactAnalysisSegments";
@@ -48,9 +51,9 @@ const _RCASe = "RealtimeContactAnalysisSegments";
 const _RI = "RuleId";
 const _RNFE = "ResourceNotFoundException";
 const _RTCASF = "RealTimeContactAnalysisSegmentsFilter";
-const _S = "Segments";
-const _Se = "Sentiment";
-const _St = "Status";
+const _S = "Status";
+const _Se = "Segments";
+const _Sen = "Sentiment";
 const _T = "Transcript";
 const _TACL = "TagAndConditionList";
 const _TC = "TagConditions";
@@ -129,10 +132,15 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
-export var Categories$: StaticStructureSchema = [3, n0, _C,
+export var AutomatedInteractionSummary$: StaticStructureSchema = [3, n0, _AIS,
   0,
-  [_MC, _MD],
-  [64 | 0, () => MatchedDetails], 2
+  [_S, _C, _FC],
+  [0, 0, 0], 1
+];
+export var Categories$: StaticStructureSchema = [3, n0, _Ca,
+  0,
+  [_MC, _MD, _IS],
+  [64 | 0, () => MatchedDetails, 0], 2
 ];
 export var CategoriesAttributeAndCondition$: StaticStructureSchema = [3, n0, _CAAC,
   0,
@@ -156,12 +164,12 @@ export var CharacterOffsets$: StaticStructureSchema = [3, n0, _CO,
 ];
 export var ExtractedInformation$: StaticStructureSchema = [3, n0, _EI,
   0,
-  [_EDI, _EDN, _EDDL, _EV, _FC],
-  [0, 0, 0, () => ExtractedInformationValues, 0], 2
+  [_EDI, _EDN, _EDDL, _EV, _FC, _IS],
+  [0, 0, 0, () => ExtractedInformationValues, 0, 0], 2
 ];
 export var ExtractedInformationValue$: StaticStructureSchema = [3, n0, _EIV,
   0,
-  [_Co, _POI],
+  [_C, _POI],
   [0, () => PointsOfInterest], 2
 ];
 export var IssueDetected$: StaticStructureSchema = [3, n0, _ID,
@@ -176,7 +184,7 @@ export var ListRealtimeContactAnalysisSegmentsRequest$: StaticStructureSchema = 
 ];
 export var ListRealtimeContactAnalysisSegmentsResponse$: StaticStructureSchema = [3, n0, _LRCASRi,
   0,
-  [_S, _NT],
+  [_Se, _NT],
   [() => RealtimeContactAnalysisSegments, 0], 1
 ];
 export var PointOfInterest$: StaticStructureSchema = [3, n0, _POIo,
@@ -186,13 +194,13 @@ export var PointOfInterest$: StaticStructureSchema = [3, n0, _POIo,
 ];
 export var PostContactSummary$: StaticStructureSchema = [3, n0, _PCS,
   0,
-  [_St, _Co, _FC],
+  [_S, _C, _FC],
   [0, 0, 0], 1
 ];
 export var RealtimeContactAnalysisSegment$: StaticStructureSchema = [3, n0, _RCAS,
   0,
-  [_T, _C, _PCS, _EI],
-  [() => Transcript$, () => Categories$, () => PostContactSummary$, () => ExtractedInformation$]
+  [_T, _Ca, _PCS, _EI, _AIS],
+  [() => Transcript$, () => Categories$, () => PostContactSummary$, () => ExtractedInformation$, () => AutomatedInteractionSummary$]
 ];
 export var RealTimeContactAnalysisSegmentsFilter$: StaticStructureSchema = [3, n0, _RTCASF,
   0,
@@ -206,8 +214,8 @@ export var TagCondition$: StaticStructureSchema = [3, n0, _TCa,
 ];
 export var Transcript$: StaticStructureSchema = [3, n0, _T,
   0,
-  [_I, _PI, _PR, _Co, _BOM, _EOM, _Se, _IDs, _LC],
-  [0, 0, 0, 0, 1, 1, 0, () => IssuesDetected, 0], 6
+  [_I, _PI, _PR, _C, _BOM, _EOM, _Sen, _IDs, _LC, _IS, _IT],
+  [0, 0, 0, 0, 1, 1, 0, () => IssuesDetected, 0, 0, 0], 6
 ];
 var CategoriesAttributeOrConditionList: StaticListSchema = [1, n0, _CAOCL,
   0, () => CategoriesAttributeAndCondition$

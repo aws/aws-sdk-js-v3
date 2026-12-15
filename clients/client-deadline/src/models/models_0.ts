@@ -88,7 +88,7 @@ export interface AcceleratorSelection {
   name: AcceleratorName | undefined;
 
   /**
-   * <p>Specifies the runtime driver to use for the GPU accelerator. You must use the same runtime for all GPUs in a fleet. </p> <p>You can choose from the following runtimes:</p> <ul> <li> <p> <code>latest</code> - Use the latest runtime available for the chip. If you specify <code>latest</code> and a new version of the runtime is released, the new version of the runtime is used.</p> </li> <li> <p> <code>grid:r595</code> - <a href="https://docs.nvidia.com/vgpu/20.0/index.html">NVIDIA vGPU software 20</a> </p> </li> <li> <p> <code>grid:r580</code> - <a href="https://docs.nvidia.com/vgpu/19.0/index.html">NVIDIA vGPU software 19</a> </p> </li> </ul> <p>If you don't specify a runtime, Amazon Web Services Deadline Cloud uses <code>latest</code> as the default. However, if you have multiple accelerators and specify <code>latest</code> for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.</p> <important> <p>All accelerator types support <code>grid:r595</code> and <code>grid:r580</code>.</p> <p>All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.</p> </important> <note> <p>When you specify <code>latest</code>, it resolves to <code>grid:r595</code> for all currently supported accelerators.</p> </note>
+   * <p>Specifies the runtime driver to use for the GPU accelerator. You must use the same runtime for all GPUs in a fleet. </p> <p>You can choose from the following runtimes:</p> <ul> <li> <p> <code>latest</code> - Use the latest runtime available for the chip. If you specify <code>latest</code> and a new version of the runtime is released, the new version of the runtime is used.</p> </li> <li> <p> <code>grid:r595</code> - <a href="https://docs.nvidia.com/vgpu/20.0/index.html">NVIDIA vGPU software 20</a> </p> </li> <li> <p> <code>grid:r580</code> - <a href="https://docs.nvidia.com/vgpu/19.0/index.html">NVIDIA vGPU software 19</a> </p> </li> </ul> <p>If you don't specify a runtime, Amazon Web Services Deadline Cloud uses <code>latest</code> as the default. However, if you have multiple accelerators and specify <code>latest</code> for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.</p> <important> <p>Most accelerator types support <code>grid:r595</code> and <code>grid:r580</code>. The <code>rtx-pro-4500</code> accelerator requires the <code>latest</code> runtime and does not support setting <code>grid:r595</code> or <code>grid:r580</code> directly.</p> <p>All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.</p> </important> <note> <p>When you specify <code>latest</code>, it resolves to <code>grid:r595</code> for all currently supported accelerators.</p> </note>
    * @public
    */
   runtime?: string | undefined;
@@ -146,6 +146,18 @@ export interface AcquiredLimit {
    * @public
    */
   count: number | undefined;
+}
+
+/**
+ * Identifies an Amazon Web Services Region in which a multi-Region fleet can launch workers.
+ * @public
+ */
+export interface RegionConfiguration {
+  /**
+   * The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the fleet can launch workers.
+   * @public
+   */
+  region: string | undefined;
 }
 
 /**
@@ -2381,6 +2393,12 @@ export interface HostPropertiesResponse {
    * @public
    */
   ec2InstanceType?: string | undefined;
+
+  /**
+   * The Amazon Web Services Region (for example, <code>us-west-2</code>) in which the host is running. For a worker in a multi-Region fleet, this can differ from the Region of the fleet's farm.
+   * @public
+   */
+  region?: string | undefined;
 }
 
 /**
@@ -4894,6 +4912,57 @@ export interface ServiceManagedEc2InstanceMarketOptions {
 }
 
 /**
+ * Configures multi-Region selection using an explicit list of additional Amazon Web Services Regions, beyond the Region of the fleet's farm.
+ * @public
+ */
+export interface RegionSelectionConfiguration {
+  /**
+   * The list of additional Amazon Web Services Regions in which the fleet can launch workers. Each entry identifies one Region. To make the fleet single-Region, omit <code>multiRegionConfiguration</code>.
+   * @public
+   */
+  regions: RegionConfiguration[] | undefined;
+}
+
+/**
+ * Defines how a multi-Region service managed Amazon EC2 fleet selects the Amazon Web Services Regions in which it launches workers.
+ * @public
+ */
+export type MultiRegionConfiguration =
+  | MultiRegionConfiguration.RegionSelectionMember
+  | MultiRegionConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace MultiRegionConfiguration {
+  /**
+   * Specifies the Amazon Web Services Regions in which the fleet can launch workers in addition to the Region of the fleet's farm.
+   * @public
+   */
+  export interface RegionSelectionMember {
+    regionSelection: RegionSelectionConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    regionSelection?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    regionSelection: (value: RegionSelectionConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
  * Specifies the persistent EBS volume configuration for workers in a service managed fleet.
  * @public
  */
@@ -4981,6 +5050,12 @@ export interface ServiceManagedEc2FleetConfiguration {
    * @public
    */
   autoScalingConfiguration?: ServiceManagedEc2AutoScalingConfiguration | undefined;
+
+  /**
+   * The multi-Region configuration for the service managed Amazon EC2 fleet, which controls the Amazon Web Services Regions in which the fleet can launch workers.
+   * @public
+   */
+  multiRegionConfiguration?: MultiRegionConfiguration | undefined;
 }
 
 /**
@@ -5419,6 +5494,42 @@ export interface CreateMonitorResponse {
 }
 
 /**
+ * The job attachments storage settings for a single additional Amazon Web Services Region, including the Amazon S3 bucket name and an optional Amazon S3 prefix.
+ * @public
+ */
+export interface RegionalJobAttachmentSetting {
+  /**
+   * The Amazon Web Services Region (for example, <code>us-west-2</code>) that these job attachments storage settings apply to.
+   * @public
+   */
+  region: string | undefined;
+
+  /**
+   * The Amazon S3 bucket name for job attachments storage in this Region.
+   * @public
+   */
+  s3BucketName: string | undefined;
+
+  /**
+   * The root prefix for job attachments storage in this Region.
+   * @public
+   */
+  rootPrefix: string | undefined;
+}
+
+/**
+ * Describes where a queue's job attachments data is stored across additional Amazon Web Services Regions for use with a multi-Region fleet.
+ * @public
+ */
+export interface MultiRegionJobAttachmentSettings {
+  /**
+   * The per-Region job attachment storage settings. When the queue is associated with a multi-Region fleet, every additional Region of the fleet must have an entry.
+   * @public
+   */
+  regions: RegionalJobAttachmentSetting[] | undefined;
+}
+
+/**
  * The job attachment settings. These are the Amazon S3 bucket name and the Amazon S3 prefix.
  * @public
  */
@@ -5434,6 +5545,12 @@ export interface JobAttachmentSettings {
    * @public
    */
   rootPrefix: string | undefined;
+
+  /**
+   * The job attachment storage for additional Amazon Web Services Regions when the queue is associated with a multi-Region fleet. Workers in each additional Region read job attachments data from the bucket configured for that Region instead of accessing the home Region's bucket. If not provided, the queue has no additional-Region job attachment storage and can't be associated with a multi-Region fleet.
+   * @public
+   */
+  multiRegionSettings?: MultiRegionJobAttachmentSettings | undefined;
 }
 
 /**
@@ -9579,187 +9696,4 @@ export namespace SessionActionDefinitionSummary {
     syncInputJobAttachments: (value: SyncInputJobAttachmentsSessionActionDefinitionSummary) => T;
     _: (name: string, value: any) => T;
   }
-}
-
-/**
- * The details of a session action.
- * @public
- */
-export interface SessionActionSummary {
-  /**
-   * The session action ID.
-   * @public
-   */
-  sessionActionId: string | undefined;
-
-  /**
-   * The status of the session action.
-   * @public
-   */
-  status: SessionActionStatus | undefined;
-
-  /**
-   * The date and time the resource started running.
-   * @public
-   */
-  startedAt?: Date | undefined;
-
-  /**
-   * The date and time the resource ended running.
-   * @public
-   */
-  endedAt?: Date | undefined;
-
-  /**
-   * The Linux timestamp of the last date and time that the session action was updated.
-   * @public
-   */
-  workerUpdatedAt?: Date | undefined;
-
-  /**
-   * The completion percentage for the session action.
-   * @public
-   */
-  progressPercent?: number | undefined;
-
-  /**
-   * The list of manifest properties that describe file attachments for the task run.
-   * @public
-   */
-  manifests?: TaskRunManifestPropertiesResponse[] | undefined;
-
-  /**
-   * The session action definition.
-   * @public
-   */
-  definition: SessionActionDefinitionSummary | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSessionActionsResponse {
-  /**
-   * The session actions.
-   * @public
-   */
-  sessionActions: SessionActionSummary[] | undefined;
-
-  /**
-   * If Deadline Cloud returns <code>nextToken</code>, then there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. To retrieve the next page, call the operation again using the returned token. Keep all other arguments unchanged. If no results remain, then <code>nextToken</code> is set to <code>null</code>. Each pagination token expires after 24 hours. If you provide a token that isn't valid, then you receive an HTTP 400 <code>ValidationException</code> error.
-   * @public
-   */
-  nextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSessionsRequest {
-  /**
-   * The farm ID for the list of sessions.
-   * @public
-   */
-  farmId: string | undefined;
-
-  /**
-   * The queue ID for the list of sessions
-   * @public
-   */
-  queueId: string | undefined;
-
-  /**
-   * The job ID for the list of sessions.
-   * @public
-   */
-  jobId: string | undefined;
-
-  /**
-   * The token for the next set of results, or <code>null</code> to start from the beginning.
-   * @public
-   */
-  nextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return. Use this parameter with <code>NextToken</code> to get results as a set of sequential pages.
-   * @public
-   */
-  maxResults?: number | undefined;
-}
-
-/**
- * The summary of a session.
- * @public
- */
-export interface SessionSummary {
-  /**
-   * The session ID.
-   * @public
-   */
-  sessionId: string | undefined;
-
-  /**
-   * The fleet ID.
-   * @public
-   */
-  fleetId: string | undefined;
-
-  /**
-   * The worker ID.
-   * @public
-   */
-  workerId: string | undefined;
-
-  /**
-   * The date and time the resource started running.
-   * @public
-   */
-  startedAt: Date | undefined;
-
-  /**
-   * The life cycle status for the session.
-   * @public
-   */
-  lifecycleStatus: SessionLifecycleStatus | undefined;
-
-  /**
-   * The date and time the resource ended running.
-   * @public
-   */
-  endedAt?: Date | undefined;
-
-  /**
-   * The target life cycle status for the session.
-   * @public
-   */
-  targetLifecycleStatus?: SessionLifecycleTargetStatus | undefined;
-
-  /**
-   * The date and time the resource was updated.
-   * @public
-   */
-  updatedAt?: Date | undefined;
-
-  /**
-   * The user or system that updated this resource.
-   * @public
-   */
-  updatedBy?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSessionsResponse {
-  /**
-   * The sessions on the list.
-   * @public
-   */
-  sessions: SessionSummary[] | undefined;
-
-  /**
-   * If Deadline Cloud returns <code>nextToken</code>, then there are more results available. The value of <code>nextToken</code> is a unique pagination token for each page. To retrieve the next page, call the operation again using the returned token. Keep all other arguments unchanged. If no results remain, then <code>nextToken</code> is set to <code>null</code>. Each pagination token expires after 24 hours. If you provide a token that isn't valid, then you receive an HTTP 400 <code>ValidationException</code> error.
-   * @public
-   */
-  nextToken?: string | undefined;
 }

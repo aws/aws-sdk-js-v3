@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   DescribeCapacityReservationTopologyRequest,
   DescribeCapacityReservationTopologyResult,
-} from "../models/models_3";
+} from "../models/models_4";
 import { DescribeCapacityReservationTopology$ } from "../schemas/schemas_0";
 
 /**

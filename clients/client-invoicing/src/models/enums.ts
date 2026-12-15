@@ -112,7 +112,14 @@ export type EinvoiceDeliveryDocumentType =
  * @enum
  */
 export const Protocol = {
+  /**
+   * <p>The cXML protocol. Use this protocol for every procurement portal other than Zip.</p>
+   */
   CXML: "CXML",
+  /**
+   * <p>The Universal Business Language (UBL) protocol. Use this protocol only for Zip.</p>
+   */
+  UBL: "UBL",
 } as const;
 /**
  * @public
@@ -139,7 +146,9 @@ export type PurchaseOrderDataSourceType =
  */
 export const ProcurementPortalName = {
   COUPA: "COUPA",
+  CUSTOM: "CUSTOM",
   SAP_BUSINESS_NETWORK: "SAP_BUSINESS_NETWORK",
+  ZIP: "ZIP",
 } as const;
 /**
  * @public
@@ -157,6 +166,25 @@ export const SupplierDomain = {
  * @public
  */
 export type SupplierDomain = (typeof SupplierDomain)[keyof typeof SupplierDomain];
+
+/**
+ * @public
+ * @enum
+ */
+export const DocumentFormat = {
+  /**
+   * <p>Commerce eXtensible Markup Language (cXML) 1.2.</p>
+   */
+  CXML_1_2: "CXML_1_2",
+  /**
+   * <p>OASIS Universal Business Language (UBL) 2.1.</p>
+   */
+  UBL_2_1: "UBL_2_1",
+} as const;
+/**
+ * @public
+ */
+export type DocumentFormat = (typeof DocumentFormat)[keyof typeof DocumentFormat];
 
 /**
  * @public
@@ -226,6 +254,8 @@ export const InvoiceType = {
   CREDIT_MEMO: "CREDIT_MEMO",
   INVOICE: "INVOICE",
   PAYMENT_RECEIPT: "PAYMENT_RECEIPT",
+  SETTLEMENT_STATEMENT: "SETTLEMENT_STATEMENT",
+  SETTLEMENT_STATEMENT_CREDIT: "SETTLEMENT_STATEMENT_CREDIT",
 } as const;
 /**
  * @public

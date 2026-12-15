@@ -63,7 +63,7 @@ export interface GetSessionCommandOutput extends GetSessionResponse, __MetadataB
  * //     SecurityConfiguration: "STRING_VALUE",
  * //     GlueVersion: "STRING_VALUE",
  * //     NumberOfWorkers: Number("int"),
- * //     WorkerType: "Standard" || "G.1X" || "G.2X" || "G.4X" || "G.8X" || "G.025X" || "Z.2X" || "G.12X" || "G.16X" || "R.1X" || "R.2X" || "R.4X" || "R.8X",
+ * //     WorkerType: "Standard" || "G.1X" || "G.2X" || "G.4X" || "G.8X" || "G.025X" || "Z.2X" || "G.12X" || "G.16X" || "R.1X" || "R.2X" || "R.4X" || "R.8X" || "G.1X.GRAVITON" || "G.2X.GRAVITON" || "G.4X.GRAVITON" || "G.8X.GRAVITON" || "G.12X.GRAVITON" || "G.16X.GRAVITON" || "R.1X.GRAVITON" || "R.2X.GRAVITON" || "R.4X.GRAVITON" || "R.8X.GRAVITON",
  * //     CompletedOn: new Date("TIMESTAMP"),
  * //     ExecutionTime: Number("double"),
  * //     DPUSeconds: Number("double"),

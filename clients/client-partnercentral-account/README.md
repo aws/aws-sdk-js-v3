@@ -22,16 +22,16 @@ To install this package, use the CLI of your favorite package manager:
 
 The AWS SDK is modulized by clients and commands.
 To send a request, you only need to import the `PartnerCentralAccountClient` and
-the commands you need, for example `ListConnectionsCommand`:
+the commands you need, for example `ListBusinessPlansCommand`:
 
 ```js
 // ES5 example
-const { PartnerCentralAccountClient, ListConnectionsCommand } = require("@aws-sdk/client-partnercentral-account");
+const { PartnerCentralAccountClient, ListBusinessPlansCommand } = require("@aws-sdk/client-partnercentral-account");
 ```
 
 ```ts
 // ES6+ example
-import { PartnerCentralAccountClient, ListConnectionsCommand } from "@aws-sdk/client-partnercentral-account";
+import { PartnerCentralAccountClient, ListBusinessPlansCommand } from "@aws-sdk/client-partnercentral-account";
 ```
 
 ### Usage
@@ -48,7 +48,7 @@ To send a request:
 const client = new PartnerCentralAccountClient({ region: "REGION" });
 
 const params = { /** input parameters */ };
-const command = new ListConnectionsCommand(params);
+const command = new ListBusinessPlansCommand(params);
 ```
 
 #### Async/await
@@ -104,7 +104,7 @@ const client = new PartnerCentralAccount({ region: "REGION" });
 
 // async/await.
 try {
-  const data = await client.listConnections(params);
+  const data = await client.listBusinessPlans(params);
   // process data.
 } catch (error) {
   // error handling.
@@ -112,7 +112,7 @@ try {
 
 // Promises.
 client
-  .listConnections(params)
+  .listBusinessPlans(params)
   .then((data) => {
     // process data.
   })
@@ -121,7 +121,7 @@ client
   });
 
 // callbacks (not recommended).
-client.listConnections(params, (err, data) => {
+client.listBusinessPlans(params, (err, data) => {
   // process err and data.
 });
 ```
@@ -195,6 +195,27 @@ AssociateAwsTrainingCertificationEmailDomain
 </details>
 <details>
 <summary>
+AssociateBusinessPlan
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/AssociateBusinessPlanCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/AssociateBusinessPlanCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/AssociateBusinessPlanCommandOutput/)
+</details>
+<details>
+<summary>
+CancelBusinessPlan
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/CancelBusinessPlanCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/CancelBusinessPlanCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/CancelBusinessPlanCommandOutput/)
+</details>
+<details>
+<summary>
+CancelBusinessPlanSubmissionTask
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/CancelBusinessPlanSubmissionTaskCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/CancelBusinessPlanSubmissionTaskCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/CancelBusinessPlanSubmissionTaskCommandOutput/)
+</details>
+<details>
+<summary>
 CancelConnection
 </summary>
 
@@ -216,6 +237,20 @@ CancelProfileUpdateTask
 </details>
 <details>
 <summary>
+CreateBusinessPlan
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/CreateBusinessPlanCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/CreateBusinessPlanCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/CreateBusinessPlanCommandOutput/)
+</details>
+<details>
+<summary>
+CreateBusinessPlanItem
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/CreateBusinessPlanItemCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/CreateBusinessPlanItemCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/CreateBusinessPlanItemCommandOutput/)
+</details>
+<details>
+<summary>
 CreateConnectionInvitation
 </summary>
 
@@ -230,6 +265,20 @@ CreatePartner
 </details>
 <details>
 <summary>
+DeleteBusinessPlanAttachment
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/DeleteBusinessPlanAttachmentCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/DeleteBusinessPlanAttachmentCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/DeleteBusinessPlanAttachmentCommandOutput/)
+</details>
+<details>
+<summary>
+DeleteBusinessPlanItem
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/DeleteBusinessPlanItemCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/DeleteBusinessPlanItemCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/DeleteBusinessPlanItemCommandOutput/)
+</details>
+<details>
+<summary>
 DisassociateAwsTrainingCertificationEmailDomain
 </summary>
 
@@ -237,10 +286,66 @@ DisassociateAwsTrainingCertificationEmailDomain
 </details>
 <details>
 <summary>
+DisassociateBusinessPlan
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/DisassociateBusinessPlanCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/DisassociateBusinessPlanCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/DisassociateBusinessPlanCommandOutput/)
+</details>
+<details>
+<summary>
 GetAllianceLeadContact
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/GetAllianceLeadContactCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetAllianceLeadContactCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetAllianceLeadContactCommandOutput/)
+</details>
+<details>
+<summary>
+GetBusinessPlan
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/GetBusinessPlanCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanCommandOutput/)
+</details>
+<details>
+<summary>
+GetBusinessPlanAttachment
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/GetBusinessPlanAttachmentCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanAttachmentCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanAttachmentCommandOutput/)
+</details>
+<details>
+<summary>
+GetBusinessPlanAttachmentImportTask
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/GetBusinessPlanAttachmentImportTaskCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanAttachmentImportTaskCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanAttachmentImportTaskCommandOutput/)
+</details>
+<details>
+<summary>
+GetBusinessPlanItem
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/GetBusinessPlanItemCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanItemCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanItemCommandOutput/)
+</details>
+<details>
+<summary>
+GetBusinessPlanItemSchema
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/GetBusinessPlanItemSchemaCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanItemSchemaCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanItemSchemaCommandOutput/)
+</details>
+<details>
+<summary>
+GetBusinessPlanSettings
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/GetBusinessPlanSettingsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanSettingsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanSettingsCommandOutput/)
+</details>
+<details>
+<summary>
+GetBusinessPlanSubmissionTask
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/GetBusinessPlanSubmissionTaskCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanSubmissionTaskCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/GetBusinessPlanSubmissionTaskCommandOutput/)
 </details>
 <details>
 <summary>
@@ -314,6 +419,55 @@ GetVerification
 </details>
 <details>
 <summary>
+ListBusinessPlanAssociations
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/ListBusinessPlanAssociationsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanAssociationsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanAssociationsCommandOutput/)
+</details>
+<details>
+<summary>
+ListBusinessPlanAttachmentImportTasks
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/ListBusinessPlanAttachmentImportTasksCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanAttachmentImportTasksCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanAttachmentImportTasksCommandOutput/)
+</details>
+<details>
+<summary>
+ListBusinessPlanAttachments
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/ListBusinessPlanAttachmentsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanAttachmentsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanAttachmentsCommandOutput/)
+</details>
+<details>
+<summary>
+ListBusinessPlanHistory
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/ListBusinessPlanHistoryCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanHistoryCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanHistoryCommandOutput/)
+</details>
+<details>
+<summary>
+ListBusinessPlanItems
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/ListBusinessPlanItemsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanItemsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanItemsCommandOutput/)
+</details>
+<details>
+<summary>
+ListBusinessPlans
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/ListBusinessPlansCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlansCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlansCommandOutput/)
+</details>
+<details>
+<summary>
+ListBusinessPlanSubmissionTasks
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/ListBusinessPlanSubmissionTasksCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanSubmissionTasksCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/ListBusinessPlanSubmissionTasksCommandOutput/)
+</details>
+<details>
+<summary>
 ListConnectionInvitations
 </summary>
 
@@ -349,6 +503,13 @@ PutAllianceLeadContact
 </details>
 <details>
 <summary>
+PutBusinessPlanSettings
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/PutBusinessPlanSettingsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/PutBusinessPlanSettingsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/PutBusinessPlanSettingsCommandOutput/)
+</details>
+<details>
+<summary>
 PutProfileVisibility
 </summary>
 
@@ -367,6 +528,20 @@ SendEmailVerificationCode
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/SendEmailVerificationCodeCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/SendEmailVerificationCodeCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/SendEmailVerificationCodeCommandOutput/)
+</details>
+<details>
+<summary>
+StartBusinessPlanAttachmentImportTask
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/StartBusinessPlanAttachmentImportTaskCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/StartBusinessPlanAttachmentImportTaskCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/StartBusinessPlanAttachmentImportTaskCommandOutput/)
+</details>
+<details>
+<summary>
+StartBusinessPlanSubmissionTask
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/StartBusinessPlanSubmissionTaskCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/StartBusinessPlanSubmissionTaskCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/StartBusinessPlanSubmissionTaskCommandOutput/)
 </details>
 <details>
 <summary>
@@ -409,6 +584,20 @@ UntagResource
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/UntagResourceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/UntagResourceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/UntagResourceCommandOutput/)
+</details>
+<details>
+<summary>
+UpdateBusinessPlan
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/UpdateBusinessPlanCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/UpdateBusinessPlanCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/UpdateBusinessPlanCommandOutput/)
+</details>
+<details>
+<summary>
+UpdateBusinessPlanItem
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/partnercentral-account/command/UpdateBusinessPlanItemCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/UpdateBusinessPlanItemCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-partnercentral-account/Interface/UpdateBusinessPlanItemCommandOutput/)
 </details>
 <details>
 <summary>

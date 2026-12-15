@@ -455,6 +455,7 @@ const _lVID = "launchedVpcID";
 const _m = "message";
 const _mA = "macAddress";
 const _mAC = "maxAttemptsCount";
+const _mAET = "multiAzEnabledType";
 const _mN = "modelName";
 const _mR = "maxResults";
 const _mo = "mode";
@@ -1490,8 +1491,8 @@ export var SourceProperties$: StaticStructureSchema = [3, n0, _SP,
 ];
 export var SourceServer$: StaticStructureSchema = [3, n0, _SS,
   0,
-  [_sSID, _a, _t, _rII, _lLR, _dRIa, _lC, _sP, _sAt, _sCP, _rDep, _rDSSA, _sNID, _aVg],
-  [0, 0, [() => TagsMap, 0], 0, 0, () => DataReplicationInfo$, () => LifeCycle$, () => SourceProperties$, () => StagingArea$, () => SourceCloudProperties$, 0, 0, 0, 0]
+  [_sSID, _a, _t, _rII, _lLR, _dRIa, _lC, _sP, _sAt, _sCP, _rDep, _rDSSA, _sNID, _aVg, _mAET],
+  [0, 0, [() => TagsMap, 0], 0, 0, () => DataReplicationInfo$, () => LifeCycle$, () => SourceProperties$, () => StagingArea$, () => SourceCloudProperties$, 0, 0, 0, 0, 0]
 ];
 export var StagingArea$: StaticStructureSchema = [3, n0, _SA,
   0,

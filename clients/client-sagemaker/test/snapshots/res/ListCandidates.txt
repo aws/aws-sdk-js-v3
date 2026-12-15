@@ -1,0 +1,429 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/x-amz-json-1.1
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{}
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/x-amz-json-1.1
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{
+  "Items": [
+    {
+      "CandidateId": "__CandidateId__",
+      "DisplayName": "__DisplayName__",
+      "Labels": {
+        "key1": "__value__",
+        "key2": "__value__",
+        "key3": "__value__"
+      },
+      "CandidateConfig": {
+        "CustomerModelConfig": {
+          "ModelRef": "__ModelRef__",
+          "EvalCriteriaArn": "__EvalCriteriaArn__",
+          "DatasetArn": "__DatasetArn__",
+          "PromptTemplateArn": "__PromptTemplateArn__",
+          "Dimensions": [
+            {
+              "Key": "__Key__",
+              "Value": "__Value__"
+            },
+            {
+              "Key": "__Key__",
+              "Value": "__Value__"
+            },
+            {
+              "Key": "__Key__",
+              "Value": "__Value__"
+            }
+          ]
+        }
+      },
+      "EvaluationResults": [
+        {
+          "CriterionName": "__CriterionName__",
+          "Metrics": {
+            "key1": 0,
+            "key2": 0,
+            "key3": 0
+          },
+          "SourceId": "__SourceId__",
+          "RecordedAt": 946702799.999
+        },
+        {
+          "CriterionName": "__CriterionName__",
+          "Metrics": {
+            "key1": 0,
+            "key2": 0,
+            "key3": 0
+          },
+          "SourceId": "__SourceId__",
+          "RecordedAt": 946702799.999
+        },
+        {
+          "CriterionName": "__CriterionName__",
+          "Metrics": {
+            "key1": 0,
+            "key2": 0,
+            "key3": 0
+          },
+          "SourceId": "__SourceId__",
+          "RecordedAt": 946702799.999
+        }
+      ]
+    },
+    {
+      "CandidateId": "__CandidateId__",
+      "DisplayName": "__DisplayName__",
+      "Labels": {
+        "key1": "__value__",
+        "key2": "__value__",
+        "key3": "__value__"
+      },
+      "CandidateConfig": {
+        "CustomerModelConfig": {
+          "ModelRef": "__ModelRef__",
+          "EvalCriteriaArn": "__EvalCriteriaArn__",
+          "DatasetArn": "__DatasetArn__",
+          "PromptTemplateArn": "__PromptTemplateArn__",
+          "Dimensions": [
+            {
+              "Key": "__Key__",
+              "Value": "__Value__"
+            },
+            {
+              "Key": "__Key__",
+              "Value": "__Value__"
+            },
+            {
+              "Key": "__Key__",
+              "Value": "__Value__"
+            }
+          ]
+        }
+      },
+      "EvaluationResults": [
+        {
+          "CriterionName": "__CriterionName__",
+          "Metrics": {
+            "key1": 0,
+            "key2": 0,
+            "key3": 0
+          },
+          "SourceId": "__SourceId__",
+          "RecordedAt": 946702799.999
+        },
+        {
+          "CriterionName": "__CriterionName__",
+          "Metrics": {
+            "key1": 0,
+            "key2": 0,
+            "key3": 0
+          },
+          "SourceId": "__SourceId__",
+          "RecordedAt": 946702799.999
+        },
+        {
+          "CriterionName": "__CriterionName__",
+          "Metrics": {
+            "key1": 0,
+            "key2": 0,
+            "key3": 0
+          },
+          "SourceId": "__SourceId__",
+          "RecordedAt": 946702799.999
+        }
+      ]
+    },
+    {
+      "CandidateId": "__CandidateId__",
+      "DisplayName": "__DisplayName__",
+      "Labels": {
+        "key1": "__value__",
+        "key2": "__value__",
+        "key3": "__value__"
+      },
+      "CandidateConfig": {
+        "CustomerModelConfig": {
+          "ModelRef": "__ModelRef__",
+          "EvalCriteriaArn": "__EvalCriteriaArn__",
+          "DatasetArn": "__DatasetArn__",
+          "PromptTemplateArn": "__PromptTemplateArn__",
+          "Dimensions": [
+            {
+              "Key": "__Key__",
+              "Value": "__Value__"
+            },
+            {
+              "Key": "__Key__",
+              "Value": "__Value__"
+            },
+            {
+              "Key": "__Key__",
+              "Value": "__Value__"
+            }
+          ]
+        }
+      },
+      "EvaluationResults": [
+        {
+          "CriterionName": "__CriterionName__",
+          "Metrics": {
+            "key1": 0,
+            "key2": 0,
+            "key3": 0
+          },
+          "SourceId": "__SourceId__",
+          "RecordedAt": 946702799.999
+        },
+        {
+          "CriterionName": "__CriterionName__",
+          "Metrics": {
+            "key1": 0,
+            "key2": 0,
+            "key3": 0
+          },
+          "SourceId": "__SourceId__",
+          "RecordedAt": 946702799.999
+        },
+        {
+          "CriterionName": "__CriterionName__",
+          "Metrics": {
+            "key1": 0,
+            "key2": 0,
+            "key3": 0
+          },
+          "SourceId": "__SourceId__",
+          "RecordedAt": 946702799.999
+        }
+      ]
+    }
+  ],
+  "NextToken": "__NextToken__"
+}
+
+
+--- [output object] ---
+{
+  Items: [
+    {
+      CandidateId: "__CandidateId__",
+      DisplayName: "__DisplayName__",
+      Labels: {
+        key1: "__value__",
+        key2: "__value__",
+        key3: "__value__"
+      },
+      CandidateConfig: {
+        CustomerModelConfig: {
+          ModelRef: "__ModelRef__",
+          EvalCriteriaArn: "__EvalCriteriaArn__",
+          DatasetArn: "__DatasetArn__",
+          PromptTemplateArn: "__PromptTemplateArn__",
+          Dimensions: [
+            {
+              Key: "__Key__",
+              Value: "__Value__"
+            },
+            {
+              Key: "__Key__",
+              Value: "__Value__"
+            },
+            {
+              Key: "__Key__",
+              Value: "__Value__"
+            }
+          ]
+        }
+      },
+      EvaluationResults: [
+        {
+          CriterionName: "__CriterionName__",
+          Metrics: {
+            key1: (number) 0,
+            key2: (number) 0,
+            key3: (number) 0
+          },
+          SourceId: "__SourceId__",
+          RecordedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          CriterionName: "__CriterionName__",
+          Metrics: {
+            key1: (number) 0,
+            key2: (number) 0,
+            key3: (number) 0
+          },
+          SourceId: "__SourceId__",
+          RecordedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          CriterionName: "__CriterionName__",
+          Metrics: {
+            key1: (number) 0,
+            key2: (number) 0,
+            key3: (number) 0
+          },
+          SourceId: "__SourceId__",
+          RecordedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        }
+      ]
+    },
+    {
+      CandidateId: "__CandidateId__",
+      DisplayName: "__DisplayName__",
+      Labels: {
+        key1: "__value__",
+        key2: "__value__",
+        key3: "__value__"
+      },
+      CandidateConfig: {
+        CustomerModelConfig: {
+          ModelRef: "__ModelRef__",
+          EvalCriteriaArn: "__EvalCriteriaArn__",
+          DatasetArn: "__DatasetArn__",
+          PromptTemplateArn: "__PromptTemplateArn__",
+          Dimensions: [
+            {
+              Key: "__Key__",
+              Value: "__Value__"
+            },
+            {
+              Key: "__Key__",
+              Value: "__Value__"
+            },
+            {
+              Key: "__Key__",
+              Value: "__Value__"
+            }
+          ]
+        }
+      },
+      EvaluationResults: [
+        {
+          CriterionName: "__CriterionName__",
+          Metrics: {
+            key1: (number) 0,
+            key2: (number) 0,
+            key3: (number) 0
+          },
+          SourceId: "__SourceId__",
+          RecordedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          CriterionName: "__CriterionName__",
+          Metrics: {
+            key1: (number) 0,
+            key2: (number) 0,
+            key3: (number) 0
+          },
+          SourceId: "__SourceId__",
+          RecordedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          CriterionName: "__CriterionName__",
+          Metrics: {
+            key1: (number) 0,
+            key2: (number) 0,
+            key3: (number) 0
+          },
+          SourceId: "__SourceId__",
+          RecordedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        }
+      ]
+    },
+    {
+      CandidateId: "__CandidateId__",
+      DisplayName: "__DisplayName__",
+      Labels: {
+        key1: "__value__",
+        key2: "__value__",
+        key3: "__value__"
+      },
+      CandidateConfig: {
+        CustomerModelConfig: {
+          ModelRef: "__ModelRef__",
+          EvalCriteriaArn: "__EvalCriteriaArn__",
+          DatasetArn: "__DatasetArn__",
+          PromptTemplateArn: "__PromptTemplateArn__",
+          Dimensions: [
+            {
+              Key: "__Key__",
+              Value: "__Value__"
+            },
+            {
+              Key: "__Key__",
+              Value: "__Value__"
+            },
+            {
+              Key: "__Key__",
+              Value: "__Value__"
+            }
+          ]
+        }
+      },
+      EvaluationResults: [
+        {
+          CriterionName: "__CriterionName__",
+          Metrics: {
+            key1: (number) 0,
+            key2: (number) 0,
+            key3: (number) 0
+          },
+          SourceId: "__SourceId__",
+          RecordedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          CriterionName: "__CriterionName__",
+          Metrics: {
+            key1: (number) 0,
+            key2: (number) 0,
+            key3: (number) 0
+          },
+          SourceId: "__SourceId__",
+          RecordedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          CriterionName: "__CriterionName__",
+          Metrics: {
+            key1: (number) 0,
+            key2: (number) 0,
+            key3: (number) 0
+          },
+          SourceId: "__SourceId__",
+          RecordedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        }
+      ]
+    }
+  ],
+  NextToken: "__NextToken__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

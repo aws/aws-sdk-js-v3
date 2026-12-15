@@ -10,7 +10,7 @@ import { commonParams } from "./endpoint/EndpointParameters";
 /**
  * @internal
  */
-export const command = makeBuilder<ContinuumClientResolvedConfig, ServiceInputTypes, ServiceOutputTypes>(commonParams, "ContinuumControlPlane", "ContinuumClient", getEndpointPlugin);
+export const command = makeBuilder<ContinuumClientResolvedConfig, ServiceInputTypes, ServiceOutputTypes>(commonParams, "Continuum", "ContinuumClient", getEndpointPlugin);
 
 /**
  * @internal

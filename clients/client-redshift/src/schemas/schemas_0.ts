@@ -26,6 +26,8 @@ const _AEAu = "AuthorizeEndpointAccess";
 const _AEC = "AdditionalEncryptionContext";
 const _AI = "AccountId";
 const _AIBSIMB = "ActualIncrementalBackupSizeInMegaBytes";
+const _AIC = "AccountIdentityConfiguration";
+const _AIF = "AccountIdentityFederation";
 const _AIR = "AddIamRoles";
 const _AId = "AdditionalInfo";
 const _AL = "AssociationList";
@@ -53,6 +55,7 @@ const _AS = "AquaStatus";
 const _ASA = "AuthorizeSnapshotAccess";
 const _ASAM = "AuthorizeSnapshotAccessMessage";
 const _ASAR = "AuthorizeSnapshotAccessResult";
+const _ASRF = "AccountSystemRolesFederation";
 const _ASRP = "AutomatedSnapshotRetentionPeriod";
 const _ASp = "ApplyStatus";
 const _AT = "ApplicationType";
@@ -591,6 +594,7 @@ const _IAPRF = "InvalidAuthenticationProfileRequestFault";
 const _IASF = "InvalidAuthorizationStateFault";
 const _IAT = "IpAddressType";
 const _IAp = "Ipv6Address";
+const _IC = "IdentityConfiguration";
 const _ICBNFF = "Ipv6CidrBlockNotFoundFault";
 const _ICCF = "InsufficientClusterCapacityFault";
 const _ICOF = "IntegrationConflictOperationFault";
@@ -609,6 +613,8 @@ const _IE = "IntegrationError";
 const _IEIF = "InvalidElasticIpFault";
 const _IEL = "IntegrationErrorList";
 const _IESF = "InvalidEndpointStateFault";
+const _IF = "IdentityFederation";
+const _IFS = "IdentityFederationSetting";
 const _IHCCSF = "InvalidHsmClientCertificateStateFault";
 const _IHCSF = "InvalidHsmConfigurationStateFault";
 const _II = "InboundIntegration";
@@ -658,8 +664,9 @@ const _ITRAF = "InvalidTableRestoreArgumentFault";
 const _IULF = "InvalidUsageLimitFault";
 const _IVPCNSF = "InvalidVPCNetworkStateFault";
 const _Id = "Id";
-const _In = "Integration";
-const _Int = "Integrations";
+const _In = "Inherited";
+const _Int = "Integration";
+const _Inte = "Integrations";
 const _K = "Key";
 const _KKI = "KmsKeyId";
 const _KMSKI = "KMSKeyId";
@@ -688,7 +695,10 @@ const _LS = "LoggingStatus";
 const _LSD = "LoadSampleData";
 const _LSDT = "LastSuccessfulDeliveryTime";
 const _LT = "LimitType";
-const _M = "Marker";
+const _M = "Mode";
+const _MAA = "ModifyAccountAttributes";
+const _MAAM = "ModifyAccountAttributesMessage";
+const _MAAR = "ModifyAccountAttributesResult";
 const _MAC = "ModifyAquaConfiguration";
 const _MAIM = "ModifyAquaInputMessage";
 const _MAOM = "ModifyAquaOutputMessage";
@@ -760,9 +770,9 @@ const _MU = "MasterUsername";
 const _MUL = "ModifyUsageLimit";
 const _MULM = "ModifyUsageLimitMessage";
 const _MUP = "MasterUserPassword";
-const _Ma = "Manual";
+const _Ma = "Marker";
+const _Man = "Manual";
 const _Me = "Message";
-const _Mo = "Mode";
 const _N = "Name";
 const _NA = "NamespaceArn";
 const _NC = "NodeCount";
@@ -844,7 +854,7 @@ const _QIAL = "Qev2IdcApplicationList";
 const _QIAN = "Qev2IdcApplicationName";
 const _QIANEF = "Qev2IdcApplicationNotExistsFault";
 const _QIAe = "Qev2IdcApplications";
-const _R = "Resources";
+const _R = "Roles";
 const _RA = "ResourceArn";
 const _RAL = "RecommendedActionList";
 const _RAP = "ResetAllParameters";
@@ -947,8 +957,9 @@ const _RTeq = "RequestTime";
 const _RTes = "ResizeType";
 const _RTev = "RevisionTarget";
 const _RWA = "ReadWriteAccess";
-const _Re = "Recommendations";
-const _Rec = "Recommendation";
+const _Re = "Resources";
+const _Rec = "Recommendations";
+const _Reco = "Recommendation";
 const _Red = "Redshift";
 const _S = "Snapshot";
 const _SA = "SnapshotArn";
@@ -1039,10 +1050,14 @@ const _SP = "SupportedPlatforms";
 const _SPL = "SupportedPlatformsList";
 const _SPu = "SupportedPlatform";
 const _SR = "SourceRegion";
+const _SRF = "SystemRolesFederation";
+const _SRFS = "SystemRolesFederationSetting";
 const _SRN = "SourceReservedNode";
 const _SRNC = "SourceReservedNodeCount";
 const _SRNI = "SourceReservedNodeId";
+const _SRNL = "SystemRoleNameList";
 const _SRNT = "SourceReservedNodeType";
+const _SRNy = "SystemRoleName";
 const _SRST = "SnapshotRetentionStartTime";
 const _SS = "SensitiveString";
 const _SSAEF = "SnapshotScheduleAlreadyExistsFault";
@@ -2240,8 +2255,23 @@ export var AccountAttribute$: StaticStructureSchema = [3, n0, _AA,
 ];
 export var AccountAttributeList$: StaticStructureSchema = [3, n0, _AAL,
   0,
-  [_AAc],
-  [[() => AttributeList, 0]]
+  [_AAc, _IC],
+  [[() => AttributeList, 0], [() => AccountIdentityConfiguration$, 0]]
+];
+export var AccountIdentityConfiguration$: StaticStructureSchema = [3, n0, _AIC,
+  0,
+  [_IF, _SRF],
+  [() => AccountIdentityFederation$, [() => AccountSystemRolesFederation$, 0]]
+];
+export var AccountIdentityFederation$: StaticStructureSchema = [3, n0, _AIF,
+  0,
+  [_M],
+  [0], 1
+];
+export var AccountSystemRolesFederation$: StaticStructureSchema = [3, n0, _ASRF,
+  0,
+  [_R],
+  [[() => SystemRoleNameList, 0]]
 ];
 export var AccountWithRestoreAccess$: StaticStructureSchema = [3, n0, _AWRA,
   0,
@@ -2320,7 +2350,7 @@ export var BatchDeleteClusterSnapshotsRequest$: StaticStructureSchema = [3, n0, 
 ];
 export var BatchDeleteClusterSnapshotsResult$: StaticStructureSchema = [3, n0, _BDCSRa,
   0,
-  [_R, _E],
+  [_Re, _E],
   [[() => SnapshotIdentifierList, 0], [() => BatchSnapshotOperationErrorList, 0]]
 ];
 export var BatchModifyClusterSnapshotsMessage$: StaticStructureSchema = [3, n0, _BMCSM,
@@ -2330,7 +2360,7 @@ export var BatchModifyClusterSnapshotsMessage$: StaticStructureSchema = [3, n0, 
 ];
 export var BatchModifyClusterSnapshotsOutputMessage$: StaticStructureSchema = [3, n0, _BMCSOM,
   0,
-  [_R, _E],
+  [_Re, _E],
   [[() => SnapshotIdentifierList, 0], [() => BatchSnapshotOperationErrors, 0]]
 ];
 export var CancelResizeMessage$: StaticStructureSchema = [3, n0, _CRM,
@@ -2345,8 +2375,8 @@ export var CertificateAssociation$: StaticStructureSchema = [3, n0, _CAer,
 ];
 export var Cluster$: StaticStructureSchema = [3, n0, _C,
   0,
-  [_CIl, _NT, _CS, _CAS, _MS, _MU, _DBN, _En, _CCT, _ASRP, _MSRP, _CSGl, _VSG, _CPG, _CSGNl, _VIp, _AZ, _PMW, _PMV, _CV, _AVU, _NON, _PA, _Enc, _RS, _DTP, _HS, _CSCS, _CPK, _CN, _EIS, _CRN, _T, _KKI, _EVR, _IR, _PAe, _MTN, _ERNONO, _DMW, _SSI, _SSS, _ENSST, _ENSSTS, _NMWST, _RI, _AZRS, _CNA, _TSCIMB, _AC, _DIRA, _RNES, _CDN, _CDCA, _CDCED, _MPSA, _MPSKKI, _IAT, _MAZ, _MAZS, _LRS, _CAa, _ECFAO, _LPS],
-  [0, 0, 0, 0, 0, 0, 0, [() => Endpoint$, 0], 4, 1, 1, [() => ClusterSecurityGroupMembershipList, 0], [() => VpcSecurityGroupMembershipList, 0], [() => ClusterParameterGroupStatusList, 0], 0, 0, 0, 0, [() => PendingModifiedValues$, 0], 0, 2, 1, 2, 2, () => RestoreStatus$, () => DataTransferProgress$, () => HsmStatus$, () => ClusterSnapshotCopyStatus$, 0, () => ClusterNodesList, () => ElasticIpStatus$, 0, [() => TagList, 0], 0, 2, [() => ClusterIamRoleList, 0], 64 | 0, 0, 0, [() => DeferredMaintenanceWindowsList, 0], 0, 0, 4, 0, 4, () => ResizeInfo$, 0, 0, 1, () => AquaConfiguration$, 0, () => ReservedNodeExchangeStatus$, 0, 0, 4, 0, 0, 0, 0, () => SecondaryClusterInfo$, 0, 0, 0, () => LoggingPublishStatus$]
+  [_CIl, _IC, _NT, _CS, _CAS, _MS, _MU, _DBN, _En, _CCT, _ASRP, _MSRP, _CSGl, _VSG, _CPG, _CSGNl, _VIp, _AZ, _PMW, _PMV, _CV, _AVU, _NON, _PA, _Enc, _RS, _DTP, _HS, _CSCS, _CPK, _CN, _EIS, _CRN, _T, _KKI, _EVR, _IR, _PAe, _MTN, _ERNONO, _DMW, _SSI, _SSS, _ENSST, _ENSSTS, _NMWST, _RI, _AZRS, _CNA, _TSCIMB, _AC, _DIRA, _RNES, _CDN, _CDCA, _CDCED, _MPSA, _MPSKKI, _IAT, _MAZ, _MAZS, _LRS, _CAa, _ECFAO, _LPS],
+  [0, [() => IdentityConfiguration$, 0], 0, 0, 0, 0, 0, 0, [() => Endpoint$, 0], 4, 1, 1, [() => ClusterSecurityGroupMembershipList, 0], [() => VpcSecurityGroupMembershipList, 0], [() => ClusterParameterGroupStatusList, 0], 0, 0, 0, 0, [() => PendingModifiedValues$, 0], 0, 2, 1, 2, 2, () => RestoreStatus$, () => DataTransferProgress$, () => HsmStatus$, () => ClusterSnapshotCopyStatus$, 0, () => ClusterNodesList, () => ElasticIpStatus$, 0, [() => TagList, 0], 0, 2, [() => ClusterIamRoleList, 0], 64 | 0, 0, 0, [() => DeferredMaintenanceWindowsList, 0], 0, 0, 4, 0, 4, () => ResizeInfo$, 0, 0, 1, () => AquaConfiguration$, 0, () => ReservedNodeExchangeStatus$, 0, 0, 4, 0, 0, 0, 0, () => SecondaryClusterInfo$, 0, 0, 0, () => LoggingPublishStatus$]
 ];
 export var ClusterAssociatedToSchedule$: StaticStructureSchema = [3, n0, _CATS,
   0,
@@ -2365,7 +2395,7 @@ export var ClusterDbRevision$: StaticStructureSchema = [3, n0, _CDR,
 ];
 export var ClusterDbRevisionsMessage$: StaticStructureSchema = [3, n0, _CDRM,
   0,
-  [_M, _CDRl],
+  [_Ma, _CDRl],
   [0, [() => ClusterDbRevisionsList, 0]]
 ];
 export var ClusterExtendedCredentials$: StaticStructureSchema = [3, n0, _CEC,
@@ -2390,7 +2420,7 @@ export var ClusterParameterGroup$: StaticStructureSchema = [3, n0, _CPGl,
 ];
 export var ClusterParameterGroupDetails$: StaticStructureSchema = [3, n0, _CPGD,
   0,
-  [_P, _M],
+  [_P, _Ma],
   [[() => ParametersList, 0], 0]
 ];
 export var ClusterParameterGroupNameMessage$: StaticStructureSchema = [3, n0, _CPGNM,
@@ -2400,7 +2430,7 @@ export var ClusterParameterGroupNameMessage$: StaticStructureSchema = [3, n0, _C
 ];
 export var ClusterParameterGroupsMessage$: StaticStructureSchema = [3, n0, _CPGM,
   0,
-  [_M, _PG],
+  [_Ma, _PG],
   [0, [() => ParameterGroupList, 0]]
 ];
 export var ClusterParameterGroupStatus$: StaticStructureSchema = [3, n0, _CPGS,
@@ -2425,12 +2455,12 @@ export var ClusterSecurityGroupMembership$: StaticStructureSchema = [3, n0, _CSG
 ];
 export var ClusterSecurityGroupMessage$: StaticStructureSchema = [3, n0, _CSGMl,
   0,
-  [_M, _CSGl],
+  [_Ma, _CSGl],
   [0, [() => ClusterSecurityGroups, 0]]
 ];
 export var ClustersMessage$: StaticStructureSchema = [3, n0, _CM,
   0,
-  [_M, _Cl],
+  [_Ma, _Cl],
   [0, [() => ClusterList, 0]]
 ];
 export var ClusterSnapshotCopyStatus$: StaticStructureSchema = [3, n0, _CSCS,
@@ -2445,7 +2475,7 @@ export var ClusterSubnetGroup$: StaticStructureSchema = [3, n0, _CSGlu,
 ];
 export var ClusterSubnetGroupMessage$: StaticStructureSchema = [3, n0, _CSGMlu,
   0,
-  [_M, _CSGlus],
+  [_Ma, _CSGlus],
   [0, [() => ClusterSubnetGroups, 0]]
 ];
 export var ClusterVersion$: StaticStructureSchema = [3, n0, _CV,
@@ -2455,7 +2485,7 @@ export var ClusterVersion$: StaticStructureSchema = [3, n0, _CV,
 ];
 export var ClusterVersionsMessage$: StaticStructureSchema = [3, n0, _CVM,
   0,
-  [_M, _CVl],
+  [_Ma, _CVl],
   [0, [() => ClusterVersionList, 0]]
 ];
 export var Connect$: StaticStructureSchema = [3, n0, _Co,
@@ -2485,8 +2515,8 @@ export var CreateAuthenticationProfileResult$: StaticStructureSchema = [3, n0, _
 ];
 export var CreateClusterMessage$: StaticStructureSchema = [3, n0, _CCM,
   0,
-  [_CIl, _NT, _MU, _DBN, _CT, _MUP, _CSGl, _VSGI, _CSGNl, _AZ, _PMW, _CPGN, _ASRP, _MSRP, _Po, _CV, _AVU, _NON, _PA, _Enc, _HCCI, _HCI, _EI, _T, _KKI, _EVR, _AId, _IR, _MTN, _SSI, _AZR, _ACS, _DIRA, _LSD, _MMP, _MPSKKI, _IAT, _MAZ, _RIAA, _CNa, _ECFAO],
-  [0, 0, 0, 0, 0, [() => SensitiveString, 0], [() => ClusterSecurityGroupNameList, 0], [() => VpcSecurityGroupIdList, 0], 0, 0, 0, 0, 1, 1, 1, 0, 2, 1, 2, 2, 0, 0, 0, [() => TagList, 0], 0, 2, 0, [() => IamRoleArnList, 0], 0, 0, 2, 0, 0, 0, 2, 0, 0, 2, 0, 0, 2], 3
+  [_CIl, _NT, _MU, _DBN, _CT, _MUP, _CSGl, _VSGI, _CSGNl, _AZ, _PMW, _CPGN, _ASRP, _MSRP, _Po, _CV, _AVU, _NON, _PA, _Enc, _HCCI, _HCI, _EI, _T, _KKI, _EVR, _AId, _IR, _MTN, _SSI, _AZR, _ACS, _DIRA, _LSD, _MMP, _MPSKKI, _IAT, _MAZ, _RIAA, _CNa, _ECFAO, _IC],
+  [0, 0, 0, 0, 0, [() => SensitiveString, 0], [() => ClusterSecurityGroupNameList, 0], [() => VpcSecurityGroupIdList, 0], 0, 0, 0, 0, 1, 1, 1, 0, 2, 1, 2, 2, 0, 0, 0, [() => TagList, 0], 0, 2, 0, [() => IamRoleArnList, 0], 0, 0, 2, 0, 0, 0, 2, 0, 0, 2, 0, 0, 2, [() => IdentityConfiguration$, 0]], 3
 ];
 export var CreateClusterParameterGroupMessage$: StaticStructureSchema = [3, n0, _CCPGM,
   0,
@@ -2635,7 +2665,7 @@ export var CreateUsageLimitMessage$: StaticStructureSchema = [3, n0, _CULM,
 ];
 export var CustomDomainAssociationsMessage$: StaticStructureSchema = [3, n0, _CDAM,
   0,
-  [_M, _As],
+  [_Ma, _As],
   [0, [() => AssociationList, 0]]
 ];
 export var CustomerStorageMessage$: StaticStructureSchema = [3, n0, _CSM,
@@ -2665,7 +2695,7 @@ export var DeauthorizeDataShareMessage$: StaticStructureSchema = [3, n0, _DDSM,
 ];
 export var DefaultClusterParameters$: StaticStructureSchema = [3, n0, _DCP,
   0,
-  [_PGF, _M, _P],
+  [_PGF, _Ma, _P],
   [0, 0, [() => ParametersList, 0]]
 ];
 export var DeferredMaintenanceWindow$: StaticStructureSchema = [3, n0, _DMWe,
@@ -2815,87 +2845,87 @@ export var DescribeAuthenticationProfilesResult$: StaticStructureSchema = [3, n0
 ];
 export var DescribeClusterDbRevisionsMessage$: StaticStructureSchema = [3, n0, _DCDRM,
   0,
-  [_CIl, _MR, _M],
+  [_CIl, _MR, _Ma],
   [0, 1, 0]
 ];
 export var DescribeClusterParameterGroupsMessage$: StaticStructureSchema = [3, n0, _DCPGMe,
   0,
-  [_PGN, _MR, _M, _TK, _TV],
+  [_PGN, _MR, _Ma, _TK, _TV],
   [0, 1, 0, [() => TagKeyList, 0], [() => TagValueList, 0]]
 ];
 export var DescribeClusterParametersMessage$: StaticStructureSchema = [3, n0, _DCPM,
   0,
-  [_PGN, _So, _MR, _M],
+  [_PGN, _So, _MR, _Ma],
   [0, 0, 1, 0], 1
 ];
 export var DescribeClusterSecurityGroupsMessage$: StaticStructureSchema = [3, n0, _DCSGMes,
   0,
-  [_CSGN, _MR, _M, _TK, _TV],
+  [_CSGN, _MR, _Ma, _TK, _TV],
   [0, 1, 0, [() => TagKeyList, 0], [() => TagValueList, 0]]
 ];
 export var DescribeClustersMessage$: StaticStructureSchema = [3, n0, _DCMe,
   0,
-  [_CIl, _MR, _M, _TK, _TV],
+  [_CIl, _MR, _Ma, _TK, _TV],
   [0, 1, 0, [() => TagKeyList, 0], [() => TagValueList, 0]]
 ];
 export var DescribeClusterSnapshotsMessage$: StaticStructureSchema = [3, n0, _DCSMe,
   0,
-  [_CIl, _SI, _SA, _STn, _STt, _ET, _MR, _M, _OA, _TK, _TV, _CE, _SE],
+  [_CIl, _SI, _SA, _STn, _STt, _ET, _MR, _Ma, _OA, _TK, _TV, _CE, _SE],
   [0, 0, 0, 0, 4, 4, 1, 0, 0, [() => TagKeyList, 0], [() => TagValueList, 0], 2, [() => SnapshotSortingEntityList, 0]]
 ];
 export var DescribeClusterSubnetGroupsMessage$: StaticStructureSchema = [3, n0, _DCSGMesc,
   0,
-  [_CSGNl, _MR, _M, _TK, _TV],
+  [_CSGNl, _MR, _Ma, _TK, _TV],
   [0, 1, 0, [() => TagKeyList, 0], [() => TagValueList, 0]]
 ];
 export var DescribeClusterTracksMessage$: StaticStructureSchema = [3, n0, _DCTM,
   0,
-  [_MTN, _MR, _M],
+  [_MTN, _MR, _Ma],
   [0, 1, 0]
 ];
 export var DescribeClusterVersionsMessage$: StaticStructureSchema = [3, n0, _DCVM,
   0,
-  [_CV, _CPGF, _MR, _M],
+  [_CV, _CPGF, _MR, _Ma],
   [0, 0, 1, 0]
 ];
 export var DescribeCustomDomainAssociationsMessage$: StaticStructureSchema = [3, n0, _DCDAMe,
   0,
-  [_CDN, _CDCA, _MR, _M],
+  [_CDN, _CDCA, _MR, _Ma],
   [0, 0, 1, 0]
 ];
 export var DescribeDataSharesForConsumerMessage$: StaticStructureSchema = [3, n0, _DDSFCM,
   0,
-  [_CA, _St, _MR, _M],
+  [_CA, _St, _MR, _Ma],
   [0, 0, 1, 0]
 ];
 export var DescribeDataSharesForConsumerResult$: StaticStructureSchema = [3, n0, _DDSFCR,
   0,
-  [_DSa, _M],
+  [_DSa, _Ma],
   [() => DataShareList, 0]
 ];
 export var DescribeDataSharesForProducerMessage$: StaticStructureSchema = [3, n0, _DDSFPM,
   0,
-  [_PAr, _St, _MR, _M],
+  [_PAr, _St, _MR, _Ma],
   [0, 0, 1, 0]
 ];
 export var DescribeDataSharesForProducerResult$: StaticStructureSchema = [3, n0, _DDSFPR,
   0,
-  [_DSa, _M],
+  [_DSa, _Ma],
   [() => DataShareList, 0]
 ];
 export var DescribeDataSharesMessage$: StaticStructureSchema = [3, n0, _DDSMe,
   0,
-  [_DSA, _MR, _M],
+  [_DSA, _MR, _Ma],
   [0, 1, 0]
 ];
 export var DescribeDataSharesResult$: StaticStructureSchema = [3, n0, _DDSR,
   0,
-  [_DSa, _M],
+  [_DSa, _Ma],
   [() => DataShareList, 0]
 ];
 export var DescribeDefaultClusterParametersMessage$: StaticStructureSchema = [3, n0, _DDCPM,
   0,
-  [_PGF, _MR, _M],
+  [_PGF, _MR, _Ma],
   [0, 1, 0], 1
 ];
 export var DescribeDefaultClusterParametersResult$: StaticStructureSchema = [3, n0, _DDCPR,
@@ -2905,12 +2935,12 @@ export var DescribeDefaultClusterParametersResult$: StaticStructureSchema = [3, 
 ];
 export var DescribeEndpointAccessMessage$: StaticStructureSchema = [3, n0, _DEAMe,
   0,
-  [_CIl, _RO, _EN, _VIp, _MR, _M],
+  [_CIl, _RO, _EN, _VIp, _MR, _Ma],
   [0, 0, 0, 0, 1, 0]
 ];
 export var DescribeEndpointAuthorizationMessage$: StaticStructureSchema = [3, n0, _DEAMes,
   0,
-  [_CIl, _Ac, _G, _MR, _M],
+  [_CIl, _Ac, _G, _MR, _Ma],
   [0, 0, 2, 1, 0]
 ];
 export var DescribeEventCategoriesMessage$: StaticStructureSchema = [3, n0, _DECM,
@@ -2920,27 +2950,27 @@ export var DescribeEventCategoriesMessage$: StaticStructureSchema = [3, n0, _DEC
 ];
 export var DescribeEventsMessage$: StaticStructureSchema = [3, n0, _DEM,
   0,
-  [_SIou, _ST, _STt, _ET, _Du, _MR, _M],
+  [_SIou, _ST, _STt, _ET, _Du, _MR, _Ma],
   [0, 0, 4, 4, 1, 1, 0]
 ];
 export var DescribeEventSubscriptionsMessage$: StaticStructureSchema = [3, n0, _DESMe,
   0,
-  [_SN, _MR, _M, _TK, _TV],
+  [_SN, _MR, _Ma, _TK, _TV],
   [0, 1, 0, [() => TagKeyList, 0], [() => TagValueList, 0]]
 ];
 export var DescribeHsmClientCertificatesMessage$: StaticStructureSchema = [3, n0, _DHCCMe,
   0,
-  [_HCCI, _MR, _M, _TK, _TV],
+  [_HCCI, _MR, _Ma, _TK, _TV],
   [0, 1, 0, [() => TagKeyList, 0], [() => TagValueList, 0]]
 ];
 export var DescribeHsmConfigurationsMessage$: StaticStructureSchema = [3, n0, _DHCMe,
   0,
-  [_HCI, _MR, _M, _TK, _TV],
+  [_HCI, _MR, _Ma, _TK, _TV],
   [0, 1, 0, [() => TagKeyList, 0], [() => TagValueList, 0]]
 ];
 export var DescribeInboundIntegrationsMessage$: StaticStructureSchema = [3, n0, _DIIM,
   0,
-  [_IA, _TA, _MR, _M],
+  [_IA, _TA, _MR, _Ma],
   [0, 0, 1, 0]
 ];
 export var DescribeIntegrationsFilter$: StaticStructureSchema = [3, n0, _DIF,
@@ -2950,7 +2980,7 @@ export var DescribeIntegrationsFilter$: StaticStructureSchema = [3, n0, _DIF,
 ];
 export var DescribeIntegrationsMessage$: StaticStructureSchema = [3, n0, _DIMe,
   0,
-  [_IA, _MR, _M, _Fi],
+  [_IA, _MR, _Ma, _Fi],
   [0, 1, 0, [() => DescribeIntegrationsFilterList, 0]]
 ];
 export var DescribeLoggingStatusMessage$: StaticStructureSchema = [3, n0, _DLSM,
@@ -2960,12 +2990,12 @@ export var DescribeLoggingStatusMessage$: StaticStructureSchema = [3, n0, _DLSM,
 ];
 export var DescribeNodeConfigurationOptionsMessage$: StaticStructureSchema = [3, n0, _DNCOM,
   0,
-  [_ATc, _CIl, _SI, _SA, _OA, _Fi, _M, _MR],
+  [_ATc, _CIl, _SI, _SA, _OA, _Fi, _Ma, _MR],
   [0, 0, 0, 0, 0, [() => NodeConfigurationOptionsFilterList, { [_xN]: _Fil }], 0, 1], 1
 ];
 export var DescribeOrderableClusterOptionsMessage$: StaticStructureSchema = [3, n0, _DOCOM,
   0,
-  [_CV, _NT, _MR, _M],
+  [_CV, _NT, _MR, _Ma],
   [0, 0, 1, 0]
 ];
 export var DescribePartnersInputMessage$: StaticStructureSchema = [3, n0, _DPIM,
@@ -2980,42 +3010,42 @@ export var DescribePartnersOutputMessage$: StaticStructureSchema = [3, n0, _DPOM
 ];
 export var DescribeQev2IdcApplicationsMessage$: StaticStructureSchema = [3, n0, _DQIAMe,
   0,
-  [_QIAA, _MR, _M],
+  [_QIAA, _MR, _Ma],
   [0, 1, 0]
 ];
 export var DescribeQev2IdcApplicationsResult$: StaticStructureSchema = [3, n0, _DQIAR,
   0,
-  [_QIAe, _M],
+  [_QIAe, _Ma],
   [[() => Qev2IdcApplicationList, 0], 0]
 ];
 export var DescribeRedshiftIdcApplicationsMessage$: StaticStructureSchema = [3, n0, _DRIAMe,
   0,
-  [_RIAA, _MR, _M],
+  [_RIAA, _MR, _Ma],
   [0, 1, 0]
 ];
 export var DescribeRedshiftIdcApplicationsResult$: StaticStructureSchema = [3, n0, _DRIAR,
   0,
-  [_RIAe, _M],
+  [_RIAe, _Ma],
   [[() => RedshiftIdcApplicationList, 0], 0]
 ];
 export var DescribeReservedNodeExchangeStatusInputMessage$: StaticStructureSchema = [3, n0, _DRNESIM,
   0,
-  [_RNI, _RNERI, _MR, _M],
+  [_RNI, _RNERI, _MR, _Ma],
   [0, 0, 1, 0]
 ];
 export var DescribeReservedNodeExchangeStatusOutputMessage$: StaticStructureSchema = [3, n0, _DRNESOM,
   0,
-  [_RNESD, _M],
+  [_RNESD, _Ma],
   [[() => ReservedNodeExchangeStatusList, 0], 0]
 ];
 export var DescribeReservedNodeOfferingsMessage$: StaticStructureSchema = [3, n0, _DRNOM,
   0,
-  [_RNOI, _MR, _M],
+  [_RNOI, _MR, _Ma],
   [0, 1, 0]
 ];
 export var DescribeReservedNodesMessage$: StaticStructureSchema = [3, n0, _DRNM,
   0,
-  [_RNI, _MR, _M],
+  [_RNI, _MR, _Ma],
   [0, 1, 0]
 ];
 export var DescribeResizeMessage$: StaticStructureSchema = [3, n0, _DRM,
@@ -3025,37 +3055,37 @@ export var DescribeResizeMessage$: StaticStructureSchema = [3, n0, _DRM,
 ];
 export var DescribeScheduledActionsMessage$: StaticStructureSchema = [3, n0, _DSAMe,
   0,
-  [_SAN, _TAT, _STt, _ET, _Act, _Fi, _M, _MR],
+  [_SAN, _TAT, _STt, _ET, _Act, _Fi, _Ma, _MR],
   [0, 0, 4, 4, 2, [() => ScheduledActionFilterList, 0], 0, 1]
 ];
 export var DescribeSnapshotCopyGrantsMessage$: StaticStructureSchema = [3, n0, _DSCGMe,
   0,
-  [_SCGN, _MR, _M, _TK, _TV],
+  [_SCGN, _MR, _Ma, _TK, _TV],
   [0, 1, 0, [() => TagKeyList, 0], [() => TagValueList, 0]]
 ];
 export var DescribeSnapshotSchedulesMessage$: StaticStructureSchema = [3, n0, _DSSMe,
   0,
-  [_CIl, _SIc, _TK, _TV, _M, _MR],
+  [_CIl, _SIc, _TK, _TV, _Ma, _MR],
   [0, 0, [() => TagKeyList, 0], [() => TagValueList, 0], 0, 1]
 ];
 export var DescribeSnapshotSchedulesOutputMessage$: StaticStructureSchema = [3, n0, _DSSOM,
   0,
-  [_SSn, _M],
+  [_SSn, _Ma],
   [[() => SnapshotScheduleList, 0], 0]
 ];
 export var DescribeTableRestoreStatusMessage$: StaticStructureSchema = [3, n0, _DTRSM,
   0,
-  [_CIl, _TRRI, _MR, _M],
+  [_CIl, _TRRI, _MR, _Ma],
   [0, 0, 1, 0]
 ];
 export var DescribeTagsMessage$: StaticStructureSchema = [3, n0, _DTMe,
   0,
-  [_RN, _RTe, _MR, _M, _TK, _TV],
+  [_RN, _RTe, _MR, _Ma, _TK, _TV],
   [0, 0, 1, 0, [() => TagKeyList, 0], [() => TagValueList, 0]]
 ];
 export var DescribeUsageLimitsMessage$: StaticStructureSchema = [3, n0, _DULMe,
   0,
-  [_ULI, _CIl, _FT, _MR, _M, _TK, _TV],
+  [_ULI, _CIl, _FT, _MR, _Ma, _TK, _TV],
   [0, 0, 0, 1, 0, [() => TagKeyList, 0], [() => TagValueList, 0]]
 ];
 export var DisableLoggingMessage$: StaticStructureSchema = [3, n0, _DLM,
@@ -3115,7 +3145,7 @@ export var EndpointAccess$: StaticStructureSchema = [3, n0, _EA,
 ];
 export var EndpointAccessList$: StaticStructureSchema = [3, n0, _EAL,
   0,
-  [_EAL, _M],
+  [_EAL, _Ma],
   [[() => EndpointAccesses, 0], 0]
 ];
 export var EndpointAuthorization$: StaticStructureSchema = [3, n0, _EAn,
@@ -3125,7 +3155,7 @@ export var EndpointAuthorization$: StaticStructureSchema = [3, n0, _EAn,
 ];
 export var EndpointAuthorizationList$: StaticStructureSchema = [3, n0, _EALn,
   0,
-  [_EALn, _M],
+  [_EALn, _Ma],
   [[() => EndpointAuthorizations, 0], 0]
 ];
 export var Event$: StaticStructureSchema = [3, n0, _Ev,
@@ -3150,7 +3180,7 @@ export var EventInfoMap$: StaticStructureSchema = [3, n0, _EIM,
 ];
 export var EventsMessage$: StaticStructureSchema = [3, n0, _EM,
   0,
-  [_M, _Eve],
+  [_Ma, _Eve],
   [0, [() => EventList, 0]]
 ];
 export var EventSubscription$: StaticStructureSchema = [3, n0, _ES,
@@ -3160,7 +3190,7 @@ export var EventSubscription$: StaticStructureSchema = [3, n0, _ES,
 ];
 export var EventSubscriptionsMessage$: StaticStructureSchema = [3, n0, _ESM,
   0,
-  [_M, _ESL],
+  [_Ma, _ESL],
   [0, [() => EventSubscriptionsList, 0]]
 ];
 export var FailoverPrimaryComputeInputMessage$: StaticStructureSchema = [3, n0, _FPCIM,
@@ -3195,22 +3225,22 @@ export var GetIdentityCenterAuthTokenResponse$: StaticStructureSchema = [3, n0, 
 ];
 export var GetReservedNodeExchangeConfigurationOptionsInputMessage$: StaticStructureSchema = [3, n0, _GRNECOIM,
   0,
-  [_ATc, _CIl, _SI, _MR, _M],
+  [_ATc, _CIl, _SI, _MR, _Ma],
   [0, 0, 0, 1, 0], 1
 ];
 export var GetReservedNodeExchangeConfigurationOptionsOutputMessage$: StaticStructureSchema = [3, n0, _GRNECOOM,
   0,
-  [_M, _RNCOL],
+  [_Ma, _RNCOL],
   [0, [() => ReservedNodeConfigurationOptionList, 0]]
 ];
 export var GetReservedNodeExchangeOfferingsInputMessage$: StaticStructureSchema = [3, n0, _GRNEOIM,
   0,
-  [_RNI, _MR, _M],
+  [_RNI, _MR, _Ma],
   [0, 1, 0], 1
 ];
 export var GetReservedNodeExchangeOfferingsOutputMessage$: StaticStructureSchema = [3, n0, _GRNEOOM,
   0,
-  [_M, _RNO],
+  [_Ma, _RNO],
   [0, [() => ReservedNodeOfferingList, 0]]
 ];
 export var GetResourcePolicyMessage$: StaticStructureSchema = [3, n0, _GRPM,
@@ -3230,7 +3260,7 @@ export var HsmClientCertificate$: StaticStructureSchema = [3, n0, _HCC,
 ];
 export var HsmClientCertificateMessage$: StaticStructureSchema = [3, n0, _HCCM,
   0,
-  [_M, _HCCs],
+  [_Ma, _HCCs],
   [0, [() => HsmClientCertificateList, 0]]
 ];
 export var HsmConfiguration$: StaticStructureSchema = [3, n0, _HC,
@@ -3240,13 +3270,23 @@ export var HsmConfiguration$: StaticStructureSchema = [3, n0, _HC,
 ];
 export var HsmConfigurationMessage$: StaticStructureSchema = [3, n0, _HCM,
   0,
-  [_M, _HCs],
+  [_Ma, _HCs],
   [0, [() => HsmConfigurationList, 0]]
 ];
 export var HsmStatus$: StaticStructureSchema = [3, n0, _HS,
   0,
   [_HCCI, _HCI, _St],
   [0, 0, 0]
+];
+export var IdentityConfiguration$: StaticStructureSchema = [3, n0, _IC,
+  0,
+  [_IF, _SRF],
+  [() => IdentityFederationSetting$, [() => SystemRolesFederationSetting$, 0]]
+];
+export var IdentityFederationSetting$: StaticStructureSchema = [3, n0, _IFS,
+  0,
+  [_M, _In],
+  [0, 2]
 ];
 export var InboundIntegration$: StaticStructureSchema = [3, n0, _II,
   0,
@@ -3255,10 +3295,10 @@ export var InboundIntegration$: StaticStructureSchema = [3, n0, _II,
 ];
 export var InboundIntegrationsMessage$: StaticStructureSchema = [3, n0, _IIM,
   0,
-  [_M, _IIn],
+  [_Ma, _IIn],
   [0, [() => InboundIntegrationList, 0]]
 ];
-export var Integration$: StaticStructureSchema = [3, n0, _In,
+export var Integration$: StaticStructureSchema = [3, n0, _Int,
   0,
   [_IA, _IN, _SAo, _TA, _St, _E, _CTr, _D, _KMSKI, _AEC, _T],
   [0, 0, 0, 0, 0, [() => IntegrationErrorList, 0], 4, 0, 0, 128 | 0, [() => TagList, 0]]
@@ -3270,7 +3310,7 @@ export var IntegrationError$: StaticStructureSchema = [3, n0, _IE,
 ];
 export var IntegrationsMessage$: StaticStructureSchema = [3, n0, _IM,
   0,
-  [_M, _Int],
+  [_Ma, _Inte],
   [0, [() => IntegrationList, 0]]
 ];
 export var IPRange$: StaticStructureSchema = [3, n0, _IPRa,
@@ -3290,12 +3330,12 @@ export var LakehouseConfiguration$: StaticStructureSchema = [3, n0, _LC,
 ];
 export var ListRecommendationsMessage$: StaticStructureSchema = [3, n0, _LRM,
   0,
-  [_CIl, _NA, _MR, _M],
+  [_CIl, _NA, _MR, _Ma],
   [0, 0, 1, 0]
 ];
 export var ListRecommendationsResult$: StaticStructureSchema = [3, n0, _LRR,
   0,
-  [_Re, _M],
+  [_Rec, _Ma],
   [[() => RecommendationList, 0], 0]
 ];
 export var LoggingPublishStatus$: StaticStructureSchema = [3, n0, _LPS,
@@ -3312,6 +3352,16 @@ export var MaintenanceTrack$: StaticStructureSchema = [3, n0, _MT,
   0,
   [_MTN, _DV, _UT],
   [0, 0, [() => EligibleTracksToUpdateList, 0]]
+];
+export var ModifyAccountAttributesMessage$: StaticStructureSchema = [3, n0, _MAAM,
+  0,
+  [_IC],
+  [[() => AccountIdentityConfiguration$, 0]]
+];
+export var ModifyAccountAttributesResult$: StaticStructureSchema = [3, n0, _MAAR,
+  0,
+  [_IC],
+  [[() => AccountIdentityConfiguration$, 0]]
 ];
 export var ModifyAquaInputMessage$: StaticStructureSchema = [3, n0, _MAIM,
   0,
@@ -3365,8 +3415,8 @@ export var ModifyClusterMaintenanceResult$: StaticStructureSchema = [3, n0, _MCM
 ];
 export var ModifyClusterMessage$: StaticStructureSchema = [3, n0, _MCM,
   0,
-  [_CIl, _CT, _NT, _NON, _CSGl, _VSGI, _MUP, _CPGN, _ASRP, _MSRP, _PMW, _CV, _AVU, _HCCI, _HCI, _NCI, _PA, _EI, _EVR, _MTN, _Enc, _KKI, _AZR, _AZ, _Po, _MMP, _MPSKKI, _IAT, _MAZ, _ECFAO],
-  [0, 0, 0, 1, [() => ClusterSecurityGroupNameList, 0], [() => VpcSecurityGroupIdList, 0], [() => SensitiveString, 0], 0, 1, 1, 0, 0, 2, 0, 0, 0, 2, 0, 2, 0, 2, 0, 2, 0, 1, 2, 0, 0, 2, 2], 1
+  [_CIl, _CT, _NT, _NON, _CSGl, _VSGI, _MUP, _CPGN, _ASRP, _MSRP, _PMW, _CV, _AVU, _HCCI, _HCI, _NCI, _PA, _EI, _EVR, _MTN, _Enc, _KKI, _AZR, _AZ, _Po, _MMP, _MPSKKI, _IAT, _MAZ, _ECFAO, _IC],
+  [0, 0, 0, 1, [() => ClusterSecurityGroupNameList, 0], [() => VpcSecurityGroupIdList, 0], [() => SensitiveString, 0], 0, 1, 1, 0, 0, 2, 0, 0, 0, 2, 0, 2, 0, 2, 0, 2, 0, 1, 2, 0, 0, 2, 2, [() => IdentityConfiguration$, 0]], 1
 ];
 export var ModifyClusterParameterGroupMessage$: StaticStructureSchema = [3, n0, _MCPGM,
   0,
@@ -3465,7 +3515,7 @@ export var ModifyScheduledActionMessage$: StaticStructureSchema = [3, n0, _MSAM,
 ];
 export var ModifySnapshotCopyRetentionPeriodMessage$: StaticStructureSchema = [3, n0, _MSCRPM,
   0,
-  [_CIl, _RP, _Ma],
+  [_CIl, _RP, _Man],
   [0, 1, 2], 2
 ];
 export var ModifySnapshotCopyRetentionPeriodResult$: StaticStructureSchema = [3, n0, _MSCRPR,
@@ -3490,7 +3540,7 @@ export var NetworkInterface$: StaticStructureSchema = [3, n0, _NIe,
 ];
 export var NodeConfigurationOption$: StaticStructureSchema = [3, n0, _NCO,
   0,
-  [_NT, _NON, _EDUP, _Mo],
+  [_NT, _NON, _EDUP, _M],
   [0, 1, 1, 0]
 ];
 export var NodeConfigurationOptionsFilter$: StaticStructureSchema = [3, n0, _NCOF,
@@ -3500,7 +3550,7 @@ export var NodeConfigurationOptionsFilter$: StaticStructureSchema = [3, n0, _NCO
 ];
 export var NodeConfigurationOptionsMessage$: StaticStructureSchema = [3, n0, _NCOM,
   0,
-  [_NCOL, _M],
+  [_NCOL, _Ma],
   [[() => NodeConfigurationOptionList, 0], 0]
 ];
 export var OrderableClusterOption$: StaticStructureSchema = [3, n0, _OCO,
@@ -3510,7 +3560,7 @@ export var OrderableClusterOption$: StaticStructureSchema = [3, n0, _OCO,
 ];
 export var OrderableClusterOptionsMessage$: StaticStructureSchema = [3, n0, _OCOM,
   0,
-  [_OCOr, _M],
+  [_OCOr, _Ma],
   [[() => OrderableClusterOptionsList, 0], 0]
 ];
 export var Parameter$: StaticStructureSchema = [3, n0, _Pa,
@@ -3593,7 +3643,7 @@ export var RebootClusterResult$: StaticStructureSchema = [3, n0, _RCR,
   [_C],
   [[() => Cluster$, 0]]
 ];
-export var Recommendation$: StaticStructureSchema = [3, n0, _Rec,
+export var Recommendation$: StaticStructureSchema = [3, n0, _Reco,
   0,
   [_Id, _CIl, _NA, _CAr, _RTec, _Ti, _D, _Ob, _IRm, _RTeco, _RAe, _RL],
   [0, 0, 0, 4, 0, 0, 0, 0, 0, 0, [() => RecommendedActionList, 0], [() => ReferenceLinkList, 0]]
@@ -3655,12 +3705,12 @@ export var ReservedNodeOffering$: StaticStructureSchema = [3, n0, _RNOe,
 ];
 export var ReservedNodeOfferingsMessage$: StaticStructureSchema = [3, n0, _RNOMe,
   0,
-  [_M, _RNO],
+  [_Ma, _RNO],
   [0, [() => ReservedNodeOfferingList, 0]]
 ];
 export var ReservedNodesMessage$: StaticStructureSchema = [3, n0, _RNM,
   0,
-  [_M, _RNes],
+  [_Ma, _RNes],
   [0, [() => ReservedNodeList, 0]]
 ];
 export var ResetClusterParameterGroupMessage$: StaticStructureSchema = [3, n0, _RCPGM,
@@ -3695,8 +3745,8 @@ export var ResourcePolicy$: StaticStructureSchema = [3, n0, _RPe,
 ];
 export var RestoreFromClusterSnapshotMessage$: StaticStructureSchema = [3, n0, _RFCSM,
   0,
-  [_CIl, _SI, _SA, _SCI, _Po, _AZ, _AVU, _CSGNl, _PA, _OA, _HCCI, _HCI, _EI, _CPGN, _CSGl, _VSGI, _PMW, _ASRP, _MSRP, _KKI, _NT, _EVR, _AId, _IR, _MTN, _SSI, _NON, _AZR, _ACS, _DIRA, _RNI, _TRNOI, _Enc, _MMP, _MPSKKI, _IAT, _MAZ, _CNa, _RIAA],
-  [0, 0, 0, 0, 1, 0, 2, 0, 2, 0, 0, 0, 0, 0, [() => ClusterSecurityGroupNameList, 0], [() => VpcSecurityGroupIdList, 0], 0, 1, 1, 0, 0, 2, 0, [() => IamRoleArnList, 0], 0, 0, 1, 2, 0, 0, 0, 0, 2, 2, 0, 0, 2, 0, 0], 1
+  [_CIl, _SI, _SA, _SCI, _Po, _AZ, _AVU, _CSGNl, _PA, _OA, _HCCI, _HCI, _EI, _CPGN, _CSGl, _VSGI, _PMW, _ASRP, _MSRP, _KKI, _NT, _EVR, _AId, _IR, _MTN, _SSI, _NON, _AZR, _ACS, _DIRA, _RNI, _TRNOI, _Enc, _MMP, _MPSKKI, _IAT, _MAZ, _CNa, _RIAA, _IC],
+  [0, 0, 0, 0, 1, 0, 2, 0, 2, 0, 0, 0, 0, 0, [() => ClusterSecurityGroupNameList, 0], [() => VpcSecurityGroupIdList, 0], 0, 1, 1, 0, 0, 2, 0, [() => IamRoleArnList, 0], 0, 0, 1, 2, 0, 0, 0, 0, 2, 2, 0, 0, 2, 0, 0, [() => IdentityConfiguration$, 0]], 1
 ];
 export var RestoreFromClusterSnapshotResult$: StaticStructureSchema = [3, n0, _RFCSR,
   0,
@@ -3785,7 +3835,7 @@ export var ScheduledActionFilter$: StaticStructureSchema = [3, n0, _SAF,
 ];
 export var ScheduledActionsMessage$: StaticStructureSchema = [3, n0, _SAM,
   0,
-  [_M, _SAch],
+  [_Ma, _SAch],
   [0, [() => ScheduledActionList, 0]]
 ];
 export var ScheduledActionType$: StaticStructureSchema = [3, n0, _SAT,
@@ -3815,7 +3865,7 @@ export var SnapshotCopyGrant$: StaticStructureSchema = [3, n0, _SCG,
 ];
 export var SnapshotCopyGrantMessage$: StaticStructureSchema = [3, n0, _SCGM,
   0,
-  [_M, _SCGn],
+  [_Ma, _SCGn],
   [0, [() => SnapshotCopyGrantList, 0]]
 ];
 export var SnapshotErrorMessage$: StaticStructureSchema = [3, n0, _SEM,
@@ -3825,7 +3875,7 @@ export var SnapshotErrorMessage$: StaticStructureSchema = [3, n0, _SEM,
 ];
 export var SnapshotMessage$: StaticStructureSchema = [3, n0, _SMn,
   0,
-  [_M, _Sn],
+  [_Ma, _Sn],
   [0, [() => SnapshotList, 0]]
 ];
 export var SnapshotSchedule$: StaticStructureSchema = [3, n0, _SSna,
@@ -3853,6 +3903,11 @@ export var SupportedPlatform$: StaticStructureSchema = [3, n0, _SPu,
   [_N],
   [0]
 ];
+export var SystemRolesFederationSetting$: StaticStructureSchema = [3, n0, _SRFS,
+  0,
+  [_R, _In],
+  [[() => SystemRoleNameList, 0], 2]
+];
 export var TableRestoreStatus$: StaticStructureSchema = [3, n0, _TRS,
   0,
   [_TRRI, _St, _Me, _RTeq, _PIMB, _TDIMB, _CIl, _SI, _SDN, _SSN, _STN, _TDN, _TSN, _NTN],
@@ -3860,7 +3915,7 @@ export var TableRestoreStatus$: StaticStructureSchema = [3, n0, _TRS,
 ];
 export var TableRestoreStatusMessage$: StaticStructureSchema = [3, n0, _TRSM,
   0,
-  [_TRSD, _M],
+  [_TRSD, _Ma],
   [[() => TableRestoreStatusList, 0], 0]
 ];
 export var Tag$: StaticStructureSchema = [3, n0, _Ta,
@@ -3875,12 +3930,12 @@ export var TaggedResource$: StaticStructureSchema = [3, n0, _TR,
 ];
 export var TaggedResourceListMessage$: StaticStructureSchema = [3, n0, _TRLM,
   0,
-  [_TRa, _M],
+  [_TRa, _Ma],
   [[() => TaggedResourceList, 0], 0]
 ];
 export var TrackListMessage$: StaticStructureSchema = [3, n0, _TLM,
   0,
-  [_MTa, _M],
+  [_MTa, _Ma],
   [[() => TrackList, 0], 0]
 ];
 export var UpdatePartnerStatusInputMessage$: StaticStructureSchema = [3, n0, _UPSIM,
@@ -3900,7 +3955,7 @@ export var UsageLimit$: StaticStructureSchema = [3, n0, _UL,
 ];
 export var UsageLimitList$: StaticStructureSchema = [3, n0, _ULL,
   0,
-  [_ULs, _M],
+  [_ULs, _Ma],
   [[() => UsageLimits, 0], 0]
 ];
 export var VpcEndpoint$: StaticStructureSchema = [3, n0, _VEp,
@@ -4095,7 +4150,7 @@ var IntegrationErrorList: StaticListSchema = [1, n0, _IEL,
 ];
 var IntegrationList: StaticListSchema = [1, n0, _IL,
   0, [() => Integration$,
-    { [_xN]: _In }]
+    { [_xN]: _Int }]
 ];
 var IPRangeList: StaticListSchema = [1, n0, _IPRL,
   0, [() => IPRange$,
@@ -4140,7 +4195,7 @@ var Qev2IdcApplicationList: StaticListSchema = [1, n0, _QIAL,
 ];
 var RecommendationList: StaticListSchema = [1, n0, _RLec,
   0, [() => Recommendation$,
-    { [_xN]: _Rec }]
+    { [_xN]: _Reco }]
 ];
 var RecommendedActionList: StaticListSchema = [1, n0, _RAL,
   0, [() => RecommendedAction$,
@@ -4250,6 +4305,10 @@ var SupportedOperationList: StaticListSchema = [1, n0, _SOL,
 var SupportedPlatformsList: StaticListSchema = [1, n0, _SPL,
   0, [() => SupportedPlatform$,
     { [_xN]: _SPu }]
+];
+var SystemRoleNameList: StaticListSchema = [1, n0, _SRNL,
+  0, [0,
+    { [_xN]: _SRNy }]
 ];
 var TableRestoreStatusList: StaticListSchema = [1, n0, _TRSL,
   0, [() => TableRestoreStatus$,
@@ -4649,6 +4708,9 @@ export var GetResourcePolicy$: StaticOperationSchema = [9, n0, _GRP,
 ];
 export var ListRecommendations$: StaticOperationSchema = [9, n0, _LRi,
   0, () => ListRecommendationsMessage$, () => ListRecommendationsResult$
+];
+export var ModifyAccountAttributes$: StaticOperationSchema = [9, n0, _MAA,
+  0, () => ModifyAccountAttributesMessage$, () => ModifyAccountAttributesResult$
 ];
 export var ModifyAquaConfiguration$: StaticOperationSchema = [9, n0, _MAC,
   0, () => ModifyAquaInputMessage$, () => ModifyAquaOutputMessage$

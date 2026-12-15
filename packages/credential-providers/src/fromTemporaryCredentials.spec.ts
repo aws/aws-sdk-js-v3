@@ -7,17 +7,19 @@ import { fromTemporaryCredentials as fromTemporaryCredentialsNode } from "./from
 import { fromTemporaryCredentials } from "./fromTemporaryCredentials.base";
 
 const mockSend = vi.fn();
+const mockSendOptions = vi.fn();
 const mockUsePlugin = vi.fn();
 
 vi.mock("@aws-sdk/nested-clients/sts", () => ({
   STSClient: vi.fn().mockImplementation(function (config) {
     return {
       config,
-      send: vi.fn().mockImplementation(async function (command) {
+      send: vi.fn().mockImplementation(async function (command, options) {
         // Mock resolving client credentials provider at send()
         if (typeof config.credentials === "function") {
           config.credentials = await config.credentials();
         }
+        mockSendOptions(options);
         return mockSend(command);
       }),
       middlewareStack: { use: mockUsePlugin },
@@ -82,6 +84,22 @@ describe("fromTemporaryCredentials", () => {
     process.env = processSnapshot;
   });
 
+  it("returns a provider that owns the credential refresh lifecycle", () => {
+    const provider = fromTemporaryCredentials({ params: { RoleArn } });
+
+    expect((provider as any).memoized).toBe(true);
+    expect(typeof (provider as any).invalidate).toBe("function");
+  });
+
+  it("marks unrecoverable STS failures", async () => {
+    const failure = Object.assign(new Error("denied"), { name: "AccessDenied", Code: "AccessDenied" });
+    mockSend.mockRejectedValueOnce(failure);
+    const provider = fromTemporaryCredentials({ params: { RoleArn }, masterCredentials });
+
+    await expect(provider()).rejects.toBe(failure);
+    expect((failure as any)[Symbol.for("unrecoverable")]).toBe(true);
+  });
+
   it("should call STS::AssumeRole API with master credentials", async () => {
     const plugin = { applyToStack: () => {} };
     const options = {
@@ -111,6 +129,17 @@ describe("fromTemporaryCredentials", () => {
       RoleSessionName,
     });
     expect(vi.mocked(mockSend)).toHaveBeenCalledWith({ command: "ASSUME_ROLE", input: options.params });
+  });
+
+  it("fails the STS call after 60 seconds", async () => {
+    const signal = new AbortController().signal;
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout").mockReturnValue(signal);
+
+    await fromTemporaryCredentialsNode({ params: { RoleArn, RoleSessionName }, masterCredentials })();
+
+    expect(timeoutSpy).toHaveBeenCalledWith(60_000);
+    expect(mockSendOptions).toHaveBeenCalledWith({ abortSignal: signal });
+    timeoutSpy.mockRestore();
   });
 
   it("should create STS client if not supplied", async () => {

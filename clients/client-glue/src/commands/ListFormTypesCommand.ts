@@ -43,6 +43,7 @@ export interface ListFormTypesCommandOutput extends ListFormTypesResponse, __Met
  * //     { // FormTypeItem
  * //       Id: "STRING_VALUE",
  * //       Name: "STRING_VALUE",
+ * //       UpdatedAt: new Date("TIMESTAMP"),
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

@@ -37,6 +37,7 @@ export interface UpdatePullThroughCacheRuleCommandOutput extends UpdatePullThrou
  *   ecrRepositoryPrefix: "STRING_VALUE", // required
  *   credentialArn: "STRING_VALUE",
  *   customRoleArn: "STRING_VALUE",
+ *   upstreamRoleArn: "STRING_VALUE",
  * };
  * const command = new UpdatePullThroughCacheRuleCommand(input);
  * const response = await client.send(command);
@@ -46,6 +47,7 @@ export interface UpdatePullThroughCacheRuleCommandOutput extends UpdatePullThrou
  * //   updatedAt: new Date("TIMESTAMP"),
  * //   credentialArn: "STRING_VALUE",
  * //   customRoleArn: "STRING_VALUE",
+ * //   upstreamRoleArn: "STRING_VALUE",
  * //   upstreamRepositoryPrefix: "STRING_VALUE",
  * // };
  *

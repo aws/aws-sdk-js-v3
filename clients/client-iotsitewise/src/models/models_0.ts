@@ -2,6 +2,7 @@
 import type {
   AggregateType,
   ApplicationStatus,
+  ArtifactsPersistenceStatus,
   AssetErrorCode,
   AssetModelState,
   AssetModelType,
@@ -473,6 +474,18 @@ export interface ApplicationSummary {
    * @public
    */
   workspaceName: string | undefined;
+}
+
+/**
+ * <p>Configures how long artifacts from failed pipeline executions are retained.</p>
+ * @public
+ */
+export interface ArtifactsPersistenceConfiguration {
+  /**
+   * <p>The number of hours to retain artifacts from a failed pipeline execution. Specify 0 to delete artifacts when the execution fails.</p>
+   * @public
+   */
+  failedExecutionRetentionInHours: number | undefined;
 }
 
 /**
@@ -5239,6 +5252,12 @@ export interface CreatePipelineRequest {
   environmentVariables?: Record<string, string> | undefined;
 
   /**
+   * <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
+   * @public
+   */
+  artifactsPersistenceConfiguration?: ArtifactsPersistenceConfiguration | undefined;
+
+  /**
    * <p>The list of compute nodes that form the pipeline DAG. Each compute node references a task and can declare dependencies on other nodes.</p>
    * @public
    */
@@ -6389,6 +6408,42 @@ export interface DeletePipelineResponse {
    * @public
    */
   status: ResourceStatus | undefined;
+}
+
+/**
+ * <p>Request structure for DeletePipelineExecutionArtifacts operation.</p>
+ * @public
+ */
+export interface DeletePipelineExecutionArtifactsRequest {
+  /**
+   * <p>The name of the workspace.</p>
+   * @public
+   */
+  workspaceName: string | undefined;
+
+  /**
+   * <p>The name of the pipeline.</p>
+   * @public
+   */
+  pipelineName: string | undefined;
+
+  /**
+   * <p>The unique identifier of the failed pipeline execution whose retained artifacts to delete.</p>
+   * @public
+   */
+  pipelineExecutionId: string | undefined;
+}
+
+/**
+ * <p>Response structure for DeletePipelineExecutionArtifacts operation.</p>
+ * @public
+ */
+export interface DeletePipelineExecutionArtifactsResponse {
+  /**
+   * <p>The deletion status of the pipeline execution's retained artifacts. Can only be DELETING or DELETED.</p>
+   * @public
+   */
+  artifactsPersistenceStatus: ArtifactsPersistenceStatus | undefined;
 }
 
 /**
@@ -8529,6 +8584,12 @@ export interface DescribePipelineResponse {
   environmentVariables?: Record<string, string> | undefined;
 
   /**
+   * <p>The configured retention period for artifacts from failed executions. This field is omitted if the configuration was not set on the pipeline.</p>
+   * @public
+   */
+  artifactsPersistenceConfiguration?: ArtifactsPersistenceConfiguration | undefined;
+
+  /**
    * <p>The list of compute nodes that form the pipeline DAG.</p>
    * @public
    */
@@ -8677,6 +8738,13 @@ export interface ComputeNodeExecutionDetails {
    * @public
    */
   taskVersion: string | undefined;
+
+  /**
+   * <p>The attempt number for this compute node execution. The first attempt is 1,
+   * and the value increases each time the compute node is re-driven.</p>
+   * @public
+   */
+  attemptNumber?: number | undefined;
 
   /**
    * <p>A list of compute node names that this node depends on.</p>
@@ -8856,6 +8924,28 @@ export interface DescribePipelineExecutionResponse {
   executionPriority?: number | undefined;
 
   /**
+   * <p>The effective artifacts persistence configuration captured when this execution was started.
+   * This value is unaffected by subsequent updates to the pipeline.</p>
+   * @public
+   */
+  artifactsPersistenceConfiguration?: ArtifactsPersistenceConfiguration | undefined;
+
+  /**
+   * <p>The current status of the pipeline execution's retained artifacts. Use this value
+   * to monitor deletion after calling DeletePipelineExecutionArtifacts. This field is absent
+   * for executions that do not participate in retained-artifact lifecycle management.</p>
+   * @public
+   */
+  artifactsPersistenceStatus?: ArtifactsPersistenceStatus | undefined;
+
+  /**
+   * <p>The timestamp when the pipeline execution's retained artifacts expire.
+   * This field is present after an expiration time has been assigned to the execution.</p>
+   * @public
+   */
+  artifactsPersistenceExpiresAt?: Date | undefined;
+
+  /**
    * <p>A list of compute node execution details within this pipeline execution.</p>
    * @public
    */
@@ -8877,149 +8967,4 @@ export interface DescribePortalRequest {
    * @public
    */
   portalId: string | undefined;
-}
-
-/**
- * <p>Contains an image that is uploaded to IoT SiteWise and available at a URL.</p>
- * @public
- */
-export interface ImageLocation {
-  /**
-   * <p>The ID of the image.</p>
-   * @public
-   */
-  id: string | undefined;
-
-  /**
-   * <p>The URL where the image is available. The URL is valid for 15 minutes so that you can view
-   *       and download the image</p>
-   * @public
-   */
-  url: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribePortalResponse {
-  /**
-   * <p>The ID of the portal.</p>
-   * @public
-   */
-  portalId: string | undefined;
-
-  /**
-   * <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the portal, which has the following format.</p>
-   *          <p>
-   *             <code>arn:$\{Partition\}:iotsitewise:$\{Region\}:$\{Account\}:portal/$\{PortalId\}</code>
-   *          </p>
-   * @public
-   */
-  portalArn: string | undefined;
-
-  /**
-   * <p>The name of the portal.</p>
-   * @public
-   */
-  portalName: string | undefined;
-
-  /**
-   * <p>The portal's description.</p>
-   * @public
-   */
-  portalDescription?: string | undefined;
-
-  /**
-   * <p>The IAM Identity Center application generated client ID (used with IAM Identity Center API operations). IoT SiteWise includes
-   *         <code>portalClientId</code> for only portals that use IAM Identity Center to authenticate users.</p>
-   * @public
-   */
-  portalClientId: string | undefined;
-
-  /**
-   * <p>The URL for the IoT SiteWise Monitor portal. You can use this URL to access portals that
-   *       use IAM Identity Center for authentication. For portals that use IAM for authentication, you must use the
-   *       IoT SiteWise console to get a URL that you can use to access the portal.</p>
-   * @public
-   */
-  portalStartUrl: string | undefined;
-
-  /**
-   * <p>The Amazon Web Services administrator's contact email address.</p>
-   * @public
-   */
-  portalContactEmail: string | undefined;
-
-  /**
-   * <p>The current status of the portal, which contains a state and any error message.</p>
-   * @public
-   */
-  portalStatus: PortalStatus | undefined;
-
-  /**
-   * <p>The date the portal was created, in Unix epoch time.</p>
-   * @public
-   */
-  portalCreationDate: Date | undefined;
-
-  /**
-   * <p>The date the portal was last updated, in Unix epoch time.</p>
-   * @public
-   */
-  portalLastUpdateDate: Date | undefined;
-
-  /**
-   * <p>The portal's logo image, which is available at a URL.</p>
-   * @public
-   */
-  portalLogoImageLocation?: ImageLocation | undefined;
-
-  /**
-   * <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the service role that allows the portal's users to access your IoT SiteWise
-   *       resources on your behalf. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-service-role.html">Using service roles for IoT SiteWise Monitor</a> in the
-   *         <i>IoT SiteWise User Guide</i>.</p>
-   * @public
-   */
-  roleArn?: string | undefined;
-
-  /**
-   * <p>The service to use to authenticate users to the portal.</p>
-   * @public
-   */
-  portalAuthMode?: AuthMode | undefined;
-
-  /**
-   * <p>The email address that sends alarm notifications.</p>
-   * @public
-   */
-  notificationSenderEmail?: string | undefined;
-
-  /**
-   * <p>Contains the configuration information of an alarm created in an IoT SiteWise Monitor portal.</p>
-   * @public
-   */
-  alarms?: Alarms | undefined;
-
-  /**
-   * <p>Define the type of portal. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
-   * @public
-   */
-  portalType?: PortalType | undefined;
-
-  /**
-   * <p>The configuration entry associated with the specific portal type. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
-   * @public
-   */
-  portalTypeConfiguration?: Record<string, PortalTypeEntry> | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeProjectRequest {
-  /**
-   * <p>The ID of the project.</p>
-   * @public
-   */
-  projectId: string | undefined;
 }

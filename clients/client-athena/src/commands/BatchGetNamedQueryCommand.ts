@@ -56,6 +56,13 @@ export interface BatchGetNamedQueryCommandOutput extends BatchGetNamedQueryOutpu
  * //       QueryString: "STRING_VALUE", // required
  * //       NamedQueryId: "STRING_VALUE",
  * //       WorkGroup: "STRING_VALUE",
+ * //       CompatibilityResult: { // NamedQueryCompatibilityResult
+ * //         Id: "STRING_VALUE",
+ * //         TargetQuery: "STRING_VALUE",
+ * //         Status: "SUCCEEDED" || "FAILED",
+ * //         Confidence: "NO_TRANSLATION_NEEDED" || "TRANSLATED_TO_TARGET_DIALECT" || "TRANSLATION_NEEDS_HUMAN_REVIEW",
+ * //         ResultSummary: "STRING_VALUE",
+ * //       },
  * //     },
  * //   ],
  * //   UnprocessedNamedQueryIds: [ // UnprocessedNamedQueryIdList

@@ -1,12 +1,18 @@
 // smithy-typescript generated code
-import { createAggregatedClient } from "@smithy/core/client";
+import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
+  WaiterConfiguration,
 } from "@smithy/types";
 
+import {
+  type AssociateRepositoriesCommandInput,
+  type AssociateRepositoriesCommandOutput,
+  AssociateRepositoriesCommand,
+} from "./commands/AssociateRepositoriesCommand";
 import {
   type BatchCheckLayerAvailabilityCommandInput,
   type BatchCheckLayerAvailabilityCommandOutput,
@@ -23,10 +29,25 @@ import {
   CompleteLayerUploadCommand,
 } from "./commands/CompleteLayerUploadCommand";
 import {
+  type CreatePremiumRepositoryCommandInput,
+  type CreatePremiumRepositoryCommandOutput,
+  CreatePremiumRepositoryCommand,
+} from "./commands/CreatePremiumRepositoryCommand";
+import {
   type CreateRepositoryCommandInput,
   type CreateRepositoryCommandOutput,
   CreateRepositoryCommand,
 } from "./commands/CreateRepositoryCommand";
+import {
+  type DeletePremiumRepositoryCommandInput,
+  type DeletePremiumRepositoryCommandOutput,
+  DeletePremiumRepositoryCommand,
+} from "./commands/DeletePremiumRepositoryCommand";
+import {
+  type DeletePremiumRepositoryPolicyCommandInput,
+  type DeletePremiumRepositoryPolicyCommandOutput,
+  DeletePremiumRepositoryPolicyCommand,
+} from "./commands/DeletePremiumRepositoryPolicyCommand";
 import {
   type DeleteRepositoryCommandInput,
   type DeleteRepositoryCommandOutput,
@@ -38,6 +59,26 @@ import {
   DeleteRepositoryPolicyCommand,
 } from "./commands/DeleteRepositoryPolicyCommand";
 import {
+  type DescribeEntitledImagesCommandInput,
+  type DescribeEntitledImagesCommandOutput,
+  DescribeEntitledImagesCommand,
+} from "./commands/DescribeEntitledImagesCommand";
+import {
+  type DescribeEntitledImageTagsCommandInput,
+  type DescribeEntitledImageTagsCommandOutput,
+  DescribeEntitledImageTagsCommand,
+} from "./commands/DescribeEntitledImageTagsCommand";
+import {
+  type DescribeEntitledRepositoriesCommandInput,
+  type DescribeEntitledRepositoriesCommandOutput,
+  DescribeEntitledRepositoriesCommand,
+} from "./commands/DescribeEntitledRepositoriesCommand";
+import {
+  type DescribeImageScanFindingsCommandInput,
+  type DescribeImageScanFindingsCommandOutput,
+  DescribeImageScanFindingsCommand,
+} from "./commands/DescribeImageScanFindingsCommand";
+import {
   type DescribeImagesCommandInput,
   type DescribeImagesCommandOutput,
   DescribeImagesCommand,
@@ -47,6 +88,11 @@ import {
   type DescribeImageTagsCommandOutput,
   DescribeImageTagsCommand,
 } from "./commands/DescribeImageTagsCommand";
+import {
+  type DescribePremiumRepositoriesCommandInput,
+  type DescribePremiumRepositoriesCommandOutput,
+  DescribePremiumRepositoriesCommand,
+} from "./commands/DescribePremiumRepositoriesCommand";
 import {
   type DescribeRegistriesCommandInput,
   type DescribeRegistriesCommandOutput,
@@ -58,10 +104,30 @@ import {
   DescribeRepositoriesCommand,
 } from "./commands/DescribeRepositoriesCommand";
 import {
+  type DisassociateRepositoriesCommandInput,
+  type DisassociateRepositoriesCommandOutput,
+  DisassociateRepositoriesCommand,
+} from "./commands/DisassociateRepositoriesCommand";
+import {
   type GetAuthorizationTokenCommandInput,
   type GetAuthorizationTokenCommandOutput,
   GetAuthorizationTokenCommand,
 } from "./commands/GetAuthorizationTokenCommand";
+import {
+  type GetDownloadUrlForPublisherReportCommandInput,
+  type GetDownloadUrlForPublisherReportCommandOutput,
+  GetDownloadUrlForPublisherReportCommand,
+} from "./commands/GetDownloadUrlForPublisherReportCommand";
+import {
+  type GetPremiumRepositoryCatalogDataCommandInput,
+  type GetPremiumRepositoryCatalogDataCommandOutput,
+  GetPremiumRepositoryCatalogDataCommand,
+} from "./commands/GetPremiumRepositoryCatalogDataCommand";
+import {
+  type GetPremiumRepositoryPolicyCommandInput,
+  type GetPremiumRepositoryPolicyCommandOutput,
+  GetPremiumRepositoryPolicyCommand,
+} from "./commands/GetPremiumRepositoryPolicyCommand";
 import {
   type GetRegistryCatalogDataCommandInput,
   type GetRegistryCatalogDataCommandOutput,
@@ -83,11 +149,26 @@ import {
   InitiateLayerUploadCommand,
 } from "./commands/InitiateLayerUploadCommand";
 import {
+  type ListPublisherReportsCommandInput,
+  type ListPublisherReportsCommandOutput,
+  ListPublisherReportsCommand,
+} from "./commands/ListPublisherReportsCommand";
+import {
   type ListTagsForResourceCommandInput,
   type ListTagsForResourceCommandOutput,
   ListTagsForResourceCommand,
 } from "./commands/ListTagsForResourceCommand";
 import { type PutImageCommandInput, type PutImageCommandOutput, PutImageCommand } from "./commands/PutImageCommand";
+import {
+  type PutPremiumRepositoryCatalogDataCommandInput,
+  type PutPremiumRepositoryCatalogDataCommandOutput,
+  PutPremiumRepositoryCatalogDataCommand,
+} from "./commands/PutPremiumRepositoryCatalogDataCommand";
+import {
+  type PutPremiumRepositoryProductsCommandInput,
+  type PutPremiumRepositoryProductsCommandOutput,
+  PutPremiumRepositoryProductsCommand,
+} from "./commands/PutPremiumRepositoryProductsCommand";
 import {
   type PutRegistryCatalogDataCommandInput,
   type PutRegistryCatalogDataCommandOutput,
@@ -99,10 +180,25 @@ import {
   PutRepositoryCatalogDataCommand,
 } from "./commands/PutRepositoryCatalogDataCommand";
 import {
+  type SetImageStatusCommandInput,
+  type SetImageStatusCommandOutput,
+  SetImageStatusCommand,
+} from "./commands/SetImageStatusCommand";
+import {
+  type SetPremiumRepositoryPolicyCommandInput,
+  type SetPremiumRepositoryPolicyCommandOutput,
+  SetPremiumRepositoryPolicyCommand,
+} from "./commands/SetPremiumRepositoryPolicyCommand";
+import {
   type SetRepositoryPolicyCommandInput,
   type SetRepositoryPolicyCommandOutput,
   SetRepositoryPolicyCommand,
 } from "./commands/SetRepositoryPolicyCommand";
+import {
+  type SetRepositoryStateCommandInput,
+  type SetRepositoryStateCommandOutput,
+  SetRepositoryStateCommand,
+} from "./commands/SetRepositoryStateCommand";
 import {
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
@@ -119,41 +215,77 @@ import {
   UploadLayerPartCommand,
 } from "./commands/UploadLayerPartCommand";
 import { ECRPUBLICClient } from "./ECRPUBLICClient";
+import type { ECRPUBLICServiceException } from "./models/ECRPUBLICServiceException";
+import { paginateDescribeEntitledImages } from "./pagination/DescribeEntitledImagesPaginator";
+import { paginateDescribeEntitledImageTags } from "./pagination/DescribeEntitledImageTagsPaginator";
+import { paginateDescribeEntitledRepositories } from "./pagination/DescribeEntitledRepositoriesPaginator";
+import { paginateDescribeImageScanFindings } from "./pagination/DescribeImageScanFindingsPaginator";
 import { paginateDescribeImages } from "./pagination/DescribeImagesPaginator";
 import { paginateDescribeImageTags } from "./pagination/DescribeImageTagsPaginator";
+import { paginateDescribePremiumRepositories } from "./pagination/DescribePremiumRepositoriesPaginator";
 import { paginateDescribeRegistries } from "./pagination/DescribeRegistriesPaginator";
 import { paginateDescribeRepositories } from "./pagination/DescribeRepositoriesPaginator";
+import { paginateListPublisherReports } from "./pagination/ListPublisherReportsPaginator";
+import { waitUntilImageScanComplete } from "./waiters/waitForImageScanComplete";
 
 const commands = {
+  AssociateRepositoriesCommand,
   BatchCheckLayerAvailabilityCommand,
   BatchDeleteImageCommand,
   CompleteLayerUploadCommand,
+  CreatePremiumRepositoryCommand,
   CreateRepositoryCommand,
+  DeletePremiumRepositoryCommand,
+  DeletePremiumRepositoryPolicyCommand,
   DeleteRepositoryCommand,
   DeleteRepositoryPolicyCommand,
+  DescribeEntitledImagesCommand,
+  DescribeEntitledImageTagsCommand,
+  DescribeEntitledRepositoriesCommand,
   DescribeImagesCommand,
+  DescribeImageScanFindingsCommand,
   DescribeImageTagsCommand,
+  DescribePremiumRepositoriesCommand,
   DescribeRegistriesCommand,
   DescribeRepositoriesCommand,
+  DisassociateRepositoriesCommand,
   GetAuthorizationTokenCommand,
+  GetDownloadUrlForPublisherReportCommand,
+  GetPremiumRepositoryCatalogDataCommand,
+  GetPremiumRepositoryPolicyCommand,
   GetRegistryCatalogDataCommand,
   GetRepositoryCatalogDataCommand,
   GetRepositoryPolicyCommand,
   InitiateLayerUploadCommand,
+  ListPublisherReportsCommand,
   ListTagsForResourceCommand,
   PutImageCommand,
+  PutPremiumRepositoryCatalogDataCommand,
+  PutPremiumRepositoryProductsCommand,
   PutRegistryCatalogDataCommand,
   PutRepositoryCatalogDataCommand,
+  SetImageStatusCommand,
+  SetPremiumRepositoryPolicyCommand,
   SetRepositoryPolicyCommand,
+  SetRepositoryStateCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UploadLayerPartCommand,
 };
 const paginators = {
+  paginateDescribeEntitledImages,
+  paginateDescribeEntitledImageTags,
+  paginateDescribeEntitledRepositories,
   paginateDescribeImages,
+  paginateDescribeImageScanFindings,
   paginateDescribeImageTags,
+  paginateDescribePremiumRepositories,
   paginateDescribeRegistries,
   paginateDescribeRepositories,
+  paginateListPublisherReports,
+};
+const waiters = {
+  waitUntilImageScanComplete,
 };
 
 /**
@@ -164,6 +296,23 @@ export interface ECRPUBLICRequestOptions extends __HttpHandlerOptions {
 }
 
 export interface ECRPUBLIC {
+  /**
+   * @see {@link AssociateRepositoriesCommand}
+   */
+  associateRepositories(
+    args: AssociateRepositoriesCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<AssociateRepositoriesCommandOutput>;
+  associateRepositories(
+    args: AssociateRepositoriesCommandInput,
+    cb: (err: any, data?: AssociateRepositoriesCommandOutput) => void
+  ): void;
+  associateRepositories(
+    args: AssociateRepositoriesCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: AssociateRepositoriesCommandOutput) => void
+  ): void;
+
   /**
    * @see {@link BatchCheckLayerAvailabilityCommand}
    */
@@ -216,6 +365,23 @@ export interface ECRPUBLIC {
   ): void;
 
   /**
+   * @see {@link CreatePremiumRepositoryCommand}
+   */
+  createPremiumRepository(
+    args: CreatePremiumRepositoryCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<CreatePremiumRepositoryCommandOutput>;
+  createPremiumRepository(
+    args: CreatePremiumRepositoryCommandInput,
+    cb: (err: any, data?: CreatePremiumRepositoryCommandOutput) => void
+  ): void;
+  createPremiumRepository(
+    args: CreatePremiumRepositoryCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: CreatePremiumRepositoryCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateRepositoryCommand}
    */
   createRepository(
@@ -230,6 +396,40 @@ export interface ECRPUBLIC {
     args: CreateRepositoryCommandInput,
     options: ECRPUBLICRequestOptions,
     cb: (err: any, data?: CreateRepositoryCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeletePremiumRepositoryCommand}
+   */
+  deletePremiumRepository(
+    args: DeletePremiumRepositoryCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<DeletePremiumRepositoryCommandOutput>;
+  deletePremiumRepository(
+    args: DeletePremiumRepositoryCommandInput,
+    cb: (err: any, data?: DeletePremiumRepositoryCommandOutput) => void
+  ): void;
+  deletePremiumRepository(
+    args: DeletePremiumRepositoryCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: DeletePremiumRepositoryCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeletePremiumRepositoryPolicyCommand}
+   */
+  deletePremiumRepositoryPolicy(
+    args: DeletePremiumRepositoryPolicyCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<DeletePremiumRepositoryPolicyCommandOutput>;
+  deletePremiumRepositoryPolicy(
+    args: DeletePremiumRepositoryPolicyCommandInput,
+    cb: (err: any, data?: DeletePremiumRepositoryPolicyCommandOutput) => void
+  ): void;
+  deletePremiumRepositoryPolicy(
+    args: DeletePremiumRepositoryPolicyCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: DeletePremiumRepositoryPolicyCommandOutput) => void
   ): void;
 
   /**
@@ -267,6 +467,58 @@ export interface ECRPUBLIC {
   ): void;
 
   /**
+   * @see {@link DescribeEntitledImagesCommand}
+   */
+  describeEntitledImages(
+    args: DescribeEntitledImagesCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<DescribeEntitledImagesCommandOutput>;
+  describeEntitledImages(
+    args: DescribeEntitledImagesCommandInput,
+    cb: (err: any, data?: DescribeEntitledImagesCommandOutput) => void
+  ): void;
+  describeEntitledImages(
+    args: DescribeEntitledImagesCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: DescribeEntitledImagesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeEntitledImageTagsCommand}
+   */
+  describeEntitledImageTags(
+    args: DescribeEntitledImageTagsCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<DescribeEntitledImageTagsCommandOutput>;
+  describeEntitledImageTags(
+    args: DescribeEntitledImageTagsCommandInput,
+    cb: (err: any, data?: DescribeEntitledImageTagsCommandOutput) => void
+  ): void;
+  describeEntitledImageTags(
+    args: DescribeEntitledImageTagsCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: DescribeEntitledImageTagsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeEntitledRepositoriesCommand}
+   */
+  describeEntitledRepositories(): Promise<DescribeEntitledRepositoriesCommandOutput>;
+  describeEntitledRepositories(
+    args: DescribeEntitledRepositoriesCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<DescribeEntitledRepositoriesCommandOutput>;
+  describeEntitledRepositories(
+    args: DescribeEntitledRepositoriesCommandInput,
+    cb: (err: any, data?: DescribeEntitledRepositoriesCommandOutput) => void
+  ): void;
+  describeEntitledRepositories(
+    args: DescribeEntitledRepositoriesCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: DescribeEntitledRepositoriesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeImagesCommand}
    */
   describeImages(
@@ -284,6 +536,23 @@ export interface ECRPUBLIC {
   ): void;
 
   /**
+   * @see {@link DescribeImageScanFindingsCommand}
+   */
+  describeImageScanFindings(
+    args: DescribeImageScanFindingsCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<DescribeImageScanFindingsCommandOutput>;
+  describeImageScanFindings(
+    args: DescribeImageScanFindingsCommandInput,
+    cb: (err: any, data?: DescribeImageScanFindingsCommandOutput) => void
+  ): void;
+  describeImageScanFindings(
+    args: DescribeImageScanFindingsCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: DescribeImageScanFindingsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeImageTagsCommand}
    */
   describeImageTags(
@@ -298,6 +567,24 @@ export interface ECRPUBLIC {
     args: DescribeImageTagsCommandInput,
     options: ECRPUBLICRequestOptions,
     cb: (err: any, data?: DescribeImageTagsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribePremiumRepositoriesCommand}
+   */
+  describePremiumRepositories(): Promise<DescribePremiumRepositoriesCommandOutput>;
+  describePremiumRepositories(
+    args: DescribePremiumRepositoriesCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<DescribePremiumRepositoriesCommandOutput>;
+  describePremiumRepositories(
+    args: DescribePremiumRepositoriesCommandInput,
+    cb: (err: any, data?: DescribePremiumRepositoriesCommandOutput) => void
+  ): void;
+  describePremiumRepositories(
+    args: DescribePremiumRepositoriesCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: DescribePremiumRepositoriesCommandOutput) => void
   ): void;
 
   /**
@@ -337,6 +624,23 @@ export interface ECRPUBLIC {
   ): void;
 
   /**
+   * @see {@link DisassociateRepositoriesCommand}
+   */
+  disassociateRepositories(
+    args: DisassociateRepositoriesCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<DisassociateRepositoriesCommandOutput>;
+  disassociateRepositories(
+    args: DisassociateRepositoriesCommandInput,
+    cb: (err: any, data?: DisassociateRepositoriesCommandOutput) => void
+  ): void;
+  disassociateRepositories(
+    args: DisassociateRepositoriesCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: DisassociateRepositoriesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetAuthorizationTokenCommand}
    */
   getAuthorizationToken(): Promise<GetAuthorizationTokenCommandOutput>;
@@ -352,6 +656,57 @@ export interface ECRPUBLIC {
     args: GetAuthorizationTokenCommandInput,
     options: ECRPUBLICRequestOptions,
     cb: (err: any, data?: GetAuthorizationTokenCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetDownloadUrlForPublisherReportCommand}
+   */
+  getDownloadUrlForPublisherReport(
+    args: GetDownloadUrlForPublisherReportCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<GetDownloadUrlForPublisherReportCommandOutput>;
+  getDownloadUrlForPublisherReport(
+    args: GetDownloadUrlForPublisherReportCommandInput,
+    cb: (err: any, data?: GetDownloadUrlForPublisherReportCommandOutput) => void
+  ): void;
+  getDownloadUrlForPublisherReport(
+    args: GetDownloadUrlForPublisherReportCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: GetDownloadUrlForPublisherReportCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetPremiumRepositoryCatalogDataCommand}
+   */
+  getPremiumRepositoryCatalogData(
+    args: GetPremiumRepositoryCatalogDataCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<GetPremiumRepositoryCatalogDataCommandOutput>;
+  getPremiumRepositoryCatalogData(
+    args: GetPremiumRepositoryCatalogDataCommandInput,
+    cb: (err: any, data?: GetPremiumRepositoryCatalogDataCommandOutput) => void
+  ): void;
+  getPremiumRepositoryCatalogData(
+    args: GetPremiumRepositoryCatalogDataCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: GetPremiumRepositoryCatalogDataCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetPremiumRepositoryPolicyCommand}
+   */
+  getPremiumRepositoryPolicy(
+    args: GetPremiumRepositoryPolicyCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<GetPremiumRepositoryPolicyCommandOutput>;
+  getPremiumRepositoryPolicy(
+    args: GetPremiumRepositoryPolicyCommandInput,
+    cb: (err: any, data?: GetPremiumRepositoryPolicyCommandOutput) => void
+  ): void;
+  getPremiumRepositoryPolicy(
+    args: GetPremiumRepositoryPolicyCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: GetPremiumRepositoryPolicyCommandOutput) => void
   ): void;
 
   /**
@@ -424,6 +779,24 @@ export interface ECRPUBLIC {
   ): void;
 
   /**
+   * @see {@link ListPublisherReportsCommand}
+   */
+  listPublisherReports(): Promise<ListPublisherReportsCommandOutput>;
+  listPublisherReports(
+    args: ListPublisherReportsCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<ListPublisherReportsCommandOutput>;
+  listPublisherReports(
+    args: ListPublisherReportsCommandInput,
+    cb: (err: any, data?: ListPublisherReportsCommandOutput) => void
+  ): void;
+  listPublisherReports(
+    args: ListPublisherReportsCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: ListPublisherReportsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListTagsForResourceCommand}
    */
   listTagsForResource(
@@ -455,6 +828,40 @@ export interface ECRPUBLIC {
     args: PutImageCommandInput,
     options: ECRPUBLICRequestOptions,
     cb: (err: any, data?: PutImageCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutPremiumRepositoryCatalogDataCommand}
+   */
+  putPremiumRepositoryCatalogData(
+    args: PutPremiumRepositoryCatalogDataCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<PutPremiumRepositoryCatalogDataCommandOutput>;
+  putPremiumRepositoryCatalogData(
+    args: PutPremiumRepositoryCatalogDataCommandInput,
+    cb: (err: any, data?: PutPremiumRepositoryCatalogDataCommandOutput) => void
+  ): void;
+  putPremiumRepositoryCatalogData(
+    args: PutPremiumRepositoryCatalogDataCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: PutPremiumRepositoryCatalogDataCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutPremiumRepositoryProductsCommand}
+   */
+  putPremiumRepositoryProducts(
+    args: PutPremiumRepositoryProductsCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<PutPremiumRepositoryProductsCommandOutput>;
+  putPremiumRepositoryProducts(
+    args: PutPremiumRepositoryProductsCommandInput,
+    cb: (err: any, data?: PutPremiumRepositoryProductsCommandOutput) => void
+  ): void;
+  putPremiumRepositoryProducts(
+    args: PutPremiumRepositoryProductsCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: PutPremiumRepositoryProductsCommandOutput) => void
   ): void;
 
   /**
@@ -493,6 +900,40 @@ export interface ECRPUBLIC {
   ): void;
 
   /**
+   * @see {@link SetImageStatusCommand}
+   */
+  setImageStatus(
+    args: SetImageStatusCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<SetImageStatusCommandOutput>;
+  setImageStatus(
+    args: SetImageStatusCommandInput,
+    cb: (err: any, data?: SetImageStatusCommandOutput) => void
+  ): void;
+  setImageStatus(
+    args: SetImageStatusCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: SetImageStatusCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link SetPremiumRepositoryPolicyCommand}
+   */
+  setPremiumRepositoryPolicy(
+    args: SetPremiumRepositoryPolicyCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<SetPremiumRepositoryPolicyCommandOutput>;
+  setPremiumRepositoryPolicy(
+    args: SetPremiumRepositoryPolicyCommandInput,
+    cb: (err: any, data?: SetPremiumRepositoryPolicyCommandOutput) => void
+  ): void;
+  setPremiumRepositoryPolicy(
+    args: SetPremiumRepositoryPolicyCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: SetPremiumRepositoryPolicyCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link SetRepositoryPolicyCommand}
    */
   setRepositoryPolicy(
@@ -507,6 +948,23 @@ export interface ECRPUBLIC {
     args: SetRepositoryPolicyCommandInput,
     options: ECRPUBLICRequestOptions,
     cb: (err: any, data?: SetRepositoryPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link SetRepositoryStateCommand}
+   */
+  setRepositoryState(
+    args: SetRepositoryStateCommandInput,
+    options?: ECRPUBLICRequestOptions
+  ): Promise<SetRepositoryStateCommandOutput>;
+  setRepositoryState(
+    args: SetRepositoryStateCommandInput,
+    cb: (err: any, data?: SetRepositoryStateCommandOutput) => void
+  ): void;
+  setRepositoryState(
+    args: SetRepositoryStateCommandInput,
+    options: ECRPUBLICRequestOptions,
+    cb: (err: any, data?: SetRepositoryStateCommandOutput) => void
   ): void;
 
   /**
@@ -561,6 +1019,39 @@ export interface ECRPUBLIC {
   ): void;
 
   /**
+   * @see {@link DescribeEntitledImagesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeEntitledImagesCommandOutput}.
+   */
+  paginateDescribeEntitledImages(
+    args: DescribeEntitledImagesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeEntitledImagesCommandOutput>;
+
+  /**
+   * @see {@link DescribeEntitledImageTagsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeEntitledImageTagsCommandOutput}.
+   */
+  paginateDescribeEntitledImageTags(
+    args: DescribeEntitledImageTagsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeEntitledImageTagsCommandOutput>;
+
+  /**
+   * @see {@link DescribeEntitledRepositoriesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeEntitledRepositoriesCommandOutput}.
+   */
+  paginateDescribeEntitledRepositories(
+    args?: DescribeEntitledRepositoriesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeEntitledRepositoriesCommandOutput>;
+
+  /**
    * @see {@link DescribeImagesCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -572,6 +1063,17 @@ export interface ECRPUBLIC {
   ): Paginator<DescribeImagesCommandOutput>;
 
   /**
+   * @see {@link DescribeImageScanFindingsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeImageScanFindingsCommandOutput}.
+   */
+  paginateDescribeImageScanFindings(
+    args: DescribeImageScanFindingsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeImageScanFindingsCommandOutput>;
+
+  /**
    * @see {@link DescribeImageTagsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -581,6 +1083,17 @@ export interface ECRPUBLIC {
     args: DescribeImageTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<DescribeImageTagsCommandOutput>;
+
+  /**
+   * @see {@link DescribePremiumRepositoriesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribePremiumRepositoriesCommandOutput}.
+   */
+  paginateDescribePremiumRepositories(
+    args?: DescribePremiumRepositoriesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribePremiumRepositoriesCommandOutput>;
 
   /**
    * @see {@link DescribeRegistriesCommand}
@@ -603,6 +1116,27 @@ export interface ECRPUBLIC {
     args?: DescribeRepositoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<DescribeRepositoriesCommandOutput>;
+
+  /**
+   * @see {@link ListPublisherReportsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListPublisherReportsCommandOutput}.
+   */
+  paginateListPublisherReports(
+    args?: ListPublisherReportsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListPublisherReportsCommandOutput>;
+
+  /**
+   * @see {@link DescribeImageScanFindingsCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilImageScanComplete(
+    args: DescribeImageScanFindingsCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<ECRPUBLIC>, "client">
+  ): Promise<WaiterResult<DescribeImageScanFindingsCommandOutput>>;
 }
 
 /**
@@ -616,4 +1150,4 @@ export interface ECRPUBLIC {
  * @public
  */
 export class ECRPUBLIC extends ECRPUBLICClient implements ECRPUBLIC {}
-createAggregatedClient(commands, ECRPUBLIC, { paginators });
+createAggregatedClient(commands, ECRPUBLIC, { paginators, waiters });

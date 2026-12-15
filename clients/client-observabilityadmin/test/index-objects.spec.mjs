@@ -40,6 +40,7 @@ import {
   CentralizationRuleDestination$,
   CentralizationRuleSource$,
   CentralizationRuleSummary$,
+  CentralizeWithDataProtection,
   CloudtrailParameters$,
   Condition$,
   ConfigurationSummary$,
@@ -368,6 +369,8 @@ import {
   ValidationException,
   ValidationException$,
   VPCFlowLogParameters$,
+  VPCFlowLogTagFieldResourceType,
+  VPCFlowLogTagFieldSpecification$,
   WAFLoggingParameters$,
   WAFLogType,
 } from "../dist-cjs/index.js";
@@ -682,12 +685,14 @@ assert(typeof ValidateTelemetryPipelineConfigurationInput$ === "object");
 assert(typeof ValidateTelemetryPipelineConfigurationOutput$ === "object");
 assert(typeof ValidationError$ === "object");
 assert(typeof VPCFlowLogParameters$ === "object");
+assert(typeof VPCFlowLogTagFieldSpecification$ === "object");
 assert(typeof WAFLoggingParameters$ === "object");
 // enums
 assert(typeof Action === "object");
 assert(typeof AzureEventHubTier === "object");
 assert(typeof AzureTelemetryType === "object");
 assert(typeof CentralizationFailureReason === "object");
+assert(typeof CentralizeWithDataProtection === "object");
 assert(typeof ConnectorProvider === "object");
 assert(typeof ContextGraphStatus === "object");
 assert(typeof DeletionProtection === "object");
@@ -719,6 +724,7 @@ assert(typeof TelemetryState === "object");
 assert(typeof TelemetryType === "object");
 assert(typeof ThirdPartyTelemetryEnrichmentStatus === "object");
 assert(typeof ThirdPartyTelemetrySource === "object");
+assert(typeof VPCFlowLogTagFieldResourceType === "object");
 assert(typeof WAFLogType === "object");
 // errors
 assert(AccessDeniedException.prototype instanceof ObservabilityAdminServiceException);

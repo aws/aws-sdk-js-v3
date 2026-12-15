@@ -83,6 +83,41 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+# 3.998.8 (2026-12-14)
+### Bug Fixes
+* **packages-internal:** add credential source timeouts ([#8469](https://github.com/aws/aws-sdk-js-v3/issues/8469)) ([cbda22c](https://github.com/aws/aws-sdk-js-v3/commit/cbda22ca51608d5e9f8d0e53691edbd167605551))
+
+
+
+# 3.998.7 (2026-12-09)
+### Chores
+* **nested-clients:** update dependencies.
+
+
+
+# 3.998.6 (2026-12-04)
+### Chores
+* **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))
+
+
+
+# 3.998.5 (2026-11-23)
+### Chores
+* **codegen:** smithy-aws-typescript-codegen 0.56.0 ([#8437](https://github.com/aws/aws-sdk-js-v3/issues/8437)) ([31e0007](https://github.com/aws/aws-sdk-js-v3/commit/31e0007f8f2ab1d64ee41229a383f6916a02b6b2))
+
+
+
+# 3.998.4 (2026-11-21)
+### Chores
+* **nested-clients:** update dependencies.
+
+
+
 # 3.998.3 (2026-11-10)
 ### Chores
 * **codegen:** sync for 2026 retry defaults ([#8415](https://github.com/aws/aws-sdk-js-v3/issues/8415)) ([4fd26c2](https://github.com/aws/aws-sdk-js-v3/commit/4fd26c205f8b01b7755b426c7149e4038690563f))

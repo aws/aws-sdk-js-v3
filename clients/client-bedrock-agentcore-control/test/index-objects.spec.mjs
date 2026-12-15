@@ -16,14 +16,20 @@ import {
   AgentInsightStoreSummary$,
   AgentManagedRuntimeType,
   AgentRuntime$,
+  AgentRuntimeArchitecture,
   AgentRuntimeArtifact$,
   AgentRuntimeEndpoint$,
   AgentRuntimeEndpointStatus,
+  AgentRuntimeQuarantineStatus,
   AgentRuntimeStatus,
   AgentRuntimeVersionSummary$,
   AgentSkillsDescriptor$,
   AllowedPort$,
   AllowedWorkloadConfiguration$,
+  AmazonPayConfigurationInput$,
+  AmazonPayConfigurationOutput$,
+  AmazonPayEnvironmentType,
+  AmazonPayRegionType,
   ApiGatewayTargetConfiguration$,
   ApiGatewayToolConfiguration$,
   ApiGatewayToolFilter$,
@@ -38,6 +44,7 @@ import {
   AuthorizerConfiguration$,
   AuthorizerType,
   AuthorizingClaimMatchValueType$,
+  AwsBillingConnectorConfiguration$,
   BatchPutGatewayRateLimits$,
   BatchPutGatewayRateLimitsCommand,
   BatchPutGatewayRateLimitsRequest$,
@@ -118,6 +125,8 @@ import {
   ContentConfiguration$,
   ContentLevel,
   ContentType,
+  CpuConfiguration$,
+  CpuOptions$,
   CreateAgentRuntime$,
   CreateAgentRuntimeCommand,
   CreateAgentRuntimeEndpoint$,
@@ -220,6 +229,7 @@ import {
   CreatePolicyEngineCommand,
   CreatePolicyEngineRequest$,
   CreatePolicyEngineResponse$,
+  CreatePolicyInformationProviderConfiguration$,
   CreatePolicyRequest$,
   CreatePolicyResponse$,
   CreateRegistry$,
@@ -702,6 +712,7 @@ import {
   LimitEntry$,
   LinkedinOauth2ProviderConfigInput$,
   LinkedinOauth2ProviderConfigOutput$,
+  LinuxOperatingSystemConfiguration$,
   ListAgentInsightStores$,
   ListAgentInsightStoresCommand,
   ListAgentInsightStoresRequest$,
@@ -915,6 +926,7 @@ import {
   Monitoring,
   NamespaceKeyEntry$,
   NamespaceKeyValidation$,
+  NestedVirtualization,
   NetworkConfiguration$,
   NetworkMode,
   NumberValidation$,
@@ -936,6 +948,7 @@ import {
   OnlineEvaluationExecutionStatus,
   OpenResponsesEvaluatorModelConfig$,
   OperatingSystem,
+  OperatingSystemConfiguration$,
   OutputConfig$,
   OverrideType,
   paginateListAgentInsightStores,
@@ -992,6 +1005,9 @@ import {
   PaymentProviderConfigurationInput$,
   PaymentProviderConfigurationOutput$,
   PaymentsAuthorizerType,
+  PayPalConfigurationInput$,
+  PayPalConfigurationOutput$,
+  PayPalEnvironmentType,
   Period,
   PermissionsConfiguration$,
   Policy$,
@@ -1004,6 +1020,14 @@ import {
   PolicyGenerationDetails$,
   PolicyGenerationStatus,
   PolicyGenerationSummary$,
+  PolicyInformationProviderApiKeyCredentialProvider$,
+  PolicyInformationProviderCapability$,
+  PolicyInformationProviderConfiguration$,
+  PolicyInformationProviderCredentialProvider$,
+  PolicyInformationProviderIamCredentials$,
+  PolicyInformationProviderMethod$,
+  PolicyInformationProviderParameterType$,
+  PolicyInformationProviderParameterTypeName,
   PolicyStatement$,
   PolicyStatus,
   PolicySummary$,
@@ -1014,6 +1038,7 @@ import {
   PrivateEndpointOverride$,
   PrivateKeyJwtConfig$,
   PrivateKeySource$,
+  PrivilegeMode,
   ProtocolConfiguration$,
   Provider,
   ProviderPrefix$,
@@ -1052,6 +1077,8 @@ import {
   ResourceNotFoundException,
   ResourceNotFoundException$,
   ResourceType,
+  ResponseInterceptionMode,
+  ResponseStreamingConfiguration$,
   RestApiMethod,
   ResultDestination,
   RetryableConflictException,
@@ -1066,6 +1093,7 @@ import {
   RuntimeHooksConfiguration$,
   RuntimeMetadataConfiguration$,
   RuntimeTargetConfiguration$,
+  S3BucketMountConfiguration$,
   S3CertificateConfiguration$,
   S3Configuration$,
   S3FilesAccessPointConfiguration$,
@@ -1125,6 +1153,8 @@ import {
   StreamingConfiguration$,
   StringListValidation$,
   StringValidation$,
+  StripeConfigurationInput$,
+  StripeConfigurationOutput$,
   StripePrivyConfigurationInput$,
   StripePrivyConfigurationOutput$,
   SubmitRegistryRecordForApproval$,
@@ -1137,6 +1167,8 @@ import {
   SummaryMemoryStrategyInput$,
   SummaryOverrideConfigurationInput$,
   SummaryOverrideConsolidationConfigurationInput$,
+  SvidCredentialProvider$,
+  SvidSigningAlgorithm,
   SynchronizationConfiguration$,
   SynchronizationType,
   SynchronizeGatewayTargets$,
@@ -1225,6 +1257,8 @@ import {
   UpdatedHarnessMemoryConfiguration$,
   UpdatedMcpDescriptor$,
   UpdatedMcpDescriptorFields$,
+  UpdatedPolicyInformationProviderConfiguration$,
+  UpdatedPolicyInformationProviderUrl$,
   UpdatedServerDefinition$,
   UpdatedSkillDefinition$,
   UpdatedSkillMdDefinition$,
@@ -1289,6 +1323,7 @@ import {
   UpdatePolicyEngineCommand,
   UpdatePolicyEngineRequest$,
   UpdatePolicyEngineResponse$,
+  UpdatePolicyInformationProviderConfiguration$,
   UpdatePolicyRequest$,
   UpdatePolicyResponse$,
   UpdateRegistry$,
@@ -1713,6 +1748,8 @@ assert(typeof AgentRuntimeVersionSummary$ === "object");
 assert(typeof AgentSkillsDescriptor$ === "object");
 assert(typeof AllowedPort$ === "object");
 assert(typeof AllowedWorkloadConfiguration$ === "object");
+assert(typeof AmazonPayConfigurationInput$ === "object");
+assert(typeof AmazonPayConfigurationOutput$ === "object");
 assert(typeof ApiGatewayTargetConfiguration$ === "object");
 assert(typeof ApiGatewayToolConfiguration$ === "object");
 assert(typeof ApiGatewayToolFilter$ === "object");
@@ -1725,6 +1762,7 @@ assert(typeof AtlassianOauth2ProviderConfigOutput$ === "object");
 assert(typeof AuthorizationData$ === "object");
 assert(typeof AuthorizerConfiguration$ === "object");
 assert(typeof AuthorizingClaimMatchValueType$ === "object");
+assert(typeof AwsBillingConnectorConfiguration$ === "object");
 assert(typeof BatchPutGatewayRateLimitsRequest$ === "object");
 assert(typeof BatchPutGatewayRateLimitsResponse$ === "object");
 assert(typeof BatchPutLimitEntry$ === "object");
@@ -1777,6 +1815,8 @@ assert(typeof ConsolidationConfiguration$ === "object");
 assert(typeof ContainerConfiguration$ === "object");
 assert(typeof Content$ === "object");
 assert(typeof ContentConfiguration$ === "object");
+assert(typeof CpuConfiguration$ === "object");
+assert(typeof CpuOptions$ === "object");
 assert(typeof CreateAgentRuntimeEndpointRequest$ === "object");
 assert(typeof CreateAgentRuntimeEndpointResponse$ === "object");
 assert(typeof CreateAgentRuntimeRequest$ === "object");
@@ -1827,6 +1867,7 @@ assert(typeof CreatePaymentManagerRequest$ === "object");
 assert(typeof CreatePaymentManagerResponse$ === "object");
 assert(typeof CreatePolicyEngineRequest$ === "object");
 assert(typeof CreatePolicyEngineResponse$ === "object");
+assert(typeof CreatePolicyInformationProviderConfiguration$ === "object");
 assert(typeof CreatePolicyRequest$ === "object");
 assert(typeof CreatePolicyResponse$ === "object");
 assert(typeof CreateRegistryRecordRequest$ === "object");
@@ -2129,6 +2170,7 @@ assert(typeof LifecycleHookAction$ === "object");
 assert(typeof LimitEntry$ === "object");
 assert(typeof LinkedinOauth2ProviderConfigInput$ === "object");
 assert(typeof LinkedinOauth2ProviderConfigOutput$ === "object");
+assert(typeof LinuxOperatingSystemConfiguration$ === "object");
 assert(typeof ListAgentInsightStoresRequest$ === "object");
 assert(typeof ListAgentInsightStoresResponse$ === "object");
 assert(typeof ListAgentRuntimeEndpointsRequest$ === "object");
@@ -2266,6 +2308,7 @@ assert(typeof OnBehalfOfAuthenticationConfig$ === "object");
 assert(typeof OnBehalfOfTokenExchangeConfigType$ === "object");
 assert(typeof OnlineEvaluationConfigSummary$ === "object");
 assert(typeof OpenResponsesEvaluatorModelConfig$ === "object");
+assert(typeof OperatingSystemConfiguration$ === "object");
 assert(typeof OutputConfig$ === "object");
 assert(typeof PassthroughTargetConfiguration$ === "object");
 assert(typeof PaymentConnectorSummary$ === "object");
@@ -2274,6 +2317,8 @@ assert(typeof PaymentCredentialProviderItem$ === "object");
 assert(typeof PaymentManagerSummary$ === "object");
 assert(typeof PaymentProviderConfigurationInput$ === "object");
 assert(typeof PaymentProviderConfigurationOutput$ === "object");
+assert(typeof PayPalConfigurationInput$ === "object");
+assert(typeof PayPalConfigurationOutput$ === "object");
 assert(typeof PermissionsConfiguration$ === "object");
 assert(typeof Policy$ === "object");
 assert(typeof PolicyDefinition$ === "object");
@@ -2283,6 +2328,13 @@ assert(typeof PolicyGeneration$ === "object");
 assert(typeof PolicyGenerationAsset$ === "object");
 assert(typeof PolicyGenerationDetails$ === "object");
 assert(typeof PolicyGenerationSummary$ === "object");
+assert(typeof PolicyInformationProviderApiKeyCredentialProvider$ === "object");
+assert(typeof PolicyInformationProviderCapability$ === "object");
+assert(typeof PolicyInformationProviderConfiguration$ === "object");
+assert(typeof PolicyInformationProviderCredentialProvider$ === "object");
+assert(typeof PolicyInformationProviderIamCredentials$ === "object");
+assert(typeof PolicyInformationProviderMethod$ === "object");
+assert(typeof PolicyInformationProviderParameterType$ === "object");
 assert(typeof PolicyStatement$ === "object");
 assert(typeof PolicySummary$ === "object");
 assert(typeof PortRange$ === "object");
@@ -2312,6 +2364,7 @@ assert(typeof ResetTokenVaultKeyMaterialResponse$ === "object");
 assert(typeof Resource$ === "object");
 assert(typeof ResourceConfiguration$ === "object");
 assert(typeof ResourceLocation$ === "object");
+assert(typeof ResponseStreamingConfiguration$ === "object");
 assert(typeof RootVolumeConfiguration$ === "object");
 assert(typeof RotatePaymentConnectorCredentialsRequest$ === "object");
 assert(typeof RotatePaymentConnectorCredentialsResponse$ === "object");
@@ -2320,6 +2373,7 @@ assert(typeof Rule$ === "object");
 assert(typeof RuntimeHooksConfiguration$ === "object");
 assert(typeof RuntimeMetadataConfiguration$ === "object");
 assert(typeof RuntimeTargetConfiguration$ === "object");
+assert(typeof S3BucketMountConfiguration$ === "object");
 assert(typeof S3CertificateConfiguration$ === "object");
 assert(typeof S3Configuration$ === "object");
 assert(typeof S3FilesAccessPointConfiguration$ === "object");
@@ -2364,6 +2418,8 @@ assert(typeof StreamDeliveryResources$ === "object");
 assert(typeof StreamingConfiguration$ === "object");
 assert(typeof StringListValidation$ === "object");
 assert(typeof StringValidation$ === "object");
+assert(typeof StripeConfigurationInput$ === "object");
+assert(typeof StripeConfigurationOutput$ === "object");
 assert(typeof StripePrivyConfigurationInput$ === "object");
 assert(typeof StripePrivyConfigurationOutput$ === "object");
 assert(typeof SubmitRegistryRecordForApprovalRequest$ === "object");
@@ -2372,6 +2428,7 @@ assert(typeof SummaryConsolidationOverride$ === "object");
 assert(typeof SummaryMemoryStrategyInput$ === "object");
 assert(typeof SummaryOverrideConfigurationInput$ === "object");
 assert(typeof SummaryOverrideConsolidationConfigurationInput$ === "object");
+assert(typeof SvidCredentialProvider$ === "object");
 assert(typeof SynchronizationConfiguration$ === "object");
 assert(typeof SynchronizeGatewayTargetsRequest$ === "object");
 assert(typeof SynchronizeGatewayTargetsResponse$ === "object");
@@ -2426,6 +2483,8 @@ assert(typeof UpdatedHarnessEnvironmentArtifact$ === "object");
 assert(typeof UpdatedHarnessMemoryConfiguration$ === "object");
 assert(typeof UpdatedMcpDescriptor$ === "object");
 assert(typeof UpdatedMcpDescriptorFields$ === "object");
+assert(typeof UpdatedPolicyInformationProviderConfiguration$ === "object");
+assert(typeof UpdatedPolicyInformationProviderUrl$ === "object");
 assert(typeof UpdatedServerDefinition$ === "object");
 assert(typeof UpdatedSkillDefinition$ === "object");
 assert(typeof UpdatedSkillMdDefinition$ === "object");
@@ -2460,6 +2519,7 @@ assert(typeof UpdatePaymentManagerRequest$ === "object");
 assert(typeof UpdatePaymentManagerResponse$ === "object");
 assert(typeof UpdatePolicyEngineRequest$ === "object");
 assert(typeof UpdatePolicyEngineResponse$ === "object");
+assert(typeof UpdatePolicyInformationProviderConfiguration$ === "object");
 assert(typeof UpdatePolicyRequest$ === "object");
 assert(typeof UpdatePolicyResponse$ === "object");
 assert(typeof UpdateRegistryRecordRequest$ === "object");
@@ -2495,8 +2555,12 @@ assert(typeof AgentInsightStoreEnablementStatus === "object");
 assert(typeof AgentInsightStoreEncryptionMode === "object");
 assert(typeof AgentInsightStoreStatus === "object");
 assert(typeof AgentManagedRuntimeType === "object");
+assert(typeof AgentRuntimeArchitecture === "object");
 assert(typeof AgentRuntimeEndpointStatus === "object");
+assert(typeof AgentRuntimeQuarantineStatus === "object");
 assert(typeof AgentRuntimeStatus === "object");
+assert(typeof AmazonPayEnvironmentType === "object");
+assert(typeof AmazonPayRegionType === "object");
 assert(typeof ApiKeyCredentialLocation === "object");
 assert(typeof AuthorizerType === "object");
 assert(typeof BrowserEnterprisePolicyType === "object");
@@ -2562,6 +2626,7 @@ assert(typeof MemoryStrategyType === "object");
 assert(typeof MemoryView === "object");
 assert(typeof MetadataValueType === "object");
 assert(typeof Monitoring === "object");
+assert(typeof NestedVirtualization === "object");
 assert(typeof NetworkMode === "object");
 assert(typeof OAuthGrantType === "object");
 assert(typeof OnBehalfOfClientAuthenticationMethod === "object");
@@ -2577,12 +2642,15 @@ assert(typeof PaymentConnectorType === "object");
 assert(typeof PaymentCredentialProviderVendorType === "object");
 assert(typeof PaymentManagerStatus === "object");
 assert(typeof PaymentsAuthorizerType === "object");
+assert(typeof PayPalEnvironmentType === "object");
 assert(typeof Period === "object");
 assert(typeof PolicyEngineStatus === "object");
 assert(typeof PolicyGenerationStatus === "object");
+assert(typeof PolicyInformationProviderParameterTypeName === "object");
 assert(typeof PolicyStatus === "object");
 assert(typeof PolicyValidationMode === "object");
 assert(typeof PrincipalMatchOperator === "object");
+assert(typeof PrivilegeMode === "object");
 assert(typeof Provider === "object");
 assert(typeof RecordExpiryAction === "object");
 assert(typeof RegistryAuthorizerType === "object");
@@ -2591,6 +2659,7 @@ assert(typeof RegistryRecordOAuthGrantType === "object");
 assert(typeof RegistryRecordStatus === "object");
 assert(typeof RegistryStatus === "object");
 assert(typeof ResourceType === "object");
+assert(typeof ResponseInterceptionMode === "object");
 assert(typeof RestApiMethod === "object");
 assert(typeof ResultDestination === "object");
 assert(typeof SchemaType === "object");
@@ -2600,6 +2669,7 @@ assert(typeof ServerProtocol === "object");
 assert(typeof SigningAlgorithm === "object");
 assert(typeof StaticQueryParameterConflictResolution === "object");
 assert(typeof Status === "object");
+assert(typeof SvidSigningAlgorithm === "object");
 assert(typeof SynchronizationType === "object");
 assert(typeof TargetProtocolType === "object");
 assert(typeof TargetStatus === "object");

@@ -61,6 +61,55 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+
+# 3.972.65 (2026-12-14)
+### Chores
+* **middleware-expect-continue:** update dependencies.
+
+
+
+# 3.972.64 (2026-12-10)
+### Chores
+* **middleware-expect-continue:** update dependencies.
+
+
+
+# 3.972.63 (2026-12-09)
+### Chores
+* **middleware-expect-continue:** update dependencies.
+
+
+
+# 3.972.62 (2026-12-04)
+### Chores
+* **middleware-expect-continue:** update dependencies.
+
+
+
+# 3.972.61 (2026-11-24)
+### Chores
+* **middleware-expect-continue:** update dependencies.
+
+
+
+# 3.972.60 (2026-11-21)
+### Chores
+* **middleware-expect-continue:** update dependencies.
+
+
+
+# 3.972.59 (2026-11-18)
+### Chores
+* **middleware-expect-continue:** update dependencies.
+
+
+
 # 3.972.58 (2026-11-10)
 ### Chores
 * **middleware-expect-continue:** update dependencies.

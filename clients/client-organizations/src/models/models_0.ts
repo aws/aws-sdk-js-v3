@@ -32,6 +32,18 @@ export interface AcceptHandshakeRequest {
    * @public
    */
   HandshakeId: string | undefined;
+
+  /**
+   * <p>The one-time passcode that we sent to the primary email address of the invited
+   *             account. Required only when the handshake's <code>Resources</code> includes a
+   *                 <code>VERIFICATION_METHOD</code> entry with the value <code>ONE_TIME_PASSCODE</code>.
+   *             If you requested a new passcode, specify the most recent one. If you specify this
+   *             parameter for a handshake that doesn't require a passcode, the operation fails with
+   *                 <code>ConstraintViolationException</code> and the reason
+   *                 <code>ONE_TIME_PASSCODE_NOT_APPLICABLE</code>.</p>
+   * @public
+   */
+  OneTimePasscode?: string | undefined;
 }
 
 /**
@@ -3928,6 +3940,31 @@ export interface RemoveAccountFromOrganizationRequest {
 /**
  * @public
  */
+export interface ResendOneTimePasscodeRequest {
+  /**
+   * <p>The ID of the resource that you want a new one-time passcode for, such as a handshake
+   *             that requires one.</p>
+   *          <p>The <a href="http://wikipedia.org/wiki/regex">regex pattern</a> for  handshake ID string requires "h-"
+   *     followed by from 8 to 32 lowercase letters or digits.</p>
+   * @public
+   */
+  ResourceId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ResendOneTimePasscodeResponse {
+  /**
+   * <p>The number of new passcodes that you can still request for this resource.</p>
+   * @public
+   */
+  PasscodesRemaining?: number | undefined;
+}
+
+/**
+ * @public
+ */
 export interface TagResourceRequest {
   /**
    * <p>The ID of the resource to add a tag to.</p>
@@ -4200,6 +4237,13 @@ export interface HandshakeResource {
    *                <p>
    *                   <b>NOTES</b>: Additional text included by the sender
    *                     for the recipient.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <b>VERIFICATION_METHOD</b>: Verification required to
+   *                     accept the handshake. The value <code>ONE_TIME_PASSCODE</code> means the recipient must
+   *                     specify a one-time passcode in the <code>OneTimePasscode</code> parameter of
+   *                     <code>AcceptHandshake</code>.</p>
    *             </li>
    *          </ul>
    * @public

@@ -200,6 +200,17 @@ export interface GetLifecyclePolicyCommandOutput extends GetLifecyclePolicyRespo
  * //           TargetRegion: "STRING_VALUE",
  * //         },
  * //       ],
+ * //       CrossRegionCopyConfiguration: { // CrossRegionCopyConfiguration
+ * //         CopyInterval: { // CopyInterval
+ * //           Interval: Number("int"), // required
+ * //           IntervalUnit: "HOURS" || "DAYS", // required
+ * //         },
+ * //         Destinations: [ // CrossRegionCopyDestinationList
+ * //           {
+ * //             TargetRegion: "STRING_VALUE",
+ * //           },
+ * //         ],
+ * //       },
  * //       ExtendDeletion: true || false,
  * //       Exclusions: { // Exclusions
  * //         ExcludeBootVolumes: true || false,
@@ -216,6 +227,7 @@ export interface GetLifecyclePolicyCommandOutput extends GetLifecyclePolicyRespo
  * //     },
  * //     PolicyArn: "STRING_VALUE",
  * //     DefaultPolicy: true || false,
+ * //     PolicyClass: "MULTI_AVAILABILITY_ZONE_POLICY",
  * //   },
  * // };
  *

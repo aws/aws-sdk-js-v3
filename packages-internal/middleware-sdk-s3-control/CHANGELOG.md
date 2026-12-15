@@ -66,6 +66,55 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+
+# 3.972.70 (2026-12-14)
+### Chores
+* **middleware-sdk-s3-control:** update dependencies.
+
+
+
+# 3.972.69 (2026-12-10)
+### Chores
+* **middleware-sdk-s3-control:** update dependencies.
+
+
+
+# 3.972.68 (2026-12-09)
+### Chores
+* **middleware-sdk-s3-control:** update dependencies.
+
+
+
+# 3.972.67 (2026-12-04)
+### Chores
+* **middleware-sdk-s3-control:** update dependencies.
+
+
+
+# 3.972.66 (2026-11-24)
+### Chores
+* **middleware-sdk-s3-control:** update dependencies.
+
+
+
+# 3.972.65 (2026-11-21)
+### Chores
+* **middleware-sdk-s3-control:** update dependencies.
+
+
+
+# 3.972.64 (2026-11-18)
+### Chores
+* **middleware-sdk-s3-control:** update dependencies.
+
+
+
 # 3.972.63 (2026-11-10)
 ### Chores
 * **middleware-sdk-s3-control:** update dependencies.

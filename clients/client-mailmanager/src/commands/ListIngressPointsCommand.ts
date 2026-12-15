@@ -46,6 +46,8 @@ export interface ListIngressPointsCommandOutput extends ListIngressPointsRespons
  * //       Status: "PROVISIONING" || "DEPROVISIONING" || "UPDATING" || "ACTIVE" || "CLOSED" || "FAILED" || "ASSOCIATED_VPC_ENDPOINT_DOES_NOT_EXIST", // required
  * //       Type: "OPEN" || "AUTH" || "MTLS", // required
  * //       ARecord: "STRING_VALUE",
+ * //       RuleSetId: "STRING_VALUE",
+ * //       TrafficPolicyId: "STRING_VALUE",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",
@@ -79,7 +81,9 @@ export interface ListIngressPointsCommandOutput extends ListIngressPointsRespons
  *       ARecord: "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com",
  *       IngressPointId: "inp-12345",
  *       IngressPointName: "ingressPointName",
+ *       RuleSetId: "rs-12345",
  *       Status: "ACTIVE",
+ *       TrafficPolicyId: "tp-12345",
  *       Type: "OPEN"
  *     }
  *   ]
@@ -102,7 +106,9 @@ export interface ListIngressPointsCommandOutput extends ListIngressPointsRespons
  *       ARecord: "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com",
  *       IngressPointId: "inp-12345",
  *       IngressPointName: "ingressPointName",
+ *       RuleSetId: "rs-12345",
  *       Status: "ACTIVE",
+ *       TrafficPolicyId: "tp-12345",
  *       Type: "OPEN"
  *     }
  *   ]
@@ -125,7 +131,9 @@ export interface ListIngressPointsCommandOutput extends ListIngressPointsRespons
  *       ARecord: "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com",
  *       IngressPointId: "inp-12345",
  *       IngressPointName: "ingressPointName",
+ *       RuleSetId: "rs-12345",
  *       Status: "ACTIVE",
+ *       TrafficPolicyId: "tp-12345",
  *       Type: "OPEN"
  *     }
  *   ]

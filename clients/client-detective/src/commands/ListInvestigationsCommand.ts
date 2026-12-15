@@ -23,7 +23,8 @@ export interface ListInvestigationsCommandInput extends ListInvestigationsReques
 export interface ListInvestigationsCommandOutput extends ListInvestigationsResponse, __MetadataBearer {}
 
 /**
- * <p>Detective investigations lets you investigate IAM users and
+ * <p>
+ *             Detective investigations lets you investigate IAM users and
  *             IAM roles using indicators of compromise. An indicator of compromise
  *          (IOC) is an artifact observed in or on a network, system, or environment that can (with a
  *          high level of confidence) identify malicious activity or a security incident.

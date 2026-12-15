@@ -26,7 +26,7 @@ export interface CreateProcurementPortalPreferenceCommandInput extends CreatePro
 export interface CreateProcurementPortalPreferenceCommandOutput extends CreateProcurementPortalPreferenceResponse, __MetadataBearer {}
 
 /**
- * <p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.</p>
+ * <p> <i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i> </p> <p>Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.</p> <p>A <code>CUSTOM</code> preference doesn't connect to a procurement portal. When Amazon Web Services issues an e-invoice that matches the preference, Amazon Web Services sends an <code>Einvoice Issued</code> event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A <code>CUSTOM</code> preference supports e-invoice delivery only. Some required members don't apply to <code>CUSTOM</code> and take placeholder values, as described for each member. A <code>CUSTOM</code> preference doesn't support Marketplace PunchOut. If you set <code>MarketplacePunchOutEnabled</code> to <code>true</code> or specify <code>MarketplacePunchOutPreference</code>, the request fails with a <code>ValidationException</code>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -36,9 +36,10 @@ export interface CreateProcurementPortalPreferenceCommandOutput extends CreatePr
  * const config = {}; // type is InvoicingClientConfig
  * const client = new InvoicingClient(config);
  * const input = { // CreateProcurementPortalPreferenceRequest
- *   ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA", // required
+ *   ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "ZIP" || "CUSTOM", // required
  *   BuyerDomain: "NetworkID", // required
  *   BuyerIdentifier: "STRING_VALUE", // required
+ *   EinvoiceDeliveryEmail: "STRING_VALUE",
  *   SupplierDomain: "NetworkID", // required
  *   SupplierIdentifier: "STRING_VALUE", // required
  *   Selector: { // ProcurementPortalPreferenceSelector
@@ -58,6 +59,7 @@ export interface CreateProcurementPortalPreferenceCommandOutput extends CreatePr
  *     SupplierIdentifier: "STRING_VALUE", // required
  *     ProcurementPortalSharedSecret: "STRING_VALUE",
  *     ProcurementPortalInstanceEndpoint: "STRING_VALUE",
+ *     EinvoiceDeliveryEmail: "STRING_VALUE",
  *   },
  *   EinvoiceDeliveryEnabled: true || false, // required
  *   EinvoiceDeliveryPreference: { // EinvoiceDeliveryPreference
@@ -67,7 +69,7 @@ export interface CreateProcurementPortalPreferenceCommandOutput extends CreatePr
  *     EinvoiceDeliveryAttachmentTypes: [ // EinvoiceDeliveryAttachmentTypes
  *       "INVOICE_PDF" || "RFP_PDF",
  *     ],
- *     Protocol: "CXML", // required
+ *     Protocol: "CXML" || "UBL", // required
  *     PurchaseOrderDataSources: [ // PurchaseOrderDataSources // required
  *       { // PurchaseOrderDataSource
  *         EinvoiceDeliveryDocumentType: "AWS_CLOUD_INVOICE" || "AWS_CLOUD_CREDIT_MEMO" || "AWS_MARKETPLACE_INVOICE" || "AWS_MARKETPLACE_CREDIT_MEMO" || "AWS_REQUEST_FOR_PAYMENT",
@@ -82,7 +84,7 @@ export interface CreateProcurementPortalPreferenceCommandOutput extends CreatePr
  *   MarketplacePunchOutPreference: { // MarketplacePunchOutPreference
  *     ApprovalRequestRedirectUrl: "STRING_VALUE",
  *   },
- *   Contacts: [ // Contacts // required
+ *   Contacts: [ // Contacts
  *     { // Contact
  *       Name: "STRING_VALUE",
  *       Email: "STRING_VALUE",

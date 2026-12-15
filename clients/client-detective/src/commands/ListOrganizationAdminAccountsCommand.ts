@@ -24,7 +24,7 @@ export interface ListOrganizationAdminAccountsCommandOutput extends ListOrganiza
 
 /**
  * <p>Returns information about the Detective administrator account for an
- *          organization. Can only be called by the organization management account.</p>
+ *          organization. Can only be called by the organization management account.</p> <p>ListOrganizationAdminAccounts is authorized on the <code>detective:ListOrganizationAdminAccount</code> identity-based action.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

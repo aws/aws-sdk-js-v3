@@ -58,6 +58,7 @@ export interface ListWorkersCommandOutput extends ListWorkersResponse, __Metadat
  * //         hostName: "STRING_VALUE",
  * //         ec2InstanceArn: "STRING_VALUE",
  * //         ec2InstanceType: "STRING_VALUE",
+ * //         region: "STRING_VALUE",
  * //       },
  * //       status: "CREATED" || "STARTED" || "STOPPING" || "STOPPED" || "NOT_RESPONDING" || "NOT_COMPATIBLE" || "RUNNING" || "IDLE", // required
  * //       log: { // LogConfiguration

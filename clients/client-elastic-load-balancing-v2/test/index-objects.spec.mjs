@@ -42,6 +42,10 @@ import {
   CertificateNotFoundException,
   CertificateNotFoundException$,
   Cipher$,
+  ClientCertificateIdentityFilter$,
+  ClientCertificateIdentityFilterAction,
+  ClientCertificateIdentityFilterField,
+  ClientCertificateIdentityFilterMatchType,
   CreateListener$,
   CreateListenerCommand,
   CreateListenerInput$,
@@ -291,6 +295,9 @@ import {
   ProtocolEnum,
   QueryStringConditionConfig$,
   QueryStringKeyValuePair$,
+  QuicCidEncryption$,
+  QuicCidEncryptionSecretReasonEnum,
+  QuicCidEncryptionSecretStatusEnum,
   RedirectActionConfig$,
   RedirectActionStatusCodeEnum,
   RegisterTargets$,
@@ -546,6 +553,7 @@ assert(typeof AvailabilityZone$ === "object");
 assert(typeof CapacityReservationStatus$ === "object");
 assert(typeof Certificate$ === "object");
 assert(typeof Cipher$ === "object");
+assert(typeof ClientCertificateIdentityFilter$ === "object");
 assert(typeof CreateListenerInput$ === "object");
 assert(typeof CreateListenerOutput$ === "object");
 assert(typeof CreateLoadBalancerInput$ === "object");
@@ -649,6 +657,7 @@ assert(typeof MutualAuthenticationAttributes$ === "object");
 assert(typeof PathPatternConditionConfig$ === "object");
 assert(typeof QueryStringConditionConfig$ === "object");
 assert(typeof QueryStringKeyValuePair$ === "object");
+assert(typeof QuicCidEncryption$ === "object");
 assert(typeof RedirectActionConfig$ === "object");
 assert(typeof RegisterTargetsInput$ === "object");
 assert(typeof RegisterTargetsOutput$ === "object");
@@ -696,6 +705,9 @@ assert(typeof AnomalyResultEnum === "object");
 assert(typeof AuthenticateCognitoActionConditionalBehaviorEnum === "object");
 assert(typeof AuthenticateOidcActionConditionalBehaviorEnum === "object");
 assert(typeof CapacityReservationStateEnum === "object");
+assert(typeof ClientCertificateIdentityFilterAction === "object");
+assert(typeof ClientCertificateIdentityFilterField === "object");
+assert(typeof ClientCertificateIdentityFilterMatchType === "object");
 assert(typeof DescribeTargetHealthInputIncludeEnum === "object");
 assert(typeof EnablePrefixForIpv6SourceNatEnum === "object");
 assert(typeof EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum === "object");
@@ -706,6 +718,8 @@ assert(typeof LoadBalancerStateEnum === "object");
 assert(typeof LoadBalancerTypeEnum === "object");
 assert(typeof MitigationInEffectEnum === "object");
 assert(typeof ProtocolEnum === "object");
+assert(typeof QuicCidEncryptionSecretReasonEnum === "object");
+assert(typeof QuicCidEncryptionSecretStatusEnum === "object");
 assert(typeof RedirectActionStatusCodeEnum === "object");
 assert(typeof RemoveIpamPoolEnum === "object");
 assert(typeof RevocationType === "object");

@@ -142,6 +142,7 @@ export interface SearchWorkersCommandOutput extends SearchWorkersResponse, __Met
  * //         hostName: "STRING_VALUE",
  * //         ec2InstanceArn: "STRING_VALUE",
  * //         ec2InstanceType: "STRING_VALUE",
+ * //         region: "STRING_VALUE",
  * //       },
  * //       createdBy: "STRING_VALUE",
  * //       createdAt: new Date("TIMESTAMP"),

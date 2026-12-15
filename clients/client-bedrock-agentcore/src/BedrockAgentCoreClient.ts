@@ -62,6 +62,10 @@ import {
   resolveHttpAuthSchemeConfig,
 } from "./auth/httpAuthSchemeProvider";
 import type {
+  AuthorizePaymentIntentCommandInput,
+  AuthorizePaymentIntentCommandOutput,
+} from "./commands/AuthorizePaymentIntentCommand";
+import type {
   BatchCreateMemoryRecordsCommandInput,
   BatchCreateMemoryRecordsCommandOutput,
 } from "./commands/BatchCreateMemoryRecordsCommand";
@@ -74,15 +78,31 @@ import type {
   BatchUpdateMemoryRecordsCommandOutput,
 } from "./commands/BatchUpdateMemoryRecordsCommand";
 import type {
+  CancelPaymentIntentCommandInput,
+  CancelPaymentIntentCommandOutput,
+} from "./commands/CancelPaymentIntentCommand";
+import type {
+  CapturePaymentIntentCommandInput,
+  CapturePaymentIntentCommandOutput,
+} from "./commands/CapturePaymentIntentCommand";
+import type {
   CompleteResourceTokenAuthCommandInput,
   CompleteResourceTokenAuthCommandOutput,
 } from "./commands/CompleteResourceTokenAuthCommand";
 import type { CreateABTestCommandInput, CreateABTestCommandOutput } from "./commands/CreateABTestCommand";
+import type {
+  CreateBuyerApprovalUrlCommandInput,
+  CreateBuyerApprovalUrlCommandOutput,
+} from "./commands/CreateBuyerApprovalUrlCommand";
 import type { CreateEventCommandInput, CreateEventCommandOutput } from "./commands/CreateEventCommand";
 import type {
   CreatePaymentInstrumentCommandInput,
   CreatePaymentInstrumentCommandOutput,
 } from "./commands/CreatePaymentInstrumentCommand";
+import type {
+  CreatePaymentIntentCommandInput,
+  CreatePaymentIntentCommandOutput,
+} from "./commands/CreatePaymentIntentCommand";
 import type {
   CreatePaymentSessionCommandInput,
   CreatePaymentSessionCommandOutput,
@@ -147,6 +167,7 @@ import type {
   GetPaymentInstrumentCommandInput,
   GetPaymentInstrumentCommandOutput,
 } from "./commands/GetPaymentInstrumentCommand";
+import type { GetPaymentIntentCommandInput, GetPaymentIntentCommandOutput } from "./commands/GetPaymentIntentCommand";
 import type {
   GetPaymentSessionCommandInput,
   GetPaymentSessionCommandOutput,
@@ -180,6 +201,10 @@ import type {
   GetWorkloadAccessTokenForUserIdCommandOutput,
 } from "./commands/GetWorkloadAccessTokenForUserIdCommand";
 import type { IngestDataCommandInput, IngestDataCommandOutput } from "./commands/IngestDataCommand";
+import type {
+  InitiatePaymentIntentCommandInput,
+  InitiatePaymentIntentCommandOutput,
+} from "./commands/InitiatePaymentIntentCommand";
 import type {
   InvokeAgentRuntimeCommandInput,
   InvokeAgentRuntimeCommandOutput,
@@ -316,13 +341,18 @@ export { __Client };
  * @public
  */
 export type ServiceInputTypes =
+  | AuthorizePaymentIntentCommandInput
   | BatchCreateMemoryRecordsCommandInput
   | BatchDeleteMemoryRecordsCommandInput
   | BatchUpdateMemoryRecordsCommandInput
+  | CancelPaymentIntentCommandInput
+  | CapturePaymentIntentCommandInput
   | CompleteResourceTokenAuthCommandInput
   | CreateABTestCommandInput
+  | CreateBuyerApprovalUrlCommandInput
   | CreateEventCommandInput
   | CreatePaymentInstrumentCommandInput
+  | CreatePaymentIntentCommandInput
   | CreatePaymentSessionCommandInput
   | DeleteABTestCommandInput
   | DeleteBatchEvaluationCommandInput
@@ -345,6 +375,7 @@ export type ServiceInputTypes =
   | GetMemoryRecordCommandInput
   | GetPaymentInstrumentBalanceCommandInput
   | GetPaymentInstrumentCommandInput
+  | GetPaymentIntentCommandInput
   | GetPaymentSessionCommandInput
   | GetRecommendationCommandInput
   | GetResourceApiKeyCommandInput
@@ -354,6 +385,7 @@ export type ServiceInputTypes =
   | GetWorkloadAccessTokenForJWTCommandInput
   | GetWorkloadAccessTokenForUserIdCommandInput
   | IngestDataCommandInput
+  | InitiatePaymentIntentCommandInput
   | InvokeAgentRuntimeCommandCommandInput
   | InvokeAgentRuntimeCommandInput
   | InvokeBrowserCommandInput
@@ -396,13 +428,18 @@ export type ServiceInputTypes =
  * @public
  */
 export type ServiceOutputTypes =
+  | AuthorizePaymentIntentCommandOutput
   | BatchCreateMemoryRecordsCommandOutput
   | BatchDeleteMemoryRecordsCommandOutput
   | BatchUpdateMemoryRecordsCommandOutput
+  | CancelPaymentIntentCommandOutput
+  | CapturePaymentIntentCommandOutput
   | CompleteResourceTokenAuthCommandOutput
   | CreateABTestCommandOutput
+  | CreateBuyerApprovalUrlCommandOutput
   | CreateEventCommandOutput
   | CreatePaymentInstrumentCommandOutput
+  | CreatePaymentIntentCommandOutput
   | CreatePaymentSessionCommandOutput
   | DeleteABTestCommandOutput
   | DeleteBatchEvaluationCommandOutput
@@ -425,6 +462,7 @@ export type ServiceOutputTypes =
   | GetMemoryRecordCommandOutput
   | GetPaymentInstrumentBalanceCommandOutput
   | GetPaymentInstrumentCommandOutput
+  | GetPaymentIntentCommandOutput
   | GetPaymentSessionCommandOutput
   | GetRecommendationCommandOutput
   | GetResourceApiKeyCommandOutput
@@ -434,6 +472,7 @@ export type ServiceOutputTypes =
   | GetWorkloadAccessTokenForJWTCommandOutput
   | GetWorkloadAccessTokenForUserIdCommandOutput
   | IngestDataCommandOutput
+  | InitiatePaymentIntentCommandOutput
   | InvokeAgentRuntimeCommandCommandOutput
   | InvokeAgentRuntimeCommandOutput
   | InvokeBrowserCommandOutput

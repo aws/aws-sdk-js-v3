@@ -23,8 +23,8 @@ export interface ListCostAllocationTagsCommandInput extends ListCostAllocationTa
 export interface ListCostAllocationTagsCommandOutput extends ListCostAllocationTagsResponse, __MetadataBearer {}
 
 /**
- * <p>Get a list of cost allocation tags. All inputs in the API are optional and serve as
- *       filters. By default, all cost allocation tags are returned. </p>
+ * <p>Lists cost allocation tags. All inputs in the API are optional and serve as filters. By
+ *       default, the operation returns all cost allocation tags.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

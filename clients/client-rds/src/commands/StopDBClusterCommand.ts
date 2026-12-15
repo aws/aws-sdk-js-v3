@@ -147,6 +147,8 @@ export interface StopDBClusterCommandOutput extends StopDBClusterResult, __Metad
  * //         CAIdentifier: "STRING_VALUE",
  * //         ValidTill: new Date("TIMESTAMP"),
  * //       },
+ * //       VPCNetworkingEnabled: true || false,
+ * //       InternetAccessGatewayEnabled: true || false,
  * //     },
  * //     EngineMode: "STRING_VALUE",
  * //     ScalingConfigurationInfo: { // ScalingConfigurationInfo
@@ -233,6 +235,10 @@ export interface StopDBClusterCommandOutput extends StopDBClusterResult, __Metad
  * //     EngineLifecycleSupport: "STRING_VALUE",
  * //     VPCNetworkingEnabled: true || false,
  * //     InternetAccessGatewayEnabled: true || false,
+ * //     DBClusterGroupIdentifier: "STRING_VALUE",
+ * //     DBClusterGroupUpgradeWave: Number("int"),
+ * //     CustomDataGroupPresent: true || false,
+ * //     DataGroupDomainIdentifier: "STRING_VALUE",
  * //   },
  * // };
  *

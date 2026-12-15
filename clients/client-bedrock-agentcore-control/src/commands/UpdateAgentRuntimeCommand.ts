@@ -211,10 +211,22 @@ export interface UpdateAgentRuntimeCommandOutput extends UpdateAgentRuntimeRespo
  *         volumeName: "STRING_VALUE", // required
  *         mountPath: "STRING_VALUE", // required
  *       },
+ *       s3BucketMount: { // S3BucketMountConfiguration
+ *         bucket: "STRING_VALUE", // required
+ *         mountPath: "STRING_VALUE", // required
+ *         prefix: "STRING_VALUE",
+ *         s3BucketOwner: "STRING_VALUE",
+ *         s3BucketRegion: "STRING_VALUE",
+ *       },
  *     },
  *   ],
  *   capacityProviderConfiguration: { // CapacityProviderConfiguration
  *     capacityProviderArn: "STRING_VALUE", // required
+ *     operatingSystemConfiguration: { // OperatingSystemConfiguration Union: only one key present
+ *       linux: { // LinuxOperatingSystemConfiguration
+ *         privilegeMode: "STANDARD" || "PRIVILEGED",
+ *       },
+ *     },
  *   },
  *   platformVersion: "STRING_VALUE",
  *   allowedPorts: [ // AllowedPorts
@@ -232,6 +244,12 @@ export interface UpdateAgentRuntimeCommandOutput extends UpdateAgentRuntimeRespo
  *     },
  *   ],
  *   clientToken: "STRING_VALUE",
+ *   cpuConfigurations: [ // CpuConfigurations
+ *     { // CpuConfiguration
+ *       architecture: "ARM64" || "X86_64", // required
+ *     },
+ *   ],
+ *   workloadIdentityTemplateArn: "STRING_VALUE",
  * };
  * const command = new UpdateAgentRuntimeCommand(input);
  * const response = await client.send(command);
@@ -241,6 +259,7 @@ export interface UpdateAgentRuntimeCommandOutput extends UpdateAgentRuntimeRespo
  * //   workloadIdentityDetails: { // WorkloadIdentityDetails
  * //     workloadIdentityArn: "STRING_VALUE", // required
  * //   },
+ * //   workloadIdentityTemplateArn: "STRING_VALUE",
  * //   agentRuntimeVersion: "STRING_VALUE", // required
  * //   createdAt: new Date("TIMESTAMP"), // required
  * //   lastUpdatedAt: new Date("TIMESTAMP"), // required

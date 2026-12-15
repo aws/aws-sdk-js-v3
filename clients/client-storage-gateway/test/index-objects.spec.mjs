@@ -258,6 +258,7 @@ import {
   JoinDomainCommand,
   JoinDomainInput$,
   JoinDomainOutput$,
+  LdapTransport,
   ListAutomaticTapeCreationPolicies$,
   ListAutomaticTapeCreationPoliciesCommand,
   ListAutomaticTapeCreationPoliciesInput$,
@@ -364,6 +365,8 @@ import {
   ShutdownGatewayInput$,
   ShutdownGatewayOutput$,
   SMBFileShareInfo$,
+  SMBLdapsCertificateInfo$,
+  SMBLdapsSettings$,
   SMBLocalGroups$,
   SMBSecurityStrategy,
   SoftwareUpdatePreferences$,
@@ -434,6 +437,10 @@ import {
   UpdateSMBFileShareVisibilityCommand,
   UpdateSMBFileShareVisibilityInput$,
   UpdateSMBFileShareVisibilityOutput$,
+  UpdateSMBLdapsSettings$,
+  UpdateSMBLdapsSettingsCommand,
+  UpdateSMBLdapsSettingsInput$,
+  UpdateSMBLdapsSettingsOutput$,
   UpdateSMBLocalGroups$,
   UpdateSMBLocalGroupsCommand,
   UpdateSMBLocalGroupsInput$,
@@ -644,6 +651,8 @@ assert(typeof UpdateSMBFileShareCommand === "function");
 assert(typeof UpdateSMBFileShare$ === "object");
 assert(typeof UpdateSMBFileShareVisibilityCommand === "function");
 assert(typeof UpdateSMBFileShareVisibility$ === "object");
+assert(typeof UpdateSMBLdapsSettingsCommand === "function");
+assert(typeof UpdateSMBLdapsSettings$ === "object");
 assert(typeof UpdateSMBLocalGroupsCommand === "function");
 assert(typeof UpdateSMBLocalGroups$ === "object");
 assert(typeof UpdateSMBSecurityStrategyCommand === "function");
@@ -830,6 +839,8 @@ assert(typeof SetSMBGuestPasswordOutput$ === "object");
 assert(typeof ShutdownGatewayInput$ === "object");
 assert(typeof ShutdownGatewayOutput$ === "object");
 assert(typeof SMBFileShareInfo$ === "object");
+assert(typeof SMBLdapsCertificateInfo$ === "object");
+assert(typeof SMBLdapsSettings$ === "object");
 assert(typeof SMBLocalGroups$ === "object");
 assert(typeof SoftwareUpdatePreferences$ === "object");
 assert(typeof StartAvailabilityMonitorTestInput$ === "object");
@@ -867,6 +878,8 @@ assert(typeof UpdateSMBFileShareInput$ === "object");
 assert(typeof UpdateSMBFileShareOutput$ === "object");
 assert(typeof UpdateSMBFileShareVisibilityInput$ === "object");
 assert(typeof UpdateSMBFileShareVisibilityOutput$ === "object");
+assert(typeof UpdateSMBLdapsSettingsInput$ === "object");
+assert(typeof UpdateSMBLdapsSettingsOutput$ === "object");
 assert(typeof UpdateSMBLocalGroupsInput$ === "object");
 assert(typeof UpdateSMBLocalGroupsOutput$ === "object");
 assert(typeof UpdateSMBSecurityStrategyInput$ === "object");
@@ -891,6 +904,7 @@ assert(typeof ErrorCode === "object");
 assert(typeof FileShareType === "object");
 assert(typeof GatewayCapacity === "object");
 assert(typeof HostEnvironment === "object");
+assert(typeof LdapTransport === "object");
 assert(typeof ObjectACL === "object");
 assert(typeof PoolStatus === "object");
 assert(typeof RetentionLockType === "object");

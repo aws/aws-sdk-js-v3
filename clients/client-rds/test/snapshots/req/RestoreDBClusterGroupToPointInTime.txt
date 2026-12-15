@@ -1,0 +1,114 @@
+POST https://rds.us-east-1.amazonaws.com 
+/
+
+content-type: application/x-www-form-urlencoded
+content-length: 7887
+x-amz-user-agent: aws-sdk-js/3.___._
+user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/rds#_.__ m/E,e
+host: rds.us-east-1.amazonaws.com
+amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
+amz-sdk-request: attempt=1; max=3
+x-amz-date: 19991231T235959Z
+x-amz-content-sha256: e3a876f72e60d685e69799148bea4593cef6f97b3fefd887844e27b0102881f5
+authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/rds/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
+
+[string (query)]
+Action=RestoreDBClusterGroupToPointInTime&
+Version=2014-10-31&
+DBClusterGroupIdentifier=__DBClusterGroupIdentifier__&
+MemberClusterProvisioningConfiguration.CopyTagsToSnapshot=false&
+MemberClusterProvisioningConfiguration.DBSubnetGroupName=__DBSubnetGroupName__&
+MemberClusterProvisioningConfiguration.DeletionProtection=false&
+MemberClusterProvisioningConfiguration.EngineLifecycleSupport=__EngineLifecycleSupport__&
+MemberClusterProvisioningConfiguration.KmsKeyId=__KmsKeyId__&
+MemberClusterProvisioningConfiguration.Tags.Tag.1.Key=__Key__&
+MemberClusterProvisioningConfiguration.Tags.Tag.1.Value=__Value__&
+MemberClusterProvisioningConfiguration.Tags.Tag.2.Key=__Key__&
+MemberClusterProvisioningConfiguration.Tags.Tag.2.Value=__Value__&
+MemberClusterProvisioningConfiguration.Tags.Tag.3.Key=__Key__&
+MemberClusterProvisioningConfiguration.Tags.Tag.3.Value=__Value__&
+MemberClusterProvisioningConfiguration.TagSpecifications.item.1.ResourceType=__ResourceType__&
+MemberClusterProvisioningConfiguration.TagSpecifications.item.2.ResourceType=__ResourceType__&
+MemberClusterProvisioningConfiguration.TagSpecifications.item.3.ResourceType=__ResourceType__&
+MemberClusterOverrides.MemberClusterOverride.1.SourceDBClusterResourceId=__SourceDBClusterResourceId__&
+MemberClusterOverrides.MemberClusterOverride.1.DBClusterIdentifier=__DBClusterIdentifier__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.CopyTagsToSnapshot=false&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.DBSubnetGroupName=__DBSubnetGroupName__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.DeletionProtection=false&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.EngineLifecycleSupport=__EngineLifecycleSupport__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.KmsKeyId=__KmsKeyId__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.Tags.Tag.1.Key=__Key__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.Tags.Tag.1.Value=__Value__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.Tags.Tag.2.Key=__Key__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.Tags.Tag.2.Value=__Value__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.Tags.Tag.3.Key=__Key__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.Tags.Tag.3.Value=__Value__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.TagSpecifications.item.1.ResourceType=__ResourceType__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.TagSpecifications.item.2.ResourceType=__ResourceType__&
+MemberClusterOverrides.MemberClusterOverride.1.ProvisioningConfiguration.TagSpecifications.item.3.ResourceType=__ResourceType__&
+MemberClusterOverrides.MemberClusterOverride.2.SourceDBClusterResourceId=__SourceDBClusterResourceId__&
+MemberClusterOverrides.MemberClusterOverride.2.DBClusterIdentifier=__DBClusterIdentifier__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.CopyTagsToSnapshot=false&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.DBSubnetGroupName=__DBSubnetGroupName__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.DeletionProtection=false&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.EngineLifecycleSupport=__EngineLifecycleSupport__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.KmsKeyId=__KmsKeyId__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.Tags.Tag.1.Key=__Key__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.Tags.Tag.1.Value=__Value__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.Tags.Tag.2.Key=__Key__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.Tags.Tag.2.Value=__Value__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.Tags.Tag.3.Key=__Key__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.Tags.Tag.3.Value=__Value__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.TagSpecifications.item.1.ResourceType=__ResourceType__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.TagSpecifications.item.2.ResourceType=__ResourceType__&
+MemberClusterOverrides.MemberClusterOverride.2.ProvisioningConfiguration.TagSpecifications.item.3.ResourceType=__ResourceType__&
+MemberClusterOverrides.MemberClusterOverride.3.SourceDBClusterResourceId=__SourceDBClusterResourceId__&
+MemberClusterOverrides.MemberClusterOverride.3.DBClusterIdentifier=__DBClusterIdentifier__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.CopyTagsToSnapshot=false&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.DBSubnetGroupName=__DBSubnetGroupName__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.DeletionProtection=false&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.EngineLifecycleSupport=__EngineLifecycleSupport__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.KmsKeyId=__KmsKeyId__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.Tags.Tag.1.Key=__Key__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.Tags.Tag.1.Value=__Value__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.Tags.Tag.2.Key=__Key__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.Tags.Tag.2.Value=__Value__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.Tags.Tag.3.Key=__Key__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.Tags.Tag.3.Value=__Value__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.TagSpecifications.item.1.ResourceType=__ResourceType__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.TagSpecifications.item.2.ResourceType=__ResourceType__&
+MemberClusterOverrides.MemberClusterOverride.3.ProvisioningConfiguration.TagSpecifications.item.3.ResourceType=__ResourceType__&
+PreferredMaintenanceWindow=__PreferredMaintenanceWindow__&
+CopyTagsToSnapshot=false&
+PreferredBackupWindow=__PreferredBackupWindow__&
+BackupRetentionPeriod=0&
+DeletionProtection=false&
+EnableRouting=false&
+RoutingEndpointConfiguration.VpcSubnetIds.SubnetIdentifier.1=__member__&
+RoutingEndpointConfiguration.VpcSubnetIds.SubnetIdentifier.2=__member__&
+RoutingEndpointConfiguration.VpcSubnetIds.SubnetIdentifier.3=__member__&
+RoutingEndpointConfiguration.VpcSecurityGroupIds.VpcSecurityGroupId.1=__member__&
+RoutingEndpointConfiguration.VpcSecurityGroupIds.VpcSecurityGroupId.2=__member__&
+RoutingEndpointConfiguration.VpcSecurityGroupIds.VpcSecurityGroupId.3=__member__&
+RoutingEndpointConfiguration.NetworkType=__NetworkType__&
+RoutingEndpointConfiguration.Parameters.entry.1.key=key1&
+RoutingEndpointConfiguration.Parameters.entry.1.value=__value__&
+RoutingEndpointConfiguration.Parameters.entry.2.key=key2&
+RoutingEndpointConfiguration.Parameters.entry.2.value=__value__&
+RoutingEndpointConfiguration.Parameters.entry.3.key=key3&
+RoutingEndpointConfiguration.Parameters.entry.3.value=__value__&
+Tags.Tag.1.Key=__Key__&
+Tags.Tag.1.Value=__Value__&
+Tags.Tag.2.Key=__Key__&
+Tags.Tag.2.Value=__Value__&
+Tags.Tag.3.Key=__Key__&
+Tags.Tag.3.Value=__Value__&
+TagSpecifications.item.1.ResourceType=__ResourceType__&
+TagSpecifications.item.2.ResourceType=__ResourceType__&
+TagSpecifications.item.3.ResourceType=__ResourceType__&
+AdminUsername=__AdminUsername__&
+AdminUserPassword=__AdminUserPassword__&
+SourceDBClusterGroupIdentifier=__SourceDBClusterGroupIdentifier__&
+SourceDBClusterGroupResourceId=__SourceDBClusterGroupResourceId__&
+RestoreToTime=2000-01-01T04%3A59%3A59.999Z&
+UseLatestRestorableTime=false

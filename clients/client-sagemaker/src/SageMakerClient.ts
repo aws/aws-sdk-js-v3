@@ -55,6 +55,11 @@ import {
   resolveHttpAuthSchemeConfig,
 } from "./auth/httpAuthSchemeProvider";
 import type { AddAssociationCommandInput, AddAssociationCommandOutput } from "./commands/AddAssociationCommand";
+import type { AddCandidateCommandInput, AddCandidateCommandOutput } from "./commands/AddCandidateCommand";
+import type {
+  AddInferenceGatewayCommandInput,
+  AddInferenceGatewayCommandOutput,
+} from "./commands/AddInferenceGatewayCommand";
 import type { AddTagsCommandInput, AddTagsCommandOutput } from "./commands/AddTagsCommand";
 import type {
   AssociateTrialComponentCommandInput,
@@ -170,6 +175,10 @@ import type {
   CreateFlowDefinitionCommandInput,
   CreateFlowDefinitionCommandOutput,
 } from "./commands/CreateFlowDefinitionCommand";
+import type {
+  CreateGlobalInferenceGatewayCommandInput,
+  CreateGlobalInferenceGatewayCommandOutput,
+} from "./commands/CreateGlobalInferenceGatewayCommand";
 import type { CreateHubCommandInput, CreateHubCommandOutput } from "./commands/CreateHubCommand";
 import type {
   CreateHubContentPresignedUrlsCommandInput,
@@ -213,6 +222,10 @@ import type {
   CreateLabelingJobCommandInput,
   CreateLabelingJobCommandOutput,
 } from "./commands/CreateLabelingJobCommand";
+import type {
+  CreateLeaderboardCommandInput,
+  CreateLeaderboardCommandOutput,
+} from "./commands/CreateLeaderboardCommand";
 import type { CreateMlflowAppCommandInput, CreateMlflowAppCommandOutput } from "./commands/CreateMlflowAppCommand";
 import type {
   CreateMlflowTrackingServerCommandInput,
@@ -232,6 +245,10 @@ import type {
   CreateModelExplainabilityJobDefinitionCommandInput,
   CreateModelExplainabilityJobDefinitionCommandOutput,
 } from "./commands/CreateModelExplainabilityJobDefinitionCommand";
+import type {
+  CreateModelMonitorConfigCommandInput,
+  CreateModelMonitorConfigCommandOutput,
+} from "./commands/CreateModelMonitorConfigCommand";
 import type {
   CreateModelPackageCommandInput,
   CreateModelPackageCommandOutput,
@@ -343,6 +360,7 @@ import type {
   DeleteAssociationCommandInput,
   DeleteAssociationCommandOutput,
 } from "./commands/DeleteAssociationCommand";
+import type { DeleteCandidateCommandInput, DeleteCandidateCommandOutput } from "./commands/DeleteCandidateCommand";
 import type { DeleteClusterCommandInput, DeleteClusterCommandOutput } from "./commands/DeleteClusterCommand";
 import type {
   DeleteClusterExtensionCommandInput,
@@ -400,6 +418,10 @@ import type {
   DeleteFlowDefinitionCommandInput,
   DeleteFlowDefinitionCommandOutput,
 } from "./commands/DeleteFlowDefinitionCommand";
+import type {
+  DeleteGlobalInferenceGatewayCommandInput,
+  DeleteGlobalInferenceGatewayCommandOutput,
+} from "./commands/DeleteGlobalInferenceGatewayCommand";
 import type { DeleteHubCommandInput, DeleteHubCommandOutput } from "./commands/DeleteHubCommand";
 import type { DeleteHubContentCommandInput, DeleteHubContentCommandOutput } from "./commands/DeleteHubContentCommand";
 import type {
@@ -432,6 +454,10 @@ import type {
   DeleteInferenceRouterCommandOutput,
 } from "./commands/DeleteInferenceRouterCommand";
 import type { DeleteJobCommandInput, DeleteJobCommandOutput } from "./commands/DeleteJobCommand";
+import type {
+  DeleteLeaderboardCommandInput,
+  DeleteLeaderboardCommandOutput,
+} from "./commands/DeleteLeaderboardCommand";
 import type { DeleteMlflowAppCommandInput, DeleteMlflowAppCommandOutput } from "./commands/DeleteMlflowAppCommand";
 import type {
   DeleteMlflowTrackingServerCommandInput,
@@ -447,6 +473,10 @@ import type {
   DeleteModelExplainabilityJobDefinitionCommandInput,
   DeleteModelExplainabilityJobDefinitionCommandOutput,
 } from "./commands/DeleteModelExplainabilityJobDefinitionCommand";
+import type {
+  DeleteModelMonitorConfigCommandInput,
+  DeleteModelMonitorConfigCommandOutput,
+} from "./commands/DeleteModelMonitorConfigCommand";
 import type {
   DeleteModelPackageCommandInput,
   DeleteModelPackageCommandOutput,
@@ -546,6 +576,10 @@ import type {
   DescribeAutoMLJobV2CommandInput,
   DescribeAutoMLJobV2CommandOutput,
 } from "./commands/DescribeAutoMLJobV2Command";
+import type {
+  DescribeCapacityReservationCommandInput,
+  DescribeCapacityReservationCommandOutput,
+} from "./commands/DescribeCapacityReservationCommand";
 import type { DescribeClusterCommandInput, DescribeClusterCommandOutput } from "./commands/DescribeClusterCommand";
 import type {
   DescribeClusterEventCommandInput,
@@ -619,6 +653,10 @@ import type {
   DescribeFlowDefinitionCommandInput,
   DescribeFlowDefinitionCommandOutput,
 } from "./commands/DescribeFlowDefinitionCommand";
+import type {
+  DescribeGlobalInferenceGatewayCommandInput,
+  DescribeGlobalInferenceGatewayCommandOutput,
+} from "./commands/DescribeGlobalInferenceGatewayCommand";
 import type { DescribeHubCommandInput, DescribeHubCommandOutput } from "./commands/DescribeHubCommand";
 import type {
   DescribeHubContentCommandInput,
@@ -741,6 +779,10 @@ import type {
   DescribeReservedCapacityCommandInput,
   DescribeReservedCapacityCommandOutput,
 } from "./commands/DescribeReservedCapacityCommand";
+import type {
+  DescribeResourceAssociationsCommandInput,
+  DescribeResourceAssociationsCommandOutput,
+} from "./commands/DescribeResourceAssociationsCommand";
 import type { DescribeSpaceCommandInput, DescribeSpaceCommandOutput } from "./commands/DescribeSpaceCommand";
 import type {
   DescribeStudioLifecycleConfigCommandInput,
@@ -804,6 +846,11 @@ import type {
   ExtendTrainingPlanCommandInput,
   ExtendTrainingPlanCommandOutput,
 } from "./commands/ExtendTrainingPlanCommand";
+import type { GetCandidateCommandInput, GetCandidateCommandOutput } from "./commands/GetCandidateCommand";
+import type {
+  GetCapacityReservationUsageCommandInput,
+  GetCapacityReservationUsageCommandOutput,
+} from "./commands/GetCapacityReservationUsageCommand";
 import type {
   GetDeviceFleetReportCommandInput,
   GetDeviceFleetReportCommandOutput,
@@ -812,10 +859,19 @@ import type {
   GetEndpointPolicyCommandInput,
   GetEndpointPolicyCommandOutput,
 } from "./commands/GetEndpointPolicyCommand";
+import type { GetLeaderboardCommandInput, GetLeaderboardCommandOutput } from "./commands/GetLeaderboardCommand";
 import type {
   GetLineageGroupPolicyCommandInput,
   GetLineageGroupPolicyCommandOutput,
 } from "./commands/GetLineageGroupPolicyCommand";
+import type {
+  GetModelMonitorConfigCommandInput,
+  GetModelMonitorConfigCommandOutput,
+} from "./commands/GetModelMonitorConfigCommand";
+import type {
+  GetModelMonitorExecutionCommandInput,
+  GetModelMonitorExecutionCommandOutput,
+} from "./commands/GetModelMonitorExecutionCommand";
 import type {
   GetModelPackageGroupPolicyCommandInput,
   GetModelPackageGroupPolicyCommandOutput,
@@ -856,10 +912,15 @@ import type { ListAppsCommandInput, ListAppsCommandOutput } from "./commands/Lis
 import type { ListArtifactsCommandInput, ListArtifactsCommandOutput } from "./commands/ListArtifactsCommand";
 import type { ListAssociationsCommandInput, ListAssociationsCommandOutput } from "./commands/ListAssociationsCommand";
 import type { ListAutoMLJobsCommandInput, ListAutoMLJobsCommandOutput } from "./commands/ListAutoMLJobsCommand";
+import type { ListCandidatesCommandInput, ListCandidatesCommandOutput } from "./commands/ListCandidatesCommand";
 import type {
   ListCandidatesForAutoMLJobCommandInput,
   ListCandidatesForAutoMLJobCommandOutput,
 } from "./commands/ListCandidatesForAutoMLJobCommand";
+import type {
+  ListCapacityReservationsCommandInput,
+  ListCapacityReservationsCommandOutput,
+} from "./commands/ListCapacityReservationsCommand";
 import type {
   ListClusterEventsCommandInput,
   ListClusterEventsCommandOutput,
@@ -924,6 +985,10 @@ import type {
   ListFlowDefinitionsCommandInput,
   ListFlowDefinitionsCommandOutput,
 } from "./commands/ListFlowDefinitionsCommand";
+import type {
+  ListGlobalInferenceGatewaysCommandInput,
+  ListGlobalInferenceGatewaysCommandOutput,
+} from "./commands/ListGlobalInferenceGatewaysCommand";
 import type { ListHubContentsCommandInput, ListHubContentsCommandOutput } from "./commands/ListHubContentsCommand";
 import type {
   ListHubContentVersionsCommandInput,
@@ -949,6 +1014,10 @@ import type {
   ListInferenceExperimentsCommandOutput,
 } from "./commands/ListInferenceExperimentsCommand";
 import type {
+  ListInferenceGatewaysCommandInput,
+  ListInferenceGatewaysCommandOutput,
+} from "./commands/ListInferenceGatewaysCommand";
+import type {
   ListInferenceRecommendationsJobsCommandInput,
   ListInferenceRecommendationsJobsCommandOutput,
 } from "./commands/ListInferenceRecommendationsJobsCommand";
@@ -970,6 +1039,7 @@ import type {
   ListLabelingJobsForWorkteamCommandInput,
   ListLabelingJobsForWorkteamCommandOutput,
 } from "./commands/ListLabelingJobsForWorkteamCommand";
+import type { ListLeaderboardsCommandInput, ListLeaderboardsCommandOutput } from "./commands/ListLeaderboardsCommand";
 import type {
   ListLineageGroupsCommandInput,
   ListLineageGroupsCommandOutput,
@@ -1000,6 +1070,14 @@ import type {
   ListModelMetadataCommandInput,
   ListModelMetadataCommandOutput,
 } from "./commands/ListModelMetadataCommand";
+import type {
+  ListModelMonitorConfigsCommandInput,
+  ListModelMonitorConfigsCommandOutput,
+} from "./commands/ListModelMonitorConfigsCommand";
+import type {
+  ListModelMonitorExecutionsCommandInput,
+  ListModelMonitorExecutionsCommandOutput,
+} from "./commands/ListModelMonitorExecutionsCommand";
 import type {
   ListModelPackageGroupsCommandInput,
   ListModelPackageGroupsCommandOutput,
@@ -1108,6 +1186,7 @@ import type {
 import type { ListUserProfilesCommandInput, ListUserProfilesCommandOutput } from "./commands/ListUserProfilesCommand";
 import type { ListWorkforcesCommandInput, ListWorkforcesCommandOutput } from "./commands/ListWorkforcesCommand";
 import type { ListWorkteamsCommandInput, ListWorkteamsCommandOutput } from "./commands/ListWorkteamsCommand";
+import type { MoveClusterNodesCommandInput, MoveClusterNodesCommandOutput } from "./commands/MoveClusterNodesCommand";
 import type {
   PutEndpointPolicyCommandInput,
   PutEndpointPolicyCommandOutput,
@@ -1118,6 +1197,10 @@ import type {
 } from "./commands/PutModelPackageGroupPolicyCommand";
 import type { QueryLineageCommandInput, QueryLineageCommandOutput } from "./commands/QueryLineageCommand";
 import type { RegisterDevicesCommandInput, RegisterDevicesCommandOutput } from "./commands/RegisterDevicesCommand";
+import type {
+  RemoveInferenceGatewayCommandInput,
+  RemoveInferenceGatewayCommandOutput,
+} from "./commands/RemoveInferenceGatewayCommand";
 import type { RenderUiTemplateCommandInput, RenderUiTemplateCommandOutput } from "./commands/RenderUiTemplateCommand";
 import type {
   RetryPipelineExecutionCommandInput,
@@ -1278,6 +1361,10 @@ import type {
   UpdateFeatureMetadataCommandInput,
   UpdateFeatureMetadataCommandOutput,
 } from "./commands/UpdateFeatureMetadataCommand";
+import type {
+  UpdateGlobalInferenceGatewayCommandInput,
+  UpdateGlobalInferenceGatewayCommandOutput,
+} from "./commands/UpdateGlobalInferenceGatewayCommand";
 import type { UpdateHubCommandInput, UpdateHubCommandOutput } from "./commands/UpdateHubCommand";
 import type { UpdateHubContentCommandInput, UpdateHubContentCommandOutput } from "./commands/UpdateHubContentCommand";
 import type {
@@ -1311,6 +1398,10 @@ import type {
   UpdateMlflowTrackingServerCommandOutput,
 } from "./commands/UpdateMlflowTrackingServerCommand";
 import type { UpdateModelCardCommandInput, UpdateModelCardCommandOutput } from "./commands/UpdateModelCardCommand";
+import type {
+  UpdateModelMonitorConfigCommandInput,
+  UpdateModelMonitorConfigCommandOutput,
+} from "./commands/UpdateModelMonitorConfigCommand";
 import type {
   UpdateModelPackageCommandInput,
   UpdateModelPackageCommandOutput,
@@ -1347,6 +1438,10 @@ import type {
   UpdateTrainingJobCommandInput,
   UpdateTrainingJobCommandOutput,
 } from "./commands/UpdateTrainingJobCommand";
+import type {
+  UpdateTrainingPlanCommandInput,
+  UpdateTrainingPlanCommandOutput,
+} from "./commands/UpdateTrainingPlanCommand";
 import type { UpdateTrialCommandInput, UpdateTrialCommandOutput } from "./commands/UpdateTrialCommand";
 import type {
   UpdateTrialComponentCommandInput,
@@ -1374,6 +1469,8 @@ export { __Client };
  */
 export type ServiceInputTypes =
   | AddAssociationCommandInput
+  | AddCandidateCommandInput
+  | AddInferenceGatewayCommandInput
   | AddTagsCommandInput
   | AssociateTrialComponentCommandInput
   | AttachClusterNodeNetworkInterfaceCommandInput
@@ -1411,6 +1508,7 @@ export type ServiceInputTypes =
   | CreateExperimentCommandInput
   | CreateFeatureGroupCommandInput
   | CreateFlowDefinitionCommandInput
+  | CreateGlobalInferenceGatewayCommandInput
   | CreateHubCommandInput
   | CreateHubContentPresignedUrlsCommandInput
   | CreateHubContentReferenceCommandInput
@@ -1424,6 +1522,7 @@ export type ServiceInputTypes =
   | CreateInferenceRouterCommandInput
   | CreateJobCommandInput
   | CreateLabelingJobCommandInput
+  | CreateLeaderboardCommandInput
   | CreateMlflowAppCommandInput
   | CreateMlflowTrackingServerCommandInput
   | CreateModelBiasJobDefinitionCommandInput
@@ -1431,6 +1530,7 @@ export type ServiceInputTypes =
   | CreateModelCardExportJobCommandInput
   | CreateModelCommandInput
   | CreateModelExplainabilityJobDefinitionCommandInput
+  | CreateModelMonitorConfigCommandInput
   | CreateModelPackageCommandInput
   | CreateModelPackageGroupCommandInput
   | CreateModelQualityJobDefinitionCommandInput
@@ -1467,6 +1567,7 @@ export type ServiceInputTypes =
   | DeleteAppImageConfigCommandInput
   | DeleteArtifactCommandInput
   | DeleteAssociationCommandInput
+  | DeleteCandidateCommandInput
   | DeleteClusterCommandInput
   | DeleteClusterExtensionCommandInput
   | DeleteClusterSchedulerConfigCommandInput
@@ -1485,6 +1586,7 @@ export type ServiceInputTypes =
   | DeleteExperimentCommandInput
   | DeleteFeatureGroupCommandInput
   | DeleteFlowDefinitionCommandInput
+  | DeleteGlobalInferenceGatewayCommandInput
   | DeleteHubCommandInput
   | DeleteHubContentCommandInput
   | DeleteHubContentReferenceCommandInput
@@ -1496,12 +1598,14 @@ export type ServiceInputTypes =
   | DeleteInferenceExperimentCommandInput
   | DeleteInferenceRouterCommandInput
   | DeleteJobCommandInput
+  | DeleteLeaderboardCommandInput
   | DeleteMlflowAppCommandInput
   | DeleteMlflowTrackingServerCommandInput
   | DeleteModelBiasJobDefinitionCommandInput
   | DeleteModelCardCommandInput
   | DeleteModelCommandInput
   | DeleteModelExplainabilityJobDefinitionCommandInput
+  | DeleteModelMonitorConfigCommandInput
   | DeleteModelPackageCommandInput
   | DeleteModelPackageGroupCommandInput
   | DeleteModelPackageGroupPolicyCommandInput
@@ -1535,6 +1639,7 @@ export type ServiceInputTypes =
   | DescribeArtifactCommandInput
   | DescribeAutoMLJobCommandInput
   | DescribeAutoMLJobV2CommandInput
+  | DescribeCapacityReservationCommandInput
   | DescribeClusterCommandInput
   | DescribeClusterEventCommandInput
   | DescribeClusterExtensionCommandInput
@@ -1557,6 +1662,7 @@ export type ServiceInputTypes =
   | DescribeFeatureGroupCommandInput
   | DescribeFeatureMetadataCommandInput
   | DescribeFlowDefinitionCommandInput
+  | DescribeGlobalInferenceGatewayCommandInput
   | DescribeHubCommandInput
   | DescribeHubContentCommandInput
   | DescribeHumanTaskUiCommandInput
@@ -1592,6 +1698,7 @@ export type ServiceInputTypes =
   | DescribeProcessingJobCommandInput
   | DescribeProjectCommandInput
   | DescribeReservedCapacityCommandInput
+  | DescribeResourceAssociationsCommandInput
   | DescribeSpaceCommandInput
   | DescribeStudioLifecycleConfigCommandInput
   | DescribeSubscribedWorkteamCommandInput
@@ -1610,9 +1717,14 @@ export type ServiceInputTypes =
   | DisassociateTrialComponentCommandInput
   | EnableSagemakerServicecatalogPortfolioCommandInput
   | ExtendTrainingPlanCommandInput
+  | GetCandidateCommandInput
+  | GetCapacityReservationUsageCommandInput
   | GetDeviceFleetReportCommandInput
   | GetEndpointPolicyCommandInput
+  | GetLeaderboardCommandInput
   | GetLineageGroupPolicyCommandInput
+  | GetModelMonitorConfigCommandInput
+  | GetModelMonitorExecutionCommandInput
   | GetModelPackageGroupPolicyCommandInput
   | GetSagemakerServicecatalogPortfolioStatusCommandInput
   | GetScalingConfigurationRecommendationCommandInput
@@ -1629,7 +1741,9 @@ export type ServiceInputTypes =
   | ListArtifactsCommandInput
   | ListAssociationsCommandInput
   | ListAutoMLJobsCommandInput
+  | ListCandidatesCommandInput
   | ListCandidatesForAutoMLJobCommandInput
+  | ListCapacityReservationsCommandInput
   | ListClusterEventsCommandInput
   | ListClusterExtensionVersionsCommandInput
   | ListClusterExtensionsCommandInput
@@ -1652,6 +1766,7 @@ export type ServiceInputTypes =
   | ListExperimentsCommandInput
   | ListFeatureGroupsCommandInput
   | ListFlowDefinitionsCommandInput
+  | ListGlobalInferenceGatewaysCommandInput
   | ListHubContentVersionsCommandInput
   | ListHubContentsCommandInput
   | ListHubsCommandInput
@@ -1661,6 +1776,7 @@ export type ServiceInputTypes =
   | ListImagesCommandInput
   | ListInferenceComponentsCommandInput
   | ListInferenceExperimentsCommandInput
+  | ListInferenceGatewaysCommandInput
   | ListInferenceRecommendationsJobStepsCommandInput
   | ListInferenceRecommendationsJobsCommandInput
   | ListInferenceRoutersCommandInput
@@ -1668,6 +1784,7 @@ export type ServiceInputTypes =
   | ListJobsCommandInput
   | ListLabelingJobsCommandInput
   | ListLabelingJobsForWorkteamCommandInput
+  | ListLeaderboardsCommandInput
   | ListLineageGroupsCommandInput
   | ListMlflowAppsCommandInput
   | ListMlflowTrackingServersCommandInput
@@ -1677,6 +1794,8 @@ export type ServiceInputTypes =
   | ListModelCardsCommandInput
   | ListModelExplainabilityJobDefinitionsCommandInput
   | ListModelMetadataCommandInput
+  | ListModelMonitorConfigsCommandInput
+  | ListModelMonitorExecutionsCommandInput
   | ListModelPackageGroupsCommandInput
   | ListModelPackagesCommandInput
   | ListModelQualityJobDefinitionsCommandInput
@@ -1713,10 +1832,12 @@ export type ServiceInputTypes =
   | ListUserProfilesCommandInput
   | ListWorkforcesCommandInput
   | ListWorkteamsCommandInput
+  | MoveClusterNodesCommandInput
   | PutEndpointPolicyCommandInput
   | PutModelPackageGroupPolicyCommandInput
   | QueryLineageCommandInput
   | RegisterDevicesCommandInput
+  | RemoveInferenceGatewayCommandInput
   | RenderUiTemplateCommandInput
   | RetryPipelineExecutionCommandInput
   | SearchCommandInput
@@ -1769,6 +1890,7 @@ export type ServiceInputTypes =
   | UpdateExperimentCommandInput
   | UpdateFeatureGroupCommandInput
   | UpdateFeatureMetadataCommandInput
+  | UpdateGlobalInferenceGatewayCommandInput
   | UpdateHubCommandInput
   | UpdateHubContentCommandInput
   | UpdateHubContentReferenceCommandInput
@@ -1781,6 +1903,7 @@ export type ServiceInputTypes =
   | UpdateMlflowAppCommandInput
   | UpdateMlflowTrackingServerCommandInput
   | UpdateModelCardCommandInput
+  | UpdateModelMonitorConfigCommandInput
   | UpdateModelPackageCommandInput
   | UpdateMonitoringAlertCommandInput
   | UpdateMonitoringScheduleCommandInput
@@ -1793,6 +1916,7 @@ export type ServiceInputTypes =
   | UpdateProjectCommandInput
   | UpdateSpaceCommandInput
   | UpdateTrainingJobCommandInput
+  | UpdateTrainingPlanCommandInput
   | UpdateTrialCommandInput
   | UpdateTrialComponentCommandInput
   | UpdateUserProfileCommandInput
@@ -1804,6 +1928,8 @@ export type ServiceInputTypes =
  */
 export type ServiceOutputTypes =
   | AddAssociationCommandOutput
+  | AddCandidateCommandOutput
+  | AddInferenceGatewayCommandOutput
   | AddTagsCommandOutput
   | AssociateTrialComponentCommandOutput
   | AttachClusterNodeNetworkInterfaceCommandOutput
@@ -1841,6 +1967,7 @@ export type ServiceOutputTypes =
   | CreateExperimentCommandOutput
   | CreateFeatureGroupCommandOutput
   | CreateFlowDefinitionCommandOutput
+  | CreateGlobalInferenceGatewayCommandOutput
   | CreateHubCommandOutput
   | CreateHubContentPresignedUrlsCommandOutput
   | CreateHubContentReferenceCommandOutput
@@ -1854,6 +1981,7 @@ export type ServiceOutputTypes =
   | CreateInferenceRouterCommandOutput
   | CreateJobCommandOutput
   | CreateLabelingJobCommandOutput
+  | CreateLeaderboardCommandOutput
   | CreateMlflowAppCommandOutput
   | CreateMlflowTrackingServerCommandOutput
   | CreateModelBiasJobDefinitionCommandOutput
@@ -1861,6 +1989,7 @@ export type ServiceOutputTypes =
   | CreateModelCardExportJobCommandOutput
   | CreateModelCommandOutput
   | CreateModelExplainabilityJobDefinitionCommandOutput
+  | CreateModelMonitorConfigCommandOutput
   | CreateModelPackageCommandOutput
   | CreateModelPackageGroupCommandOutput
   | CreateModelQualityJobDefinitionCommandOutput
@@ -1897,6 +2026,7 @@ export type ServiceOutputTypes =
   | DeleteAppImageConfigCommandOutput
   | DeleteArtifactCommandOutput
   | DeleteAssociationCommandOutput
+  | DeleteCandidateCommandOutput
   | DeleteClusterCommandOutput
   | DeleteClusterExtensionCommandOutput
   | DeleteClusterSchedulerConfigCommandOutput
@@ -1915,6 +2045,7 @@ export type ServiceOutputTypes =
   | DeleteExperimentCommandOutput
   | DeleteFeatureGroupCommandOutput
   | DeleteFlowDefinitionCommandOutput
+  | DeleteGlobalInferenceGatewayCommandOutput
   | DeleteHubCommandOutput
   | DeleteHubContentCommandOutput
   | DeleteHubContentReferenceCommandOutput
@@ -1926,12 +2057,14 @@ export type ServiceOutputTypes =
   | DeleteInferenceExperimentCommandOutput
   | DeleteInferenceRouterCommandOutput
   | DeleteJobCommandOutput
+  | DeleteLeaderboardCommandOutput
   | DeleteMlflowAppCommandOutput
   | DeleteMlflowTrackingServerCommandOutput
   | DeleteModelBiasJobDefinitionCommandOutput
   | DeleteModelCardCommandOutput
   | DeleteModelCommandOutput
   | DeleteModelExplainabilityJobDefinitionCommandOutput
+  | DeleteModelMonitorConfigCommandOutput
   | DeleteModelPackageCommandOutput
   | DeleteModelPackageGroupCommandOutput
   | DeleteModelPackageGroupPolicyCommandOutput
@@ -1965,6 +2098,7 @@ export type ServiceOutputTypes =
   | DescribeArtifactCommandOutput
   | DescribeAutoMLJobCommandOutput
   | DescribeAutoMLJobV2CommandOutput
+  | DescribeCapacityReservationCommandOutput
   | DescribeClusterCommandOutput
   | DescribeClusterEventCommandOutput
   | DescribeClusterExtensionCommandOutput
@@ -1987,6 +2121,7 @@ export type ServiceOutputTypes =
   | DescribeFeatureGroupCommandOutput
   | DescribeFeatureMetadataCommandOutput
   | DescribeFlowDefinitionCommandOutput
+  | DescribeGlobalInferenceGatewayCommandOutput
   | DescribeHubCommandOutput
   | DescribeHubContentCommandOutput
   | DescribeHumanTaskUiCommandOutput
@@ -2022,6 +2157,7 @@ export type ServiceOutputTypes =
   | DescribeProcessingJobCommandOutput
   | DescribeProjectCommandOutput
   | DescribeReservedCapacityCommandOutput
+  | DescribeResourceAssociationsCommandOutput
   | DescribeSpaceCommandOutput
   | DescribeStudioLifecycleConfigCommandOutput
   | DescribeSubscribedWorkteamCommandOutput
@@ -2040,9 +2176,14 @@ export type ServiceOutputTypes =
   | DisassociateTrialComponentCommandOutput
   | EnableSagemakerServicecatalogPortfolioCommandOutput
   | ExtendTrainingPlanCommandOutput
+  | GetCandidateCommandOutput
+  | GetCapacityReservationUsageCommandOutput
   | GetDeviceFleetReportCommandOutput
   | GetEndpointPolicyCommandOutput
+  | GetLeaderboardCommandOutput
   | GetLineageGroupPolicyCommandOutput
+  | GetModelMonitorConfigCommandOutput
+  | GetModelMonitorExecutionCommandOutput
   | GetModelPackageGroupPolicyCommandOutput
   | GetSagemakerServicecatalogPortfolioStatusCommandOutput
   | GetScalingConfigurationRecommendationCommandOutput
@@ -2059,7 +2200,9 @@ export type ServiceOutputTypes =
   | ListArtifactsCommandOutput
   | ListAssociationsCommandOutput
   | ListAutoMLJobsCommandOutput
+  | ListCandidatesCommandOutput
   | ListCandidatesForAutoMLJobCommandOutput
+  | ListCapacityReservationsCommandOutput
   | ListClusterEventsCommandOutput
   | ListClusterExtensionVersionsCommandOutput
   | ListClusterExtensionsCommandOutput
@@ -2082,6 +2225,7 @@ export type ServiceOutputTypes =
   | ListExperimentsCommandOutput
   | ListFeatureGroupsCommandOutput
   | ListFlowDefinitionsCommandOutput
+  | ListGlobalInferenceGatewaysCommandOutput
   | ListHubContentVersionsCommandOutput
   | ListHubContentsCommandOutput
   | ListHubsCommandOutput
@@ -2091,6 +2235,7 @@ export type ServiceOutputTypes =
   | ListImagesCommandOutput
   | ListInferenceComponentsCommandOutput
   | ListInferenceExperimentsCommandOutput
+  | ListInferenceGatewaysCommandOutput
   | ListInferenceRecommendationsJobStepsCommandOutput
   | ListInferenceRecommendationsJobsCommandOutput
   | ListInferenceRoutersCommandOutput
@@ -2098,6 +2243,7 @@ export type ServiceOutputTypes =
   | ListJobsCommandOutput
   | ListLabelingJobsCommandOutput
   | ListLabelingJobsForWorkteamCommandOutput
+  | ListLeaderboardsCommandOutput
   | ListLineageGroupsCommandOutput
   | ListMlflowAppsCommandOutput
   | ListMlflowTrackingServersCommandOutput
@@ -2107,6 +2253,8 @@ export type ServiceOutputTypes =
   | ListModelCardsCommandOutput
   | ListModelExplainabilityJobDefinitionsCommandOutput
   | ListModelMetadataCommandOutput
+  | ListModelMonitorConfigsCommandOutput
+  | ListModelMonitorExecutionsCommandOutput
   | ListModelPackageGroupsCommandOutput
   | ListModelPackagesCommandOutput
   | ListModelQualityJobDefinitionsCommandOutput
@@ -2143,10 +2291,12 @@ export type ServiceOutputTypes =
   | ListUserProfilesCommandOutput
   | ListWorkforcesCommandOutput
   | ListWorkteamsCommandOutput
+  | MoveClusterNodesCommandOutput
   | PutEndpointPolicyCommandOutput
   | PutModelPackageGroupPolicyCommandOutput
   | QueryLineageCommandOutput
   | RegisterDevicesCommandOutput
+  | RemoveInferenceGatewayCommandOutput
   | RenderUiTemplateCommandOutput
   | RetryPipelineExecutionCommandOutput
   | SearchCommandOutput
@@ -2199,6 +2349,7 @@ export type ServiceOutputTypes =
   | UpdateExperimentCommandOutput
   | UpdateFeatureGroupCommandOutput
   | UpdateFeatureMetadataCommandOutput
+  | UpdateGlobalInferenceGatewayCommandOutput
   | UpdateHubCommandOutput
   | UpdateHubContentCommandOutput
   | UpdateHubContentReferenceCommandOutput
@@ -2211,6 +2362,7 @@ export type ServiceOutputTypes =
   | UpdateMlflowAppCommandOutput
   | UpdateMlflowTrackingServerCommandOutput
   | UpdateModelCardCommandOutput
+  | UpdateModelMonitorConfigCommandOutput
   | UpdateModelPackageCommandOutput
   | UpdateMonitoringAlertCommandOutput
   | UpdateMonitoringScheduleCommandOutput
@@ -2223,6 +2375,7 @@ export type ServiceOutputTypes =
   | UpdateProjectCommandOutput
   | UpdateSpaceCommandOutput
   | UpdateTrainingJobCommandOutput
+  | UpdateTrainingPlanCommandOutput
   | UpdateTrialCommandOutput
   | UpdateTrialComponentCommandOutput
   | UpdateUserProfileCommandOutput

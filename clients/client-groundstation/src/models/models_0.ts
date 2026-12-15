@@ -290,30 +290,30 @@ export interface AntennaDemodDecodeDetails {
 }
 
 /**
- * <p>Object that describes the frequency bandwidth. </p>
+ * <p>Describes the signal bandwidth.</p>
  * @public
  */
 export interface FrequencyBandwidth {
   /**
-   * <p>Frequency bandwidth value. AWS Ground Station currently has the following bandwidth limitations:</p> <ul> <li> <p>For <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz to 650 MHz.</p> </li> <li> <p>For <code>AntennaDownlinkconfig</code>, valid values are between 10 kHz to 54 MHz.</p> </li> <li> <p>For <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p> </li> </ul>
+   * <p>Specifies the signal bandwidth value. Valid values depend on the <code>Config</code> type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
    * @public
    */
   value: number | undefined;
 
   /**
-   * <p>Frequency bandwidth units.</p>
+   * <p>Signal bandwidth units.</p>
    * @public
    */
   units: BandwidthUnits | undefined;
 }
 
 /**
- * <p>Object that describes the frequency.</p>
+ * <p>Describes the frequency.</p>
  * @public
  */
 export interface Frequency {
   /**
-   * <p>Frequency value. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.</p>
+   * <p>Specifies the frequency value. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
    * @public
    */
   value: number | undefined;
@@ -331,13 +331,13 @@ export interface Frequency {
  */
 export interface SpectrumConfig {
   /**
-   * <p>Center frequency of a spectral <code>Config</code>. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.</p>
+   * <p>Specifies the center frequency of a spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
    * @public
    */
   centerFrequency: Frequency | undefined;
 
   /**
-   * <p>Bandwidth of a spectral <code>Config</code>. AWS Ground Station currently has the following bandwidth limitations:</p> <ul> <li> <p>For <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz to 650 MHz.</p> </li> <li> <p>For <code>AntennaDownlinkconfig</code> valid values are between 10 kHz to 54 MHz.</p> </li> <li> <p>For <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p> </li> </ul>
+   * <p>Specifies the signal bandwidth of a spectral <code>Config</code>. Valid values depend on the <code>Config</code> type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p> <p>For the uplink bandwidth, use the <code>bandwidth</code> field of <code>UplinkSpectrumConfig</code>.</p>
    * @public
    */
   bandwidth: FrequencyBandwidth | undefined;
@@ -439,7 +439,7 @@ export interface AntennaListItem {
  */
 export interface UplinkSpectrumConfig {
   /**
-   * <p>Center frequency of an uplink spectral <code>Config</code>. Valid values are between 2025 to 2120 MHz.</p>
+   * <p>Specifies the center frequency of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
    * @public
    */
   centerFrequency: Frequency | undefined;
@@ -449,6 +449,12 @@ export interface UplinkSpectrumConfig {
    * @public
    */
   polarization?: Polarization | undefined;
+
+  /**
+   * <p>Specifies the signal bandwidth of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p> <p>If you don't provide a value, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p> <p>Provide the <code>bandwidth</code> field so that AWS Ground Station validates your request against the antenna capabilities at scheduling time. If the bandwidth isn't supported at the selected ground station, the contact ends in <code>FAILED_TO_SCHEDULE</code> status. This lets you correct the configuration before the contact runs. The service can also use this value to configure the data streams, which further reduces the likelihood of data loss.</p>
+   * @public
+   */
+  bandwidth?: FrequencyBandwidth | undefined;
 }
 
 /**
@@ -1431,7 +1437,7 @@ export type DownlinkDataflowDetails =
  */
 export namespace DownlinkDataflowDetails {
   /**
-   * <p>Downlink connection details for customer to Agent and Agent to Ground Station</p>
+   * <p>Downlink connection details for Ground Station to Agent and Agent to customer</p>
    * @public
    */
   export interface AgentConnectionDetailsMember {
@@ -1857,6 +1863,12 @@ export interface DataflowDetail {
    * @public
    */
   errorMessage?: string | undefined;
+
+  /**
+   * <p>The UUID of the dataflow.</p>
+   * @public
+   */
+  dataflowId?: string | undefined;
 }
 
 /**
@@ -4334,7 +4346,7 @@ export interface UpdateMissionProfileRequest {
   name?: string | undefined;
 
   /**
-   * <p>Amount of time after a contact ends that you'd like to receive a Ground Station Contact State Change event indicating the pass has finished.</p>
+   * <p>Amount of time prior to contact start you'd like to receive a Ground Station Contact State Change event indicating an upcoming pass.</p>
    * @public
    */
   contactPrePassDurationSeconds?: number | undefined;

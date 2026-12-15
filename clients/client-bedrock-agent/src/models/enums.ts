@@ -1133,6 +1133,21 @@ export type KnowledgeBaseStorageType = (typeof KnowledgeBaseStorageType)[keyof t
  * @public
  * @enum
  */
+export const UserContextModeForRetrieval = {
+  API_INPUT_ONLY: "API_INPUT_ONLY",
+  IDENTITY_ENHANCED_SESSION: "IDENTITY_ENHANCED_SESSION",
+  IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT: "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT",
+} as const;
+/**
+ * @public
+ */
+export type UserContextModeForRetrieval =
+  (typeof UserContextModeForRetrieval)[keyof typeof UserContextModeForRetrieval];
+
+/**
+ * @public
+ * @enum
+ */
 export const SearchableStatus = {
   DISABLED: "DISABLED",
   ENABLED: "ENABLED",

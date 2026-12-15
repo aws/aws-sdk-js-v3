@@ -194,6 +194,26 @@
                 "smithy.api#pattern": "^([a-fA-F\\d:\\.]+($|/\\d{1,3}))$"
             }
         },
+        "com.amazonaws.networkfirewall#AddressTranslations": {
+            "type": "structure",
+            "members": {
+                "PublicIPv6Addresses": {
+                    "target": "com.amazonaws.networkfirewall#PublicIPv6Addresses",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The public IPv6 addresses that the internet gateway firewall uses for network address translation in this Availability Zone.</p>"
+                    }
+                },
+                "PublicIPv4Addresses": {
+                    "target": "com.amazonaws.networkfirewall#PublicIPv4Addresses",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The public IPv4 addresses that the internet gateway firewall uses for network address translation in this Availability Zone.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The public IP addresses that an internet gateway firewall uses for network address translation in one Availability Zone. Resources that don't have a public IP address reach the internet through these addresses. Network Firewall manages the addresses for you: it allocates them in your account and adds or removes addresses automatically based on traffic.</p>"
+            }
+        },
         "com.amazonaws.networkfirewall#Addresses": {
             "type": "list",
             "member": {
@@ -407,6 +427,12 @@
                         "smithy.api#documentation": "<p>Required. The Availability Zones where you want to create firewall endpoints. You must specify at least one Availability Zone.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -503,6 +529,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the firewall policy.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
                     }
                 }
             },
@@ -675,7 +707,7 @@
                 "Status": {
                     "target": "com.amazonaws.networkfirewall#AttachmentStatus",
                     "traits": {
-                        "smithy.api#documentation": "<p>The current status of the firewall endpoint instantiation in the subnet. </p>\n         <p>When this value is <code>READY</code>, the endpoint is available to handle network traffic. Otherwise,\n         this value reflects its state, for example <code>CREATING</code> or <code>DELETING</code>.</p>"
+                        "smithy.api#documentation": "<p>The current status of the firewall endpoint instantiation in the subnet. </p>\n         <p>When this value is <code>READY</code>, the endpoint is available to handle network traffic. Otherwise,\n         this value reflects its state, for example <code>CREATING</code> or <code>DELETING</code>.</p>\n         <p>For an internet gateway firewall, <code>STANDBY</code> indicates an Availability Zone that has no resources yet.\n         Network Firewall provisions the endpoint there when the first resource is launched in that Availability Zone.</p>"
                     }
                 },
                 "StatusMessage": {
@@ -735,6 +767,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "READY"
+                    }
+                },
+                "STANDBY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STANDBY"
                     }
                 }
             }
@@ -1005,6 +1043,32 @@
                 "smithy.api#documentation": "<p>A key-value filter pair used in container association monitoring configurations to narrow which containers\n      are tracked. The key must match exactly. The value can be an exact value or a wildcard pattern.</p>"
             }
         },
+        "com.amazonaws.networkfirewall#ContainerAttributeFilterGroup": {
+            "type": "structure",
+            "members": {
+                "AttributeFilters": {
+                    "target": "com.amazonaws.networkfirewall#ContainerAttributePredicates",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filters in this group. A container matches the group only if it matches every filter in the list. You\n      can specify 1 to 10 filters.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A group of key-value filters used in container association monitoring configurations to narrow which\n      containers are tracked. A container matches the group only if it matches every filter in the group.</p>"
+            }
+        },
+        "com.amazonaws.networkfirewall#ContainerAttributeFilterGroups": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkfirewall#ContainerAttributeFilterGroup"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
         "com.amazonaws.networkfirewall#ContainerAttributeKey": {
             "type": "string",
             "traits": {
@@ -1013,6 +1077,49 @@
                     "max": 256
                 },
                 "smithy.api#pattern": "^\\S+$"
+            }
+        },
+        "com.amazonaws.networkfirewall#ContainerAttributeNegated": {
+            "type": "boolean"
+        },
+        "com.amazonaws.networkfirewall#ContainerAttributePredicate": {
+            "type": "structure",
+            "members": {
+                "Key": {
+                    "target": "com.amazonaws.networkfirewall#ContainerAttributeKey",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The attribute key to filter on. For Amazon EKS, specify <code>namespace</code> to filter by namespace, or\n      specify a Kubernetes label key. For Amazon ECS, specify a container instance attribute name. Keys don't support\n      wildcards.</p>\n         <p>Valid characters are letters, numbers, spaces, hyphens (<code>-</code>), underscores (<code>_</code>),\n      periods (<code>.</code>), forward slashes (<code>/</code>), and colons (<code>:</code>).</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Value": {
+                    "target": "com.amazonaws.networkfirewall#ContainerAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The attribute value to match. You can specify an exact value, such as <code>payments-api</code>, or a\n      wildcard pattern, such as <code>payments-*</code>.</p>\n         <p>Valid characters are letters, numbers, spaces, hyphens (<code>-</code>), underscores (<code>_</code>),\n      periods (<code>.</code>), forward slashes (<code>/</code>), colons (<code>:</code>), asterisks\n      (<code>*</code>), and backslashes (<code>\\</code>).</p>\n         <p>Network Firewall evaluates the value using the following rules:</p>\n         <ul>\n            <li>\n               <p>An asterisk (<code>*</code>) matches zero or more characters. For example, <code>payments-*</code>\n            matches <code>payments-</code>, <code>payments-api</code>, and <code>payments-api-v2</code>, and\n            <code>*-prod</code> matches <code>web-prod</code>.</p>\n            </li>\n            <li>\n               <p>The pattern must match the entire value. For example, <code>payments-*</code> doesn't match\n            <code>my-payments-api</code>. To match a value that contains <code>payments</code> anywhere, use\n            <code>*payments*</code>.</p>\n            </li>\n            <li>\n               <p>Matching is case sensitive. For example, <code>Payments-*</code> doesn't match\n            <code>payments-api</code>.</p>\n            </li>\n            <li>\n               <p>To match a literal asterisk, escape it with a backslash (<code>\\*</code>). To match a literal\n            backslash, use <code>\\\\</code>. A backslash followed by any other character matches a literal backslash\n            followed by that character.</p>\n            </li>\n            <li>\n               <p>A wildcard pattern matches only containers that have the attribute. For example, a filter with key\n            <code>app</code> and value <code>*</code> matches every container that has an <code>app</code> label, but\n            doesn't match a container without an <code>app</code> label.</p>\n            </li>\n            <li>\n               <p>A value that doesn't contain <code>*</code> or <code>\\</code> matches only that exact value.</p>\n            </li>\n         </ul>\n         <p>A value can contain at most 10 unescaped asterisks. Escaped asterisks (<code>\\*</code>) don't count toward\n      this limit. A value can't end with a single unescaped backslash.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Negated": {
+                    "target": "com.amazonaws.networkfirewall#ContainerAttributeNegated",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether to exclude containers that match the filter. If <code>false</code>, a container\n      matches when it has the attribute key and its value matches <code>Value</code>. If <code>true</code>, a\n      container matches when it has the attribute key and its value doesn't match <code>Value</code>. The default is\n      <code>false</code>.</p>\n         <p>A container that doesn't have the attribute key doesn't match the filter, whether or not the filter is\n      negated. For example, a container without an <code>app</code> label matches neither <code>app</code> equal to\n      <code>payments</code> nor <code>app</code> not equal to <code>payments</code>.</p>\n         <p>You can't use a negated filter to match containers that don't have an attribute. For example, a negated\n      filter with key <code>app</code> and value <code>*</code> doesn't match any containers.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A key-value filter pair used in container association filter groups to narrow which containers are\n      tracked. The key must match exactly. The value can be an exact value or a wildcard pattern. To exclude\n      containers that match the value, set <code>Negated</code> to <code>true</code>.</p>"
+            }
+        },
+        "com.amazonaws.networkfirewall#ContainerAttributePredicates": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkfirewall#ContainerAttributePredicate"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
             }
         },
         "com.amazonaws.networkfirewall#ContainerAttributeValue": {
@@ -1044,12 +1151,18 @@
                 "AttributeFilters": {
                     "target": "com.amazonaws.networkfirewall#ContainerAttributes",
                     "traits": {
-                        "smithy.api#documentation": "<p>Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and\n      Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).</p>\n         <p>Attribute values can contain wildcard patterns, for example <code>payments-*</code>. Attribute keys must\n      match exactly.</p>"
+                        "smithy.api#documentation": "<p>Specifies key-value pairs that filter which containers Network Firewall tracks. Network Firewall tracks a\n      container only if it matches every filter in the list. You can specify either <code>AttributeFilters</code> or <code>AttributeFilterGroups</code>,\n      but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by\n      container instance attributes (EC2 launch type only).</p>\n         <p>Attribute values can contain wildcard patterns, for example <code>payments-*</code>. Attribute keys must\n      match exactly.</p>"
+                    }
+                },
+                "AttributeFilterGroups": {
+                    "target": "com.amazonaws.networkfirewall#ContainerAttributeFilterGroups",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies groups of key-value filters that select which containers Network Firewall tracks. Network Firewall\n      tracks a container if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either\n      <code>AttributeFilters</code> or <code>AttributeFilterGroups</code>, but not both. For Amazon EKS, you can filter by\n      namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type\n      only).</p>\n         <p>Attribute values can contain wildcard patterns, for example <code>payments-*</code>. Attribute keys must\n      match exactly.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster\n      ARN and optional attribute filters to narrow which containers are tracked.</p>"
+                "smithy.api#documentation": "<p>Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster\n      ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are\n      tracked.</p>"
             }
         },
         "com.amazonaws.networkfirewall#ContainerMonitoringConfigurations": {
@@ -1719,6 +1832,12 @@
                     "traits": {
                         "smithy.api#default": false,
                         "smithy.api#documentation": "<p>Optional. A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to <code>TRUE</code>, you cannot add or remove Availability Zones without first disabling this protection using <a>UpdateAvailabilityZoneChangeProtection</a>.</p>\n         <p>Default value: <code>FALSE</code>\n         </p>"
+                    }
+                },
+                "IgwFirewallConfiguration": {
+                    "target": "com.amazonaws.networkfirewall#IgwFirewallConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Settings that make this firewall an internet gateway firewall. An internet gateway firewall inspects all traffic between a VPC and its internet gateway, without changes to your subnets or route tables. Amazon Web Services Network Security Manager creates and manages internet gateway firewalls on your behalf, so you don't include this setting when you create a standard Network Firewall firewall.</p>\n         <p>When this setting is present, <code>FirewallName</code> must equal the <code>VpcId</code>, <code>AvailabilityZoneMappings</code> is required and must use Availability Zone IDs, and you can't specify <code>SubnetMappings</code> or a transit gateway.</p>"
                     }
                 },
                 "NatGatewayCreateMappings": {
@@ -2441,6 +2560,12 @@
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the firewall.</p>\n         <p>You must specify the ARN or the name, and you can specify both. </p>"
                     }
                 },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
+                    }
+                },
                 "DeleteAssociatedNatGateways": {
                     "target": "com.amazonaws.networkfirewall#Boolean",
                     "traits": {
@@ -3071,7 +3196,7 @@
                 "Status": {
                     "target": "com.amazonaws.networkfirewall#FirewallStatusValue",
                     "traits": {
-                        "smithy.api#documentation": "<p>The readiness of the configured firewall to handle network traffic across all of the\n         Availability Zones where you have it configured. This setting is <code>READY</code> only when\n         the <code>ConfigurationSyncStateSummary</code> value is <code>IN_SYNC</code> and the\n            <code>Attachment</code>\n            <code>Status</code> values for all of the configured subnets are <code>READY</code>.\n      </p>"
+                        "smithy.api#documentation": "<p>The readiness of the configured firewall to handle network traffic across all of the\n         Availability Zones where you have it configured. This setting is <code>READY</code> only when\n         the <code>ConfigurationSyncStateSummary</code> value is <code>IN_SYNC</code> and the\n            <code>Attachment</code>\n            <code>Status</code> values for all of the configured subnets are <code>READY</code>.\n      </p>\n         <p>For an internet gateway firewall, this setting is <code>STANDBY</code> while no Availability Zone in the VPC has resources\n         that need the firewall. Network Firewall provisions the firewall in an Availability Zone when the first resource is\n         launched there.</p>"
                     }
                 },
                 "SupportedAvailabilityZones": {
@@ -3285,6 +3410,12 @@
                     "target": "com.amazonaws.networkfirewall#ResourceArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the firewall.</p>\n         <p>You must specify the ARN or the name, and you can specify both. </p>"
+                    }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
                     }
                 }
             },
@@ -3503,6 +3634,12 @@
                     "target": "com.amazonaws.networkfirewall#ResourceName",
                     "traits": {
                         "smithy.api#documentation": "<p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p>\n         <p>You must specify the ARN or the name, and you can specify both. </p>"
+                    }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
                     }
                 }
             },
@@ -4318,6 +4455,12 @@
                         "smithy.api#documentation": "<p>Required. The Availability Zones to remove from the firewall's configuration.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -4547,6 +4690,17 @@
         "com.amazonaws.networkfirewall#EndpointId": {
             "type": "string"
         },
+        "com.amazonaws.networkfirewall#EnforcementMode": {
+            "type": "enum",
+            "members": {
+                "POLICY_CONTROLLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "POLICY_CONTROLLED"
+                    }
+                }
+            }
+        },
         "com.amazonaws.networkfirewall#ErrorMessage": {
             "type": "string"
         },
@@ -4673,6 +4827,12 @@
                     "traits": {
                         "smithy.api#default": false,
                         "smithy.api#documentation": "<p>A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to <code>TRUE</code>, you must first disable this protection before adding or removing Availability Zones.</p>"
+                    }
+                },
+                "IgwFirewallConfiguration": {
+                    "target": "com.amazonaws.networkfirewall#IgwFirewallConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Contains the settings that configure an internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC. Network Firewall returns this setting only for an internet gateway firewall. For a standard firewall, this setting isn't present.</p>"
                     }
                 },
                 "NatGatewayCreateMappings": {
@@ -5650,7 +5810,7 @@
                 "Status": {
                     "target": "com.amazonaws.networkfirewall#FirewallStatusValue",
                     "traits": {
-                        "smithy.api#documentation": "<p>The readiness of the configured firewall to handle network traffic across all of the\n         Availability Zones where you have it configured. This setting is <code>READY</code> only when\n         the <code>ConfigurationSyncStateSummary</code> value is <code>IN_SYNC</code> and the\n            <code>Attachment</code>\n            <code>Status</code> values for all of the configured subnets are <code>READY</code>.\n      </p>",
+                        "smithy.api#documentation": "<p>The readiness of the configured firewall to handle network traffic across all of the\n         Availability Zones where you have it configured. This setting is <code>READY</code> only when\n         the <code>ConfigurationSyncStateSummary</code> value is <code>IN_SYNC</code> and the\n            <code>Attachment</code>\n            <code>Status</code> values for all of the configured subnets are <code>READY</code>.\n      </p>\n         <p>For an internet gateway firewall, this setting is <code>STANDBY</code> while no Availability Zone in the VPC has resources\n         that need the firewall. Network Firewall provisions the firewall in an Availability Zone when the first resource is\n         launched there.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -5715,6 +5875,29 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "FAILED"
+                    }
+                },
+                "STANDBY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STANDBY"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.networkfirewall#FirewallType": {
+            "type": "enum",
+            "members": {
+                "FIREWALL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FIREWALL"
+                    }
+                },
+                "IGW_FIREWALL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IGW_FIREWALL"
                     }
                 }
             }
@@ -7482,6 +7665,18 @@
                 "target": "com.amazonaws.networkfirewall#IPSet"
             }
         },
+        "com.amazonaws.networkfirewall#IPv4AddressDefinition": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^((25[0-5]|2[0-4]\\d|[01]?\\d\\d?)\\.){3}(25[0-5]|2[0-4]\\d|[01]?\\d\\d?)(/([0-9]|[12]\\d|3[0-2]))?$"
+            }
+        },
+        "com.amazonaws.networkfirewall#IPv6AddressDefinition": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^(([0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]+|::(ffff(:0{1,4})?:)?((25[0-5]|(2[0-4]|1?\\d)?\\d)\\.){3}(25[0-5]|(2[0-4]|1?\\d)?\\d)|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1?\\d)?\\d)\\.){3}(25[0-5]|(2[0-4]|1?\\d)?\\d))(/(12[0-8]|1[01]\\d|[1-9]?\\d))?$"
+            }
+        },
         "com.amazonaws.networkfirewall#IdentifiedType": {
             "type": "enum",
             "members": {
@@ -7497,6 +7692,21 @@
                         "smithy.api#enumValue": "STATELESS_RULE_CONTAINS_TCP_FLAGS"
                     }
                 }
+            }
+        },
+        "com.amazonaws.networkfirewall#IgwFirewallConfiguration": {
+            "type": "structure",
+            "members": {
+                "EnforcementMode": {
+                    "target": "com.amazonaws.networkfirewall#EnforcementMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the internet gateway firewall enforces its rules. The only supported value is <code>POLICY_CONTROLLED</code>, which means that the enforcement mode is set by the firewall policy that Amazon Web Services Network Security Manager associates with the firewall.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the settings that configure an internet gateway firewall. An internet gateway firewall inspects all traffic between your VPC and its internet gateway, without changes to your subnets or route tables. You can describe and list internet gateway firewalls in Network Firewall, but you can't create, modify, or delete them directly, because Amazon Web Services Network Security Manager creates and manages them on your behalf.</p>"
             }
         },
         "com.amazonaws.networkfirewall#InsufficientCapacityException": {
@@ -8106,6 +8316,12 @@
                     "target": "com.amazonaws.networkfirewall#PaginationMaxResults",
                     "traits": {
                         "smithy.api#documentation": "<p>The maximum number of objects that you want Network Firewall to return for this request. If more\n          objects are available, in the response, Network Firewall provides a\n         <code>NextToken</code> value that you can use in a subsequent call to get the next batch of objects.</p>"
+                    }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the firewall type to filter the results by. You can specify one of the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - Returns only internet gateway firewalls, which Amazon Web Services Network Security Manager creates and manages for your VPCs.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - Returns only standard Network Firewall firewalls.</p>\n            </li>\n         </ul>\n         <p>If you don't specify a type, the default is to return firewalls of both types.</p>"
                     }
                 }
             },
@@ -10901,6 +11117,18 @@
                 }
             }
         },
+        "com.amazonaws.networkfirewall#PublicIPv4Addresses": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkfirewall#IPv4AddressDefinition"
+            }
+        },
+        "com.amazonaws.networkfirewall#PublicIPv6Addresses": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkfirewall#IPv6AddressDefinition"
+            }
+        },
         "com.amazonaws.networkfirewall#PublicId": {
             "type": "string"
         },
@@ -12896,6 +13124,12 @@
                         "smithy.api#documentation": "<p>The configuration status of the firewall endpoint in a single VPC subnet. Network Firewall\n         provides each endpoint with the rules that are configured in the firewall policy. Each time\n         you add a subnet or modify the associated firewall policy, Network Firewall synchronizes the\n          rules in the endpoint, so it can properly filter network traffic. </p>"
                     }
                 },
+                "AddressTranslations": {
+                    "target": "com.amazonaws.networkfirewall#AddressTranslations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The public IP addresses that an internet gateway firewall uses for network address translation in this Availability Zone. Network Firewall allocates these addresses in your account and adds or removes addresses automatically based on traffic. This setting is only present for an internet gateway firewall.</p>"
+                    }
+                },
                 "NatGatewayAttachments": {
                     "target": "com.amazonaws.networkfirewall#NatGatewayAttachmentsList",
                     "traits": {
@@ -13908,6 +14142,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>An optional token that you can use for optimistic locking. Network Firewall returns a token to your requests that access the firewall. The token marks the state of the firewall resource at the time of the request. </p>\n         <p>To make an unconditional change to the firewall, omit the token in your update request. Without the token, Network Firewall performs your updates regardless of whether the firewall has changed since you last retrieved it.</p>\n         <p>To make a conditional change to the firewall, provide the token in your update request. Network Firewall uses the token to ensure that the firewall hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the firewall again to get a current copy of it with a new token. Reapply your changes as needed, then try the operation again using the new token. </p>"
                     }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -14006,6 +14246,12 @@
                         "smithy.api#documentation": "<p>A flag indicating whether it is possible to delete the firewall. A setting of <code>TRUE</code> indicates\n         that the firewall is protected against deletion. Use this setting to protect against\n         accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to <code>TRUE</code>.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -14100,6 +14346,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The new description for the firewall. If you omit this setting, Network Firewall removes\n         the description for the firewall.</p>"
                     }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -14193,6 +14445,12 @@
                 },
                 "EncryptionConfiguration": {
                     "target": "com.amazonaws.networkfirewall#EncryptionConfiguration"
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -14319,6 +14577,12 @@
                         "smithy.api#default": false,
                         "smithy.api#documentation": "<p>A setting indicating whether the firewall is protected against a change to the firewall policy association.\n         Use this setting to protect against\n         accidentally modifying the firewall policy for a firewall that is in use. When you create a firewall, the operation initializes this setting to <code>TRUE</code>.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
                     }
                 }
             },
@@ -14586,6 +14850,12 @@
                     "target": "com.amazonaws.networkfirewall#ResourceName",
                     "traits": {
                         "smithy.api#documentation": "<p>The descriptive name of the firewall. You can't change the name of a firewall after you create it.</p>\n         <p>You must specify the ARN or the name, and you can specify both. </p>"
+                    }
+                },
+                "FirewallType": {
+                    "target": "com.amazonaws.networkfirewall#FirewallType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FIREWALL</code> - A standard Network Firewall firewall.</p>\n            </li>\n         </ul>\n         <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>"
                     }
                 },
                 "LoggingConfiguration": {

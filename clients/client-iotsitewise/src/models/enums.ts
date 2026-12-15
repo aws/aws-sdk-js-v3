@@ -61,6 +61,20 @@ export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof Applicat
  * @public
  * @enum
  */
+export const ArtifactsPersistenceStatus = {
+  AVAILABLE: "AVAILABLE",
+  DELETED: "DELETED",
+  DELETING: "DELETING",
+} as const;
+/**
+ * @public
+ */
+export type ArtifactsPersistenceStatus = (typeof ArtifactsPersistenceStatus)[keyof typeof ArtifactsPersistenceStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const PropertyDataType = {
   ANNOTATION: "ANNOTATION",
   BOOLEAN: "BOOLEAN",

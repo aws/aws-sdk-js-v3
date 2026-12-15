@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   ModifyIpamRoutingPolicyRegistrationRequest,
   ModifyIpamRoutingPolicyRegistrationResult,
-} from "../models/models_7";
+} from "../models/models_8";
 import { ModifyIpamRoutingPolicyRegistration$ } from "../schemas/schemas_0";
 
 /**

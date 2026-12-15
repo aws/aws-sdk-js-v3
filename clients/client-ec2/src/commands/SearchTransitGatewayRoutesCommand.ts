@@ -58,7 +58,7 @@ export interface SearchTransitGatewayRoutesCommandOutput extends SearchTransitGa
  * //         { // TransitGatewayRouteAttachment
  * //           ResourceId: "STRING_VALUE",
  * //           TransitGatewayAttachmentId: "STRING_VALUE",
- * //           ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //           ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //         },
  * //       ],
  * //       Type: "static" || "propagated" || "system",

@@ -75,6 +75,7 @@ export interface DeleteDBClusterSnapshotCommandOutput extends DeleteDBClusterSna
  * //     StorageThroughput: Number("int"),
  * //     DbClusterResourceId: "STRING_VALUE",
  * //     DBSystemId: "STRING_VALUE",
+ * //     CustomDataGroupPresent: true || false,
  * //   },
  * // };
  *

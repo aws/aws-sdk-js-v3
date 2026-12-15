@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateAccessProfileInput, UpdateAccessProfileOutput } from "../models/models_0";
+import type { UpdateAccessProfileInput, UpdateAccessProfileOutput } from "../models/models_1";
 import { UpdateAccessProfile$ } from "../schemas/schemas_0";
 
 /**

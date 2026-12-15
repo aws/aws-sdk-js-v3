@@ -73,9 +73,7 @@ export interface UpdateBrandProfileCommandOutput extends UpdateBrandProfileOutpu
  *  <p>The request was denied because it exceeded the allowed request rate.</p>
  *
  * @throws {@link ValidationException} (client fault)
- *  A standard error for input validation failures.
- * This should be thrown by services when a member of the input structure
- * falls outside of the modeled or documented constraints.
+ *  <p>The input fails to satisfy the constraints specified by the service. Check your request parameters and retry the request.</p>
  *
  * @throws {@link EndUserMessagingServiceException}
  * <p>Base exception class for all service exceptions from EndUserMessaging service.</p>

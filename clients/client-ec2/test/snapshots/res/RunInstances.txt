@@ -106,6 +106,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <trimState>
+                            __TrimState__
+                        </trimState>
                     </ebs>
                 </item>
                 <item>
@@ -145,6 +179,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <trimState>
+                            __TrimState__
+                        </trimState>
                     </ebs>
                 </item>
                 <item>
@@ -184,6 +252,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <trimState>
+                            __TrimState__
+                        </trimState>
                     </ebs>
                 </item>
             </blockDeviceMapping>
@@ -1375,6 +1477,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -1417,6 +1522,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -1438,6 +1563,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -1480,6 +1608,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -1501,6 +1649,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -1543,6 +1694,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
             </secondaryInterfaceSet>
             <instanceId>
@@ -1718,6 +1889,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <trimState>
+                            __TrimState__
+                        </trimState>
                     </ebs>
                 </item>
                 <item>
@@ -1757,6 +1962,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <trimState>
+                            __TrimState__
+                        </trimState>
                     </ebs>
                 </item>
                 <item>
@@ -1796,6 +2035,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <trimState>
+                            __TrimState__
+                        </trimState>
                     </ebs>
                 </item>
             </blockDeviceMapping>
@@ -2987,6 +3260,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -3029,6 +3305,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -3050,6 +3346,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -3092,6 +3391,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -3113,6 +3432,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -3155,6 +3477,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
             </secondaryInterfaceSet>
             <instanceId>
@@ -3330,6 +3672,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <trimState>
+                            __TrimState__
+                        </trimState>
                     </ebs>
                 </item>
                 <item>
@@ -3369,6 +3745,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <trimState>
+                            __TrimState__
+                        </trimState>
                     </ebs>
                 </item>
                 <item>
@@ -3408,6 +3818,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <trimState>
+                            __TrimState__
+                        </trimState>
                     </ebs>
                 </item>
             </blockDeviceMapping>
@@ -4599,6 +5043,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -4641,6 +5088,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -4662,6 +5129,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -4704,6 +5174,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -4725,6 +5215,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -4767,6 +5260,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
             </secondaryInterfaceSet>
             <instanceId>
@@ -4941,7 +5454,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
               Principal: "__Principal__",
               HiddenByDefault: (boolean) false
             },
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            TrimState: "__TrimState__"
           }
         },
         {
@@ -4958,7 +5489,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
               Principal: "__Principal__",
               HiddenByDefault: (boolean) false
             },
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            TrimState: "__TrimState__"
           }
         },
         {
@@ -4975,7 +5524,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
               Principal: "__Principal__",
               HiddenByDefault: (boolean) false
             },
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            TrimState: "__TrimState__"
           }
         }
       ],
@@ -5540,7 +6107,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -5560,7 +6128,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -5569,7 +6149,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -5589,7 +6170,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -5598,7 +6191,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -5618,7 +6212,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         }
       ],
       InstanceId: "__InstanceId__",
@@ -5693,7 +6299,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
               Principal: "__Principal__",
               HiddenByDefault: (boolean) false
             },
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            TrimState: "__TrimState__"
           }
         },
         {
@@ -5710,7 +6334,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
               Principal: "__Principal__",
               HiddenByDefault: (boolean) false
             },
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            TrimState: "__TrimState__"
           }
         },
         {
@@ -5727,7 +6369,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
               Principal: "__Principal__",
               HiddenByDefault: (boolean) false
             },
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            TrimState: "__TrimState__"
           }
         }
       ],
@@ -6292,7 +6952,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -6312,7 +6973,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -6321,7 +6994,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -6341,7 +7015,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -6350,7 +7036,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -6370,7 +7057,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         }
       ],
       InstanceId: "__InstanceId__",
@@ -6445,7 +7144,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
               Principal: "__Principal__",
               HiddenByDefault: (boolean) false
             },
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            TrimState: "__TrimState__"
           }
         },
         {
@@ -6462,7 +7179,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
               Principal: "__Principal__",
               HiddenByDefault: (boolean) false
             },
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            TrimState: "__TrimState__"
           }
         },
         {
@@ -6479,7 +7214,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
               Principal: "__Principal__",
               HiddenByDefault: (boolean) false
             },
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            TrimState: "__TrimState__"
           }
         }
       ],
@@ -7044,7 +7797,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -7064,7 +7818,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -7073,7 +7839,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -7093,7 +7860,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -7102,7 +7881,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -7122,7 +7902,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         }
       ],
       InstanceId: "__InstanceId__",

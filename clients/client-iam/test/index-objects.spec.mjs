@@ -48,6 +48,8 @@ import {
   ConcurrentModificationException$,
   ContextEntry$,
   ContextKeyTypeEnum,
+  ContextProvider$,
+  ContextProviderKeyDefinition$,
   CreateAccessKey$,
   CreateAccessKeyCommand,
   CreateAccessKeyRequest$,
@@ -107,6 +109,18 @@ import {
   CreateVirtualMFADeviceCommand,
   CreateVirtualMFADeviceRequest$,
   CreateVirtualMFADeviceResponse$,
+  CreateWorkloadIdentityProvider$,
+  CreateWorkloadIdentityProviderCommand,
+  CreateWorkloadIdentityProviderOutboundSigner$,
+  CreateWorkloadIdentityProviderOutboundSignerCommand,
+  CreateWorkloadIdentityProviderOutboundSignerRequest$,
+  CreateWorkloadIdentityProviderOutboundSignerResponse$,
+  CreateWorkloadIdentityProviderRequest$,
+  CreateWorkloadIdentityProviderResponse$,
+  CreateWorkloadIdentityTemplate$,
+  CreateWorkloadIdentityTemplateCommand,
+  CreateWorkloadIdentityTemplateRequest$,
+  CreateWorkloadIdentityTemplateResponse$,
   CredentialReportExpiredException,
   CredentialReportExpiredException$,
   CredentialReportNotPresentException,
@@ -189,6 +203,26 @@ import {
   DeleteVirtualMFADevice$,
   DeleteVirtualMFADeviceCommand,
   DeleteVirtualMFADeviceRequest$,
+  DeleteWorkloadIdentityProvider$,
+  DeleteWorkloadIdentityProviderCommand,
+  DeleteWorkloadIdentityProviderOutboundSigner$,
+  DeleteWorkloadIdentityProviderOutboundSignerCommand,
+  DeleteWorkloadIdentityProviderOutboundSignerRequest$,
+  DeleteWorkloadIdentityProviderOutboundSignerResponse$,
+  DeleteWorkloadIdentityProviderRequest$,
+  DeleteWorkloadIdentityProviderResourcePolicy$,
+  DeleteWorkloadIdentityProviderResourcePolicyCommand,
+  DeleteWorkloadIdentityProviderResourcePolicyRequest$,
+  DeleteWorkloadIdentityProviderResourcePolicyResponse$,
+  DeleteWorkloadIdentityProviderResponse$,
+  DeleteWorkloadIdentityTemplate$,
+  DeleteWorkloadIdentityTemplateAttestationPolicy$,
+  DeleteWorkloadIdentityTemplateAttestationPolicyCommand,
+  DeleteWorkloadIdentityTemplateAttestationPolicyRequest$,
+  DeleteWorkloadIdentityTemplateAttestationPolicyResponse$,
+  DeleteWorkloadIdentityTemplateCommand,
+  DeleteWorkloadIdentityTemplateRequest$,
+  DeleteWorkloadIdentityTemplateResponse$,
   DeletionTaskFailureReasonType$,
   DeletionTaskStatusType,
   DetachGroupPolicy$,
@@ -200,6 +234,10 @@ import {
   DetachUserPolicy$,
   DetachUserPolicyCommand,
   DetachUserPolicyRequest$,
+  DisableOrganizationLevelResources$,
+  DisableOrganizationLevelResourcesCommand,
+  DisableOrganizationLevelResourcesRequest$,
+  DisableOrganizationLevelResourcesResponse$,
   DisableOrganizationsRootCredentialsManagement$,
   DisableOrganizationsRootCredentialsManagementCommand,
   DisableOrganizationsRootCredentialsManagementRequest$,
@@ -210,6 +248,10 @@ import {
   DisableOrganizationsRootSessionsResponse$,
   DisableOutboundWebIdentityFederation$,
   DisableOutboundWebIdentityFederationCommand,
+  DisableWorkloadIdentityProviderOutboundSigner$,
+  DisableWorkloadIdentityProviderOutboundSignerCommand,
+  DisableWorkloadIdentityProviderOutboundSignerRequest$,
+  DisableWorkloadIdentityProviderOutboundSignerResponse$,
   DuplicateCertificateException,
   DuplicateCertificateException$,
   DuplicateSSHPublicKeyException,
@@ -217,6 +259,10 @@ import {
   EnableMFADevice$,
   EnableMFADeviceCommand,
   EnableMFADeviceRequest$,
+  EnableOrganizationLevelResources$,
+  EnableOrganizationLevelResourcesCommand,
+  EnableOrganizationLevelResourcesRequest$,
+  EnableOrganizationLevelResourcesResponse$,
   EnableOrganizationsRootCredentialsManagement$,
   EnableOrganizationsRootCredentialsManagementCommand,
   EnableOrganizationsRootCredentialsManagementRequest$,
@@ -228,6 +274,10 @@ import {
   EnableOutboundWebIdentityFederation$,
   EnableOutboundWebIdentityFederationCommand,
   EnableOutboundWebIdentityFederationResponse$,
+  EnableWorkloadIdentityProviderOutboundSigner$,
+  EnableWorkloadIdentityProviderOutboundSignerCommand,
+  EnableWorkloadIdentityProviderOutboundSignerRequest$,
+  EnableWorkloadIdentityProviderOutboundSignerResponse$,
   EncodingType,
   EntityAlreadyExistsException,
   EntityAlreadyExistsException$,
@@ -373,6 +423,26 @@ import {
   GetUserPolicyResponse$,
   GetUserRequest$,
   GetUserResponse$,
+  GetWorkloadIdentityProvider$,
+  GetWorkloadIdentityProviderCommand,
+  GetWorkloadIdentityProviderDeletionStatus$,
+  GetWorkloadIdentityProviderDeletionStatusCommand,
+  GetWorkloadIdentityProviderDeletionStatusRequest$,
+  GetWorkloadIdentityProviderDeletionStatusResponse$,
+  GetWorkloadIdentityProviderRequest$,
+  GetWorkloadIdentityProviderResourcePolicy$,
+  GetWorkloadIdentityProviderResourcePolicyCommand,
+  GetWorkloadIdentityProviderResourcePolicyRequest$,
+  GetWorkloadIdentityProviderResourcePolicyResponse$,
+  GetWorkloadIdentityProviderResponse$,
+  GetWorkloadIdentityTemplate$,
+  GetWorkloadIdentityTemplateAttestationPolicy$,
+  GetWorkloadIdentityTemplateAttestationPolicyCommand,
+  GetWorkloadIdentityTemplateAttestationPolicyRequest$,
+  GetWorkloadIdentityTemplateAttestationPolicyResponse$,
+  GetWorkloadIdentityTemplateCommand,
+  GetWorkloadIdentityTemplateRequest$,
+  GetWorkloadIdentityTemplateResponse$,
   GlobalEndpointTokenVersion,
   Group$,
   GroupDetail$,
@@ -542,6 +612,26 @@ import {
   ListVirtualMFADevicesCommand,
   ListVirtualMFADevicesRequest$,
   ListVirtualMFADevicesResponse$,
+  ListWorkloadIdentityProviderOutboundSigners$,
+  ListWorkloadIdentityProviderOutboundSignersCommand,
+  ListWorkloadIdentityProviderOutboundSignersRequest$,
+  ListWorkloadIdentityProviderOutboundSignersResponse$,
+  ListWorkloadIdentityProviders$,
+  ListWorkloadIdentityProvidersCommand,
+  ListWorkloadIdentityProvidersRequest$,
+  ListWorkloadIdentityProvidersResponse$,
+  ListWorkloadIdentityProviderTags$,
+  ListWorkloadIdentityProviderTagsCommand,
+  ListWorkloadIdentityProviderTagsRequest$,
+  ListWorkloadIdentityProviderTagsResponse$,
+  ListWorkloadIdentityTemplates$,
+  ListWorkloadIdentityTemplatesCommand,
+  ListWorkloadIdentityTemplatesRequest$,
+  ListWorkloadIdentityTemplatesResponse$,
+  ListWorkloadIdentityTemplateTags$,
+  ListWorkloadIdentityTemplateTagsCommand,
+  ListWorkloadIdentityTemplateTagsRequest$,
+  ListWorkloadIdentityTemplateTagsResponse$,
   LoginProfile$,
   MalformedCertificateException,
   MalformedCertificateException$,
@@ -558,6 +648,8 @@ import {
   OpenIdIdpCommunicationErrorException,
   OpenIdIdpCommunicationErrorException$,
   OrderedOrganizationPolicyType$,
+  OrganizationLevelResourcesExistException,
+  OrganizationLevelResourcesExistException$,
   OrganizationNotFoundException,
   OrganizationNotFoundException$,
   OrganizationNotInAllFeaturesModeException,
@@ -595,6 +687,11 @@ import {
   paginateListUsers,
   paginateListUserTags,
   paginateListVirtualMFADevices,
+  paginateListWorkloadIdentityProviderOutboundSigners,
+  paginateListWorkloadIdentityProviders,
+  paginateListWorkloadIdentityProviderTags,
+  paginateListWorkloadIdentityTemplates,
+  paginateListWorkloadIdentityTemplateTags,
   paginateSimulateCustomPolicy,
   paginateSimulatePrincipalPolicy,
   ParameterDefinition$,
@@ -647,6 +744,14 @@ import {
   PutUserPolicy$,
   PutUserPolicyCommand,
   PutUserPolicyRequest$,
+  PutWorkloadIdentityProviderResourcePolicy$,
+  PutWorkloadIdentityProviderResourcePolicyCommand,
+  PutWorkloadIdentityProviderResourcePolicyRequest$,
+  PutWorkloadIdentityProviderResourcePolicyResponse$,
+  PutWorkloadIdentityTemplateAttestationPolicy$,
+  PutWorkloadIdentityTemplateAttestationPolicyCommand,
+  PutWorkloadIdentityTemplateAttestationPolicyRequest$,
+  PutWorkloadIdentityTemplateAttestationPolicyResponse$,
   RejectDelegationRequest$,
   RejectDelegationRequestCommand,
   RejectDelegationRequestRequest$,
@@ -681,6 +786,7 @@ import {
   RoleTemplateDisabledException$,
   RoleTemplateVersion$,
   RoleUsageType$,
+  SAMLKeyHashEntry$,
   SAMLPrivateKey$,
   SAMLProviderListEntry$,
   SendDelegationToken$,
@@ -746,6 +852,12 @@ import {
   TagUser$,
   TagUserCommand,
   TagUserRequest$,
+  TagWorkloadIdentityProvider$,
+  TagWorkloadIdentityProviderCommand,
+  TagWorkloadIdentityProviderRequest$,
+  TagWorkloadIdentityTemplate$,
+  TagWorkloadIdentityTemplateCommand,
+  TagWorkloadIdentityTemplateRequest$,
   TrackedActionLastAccessed$,
   UnmodifiableEntityException,
   UnmodifiableEntityException$,
@@ -775,6 +887,12 @@ import {
   UntagUser$,
   UntagUserCommand,
   UntagUserRequest$,
+  UntagWorkloadIdentityProvider$,
+  UntagWorkloadIdentityProviderCommand,
+  UntagWorkloadIdentityProviderRequest$,
+  UntagWorkloadIdentityTemplate$,
+  UntagWorkloadIdentityTemplateCommand,
+  UntagWorkloadIdentityTemplateRequest$,
   UpdateAccessKey$,
   UpdateAccessKeyCommand,
   UpdateAccessKeyRequest$,
@@ -793,6 +911,9 @@ import {
   UpdateLoginProfile$,
   UpdateLoginProfileCommand,
   UpdateLoginProfileRequest$,
+  UpdateOpenIDConnectProvider$,
+  UpdateOpenIDConnectProviderCommand,
+  UpdateOpenIDConnectProviderRequest$,
   UpdateOpenIDConnectProviderThumbprint$,
   UpdateOpenIDConnectProviderThumbprintCommand,
   UpdateOpenIDConnectProviderThumbprintRequest$,
@@ -823,6 +944,10 @@ import {
   UpdateUser$,
   UpdateUserCommand,
   UpdateUserRequest$,
+  UpdateWorkloadIdentityProviderOutboundSigner$,
+  UpdateWorkloadIdentityProviderOutboundSignerCommand,
+  UpdateWorkloadIdentityProviderOutboundSignerRequest$,
+  UpdateWorkloadIdentityProviderOutboundSignerResponse$,
   UploadServerCertificate$,
   UploadServerCertificateCommand,
   UploadServerCertificateRequest$,
@@ -846,6 +971,25 @@ import {
   waitUntilPolicyExists,
   waitUntilRoleExists,
   waitUntilUserExists,
+  WorkloadIdentityJwtOutboundSignerDetail$,
+  WorkloadIdentityJwtSignerConfiguration$,
+  WorkloadIdentityOutboundSignerConfiguration$,
+  WorkloadIdentityOutboundSignerDeletionStatusType,
+  WorkloadIdentityOutboundSignerDetailConfiguration$,
+  WorkloadIdentityOutboundSigners$,
+  WorkloadIdentityOutboundSignerStatusType,
+  WorkloadIdentityOutboundSignerSummary$,
+  WorkloadIdentityOutboundSignerTypeType,
+  WorkloadIdentityPrivateCa$,
+  WorkloadIdentityProviderListEntry$,
+  WorkloadIdentityProviderSchemeType,
+  WorkloadIdentityProviderScopeType,
+  WorkloadIdentityReplacementValueEntry$,
+  WorkloadIdentityResourceScopeType,
+  WorkloadIdentityTemplateDefinitionType$,
+  WorkloadIdentityTemplateDeletionStatusType,
+  WorkloadIdentityTemplateSummary$,
+  WorkloadIdentityX509OutboundSignerDetail$,
 } from "../dist-cjs/index.js";
 import assert from "node:assert";
 // clients
@@ -902,6 +1046,12 @@ assert(typeof CreateUserCommand === "function");
 assert(typeof CreateUser$ === "object");
 assert(typeof CreateVirtualMFADeviceCommand === "function");
 assert(typeof CreateVirtualMFADevice$ === "object");
+assert(typeof CreateWorkloadIdentityProviderCommand === "function");
+assert(typeof CreateWorkloadIdentityProvider$ === "object");
+assert(typeof CreateWorkloadIdentityProviderOutboundSignerCommand === "function");
+assert(typeof CreateWorkloadIdentityProviderOutboundSigner$ === "object");
+assert(typeof CreateWorkloadIdentityTemplateCommand === "function");
+assert(typeof CreateWorkloadIdentityTemplate$ === "object");
 assert(typeof DeactivateMFADeviceCommand === "function");
 assert(typeof DeactivateMFADevice$ === "object");
 assert(typeof DeleteAccessKeyCommand === "function");
@@ -950,26 +1100,44 @@ assert(typeof DeleteUserPolicyCommand === "function");
 assert(typeof DeleteUserPolicy$ === "object");
 assert(typeof DeleteVirtualMFADeviceCommand === "function");
 assert(typeof DeleteVirtualMFADevice$ === "object");
+assert(typeof DeleteWorkloadIdentityProviderCommand === "function");
+assert(typeof DeleteWorkloadIdentityProvider$ === "object");
+assert(typeof DeleteWorkloadIdentityProviderOutboundSignerCommand === "function");
+assert(typeof DeleteWorkloadIdentityProviderOutboundSigner$ === "object");
+assert(typeof DeleteWorkloadIdentityProviderResourcePolicyCommand === "function");
+assert(typeof DeleteWorkloadIdentityProviderResourcePolicy$ === "object");
+assert(typeof DeleteWorkloadIdentityTemplateCommand === "function");
+assert(typeof DeleteWorkloadIdentityTemplate$ === "object");
+assert(typeof DeleteWorkloadIdentityTemplateAttestationPolicyCommand === "function");
+assert(typeof DeleteWorkloadIdentityTemplateAttestationPolicy$ === "object");
 assert(typeof DetachGroupPolicyCommand === "function");
 assert(typeof DetachGroupPolicy$ === "object");
 assert(typeof DetachRolePolicyCommand === "function");
 assert(typeof DetachRolePolicy$ === "object");
 assert(typeof DetachUserPolicyCommand === "function");
 assert(typeof DetachUserPolicy$ === "object");
+assert(typeof DisableOrganizationLevelResourcesCommand === "function");
+assert(typeof DisableOrganizationLevelResources$ === "object");
 assert(typeof DisableOrganizationsRootCredentialsManagementCommand === "function");
 assert(typeof DisableOrganizationsRootCredentialsManagement$ === "object");
 assert(typeof DisableOrganizationsRootSessionsCommand === "function");
 assert(typeof DisableOrganizationsRootSessions$ === "object");
 assert(typeof DisableOutboundWebIdentityFederationCommand === "function");
 assert(typeof DisableOutboundWebIdentityFederation$ === "object");
+assert(typeof DisableWorkloadIdentityProviderOutboundSignerCommand === "function");
+assert(typeof DisableWorkloadIdentityProviderOutboundSigner$ === "object");
 assert(typeof EnableMFADeviceCommand === "function");
 assert(typeof EnableMFADevice$ === "object");
+assert(typeof EnableOrganizationLevelResourcesCommand === "function");
+assert(typeof EnableOrganizationLevelResources$ === "object");
 assert(typeof EnableOrganizationsRootCredentialsManagementCommand === "function");
 assert(typeof EnableOrganizationsRootCredentialsManagement$ === "object");
 assert(typeof EnableOrganizationsRootSessionsCommand === "function");
 assert(typeof EnableOrganizationsRootSessions$ === "object");
 assert(typeof EnableOutboundWebIdentityFederationCommand === "function");
 assert(typeof EnableOutboundWebIdentityFederation$ === "object");
+assert(typeof EnableWorkloadIdentityProviderOutboundSignerCommand === "function");
+assert(typeof EnableWorkloadIdentityProviderOutboundSigner$ === "object");
 assert(typeof GenerateCredentialReportCommand === "function");
 assert(typeof GenerateCredentialReport$ === "object");
 assert(typeof GenerateOrganizationsAccessReportCommand === "function");
@@ -1038,6 +1206,16 @@ assert(typeof GetUserCommand === "function");
 assert(typeof GetUser$ === "object");
 assert(typeof GetUserPolicyCommand === "function");
 assert(typeof GetUserPolicy$ === "object");
+assert(typeof GetWorkloadIdentityProviderCommand === "function");
+assert(typeof GetWorkloadIdentityProvider$ === "object");
+assert(typeof GetWorkloadIdentityProviderDeletionStatusCommand === "function");
+assert(typeof GetWorkloadIdentityProviderDeletionStatus$ === "object");
+assert(typeof GetWorkloadIdentityProviderResourcePolicyCommand === "function");
+assert(typeof GetWorkloadIdentityProviderResourcePolicy$ === "object");
+assert(typeof GetWorkloadIdentityTemplateCommand === "function");
+assert(typeof GetWorkloadIdentityTemplate$ === "object");
+assert(typeof GetWorkloadIdentityTemplateAttestationPolicyCommand === "function");
+assert(typeof GetWorkloadIdentityTemplateAttestationPolicy$ === "object");
 assert(typeof ListAccessKeysCommand === "function");
 assert(typeof ListAccessKeys$ === "object");
 assert(typeof ListAccountAliasesCommand === "function");
@@ -1110,6 +1288,16 @@ assert(typeof ListUserTagsCommand === "function");
 assert(typeof ListUserTags$ === "object");
 assert(typeof ListVirtualMFADevicesCommand === "function");
 assert(typeof ListVirtualMFADevices$ === "object");
+assert(typeof ListWorkloadIdentityProviderOutboundSignersCommand === "function");
+assert(typeof ListWorkloadIdentityProviderOutboundSigners$ === "object");
+assert(typeof ListWorkloadIdentityProvidersCommand === "function");
+assert(typeof ListWorkloadIdentityProviders$ === "object");
+assert(typeof ListWorkloadIdentityProviderTagsCommand === "function");
+assert(typeof ListWorkloadIdentityProviderTags$ === "object");
+assert(typeof ListWorkloadIdentityTemplatesCommand === "function");
+assert(typeof ListWorkloadIdentityTemplates$ === "object");
+assert(typeof ListWorkloadIdentityTemplateTagsCommand === "function");
+assert(typeof ListWorkloadIdentityTemplateTags$ === "object");
 assert(typeof PutAccountPropertiesCommand === "function");
 assert(typeof PutAccountProperties$ === "object");
 assert(typeof PutGroupPolicyCommand === "function");
@@ -1122,6 +1310,10 @@ assert(typeof PutUserPermissionsBoundaryCommand === "function");
 assert(typeof PutUserPermissionsBoundary$ === "object");
 assert(typeof PutUserPolicyCommand === "function");
 assert(typeof PutUserPolicy$ === "object");
+assert(typeof PutWorkloadIdentityProviderResourcePolicyCommand === "function");
+assert(typeof PutWorkloadIdentityProviderResourcePolicy$ === "object");
+assert(typeof PutWorkloadIdentityTemplateAttestationPolicyCommand === "function");
+assert(typeof PutWorkloadIdentityTemplateAttestationPolicy$ === "object");
 assert(typeof RejectDelegationRequestCommand === "function");
 assert(typeof RejectDelegationRequest$ === "object");
 assert(typeof RemoveClientIDFromOpenIDConnectProviderCommand === "function");
@@ -1160,6 +1352,10 @@ assert(typeof TagServerCertificateCommand === "function");
 assert(typeof TagServerCertificate$ === "object");
 assert(typeof TagUserCommand === "function");
 assert(typeof TagUser$ === "object");
+assert(typeof TagWorkloadIdentityProviderCommand === "function");
+assert(typeof TagWorkloadIdentityProvider$ === "object");
+assert(typeof TagWorkloadIdentityTemplateCommand === "function");
+assert(typeof TagWorkloadIdentityTemplate$ === "object");
 assert(typeof UntagInstanceProfileCommand === "function");
 assert(typeof UntagInstanceProfile$ === "object");
 assert(typeof UntagMFADeviceCommand === "function");
@@ -1176,6 +1372,10 @@ assert(typeof UntagServerCertificateCommand === "function");
 assert(typeof UntagServerCertificate$ === "object");
 assert(typeof UntagUserCommand === "function");
 assert(typeof UntagUser$ === "object");
+assert(typeof UntagWorkloadIdentityProviderCommand === "function");
+assert(typeof UntagWorkloadIdentityProvider$ === "object");
+assert(typeof UntagWorkloadIdentityTemplateCommand === "function");
+assert(typeof UntagWorkloadIdentityTemplate$ === "object");
 assert(typeof UpdateAccessKeyCommand === "function");
 assert(typeof UpdateAccessKey$ === "object");
 assert(typeof UpdateAccountPasswordPolicyCommand === "function");
@@ -1188,6 +1388,8 @@ assert(typeof UpdateGroupCommand === "function");
 assert(typeof UpdateGroup$ === "object");
 assert(typeof UpdateLoginProfileCommand === "function");
 assert(typeof UpdateLoginProfile$ === "object");
+assert(typeof UpdateOpenIDConnectProviderCommand === "function");
+assert(typeof UpdateOpenIDConnectProvider$ === "object");
 assert(typeof UpdateOpenIDConnectProviderThumbprintCommand === "function");
 assert(typeof UpdateOpenIDConnectProviderThumbprint$ === "object");
 assert(typeof UpdateRoleCommand === "function");
@@ -1206,6 +1408,8 @@ assert(typeof UpdateSSHPublicKeyCommand === "function");
 assert(typeof UpdateSSHPublicKey$ === "object");
 assert(typeof UpdateUserCommand === "function");
 assert(typeof UpdateUser$ === "object");
+assert(typeof UpdateWorkloadIdentityProviderOutboundSignerCommand === "function");
+assert(typeof UpdateWorkloadIdentityProviderOutboundSigner$ === "object");
 assert(typeof UploadServerCertificateCommand === "function");
 assert(typeof UploadServerCertificate$ === "object");
 assert(typeof UploadSigningCertificateCommand === "function");
@@ -1231,6 +1435,8 @@ assert(typeof AttachRolePolicyRequest$ === "object");
 assert(typeof AttachUserPolicyRequest$ === "object");
 assert(typeof ChangePasswordRequest$ === "object");
 assert(typeof ContextEntry$ === "object");
+assert(typeof ContextProvider$ === "object");
+assert(typeof ContextProviderKeyDefinition$ === "object");
 assert(typeof CreateAccessKeyRequest$ === "object");
 assert(typeof CreateAccessKeyResponse$ === "object");
 assert(typeof CreateAccountAliasRequest$ === "object");
@@ -1260,6 +1466,12 @@ assert(typeof CreateUserRequest$ === "object");
 assert(typeof CreateUserResponse$ === "object");
 assert(typeof CreateVirtualMFADeviceRequest$ === "object");
 assert(typeof CreateVirtualMFADeviceResponse$ === "object");
+assert(typeof CreateWorkloadIdentityProviderOutboundSignerRequest$ === "object");
+assert(typeof CreateWorkloadIdentityProviderOutboundSignerResponse$ === "object");
+assert(typeof CreateWorkloadIdentityProviderRequest$ === "object");
+assert(typeof CreateWorkloadIdentityProviderResponse$ === "object");
+assert(typeof CreateWorkloadIdentityTemplateRequest$ === "object");
+assert(typeof CreateWorkloadIdentityTemplateResponse$ === "object");
 assert(typeof DeactivateMFADeviceRequest$ === "object");
 assert(typeof DelegationPermission$ === "object");
 assert(typeof DelegationRequest$ === "object");
@@ -1286,20 +1498,38 @@ assert(typeof DeleteUserPermissionsBoundaryRequest$ === "object");
 assert(typeof DeleteUserPolicyRequest$ === "object");
 assert(typeof DeleteUserRequest$ === "object");
 assert(typeof DeleteVirtualMFADeviceRequest$ === "object");
+assert(typeof DeleteWorkloadIdentityProviderOutboundSignerRequest$ === "object");
+assert(typeof DeleteWorkloadIdentityProviderOutboundSignerResponse$ === "object");
+assert(typeof DeleteWorkloadIdentityProviderRequest$ === "object");
+assert(typeof DeleteWorkloadIdentityProviderResourcePolicyRequest$ === "object");
+assert(typeof DeleteWorkloadIdentityProviderResourcePolicyResponse$ === "object");
+assert(typeof DeleteWorkloadIdentityProviderResponse$ === "object");
+assert(typeof DeleteWorkloadIdentityTemplateAttestationPolicyRequest$ === "object");
+assert(typeof DeleteWorkloadIdentityTemplateAttestationPolicyResponse$ === "object");
+assert(typeof DeleteWorkloadIdentityTemplateRequest$ === "object");
+assert(typeof DeleteWorkloadIdentityTemplateResponse$ === "object");
 assert(typeof DeletionTaskFailureReasonType$ === "object");
 assert(typeof DetachGroupPolicyRequest$ === "object");
 assert(typeof DetachRolePolicyRequest$ === "object");
 assert(typeof DetachUserPolicyRequest$ === "object");
+assert(typeof DisableOrganizationLevelResourcesRequest$ === "object");
+assert(typeof DisableOrganizationLevelResourcesResponse$ === "object");
 assert(typeof DisableOrganizationsRootCredentialsManagementRequest$ === "object");
 assert(typeof DisableOrganizationsRootCredentialsManagementResponse$ === "object");
 assert(typeof DisableOrganizationsRootSessionsRequest$ === "object");
 assert(typeof DisableOrganizationsRootSessionsResponse$ === "object");
+assert(typeof DisableWorkloadIdentityProviderOutboundSignerRequest$ === "object");
+assert(typeof DisableWorkloadIdentityProviderOutboundSignerResponse$ === "object");
 assert(typeof EnableMFADeviceRequest$ === "object");
+assert(typeof EnableOrganizationLevelResourcesRequest$ === "object");
+assert(typeof EnableOrganizationLevelResourcesResponse$ === "object");
 assert(typeof EnableOrganizationsRootCredentialsManagementRequest$ === "object");
 assert(typeof EnableOrganizationsRootCredentialsManagementResponse$ === "object");
 assert(typeof EnableOrganizationsRootSessionsRequest$ === "object");
 assert(typeof EnableOrganizationsRootSessionsResponse$ === "object");
 assert(typeof EnableOutboundWebIdentityFederationResponse$ === "object");
+assert(typeof EnableWorkloadIdentityProviderOutboundSignerRequest$ === "object");
+assert(typeof EnableWorkloadIdentityProviderOutboundSignerResponse$ === "object");
 assert(typeof EntityDetails$ === "object");
 assert(typeof EntityInfo$ === "object");
 assert(typeof ErrorDetails$ === "object");
@@ -1366,6 +1596,16 @@ assert(typeof GetUserPolicyRequest$ === "object");
 assert(typeof GetUserPolicyResponse$ === "object");
 assert(typeof GetUserRequest$ === "object");
 assert(typeof GetUserResponse$ === "object");
+assert(typeof GetWorkloadIdentityProviderDeletionStatusRequest$ === "object");
+assert(typeof GetWorkloadIdentityProviderDeletionStatusResponse$ === "object");
+assert(typeof GetWorkloadIdentityProviderRequest$ === "object");
+assert(typeof GetWorkloadIdentityProviderResourcePolicyRequest$ === "object");
+assert(typeof GetWorkloadIdentityProviderResourcePolicyResponse$ === "object");
+assert(typeof GetWorkloadIdentityProviderResponse$ === "object");
+assert(typeof GetWorkloadIdentityTemplateAttestationPolicyRequest$ === "object");
+assert(typeof GetWorkloadIdentityTemplateAttestationPolicyResponse$ === "object");
+assert(typeof GetWorkloadIdentityTemplateRequest$ === "object");
+assert(typeof GetWorkloadIdentityTemplateResponse$ === "object");
 assert(typeof Group$ === "object");
 assert(typeof GroupDetail$ === "object");
 assert(typeof InlinePolicy$ === "object");
@@ -1444,6 +1684,16 @@ assert(typeof ListUserTagsRequest$ === "object");
 assert(typeof ListUserTagsResponse$ === "object");
 assert(typeof ListVirtualMFADevicesRequest$ === "object");
 assert(typeof ListVirtualMFADevicesResponse$ === "object");
+assert(typeof ListWorkloadIdentityProviderOutboundSignersRequest$ === "object");
+assert(typeof ListWorkloadIdentityProviderOutboundSignersResponse$ === "object");
+assert(typeof ListWorkloadIdentityProvidersRequest$ === "object");
+assert(typeof ListWorkloadIdentityProvidersResponse$ === "object");
+assert(typeof ListWorkloadIdentityProviderTagsRequest$ === "object");
+assert(typeof ListWorkloadIdentityProviderTagsResponse$ === "object");
+assert(typeof ListWorkloadIdentityTemplatesRequest$ === "object");
+assert(typeof ListWorkloadIdentityTemplatesResponse$ === "object");
+assert(typeof ListWorkloadIdentityTemplateTagsRequest$ === "object");
+assert(typeof ListWorkloadIdentityTemplateTagsResponse$ === "object");
 assert(typeof LoginProfile$ === "object");
 assert(typeof ManagedPolicyDetail$ === "object");
 assert(typeof MFADevice$ === "object");
@@ -1470,6 +1720,10 @@ assert(typeof PutRolePermissionsBoundaryRequest$ === "object");
 assert(typeof PutRolePolicyRequest$ === "object");
 assert(typeof PutUserPermissionsBoundaryRequest$ === "object");
 assert(typeof PutUserPolicyRequest$ === "object");
+assert(typeof PutWorkloadIdentityProviderResourcePolicyRequest$ === "object");
+assert(typeof PutWorkloadIdentityProviderResourcePolicyResponse$ === "object");
+assert(typeof PutWorkloadIdentityTemplateAttestationPolicyRequest$ === "object");
+assert(typeof PutWorkloadIdentityTemplateAttestationPolicyResponse$ === "object");
 assert(typeof RejectDelegationRequestRequest$ === "object");
 assert(typeof RemoveClientIDFromOpenIDConnectProviderRequest$ === "object");
 assert(typeof RemoveRoleFromInstanceProfileRequest$ === "object");
@@ -1484,6 +1738,7 @@ assert(typeof RoleDetail$ === "object");
 assert(typeof RoleLastUsed$ === "object");
 assert(typeof RoleTemplateVersion$ === "object");
 assert(typeof RoleUsageType$ === "object");
+assert(typeof SAMLKeyHashEntry$ === "object");
 assert(typeof SAMLPrivateKey$ === "object");
 assert(typeof SAMLProviderListEntry$ === "object");
 assert(typeof SendDelegationTokenRequest$ === "object");
@@ -1512,6 +1767,8 @@ assert(typeof TagSAMLProviderRequest$ === "object");
 assert(typeof TagServerCertificateRequest$ === "object");
 assert(typeof TagTemplate$ === "object");
 assert(typeof TagUserRequest$ === "object");
+assert(typeof TagWorkloadIdentityProviderRequest$ === "object");
+assert(typeof TagWorkloadIdentityTemplateRequest$ === "object");
 assert(typeof TrackedActionLastAccessed$ === "object");
 assert(typeof UntagInstanceProfileRequest$ === "object");
 assert(typeof UntagMFADeviceRequest$ === "object");
@@ -1521,12 +1778,15 @@ assert(typeof UntagRoleRequest$ === "object");
 assert(typeof UntagSAMLProviderRequest$ === "object");
 assert(typeof UntagServerCertificateRequest$ === "object");
 assert(typeof UntagUserRequest$ === "object");
+assert(typeof UntagWorkloadIdentityProviderRequest$ === "object");
+assert(typeof UntagWorkloadIdentityTemplateRequest$ === "object");
 assert(typeof UpdateAccessKeyRequest$ === "object");
 assert(typeof UpdateAccountPasswordPolicyRequest$ === "object");
 assert(typeof UpdateAssumeRolePolicyRequest$ === "object");
 assert(typeof UpdateDelegationRequestRequest$ === "object");
 assert(typeof UpdateGroupRequest$ === "object");
 assert(typeof UpdateLoginProfileRequest$ === "object");
+assert(typeof UpdateOpenIDConnectProviderRequest$ === "object");
 assert(typeof UpdateOpenIDConnectProviderThumbprintRequest$ === "object");
 assert(typeof UpdateRoleDescriptionRequest$ === "object");
 assert(typeof UpdateRoleDescriptionResponse$ === "object");
@@ -1539,6 +1799,8 @@ assert(typeof UpdateServiceSpecificCredentialRequest$ === "object");
 assert(typeof UpdateSigningCertificateRequest$ === "object");
 assert(typeof UpdateSSHPublicKeyRequest$ === "object");
 assert(typeof UpdateUserRequest$ === "object");
+assert(typeof UpdateWorkloadIdentityProviderOutboundSignerRequest$ === "object");
+assert(typeof UpdateWorkloadIdentityProviderOutboundSignerResponse$ === "object");
 assert(typeof UploadServerCertificateRequest$ === "object");
 assert(typeof UploadServerCertificateResponse$ === "object");
 assert(typeof UploadSigningCertificateRequest$ === "object");
@@ -1548,6 +1810,18 @@ assert(typeof UploadSSHPublicKeyResponse$ === "object");
 assert(typeof User$ === "object");
 assert(typeof UserDetail$ === "object");
 assert(typeof VirtualMFADevice$ === "object");
+assert(typeof WorkloadIdentityJwtOutboundSignerDetail$ === "object");
+assert(typeof WorkloadIdentityJwtSignerConfiguration$ === "object");
+assert(typeof WorkloadIdentityOutboundSignerConfiguration$ === "object");
+assert(typeof WorkloadIdentityOutboundSignerDetailConfiguration$ === "object");
+assert(typeof WorkloadIdentityOutboundSigners$ === "object");
+assert(typeof WorkloadIdentityOutboundSignerSummary$ === "object");
+assert(typeof WorkloadIdentityPrivateCa$ === "object");
+assert(typeof WorkloadIdentityProviderListEntry$ === "object");
+assert(typeof WorkloadIdentityReplacementValueEntry$ === "object");
+assert(typeof WorkloadIdentityTemplateDefinitionType$ === "object");
+assert(typeof WorkloadIdentityTemplateSummary$ === "object");
+assert(typeof WorkloadIdentityX509OutboundSignerDetail$ === "object");
 // enums
 assert(typeof AccessAdvisorUsageGranularityType === "object");
 assert(typeof AssertionEncryptionModeType === "object");
@@ -1580,6 +1854,13 @@ assert(typeof StateType === "object");
 assert(typeof StatusType === "object");
 assert(typeof SummaryKeyType === "object");
 assert(typeof SummaryStateType === "object");
+assert(typeof WorkloadIdentityOutboundSignerDeletionStatusType === "object");
+assert(typeof WorkloadIdentityOutboundSignerStatusType === "object");
+assert(typeof WorkloadIdentityOutboundSignerTypeType === "object");
+assert(typeof WorkloadIdentityProviderSchemeType === "object");
+assert(typeof WorkloadIdentityProviderScopeType === "object");
+assert(typeof WorkloadIdentityResourceScopeType === "object");
+assert(typeof WorkloadIdentityTemplateDeletionStatusType === "object");
 // errors
 assert(AccountNotManagementOrDelegatedAdministratorException.prototype instanceof IAMServiceException);
 assert(typeof AccountNotManagementOrDelegatedAdministratorException$ === "object");
@@ -1631,6 +1912,8 @@ assert(NoSuchEntityException.prototype instanceof IAMServiceException);
 assert(typeof NoSuchEntityException$ === "object");
 assert(OpenIdIdpCommunicationErrorException.prototype instanceof IAMServiceException);
 assert(typeof OpenIdIdpCommunicationErrorException$ === "object");
+assert(OrganizationLevelResourcesExistException.prototype instanceof IAMServiceException);
+assert(typeof OrganizationLevelResourcesExistException$ === "object");
 assert(OrganizationNotFoundException.prototype instanceof IAMServiceException);
 assert(typeof OrganizationNotFoundException$ === "object");
 assert(OrganizationNotInAllFeaturesModeException.prototype instanceof IAMServiceException);
@@ -1700,6 +1983,11 @@ assert(typeof paginateListUserPolicies === "function");
 assert(typeof paginateListUserTags === "function");
 assert(typeof paginateListUsers === "function");
 assert(typeof paginateListVirtualMFADevices === "function");
+assert(typeof paginateListWorkloadIdentityProviderOutboundSigners === "function");
+assert(typeof paginateListWorkloadIdentityProviderTags === "function");
+assert(typeof paginateListWorkloadIdentityProviders === "function");
+assert(typeof paginateListWorkloadIdentityTemplateTags === "function");
+assert(typeof paginateListWorkloadIdentityTemplates === "function");
 assert(typeof paginateSimulateCustomPolicy === "function");
 assert(typeof paginateSimulatePrincipalPolicy === "function");
 console.log(`IAM index test passed.`);

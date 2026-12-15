@@ -249,6 +249,26 @@ export interface GetRuleSetCommandOutput extends GetRuleSetResponse, __MetadataB
  * //             RoleArn: "STRING_VALUE", // required
  * //             RetryTimeMinutes: Number("int"),
  * //           },
+ * //           Reply: { // ReplyAction
+ * //             ActionFailurePolicy: "CONTINUE" || "DROP",
+ * //             RoleArn: "STRING_VALUE", // required
+ * //             Engine: { // ReplyEngine Union: only one key present
+ * //               Lambda: { // LambdaReplyEngine
+ * //                 FunctionArn: "STRING_VALUE", // required
+ * //               },
+ * //               AgentCoreRuntime: { // AgentCoreRuntimeReplyEngine
+ * //                 AgentRuntimeArn: "STRING_VALUE", // required
+ * //                 RuntimeQualifier: "STRING_VALUE",
+ * //               },
+ * //               AgentCoreHarness: { // AgentCoreHarnessReplyEngine
+ * //                 AgentHarnessArn: "STRING_VALUE", // required
+ * //                 HarnessQualifier: "STRING_VALUE",
+ * //               },
+ * //             },
+ * //             FromEmailAddress: "STRING_VALUE", // required
+ * //             RetryTimeMinutes: Number("int"),
+ * //             ConfigurationSetName: "STRING_VALUE",
+ * //           },
  * //         },
  * //       ],
  * //     },

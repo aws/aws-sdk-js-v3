@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   DeleteIdentityPropagationConfigRequest,
   DeleteIdentityPropagationConfigResponse,
-} from "../models/models_3";
+} from "../models/models_4";
 import { DeleteIdentityPropagationConfig$ } from "../schemas/schemas_0";
 
 /**
@@ -38,7 +38,7 @@ export interface DeleteIdentityPropagationConfigCommandOutput extends DeleteIden
  * const client = new QuickSightClient(config);
  * const input = { // DeleteIdentityPropagationConfigRequest
  *   AwsAccountId: "STRING_VALUE", // required
- *   Service: "REDSHIFT" || "QBUSINESS" || "ATHENA" || "GLUE_DATA_CATALOG", // required
+ *   Service: "REDSHIFT" || "QBUSINESS" || "ATHENA" || "GLUE_DATA_CATALOG" || "KIRO", // required
  * };
  * const command = new DeleteIdentityPropagationConfigCommand(input);
  * const response = await client.send(command);

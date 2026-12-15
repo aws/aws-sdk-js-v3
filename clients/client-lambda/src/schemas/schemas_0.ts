@@ -80,6 +80,9 @@ const _CISD = "ChainedInvokeStartedDetails";
 const _CISDh = "ChainedInvokeStoppedDetails";
 const _CISDha = "ChainedInvokeSucceededDetails";
 const _CITOD = "ChainedInvokeTimedOutDetails";
+const _CL = "CreateLayer";
+const _CLR = "CreateLayerRequest";
+const _CLRr = "CreateLayerResponse";
 const _CM = "ConsumptionMode";
 const _CN = "CollectionName";
 const _CO = "CallbackOptions";
@@ -162,7 +165,10 @@ const _DFR = "DeleteFunctionRequest";
 const _DFRe = "DeleteFunctionResponse";
 const _DFUC = "DeleteFunctionUrlConfig";
 const _DFUCR = "DeleteFunctionUrlConfigRequest";
+const _DL = "DeleteLayer";
 const _DLC = "DeadLetterConfig";
+const _DLR = "DeleteLayerRequest";
+const _DLRe = "DeleteLayerResponse";
 const _DLV = "DeleteLayerVersion";
 const _DLVR = "DeleteLayerVersionRequest";
 const _DN = "DatabaseName";
@@ -322,6 +328,9 @@ const _GFSCRe = "GetFunctionScalingConfigResponse";
 const _GFUC = "GetFunctionUrlConfig";
 const _GFUCR = "GetFunctionUrlConfigRequest";
 const _GFUCRe = "GetFunctionUrlConfigResponse";
+const _GL = "GetLayer";
+const _GLR = "GetLayerRequest";
+const _GLRe = "GetLayerResponse";
 const _GLV = "GetLayerVersion";
 const _GLVBA = "GetLayerVersionByArn";
 const _GLVBAR = "GetLayerVersionByArnRequest";
@@ -685,6 +694,7 @@ const _Si = "Size";
 const _St = "State";
 const _Sta = "Status";
 const _Stat = "Statuses";
+const _State = "States";
 const _T = "Type";
 const _TA = "TargetArn";
 const _TC = "TelemetryConfig";
@@ -731,6 +741,9 @@ const _UFEICR = "UpdateFunctionEventInvokeConfigRequest";
 const _UFUC = "UpdateFunctionUrlConfig";
 const _UFUCR = "UpdateFunctionUrlConfigRequest";
 const _UFUCRp = "UpdateFunctionUrlConfigResponse";
+const _UL = "UpdateLayer";
+const _ULR = "UpdateLayerRequest";
+const _ULRp = "UpdateLayerResponse";
 const _UMTE = "UnsupportedMediaTypeException";
 const _UR = "UntagResource";
 const _URI = "URI";
@@ -1489,6 +1502,16 @@ export var CreateFunctionUrlConfigResponse$: StaticStructureSchema = [3, n0, _CF
   [_FU, _FA, _AT, _CTr, _Co, _IM],
   [0, 0, 0, 0, () => Cors$, 0], 4
 ];
+export var CreateLayerRequest$: StaticStructureSchema = [3, n0, _CLR,
+  0,
+  [_LN, _D, _Ta],
+  [0, 0, 128 | 0], 1
+];
+export var CreateLayerResponse$: StaticStructureSchema = [3, n0, _CLRr,
+  0,
+  [_LN, _LA, _D, _St, _LM, _SR, _SRCt, _LUS, _LUSR, _LUSRC],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+];
 export var DeadLetterConfig$: StaticStructureSchema = [3, n0, _DLC,
   0,
   [_TA],
@@ -1563,6 +1586,16 @@ export var DeleteFunctionUrlConfigRequest$: StaticStructureSchema = [3, n0, _DFU
   0,
   [_FN, _Q],
   [[0, 1], [0, { [_hQ]: _Q }]], 1
+];
+export var DeleteLayerRequest$: StaticStructureSchema = [3, n0, _DLR,
+  0,
+  [_LN],
+  [[0, 1]], 1
+];
+export var DeleteLayerResponse$: StaticStructureSchema = [3, n0, _DLRe,
+  0,
+  [_LN, _LA, _D, _St, _LM],
+  [0, 0, 0, 0, 0]
 ];
 export var DeleteLayerVersionRequest$: StaticStructureSchema = [3, n0, _DLVR,
   0,
@@ -1914,6 +1947,16 @@ export var GetFunctionUrlConfigResponse$: StaticStructureSchema = [3, n0, _GFUCR
   [_FU, _FA, _AT, _CTr, _LMT, _Co, _IM],
   [0, 0, 0, 0, 0, () => Cors$, 0], 5
 ];
+export var GetLayerRequest$: StaticStructureSchema = [3, n0, _GLR,
+  0,
+  [_LN],
+  [[0, 1]], 1
+];
+export var GetLayerResponse$: StaticStructureSchema = [3, n0, _GLRe,
+  0,
+  [_LN, _LA, _D, _St, _LM, _SR, _SRCt, _LUS, _LUSR, _LUSRC],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+];
 export var GetLayerVersionByArnRequest$: StaticStructureSchema = [3, n0, _GLVBAR,
   0,
   [_Arn],
@@ -2071,8 +2114,8 @@ export var Layer$: StaticStructureSchema = [3, n0, _La,
 ];
 export var LayersListItem$: StaticStructureSchema = [3, n0, _LLI,
   0,
-  [_LN, _LA, _LMV],
-  [0, 0, () => LayerVersionsListItem$]
+  [_LN, _LA, _D, _St, _LMV],
+  [0, 0, 0, 0, () => LayerVersionsListItem$]
 ];
 export var LayerVersionContentInput$: StaticStructureSchema = [3, n0, _LVCI,
   0,
@@ -2191,8 +2234,8 @@ export var ListFunctionVersionsByCapacityProviderResponse$: StaticStructureSchem
 ];
 export var ListLayersRequest$: StaticStructureSchema = [3, n0, _LLR,
   0,
-  [_CAo, _CRo, _Ma, _MI],
-  [[0, { [_hQ]: _CAo }], [0, { [_hQ]: _CRo }], [0, { [_hQ]: _Ma }], [1, { [_hQ]: _MI }]]
+  [_CAo, _CRo, _Ma, _MI, _State],
+  [[0, { [_hQ]: _CAo }], [0, { [_hQ]: _CRo }], [0, { [_hQ]: _Ma }], [1, { [_hQ]: _MI }], [64 | 0, { [_hQ]: _State }]]
 ];
 export var ListLayersResponse$: StaticStructureSchema = [3, n0, _LLRi,
   0,
@@ -2614,6 +2657,16 @@ export var UpdateFunctionUrlConfigResponse$: StaticStructureSchema = [3, n0, _UF
   [_FU, _FA, _AT, _CTr, _LMT, _Co, _IM],
   [0, 0, 0, 0, 0, () => Cors$, 0], 5
 ];
+export var UpdateLayerRequest$: StaticStructureSchema = [3, n0, _ULR,
+  0,
+  [_LN, _D],
+  [[0, 1], 0], 1
+];
+export var UpdateLayerResponse$: StaticStructureSchema = [3, n0, _ULRp,
+  0,
+  [_LN, _LA, _D, _St, _LM, _SR, _SRCt, _LUS, _LUSR, _LUSRC],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+];
 export var VpcConfig$: StaticStructureSchema = [3, n0, _VC,
   0,
   [_SIu, _SGI, _IAFDS],
@@ -2718,6 +2771,7 @@ var LayersList: StaticListSchema = [1, n0, _LL,
 var LayersReferenceList: StaticListSchema = [1, n0, _LRL,
   0, () => Layer$
 ];
+var LayerStateFilters = 64 | 0;
 var LayerVersionsList: StaticListSchema = [1, n0, _LVL,
   0, () => LayerVersionsListItem$
 ];
@@ -2792,6 +2846,9 @@ export var CreateFunction$: StaticOperationSchema = [9, n0, _CF,
 export var CreateFunctionUrlConfig$: StaticOperationSchema = [9, n0, _CFUC,
   { [_h]: ["POST", "/2021-10-31/functions/{FunctionName}/url", 201] }, () => CreateFunctionUrlConfigRequest$, () => CreateFunctionUrlConfigResponse$
 ];
+export var CreateLayer$: StaticOperationSchema = [9, n0, _CL,
+  { [_h]: ["POST", "/2018-10-31/layers", 202] }, () => CreateLayerRequest$, () => CreateLayerResponse$
+];
 export var DeleteAlias$: StaticOperationSchema = [9, n0, _DA,
   { [_h]: ["DELETE", "/2015-03-31/functions/{FunctionName}/aliases/{Name}", 204] }, () => DeleteAliasRequest$, () => __Unit
 ];
@@ -2821,6 +2878,9 @@ export var DeleteFunctionEventInvokeConfig$: StaticOperationSchema = [9, n0, _DF
 ];
 export var DeleteFunctionUrlConfig$: StaticOperationSchema = [9, n0, _DFUC,
   { [_h]: ["DELETE", "/2021-10-31/functions/{FunctionName}/url", 204] }, () => DeleteFunctionUrlConfigRequest$, () => __Unit
+];
+export var DeleteLayer$: StaticOperationSchema = [9, n0, _DL,
+  { [_h]: ["DELETE", "/2018-10-31/layers/{LayerName}", 202] }, () => DeleteLayerRequest$, () => DeleteLayerResponse$
 ];
 export var DeleteLayerVersion$: StaticOperationSchema = [9, n0, _DLV,
   { [_h]: ["DELETE", "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}", 204] }, () => DeleteLayerVersionRequest$, () => __Unit
@@ -2878,6 +2938,9 @@ export var GetFunctionScalingConfig$: StaticOperationSchema = [9, n0, _GFSC,
 ];
 export var GetFunctionUrlConfig$: StaticOperationSchema = [9, n0, _GFUC,
   { [_h]: ["GET", "/2021-10-31/functions/{FunctionName}/url", 200] }, () => GetFunctionUrlConfigRequest$, () => GetFunctionUrlConfigResponse$
+];
+export var GetLayer$: StaticOperationSchema = [9, n0, _GL,
+  { [_h]: ["GET", "/2018-10-31/layers/{LayerName}", 200] }, () => GetLayerRequest$, () => GetLayerResponse$
 ];
 export var GetLayerVersion$: StaticOperationSchema = [9, n0, _GLV,
   { [_h]: ["GET", "/2018-10-31/layers/{LayerName}/versions/{VersionNumber}", 200] }, () => GetLayerVersionRequest$, () => GetLayerVersionResponse$
@@ -3037,4 +3100,7 @@ export var UpdateFunctionEventInvokeConfig$: StaticOperationSchema = [9, n0, _UF
 ];
 export var UpdateFunctionUrlConfig$: StaticOperationSchema = [9, n0, _UFUC,
   { [_h]: ["PUT", "/2021-10-31/functions/{FunctionName}/url", 200] }, () => UpdateFunctionUrlConfigRequest$, () => UpdateFunctionUrlConfigResponse$
+];
+export var UpdateLayer$: StaticOperationSchema = [9, n0, _UL,
+  { [_h]: ["PUT", "/2018-10-31/layers/{LayerName}", 202] }, () => UpdateLayerRequest$, () => UpdateLayerResponse$
 ];

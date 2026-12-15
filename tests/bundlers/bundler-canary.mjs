@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const require = createRequire(import.meta.url);
 const { findGlobalBufferRefs } = require("./bundler-output-analysis.cjs");
+const { yarnInstallLocal } = require("../yarn-install-local.cjs");
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, "dist");
@@ -13,16 +14,15 @@ const distDir = join(__dirname, "dist");
 rmSync(distDir, { recursive: true, force: true });
 mkdirSync(distDir, { recursive: true });
 
-// Install dependencies with retry
-function npmInstallWithRetry(cmd, label) {
+function yarnInstallWithRetry() {
   for (let attempt = 1; attempt <= 4; attempt++) {
     try {
-      console.log(`${label} (attempt ${attempt}/4)...`);
-      execSync(cmd, { cwd: __dirname, stdio: "inherit" });
+      console.log(`Installing dependencies (attempt ${attempt}/4)...`);
+      yarnInstallLocal(__dirname);
       return true;
     } catch (e) {
       if (attempt < 4) {
-        console.warn(`  npm install failed, retrying in 10s...`);
+        console.warn(`  yarn install failed, retrying in 10s...`);
         execSync("sleep 10");
       }
     }
@@ -30,18 +30,8 @@ function npmInstallWithRetry(cmd, label) {
   return false;
 }
 
-if (!npmInstallWithRetry("npm install", "Installing dependencies")) {
-  console.log("npm install failed after 4 attempts, skipping test.");
-  process.exit(0);
-}
-
-if (
-  !npmInstallWithRetry(
-    "npm install --no-save vite webpack webpack-cli ts-loader typescript@~5 esbuild",
-    "Installing bundlers"
-  )
-) {
-  console.log("npm install (bundlers) failed after 4 attempts, skipping test.");
+if (!yarnInstallWithRetry()) {
+  console.log("yarn install failed after 4 attempts, skipping test.");
   process.exit(0);
 }
 

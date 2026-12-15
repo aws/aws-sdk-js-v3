@@ -97,15 +97,28 @@ export interface DescribeImagesCommandOutput extends DescribeImagesResult, __Met
  * //             Iops: Number("int"),
  * //             SnapshotId: "STRING_VALUE",
  * //             VolumeSize: Number("int"),
- * //             VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ * //             VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  * //             KmsKeyId: "STRING_VALUE",
  * //             Throughput: Number("int"),
  * //             OutpostArn: "STRING_VALUE",
  * //             AvailabilityZone: "STRING_VALUE",
+ * //             MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration
+ * //               ConfigurationType: "multi-az-1",
+ * //               StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZoneList
+ * //                 { // StandbyVolumeAvailabilityZone
+ * //                   AvailabilityZone: "STRING_VALUE",
+ * //                   AvailabilityZoneId: "STRING_VALUE",
+ * //                 },
+ * //               ],
+ * //             },
  * //             Encrypted: true || false,
  * //             VolumeInitializationRate: Number("int"),
  * //             AvailabilityZoneId: "STRING_VALUE",
  * //             EbsCardIndex: Number("int"),
+ * //             VolumePlacement: { // VolumePlacement
+ * //               GroupId: "STRING_VALUE",
+ * //               PartitionNumber: Number("int"),
+ * //             },
  * //           },
  * //           NoDevice: "STRING_VALUE",
  * //           DeviceName: "STRING_VALUE",
@@ -173,6 +186,11 @@ export interface DescribeImagesCommandOutput extends DescribeImagesResult, __Met
  * //           },
  * //         ],
  * //       },
+ * //       OwnerOrganizationPaths: [ // OwnerOrganizationPathList
+ * //         { // OwnerOrganizationPath
+ * //           Path: "STRING_VALUE",
+ * //         },
+ * //       ],
  * //       ImageId: "STRING_VALUE",
  * //       ImageLocation: "STRING_VALUE",
  * //       State: "pending" || "available" || "invalid" || "deregistered" || "transient" || "failed" || "error" || "disabled",

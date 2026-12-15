@@ -34,7 +34,7 @@ export interface StopJobCommandOutput extends StopJobResponse, __MetadataBearer 
  * const client = new SageMakerClient(config);
  * const input = { // StopJobRequest
  *   JobName: "STRING_VALUE", // required
- *   JobCategory: "AgentRFT" || "SyntheticDataGeneration" || "DataQualityEvaluation" || "AgentRFTEvaluation" || "DataTransformation", // required
+ *   JobCategory: "AgentRFT" || "SyntheticDataGeneration" || "DataQualityEvaluation" || "AgentRFTEvaluation" || "GenAIEvaluation" || "GapAnalysis" || "DataTransformation", // required
  * };
  * const command = new StopJobCommand(input);
  * const response = await client.send(command);

@@ -529,7 +529,9 @@ export interface CheckoutLicenseResponse {
 
 /**
  * <p>The options you can specify when you create a grant or a new version of a grant, such as
- *          activation override behavior. For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted licenses in License Manager</a> in the <i>License Manager User Guide</i>.</p>
+ *          activation override behavior. For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted licenses in License Manager
+ *             </a> in the <i>
+ *                License Manager User Guide</i>.</p>
  * @public
  */
 export interface Options {
@@ -1576,13 +1578,17 @@ export interface CreateLicenseConversionTaskForResourceRequest {
   /**
    * <p>Information that identifies the license type you are converting from.
    *
-   *          For the structure of the source license, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/conversion-procedures.html#conversion-cli">Convert a license type using the CLI </a> in the <i>License Manager User Guide</i>.</p>
+   *          For the structure of the source license, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/conversion-procedures.html#conversion-cli">Convert a license type using the CLI
+   *             </a> in the <i>
+   *                License Manager User Guide</i>.</p>
    * @public
    */
   SourceLicenseContext: LicenseConversionContext | undefined;
 
   /**
-   * <p>Information that identifies the license type you are converting to. For the structure of the destination license, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/conversion-procedures.html#conversion-cli">Convert a license type using the CLI </a> in the <i>License Manager User Guide</i>.</p>
+   * <p>Information that identifies the license type you are converting to. For the structure of the destination license, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/conversion-procedures.html#conversion-cli">Convert a license type using the CLI
+   *             </a> in the <i>
+   *                License Manager User Guide</i>.</p>
    * @public
    */
   DestinationLicenseContext: LicenseConversionContext | undefined;
@@ -4469,7 +4475,7 @@ export interface ListResourceInventoryRequest {
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>tag:<key></code> - The key/value combination of a tag assigned
+   *                   <code>tag:&lt;key&gt;</code> - The key/value combination of a tag assigned
    *                to the resource. Logical operators are <code>EQUALS</code> (single account) or
    *                <code>EQUALS</code> | <code>NOT_EQUALS</code> (cross account).</p>
    *             </li>

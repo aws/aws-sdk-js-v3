@@ -2,18 +2,28 @@ import type { SourceProfileInit } from "@smithy/core/config";
 import { getHomeDir, readFile } from "@smithy/core/config";
 import { join } from "node:path";
 
-const DAEMON_CREDENTIAL = "daemon_credential";
+const CREDENTIAL_DAEMON_KEY = "credential_daemon";
 const PROFILE_SECTION = /^profile\s(["'])?([\w-@+.%:/]+)\1$/;
+// The ini parser keeps a section named "<prefix> <name>" only under a "<prefix>.<name>" key, or drops it, so in
+// the credentials file such a section is never a profile.
+const PREFIXED_SECTION = /^([\w-]+)\s(["'])?([\w-@+.%:/]+)\2$/;
 // the ini parser rejects these section names, so the config file is not used.
 const BLOCKED_SECTION_NAMES = ["__proto__", "profile __proto__"];
 
 /**
- * Returns the profiles of the config file text that have a `daemon_credential` line with an empty value,
+ * Which shared file the text comes from. Config file profiles are `[default]` or `[profile name]`;
+ * credentials file profiles are `[name]`.
+ * @internal
+ */
+export type SharedFileType = "config" | "credentials";
+
+/**
+ * Returns the profiles of the shared file text that have a `credential_daemon` line with an empty value,
  * following the section, comment and subsection rules of the shared ini file parser, which drops such
  * lines.
  * @internal
  */
-export const findEmptyDaemonCredentialProfiles = (text: string): Set<string> => {
+export const findEmptyDaemonCredentialProfiles = (text: string, fileType: SharedFileType = "config"): Set<string> => {
   const found = new Set<string>();
   let profile: string | undefined;
   let inSubsection = false;
@@ -24,7 +34,14 @@ export const findEmptyDaemonCredentialProfiles = (text: string): Set<string> => 
       if (BLOCKED_SECTION_NAMES.includes(sectionName)) {
         return new Set();
       }
-      profile = sectionName === "default" ? "default" : PROFILE_SECTION.exec(sectionName)?.[2];
+      profile =
+        fileType === "credentials"
+          ? PREFIXED_SECTION.test(sectionName)
+            ? undefined
+            : sectionName
+          : sectionName === "default"
+            ? "default"
+            : PROFILE_SECTION.exec(sectionName)?.[2];
       inSubsection = false;
       continue;
     }
@@ -38,7 +55,7 @@ export const findEmptyDaemonCredentialProfiles = (text: string): Set<string> => 
     if (value === "") {
       // The parser starts a subsection at an empty value, and an indented line after it belongs to that
       // subsection. Any other line is a setting of the profile, indented or not.
-      if (key === DAEMON_CREDENTIAL && !(indented && inSubsection)) {
+      if (key === CREDENTIAL_DAEMON_KEY && !(indented && inSubsection)) {
         found.add(profile);
       }
       inSubsection = true;
@@ -50,22 +67,28 @@ export const findEmptyDaemonCredentialProfiles = (text: string): Set<string> => 
 };
 
 /**
- * Returns the profiles of the shared config file that have an empty `daemon_credential`.
+ * Returns the profiles of one shared file that have an empty `credential_daemon`.
  * @internal
  */
-export const loadEmptyDaemonCredentialProfiles = async (init: SourceProfileInit = {}): Promise<Set<string>> => {
+export const loadEmptyDaemonCredentialProfiles = async (
+  init: SourceProfileInit = {},
+  fileType: SharedFileType = "config"
+): Promise<Set<string>> => {
   try {
     const homeDir = getHomeDir();
-    let configFilepath = init.configFilepath ?? (process.env.AWS_CONFIG_FILE || join(homeDir, ".aws", "config"));
-    if (configFilepath.startsWith("~/")) {
-      configFilepath = join(homeDir, configFilepath.slice(2));
+    let filepath =
+      fileType === "config"
+        ? (init.configFilepath ?? (process.env.AWS_CONFIG_FILE || join(homeDir, ".aws", "config")))
+        : (init.filepath ?? (process.env.AWS_SHARED_CREDENTIALS_FILE || join(homeDir, ".aws", "credentials")));
+    if (filepath.startsWith("~/")) {
+      filepath = join(homeDir, filepath.slice(2));
     }
     // The same cached text loadSharedConfigFiles parsed, unless ignoreCache is set.
-    const text = await readFile(configFilepath, { ignoreCache: init.ignoreCache });
-    if (typeof text !== "string" || !text.includes(DAEMON_CREDENTIAL)) {
+    const text = await readFile(filepath, { ignoreCache: init.ignoreCache });
+    if (typeof text !== "string" || !text.includes(CREDENTIAL_DAEMON_KEY)) {
       return new Set();
     }
-    return findEmptyDaemonCredentialProfiles(text);
+    return findEmptyDaemonCredentialProfiles(text, fileType);
   } catch {
     return new Set();
   }

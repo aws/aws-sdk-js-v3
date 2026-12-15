@@ -47,6 +47,7 @@ export interface ValidatePullThroughCacheRuleCommandOutput extends ValidatePullT
  * //   upstreamRegistryUrl: "STRING_VALUE",
  * //   credentialArn: "STRING_VALUE",
  * //   customRoleArn: "STRING_VALUE",
+ * //   upstreamRoleArn: "STRING_VALUE",
  * //   upstreamRepositoryPrefix: "STRING_VALUE",
  * //   isValid: true || false,
  * //   failure: "STRING_VALUE",

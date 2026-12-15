@@ -114,6 +114,19 @@ export type RemoteAgentAuthorizationMethod =
  * @public
  * @enum
  */
+export const AwsSourceMode = {
+  ORGANIZATION: "organization",
+  STANDALONE: "standalone",
+} as const;
+/**
+ * @public
+ */
+export type AwsSourceMode = (typeof AwsSourceMode)[keyof typeof AwsSourceMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const AgentSpacePreferenceKey = {
   ELEVATED_ACTIONS_ENABLED: "elevatedActionsEnabled",
 } as const;
@@ -121,6 +134,21 @@ export const AgentSpacePreferenceKey = {
  * @public
  */
 export type AgentSpacePreferenceKey = (typeof AgentSpacePreferenceKey)[keyof typeof AgentSpacePreferenceKey];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgentSpaceRelationshipType = {
+  CONSUMER: "consumer",
+  DEPENDENCY: "dependency",
+  LEAD: "lead",
+  MEMBER: "member",
+} as const;
+/**
+ * @public
+ */
+export type AgentSpaceRelationshipType = (typeof AgentSpaceRelationshipType)[keyof typeof AgentSpaceRelationshipType];
 
 /**
  * @public
@@ -222,6 +250,24 @@ export const SourceAccountType = {
  * @public
  */
 export type SourceAccountType = (typeof SourceAccountType)[keyof typeof SourceAccountType];
+
+/**
+ * @public
+ * @enum
+ */
+export const OrgSourceAccountReasonCode = {
+  ACCESS_DENIED: "accessDenied",
+  ACCOUNT_NOT_IN_SCOPE: "accountNotInScope",
+  ACCOUNT_SUSPENDED: "accountSuspended",
+  DEPLOYMENT_FAILED: "deploymentFailed",
+  MANAGEMENT_ACCOUNT_NOT_SUPPORTED: "managementAccountNotSupported",
+  SECONDARY_ACCOUNT_LIMIT_EXCEEDED: "secondaryAccountLimitExceeded",
+  STACK_INSTANCE_INOPERABLE: "stackInstanceInoperable",
+} as const;
+/**
+ * @public
+ */
+export type OrgSourceAccountReasonCode = (typeof OrgSourceAccountReasonCode)[keyof typeof OrgSourceAccountReasonCode];
 
 /**
  * @public
@@ -789,6 +835,7 @@ export type OrderType = (typeof OrderType)[keyof typeof OrderType];
  * @enum
  */
 export const Service = {
+  AGENTSPACE: "agentspace",
   AZURE: "azure",
   AZURE_DEVOPS: "azuredevops",
   /**
@@ -846,6 +893,7 @@ export type Service = (typeof Service)[keyof typeof Service];
  * @enum
  */
 export const PostRegisterServiceSupportedService = {
+  AGENTSPACE: "agentspace",
   /**
    * <p>Azure Service with AWS Outbound Identity Federation.</p>
    */

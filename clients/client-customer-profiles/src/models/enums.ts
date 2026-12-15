@@ -400,6 +400,47 @@ export type RangeUnit = (typeof RangeUnit)[keyof typeof RangeUnit];
  * @public
  * @enum
  */
+export const IntentDomain = {
+  DEFAULT: "DEFAULT",
+} as const;
+/**
+ * @public
+ */
+export type IntentDomain = (typeof IntentDomain)[keyof typeof IntentDomain];
+
+/**
+ * @public
+ * @enum
+ */
+export const IntentType = {
+  LAST_SEARCH_INTENT: "LAST_SEARCH_INTENT",
+  PRICE_SENSITIVITY: "PRICE_SENSITIVITY",
+  UPGRADE_UPSELL_PROPENSITY: "UPGRADE_UPSELL_PROPENSITY",
+  WEB_SESSION_SUMMARY: "WEB_SESSION_SUMMARY",
+} as const;
+/**
+ * @public
+ */
+export type IntentType = (typeof IntentType)[keyof typeof IntentType];
+
+/**
+ * @public
+ * @enum
+ */
+export const IntentErrorCode = {
+  INSUFFICIENT_DATA: "INSUFFICIENT_DATA",
+  INTENT_NOT_ENABLED: "INTENT_NOT_ENABLED",
+  INTERNAL_SERVER_ERROR: "INTERNAL_SERVER_ERROR",
+} as const;
+/**
+ * @public
+ */
+export type IntentErrorCode = (typeof IntentErrorCode)[keyof typeof IntentErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
 export const ContactType = {
   BUSINESS_EMAIL_ADDRESS: "BusinessEmailAddress",
   BUSINESS_PHONE_NUMBER: "BusinessPhoneNumber",
@@ -658,6 +699,26 @@ export const PeriodUnit = {
  * @public
  */
 export type PeriodUnit = (typeof PeriodUnit)[keyof typeof PeriodUnit];
+
+/**
+ * @public
+ * @enum
+ */
+export const IntentFilterComparisonOperator = {
+  CONTAINS: "CONTAINS",
+  EQUAL: "EQUAL",
+  EXCLUSIVE: "EXCLUSIVE",
+  GREATER_THAN: "GREATER_THAN",
+  GREATER_THAN_OR_EQUAL: "GREATER_THAN_OR_EQUAL",
+  INCLUSIVE: "INCLUSIVE",
+  LESS_THAN: "LESS_THAN",
+  LESS_THAN_OR_EQUAL: "LESS_THAN_OR_EQUAL",
+} as const;
+/**
+ * @public
+ */
+export type IntentFilterComparisonOperator =
+  (typeof IntentFilterComparisonOperator)[keyof typeof IntentFilterComparisonOperator];
 
 /**
  * @public

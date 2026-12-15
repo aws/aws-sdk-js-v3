@@ -47,13 +47,20 @@ export interface GetConfigurationSetCommandOutput extends GetConfigurationSetRes
  * // { // GetConfigurationSetResponse
  * //   ConfigurationSetName: "STRING_VALUE",
  * //   TrackingOptions: { // TrackingOptions
- * //     CustomRedirectDomain: "STRING_VALUE", // required
+ * //     CustomRedirectDomain: "STRING_VALUE",
  * //     HttpsPolicy: "REQUIRE" || "REQUIRE_OPEN_ONLY" || "OPTIONAL",
+ * //     MessageThreading: { // MessageThreading
+ * //       Status: "ENABLED" || "DISABLED",
+ * //       ReplyToLocalPartPrefix: "STRING_VALUE",
+ * //       ReplyToDisplayName: "STRING_VALUE",
+ * //       ReplyRuleSetArn: "STRING_VALUE",
+ * //     },
  * //   },
  * //   DeliveryOptions: { // DeliveryOptions
  * //     TlsPolicy: "REQUIRE" || "OPTIONAL",
  * //     SendingPoolName: "STRING_VALUE",
  * //     MaxDeliverySeconds: Number("long"),
+ * //     SharedPoolDeliveryMode: "GLOBAL" || "REGIONAL" || "ACCOUNT",
  * //   },
  * //   ReputationOptions: { // ReputationOptions
  * //     ReputationMetricsEnabled: true || false,

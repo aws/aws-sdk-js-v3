@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer, StreamingBlobPayloadInputTypes } from "@smithy/types";
 
 import { _ep0, _mw10, command } from "../commandBuilder";
-import type { PutObjectAnnotationOutput, PutObjectAnnotationRequest } from "../models/models_0";
+import type { PutObjectAnnotationOutput } from "../models/models_0";
+import type { PutObjectAnnotationRequest } from "../models/models_1";
 import { PutObjectAnnotation$ } from "../schemas/schemas_0";
 
 /**

@@ -77,6 +77,7 @@ export interface DeleteDBClusterAutomatedBackupCommandOutput extends DeleteDBClu
  * //         Value: "STRING_VALUE",
  * //       },
  * //     ],
+ * //     CustomDataGroupPresent: true || false,
  * //   },
  * // };
  *

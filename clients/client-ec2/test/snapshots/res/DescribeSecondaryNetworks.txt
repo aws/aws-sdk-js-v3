@@ -42,6 +42,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <type>
                 __Type__
             </type>
+            <vlanMode>
+                __VlanMode__
+            </vlanMode>
             <state>
                 __State__
             </state>
@@ -118,6 +121,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </value>
                 </item>
             </tagSet>
+            <availabilityZone>
+                __AvailabilityZone__
+            </availabilityZone>
+            <availabilityZoneId>
+                __AvailabilityZoneId__
+            </availabilityZoneId>
+            <defaultNativeVlan>
+                0
+            </defaultNativeVlan>
         </item>
         <item>
             <secondaryNetworkId>
@@ -132,6 +144,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <type>
                 __Type__
             </type>
+            <vlanMode>
+                __VlanMode__
+            </vlanMode>
             <state>
                 __State__
             </state>
@@ -208,6 +223,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </value>
                 </item>
             </tagSet>
+            <availabilityZone>
+                __AvailabilityZone__
+            </availabilityZone>
+            <availabilityZoneId>
+                __AvailabilityZoneId__
+            </availabilityZoneId>
+            <defaultNativeVlan>
+                0
+            </defaultNativeVlan>
         </item>
         <item>
             <secondaryNetworkId>
@@ -222,6 +246,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <type>
                 __Type__
             </type>
+            <vlanMode>
+                __VlanMode__
+            </vlanMode>
             <state>
                 __State__
             </state>
@@ -298,6 +325,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </value>
                 </item>
             </tagSet>
+            <availabilityZone>
+                __AvailabilityZone__
+            </availabilityZone>
+            <availabilityZoneId>
+                __AvailabilityZoneId__
+            </availabilityZoneId>
+            <defaultNativeVlan>
+                0
+            </defaultNativeVlan>
         </item>
     </secondaryNetworkSet>
     <nextToken>
@@ -314,6 +350,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       SecondaryNetworkArn: "__SecondaryNetworkArn__",
       OwnerId: "__OwnerId__",
       Type: "__Type__",
+      VlanMode: "__VlanMode__",
       State: "__State__",
       StateReason: "__StateReason__",
       Ipv4CidrBlockAssociations: [
@@ -349,13 +386,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Key: "__Key__",
           Value: "__Value__"
         }
-      ]
+      ],
+      AvailabilityZone: "__AvailabilityZone__",
+      AvailabilityZoneId: "__AvailabilityZoneId__",
+      DefaultNativeVlan: (number) 0
     },
     {
       SecondaryNetworkId: "__SecondaryNetworkId__",
       SecondaryNetworkArn: "__SecondaryNetworkArn__",
       OwnerId: "__OwnerId__",
       Type: "__Type__",
+      VlanMode: "__VlanMode__",
       State: "__State__",
       StateReason: "__StateReason__",
       Ipv4CidrBlockAssociations: [
@@ -391,13 +432,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Key: "__Key__",
           Value: "__Value__"
         }
-      ]
+      ],
+      AvailabilityZone: "__AvailabilityZone__",
+      AvailabilityZoneId: "__AvailabilityZoneId__",
+      DefaultNativeVlan: (number) 0
     },
     {
       SecondaryNetworkId: "__SecondaryNetworkId__",
       SecondaryNetworkArn: "__SecondaryNetworkArn__",
       OwnerId: "__OwnerId__",
       Type: "__Type__",
+      VlanMode: "__VlanMode__",
       State: "__State__",
       StateReason: "__StateReason__",
       Ipv4CidrBlockAssociations: [
@@ -433,7 +478,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Key: "__Key__",
           Value: "__Value__"
         }
-      ]
+      ],
+      AvailabilityZone: "__AvailabilityZone__",
+      AvailabilityZoneId: "__AvailabilityZoneId__",
+      DefaultNativeVlan: (number) 0
     }
   ],
   NextToken: "__NextToken__",

@@ -66,6 +66,11 @@ export interface CreatePodIdentityAssociationCommandOutput extends CreatePodIden
  *   disableSessionTags: true || false,
  *   targetRoleArn: "STRING_VALUE",
  *   policy: "STRING_VALUE",
+ *   workloadIdentityConfig: { // WorkloadIdentityConfigRequest
+ *     enabled: true || false,
+ *     templateArn: "STRING_VALUE",
+ *     providerArn: "STRING_VALUE",
+ *   },
  * };
  * const command = new CreatePodIdentityAssociationCommand(input);
  * const response = await client.send(command);
@@ -87,6 +92,11 @@ export interface CreatePodIdentityAssociationCommandOutput extends CreatePodIden
  * //     targetRoleArn: "STRING_VALUE",
  * //     externalId: "STRING_VALUE",
  * //     policy: "STRING_VALUE",
+ * //     workloadIdentityConfig: { // WorkloadIdentityConfigResponse
+ * //       enabled: true || false,
+ * //       templateArn: "STRING_VALUE",
+ * //       providerArn: "STRING_VALUE",
+ * //     },
  * //   },
  * // };
  *

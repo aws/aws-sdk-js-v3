@@ -33,6 +33,11 @@ import {
   CreateReservationCommand,
 } from "./commands/CreateReservationCommand";
 import {
+  type CreateRoleAssociationCommandInput,
+  type CreateRoleAssociationCommandOutput,
+  CreateRoleAssociationCommand,
+} from "./commands/CreateRoleAssociationCommand";
+import {
   type CreateScheduledActionCommandInput,
   type CreateScheduledActionCommandOutput,
   CreateScheduledActionCommand,
@@ -78,6 +83,11 @@ import {
   DeleteResourcePolicyCommand,
 } from "./commands/DeleteResourcePolicyCommand";
 import {
+  type DeleteRoleAssociationCommandInput,
+  type DeleteRoleAssociationCommandOutput,
+  DeleteRoleAssociationCommand,
+} from "./commands/DeleteRoleAssociationCommand";
+import {
   type DeleteScheduledActionCommandInput,
   type DeleteScheduledActionCommandOutput,
   DeleteScheduledActionCommand,
@@ -117,6 +127,11 @@ import {
   type GetEndpointAccessCommandOutput,
   GetEndpointAccessCommand,
 } from "./commands/GetEndpointAccessCommand";
+import {
+  type GetExpressConfigurationCommandInput,
+  type GetExpressConfigurationCommandOutput,
+  GetExpressConfigurationCommand,
+} from "./commands/GetExpressConfigurationCommand";
 import {
   type GetIdentityCenterAuthTokenCommandInput,
   type GetIdentityCenterAuthTokenCommandOutput,
@@ -209,6 +224,11 @@ import {
   ListReservationsCommand,
 } from "./commands/ListReservationsCommand";
 import {
+  type ListRoleAssociationsCommandInput,
+  type ListRoleAssociationsCommandOutput,
+  ListRoleAssociationsCommand,
+} from "./commands/ListRoleAssociationsCommand";
+import {
   type ListScheduledActionsCommandInput,
   type ListScheduledActionsCommandOutput,
   ListScheduledActionsCommand,
@@ -294,6 +314,11 @@ import {
   UpdateEndpointAccessCommand,
 } from "./commands/UpdateEndpointAccessCommand";
 import {
+  type UpdateExpressConfigurationCommandInput,
+  type UpdateExpressConfigurationCommandOutput,
+  UpdateExpressConfigurationCommand,
+} from "./commands/UpdateExpressConfigurationCommand";
+import {
   type UpdateLakehouseConfigurationCommandInput,
   type UpdateLakehouseConfigurationCommandOutput,
   UpdateLakehouseConfigurationCommand,
@@ -350,6 +375,7 @@ const commands = {
   CreateEndpointAccessCommand,
   CreateNamespaceCommand,
   CreateReservationCommand,
+  CreateRoleAssociationCommand,
   CreateScheduledActionCommand,
   CreateSnapshotCommand,
   CreateSnapshotCopyConfigurationCommand,
@@ -359,6 +385,7 @@ const commands = {
   DeleteEndpointAccessCommand,
   DeleteNamespaceCommand,
   DeleteResourcePolicyCommand,
+  DeleteRoleAssociationCommand,
   DeleteScheduledActionCommand,
   DeleteSnapshotCommand,
   DeleteSnapshotCopyConfigurationCommand,
@@ -367,6 +394,7 @@ const commands = {
   GetCredentialsCommand,
   GetCustomDomainAssociationCommand,
   GetEndpointAccessCommand,
+  GetExpressConfigurationCommand,
   GetIdentityCenterAuthTokenCommand,
   GetNamespaceCommand,
   GetRecoveryPointCommand,
@@ -386,6 +414,7 @@ const commands = {
   ListRecoveryPointsCommand,
   ListReservationOfferingsCommand,
   ListReservationsCommand,
+  ListRoleAssociationsCommand,
   ListScheduledActionsCommand,
   ListSnapshotCopyConfigurationsCommand,
   ListSnapshotsCommand,
@@ -403,6 +432,7 @@ const commands = {
   UntagResourceCommand,
   UpdateCustomDomainAssociationCommand,
   UpdateEndpointAccessCommand,
+  UpdateExpressConfigurationCommand,
   UpdateLakehouseConfigurationCommand,
   UpdateNamespaceCommand,
   UpdateScheduledActionCommand,
@@ -519,6 +549,23 @@ export interface RedshiftServerless {
     args: CreateReservationCommandInput,
     options: RedshiftServerlessRequestOptions,
     cb: (err: any, data?: CreateReservationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateRoleAssociationCommand}
+   */
+  createRoleAssociation(
+    args: CreateRoleAssociationCommandInput,
+    options?: RedshiftServerlessRequestOptions
+  ): Promise<CreateRoleAssociationCommandOutput>;
+  createRoleAssociation(
+    args: CreateRoleAssociationCommandInput,
+    cb: (err: any, data?: CreateRoleAssociationCommandOutput) => void
+  ): void;
+  createRoleAssociation(
+    args: CreateRoleAssociationCommandInput,
+    options: RedshiftServerlessRequestOptions,
+    cb: (err: any, data?: CreateRoleAssociationCommandOutput) => void
   ): void;
 
   /**
@@ -675,6 +722,23 @@ export interface RedshiftServerless {
   ): void;
 
   /**
+   * @see {@link DeleteRoleAssociationCommand}
+   */
+  deleteRoleAssociation(
+    args: DeleteRoleAssociationCommandInput,
+    options?: RedshiftServerlessRequestOptions
+  ): Promise<DeleteRoleAssociationCommandOutput>;
+  deleteRoleAssociation(
+    args: DeleteRoleAssociationCommandInput,
+    cb: (err: any, data?: DeleteRoleAssociationCommandOutput) => void
+  ): void;
+  deleteRoleAssociation(
+    args: DeleteRoleAssociationCommandInput,
+    options: RedshiftServerlessRequestOptions,
+    cb: (err: any, data?: DeleteRoleAssociationCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteScheduledActionCommand}
    */
   deleteScheduledAction(
@@ -809,6 +873,24 @@ export interface RedshiftServerless {
     args: GetEndpointAccessCommandInput,
     options: RedshiftServerlessRequestOptions,
     cb: (err: any, data?: GetEndpointAccessCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetExpressConfigurationCommand}
+   */
+  getExpressConfiguration(): Promise<GetExpressConfigurationCommandOutput>;
+  getExpressConfiguration(
+    args: GetExpressConfigurationCommandInput,
+    options?: RedshiftServerlessRequestOptions
+  ): Promise<GetExpressConfigurationCommandOutput>;
+  getExpressConfiguration(
+    args: GetExpressConfigurationCommandInput,
+    cb: (err: any, data?: GetExpressConfigurationCommandOutput) => void
+  ): void;
+  getExpressConfiguration(
+    args: GetExpressConfigurationCommandInput,
+    options: RedshiftServerlessRequestOptions,
+    cb: (err: any, data?: GetExpressConfigurationCommandOutput) => void
   ): void;
 
   /**
@@ -1143,6 +1225,23 @@ export interface RedshiftServerless {
   ): void;
 
   /**
+   * @see {@link ListRoleAssociationsCommand}
+   */
+  listRoleAssociations(
+    args: ListRoleAssociationsCommandInput,
+    options?: RedshiftServerlessRequestOptions
+  ): Promise<ListRoleAssociationsCommandOutput>;
+  listRoleAssociations(
+    args: ListRoleAssociationsCommandInput,
+    cb: (err: any, data?: ListRoleAssociationsCommandOutput) => void
+  ): void;
+  listRoleAssociations(
+    args: ListRoleAssociationsCommandInput,
+    options: RedshiftServerlessRequestOptions,
+    cb: (err: any, data?: ListRoleAssociationsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListScheduledActionsCommand}
    */
   listScheduledActions(): Promise<ListScheduledActionsCommandOutput>;
@@ -1436,6 +1535,24 @@ export interface RedshiftServerless {
     args: UpdateEndpointAccessCommandInput,
     options: RedshiftServerlessRequestOptions,
     cb: (err: any, data?: UpdateEndpointAccessCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateExpressConfigurationCommand}
+   */
+  updateExpressConfiguration(): Promise<UpdateExpressConfigurationCommandOutput>;
+  updateExpressConfiguration(
+    args: UpdateExpressConfigurationCommandInput,
+    options?: RedshiftServerlessRequestOptions
+  ): Promise<UpdateExpressConfigurationCommandOutput>;
+  updateExpressConfiguration(
+    args: UpdateExpressConfigurationCommandInput,
+    cb: (err: any, data?: UpdateExpressConfigurationCommandOutput) => void
+  ): void;
+  updateExpressConfiguration(
+    args: UpdateExpressConfigurationCommandInput,
+    options: RedshiftServerlessRequestOptions,
+    cb: (err: any, data?: UpdateExpressConfigurationCommandOutput) => void
   ): void;
 
   /**

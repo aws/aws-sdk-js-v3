@@ -1,6 +1,7 @@
 // smithy-typescript generated code
 import type {
   AuthenticationType,
+  CatalogDiscoveryMode,
   Comparator,
   Compatibility,
   ConnectionPropertyKey,
@@ -9,6 +10,7 @@ import type {
   ContentType,
   CsvHeaderOption,
   CsvSerdeOption,
+  DataQualityEngine,
   DataQualityEvaluationConfigLevel,
   DataQualityEvaluationConfigManagedRuleset,
   DataQualityEvaluationConfigTrigger,
@@ -20,15 +22,18 @@ import type {
   HTTPMethod,
   IcebergUpdateAction,
   InclusionAnnotationValue,
+  IntegrationStatus,
   IntegrationType,
   JobMode,
+  ObservationConfiguration,
+  ObservationMode,
   Permission,
   RecommendationMode,
   ResourceAction,
   ResourceShareType,
   ResourceState,
   SchemaVersionStatus,
-  SearchFilterOperator,
+  SearchFilterComparator,
   SearchSortOrder,
   Sort,
   SourceControlAuthStrategy,
@@ -43,7 +48,9 @@ import type {
   Aggregate,
   AmazonRedshiftSource,
   AmazonRedshiftTarget,
-  AssetTypeFormReference,
+  AssetFormEntry,
+  AssetFormInput,
+  AssetsExport,
   AthenaConnectorSource,
   AuthenticationConfigurationInput,
   AutoUpgradeMetadata,
@@ -51,7 +58,6 @@ import type {
   CatalogDeltaSource,
   CatalogHudiSource,
   CatalogIcebergSource,
-  CatalogInput,
   CatalogKafkaSource,
   CatalogKinesisSource,
   CatalogSource,
@@ -61,7 +67,11 @@ import type {
   ConnectorDataTarget,
   CrawlerTargets,
   CustomCode,
+  DataQualityAggregatedMetrics,
+  DataQualityAnalyzerResult,
   DataQualityEvaluationRunAdditionalRunOptions,
+  DataQualityObservation,
+  DataQualityRuleResult,
   DataSource,
   DirectJDBCSource,
   DirectKafkaSource,
@@ -141,10 +151,13 @@ import type {
   SplitFields,
   StorageDescriptor,
   TableOptimizerConfiguration,
+  TableOptimizerRun,
   Trigger,
   Union,
 } from "./models_0";
 import type {
+  CatalogDiscoveryError,
+  CatalogInput,
   ColumnStatistics,
   ConnectionInput,
   ConnectorProperty,
@@ -155,13 +168,17 @@ import type {
   IcebergPartitionSpec,
   IcebergSchema,
   IcebergSortOrder,
+  IntegrationConfig,
+  IntegrationError,
   ProfileConfiguration,
   RegistryId,
   RestConfiguration,
+  Session,
   SourceProcessingProperties,
   SourceTableConfig,
   TableIdentifier,
   TableInput,
+  Tag,
   TargetProcessingProperties,
   TargetTableConfig,
   TransformParameters,
@@ -176,6 +193,9 @@ import type {
   JobBookmarkEntry,
   RLSProperties,
   SchemaVersionNumber,
+  Statement,
+  StatisticSummary,
+  SystemTableEncryptionConfiguration,
   ViewDefinition,
   ViewValidation,
 } from "./models_2";
@@ -183,24 +203,729 @@ import type {
 /**
  * @public
  */
-export interface PutAssetTypeResponse {
+export interface ListSessionsResponse {
   /**
-   * <p>The identifier of the asset type.</p>
+   * <p>Returns the ID of the session. </p>
    * @public
    */
-  Id?: string | undefined;
+  Ids?: string[] | undefined;
 
   /**
-   * <p>The name of the asset type.</p>
+   * <p>Returns the session object. </p>
+   * @public
+   */
+  Sessions?: Session[] | undefined;
+
+  /**
+   * <p>The token for the next set of results, or null if there are no more result. </p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListStatementsRequest {
+  /**
+   * <p>The Session ID of the statements.</p>
+   * @public
+   */
+  SessionId: string | undefined;
+
+  /**
+   * <p>The origin of the request to list statements.</p>
+   * @public
+   */
+  RequestOrigin?: string | undefined;
+
+  /**
+   * <p>A continuation token, if this is a continuation call.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListStatementsResponse {
+  /**
+   * <p>Returns the list of statements.</p>
+   * @public
+   */
+  Statements?: Statement[] | undefined;
+
+  /**
+   * <p>A continuation token, if not all statements have yet been returned.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTableOptimizerRunsRequest {
+  /**
+   * <p>The Catalog ID of the table.</p>
+   * @public
+   */
+  CatalogId: string | undefined;
+
+  /**
+   * <p>The name of the database in the catalog in which the table resides.</p>
+   * @public
+   */
+  DatabaseName: string | undefined;
+
+  /**
+   * <p>The name of the table.</p>
+   * @public
+   */
+  TableName: string | undefined;
+
+  /**
+   * <p>The type of table optimizer.</p>
+   * @public
+   */
+  Type: TableOptimizerType | undefined;
+
+  /**
+   * <p>The maximum number of optimizer runs to return on each call.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>A continuation token, if this is a continuation call.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTableOptimizerRunsResponse {
+  /**
+   * <p>The Catalog ID of the table.</p>
+   * @public
+   */
+  CatalogId?: string | undefined;
+
+  /**
+   * <p>The name of the database in the catalog in which the table resides.</p>
+   * @public
+   */
+  DatabaseName?: string | undefined;
+
+  /**
+   * <p>The name of the table.</p>
+   * @public
+   */
+  TableName?: string | undefined;
+
+  /**
+   * <p>A continuation token for paginating the returned list of optimizer runs, returned if the current segment of the list is not the last.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>A list of the optimizer runs associated with a table.</p>
+   * @public
+   */
+  TableOptimizerRuns?: TableOptimizerRun[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTriggersRequest {
+  /**
+   * <p>A continuation token, if this is a continuation request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p> The name of the job for which to retrieve triggers. The trigger that can start this job
+   *       is returned. If there is no such trigger, all triggers are returned.</p>
+   * @public
+   */
+  DependentJobName?: string | undefined;
+
+  /**
+   * <p>The maximum size of a list to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>Specifies to return only these tagged resources.</p>
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTriggersResponse {
+  /**
+   * <p>The names of all triggers in the account, or the triggers with the specified tags.</p>
+   * @public
+   */
+  TriggerNames?: string[] | undefined;
+
+  /**
+   * <p>A continuation token, if the returned list does not contain the
+   *       last metric available.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUsageProfilesRequest {
+  /**
+   * <p>A continuation token, included if this is a continuation call.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of usage profiles to return in a single response.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>Describes an Glue usage profile.</p>
+ * @public
+ */
+export interface UsageProfileDefinition {
+  /**
+   * <p>The name of the usage profile.</p>
    * @public
    */
   Name?: string | undefined;
 
   /**
-   * <p>The forms that make up the asset type, keyed by form name.</p>
+   * <p>A description of the usage profile.</p>
    * @public
    */
-  Forms?: Record<string, AssetTypeFormReference> | undefined;
+  Description?: string | undefined;
+
+  /**
+   * <p>The date and time when the usage profile was created.</p>
+   * @public
+   */
+  CreatedOn?: Date | undefined;
+
+  /**
+   * <p>The date and time when the usage profile was last modified.</p>
+   * @public
+   */
+  LastModifiedOn?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUsageProfilesResponse {
+  /**
+   * <p>A list of usage profile (<code>UsageProfileDefinition</code>) objects.</p>
+   * @public
+   */
+  Profiles?: UsageProfileDefinition[] | undefined;
+
+  /**
+   * <p>A continuation token, present if the current list segment is not the last.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListWorkflowsRequest {
+  /**
+   * <p>A continuation token, if this is a continuation request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum size of a list to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListWorkflowsResponse {
+  /**
+   * <p>List of names of workflows in the account.</p>
+   * @public
+   */
+  Workflows?: string[] | undefined;
+
+  /**
+   * <p>A continuation token, if not all workflow names have been returned.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyIntegrationRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) for the integration.</p>
+   * @public
+   */
+  IntegrationIdentifier: string | undefined;
+
+  /**
+   * <p>A description of the integration.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>Selects source tables for the integration using Maxwell filter syntax.</p>
+   * @public
+   */
+  DataFilter?: string | undefined;
+
+  /**
+   * <p>The configuration settings for the integration. Currently, only the RefreshInterval can be modified. </p>
+   * @public
+   */
+  IntegrationConfig?: IntegrationConfig | undefined;
+
+  /**
+   * <p>A unique name for an integration in Glue.</p>
+   * @public
+   */
+  IntegrationName?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyIntegrationResponse {
+  /**
+   * <p>The ARN of the source for the integration.</p>
+   * @public
+   */
+  SourceArn: string | undefined;
+
+  /**
+   * <p>The ARN of the target for the integration.</p>
+   * @public
+   */
+  TargetArn: string | undefined;
+
+  /**
+   * <p>A unique name for an integration in Glue.</p>
+   * @public
+   */
+  IntegrationName: string | undefined;
+
+  /**
+   * <p>A description of the integration.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) for the integration.</p>
+   * @public
+   */
+  IntegrationArn: string | undefined;
+
+  /**
+   * <p>The ARN of a KMS key used for encrypting the channel.</p>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+
+  /**
+   * <p>An optional set of non-secret key–value pairs that contains additional contextual information for encryption.</p>
+   * @public
+   */
+  AdditionalEncryptionContext?: Record<string, string> | undefined;
+
+  /**
+   * <p>Metadata assigned to the resource consisting of a list of key-value pairs.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The status of the integration being modified.</p>
+   *          <p>The possible statuses are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>CREATING: The integration is being created.</p>
+   *             </li>
+   *             <li>
+   *                <p>ACTIVE: The integration creation succeeds.</p>
+   *             </li>
+   *             <li>
+   *                <p>MODIFYING: The integration is being modified.</p>
+   *             </li>
+   *             <li>
+   *                <p>FAILED: The integration creation fails. </p>
+   *             </li>
+   *             <li>
+   *                <p>DELETING: The integration is deleted.</p>
+   *             </li>
+   *             <li>
+   *                <p>SYNCING: The integration is synchronizing.</p>
+   *             </li>
+   *             <li>
+   *                <p>NEEDS_ATTENTION: The integration needs attention, such as synchronization.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status: IntegrationStatus | undefined;
+
+  /**
+   * <p>The time when the integration was created, in UTC.</p>
+   * @public
+   */
+  CreateTime: Date | undefined;
+
+  /**
+   * <p>A list of errors associated with the integration modification.</p>
+   * @public
+   */
+  Errors?: IntegrationError[] | undefined;
+
+  /**
+   * <p>Selects source tables for the integration using Maxwell filter syntax.</p>
+   * @public
+   */
+  DataFilter?: string | undefined;
+
+  /**
+   * <p>The updated configuration settings for the integration.</p>
+   * @public
+   */
+  IntegrationConfig?: IntegrationConfig | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PostLineageEventRequest {
+  /**
+   * <p>The lineage event that you want to post, in OpenLineage format. Supported event types are run events and dataset events.</p>
+   * @public
+   */
+  Event: string | undefined;
+}
+
+/**
+ * <p>The response of the <code>PostLineageEvent</code> operation. The operation returns no data.</p>
+ * @public
+ */
+export interface PostLineageEventResponse {}
+
+/**
+ * <p>The run configuration for a data quality result.</p>
+ * @public
+ */
+export interface DataQualityConfigurationV2 {
+  /**
+   * <p>Whether observations are enabled for the run. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ALL</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>NONE</code>
+   *                </p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ObservationsEnabled?: ObservationConfiguration | undefined;
+
+  /**
+   * <p>The observation mode for the run. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SCHEDULED</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIXED</code>
+   *                </p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ObservationMode?: ObservationMode | undefined;
+}
+
+/**
+ * <p></p>
+ * @public
+ */
+export interface DataQualityTelemetry {
+  /**
+   * <p></p>
+   * @public
+   */
+  VcpuHours?: number | undefined;
+
+  /**
+   * <p></p>
+   * @public
+   */
+  FlagsEnabled?: Record<string, string> | undefined;
+
+  /**
+   * <p></p>
+   * @public
+   */
+  LibraryVersion?: string | undefined;
+
+  /**
+   * <p></p>
+   * @public
+   */
+  SparkVersion?: string | undefined;
+
+  /**
+   * <p></p>
+   * @public
+   */
+  HostRuntimeVersion?: string | undefined;
+
+  /**
+   * <p></p>
+   * @public
+   */
+  Engine?: DataQualityEngine | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PublishDataQualityResultV2Request {
+  /**
+   * <p>The dimensions for the result.</p>
+   * @public
+   */
+  Dimensions: Record<string, string> | undefined;
+
+  /**
+   * <p>The tags for the result.</p>
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The time execution started for the result.</p>
+   * @public
+   */
+  ExecutionStartedOn?: Date | undefined;
+
+  /**
+   * <p>The time execution completed for the result.</p>
+   * @public
+   */
+  ExecutionCompletedOn?: Date | undefined;
+
+  /**
+   * <p>The score for the result.</p>
+   * @public
+   */
+  Score: number | undefined;
+
+  /**
+   * <p>The rule level results.</p>
+   * @public
+   */
+  RuleResults: DataQualityRuleResult[] | undefined;
+
+  /**
+   * <p>The analyzer level results.</p>
+   * @public
+   */
+  AnalyzerResults?: DataQualityAnalyzerResult[] | undefined;
+
+  /**
+   * <p>The observations for the result.</p>
+   * @public
+   */
+  Observations?: DataQualityObservation[] | undefined;
+
+  /**
+   * <p>The aggregated metrics for the result.</p>
+   * @public
+   */
+  AggregatedMetrics?: DataQualityAggregatedMetrics | undefined;
+
+  /**
+   * <p>The statistics for the result.</p>
+   * @public
+   */
+  Statistics?: StatisticSummary[] | undefined;
+
+  /**
+   * <p>The run configuration for the result.</p>
+   * @public
+   */
+  RunConfiguration?: DataQualityConfigurationV2 | undefined;
+
+  /**
+   * <p>The client token for the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The evaluation context for the result.</p>
+   * @public
+   */
+  EvaluationContext: string | undefined;
+
+  /**
+   * <p>The descriptors for the result.</p>
+   * @public
+   */
+  Descriptors?: Record<string, string> | undefined;
+
+  /**
+   * <p>The ruleset name for the result.</p>
+   * @public
+   */
+  RulesetName?: string | undefined;
+
+  /**
+   * <p>The security configuration for the result.</p>
+   * @public
+   */
+  DataQualitySecurityConfiguration?: string | undefined;
+
+  /**
+   * <p></p>
+   * @public
+   */
+  Telemetry?: DataQualityTelemetry | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PublishDataQualityResultV2Response {
+  /**
+   * <p>The ID of the result.</p>
+   * @public
+   */
+  ResultId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutAssetRequest {
+  /**
+   * <p>The identifier of the asset type for the asset. This field is required.</p>
+   * @public
+   */
+  AssetTypeIdentifier?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the asset. If an asset with this identifier already exists, it is updated.</p>
+   * @public
+   */
+  Identifier: string | undefined;
+
+  /**
+   * <p>The name of the asset.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the asset.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The forms to set on the asset, keyed by form name. Each entry specifies the form type and its JSON content.</p>
+   * @public
+   */
+  Forms: Record<string, AssetFormInput> | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutAssetResponse {
+  /**
+   * <p>The unique identifier of the asset.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the asset.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the asset.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The identifier of the asset type for this asset.</p>
+   * @public
+   */
+  AssetTypeId: string | undefined;
+
+  /**
+   * <p>The timestamp at which the asset was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The forms attached to the asset, keyed by form name.</p>
+   * @public
+   */
+  Forms?: Record<string, AssetFormEntry> | undefined;
 }
 
 /**
@@ -238,10 +963,10 @@ export interface PutAttachmentRequest {
   Content: string | undefined;
 
   /**
-   * <p>The identifier of the form type for this attachment.</p>
+   * <p>The identifier of the form type for this attachment. This field is required.</p>
    * @public
    */
-  FormTypeId: string | undefined;
+  FormTypeIdentifier?: string | undefined;
 
   /**
    * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
@@ -258,7 +983,7 @@ export interface PutAttachmentResponse {
    * <p>The unique identifier of the asset.</p>
    * @public
    */
-  AssetIdentifier?: string | undefined;
+  AssetId?: string | undefined;
 
   /**
    * <p>The name of the iterable form, if the attachment targets an item.</p>
@@ -270,7 +995,7 @@ export interface PutAttachmentResponse {
    * <p>The identifier of the item within the iterable form, if applicable.</p>
    * @public
    */
-  ItemIdentifier?: string | undefined;
+  ItemId?: string | undefined;
 
   /**
    * <p>The name of the attachment.</p>
@@ -279,10 +1004,45 @@ export interface PutAttachmentResponse {
   AttachmentName?: string | undefined;
 
   /**
+   * <p>The JSON content of the form that was attached.</p>
+   * @public
+   */
+  Content?: string | undefined;
+
+  /**
    * <p>The identifier of the form type for this attachment.</p>
    * @public
    */
   FormTypeId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutCatalogDiscoveryInput {
+  /**
+   * <p>The catalog discovery mode to set. Valid values are <code>OPTED_IN</code> and <code>OPTED_OUT</code>. This field is required.</p>
+   * @public
+   */
+  Mode?: CatalogDiscoveryMode | undefined;
+}
+
+/**
+ * <p>The catalog discovery mode returned by the <code>PutCatalogDiscovery</code> operation.</p>
+ * @public
+ */
+export interface PutCatalogDiscoveryOutput {
+  /**
+   * <p>The catalog discovery mode that is set.</p>
+   * @public
+   */
+  Mode?: CatalogDiscoveryMode | undefined;
+
+  /**
+   * <p>The problems that occurred while Glue set up the change and that you can fix, such as a missing permission. The mode is still set. After you fix a problem, call <code>PutCatalogDiscovery</code> again with the same mode to run the setup again. The list is empty when nothing failed.</p>
+   * @public
+   */
+  Errors?: CatalogDiscoveryError[] | undefined;
 }
 
 /**
@@ -309,26 +1069,74 @@ export interface PutDataCatalogEncryptionSettingsRequest {
 export interface PutDataCatalogEncryptionSettingsResponse {}
 
 /**
+ * <p>The export setting for data quality results.</p>
  * @public
  */
-export interface PutDataCatalogExportConfigurationInput {
+export interface DataQualityExport {
   /**
-   * <p>The export setting for the data catalog. Specify <code>ENABLED</code> to start exporting catalog metadata to S3 Tables, or <code>DISABLED</code> to stop exporting. This field is required.</p>
+   * <p>Whether data quality results are exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>
    * @public
    */
-  ExportSetting: ExportSetting | undefined;
+  S3TablesExport?: ExportSetting | undefined;
+}
 
+/**
+ * <p>The export setting for lineage events.</p>
+ * @public
+ */
+export interface LineageExport {
   /**
-   * <p>The encryption configuration for the exported data. If not specified, the default encryption settings are used.</p>
+   * <p>Whether lineage events are exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>
+   * @public
+   */
+  S3TablesExport?: ExportSetting | undefined;
+}
+
+/**
+ * <p>The S3 Tables configuration for a data catalog export.</p>
+ * @public
+ */
+export interface S3TablesConfiguration {
+  /**
+   * <p>The encryption configuration for the table bucket that holds the exported catalog metadata. It applies only when Glue creates the table bucket.</p>
    * @public
    */
   EncryptionConfiguration?: ExportEncryptionConfiguration | undefined;
+}
 
+/**
+ * @public
+ */
+export interface PutDataCatalogExportConfigurationInput {
   /**
    * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
    * @public
    */
   ClientToken?: string | undefined;
+
+  /**
+   * <p>The S3 Tables configuration for the export. The encryption configuration applies only when Glue creates the table bucket that holds the exported catalog metadata. If not specified, the default encryption settings are used.</p>
+   * @public
+   */
+  S3TablesConfiguration?: S3TablesConfiguration | undefined;
+
+  /**
+   * <p>The export setting for asset metadata. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting asset metadata to S3 Tables, or to <code>DISABLED</code> to stop exporting.</p>
+   * @public
+   */
+  Assets?: AssetsExport | undefined;
+
+  /**
+   * <p>The export setting for lineage events. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting lineage events to the <code>lineage.events</code> table in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting.</p>
+   * @public
+   */
+  Lineage?: LineageExport | undefined;
+
+  /**
+   * <p>The export setting for data quality results. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting Glue Data Quality results to tables in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting. Results produced before the export is enabled are not exported.</p>
+   * @public
+   */
+  DataQuality?: DataQualityExport | undefined;
 }
 
 /**
@@ -337,16 +1145,28 @@ export interface PutDataCatalogExportConfigurationInput {
  */
 export interface PutDataCatalogExportConfigurationOutput {
   /**
-   * <p>The export setting for the data catalog.</p>
+   * <p>The S3 Tables configuration for the export.</p>
    * @public
    */
-  ExportSetting?: ExportSetting | undefined;
+  S3TablesConfiguration?: S3TablesConfiguration | undefined;
 
   /**
-   * <p>The encryption configuration for the exported data.</p>
+   * <p>The export setting for asset metadata.</p>
    * @public
    */
-  EncryptionConfiguration?: ExportEncryptionConfiguration | undefined;
+  Assets?: AssetsExport | undefined;
+
+  /**
+   * <p>The export setting for lineage events.</p>
+   * @public
+   */
+  Lineage?: LineageExport | undefined;
+
+  /**
+   * <p>The export setting for data quality results.</p>
+   * @public
+   */
+  DataQuality?: DataQualityExport | undefined;
 }
 
 /**
@@ -1337,10 +2157,10 @@ export interface SearchAttributeFilter {
   Attribute: string | undefined;
 
   /**
-   * <p>The comparison operator. Valid values are <code>equals</code>, <code>greaterThan</code>, <code>greaterThanOrEquals</code>, <code>lessThan</code>, <code>lessThanOrEquals</code>, and <code>notExists</code>.</p>
+   * <p>The comparison operator. Valid values are <code>EQUALS</code>, <code>GREATER_THAN</code>, <code>GREATER_THAN_OR_EQUALS</code>, <code>LESS_THAN</code>, <code>LESS_THAN_OR_EQUALS</code>, and <code>NOT_EXISTS</code>. This field is required.</p>
    * @public
    */
-  Operator: SearchFilterOperator | undefined;
+  Comparator?: SearchFilterComparator | undefined;
 
   /**
    * <p>The value to compare against.</p>
@@ -1445,13 +2265,19 @@ export interface SearchResultItem {
    * <p>The name of the matched asset.</p>
    * @public
    */
-  AssetName?: string | undefined;
+  Name?: string | undefined;
 
   /**
    * <p>The description of the matched asset.</p>
    * @public
    */
-  AssetDescription?: string | undefined;
+  Description?: string | undefined;
+
+  /**
+   * <p>The timestamp at which the matched asset was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
 
   /**
    * <p>The timestamp at which the matched asset was last updated.</p>
@@ -3674,7 +4500,7 @@ export interface UpdateGlossaryRequest {
   Name?: string | undefined;
 
   /**
-   * <p>The updated description of the glossary.</p>
+   * The new description. Omit it to keep the current description; set it to an empty string to clear it.
    * @public
    */
   Description?: string | undefined;
@@ -3726,13 +4552,13 @@ export interface UpdateGlossaryTermRequest {
   Name?: string | undefined;
 
   /**
-   * <p>The updated short description of the glossary term.</p>
+   * The new short description. Omit it to keep the current one; set it to an empty string to clear it.
    * @public
    */
   ShortDescription?: string | undefined;
 
   /**
-   * <p>The updated long description of the glossary term.</p>
+   * The new long description. Omit it to keep the current one; set it to an empty string to clear it.
    * @public
    */
   LongDescription?: string | undefined;
@@ -4285,6 +5111,40 @@ export interface UpdateSourceControlFromJobResponse {
    */
   JobName?: string | undefined;
 }
+
+/**
+ * @public
+ */
+export interface UpdateSystemTableRequest {
+  /**
+   * <p>The type of the system table to update. Valid values are <code>GLUE_JOB_RUNS</code> and <code>GLUE_SESSIONS</code>.</p>
+   * @public
+   */
+  SystemTableType: string | undefined;
+
+  /**
+   * <p>The action to perform on the system table. Valid values are <code>ENABLE</code> and <code>DISABLE</code>.</p>
+   * @public
+   */
+  Action: string | undefined;
+
+  /**
+   * <p>The encryption configuration to apply to the system table. This field is valid only when <code>Action</code> is <code>ENABLE</code>. If you don't specify it, the table is encrypted using <code>SSE_S3</code>.</p>
+   * @public
+   */
+  EncryptionConfiguration?: SystemTableEncryptionConfiguration | undefined;
+
+  /**
+   * <p>A map of additional configuration properties to apply to the system table.</p>
+   * @public
+   */
+  AdditionalConfiguration?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateSystemTableResponse {}
 
 /**
  * <p>Encryption key structure used for Iceberg table encryption. Contains the key ID, encrypted key metadata, optional reference to the encrypting key, and additional properties for the table's encryption scheme.</p>

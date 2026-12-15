@@ -79,7 +79,7 @@ export interface DeleteIpamPoolCommandOutput extends DeleteIpamPoolResult, __Met
  * //         Value: "STRING_VALUE",
  * //       },
  * //     ],
- * //     AwsService: "ec2" || "global-services",
+ * //     AwsService: "ec2" || "global-services" || "virtual-edge-network",
  * //     PublicIpSource: "amazon" || "byoip",
  * //     SourceResource: { // IpamPoolSourceResource
  * //       ResourceId: "STRING_VALUE",

@@ -56,7 +56,7 @@ export interface EnableOrganizationsRootCredentialsManagementCommandOutput exten
  * // { // EnableOrganizationsRootCredentialsManagementResponse
  * //   OrganizationId: "STRING_VALUE",
  * //   EnabledFeatures: [ // FeaturesListType
- * //     "RootCredentialsManagement" || "RootSessions",
+ * //     "RootCredentialsManagement" || "RootSessions" || "OrganizationIamResources",
  * //   ],
  * // };
  *

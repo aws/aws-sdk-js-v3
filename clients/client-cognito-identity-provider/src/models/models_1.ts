@@ -3,6 +3,8 @@ import type { DocumentType as __DocumentType } from "@smithy/types";
 
 import type {
   ChallengeNameType,
+  CIMDCacheActionType,
+  ClientTypeType,
   DeletionProtectionType,
   DeviceRememberedStatusType,
   ExplicitAuthFlowsType,
@@ -10,6 +12,7 @@ import type {
   OAuthFlowType,
   PreventUserExistenceErrorTypes,
   RevokeAssociatedSessionsType,
+  StatusType,
   TermsEnforcementType,
   TermsSourceType,
   UpdateReplicaStatusType,
@@ -29,6 +32,8 @@ import type {
   AssetType,
   AttributeType,
   AuthenticationResultType,
+  CIMDPolicyType,
+  ClientSecretDescriptorType,
   ClientSSOSessionConfigType,
   CodeDeliveryDetailsType,
   CompromisedCredentialsRiskConfigurationType,
@@ -52,9 +57,11 @@ import type {
   RefreshTokenRotationType,
   ResourceServerScopeType,
   ResourceServerType,
+  RestorationType,
   RiskConfigurationType,
   RiskExceptionConfigurationType,
   RoutingType,
+  SessionDescriptionType,
   SmsConfigurationType,
   SmsMfaConfigType,
   SMSMfaSettingsType,
@@ -71,10 +78,730 @@ import type {
   UserPoolPolicyType,
   UserPoolReplicaType,
   UserPoolTokenSessionConfigType,
+  UserType,
   VerificationMessageTemplateType,
   WebAuthnConfigurationType,
   WebAuthnMfaSettingsType,
 } from "./models_0";
+
+/**
+ * @public
+ */
+export interface ListResourceServersResponse {
+  /**
+   * <p>An array of resource servers and the details of their configuration. For each, the
+   *             response includes names, identifiers, and custom scopes.</p>
+   * @public
+   */
+  ResourceServers: ResourceServerType[] | undefined;
+
+  /**
+   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
+   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
+   * the list. By use of this token, you can paginate through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTagsForResourceRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the user pool that the tags are assigned to.</p>
+   * @public
+   */
+  ResourceArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTagsForResourceResponse {
+  /**
+   * <p>The tags that are assigned to the user pool.</p>
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTermsRequest {
+  /**
+   * <p>The ID of the user pool where you want to list terms documents.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The maximum number of terms documents that you want Amazon Cognito to return in the
+   *             response.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is
+   * an identifier that you can present in an additional API request with the same parameters. When
+   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
+   * Subsequent requests return a new pagination token. By use of this token, you can paginate
+   * through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>The details of a set of terms documents. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p>
+ * @public
+ */
+export interface TermsDescriptionType {
+  /**
+   * <p>The ID of the requested terms documents.</p>
+   * @public
+   */
+  TermsId: string | undefined;
+
+  /**
+   * <p>The type and friendly name of the requested terms documents.</p>
+   * @public
+   */
+  TermsName: string | undefined;
+
+  /**
+   * <p>This parameter is reserved for future use and currently accepts one value.</p>
+   * @public
+   */
+  Enforcement: TermsEnforcementType | undefined;
+
+  /**
+   * <p>The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
+   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
+   * @public
+   */
+  CreationDate: Date | undefined;
+
+  /**
+   * <p>The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
+   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
+   * @public
+   */
+  LastModifiedDate: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTermsResponse {
+  /**
+   * <p>A summary of the requested terms documents. Includes unique identifiers for later
+   *             changes to the terms documents.</p>
+   * @public
+   */
+  Terms: TermsDescriptionType[] | undefined;
+
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is
+   * an identifier that you can present in an additional API request with the same parameters. When
+   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
+   * Subsequent requests return a new pagination token. By use of this token, you can paginate
+   * through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Represents the request to list the user import jobs.</p>
+ * @public
+ */
+export interface ListUserImportJobsRequest {
+  /**
+   * <p>The ID of the user pool where you want to list import jobs.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The maximum number of import jobs that you want Amazon Cognito to return in the
+   *             response.</p>
+   * @public
+   */
+  MaxResults: number | undefined;
+
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is
+   * an identifier that you can present in an additional API request with the same parameters. When
+   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
+   * Subsequent requests return a new pagination token. By use of this token, you can paginate
+   * through the full list of items.</p>
+   * @public
+   */
+  PaginationToken?: string | undefined;
+}
+
+/**
+ * <p>Represents the response from the server to the request to list the user import
+ *             jobs.</p>
+ * @public
+ */
+export interface ListUserImportJobsResponse {
+  /**
+   * <p>An array of user import jobs from the requested user pool. For each, the response
+   *             includes logging destination, status, and the Amazon S3 pre-signed URL for CSV upload.</p>
+   * @public
+   */
+  UserImportJobs?: UserImportJobType[] | undefined;
+
+  /**
+   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
+   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
+   * the list. By use of this token, you can paginate through the full list of items.</p>
+   * @public
+   */
+  PaginationToken?: string | undefined;
+}
+
+/**
+ * <p>Represents the request to list the user pool clients.</p>
+ * @public
+ */
+export interface ListUserPoolClientsRequest {
+  /**
+   * <p>The ID of the user pool where you want to list user pool clients.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The maximum number of app clients that you want Amazon Cognito to return in the
+   *             response.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is
+   * an identifier that you can present in an additional API request with the same parameters. When
+   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
+   * Subsequent requests return a new pagination token. By use of this token, you can paginate
+   * through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Returns only app clients of this type. For dynamic client registration
+   *                 (<code>DCR</code>) and other app clients, the following values are valid.</p>
+   *          <dl>
+   *             <dt>REGULAR</dt>
+   *             <dd>
+   *                <p>An app client not created through dynamic client registration.</p>
+   *             </dd>
+   *             <dt>DCR</dt>
+   *             <dd>
+   *                <p>An app client created through dynamic client registration.</p>
+   *             </dd>
+   *          </dl>
+   *          <p>If you omit <code>ClientType</code>, the response includes app clients of all types.
+   *             When you set this filter, a page of results can contain fewer app clients than
+   *                 <code>MaxResults</code>, or none, while the response still includes a
+   *                 <code>NextToken</code>. Continue to request pages until the response has no
+   *                 <code>NextToken</code>. The app clients in the response don't include their
+   *             type. To get the type of an app client, call
+   *                 <code>DescribeUserPoolClient</code>.</p>
+   * @public
+   */
+  ClientType?: ClientTypeType | undefined;
+}
+
+/**
+ * <p>A short description of a user pool app client.</p>
+ * @public
+ */
+export interface UserPoolClientDescription {
+  /**
+   * <p>The app client ID.</p>
+   * @public
+   */
+  ClientId?: string | undefined;
+
+  /**
+   * <p>The ID of the user pool that's associated with the app client.</p>
+   * @public
+   */
+  UserPoolId?: string | undefined;
+
+  /**
+   * <p>The app client name.</p>
+   * @public
+   */
+  ClientName?: string | undefined;
+}
+
+/**
+ * <p>Represents the response from the server that lists user pool clients.</p>
+ * @public
+ */
+export interface ListUserPoolClientsResponse {
+  /**
+   * <p>An array of app clients and their details. Includes app client ID and name.</p>
+   * @public
+   */
+  UserPoolClients?: UserPoolClientDescription[] | undefined;
+
+  /**
+   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
+   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
+   * the list. By use of this token, you can paginate through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>The request to list client secrets for a user pool app client.</p>
+ * @public
+ */
+export interface ListUserPoolClientSecretsRequest {
+  /**
+   * <p>The ID of the user pool that contains the app client.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the app client whose secrets you want to list.</p>
+   * @public
+   */
+  ClientId: string | undefined;
+
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is
+   * an identifier that you can present in an additional API request with the same parameters. When
+   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
+   * Subsequent requests return a new pagination token. By use of this token, you can paginate
+   * through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>The response containing the list of client secret metadata. This response does not include a NextToken field as all secrets are returned in a single response.</p>
+ * @public
+ */
+export interface ListUserPoolClientSecretsResponse {
+  /**
+   * <p>A list of client secret descriptors containing the identifier and creation date for each secret. For security reasons, the response never reveals the actual secret value in ClientSecretValue.</p>
+   * @public
+   */
+  ClientSecrets?: ClientSecretDescriptorType[] | undefined;
+
+  /**
+   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
+   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
+   * the list. By use of this token, you can paginate through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUserPoolReplicasRequest {
+  /**
+   * <p>The ID of the user pool for which to list replicas.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>A pagination token for retrieving the next page of results. If this parameter is
+   *             omitted, the operation returns the first page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUserPoolReplicasResponse {
+  /**
+   * <p>A list of user pool replicas, including information about their status, role, and
+   *             Region.</p>
+   * @public
+   */
+  UserPoolReplicas?: UserPoolReplicaType[] | undefined;
+
+  /**
+   * <p>A pagination token for retrieving the next page of results. If this value is null,
+   *             there are no more results to retrieve.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Represents the request to list user pools.</p>
+ * @public
+ */
+export interface ListUserPoolsRequest {
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is
+   * an identifier that you can present in an additional API request with the same parameters. When
+   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
+   * Subsequent requests return a new pagination token. By use of this token, you can paginate
+   * through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of user pools that you want Amazon Cognito to return in the response.</p>
+   * @public
+   */
+  MaxResults: number | undefined;
+}
+
+/**
+ * <p>A short description of a user pool.</p>
+ * @public
+ */
+export interface UserPoolDescriptionType {
+  /**
+   * <p>The user pool ID.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The user pool name.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>A collection of user pool Lambda triggers. Amazon Cognito invokes triggers at several possible
+   *             stages of user pool operations. Triggers can modify the outcome of the operations that
+   *             invoked them.</p>
+   * @public
+   */
+  LambdaConfig?: LambdaConfigType | undefined;
+
+  /**
+   * <p>The user pool status.</p>
+   *
+   * @deprecated This property is no longer available.
+   * @public
+   */
+  Status?: StatusType | undefined;
+
+  /**
+   * <p>The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
+   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
+   * @public
+   */
+  LastModifiedDate?: Date | undefined;
+
+  /**
+   * <p>The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
+   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
+   * @public
+   */
+  CreationDate?: Date | undefined;
+
+  /**
+   * <p>A list of Amazon Web Services Regions where replicas of this user pool exist.</p>
+   * @public
+   */
+  ReplicaRegions?: string[] | undefined;
+}
+
+/**
+ * <p>Represents the response to list user pools.</p>
+ * @public
+ */
+export interface ListUserPoolsResponse {
+  /**
+   * <p>An array of user pools and their configuration details.</p>
+   * @public
+   */
+  UserPools?: UserPoolDescriptionType[] | undefined;
+
+  /**
+   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
+   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
+   * the list. By use of this token, you can paginate through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Represents the request to list users.</p>
+ * @public
+ */
+export interface ListUsersRequest {
+  /**
+   * <p>The ID of the user pool where you want to display or search for users.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>A JSON array of user attribute names, for example <code>given_name</code>, that you
+   *             want Amazon Cognito to include in the response for each user. When you don't provide an
+   *                 <code>AttributesToGet</code> parameter, Amazon Cognito returns all attributes for each
+   *             user.</p>
+   *          <p>Use <code>AttributesToGet</code> with required attributes in your user pool, or in
+   *             conjunction with <code>Filter</code>. Amazon Cognito returns an error if not all users in the
+   *             results have set a value for the attribute you request. Attributes that you can't
+   *             filter on, including custom attributes, must have a value set in every user profile
+   *             before an <code>AttributesToGet</code> parameter returns results.</p>
+   * @public
+   */
+  AttributesToGet?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of users that you want Amazon Cognito to return in the response. In some SDK
+   *             contexts, this operation might return fewer items than you specify in the
+   *                 <code>Limit</code> parameter without having reached the end of the full list. If the
+   *             response contains a <code>PaginationToken</code>, then there are more results.</p>
+   * @public
+   */
+  Limit?: number | undefined;
+
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is
+   * an identifier that you can present in an additional API request with the same parameters. When
+   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
+   * Subsequent requests return a new pagination token. By use of this token, you can paginate
+   * through the full list of items.</p>
+   * @public
+   */
+  PaginationToken?: string | undefined;
+
+  /**
+   * <p>A filter string of the form <code>"AttributeName Filter-Type "AttributeValue"</code>.
+   *             Quotation marks within the filter string must be escaped using the backslash
+   *                 (<code>\</code>) character. For example, <code>"family_name =
+   *             \"Reddy\""</code>.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <i>AttributeName</i>: The name of the attribute to search for.
+   *                     You can only search for one attribute at a time.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <i>Filter-Type</i>: For an exact match, use <code>=</code>, for
+   *                     example, "<code>given_name = \"Jon\"</code>". For a prefix ("starts with")
+   *                     match, use <code>^=</code>, for example, "<code>given_name ^= \"Jon\"</code>".
+   *                 </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <i>AttributeValue</i>: The attribute value that must be matched
+   *                     for each user.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If the filter string is empty, <code>ListUsers</code> returns all users in the user
+   *             pool.</p>
+   *          <p>You can only search for the following standard attributes:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>username</code> (case-sensitive)</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>email</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>phone_number</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>name</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>given_name</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>family_name</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>preferred_username</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>cognito:user_status</code> (called <b>Status</b> in the Console) (case-insensitive)</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>status (called <b>Enabled</b> in the Console)
+   *                         (case-sensitive)</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>sub</code>
+   *                </p>
+   *             </li>
+   *          </ul>
+   *          <p>Custom attributes aren't searchable.</p>
+   *          <note>
+   *             <p>You can also list users with a client-side filter. The server-side filter matches
+   *                 no more than one attribute. For an advanced search, use a client-side filter with
+   *                 the <code>--query</code> parameter of the <code>list-users</code> action in the
+   *                 CLI. When you use a client-side filter, ListUsers returns a paginated list of zero
+   *                 or more users. You can receive multiple pages in a row with zero results. Repeat the
+   *                 query with each pagination token that is returned until you receive a null
+   *                 pagination token value, and then review the combined result. </p>
+   *             <p>For more information about server-side and client-side filtering, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html">FilteringCLI output</a> in the <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html">Command Line Interface
+   *                     User Guide</a>. </p>
+   *          </note>
+   *          <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-manage-user-accounts.html#cognito-user-pools-searching-for-users-using-listusers-api">Searching for Users Using the ListUsers API</a> and <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-manage-user-accounts.html#cognito-user-pools-searching-for-users-listusers-api-examples">Examples of Using the ListUsers API</a> in the <i>Amazon Cognito Developer
+   *                 Guide</i>.</p>
+   * @public
+   */
+  Filter?: string | undefined;
+}
+
+/**
+ * <p>The response from the request to list users.</p>
+ * @public
+ */
+export interface ListUsersResponse {
+  /**
+   * <p>An array of user pool users who match your query, and their attributes. Between
+   *             different requests, you might observe variations in the sequence that users in this
+   *             response object are sorted into. The sort order of users isn't guaranteed to follow a
+   *             single pattern, but the paginated list from a single chain of requests won't return
+   *             duplicates.</p>
+   * @public
+   */
+  Users?: UserType[] | undefined;
+
+  /**
+   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
+   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
+   * the list. By use of this token, you can paginate through the full list of items.</p>
+   * @public
+   */
+  PaginationToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUserSessionsRequest {
+  /**
+   * <p>A valid access token that Amazon Cognito issued to the user whose sessions you want to list.
+   *             Amazon Cognito derives the user pool and username from this token.</p>
+   * @public
+   */
+  AccessToken: string | undefined;
+
+  /**
+   * <p>A pagination token that Amazon Cognito returned in a previous response. Use this value to
+   *             retrieve the next page of results if a <code>NextToken</code> was included in a prior
+   *             response.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUserSessionsResponse {
+  /**
+   * <p>A list of the user's active sessions. Each element describes one token session or SSO
+   *             session.</p>
+   * @public
+   */
+  Sessions?: SessionDescriptionType[] | undefined;
+
+  /**
+   * <p>The pagination token to use in a subsequent request to retrieve the next page of
+   *             results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUsersInGroupRequest {
+  /**
+   * <p>The ID of the user pool where you want to view the membership of the requested
+   *             group.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The name of the group that you want to query for user membership.</p>
+   * @public
+   */
+  GroupName: string | undefined;
+
+  /**
+   * <p>The maximum number of groups that you want Amazon Cognito to return in the response. In some
+   *             SDK contexts, this operation might return fewer items than you specify in the
+   *                 <code>Limit</code> parameter without having reached the end of the full list. If the
+   *             response contains a <code>PaginationToken</code>, then there are more results.</p>
+   * @public
+   */
+  Limit?: number | undefined;
+
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is
+   * an identifier that you can present in an additional API request with the same parameters. When
+   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
+   * Subsequent requests return a new pagination token. By use of this token, you can paginate
+   * through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUsersInGroupResponse {
+  /**
+   * <p>An array of users who are members in the group, and their attributes.</p>
+   * @public
+   */
+  Users?: UserType[] | undefined;
+
+  /**
+   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
+   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
+   * the list. By use of this token, you can paginate through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
 
 /**
  * @public
@@ -1467,6 +2194,35 @@ export interface SignUpResponse {
 }
 
 /**
+ * @public
+ */
+export interface StartPointInTimeRecoveryRequest {
+  /**
+   * <p>The ID of the user pool that contains the recovery that you want to start.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the recovery that you want to start. Amazon Cognito returns this ID in the response
+   *             to an <code>InitiatePointInTimeRecovery</code> request.</p>
+   * @public
+   */
+  RestoreId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StartPointInTimeRecoveryResponse {
+  /**
+   * <p>The details of the recovery that you started, including its status.</p>
+   * @public
+   */
+  Restoration?: RestorationType | undefined;
+}
+
+/**
  * <p>Represents the request to start the user import job.</p>
  * @public
  */
@@ -1646,6 +2402,98 @@ export interface UpdateAuthEventFeedbackRequest {
  * @public
  */
 export interface UpdateAuthEventFeedbackResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateCIMDPolicyRequest {
+  /**
+   * <p>The ID of the user pool that contains the CIMD policy.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the CIMD policy that you want to update.</p>
+   * @public
+   */
+  CIMDPolicyId: string | undefined;
+
+  /**
+   * <p>The ID of the app client that you want to associate with the CIMD policy.</p>
+   * @public
+   */
+  ClientId: string | undefined;
+
+  /**
+   * <p>A friendly name for the CIMD policy.</p>
+   * @public
+   */
+  PolicyName?: string | undefined;
+
+  /**
+   * <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document
+   *             that it retrieved from a URL that matches the policy. The value must be between 86,400
+   *             seconds (one day) and 31,556,952 seconds (one year).</p>
+   * @public
+   */
+  CacheDuration?: number | undefined;
+
+  /**
+   * <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document
+   *             URL only when it matches one of these patterns. Patterns can contain the <code>*</code>
+   *             wildcard character.</p>
+   * @public
+   */
+  URLPatterns: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateCIMDPolicyResponse {
+  /**
+   * <p>The updated CIMD policy.</p>
+   * @public
+   */
+  CIMDPolicy: CIMDPolicyType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateClientMetadataURLStateRequest {
+  /**
+   * <p>The ID of the user pool that contains the CIMD policy.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the CIMD policy that the URL belongs to.</p>
+   * @public
+   */
+  CIMDPolicyId: string | undefined;
+
+  /**
+   * <p>The client metadata document URL whose cache state you want to change.</p>
+   * @public
+   */
+  URL: string | undefined;
+
+  /**
+   * <p>The action to take on the cached client metadata document. <code>REFRESH</code>
+   *             retrieves the document from the URL again. <code>INVALIDATE</code> removes the cached
+   *             document.</p>
+   * @public
+   */
+  Action: CIMDCacheActionType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateClientMetadataURLStateResponse {}
 
 /**
  * <p>Represents the request to update the device status.</p>
@@ -2839,6 +3687,29 @@ export interface UpdateUserPoolClientRequest {
    * @public
    */
   RefreshTokenRotation?: RefreshTokenRotationType | undefined;
+
+  /**
+   * <p>Specifies whether Amazon Cognito stores and manages this app client's secret in
+   *                 <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html">Amazon Web Services
+   *                 Secrets Manager</a> instead of returning the plaintext value. When you set this
+   *             parameter to <code>true</code>, the response returns <code>ClientSecretArn</code>
+   *             instead of <code>ClientSecret</code>. By default, Amazon Cognito rotates the secret every 7 days.
+   *             You can change the rotation schedule in Secrets Manager.</p>
+   *          <p>Set to <code>true</code> to migrate an existing generated secret into Secrets Manager,
+   *             or <code>false</code> to move it back to Amazon Cognito and delete the Secrets Manager secret. If
+   *             you omit this parameter, Amazon Cognito doesn't change how it manages the existing secret.
+   *             Applies only to app clients that already have a generated secret.</p>
+   *          <p>When you set it to <code>true</code>, Amazon Cognito starts managing the app client's
+   *             secret in Secrets Manager and rotates it right away. If the app client has two secrets,
+   *             that first rotation deletes the older one.</p>
+   *          <important>
+   *             <p>When you set this parameter to <code>false</code>, Amazon Cognito immediately and
+   *                 permanently deletes the Secrets Manager secret. There's no recovery window.
+   *                 Applications that read the secret from Secrets Manager can no longer get it.</p>
+   *          </important>
+   * @public
+   */
+  PublishSecretsInAWSSecretsManager?: boolean | undefined;
 }
 
 /**

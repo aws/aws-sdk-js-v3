@@ -1,5 +1,7 @@
 // smithy-typescript generated code
 export * from "./Interfaces";
+export * from "./ListAgreementAcceptancesPaginator";
+export * from "./ListAgreementsPaginator";
 export * from "./ListBrandProfileAttributesPaginator";
 export * from "./ListBrandProfilesPaginator";
 export * from "./ListJobsPaginator";

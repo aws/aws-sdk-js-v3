@@ -175,6 +175,7 @@ const _fN = "fileName";
 const _fNe = "featureName";
 const _fT = "findingsTriaged";
 const _fTFP = "findingsTriagedFalsePositive";
+const _fTIP = "findingsTriagedInProgress";
 const _fTP = "findingsTruePositive";
 const _h = "http";
 const _hE = "httpError";
@@ -219,6 +220,7 @@ const _oUTA = "organizationalUnitsToAdd";
 const _oUTR = "organizationalUnitsToRemove";
 const _p = "principal";
 const _pA = "pendingAction";
+const _pF = "postureFindings";
 const _qC = "quotaCode";
 const _r = "reason";
 const _rA = "resourceArn";
@@ -241,6 +243,7 @@ const _t = "title";
 const _tAIA = "threatActorIpAddresses";
 const _tAIATA = "threatActorIpAddressesToAdd";
 const _tAIATD = "threatActorIpAddressesToDelete";
+const _tFI = "totalFindingsInvestigated";
 const _tK = "tagKeys";
 const _ta = "tags";
 const _to = "total";
@@ -468,8 +471,8 @@ export var GetFindingMetricsRequest$: StaticStructureSchema = [3, n0, _GFMR,
 ];
 export var GetFindingMetricsResponse$: StaticStructureSchema = [3, n0, _GFMRe,
   0,
-  [_fISH, _fIGD, _fT, _fTFP, _fI, _fIFP, _fE, _fEFP, _fTP, _fIIP, _fEIP],
-  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 11
+  [_fISH, _fIGD, _fT, _fTFP, _fI, _fIFP, _fE, _fEFP, _fTP, _fIIP, _fEIP, _tFI, _fTIP, _pF],
+  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 11
 ];
 export var GetMembershipAccountDetailError$: StaticStructureSchema = [3, n0, _GMADE,
   0,

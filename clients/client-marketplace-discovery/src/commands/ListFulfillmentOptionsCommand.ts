@@ -23,7 +23,7 @@ export interface ListFulfillmentOptionsCommandInput extends ListFulfillmentOptio
 export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOptionsOutput, __MetadataBearer {}
 
 /**
- * <p>Returns the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes.</p>
+ * <p>Retrieves the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes. The operation returns results in pages. Use <code>nextToken</code> to retrieve the next page.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -48,7 +48,7 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //         fulfillmentOptionId: "STRING_VALUE", // required
  * //         fulfillmentOptionName: "STRING_VALUE", // required
  * //         fulfillmentOptionVersion: "STRING_VALUE",
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         operatingSystems: [ // AmazonMachineImageOperatingSystemList // required
  * //           { // AmazonMachineImageOperatingSystem
@@ -86,7 +86,7 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //       },
  * //       apiFulfillmentOption: { // ApiFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         usageInstructions: "STRING_VALUE",
  * //         awsSupportedServices: [ // AwsSupportedServiceList // required
@@ -100,19 +100,21 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //       cloudFormationFulfillmentOption: { // CloudFormationFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
  * //         fulfillmentOptionName: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         fulfillmentOptionVersion: "STRING_VALUE",
  * //         releaseNotes: "STRING_VALUE",
  * //         usageInstructions: "STRING_VALUE",
  * //         availableFromTime: new Date("TIMESTAMP"),
+ * //         architectureDiagramUrl: "STRING_VALUE",
+ * //         deploymentTemplateUrl: "STRING_VALUE",
  * //         shortDescription: "STRING_VALUE",
  * //         longDescription: "STRING_VALUE",
  * //       },
  * //       containerFulfillmentOption: { // ContainerFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
  * //         fulfillmentOptionName: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         fulfillmentOptionVersion: "STRING_VALUE",
  * //         operatingSystems: [ // ContainerOperatingSystemList
@@ -134,7 +136,7 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //       helmFulfillmentOption: { // HelmFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
  * //         fulfillmentOptionName: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         fulfillmentOptionVersion: "STRING_VALUE",
  * //         operatingSystems: [ // HelmOperatingSystemList
@@ -156,7 +158,7 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //       eksAddOnFulfillmentOption: { // EksAddOnFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
  * //         fulfillmentOptionName: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         fulfillmentOptionVersion: "STRING_VALUE",
  * //         operatingSystems: [ // EksAddOnOperatingSystemList
@@ -178,7 +180,7 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //       ec2ImageBuilderComponentFulfillmentOption: { // Ec2ImageBuilderComponentFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
  * //         fulfillmentOptionName: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         fulfillmentOptionVersion: "STRING_VALUE",
  * //         operatingSystems: [
@@ -199,7 +201,7 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //       },
  * //       dataExchangeFulfillmentOption: { // DataExchangeFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         dataArtifacts: [ // DataArtifactList
  * //           { // DataArtifact
@@ -212,22 +214,33 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //       },
  * //       professionalServicesFulfillmentOption: { // ProfessionalServicesFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //       },
  * //       saasFulfillmentOption: { // SaasFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         fulfillmentUrl: "STRING_VALUE",
  * //         usageInstructions: "STRING_VALUE",
  * //         availableFromTime: new Date("TIMESTAMP"),
  * //         launchUrl: "STRING_VALUE",
  * //         quickLaunch: "ENABLED" || "DISABLED", // required
+ * //         deploymentTemplates: [ // SaasDeploymentTemplateList // required
+ * //           { // SaasDeploymentTemplate Union: only one key present
+ * //             cloudFormationDeploymentTemplate: { // SaasCloudFormationDeploymentTemplate
+ * //               templateName: "STRING_VALUE", // required
+ * //               description: "STRING_VALUE",
+ * //               defaultStackName: "STRING_VALUE", // required
+ * //               templateUrl: "STRING_VALUE", // required
+ * //               iamPolicy: "STRING_VALUE", // required
+ * //             },
+ * //           },
+ * //         ],
  * //       },
  * //       sageMakerAlgorithmFulfillmentOption: { // SageMakerAlgorithmFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         fulfillmentOptionVersion: "STRING_VALUE",
  * //         releaseNotes: "STRING_VALUE",
@@ -240,7 +253,7 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //       },
  * //       sageMakerModelFulfillmentOption: { // SageMakerModelFulfillmentOption
  * //         fulfillmentOptionId: "STRING_VALUE", // required
- * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
  * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
  * //         fulfillmentOptionVersion: "STRING_VALUE",
  * //         releaseNotes: "STRING_VALUE",
@@ -256,6 +269,34 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * //           "STRING_VALUE",
  * //         ],
  * //       },
+ * //       rtbModuleFulfillmentOption: { // RtbModuleFulfillmentOption
+ * //         fulfillmentOptionId: "STRING_VALUE", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
+ * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
+ * //         usageInstructions: "STRING_VALUE",
+ * //         fulfillmentUrl: "STRING_VALUE",
+ * //       },
+ * //       ecrPublicFulfillmentOption: { // EcrPublicFulfillmentOption
+ * //         fulfillmentOptionId: "STRING_VALUE", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
+ * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
+ * //         usageInstructions: "STRING_VALUE",
+ * //         fulfillmentUrl: "STRING_VALUE",
+ * //       },
+ * //       dataAsAServiceFulfillmentOption: { // DataAsAServiceFulfillmentOption
+ * //         fulfillmentOptionId: "STRING_VALUE", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
+ * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
+ * //         usageInstructions: "STRING_VALUE",
+ * //         fulfillmentUrl: "STRING_VALUE",
+ * //       },
+ * //       awsVpcSseConnectFulfillmentOption: { // AwsVpcSseConnectFulfillmentOption
+ * //         fulfillmentOptionId: "STRING_VALUE", // required
+ * //         fulfillmentOptionType: "AMAZON_MACHINE_IMAGE" || "API" || "CLOUDFORMATION_TEMPLATE" || "CONTAINER" || "HELM" || "EKS_ADD_ON" || "EC2_IMAGE_BUILDER_COMPONENT" || "DATA_EXCHANGE" || "PROFESSIONAL_SERVICES" || "SAAS" || "SAGEMAKER_ALGORITHM" || "SAGEMAKER_MODEL" || "RTB_MODULE" || "ECR_PUBLIC" || "DATA_AS_A_SERVICE" || "AWS_VPC_SSE_CONNECT", // required
+ * //         fulfillmentOptionDisplayName: "STRING_VALUE", // required
+ * //         usageInstructions: "STRING_VALUE",
+ * //         fulfillmentUrl: "STRING_VALUE",
+ * //       },
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",
@@ -270,19 +311,19 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  * @see {@link MarketplaceDiscoveryClientResolvedConfig | config} for MarketplaceDiscoveryClient's `config` shape.
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The specified resource doesn't exist.</p>
+ *  <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this action.</p>
+ *  <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p>Unexpected error during processing of the request.</p>
  *
  * @throws {@link ThrottlingException} (client fault)
- *  <p>The request was denied due to request throttling.</p>
+ *  <p>The request was denied due to request throttling. Reduce the frequency of your requests and retry.</p>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The input fails to satisfy the constraints specified by the service.</p>
+ *  <p>The input fails to satisfy the constraints specified by the service. Check the <code>reason</code> field for the constraint that failed.</p>
  *
  * @throws {@link MarketplaceDiscoveryServiceException}
  * <p>Base exception class for all service exceptions from MarketplaceDiscovery service.</p>
@@ -394,7 +435,9 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  *   fulfillmentOptions: [
  *     {
  *       cloudFormationFulfillmentOption: {
+ *         architectureDiagramUrl: "https://example.com/cft/architecture-diagram.png",
  *         availableFromTime: "2021-12-15T00:00:00Z",
+ *         deploymentTemplateUrl: "https://example.com/cft/template.yaml",
  *         fulfillmentOptionDisplayName: "CloudFormation Template",
  *         fulfillmentOptionId: "fo-sampleCftId",
  *         fulfillmentOptionName: "Sophos Standalone Firewall for AWS",
@@ -653,6 +696,17 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  *     {
  *       saasFulfillmentOption: {
  *         availableFromTime: "2018-08-07T00:00:00.000Z",
+ *         deploymentTemplates: [
+ *           {
+ *             cloudFormationDeploymentTemplate: {
+ *               defaultStackName: "example-saas-quick-launch",
+ *               description: "Deploys the IAM role that the product needs in your AWS account.",
+ *               iamPolicy: `{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["example:Action"],"Resource":["arn:aws:example:::EXAMPLE-RESOURCE"]}]}`,
+ *               templateName: "Primary deployment template",
+ *               templateUrl: "https://example.com/templates/primary.yaml"
+ *             }
+ *           }
+ *         ],
  *         fulfillmentOptionDisplayName: "SaaS",
  *         fulfillmentOptionId: "fo-sampleSaasId",
  *         fulfillmentOptionType: "SAAS",
@@ -732,6 +786,33 @@ export interface ListFulfillmentOptionsCommandOutput extends ListFulfillmentOpti
  *           "application/json"
  *         ],
  *         usageInstructions: "See Input Summary"
+ *       }
+ *     }
+ *   ],
+ *   locale: "en-US"
+ * }
+ * *\/
+ * ```
+ *
+ * @example List ECR Public Fulfillment Options
+ * ```javascript
+ * //
+ * const input = {
+ *   locale: "en-US",
+ *   productId: "prod-sampleEcrPublicId"
+ * };
+ * const command = new ListFulfillmentOptionsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   fulfillmentOptions: [
+ *     {
+ *       ecrPublicFulfillmentOption: {
+ *         fulfillmentOptionDisplayName: "ECR Public",
+ *         fulfillmentOptionId: "fo-sampleEcrPublicId",
+ *         fulfillmentOptionType: "ECR_PUBLIC",
+ *         fulfillmentUrl: "https://gallery.ecr.aws/",
+ *         usageInstructions: "Pull the image from the Amazon ECR Public Gallery."
  *       }
  *     }
  *   ],

@@ -165,6 +165,7 @@ export const UpdateParamType = {
   NODE_REPAIR_ENABLED: "NodeRepairEnabled",
   PLATFORM_VERSION: "PlatformVersion",
   POD_IDENTITY_ASSOCIATIONS: "PodIdentityAssociations",
+  PREVIOUS_PLATFORM_VERSION: "PreviousPlatformVersion",
   PREVIOUS_TIER: "PreviousTier",
   PUBLIC_ACCESS_CIDRS: "PublicAccessCidrs",
   RELEASE_VERSION: "ReleaseVersion",
@@ -233,6 +234,7 @@ export const UpdateType = {
   DISASSOCIATE_IDENTITY_PROVIDER_CONFIG: "DisassociateIdentityProviderConfig",
   ENDPOINT_ACCESS_UPDATE: "EndpointAccessUpdate",
   LOGGING_UPDATE: "LoggingUpdate",
+  PLATFORM_VERSION_UPDATE: "PlatformVersionUpdate",
   REMOTE_NETWORK_CONFIG_UPDATE: "RemoteNetworkConfigUpdate",
   UPGRADE_POLICY_UPDATE: "UpgradePolicyUpdate",
   VENDED_LOGS_UPDATE: "VendedLogsUpdate",
@@ -803,6 +805,7 @@ export type ConfigStatus = (typeof ConfigStatus)[keyof typeof ConfigStatus];
  * @enum
  */
 export const Category = {
+  CA_ROTATION: "CA_ROTATION",
   MISCONFIGURATION: "MISCONFIGURATION",
   ROLLBACK_READINESS: "ROLLBACK_READINESS",
   UPGRADE_READINESS: "UPGRADE_READINESS",

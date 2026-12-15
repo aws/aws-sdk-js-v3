@@ -30,6 +30,7 @@ export interface DescribeMountTargetsCommandOutput extends DescribeMountTargetsR
  *         <code>elasticfilesystem:DescribeMountTargets</code> action, on either the file system ID
  *       that you specify in <code>FileSystemId</code>, or on the file system of the mount target that
  *       you specify in <code>MountTargetId</code>.</p>
+ *          <p>The corresponding CLI command is <code>describe-mount-targets</code>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -62,6 +63,7 @@ export interface DescribeMountTargetsCommandOutput extends DescribeMountTargetsR
  * //       AvailabilityZoneId: "STRING_VALUE",
  * //       AvailabilityZoneName: "STRING_VALUE",
  * //       VpcId: "STRING_VALUE",
+ * //       StatusMessage: "STRING_VALUE",
  * //     },
  * //   ],
  * //   NextMarker: "STRING_VALUE",

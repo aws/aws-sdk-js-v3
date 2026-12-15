@@ -1,0 +1,106 @@
+======================== minimal response ========================
+[status] 200
+  
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[async_iterable (Readable)]
+
+[chunk (b64)]
+Cg==
+
+
+
+--- [output object] ---
+{
+  Body: async_it[
+    ""
+  ],
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+accept-ranges: __AcceptRanges__
+Content-Length: 0
+ETag: __ETag__
+x-amz-multipart-upload-status: __MultipartUploadStatus__
+x-amz-checksum-crc32: __ChecksumCRC32__
+x-amz-checksum-crc32c: __ChecksumCRC32C__
+x-amz-checksum-crc64nvme: __ChecksumCRC64NVME__
+x-amz-checksum-sha1: __ChecksumSHA1__
+x-amz-checksum-sha256: __ChecksumSHA256__
+x-amz-checksum-sha512: __ChecksumSHA512__
+x-amz-checksum-md5: __ChecksumMD5__
+x-amz-checksum-xxhash64: __ChecksumXXHASH64__
+x-amz-checksum-xxhash3: __ChecksumXXHASH3__
+x-amz-checksum-xxhash128: __ChecksumXXHASH128__
+x-amz-version-id: __VersionId__
+Content-Range: __ContentRange__
+x-amz-server-side-encryption: __ServerSideEncryption__
+x-amz-server-side-encryption-aws-kms-key-id: __SSEKMSKeyId__
+x-amz-server-side-encryption-bucket-key-enabled: false
+x-amz-storage-class: __StorageClass__
+x-amz-request-charged: __RequestCharged__
+
+[async_iterable (Readable)]
+
+[chunk (b64)]
+MQo=
+[chunk (b64)]
+MAo=
+[chunk (b64)]
+MAo=
+[chunk (b64)]
+MQo=
+
+
+
+--- [output object] ---
+{
+  Body: async_it[
+    (number) 1,
+    (number) 0,
+    (number) 0,
+    (number) 1
+  ],
+  AcceptRanges: "__AcceptRanges__",
+  ContentLength: (number) 0,
+  ETag: "__ETag__",
+  MultipartUploadStatus: "__MultipartUploadStatus__",
+  ChecksumCRC32: "__ChecksumCRC32__",
+  ChecksumCRC32C: "__ChecksumCRC32C__",
+  ChecksumCRC64NVME: "__ChecksumCRC64NVME__",
+  ChecksumSHA1: "__ChecksumSHA1__",
+  ChecksumSHA256: "__ChecksumSHA256__",
+  ChecksumSHA512: "__ChecksumSHA512__",
+  ChecksumMD5: "__ChecksumMD5__",
+  ChecksumXXHASH64: "__ChecksumXXHASH64__",
+  ChecksumXXHASH3: "__ChecksumXXHASH3__",
+  ChecksumXXHASH128: "__ChecksumXXHASH128__",
+  VersionId: "__VersionId__",
+  ContentRange: "__ContentRange__",
+  ServerSideEncryption: "__ServerSideEncryption__",
+  SSEKMSKeyId: "__SSEKMSKeyId__",
+  BucketKeyEnabled: (boolean) false,
+  StorageClass: "__StorageClass__",
+  RequestCharged: "__RequestCharged__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

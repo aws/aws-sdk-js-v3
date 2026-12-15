@@ -312,6 +312,49 @@ export type PolicyValueSource = (typeof PolicyValueSource)[keyof typeof PolicyVa
  * @public
  * @enum
  */
+export const ScoreBand = {
+  FAIR: "FAIR",
+  GOOD: "GOOD",
+  NEEDS_ATTENTION: "NEEDS_ATTENTION",
+} as const;
+/**
+ * @public
+ */
+export type ScoreBand = (typeof ScoreBand)[keyof typeof ScoreBand];
+
+/**
+ * @public
+ * @enum
+ */
+export const ScoreSignalName = {
+  FAILURE_MODE_ASSESSMENT_RECENCY: "FAILURE_MODE_ASSESSMENT_RECENCY",
+  FAILURE_MODE_FINDING_RESOLUTION_RATE: "FAILURE_MODE_FINDING_RESOLUTION_RATE",
+  FAILURE_MODE_FINDING_SEVERITY: "FAILURE_MODE_FINDING_SEVERITY",
+  POLICY_ACHIEVABILITY: "POLICY_ACHIEVABILITY",
+  TEST_RUN_SUCCESS_RATE: "TEST_RUN_SUCCESS_RATE",
+} as const;
+/**
+ * @public
+ */
+export type ScoreSignalName = (typeof ScoreSignalName)[keyof typeof ScoreSignalName];
+
+/**
+ * @public
+ * @enum
+ */
+export const ScoreSignalStatus = {
+  INSUFFICIENT_DATA: "INSUFFICIENT_DATA",
+  SCORED: "SCORED",
+} as const;
+/**
+ * @public
+ */
+export type ScoreSignalStatus = (typeof ScoreSignalStatus)[keyof typeof ScoreSignalStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const ResourceDiscoveryErrorCode = {
   ACCESS_DENIED: "ACCESS_DENIED",
   CLUSTER_NOT_FOUND: "CLUSTER_NOT_FOUND",
@@ -380,6 +423,75 @@ export const StopConditionSource = {
  * @public
  */
 export type StopConditionSource = (typeof StopConditionSource)[keyof typeof StopConditionSource];
+
+/**
+ * @public
+ * @enum
+ */
+export const TestEvaluationCriteria = {
+  RTO: "RTO",
+  SUSTAINED_HEALTH: "SUSTAINED_HEALTH",
+} as const;
+/**
+ * @public
+ */
+export type TestEvaluationCriteria = (typeof TestEvaluationCriteria)[keyof typeof TestEvaluationCriteria];
+
+/**
+ * @public
+ * @enum
+ */
+export const TestBoundary = {
+  AVAILABILITY_ZONE: "AVAILABILITY_ZONE",
+  MULTI_REGION: "MULTI_REGION",
+  REGION: "REGION",
+} as const;
+/**
+ * @public
+ */
+export type TestBoundary = (typeof TestBoundary)[keyof typeof TestBoundary];
+
+/**
+ * @public
+ * @enum
+ */
+export const TestTemplateEvaluationCriteria = {
+  RTO: "RTO",
+  SUSTAINED_HEALTH: "SUSTAINED_HEALTH",
+} as const;
+/**
+ * @public
+ */
+export type TestTemplateEvaluationCriteria =
+  (typeof TestTemplateEvaluationCriteria)[keyof typeof TestTemplateEvaluationCriteria];
+
+/**
+ * @public
+ * @enum
+ */
+export const TestTemplateTestBoundary = {
+  AVAILABILITY_ZONE: "AVAILABILITY_ZONE",
+  MULTI_REGION: "MULTI_REGION",
+  REGION: "REGION",
+} as const;
+/**
+ * @public
+ */
+export type TestTemplateTestBoundary = (typeof TestTemplateTestBoundary)[keyof typeof TestTemplateTestBoundary];
+
+/**
+ * @public
+ * @enum
+ */
+export const ParameterType = {
+  INTEGER: "INTEGER",
+  STRING: "STRING",
+  STRING_LIST: "STRING_LIST",
+} as const;
+/**
+ * @public
+ */
+export type ParameterType = (typeof ParameterType)[keyof typeof ParameterType];
 
 /**
  * @public
@@ -517,6 +629,19 @@ export type TopologyType = (typeof TopologyType)[keyof typeof TopologyType];
  * @public
  * @enum
  */
+export const EnablementStatus = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type EnablementStatus = (typeof EnablementStatus)[keyof typeof EnablementStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const FailureCategory = {
   EXCESSIVE_LATENCY: "EXCESSIVE_LATENCY",
   EXCESSIVE_LOAD: "EXCESSIVE_LOAD",
@@ -576,9 +701,57 @@ export type FindingStatus = (typeof FindingStatus)[keyof typeof FindingStatus];
  * @public
  * @enum
  */
+export const ScoringConfigurationScope = {
+  ACCOUNT: "ACCOUNT",
+  ORG_STANDARD: "ORG_STANDARD",
+} as const;
+/**
+ * @public
+ */
+export type ScoringConfigurationScope = (typeof ScoringConfigurationScope)[keyof typeof ScoringConfigurationScope];
+
+/**
+ * @public
+ * @enum
+ */
+export const ScoringConfigurationSource = {
+  ORG: "ORG",
+  SELF: "SELF",
+} as const;
+/**
+ * @public
+ */
+export type ScoringConfigurationSource = (typeof ScoringConfigurationSource)[keyof typeof ScoringConfigurationSource];
+
+/**
+ * @public
+ * @enum
+ */
+export const TestRunReasonCode = {
+  INTERNAL_ERROR: "INTERNAL_ERROR",
+  INVALID_CONFIGURATION: "INVALID_CONFIGURATION",
+  PERMISSION_DENIED: "PERMISSION_DENIED",
+  POLICY_NOT_CONFIGURED: "POLICY_NOT_CONFIGURED",
+  POLICY_RTO_MISMATCH: "POLICY_RTO_MISMATCH",
+  QUOTA_EXCEEDED: "QUOTA_EXCEEDED",
+  STOP_CONDITION_NOT_OK: "STOP_CONDITION_NOT_OK",
+  SUCCESS_CRITERIA_NOT_MET: "SUCCESS_CRITERIA_NOT_MET",
+  TARGET_NOT_FOUND: "TARGET_NOT_FOUND",
+  TIMEOUT: "TIMEOUT",
+} as const;
+/**
+ * @public
+ */
+export type TestRunReasonCode = (typeof TestRunReasonCode)[keyof typeof TestRunReasonCode];
+
+/**
+ * @public
+ * @enum
+ */
 export const TestRunStatus = {
   ERROR: "ERROR",
   FAILED: "FAILED",
+  FAILED_TO_COMPLETE: "FAILED_TO_COMPLETE",
   INITIALIZING: "INITIALIZING",
   PASSED: "PASSED",
   RUNNING: "RUNNING",
@@ -589,20 +762,6 @@ export const TestRunStatus = {
  * @public
  */
 export type TestRunStatus = (typeof TestRunStatus)[keyof typeof TestRunStatus];
-
-/**
- * @public
- * @enum
- */
-export const ParameterType = {
-  INTEGER: "INTEGER",
-  STRING: "STRING",
-  STRING_LIST: "STRING_LIST",
-} as const;
-/**
- * @public
- */
-export type ParameterType = (typeof ParameterType)[keyof typeof ParameterType];
 
 /**
  * @public
@@ -692,6 +851,22 @@ export const PolicyDisassociationReason = {
  * @public
  */
 export type PolicyDisassociationReason = (typeof PolicyDisassociationReason)[keyof typeof PolicyDisassociationReason];
+
+/**
+ * @public
+ * @enum
+ */
+export const ServiceScoreEventType = {
+  FAILURE_MODE_ASSESSMENT_COMPLETED: "FAILURE_MODE_ASSESSMENT_COMPLETED",
+  FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED: "FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED",
+  FAILURE_MODE_FINDING_CHANGED: "FAILURE_MODE_FINDING_CHANGED",
+  SCORING_CONFIGURATION_CHANGED: "SCORING_CONFIGURATION_CHANGED",
+  TEST_RUN_COMPLETED: "TEST_RUN_COMPLETED",
+} as const;
+/**
+ * @public
+ */
+export type ServiceScoreEventType = (typeof ServiceScoreEventType)[keyof typeof ServiceScoreEventType];
 
 /**
  * @public
@@ -791,3 +966,17 @@ export const TestSourceType = {
  * @public
  */
 export type TestSourceType = (typeof TestSourceType)[keyof typeof TestSourceType];
+
+/**
+ * @public
+ * @enum
+ */
+export const TestTemplateSource = {
+  AWS: "AWS",
+  CROSS_ACCOUNT: "CROSS_ACCOUNT",
+  SELF: "SELF",
+} as const;
+/**
+ * @public
+ */
+export type TestTemplateSource = (typeof TestTemplateSource)[keyof typeof TestTemplateSource];

@@ -274,6 +274,36 @@ export interface ClipRange {
 }
 
 /**
+ * <p>Configuration for SCTE-35 segmentation descriptors with a <code>segmentation_type_id</code> of <code>0x10</code> (program start) and <code>0x11</code> (program end). Both <code>SegmentationUpidType</code> and <code>SegmentationUpid</code> are required.</p>
+ * @public
+ */
+export interface ProgramStartEndMarkers {
+  /**
+   * <p>An integer from 0 to 17 that identifies the format of the Unique Program Identifier (UPID), as defined in Table 20 of the SCTE-35 specification. If you specify 0 (not used), <code>SegmentationUpid</code> must be an empty string.</p>
+   * @public
+   */
+  SegmentationUpidType: number | undefined;
+
+  /**
+   * <p>The Unique Program Identifier (UPID) value in the SCTE-35 segmentation descriptor. The format depends on <code>SegmentationUpidType</code>. The value can be up to 255 bytes and can contain only printable ASCII characters. If <code>SegmentationUpidType</code> is 0, specify an empty string.</p>
+   * @public
+   */
+  SegmentationUpid: string | undefined;
+}
+
+/**
+ * <p>Container for SCTE-35 marker configuration on a program or alternate media item. Markers are emitted only when <code>ProgramStartEndMarkers</code> is specified.</p>
+ * @public
+ */
+export interface Scte35Markers {
+  /**
+   * <p>The configuration for program start and end boundary markers. When specified, Channel Assembly emits SCTE-35 segmentation descriptors with a <code>segmentation_type_id</code> of <code>0x10</code> (program start) and <code>0x11</code> (program end) at the content boundaries.</p>
+   * @public
+   */
+  ProgramStartEndMarkers?: ProgramStartEndMarkers | undefined;
+}
+
+/**
  * <p>A playlist of media (VOD and/or live) to be played instead of the default media on a particular program.</p>
  * @public
  */
@@ -319,6 +349,12 @@ export interface AlternateMedia {
    * @public
    */
   DurationMillis?: number | undefined;
+
+  /**
+   * <p>The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.</p>
+   * @public
+   */
+  Scte35Markers?: Scte35Markers | undefined;
 }
 
 /**
@@ -1975,6 +2011,12 @@ export interface ScheduleEntry {
    * @public
    */
   Audiences?: string[] | undefined;
+
+  /**
+   * <p>The SCTE-35 marker configuration for the program in this schedule entry, if configured.</p>
+   * @public
+   */
+  Scte35Markers?: Scte35Markers | undefined;
 }
 
 /**
@@ -2750,6 +2792,12 @@ export interface CreateProgramRequest {
   AudienceMedia?: AudienceMedia[] | undefined;
 
   /**
+   * <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>
+   * @public
+   */
+  Scte35Markers?: Scte35Markers | undefined;
+
+  /**
    * <p>The tags to assign to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
    * @public
    */
@@ -2831,6 +2879,12 @@ export interface CreateProgramResponse {
    * @public
    */
   AudienceMedia?: AudienceMedia[] | undefined;
+
+  /**
+   * <p>The SCTE-35 marker configuration for the program, if configured.</p>
+   * @public
+   */
+  Scte35Markers?: Scte35Markers | undefined;
 
   /**
    * <p>The tags assigned to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
@@ -2955,6 +3009,12 @@ export interface DescribeProgramResponse {
   AudienceMedia?: AudienceMedia[] | undefined;
 
   /**
+   * <p>The SCTE-35 marker configuration for the program, if configured.</p>
+   * @public
+   */
+  Scte35Markers?: Scte35Markers | undefined;
+
+  /**
    * <p>The tags assigned to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
    * @public
    */
@@ -3030,6 +3090,12 @@ export interface UpdateProgramRequest {
    * @public
    */
   AudienceMedia?: AudienceMedia[] | undefined;
+
+  /**
+   * <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>
+   * @public
+   */
+  Scte35Markers?: Scte35Markers | undefined;
 }
 
 /**
@@ -3107,6 +3173,12 @@ export interface UpdateProgramResponse {
    * @public
    */
   AudienceMedia?: AudienceMedia[] | undefined;
+
+  /**
+   * <p>The SCTE-35 marker configuration for the program, if configured.</p>
+   * @public
+   */
+  Scte35Markers?: Scte35Markers | undefined;
 
   /**
    * <p>The tags assigned to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>

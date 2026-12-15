@@ -47,6 +47,35 @@ describe(S3ExpressIdentityProviderImpl.name, () => {
       expect(createSessionFn).toHaveBeenCalledTimes(1);
     });
 
+    it("handles background refresh failure and retries the refresh on a later request", async () => {
+      const expiringSoon = { Credentials: { ...Credentials, Expiration: new Date(Date.now() + 30_000) } };
+      const createSessionFn = vi
+        .fn()
+        .mockResolvedValueOnce(expiringSoon)
+        .mockRejectedValueOnce(new Error("connect ETIMEDOUT"))
+        .mockResolvedValueOnce({ Credentials });
+      const unhandled = vi.fn();
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+      process.on("unhandledRejection", unhandled);
+      const identityProvider = new S3ExpressIdentityProviderImpl(createSessionFn);
+
+      try {
+        await identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "Bucky" });
+        await identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "Bucky" });
+        await new Promise((r) => setTimeout(r, 10));
+        expect(createSessionFn).toHaveBeenCalledTimes(2);
+        expect(unhandled).not.toHaveBeenCalled();
+        expect(warn).toHaveBeenCalledTimes(1);
+
+        await identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "Bucky" });
+        await new Promise((r) => setTimeout(r, 10));
+        expect(createSessionFn).toHaveBeenCalledTimes(3);
+      } finally {
+        process.off("unhandledRejection", unhandled);
+        warn.mockRestore();
+      }
+    });
+
     it("clears all cached entries when the AWS identity changes", async () => {
       const sessionCredentials = ["A1", "A2", "B1", "A3"].map((id) => ({
         ...Credentials,

@@ -5176,6 +5176,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             "PrincipalId": "__PrincipalId__",
             "SourceIdentity": "__SourceIdentity__"
           }
+        },
+        "ProjectType": "__ProjectType__",
+        "ProjectConfigDetails": {
+          "RepositoryConfig": {
+            "CodeCommitConfig": {
+              "RepositoryName": "__RepositoryName__"
+            }
+          },
+          "RepositoryUrl": "__RepositoryUrl__",
+          "LeaderboardArn": "__LeaderboardArn__",
+          "StatusMessage": "__StatusMessage__"
         }
       },
       "HyperParameterTuningJob": {
@@ -13684,6 +13695,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             "PrincipalId": "__PrincipalId__",
             "SourceIdentity": "__SourceIdentity__"
           }
+        },
+        "ProjectType": "__ProjectType__",
+        "ProjectConfigDetails": {
+          "RepositoryConfig": {
+            "CodeCommitConfig": {
+              "RepositoryName": "__RepositoryName__"
+            }
+          },
+          "RepositoryUrl": "__RepositoryUrl__",
+          "LeaderboardArn": "__LeaderboardArn__",
+          "StatusMessage": "__StatusMessage__"
         }
       },
       "HyperParameterTuningJob": {
@@ -22192,6 +22214,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             "PrincipalId": "__PrincipalId__",
             "SourceIdentity": "__SourceIdentity__"
           }
+        },
+        "ProjectType": "__ProjectType__",
+        "ProjectConfigDetails": {
+          "RepositoryConfig": {
+            "CodeCommitConfig": {
+              "RepositoryName": "__RepositoryName__"
+            }
+          },
+          "RepositoryUrl": "__RepositoryUrl__",
+          "LeaderboardArn": "__LeaderboardArn__",
+          "StatusMessage": "__StatusMessage__"
         }
       },
       "HyperParameterTuningJob": {
@@ -30712,6 +30745,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             PrincipalId: "__PrincipalId__",
             SourceIdentity: "__SourceIdentity__"
           }
+        },
+        ProjectType: "__ProjectType__",
+        ProjectConfigDetails: {
+          RepositoryConfig: {
+            CodeCommitConfig: {
+              RepositoryName: "__RepositoryName__"
+            }
+          },
+          RepositoryUrl: "__RepositoryUrl__",
+          LeaderboardArn: "__LeaderboardArn__",
+          StatusMessage: "__StatusMessage__"
         }
       },
       HyperParameterTuningJob: {
@@ -39220,6 +39264,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             PrincipalId: "__PrincipalId__",
             SourceIdentity: "__SourceIdentity__"
           }
+        },
+        ProjectType: "__ProjectType__",
+        ProjectConfigDetails: {
+          RepositoryConfig: {
+            CodeCommitConfig: {
+              RepositoryName: "__RepositoryName__"
+            }
+          },
+          RepositoryUrl: "__RepositoryUrl__",
+          LeaderboardArn: "__LeaderboardArn__",
+          StatusMessage: "__StatusMessage__"
         }
       },
       HyperParameterTuningJob: {
@@ -47728,6 +47783,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             PrincipalId: "__PrincipalId__",
             SourceIdentity: "__SourceIdentity__"
           }
+        },
+        ProjectType: "__ProjectType__",
+        ProjectConfigDetails: {
+          RepositoryConfig: {
+            CodeCommitConfig: {
+              RepositoryName: "__RepositoryName__"
+            }
+          },
+          RepositoryUrl: "__RepositoryUrl__",
+          LeaderboardArn: "__LeaderboardArn__",
+          StatusMessage: "__StatusMessage__"
         }
       },
       HyperParameterTuningJob: {

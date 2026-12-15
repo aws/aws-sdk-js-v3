@@ -71,6 +71,41 @@
 
 
 
+
+
+
+
+
+# 3.0.76 (2026-12-14)
+### Chores
+* **snapshot-testing:** update dependencies.
+
+
+
+# 3.0.75 (2026-12-09)
+### Chores
+* **snapshot-testing:** update dependencies.
+
+
+
+# 3.0.74 (2026-12-04)
+### Chores
+* **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))
+
+
+
+# 3.0.73 (2026-11-23)
+### Chores
+* **codegen:** smithy-aws-typescript-codegen 0.56.0 ([#8437](https://github.com/aws/aws-sdk-js-v3/issues/8437)) ([31e0007](https://github.com/aws/aws-sdk-js-v3/commit/31e0007f8f2ab1d64ee41229a383f6916a02b6b2))
+
+
+
+# 3.0.72 (2026-11-21)
+### Chores
+* **snapshot-testing:** update dependencies.
+
+
+
 # 3.0.71 (2026-11-10)
 ### Chores
 * **codegen:** sync for 2026 retry defaults ([#8415](https://github.com/aws/aws-sdk-js-v3/issues/8415)) ([4fd26c2](https://github.com/aws/aws-sdk-js-v3/commit/4fd26c205f8b01b7755b426c7149e4038690563f))

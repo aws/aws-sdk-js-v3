@@ -1,4 +1,4 @@
-import { setCredentialFeature } from "@aws-sdk/core/client";
+import { createCredentialRefreshProvider, setCredentialFeature } from "@aws-sdk/core/client";
 import { CredentialsProviderError } from "@smithy/core/config";
 import { NodeHttpHandler } from "@smithy/node-http-handler";
 import type { AwsCredentialIdentity, AwsCredentialIdentityProvider } from "@smithy/types";
@@ -66,7 +66,12 @@ Set AWS_CONTAINER_CREDENTIALS_FULL_URI or AWS_CONTAINER_CREDENTIALS_RELATIVE_URI
   // throws if not to spec for provider.
   checkUrl(url, options.logger);
 
-  const requestHandler = NodeHttpHandler.create({ connectionTimeout: options.timeout ?? 1000 }) as NodeHttpHandler;
+  // Without throwOnRequestTimeout, an exceeded requestTimeout only logs a warning:
+  // a request the server accepts but never answers would stay pending forever.
+  const requestHandler = NodeHttpHandler.create({
+    connectionTimeout: options.timeout ?? 1000,
+    throwOnRequestTimeout: true,
+  }) as NodeHttpHandler;
   const requestTimeout = options.timeout ?? 1000;
 
   const provider = retryWrapper(
@@ -91,13 +96,15 @@ Set AWS_CONTAINER_CREDENTIALS_FULL_URI or AWS_CONTAINER_CREDENTIALS_RELATIVE_URI
     options.timeout ?? 1000
   );
 
-  return async () => {
+  const source = async () => {
     try {
       return await provider();
     } finally {
       requestHandler.destroy?.();
     }
   };
+
+  return createCredentialRefreshProvider(source, { logger: options.logger });
 };
 
 /**

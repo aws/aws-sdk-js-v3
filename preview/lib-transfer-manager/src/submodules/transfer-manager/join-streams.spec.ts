@@ -289,4 +289,79 @@ describe(joinStreams.name, () => {
     // Verify read() was called multiple times due to backpressure
     expect(readCount).toBeGreaterThan(totalChunks);
   });
+
+  it("should destroy every stream when the joined stream is destroyed before it is read", async () => {
+    const stream1 = Readable.from(Buffer.from("abcd"));
+    const stream2 = Readable.from(Buffer.from("efgh"));
+    const streams = [Promise.resolve(sdkStreamMixin(stream1)), Promise.resolve(sdkStreamMixin(stream2))];
+
+    const joined = (await joinStreams(streams)) as Readable;
+    joined.destroy();
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(stream1.destroyed).toBe(true);
+    expect(stream2.destroyed).toBe(true);
+  });
+
+  it("should destroy the remaining streams when the joined stream is destroyed partway through", async () => {
+    const stream1 = Readable.from([Buffer.from("ab"), Buffer.from("cd")]);
+    const stream2 = Readable.from(Buffer.from("efgh"));
+    const streams = [Promise.resolve(sdkStreamMixin(stream1)), Promise.resolve(sdkStreamMixin(stream2))];
+
+    const joined = (await joinStreams(streams)) as Readable;
+    await joined[Symbol.asyncIterator]().next();
+    joined.destroy();
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(stream1.destroyed).toBe(true);
+    expect(stream2.destroyed).toBe(true);
+  });
+
+  it("should not destroy streams after the joined stream is fully read", async () => {
+    const stream1 = Readable.from(Buffer.from("abcd"));
+    let stream2Destroyed = false;
+    const stream2 = new Readable({
+      read() {
+        this.push(Buffer.from("efgh"));
+        this.push(null);
+      },
+      autoDestroy: false,
+      destroy(err, callback) {
+        stream2Destroyed = true;
+        callback(err);
+      },
+    });
+    const streams = [Promise.resolve(sdkStreamMixin(stream1)), Promise.resolve(sdkStreamMixin(stream2))];
+
+    const joined = (await joinStreams(streams)) as Readable;
+    const chunks: string[] = [];
+    for await (const chunk of joined) {
+      chunks.push(chunk.toString());
+    }
+    await new Promise((r) => setTimeout(r, 10));
+
+    expect(chunks.join("")).toEqual("abcdefgh");
+    expect(stream2Destroyed).toBe(false);
+  });
+
+  it("should cancel the unread web streams when the joined web stream is cancelled", async () => {
+    let unreadCancelled = false;
+    const readStream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode("abcd"));
+        controller.close();
+      },
+    });
+    const unreadStream = new ReadableStream({
+      cancel() {
+        unreadCancelled = true;
+      },
+    });
+    const streams = [Promise.resolve(sdkStreamMixin(readStream)), Promise.resolve(sdkStreamMixin(unreadStream))];
+
+    const joined = (await joinStreams(streams)) as unknown as ReadableStream;
+    await joined.cancel();
+
+    expect(unreadCancelled).toBe(true);
+  });
 });

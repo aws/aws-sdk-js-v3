@@ -399,7 +399,8 @@ export type DetectiveClientResolvedConfigType = __SmithyResolvedConfiguration<__
 export interface DetectiveClientResolvedConfig extends DetectiveClientResolvedConfigType {}
 
 /**
- * <p>Detective uses machine learning and purpose-built visualizations to help you to
+ * <p>
+ *             Detective uses machine learning and purpose-built visualizations to help you to
  *          analyze and investigate security issues across your Amazon Web Services (Amazon Web Services) workloads. Detective automatically extracts time-based events such
  *          as login attempts, API calls, and network traffic from CloudTrail and Amazon Virtual Private Cloud (Amazon VPC) flow logs. It also extracts findings detected by
  *             Amazon GuardDuty.</p>
@@ -409,7 +410,8 @@ export interface DetectiveClientResolvedConfig extends DetectiveClientResolvedCo
  *          <p>To add a member account to the behavior graph, the administrator account sends an
  *          invitation to the account. When the account accepts the invitation, it becomes a member
  *          account in the behavior graph.</p>
- *          <p>Detective is also integrated with Organizations. The organization
+ *          <p>
+ *             Detective is also integrated with Organizations. The organization
  *          management account designates the Detective administrator account for the
  *          organization. That account becomes the administrator account for the organization behavior
  *          graph. The Detective administrator account is also the delegated administrator
@@ -468,7 +470,8 @@ export interface DetectiveClientResolvedConfig extends DetectiveClientResolvedCo
  *                <p>Remove their account from a behavior graph.</p>
  *             </li>
  *          </ul>
- *          <p>All API actions are logged as CloudTrail events. See <a href="https://docs.aws.amazon.com/detective/latest/userguide/logging-using-cloudtrail.html">Logging Detective API Calls with CloudTrail</a>.</p>
+ *          <p>All API actions are logged as CloudTrail events. See <a href="https://docs.aws.amazon.com/detective/latest/userguide/logging-using-cloudtrail.html">Logging Detective API Calls with CloudTrail
+ *             </a>.</p>
  *          <note>
  *             <p>We replaced the term "master account" with the term "administrator account". An
  *             administrator account is used to centrally manage multiple accounts. In the case of

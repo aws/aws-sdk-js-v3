@@ -82,6 +82,7 @@ export interface CreateTargetGroupCommandOutput extends CreateTargetGroupOutput,
  *   ],
  *   IpAddressType: "ipv4" || "ipv6",
  *   TargetControlPort: Number("int"),
+ *   QuicCidEncryptionEnabled: true || false,
  * };
  * const command = new CreateTargetGroupCommand(input);
  * const response = await client.send(command);
@@ -112,6 +113,11 @@ export interface CreateTargetGroupCommandOutput extends CreateTargetGroupOutput,
  * //       ProtocolVersion: "STRING_VALUE",
  * //       IpAddressType: "ipv4" || "ipv6",
  * //       TargetControlPort: Number("int"),
+ * //       QuicCidEncryption: { // QuicCidEncryption
+ * //         SecretArn: "STRING_VALUE",
+ * //         SecretStatus: "active" || "impaired",
+ * //         Reason: "Secret.AccessDenied" || "Secret.Deleted",
+ * //       },
  * //     },
  * //   ],
  * // };

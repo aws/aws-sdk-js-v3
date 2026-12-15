@@ -1104,7 +1104,25 @@ export interface VirtualCluster {
   arn?: string | undefined;
 
   /**
-   * <p>The state of the virtual cluster.</p>
+   * <p>The state of the virtual cluster. Virtual clusters that are created asynchronously start in
+   *    <code>SUBMITTED</code> and move through <code>BOOTSTRAPPING</code> to <code>RUNNING</code>.
+   *    Valid values:</p>
+   * <ul>
+   *    <li><p><code>SUBMITTED</code> - The service accepted the request to create the virtual
+   *       cluster, and creation hasn't started yet.</p></li>
+   *    <li><p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual
+   *       cluster.</p></li>
+   *    <li><p><code>RUNNING</code> - The virtual cluster is ready.</p></li>
+   *    <li><p><code>TERMINATING</code> - The virtual cluster is being deleted, or is being cleaned
+   *       up after its creation failed.</p></li>
+   *    <li><p><code>TERMINATED</code> - The virtual cluster is deleted. This is a terminal
+   *       state.</p></li>
+   *    <li><p><code>TERMINATED_WITH_ERRORS</code> - The virtual cluster terminated with errors. This
+   *       is a terminal state. For the cause, see <code>stateDetails</code> and
+   *       <code>failureReason</code>.</p></li>
+   *    <li><p><code>ARRESTED</code> - The virtual cluster can't be used, and action is required
+   *       before it can return to service.</p></li>
+   * </ul>
    * @public
    */
   state?: VirtualClusterState | undefined;
@@ -1151,6 +1169,18 @@ export interface VirtualCluster {
    * @public
    */
   schedulerStatus?: SchedulerStatus | undefined;
+
+  /**
+   * <p>The details about the current state of the virtual cluster.</p>
+   * @public
+   */
+  stateDetails?: string | undefined;
+
+  /**
+   * <p>The reason for the virtual cluster to be in its current state.</p>
+   * @public
+   */
+  failureReason?: FailureReason | undefined;
 }
 
 /**

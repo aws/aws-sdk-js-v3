@@ -23,7 +23,7 @@ export interface AcceptConnectionProposalCommandInput extends AcceptConnectionPr
 export interface AcceptConnectionProposalCommandOutput extends AcceptConnectionProposalResponse, __MetadataBearer {}
 
 /**
- * <p>Accepts a connection proposal which was generated at a supported partner's portal.</p> <p>The proposal contains the Environment and bandwidth that were chosen on the partner's portal and cannot be modified.</p> <p>Upon accepting the proposal a connection will be made between the AWS network as accessed via the selected Attach Point and the network previously selected network on the partner's portal.</p>
+ * <p>Accepts a connection proposal which was generated at a supported partner's portal.</p> <p>The proposal contains the <a>Environment</a> and bandwidth that were chosen on the partner's portal and cannot be modified.</p> <p>Upon accepting the proposal a connection will be made between the Amazon Web Services network as accessed via the selected <a>AttachPoint</a> and the network previously selected network on the partner's portal.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -84,6 +84,9 @@ export interface AcceptConnectionProposalCommandOutput extends AcceptConnectionP
  *
  * @throws {@link AccessDeniedException} (client fault)
  *  <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+ *
+ * @throws {@link ConflictException} (client fault)
+ *  <p>The request was denied due to a conflict.</p>
  *
  * @throws {@link InterconnectClientException} (client fault)
  *  <p>The request was denied due to incorrect client supplied parameters.</p>

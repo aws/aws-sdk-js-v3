@@ -1,6 +1,7 @@
 // smithy-typescript generated code
 import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/client";
 
+import type { ValidationExceptionReason } from "./enums";
 import { MailManagerServiceException as __BaseException } from "./MailManagerServiceException";
 
 /**
@@ -105,6 +106,11 @@ export class ValidationException extends __BaseException {
   readonly $fault = "client" as const;
   Message?: string | undefined;
   /**
+   * <p>The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:</p> <ul> <li> <p> <code>SECRET_NOT_FOUND</code> – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.</p> </li> <li> <p> <code>CANNOT_ACCESS_SECRET</code> – The resource policy of the secret does not allow access to the secret.</p> </li> <li> <p> <code>CANNOT_DECRYPT_SECRET</code> – The KMS key of the secret cannot decrypt the secret.</p> </li> <li> <p> <code>SECRET_HAS_INCORRECT_FORMAT</code> – The content of the secret is in a format that Amazon SES does not understand.</p> </li> </ul>
+   * @public
+   */
+  Reason?: ValidationExceptionReason | undefined;
+  /**
    * @internal
    */
   constructor(opts: __ExceptionOptionType<ValidationException, __BaseException>) {
@@ -115,6 +121,7 @@ export class ValidationException extends __BaseException {
     });
     Object.setPrototypeOf(this, ValidationException.prototype);
     this.Message = opts.Message;
+    this.Reason = opts.Reason;
   }
 }
 

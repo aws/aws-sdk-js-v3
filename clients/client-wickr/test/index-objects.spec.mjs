@@ -115,6 +115,10 @@ import {
   GetSecurityGroupCommand,
   GetSecurityGroupRequest$,
   GetSecurityGroupResponse$,
+  GetServerlessDataRetentionResources$,
+  GetServerlessDataRetentionResourcesCommand,
+  GetServerlessDataRetentionResourcesRequest$,
+  GetServerlessDataRetentionResourcesResponse$,
   GetUser$,
   GetUserCommand,
   GetUserRequest$,
@@ -155,6 +159,10 @@ import {
   ListSecurityGroupUsersCommand,
   ListSecurityGroupUsersRequest$,
   ListSecurityGroupUsersResponse$,
+  ListTagsForResource$,
+  ListTagsForResourceCommand,
+  ListTagsForResourceRequest$,
+  ListTagsForResourceResponse$,
   ListUsers$,
   ListUsersCommand,
   ListUsersRequest$,
@@ -173,6 +181,10 @@ import {
   paginateListUsers,
   PasswordRequirements$,
   PermittedWickrEnterpriseNetwork$,
+  PutServerlessDataRetentionResources$,
+  PutServerlessDataRetentionResourcesCommand,
+  PutServerlessDataRetentionResourcesRequest$,
+  PutServerlessDataRetentionResourcesResponse$,
   RateLimitError,
   RateLimitError$,
   ReadReceiptConfig$,
@@ -188,6 +200,10 @@ import {
   RegisterOpentdfConfigCommand,
   RegisterOpentdfConfigRequest$,
   RegisterOpentdfConfigResponse$,
+  RegisterServerlessDataRetentionPortfolio$,
+  RegisterServerlessDataRetentionPortfolioCommand,
+  RegisterServerlessDataRetentionPortfolioRequest$,
+  RegisterServerlessDataRetentionPortfolioResponse$,
   ResourceNotFoundError,
   ResourceNotFoundError$,
   SecurityGroup$,
@@ -196,9 +212,23 @@ import {
   Setting$,
   ShredderSettings$,
   SortDirection,
+  StartServerlessDataRetentionBotDevice$,
+  StartServerlessDataRetentionBotDeviceCommand,
+  StartServerlessDataRetentionBotDeviceRequest$,
+  StartServerlessDataRetentionBotDeviceResponse$,
   Status,
+  StopDataRetentionBotDevice$,
+  StopDataRetentionBotDeviceCommand,
+  StopDataRetentionBotDeviceRequest$,
+  StopDataRetentionBotDeviceResponse$,
+  TagResource$,
+  TagResourceCommand,
+  TagResourceRequest$,
   UnauthorizedError,
   UnauthorizedError$,
+  UntagResource$,
+  UntagResourceCommand,
+  UntagResourceRequest$,
   UpdateBot$,
   UpdateBotCommand,
   UpdateBotRequest$,
@@ -290,6 +320,8 @@ assert(typeof GetOpentdfConfigCommand === "function");
 assert(typeof GetOpentdfConfig$ === "object");
 assert(typeof GetSecurityGroupCommand === "function");
 assert(typeof GetSecurityGroup$ === "object");
+assert(typeof GetServerlessDataRetentionResourcesCommand === "function");
+assert(typeof GetServerlessDataRetentionResources$ === "object");
 assert(typeof GetUserCommand === "function");
 assert(typeof GetUser$ === "object");
 assert(typeof GetUsersCountCommand === "function");
@@ -308,14 +340,28 @@ assert(typeof ListSecurityGroupsCommand === "function");
 assert(typeof ListSecurityGroups$ === "object");
 assert(typeof ListSecurityGroupUsersCommand === "function");
 assert(typeof ListSecurityGroupUsers$ === "object");
+assert(typeof ListTagsForResourceCommand === "function");
+assert(typeof ListTagsForResource$ === "object");
 assert(typeof ListUsersCommand === "function");
 assert(typeof ListUsers$ === "object");
+assert(typeof PutServerlessDataRetentionResourcesCommand === "function");
+assert(typeof PutServerlessDataRetentionResources$ === "object");
 assert(typeof RegisterOidcConfigCommand === "function");
 assert(typeof RegisterOidcConfig$ === "object");
 assert(typeof RegisterOidcConfigTestCommand === "function");
 assert(typeof RegisterOidcConfigTest$ === "object");
 assert(typeof RegisterOpentdfConfigCommand === "function");
 assert(typeof RegisterOpentdfConfig$ === "object");
+assert(typeof RegisterServerlessDataRetentionPortfolioCommand === "function");
+assert(typeof RegisterServerlessDataRetentionPortfolio$ === "object");
+assert(typeof StartServerlessDataRetentionBotDeviceCommand === "function");
+assert(typeof StartServerlessDataRetentionBotDevice$ === "object");
+assert(typeof StopDataRetentionBotDeviceCommand === "function");
+assert(typeof StopDataRetentionBotDevice$ === "object");
+assert(typeof TagResourceCommand === "function");
+assert(typeof TagResource$ === "object");
+assert(typeof UntagResourceCommand === "function");
+assert(typeof UntagResource$ === "object");
 assert(typeof UpdateBotCommand === "function");
 assert(typeof UpdateBot$ === "object");
 assert(typeof UpdateDataRetentionCommand === "function");
@@ -392,6 +438,8 @@ assert(typeof GetOpentdfConfigRequest$ === "object");
 assert(typeof GetOpentdfConfigResponse$ === "object");
 assert(typeof GetSecurityGroupRequest$ === "object");
 assert(typeof GetSecurityGroupResponse$ === "object");
+assert(typeof GetServerlessDataRetentionResourcesRequest$ === "object");
+assert(typeof GetServerlessDataRetentionResourcesResponse$ === "object");
 assert(typeof GetUserRequest$ === "object");
 assert(typeof GetUserResponse$ === "object");
 assert(typeof GetUsersCountRequest$ === "object");
@@ -412,6 +460,8 @@ assert(typeof ListSecurityGroupsRequest$ === "object");
 assert(typeof ListSecurityGroupsResponse$ === "object");
 assert(typeof ListSecurityGroupUsersRequest$ === "object");
 assert(typeof ListSecurityGroupUsersResponse$ === "object");
+assert(typeof ListTagsForResourceRequest$ === "object");
+assert(typeof ListTagsForResourceResponse$ === "object");
 assert(typeof ListUsersRequest$ === "object");
 assert(typeof ListUsersResponse$ === "object");
 assert(typeof Network$ === "object");
@@ -420,6 +470,8 @@ assert(typeof OidcConfigInfo$ === "object");
 assert(typeof OidcTokenInfo$ === "object");
 assert(typeof PasswordRequirements$ === "object");
 assert(typeof PermittedWickrEnterpriseNetwork$ === "object");
+assert(typeof PutServerlessDataRetentionResourcesRequest$ === "object");
+assert(typeof PutServerlessDataRetentionResourcesResponse$ === "object");
 assert(typeof ReadReceiptConfig$ === "object");
 assert(typeof RegisterOidcConfigRequest$ === "object");
 assert(typeof RegisterOidcConfigResponse$ === "object");
@@ -427,11 +479,19 @@ assert(typeof RegisterOidcConfigTestRequest$ === "object");
 assert(typeof RegisterOidcConfigTestResponse$ === "object");
 assert(typeof RegisterOpentdfConfigRequest$ === "object");
 assert(typeof RegisterOpentdfConfigResponse$ === "object");
+assert(typeof RegisterServerlessDataRetentionPortfolioRequest$ === "object");
+assert(typeof RegisterServerlessDataRetentionPortfolioResponse$ === "object");
 assert(typeof SecurityGroup$ === "object");
 assert(typeof SecurityGroupSettings$ === "object");
 assert(typeof SecurityGroupSettingsRequest$ === "object");
 assert(typeof Setting$ === "object");
 assert(typeof ShredderSettings$ === "object");
+assert(typeof StartServerlessDataRetentionBotDeviceRequest$ === "object");
+assert(typeof StartServerlessDataRetentionBotDeviceResponse$ === "object");
+assert(typeof StopDataRetentionBotDeviceRequest$ === "object");
+assert(typeof StopDataRetentionBotDeviceResponse$ === "object");
+assert(typeof TagResourceRequest$ === "object");
+assert(typeof UntagResourceRequest$ === "object");
 assert(typeof UpdateBotRequest$ === "object");
 assert(typeof UpdateBotResponse$ === "object");
 assert(typeof UpdateDataRetentionRequest$ === "object");

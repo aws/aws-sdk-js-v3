@@ -6,6 +6,9 @@ import type {
   AuthenticateCognitoActionConditionalBehaviorEnum,
   AuthenticateOidcActionConditionalBehaviorEnum,
   CapacityReservationStateEnum,
+  ClientCertificateIdentityFilterAction,
+  ClientCertificateIdentityFilterField,
+  ClientCertificateIdentityFilterMatchType,
   DescribeTargetHealthInputIncludeEnum,
   EnablePrefixForIpv6SourceNatEnum,
   EnforceSecurityGroupInboundRulesOnPrivateLinkTrafficEnum,
@@ -16,6 +19,8 @@ import type {
   LoadBalancerTypeEnum,
   MitigationInEffectEnum,
   ProtocolEnum,
+  QuicCidEncryptionSecretReasonEnum,
+  QuicCidEncryptionSecretStatusEnum,
   RedirectActionStatusCodeEnum,
   RemoveIpamPoolEnum,
   RevocationType,
@@ -827,14 +832,75 @@ export interface Cipher {
 }
 
 /**
+ * <p>Describes a client certificate identity filter.</p>
+ * @public
+ */
+export interface ClientCertificateIdentityFilter {
+  /**
+   * <p>The client certificate field to match. The possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>subject-cn</code> – The common name in the certificate subject.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>subject-ou</code> – The organizational unit in the certificate subject.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>san-dns</code> – A DNS name in the subject alternative name (SAN).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>san-uri</code> – A URI in the subject alternative name (SAN).</p>
+   *             </li>
+   *          </ul>
+   *          <p>If the client certificate doesn't contain the field, the filter doesn't match. If the
+   *       field has multiple values, the filter matches if it matches any one of the values.</p>
+   * @public
+   */
+  Field: ClientCertificateIdentityFilterField | undefined;
+
+  /**
+   * <p>The action to take when the client certificate matches the filter. The only supported
+   *       action is <code>accept</code>.</p>
+   * @public
+   */
+  Action: ClientCertificateIdentityFilterAction | undefined;
+
+  /**
+   * <p>The match type. The possible values are <code>exact</code> and
+   *       <code>prefix</code>.</p>
+   *          <p>For the <code>subject-cn</code>, <code>subject-ou</code>, and <code>san-dns</code>
+   *       fields, matching is case-insensitive. For the <code>san-uri</code> field, the scheme and host
+   *       are matched case-insensitively, and the rest of the URI is matched case-sensitively.</p>
+   * @public
+   */
+  MatchType: ClientCertificateIdentityFilterMatchType | undefined;
+
+  /**
+   * <p>The value to match. The value must be 1–256 printable ASCII characters.</p>
+   *          <p>If the field is <code>san-uri</code>, the value must begin with a letter. Before the
+   *       first colon, the value can contain only letters, digits, plus signs (+), hyphens (-), or
+   *       periods (.). If the match type is <code>exact</code>, the value must contain a colon. For
+   *       example, <code>spiffe://example.com/workload</code> is a valid value.</p>
+   * @public
+   */
+  Value: string | undefined;
+}
+
+/**
  * <p>Information about the mutual authentication attributes of a listener.</p>
  * @public
  */
 export interface MutualAuthenticationAttributes {
   /**
-   * <p>The client certificate handling method. Options are <code>off</code>,
-   *       <code>passthrough</code> or <code>verify</code>. The default value is
-   *       <code>off</code>.</p>
+   * <p>The client certificate handling method. The default value is <code>off</code>.</p>
+   *          <p>[Application Load Balancers] The possible values are <code>off</code>,
+   *       <code>passthrough</code>, and <code>verify</code>.</p>
+   *          <p>[Network Load Balancers] The possible values are <code>off</code> and
+   *       <code>verify</code>.</p>
    * @public
    */
   Mode?: string | undefined;
@@ -862,6 +928,17 @@ export interface MutualAuthenticationAttributes {
    * @public
    */
   AdvertiseTrustStoreCaNames?: AdvertiseTrustStoreCaNamesEnum | undefined;
+
+  /**
+   * <p>[Network Load Balancers] The client certificate identity filters. The load balancer
+   *       admits a connection only if the client certificate matches at least one filter. If you
+   *       don't specify any filters, the load balancer admits every client certificate that passes
+   *       trust store validation and revocation checks.</p>
+   *          <p>You can specify filters only when the mode is <code>verify</code>. You can specify up
+   *       to 100 filters per listener.</p>
+   * @public
+   */
+  ClientCertificateIdentityFilters?: ClientCertificateIdentityFilter[] | undefined;
 }
 
 /**
@@ -894,6 +971,19 @@ export interface CreateListenerInput {
   /**
    * <p>[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are
    *       supported.</p>
+   *          <p>We recommend <code>ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09</code>, which supports TLS 1.3
+   *       and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see
+   *       <a href="http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/">Migrating to quantum-resistant cryptography</a> on the Amazon Web Services website.</p>
+   *          <ul>
+   *             <li>
+   *                <p>If you need a FIPS security policy, we recommend
+   *           <code>ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>[Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend
+   *           <code>ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07</code>.</p>
+   *             </li>
+   *          </ul>
    *          <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">Security policies</a> in the <i>Application Load Balancers Guide</i> and
    *         <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html">Security policies</a> in the <i>Network Load Balancers Guide</i>.</p>
    * @public
@@ -957,7 +1047,7 @@ export interface CreateListenerInput {
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>[HTTPS listeners] The mutual authentication configuration information.</p>
+   * <p>[HTTPS and TLS listeners] The mutual authentication configuration information.</p>
    * @public
    */
   MutualAuthentication?: MutualAuthenticationAttributes | undefined;
@@ -2066,6 +2156,72 @@ export interface CreateTargetGroupInput {
    * @public
    */
   TargetControlPort?: number | undefined;
+
+  /**
+   * <p>Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only
+   *       if the protocol is <code>QUIC</code> or <code>TCP_QUIC</code> and the IP address type is <code>ipv4</code>.
+   *       The default is <code>false</code>.</p>
+   *          <p>If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it
+   *       manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys
+   *       automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the
+   *       nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you
+   *       create the target group. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html">Encrypt QUIC connection IDs for your
+   *       Network Load Balancer target groups</a>.</p>
+   * @public
+   */
+  QuicCidEncryptionEnabled?: boolean | undefined;
+}
+
+/**
+ * <p>Describes the QUIC connection ID encryption settings for a target group, including the secret that holds
+ *       the encryption keys and the status of that secret.</p>
+ * @public
+ */
+export interface QuicCidEncryption {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the secret that Elastic Load Balancing manages for you in Secrets
+   *       Manager. Your targets read their encryption keys from this secret.</p>
+   * @public
+   */
+  SecretArn?: string | undefined;
+
+  /**
+   * <p>The status of the secret. The possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>active</code> – The secret is available for normal use and rotation.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>impaired</code> – The load balancer can't rotate the secret. For the cause, see
+   *           <code>Reason</code>.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  SecretStatus?: QuicCidEncryptionSecretStatusEnum | undefined;
+
+  /**
+   * <p>The reason that the secret status is <code>impaired</code>. The possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>Secret.AccessDenied</code> – Your keys are still readable and your connections are unaffected,
+   *           but the load balancer can't rotate the secret. Restore access to the secret for Elastic Load
+   *           Balancing.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>Secret.Deleted</code> – The secret no longer exists, so your targets can't read keys. If the
+   *           secret is still in its recovery window, restore it and then set a rotation schedule in Secrets Manager.
+   *           Otherwise, create a new target group.</p>
+   *             </li>
+   *          </ul>
+   *          <p>After you correct the condition, the status stays <code>impaired</code> until the next rotation.</p>
+   * @public
+   */
+  Reason?: QuicCidEncryptionSecretReasonEnum | undefined;
 }
 
 /**
@@ -2199,6 +2355,13 @@ export interface TargetGroup {
    * @public
    */
   TargetControlPort?: number | undefined;
+
+  /**
+   * <p>The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID
+   *       encryption is enabled for the target group.</p>
+   * @public
+   */
+  QuicCidEncryption?: QuicCidEncryption | undefined;
 }
 
 /**
@@ -3040,6 +3203,15 @@ export interface LoadBalancerAttribute {
    *             </li>
    *             <li>
    *                <p>
+   *                   <code>routing.http.x_amzn_tls_kx.enabled</code> - Indicates whether the
+   *             <code>x-amzn-tls-kx</code> header, which contains information about the negotiated key
+   *           exchange group, is added to the client request before sending it to the target. The
+   *             <code>x-amzn-tls-kx</code> header uses IANA TLS Supported Groups registry naming. The
+   *           possible values for the attribute are <code>true</code> and <code>false</code>. The
+   *           default is <code>false</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
    *                   <code>routing.http.xff_client_port.enabled</code> - Indicates whether the
    *             <code>X-Forwarded-For</code> header should preserve the source port that the client used
    *           to connect to the load balancer. The possible values are <code>true</code> and
@@ -3482,6 +3654,33 @@ export interface TargetGroupAttribute {
    *           during which requests from a client should be routed to the same target. After this time
    *           period expires, the load balancer-generated cookie is considered stale. The range is 1
    *           second to 1 week (604800 seconds). The default value is 1 day (86400 seconds). </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>waf.http2.traffic_inspection_behavior</code> – Specifies when Amazon Web Services
+   *           WAF inspects HTTP/2 requests. This attribute applies only to target groups that use the
+   *             <code>HTTP2</code> protocol version. The possible values are:</p>
+   *                <ul>
+   *                   <li>
+   *                      <p>
+   *                         <code>inspect_immediately</code> – Inspects each request as soon as data is
+   *               available. This is the default.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>inspect_after_sufficient_data</code> – Accumulates HTTP/2 data frames before
+   *               inspection.</p>
+   *                   </li>
+   *                </ul>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>routing.http2.rst_stream_error_forwarding.enabled</code> – Specifies whether the
+   *           load balancer forwards an HTTP/2 or gRPC target's <code>RST_STREAM</code> error code to
+   *           the client, instead of returning an HTTP 502 (Bad Gateway) response. This attribute
+   *           applies only to target groups that use the <code>HTTP2</code> or <code>GRPC</code>
+   *           protocol version. The value is <code>true</code> or <code>false</code>. The default is
+   *             <code>false</code>.</p>
    *             </li>
    *          </ul>
    *          <p>The following attribute is supported only if the load balancer is an Application Load
@@ -4203,6 +4402,19 @@ export interface ModifyListenerInput {
   /**
    * <p>[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are
    *       supported.</p>
+   *          <p>We recommend <code>ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09</code>, which supports TLS 1.3
+   *       and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see
+   *       <a href="http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/">Migrating to quantum-resistant cryptography</a> on the Amazon Web Services website.</p>
+   *          <ul>
+   *             <li>
+   *                <p>If you need a FIPS security policy, we recommend
+   *           <code>ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>[Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend
+   *           <code>ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07</code>.</p>
+   *             </li>
+   *          </ul>
    *          <p>For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">Security policies</a> in the <i>Application Load Balancers Guide</i> or
    *         <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html">Security policies</a> in the <i>Network Load Balancers Guide</i>.</p>
    * @public
@@ -4260,7 +4472,7 @@ export interface ModifyListenerInput {
   AlpnPolicy?: string[] | undefined;
 
   /**
-   * <p>[HTTPS listeners] The mutual authentication configuration information.</p>
+   * <p>[HTTPS and TLS listeners] The mutual authentication configuration information.</p>
    * @public
    */
   MutualAuthentication?: MutualAuthenticationAttributes | undefined;

@@ -18,6 +18,11 @@ import {
   CreateFileSystemCommand,
 } from "./commands/CreateFileSystemCommand";
 import {
+  type CreateMountSessionCommandInput,
+  type CreateMountSessionCommandOutput,
+  CreateMountSessionCommand,
+} from "./commands/CreateMountSessionCommand";
+import {
   type CreateMountTargetCommandInput,
   type CreateMountTargetCommandOutput,
   CreateMountTargetCommand,
@@ -173,6 +178,7 @@ import { paginateListTagsForResource } from "./pagination/ListTagsForResourcePag
 const commands = {
   CreateAccessPointCommand,
   CreateFileSystemCommand,
+  CreateMountSessionCommand,
   CreateMountTargetCommand,
   CreateReplicationConfigurationCommand,
   CreateTagsCommand,
@@ -252,6 +258,23 @@ export interface EFS {
     args: CreateFileSystemCommandInput,
     options: EFSRequestOptions,
     cb: (err: any, data?: CreateFileSystemCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateMountSessionCommand}
+   */
+  createMountSession(
+    args: CreateMountSessionCommandInput,
+    options?: EFSRequestOptions
+  ): Promise<CreateMountSessionCommandOutput>;
+  createMountSession(
+    args: CreateMountSessionCommandInput,
+    cb: (err: any, data?: CreateMountSessionCommandOutput) => void
+  ): void;
+  createMountSession(
+    args: CreateMountSessionCommandInput,
+    options: EFSRequestOptions,
+    cb: (err: any, data?: CreateMountSessionCommandOutput) => void
   ): void;
 
   /**

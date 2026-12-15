@@ -429,6 +429,54 @@ export class DeleteConflictException extends __BaseException {
 }
 
 /**
+ * <p>The request was rejected because the account making the request is not the management
+ *       account for the organization.</p>
+ * @public
+ */
+export class CallerIsNotManagementAccountException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.iam#CallerIsNotManagementAccountException";
+  readonly name = "CallerIsNotManagementAccountException" as const;
+  readonly $fault = "client" as const;
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<CallerIsNotManagementAccountException, __BaseException>) {
+    super({
+      name: "CallerIsNotManagementAccountException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, CallerIsNotManagementAccountException.prototype);
+    this.Message = opts.Message;
+  }
+}
+
+/**
+ * <p>The request was rejected because your organization still has organization-level resources.
+ *       Delete them before you disable organization-level resources for your organization.</p>
+ * @public
+ */
+export class OrganizationLevelResourcesExistException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.iam#OrganizationLevelResourcesExistException";
+  readonly name = "OrganizationLevelResourcesExistException" as const;
+  readonly $fault = "client" as const;
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<OrganizationLevelResourcesExistException, __BaseException>) {
+    super({
+      name: "OrganizationLevelResourcesExistException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, OrganizationLevelResourcesExistException.prototype);
+    this.Message = opts.Message;
+  }
+}
+
+/**
  * <p>The request was rejected because no organization is associated with your account.</p>
  * @public
  */
@@ -539,30 +587,6 @@ export class InvalidAuthenticationCodeException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, InvalidAuthenticationCodeException.prototype);
-  }
-}
-
-/**
- * <p>The request was rejected because the account making the request is not the management
- *       account for the organization.</p>
- * @public
- */
-export class CallerIsNotManagementAccountException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.iam#CallerIsNotManagementAccountException";
-  readonly name = "CallerIsNotManagementAccountException" as const;
-  readonly $fault = "client" as const;
-  Message?: string | undefined;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<CallerIsNotManagementAccountException, __BaseException>) {
-    super({
-      name: "CallerIsNotManagementAccountException",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, CallerIsNotManagementAccountException.prototype);
-    this.Message = opts.Message;
   }
 }
 

@@ -52,6 +52,9 @@ export interface ListNetworksCommandOutput extends ListNetworksResponse, __Metad
  * //       freeTrialExpiration: "STRING_VALUE",
  * //       migrationState: Number("int"),
  * //       encryptionKeyArn: "STRING_VALUE",
+ * //       tags: { // NetworkTags
+ * //         "<keys>": "STRING_VALUE",
+ * //       },
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

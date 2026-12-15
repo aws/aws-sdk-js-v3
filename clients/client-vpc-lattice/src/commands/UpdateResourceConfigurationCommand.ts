@@ -101,6 +101,9 @@ export interface UpdateResourceConfigurationCommandOutput extends UpdateResource
  * @throws {@link AccessDeniedException} (client fault)
  *  <p>The user does not have sufficient access to perform this action.</p>
  *
+ * @throws {@link ConflictException} (client fault)
+ *  <p>The request conflicts with the current state of the resource. Updating or deleting a resource can cause an inconsistent state.</p>
+ *
  * @throws {@link InternalServerException} (server fault)
  *  <p>An unexpected error occurred while processing the request.</p>
  *

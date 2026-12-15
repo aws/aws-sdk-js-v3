@@ -24,85 +24,31 @@ export interface CreateMountTargetCommandOutput extends MountTargetDescription, 
 
 /**
  * <p>Creates a mount target for a file system. You can then mount the file system on EC2
- *       instances by using the mount target.</p>
- *          <p>You can create one mount target in each Availability Zone in your VPC. All EC2 instances
- *       in a VPC within a given Availability Zone share a single mount target for a given file system. If
- *       you have multiple subnets in an Availability Zone, you create a mount target in one of the subnets.
- *       EC2 instances do not need to be in the same subnet as the mount target in order to
- *       access their file system.</p>
- *          <p>You can create only one mount target for a One Zone file system. You must
- *       create that mount target in the same Availability Zone in which the file system is located. Use the
- *         <code>AvailabilityZoneName</code> and <code>AvailabiltyZoneId</code> properties in the <a>DescribeFileSystems</a> response object to get this information. Use the
- *         <code>subnetId</code> associated with the file system's Availability Zone when creating the mount
- *       target.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html">Amazon EFS: How it Works</a>. </p>
- *          <p>To create a mount target for a file system, the file system's lifecycle state must be
- *         <code>available</code>. For more information, see <a>DescribeFileSystems</a>.</p>
- *          <p>In the request, provide the following:</p>
- *          <ul>
- *             <li>
- *                <p>The file system ID for which you are creating the mount
- *         target.</p>
- *             </li>
- *             <li>
- *                <p>A subnet ID, which determines the following:</p>
- *                <ul>
- *                   <li>
- *                      <p>The VPC in which Amazon EFS creates the mount target</p>
- *                   </li>
- *                   <li>
- *                      <p>The Availability Zone in which Amazon EFS creates the mount target</p>
- *                   </li>
- *                   <li>
- *                      <p>The IP address range from which Amazon EFS selects the IP address of the mount target
- *               (if you don't specify an IP address in the request)</p>
- *                   </li>
- *                </ul>
- *             </li>
- *          </ul>
- *          <p>After creating the mount target, Amazon EFS returns a response that includes, a
- *         <code>MountTargetId</code> and an <code>IpAddress</code>. You use this IP address when
- *       mounting the file system in an EC2 instance. You can also use the mount target's
- *       DNS name when mounting the file system. The EC2 instance on which you mount the file
- *       system by using the mount target can resolve the mount target's DNS name to its IP
- *       address. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html#how-it-works-implementation">How it Works:
- *         Implementation Overview</a>. </p>
+ *       instances by using the mount target. For more information about mount targets, see <a href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html">Managing mount targets</a>. </p>
+ *          <p>To create a mount target for an EFS file system, the file system's
+ *       lifecycle state must be <code>available</code>. For more information, see <a>DescribeFileSystems</a>.</p>
+ *          <p>After creating the mount target, Amazon EFS returns a response that includes a
+ *         <code>MountTargetId</code> and an IP address (<code>IpAddress</code> or
+ *         <code>Ipv6Address</code>). You use this IP address when mounting the file system in an
+ *       EC2 instance. You can also use the mount target's DNS name when mounting the file
+ *       system. The EC2 instance on which you mount the file system by using the mount target
+ *       can resolve the mount target's DNS name to its IP address. For more information, see
+ *         <a href="https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html">How Amazon EFS
+ *         works</a>. </p>
  *          <p>Note that you can create mount targets for a file system in only one VPC, and there can be
- *       only one mount target per Availability Zone. That is, if the file system already has one or more
- *       mount targets created for it, the subnet specified in the request to add another mount target
- *       must meet the following requirements:</p>
- *          <ul>
- *             <li>
- *                <p>Must belong to the same VPC as the subnets of the existing mount targets</p>
- *             </li>
- *             <li>
- *                <p>Must not be in the same Availability Zone as any of the subnets of the existing mount
- *           targets</p>
- *             </li>
- *          </ul>
+ *       only one mount target per Availability Zone. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/manage-fs-access-create-delete-mount-targets.html">Creating mount
+ *         targets</a>.</p>
  *          <p>If the request satisfies the requirements, Amazon EFS does the following:</p>
  *          <ul>
  *             <li>
  *                <p>Creates a new mount target in the specified subnet.</p>
  *             </li>
  *             <li>
- *                <p>Also creates a new network interface in the subnet as follows:</p>
+ *                <p>Creates a new network interface in the subnet with the folowing:</p>
  *                <ul>
  *                   <li>
- *                      <p>If the request provides an <code>IpAddress</code>, Amazon EFS assigns that
- *               IP address to the network interface. Otherwise, Amazon EFS assigns a free
- *               address in the subnet (in the same way that the Amazon EC2
- *                 <code>CreateNetworkInterface</code> call does when a request does not specify a
- *               primary private IP address).</p>
- *                   </li>
- *                   <li>
- *                      <p>If the request provides <code>SecurityGroups</code>, this network interface is
- *               associated with those security groups. Otherwise, it belongs to the default security
- *               group for the subnet's VPC.</p>
- *                   </li>
- *                   <li>
- *                      <p>Assigns the description <code>Mount target <i>fsmt-id</i> for
- *                 file system <i>fs-id</i>
+ *                      <p>The description <code>Mount target <i>fsmt-id</i> for file system
+ *                   <i>fs-id</i>
  *                         </code> where <code>
  *                            <i>fsmt-id</i>
  *                         </code> is the mount target ID, and <code>
@@ -110,17 +56,16 @@ export interface CreateMountTargetCommandOutput extends MountTargetDescription, 
  *                         </code> is the <code>FileSystemId</code>.</p>
  *                   </li>
  *                   <li>
- *                      <p>Sets the <code>requesterManaged</code> property of the network interface to
- *                 <code>true</code>, and the <code>requesterId</code> value to
+ *                      <p>The <code>requesterManaged</code> property of the network interface set to
+ *                 <code>true</code>, and the <code>requesterId</code> value set to
  *               <code>EFS</code>.</p>
  *                   </li>
  *                </ul>
- *                <p>Each Amazon EFS mount target has one corresponding requester-managed
- *           EC2 network interface. After the network interface is created, Amazon EFS
- *           sets the <code>NetworkInterfaceId</code> field in the mount target's description to
- *           the network interface ID, and the <code>IpAddress</code> field to its address. If network
- *           interface creation fails, the entire <code>CreateMountTarget</code> operation
- *           fails.</p>
+ *                <p>Each mount target has one corresponding requester-managed EC2 network
+ *           interface. After the network interface is created, Amazon EFS sets the
+ *             <code>NetworkInterfaceId</code> field in the mount target's description to the
+ *           network interface ID, and the IP address to its address. If network interface creation
+ *           fails, the entire <code>CreateMountTarget</code> operation fails.</p>
  *             </li>
  *          </ul>
  *          <note>
@@ -129,12 +74,6 @@ export interface CreateMountTargetCommandOutput extends MountTargetDescription, 
  *         the mount target creation status by calling the <a>DescribeMountTargets</a> operation, which among other things returns the mount
  *         target state.</p>
  *          </note>
- *          <p>We recommend that you create a mount target in each of the Availability Zones. There are cost
- *       considerations for using a file system in an Availability Zone through a mount target created in
- *       another Availability Zone. For more information, see <a href="http://aws.amazon.com/efs/pricing/">Amazon EFS pricing</a>. In addition, by always using a mount target local to the
- *       instance's Availability Zone, you eliminate a partial failure scenario. If the Availability Zone in
- *       which your mount target is created goes down, then you can't access your file system
- *       through that mount target. </p>
  *          <p>This operation requires permissions for the following action on the file
  *       system:</p>
  *          <ul>
@@ -144,8 +83,10 @@ export interface CreateMountTargetCommandOutput extends MountTargetDescription, 
  *                </p>
  *             </li>
  *          </ul>
- *          <p>This operation also requires permissions for the following Amazon EC2
- *       actions:</p>
+ *          <p>Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon EFS service-linked
+ *       role</a>, which performs these actions on
+ *       your behalf by default, this operation also requires permissions for the following Amazon
+ *       EC2 actions:</p>
  *          <ul>
  *             <li>
  *                <p>
@@ -195,6 +136,7 @@ export interface CreateMountTargetCommandOutput extends MountTargetDescription, 
  * //   AvailabilityZoneId: "STRING_VALUE",
  * //   AvailabilityZoneName: "STRING_VALUE",
  * //   VpcId: "STRING_VALUE",
+ * //   StatusMessage: "STRING_VALUE",
  * // };
  *
  * ```
@@ -206,9 +148,9 @@ export interface CreateMountTargetCommandOutput extends MountTargetDescription, 
  * @see {@link EFSClientResolvedConfig | config} for EFSClient's `config` shape.
  *
  * @throws {@link AvailabilityZonesMismatch} (client fault)
- *  <p>Returned if the Availability Zone that was specified for a mount target is
- *             different from the Availability Zone that was specified for One Zone storage.
- *             For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html">Regional and One Zone storage redundancy</a>.</p>
+ *  <p>Returned if the Availability Zone that was specified for the mount target is
+ *             different from the file system's Availability Zone.
+ *             For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs">Regional and One Zone storage redundancy</a>.</p>
  *
  * @throws {@link BadRequest} (client fault)
  *  <p>Returned if the request is malformed or contains an error such as an invalid
@@ -225,7 +167,7 @@ export interface CreateMountTargetCommandOutput extends MountTargetDescription, 
  *  <p>Returned if an error occurred on the server side.</p>
  *
  * @throws {@link IpAddressInUse} (client fault)
- *  <p>Returned if the request specified an <code>IpAddress</code> that is already in use
+ *  <p>Returned if the request specified an IP address (<code>IpAddress</code> or <code>Ipv6Address</code>) that is already in use
  *             in the subnet.</p>
  *
  * @throws {@link MountTargetConflict} (client fault)
@@ -241,8 +183,8 @@ export interface CreateMountTargetCommandOutput extends MountTargetDescription, 
  *                 interfaces</b> table). </p>
  *
  * @throws {@link NoFreeAddressesInSubnet} (client fault)
- *  <p>Returned if <code>IpAddress</code> was not specified in the request and there are
- *             no free IP addresses in the subnet.</p>
+ *  <p>Returned no <code>IpAddress</code> or <code>Ipv6Address</code> was provided in the request and there are
+ *             no free IP addresses in the specified subnet.</p>
  *
  * @throws {@link SecurityGroupLimitExceeded} (client fault)
  *  <p>Returned if the number of <code>SecurityGroups</code> specified in the request is
@@ -259,6 +201,11 @@ export interface CreateMountTargetCommandOutput extends MountTargetDescription, 
  * @throws {@link SubnetNotFound} (client fault)
  *  <p>Returned if there is no subnet with ID <code>SubnetId</code> provided in the
  *             request.</p>
+ *
+ * @throws {@link ThrottlingException} (client fault)
+ *  <p>Returned when the <code>CreateAccessPoint</code> API action is called too quickly and
+ *             the number of Access Points on the file system is nearing the
+ *             <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit of 120</a>.</p>
  *
  * @throws {@link UnsupportedAvailabilityZone} (client fault)
  *  <p>Returned if the requested Amazon EFS functionality is not available in the specified Availability Zone.</p>

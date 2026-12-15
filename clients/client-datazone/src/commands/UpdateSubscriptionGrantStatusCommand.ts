@@ -87,6 +87,39 @@ export interface UpdateSubscriptionGrantStatusCommandOutput extends UpdateSubscr
  * //       },
  * //     },
  * //   ],
+ * //   subscribedPrincipal: { // SubscribedPrincipal Union: only one key present
+ * //     project: { // SubscribedProject
+ * //       id: "STRING_VALUE",
+ * //       name: "STRING_VALUE",
+ * //     },
+ * //     user: { // SubscribedUser
+ * //       id: "STRING_VALUE",
+ * //       details: { // UserProfileDetails Union: only one key present
+ * //         iam: { // IamUserProfileDetails
+ * //           arn: "STRING_VALUE",
+ * //           principalId: "STRING_VALUE",
+ * //           sessionName: "STRING_VALUE",
+ * //           groupProfileId: "STRING_VALUE",
+ * //         },
+ * //         sso: { // SsoUserProfileDetails
+ * //           username: "STRING_VALUE",
+ * //           firstName: "STRING_VALUE",
+ * //           lastName: "STRING_VALUE",
+ * //         },
+ * //       },
+ * //     },
+ * //     group: { // SubscribedGroup
+ * //       id: "STRING_VALUE",
+ * //       name: "STRING_VALUE",
+ * //     },
+ * //     iam: { // SubscribedIamPrincipal
+ * //       principalArn: "STRING_VALUE",
+ * //     },
+ * //   },
+ * //   subscribedLocation: { // SubscribedLocation
+ * //     accountId: "STRING_VALUE", // required
+ * //     region: "STRING_VALUE", // required
+ * //   },
  * //   subscriptionId: "STRING_VALUE",
  * // };
  *

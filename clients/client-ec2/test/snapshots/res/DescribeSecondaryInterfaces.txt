@@ -49,6 +49,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <deviceIndex>
                     0
                 </deviceIndex>
+                <enaQueueCount>
+                    0
+                </enaQueueCount>
                 <instanceId>
                     __InstanceId__
                 </instanceId>
@@ -135,6 +138,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </value>
                 </item>
             </tagSet>
+            <ipv6AddressSet>
+                <item>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                </item>
+                <item>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                </item>
+                <item>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                </item>
+            </ipv6AddressSet>
+            <vlanMode>
+                __VlanMode__
+            </vlanMode>
         </item>
         <item>
             <availabilityZone>
@@ -156,6 +179,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <deviceIndex>
                     0
                 </deviceIndex>
+                <enaQueueCount>
+                    0
+                </enaQueueCount>
                 <instanceId>
                     __InstanceId__
                 </instanceId>
@@ -242,6 +268,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </value>
                 </item>
             </tagSet>
+            <ipv6AddressSet>
+                <item>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                </item>
+                <item>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                </item>
+                <item>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                </item>
+            </ipv6AddressSet>
+            <vlanMode>
+                __VlanMode__
+            </vlanMode>
         </item>
         <item>
             <availabilityZone>
@@ -263,6 +309,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <deviceIndex>
                     0
                 </deviceIndex>
+                <enaQueueCount>
+                    0
+                </enaQueueCount>
                 <instanceId>
                     __InstanceId__
                 </instanceId>
@@ -349,6 +398,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </value>
                 </item>
             </tagSet>
+            <ipv6AddressSet>
+                <item>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                </item>
+                <item>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                </item>
+                <item>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                </item>
+            </ipv6AddressSet>
+            <vlanMode>
+                __VlanMode__
+            </vlanMode>
         </item>
     </secondaryInterfaceSet>
     <nextToken>
@@ -368,6 +437,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         AttachTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
         DeleteOnTermination: (boolean) false,
         DeviceIndex: (number) 0,
+        EnaQueueCount: (number) 0,
         InstanceId: "__InstanceId__",
         InstanceOwnerId: "__InstanceOwnerId__",
         NetworkCardIndex: (number) 0,
@@ -407,7 +477,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Key: "__Key__",
           Value: "__Value__"
         }
-      ]
+      ],
+      Ipv6Addresses: [
+        {
+          Ipv6Address: "__Ipv6Address__"
+        },
+        {
+          Ipv6Address: "__Ipv6Address__"
+        },
+        {
+          Ipv6Address: "__Ipv6Address__"
+        }
+      ],
+      VlanMode: "__VlanMode__"
     },
     {
       AvailabilityZone: "__AvailabilityZone__",
@@ -417,6 +499,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         AttachTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
         DeleteOnTermination: (boolean) false,
         DeviceIndex: (number) 0,
+        EnaQueueCount: (number) 0,
         InstanceId: "__InstanceId__",
         InstanceOwnerId: "__InstanceOwnerId__",
         NetworkCardIndex: (number) 0,
@@ -456,7 +539,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Key: "__Key__",
           Value: "__Value__"
         }
-      ]
+      ],
+      Ipv6Addresses: [
+        {
+          Ipv6Address: "__Ipv6Address__"
+        },
+        {
+          Ipv6Address: "__Ipv6Address__"
+        },
+        {
+          Ipv6Address: "__Ipv6Address__"
+        }
+      ],
+      VlanMode: "__VlanMode__"
     },
     {
       AvailabilityZone: "__AvailabilityZone__",
@@ -466,6 +561,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         AttachTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
         DeleteOnTermination: (boolean) false,
         DeviceIndex: (number) 0,
+        EnaQueueCount: (number) 0,
         InstanceId: "__InstanceId__",
         InstanceOwnerId: "__InstanceOwnerId__",
         NetworkCardIndex: (number) 0,
@@ -505,7 +601,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Key: "__Key__",
           Value: "__Value__"
         }
-      ]
+      ],
+      Ipv6Addresses: [
+        {
+          Ipv6Address: "__Ipv6Address__"
+        },
+        {
+          Ipv6Address: "__Ipv6Address__"
+        },
+        {
+          Ipv6Address: "__Ipv6Address__"
+        }
+      ],
+      VlanMode: "__VlanMode__"
     }
   ],
   NextToken: "__NextToken__",

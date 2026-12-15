@@ -23,9 +23,10 @@ export interface GetIntelligenceConfigurationCommandInput extends GetIntelligenc
 export interface GetIntelligenceConfigurationCommandOutput extends GetIntelligenceConfigurationOutput, __MetadataBearer {}
 
 /**
- * Retrieves the intelligence configuration for the calling account.
- * Account is identified via FAS (caller identity).
- * Returns the default configuration if none exists yet.
+ * Retrieves the intelligence configuration for the calling account in the current Region. The
+ * account is the account of the caller's credentials; the request does not name it. If the
+ * account has no configuration yet, the response is the default configuration, with
+ * intelligenceEnabled set to false.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -39,9 +40,34 @@ export interface GetIntelligenceConfigurationCommandOutput extends GetIntelligen
  * const response = await client.send(command);
  * // { // GetIntelligenceConfigurationOutput
  * //   accountId: "STRING_VALUE", // required
+ * //   intelligenceEnabled: true || false,
  * //   kmsKeyArn: "STRING_VALUE",
  * //   updatedAt: new Date("TIMESTAMP"), // required
  * //   createdAt: new Date("TIMESTAMP"), // required
+ * //   notificationTargets: [ // IntelligenceNotificationTargetList
+ * //     { // IntelligenceNotificationTargetEntry
+ * //       targetId: "STRING_VALUE",
+ * //       target: { // IntelligenceNotificationTarget
+ * //         type: "sns" || "slack" || "pagerduty", // required
+ * //         arn: "STRING_VALUE", // required
+ * //         metadata: { // IntelligenceNotificationTargetMetadata
+ * //           "<keys>": "STRING_VALUE",
+ * //         },
+ * //       },
+ * //       filter: { // IntelligenceNotificationFilter
+ * //         services: [ // IntelligenceNotificationServiceNameList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         minimumSeverity: "LOW" || "MEDIUM" || "HIGH",
+ * //       },
+ * //     },
+ * //   ],
+ * //   autoInvestigations: [ // AutoInvestigationEntryList
+ * //     { // AutoInvestigationEntry
+ * //       integrationArn: "STRING_VALUE", // required
+ * //       minimumSeverity: "LOW" || "MEDIUM" || "HIGH",
+ * //     },
+ * //   ],
  * // };
  *
  * ```
@@ -77,9 +103,42 @@ export interface GetIntelligenceConfigurationCommandOutput extends GetIntelligen
  * /* response is
  * {
  *   accountId: "123456789012",
+ *   autoInvestigations: [
+ *     {
+ *       integrationArn: "arn:aws:cloudwatch:us-east-1:123456789012:integration/f0e1d2c3-b4a5-4968-8776-655443322110",
+ *       minimumSeverity: "HIGH"
+ *     }
+ *   ],
  *   createdAt: "2026-01-15T08:30:00Z",
+ *   intelligenceEnabled: true,
  *   kmsKeyArn: "arn:aws:kms:us-east-1:123456789012:key/1a2b3c4d-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
- *   updatedAt: "2026-09-16T12:00:00Z"
+ *   notificationTargets: [
+ *     {
+ *       filter: {
+ *         minimumSeverity: "HIGH",
+ *         services: [
+ *           "checkout-service"
+ *         ]
+ *       },
+ *       target: {
+ *         arn: "arn:aws:cloudwatch:us-east-1:123456789012:integration/a1b2c3d4-5e6f-4a3b-8c9d-0e1f2a3b4c5d",
+ *         metadata: {
+ *           channel: "checkout-oncall",
+ *           channelId: "C0123456789"
+ *         },
+ *         type: "slack"
+ *       },
+ *       targetId: "k3m9q2x7v1"
+ *     },
+ *     {
+ *       target: {
+ *         arn: "arn:aws:sns:us-east-1:123456789012:checkout-oncall",
+ *         type: "sns"
+ *       },
+ *       targetId: "p8w4t6z0n5"
+ *     }
+ *   ],
+ *   updatedAt: "2026-09-16T12:05:00Z"
  * }
  * *\/
  * ```

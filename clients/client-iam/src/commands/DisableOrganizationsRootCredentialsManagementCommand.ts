@@ -44,7 +44,7 @@ export interface DisableOrganizationsRootCredentialsManagementCommandOutput exte
  * // { // DisableOrganizationsRootCredentialsManagementResponse
  * //   OrganizationId: "STRING_VALUE",
  * //   EnabledFeatures: [ // FeaturesListType
- * //     "RootCredentialsManagement" || "RootSessions",
+ * //     "RootCredentialsManagement" || "RootSessions" || "OrganizationIamResources",
  * //   ],
  * // };
  *

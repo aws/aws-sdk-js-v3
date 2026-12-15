@@ -46,7 +46,7 @@ export class BadRequestException extends __BaseException {
 }
 
 /**
- * <p>The request failed because there is a conflict with a previous write. You can retry the request.</p>
+ * <p>The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.</p>
  * @public
  */
 export class ConflictException extends __BaseException {
@@ -168,5 +168,27 @@ export class MethodNotAllowedException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, MethodNotAllowedException.prototype);
+  }
+}
+
+/**
+ * <p>The request failed because the service is temporarily unavailable. Retry your request.</p>
+ * @public
+ */
+export class ServiceUnavailableException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.s3tables#ServiceUnavailableException";
+  readonly name = "ServiceUnavailableException" as const;
+  readonly $fault = "server" as const;
+  $retryable = {};
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ServiceUnavailableException, __BaseException>) {
+    super({
+      name: "ServiceUnavailableException",
+      $fault: "server",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ServiceUnavailableException.prototype);
   }
 }

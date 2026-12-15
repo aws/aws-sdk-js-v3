@@ -306,7 +306,7 @@ export interface MessageReviewHandler {
   /**
    * <p>Specifies the fallback behavior (whether the message is allowed or denied) if the handler
    *       does not return a valid response, encounters an error, or times out. (For the timeout period,
-   *       see <a href="https://docs.aws.amazon.com/ivs/latest/userguide/service-quotas.html"> Service
+   *       see <a href="https://docs.aws.amazon.com/ivs/latest/ChatUserGuide/service-quotas.html"> Service
    *         Quotas</a>.) If allowed, the message is delivered with returned content to all users
    *       connected to the room. If denied, the message is not delivered to any user. Default:
    *         <code>ALLOW</code>.</p>
@@ -931,7 +931,7 @@ export interface SendEventRequest {
 
   /**
    * <p>Application-defined metadata to attach to the event sent to clients. The maximum length
-   *          of the metadata is 1 KB total.</p>
+   *          of the metadata is 4 KB total.</p>
    * @public
    */
   attributes?: Record<string, string> | undefined;
@@ -984,9 +984,7 @@ export interface UntagResourceRequest {
   resourceArn: string | undefined;
 
   /**
-   * <p>Array of tags to be removed. Array of maps, each of the form <code>string:string
-   *             (key:value)</code>. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints beyond what is documented
-   *          there.</p>
+   * <p>Array of tag keys (strings) for the tags to be removed. See <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/best-practices-and-strats.html">Best practices and strategies</a> in <i>Tagging Amazon Web Services Resources and Tag Editor</i> for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints on tags beyond what is documented there.</p>
    * @public
    */
   tagKeys: string[] | undefined;

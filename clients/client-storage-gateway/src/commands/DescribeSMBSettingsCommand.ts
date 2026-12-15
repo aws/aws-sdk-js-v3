@@ -50,6 +50,17 @@ export interface DescribeSMBSettingsCommandOutput extends DescribeSMBSettingsOut
  * //       "STRING_VALUE",
  * //     ],
  * //   },
+ * //   SMBLdapsSettings: { // SMBLdapsSettings
+ * //     Transport: "LDAP" || "LDAPS",
+ * //     Certificates: [ // SMBLdapsCertificateInfoList
+ * //       { // SMBLdapsCertificateInfo
+ * //         CommonName: "STRING_VALUE",
+ * //         Issuer: "STRING_VALUE",
+ * //         ExpiresAt: new Date("TIMESTAMP"),
+ * //         ImportedAt: new Date("TIMESTAMP"),
+ * //       },
+ * //     ],
+ * //   },
  * // };
  *
  * ```

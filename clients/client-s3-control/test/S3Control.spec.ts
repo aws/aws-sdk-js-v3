@@ -133,4 +133,25 @@ describe("S3Control Client", () => {
       );
     });
   });
+
+  describe("Outposts ARN with invalid region", () => {
+    it("should reject an ARN region that is not a valid DNS host label", async () => {
+      const client = new S3Control({ region, credentials, useArnRegion: true });
+      let reachedHandler = false;
+      client.middlewareStack.add(
+        (next, context) => (args) => {
+          reachedHandler = true;
+          return interceptionMiddleware(next, context)(args);
+        },
+        { step: "finalizeRequest", name: "interceptionMiddleware" }
+      );
+      await expect(
+        client.getAccessPointForObjectLambda({
+          AccountId: "123456789012",
+          Name: "arn:aws:s3-outposts:us-west-2/:123456789012:outpost/op-01/accesspoint/my-ap",
+        })
+      ).rejects.toThrow("Invalid region in ARN: `us-west-2/` (invalid DNS name)");
+      expect(reachedHandler).toBe(false);
+    });
+  });
 });

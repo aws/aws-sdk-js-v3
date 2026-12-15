@@ -26,8 +26,9 @@ export const resolveCredentialSource = (
     },
     Ec2InstanceMetadata: async (options?: CredentialProviderOptions) => {
       logger?.debug("@aws-sdk/credential-provider-ini - credential_source is Ec2InstanceMetadata");
-      const { fromInstanceMetadata } = await import("@smithy/credential-provider-imds");
-      return async () => fromInstanceMetadata(options)().then(setNamedProvider);
+      // The profile's own refresh lifecycle keeps the assumed-role credentials, so these only need a plain fetch.
+      const { fromInstanceMetadataSource } = await import("@smithy/credential-provider-imds");
+      return async () => fromInstanceMetadataSource(options)().then(setNamedProvider);
     },
     Environment: async (options?: CredentialProviderOptions) => {
       logger?.debug("@aws-sdk/credential-provider-ini - credential_source is Environment");

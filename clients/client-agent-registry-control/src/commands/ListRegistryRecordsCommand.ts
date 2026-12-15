@@ -56,9 +56,9 @@ export interface ListRegistryRecordsCommandOutput extends ListRegistryRecordsRes
  * //       name: "STRING_VALUE", // required
  * //       displayName: "STRING_VALUE",
  * //       description: "STRING_VALUE",
- * //       recordType: "MCP" || "AGENT" || "CUSTOM" || "SKILL" || "GATEWAY", // required
+ * //       recordType: "MCP" || "AGENT" || "CUSTOM" || "SKILL" || "GATEWAY" || "WEB_BOT", // required
  * //       recordVersion: "STRING_VALUE", // required
- * //       status: "DRAFT" || "PENDING_APPROVAL" || "APPROVED" || "REJECTED" || "DEPRECATED" || "CREATING" || "UPDATING" || "CREATE_FAILED" || "UPDATE_FAILED", // required
+ * //       status: "DRAFT" || "PENDING_APPROVAL" || "APPROVED" || "REJECTED" || "DEPRECATED" || "CREATING" || "UPDATING" || "CREATE_FAILED" || "UPDATE_FAILED" || "CREATE_PENDING_AUTH" || "UPDATE_PENDING_AUTH", // required
  * //       createdAt: new Date("TIMESTAMP"), // required
  * //       updatedAt: new Date("TIMESTAMP"), // required
  * //       createdByAutoDetection: true || false,
@@ -67,10 +67,17 @@ export interface ListRegistryRecordsCommandOutput extends ListRegistryRecordsRes
  * //         { // ProvenanceSummary
  * //           relation: "DETECTED_FROM", // required
  * //           sourceId: "STRING_VALUE", // required
- * //           sourceType: "AWS::BedrockAgentCore::Runtime" || "AWS::BedrockAgentCore::Gateway",
+ * //           sourceType: "AWS::BedrockAgentCore::Runtime" || "AWS::BedrockAgentCore::Gateway" || "AWS::QuickSight::Agent" || "AWS::DevOpsAgent::AgentSpace" || "AWS::EKS::Deployment",
  * //         },
  * //       ],
+ * //       publisherAssociation: { // RegistryRecordPublisherAssociation
+ * //         publicIdentifier: "STRING_VALUE", // required
+ * //         publisherArn: "STRING_VALUE", // required
+ * //         status: "PENDING_APPROVAL" || "APPROVED" || "REJECTED" || "SUSPENDED", // required
+ * //         statusReason: "STRING_VALUE",
+ * //       },
  * //       customMetadataSchemaComplianceStatus: "COMPLIANT" || "NON_COMPLIANT",
+ * //       quarantineStatus: "QUARANTINING" || "QUARANTINED" || "UNQUARANTINING",
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

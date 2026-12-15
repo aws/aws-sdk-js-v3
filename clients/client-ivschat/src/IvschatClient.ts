@@ -427,7 +427,8 @@ export interface IvschatClientResolvedConfig extends IvschatClientResolvedConfig
  *          <ul>
  *             <li>
  *                <p>Authentication and generating signatures — See <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html">Authenticating Requests
- *               (Amazon Web Services Signature Version 4)</a> in the <i>Amazon Web Services
+ *               (Amazon Web Services Signature Version 4)</a> in the <i>
+ *                      Amazon Web Services
  *             General Reference</i>.</p>
  *             </li>
  *             <li>

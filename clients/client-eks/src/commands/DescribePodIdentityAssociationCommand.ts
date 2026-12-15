@@ -60,6 +60,11 @@ export interface DescribePodIdentityAssociationCommandOutput extends DescribePod
  * //     targetRoleArn: "STRING_VALUE",
  * //     externalId: "STRING_VALUE",
  * //     policy: "STRING_VALUE",
+ * //     workloadIdentityConfig: { // WorkloadIdentityConfigResponse
+ * //       enabled: true || false,
+ * //       templateArn: "STRING_VALUE",
+ * //       providerArn: "STRING_VALUE",
+ * //     },
  * //   },
  * // };
  *

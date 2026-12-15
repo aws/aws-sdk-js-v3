@@ -40,6 +40,7 @@ export interface ListProjectsCommandOutput extends ListProjectsOutput, __Metadat
  *   NextToken: "STRING_VALUE",
  *   SortBy: "Name" || "CreationTime",
  *   SortOrder: "Ascending" || "Descending",
+ *   ProjectType: "CLASSIC" || "STANDARD",
  * };
  * const command = new ListProjectsCommand(input);
  * const response = await client.send(command);
@@ -52,6 +53,7 @@ export interface ListProjectsCommandOutput extends ListProjectsOutput, __Metadat
  * //       ProjectId: "STRING_VALUE", // required
  * //       CreationTime: new Date("TIMESTAMP"), // required
  * //       ProjectStatus: "Pending" || "CreateInProgress" || "CreateCompleted" || "CreateFailed" || "DeleteInProgress" || "DeleteFailed" || "DeleteCompleted" || "UpdateInProgress" || "UpdateCompleted" || "UpdateFailed", // required
+ * //       ProjectType: "CLASSIC" || "STANDARD",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

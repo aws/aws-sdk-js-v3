@@ -74,6 +74,7 @@ import {
   Ibm3624RandomPin$,
   IncomingDiffieHellmanTr31KeyBlock$,
   IncomingKeyMaterial$,
+  IncomingZkaPekDerivationAttributes$,
   InternalServerException,
   InternalServerException$,
   KekValidationRequest$,
@@ -84,11 +85,14 @@ import {
   MacAlgorithm,
   MacAlgorithmDukpt$,
   MacAlgorithmEmv$,
+  MacAlgorithmZkaGenerate$,
+  MacAlgorithmZkaVerify$,
   MacAttributes$,
   MajorKeyDerivationMode,
   MasterCardAttributes$,
   OutgoingKeyMaterial$,
   OutgoingTr31KeyBlock$,
+  OutgoingZkaPekDerivationAttributes$,
   PaddingType,
   PaymentCryptographyData,
   PaymentCryptographyDataClient,
@@ -165,6 +169,10 @@ import {
   WrappedKeyMaterial$,
   WrappedKeyMaterialFormat,
   WrappedWorkingKey$,
+  ZkaDecryptAttributes$,
+  ZkaEncryptAttributes$,
+  ZkaEncryptionMode,
+  ZkaMacAlgorithm,
 } from "../dist-cjs/index.js";
 import assert from "node:assert";
 // clients
@@ -253,14 +261,18 @@ assert(typeof Ibm3624PinVerification$ === "object");
 assert(typeof Ibm3624RandomPin$ === "object");
 assert(typeof IncomingDiffieHellmanTr31KeyBlock$ === "object");
 assert(typeof IncomingKeyMaterial$ === "object");
+assert(typeof IncomingZkaPekDerivationAttributes$ === "object");
 assert(typeof KekValidationRequest$ === "object");
 assert(typeof KekValidationResponse$ === "object");
 assert(typeof MacAlgorithmDukpt$ === "object");
 assert(typeof MacAlgorithmEmv$ === "object");
+assert(typeof MacAlgorithmZkaGenerate$ === "object");
+assert(typeof MacAlgorithmZkaVerify$ === "object");
 assert(typeof MacAttributes$ === "object");
 assert(typeof MasterCardAttributes$ === "object");
 assert(typeof OutgoingKeyMaterial$ === "object");
 assert(typeof OutgoingTr31KeyBlock$ === "object");
+assert(typeof OutgoingZkaPekDerivationAttributes$ === "object");
 assert(typeof PinData$ === "object");
 assert(typeof PinGenerationAttributes$ === "object");
 assert(typeof PinVerificationAttributes$ === "object");
@@ -301,6 +313,8 @@ assert(typeof VisaPinVerificationValue$ === "object");
 assert(typeof WrappedKey$ === "object");
 assert(typeof WrappedKeyMaterial$ === "object");
 assert(typeof WrappedWorkingKey$ === "object");
+assert(typeof ZkaDecryptAttributes$ === "object");
+assert(typeof ZkaEncryptAttributes$ === "object");
 // enums
 assert(typeof DukptDerivationType === "object");
 assert(typeof DukptEncryptionMode === "object");
@@ -324,6 +338,8 @@ assert(typeof SessionKeyDerivationMode === "object");
 assert(typeof SymmetricKeyAlgorithm === "object");
 assert(typeof VerificationFailedReason === "object");
 assert(typeof WrappedKeyMaterialFormat === "object");
+assert(typeof ZkaEncryptionMode === "object");
+assert(typeof ZkaMacAlgorithm === "object");
 // errors
 assert(AccessDeniedException.prototype instanceof PaymentCryptographyDataServiceException);
 assert(typeof AccessDeniedException$ === "object");

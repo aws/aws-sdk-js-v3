@@ -23,7 +23,7 @@ export interface DescribeAccountAttributesCommandInput extends DescribeAccountAt
 export interface DescribeAccountAttributesCommandOutput extends AccountAttributeList, __MetadataBearer {}
 
 /**
- * <p>Returns a list of attributes attached to an account</p>
+ * <p>Returns the attributes and account-level settings of your Amazon Redshift account, grouped by functional area.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -50,6 +50,16 @@ export interface DescribeAccountAttributesCommandOutput extends AccountAttribute
  * //       ],
  * //     },
  * //   ],
+ * //   IdentityConfiguration: { // AccountIdentityConfiguration
+ * //     IdentityFederation: { // AccountIdentityFederation
+ * //       Mode: "DEFAULT" || "FEDERATED" || "FEDERATED_WITH_GROUPS", // required
+ * //     },
+ * //     SystemRolesFederation: { // AccountSystemRolesFederation
+ * //       Roles: [ // SystemRoleNameList
+ * //         "STRING_VALUE",
+ * //       ],
+ * //     },
+ * //   },
  * // };
  *
  * ```

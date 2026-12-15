@@ -82,6 +82,7 @@ export interface CreateDBClusterSnapshotCommandOutput extends CreateDBClusterSna
  * //     StorageThroughput: Number("int"),
  * //     DbClusterResourceId: "STRING_VALUE",
  * //     DBSystemId: "STRING_VALUE",
+ * //     CustomDataGroupPresent: true || false,
  * //   },
  * // };
  *

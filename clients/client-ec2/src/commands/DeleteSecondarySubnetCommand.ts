@@ -24,6 +24,7 @@ export interface DeleteSecondarySubnetCommandOutput extends DeleteSecondarySubne
 
 /**
  * <p>Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.</p>
+ *          <p>A <code>virtual-edge</code> secondary subnet also must not have a route table association, route server peers, or a secondary network ACL association prior to deletion.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -44,7 +45,7 @@ export interface DeleteSecondarySubnetCommandOutput extends DeleteSecondarySubne
  * //     SecondarySubnetId: "STRING_VALUE",
  * //     SecondarySubnetArn: "STRING_VALUE",
  * //     SecondaryNetworkId: "STRING_VALUE",
- * //     SecondaryNetworkType: "rdma",
+ * //     SecondaryNetworkType: "rdma" || "virtual-edge",
  * //     OwnerId: "STRING_VALUE",
  * //     AvailabilityZoneId: "STRING_VALUE",
  * //     AvailabilityZone: "STRING_VALUE",
@@ -62,6 +63,14 @@ export interface DeleteSecondarySubnetCommandOutput extends DeleteSecondarySubne
  * //       { // Tag
  * //         Key: "STRING_VALUE",
  * //         Value: "STRING_VALUE",
+ * //       },
+ * //     ],
+ * //     Ipv6CidrBlockAssociations: [ // SecondarySubnetIpv6CidrBlockAssociationList
+ * //       { // SecondarySubnetIpv6CidrBlockAssociation
+ * //         AssociationId: "STRING_VALUE",
+ * //         Ipv6CidrBlock: "STRING_VALUE",
+ * //         State: "associating" || "associated" || "association-failed" || "disassociating" || "disassociated" || "disassociation-failed",
+ * //         StateReason: "STRING_VALUE",
  * //       },
  * //     ],
  * //   },

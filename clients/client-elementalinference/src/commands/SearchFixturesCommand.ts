@@ -33,7 +33,7 @@ export interface SearchFixturesCommandOutput extends SearchFixturesResponse, __M
  * const config = {}; // type is ElementalInferenceClientConfig
  * const client = new ElementalInferenceClient(config);
  * const input = { // SearchFixturesRequest
- *   sport: "basketball" || "american-football", // required
+ *   sport: "basketball" || "american-football" || "ice-hockey" || "soccer", // required
  *   startDate: "STRING_VALUE", // required
  *   endDate: "STRING_VALUE",
  *   filters: [ // SearchFilterList

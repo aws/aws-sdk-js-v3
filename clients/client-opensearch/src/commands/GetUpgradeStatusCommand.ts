@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { GetUpgradeStatusRequest, GetUpgradeStatusResponse } from "../models/models_0";
+import type { GetUpgradeStatusRequest } from "../models/models_0";
+import type { GetUpgradeStatusResponse } from "../models/models_1";
 import { GetUpgradeStatus$ } from "../schemas/schemas_0";
 
 /**

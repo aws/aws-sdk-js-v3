@@ -33,7 +33,7 @@ export interface AssociateMpaTeamCommandOutput extends AssociateMpaTeamOutput, _
  * const config = {}; // type is PaymentCryptographyClientConfig
  * const client = new PaymentCryptographyClient(config);
  * const input = { // AssociateMpaTeamInput
- *   Action: "STRING_VALUE", // required
+ *   Action: "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE", // required
  *   MpaTeamArn: "STRING_VALUE", // required
  *   RequesterComment: "STRING_VALUE",
  * };
@@ -41,12 +41,12 @@ export interface AssociateMpaTeamCommandOutput extends AssociateMpaTeamOutput, _
  * const response = await client.send(command);
  * // { // AssociateMpaTeamOutput
  * //   MpaTeamAssociation: { // MpaTeamAssociation
- * //     Action: "STRING_VALUE", // required
+ * //     Action: "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE", // required
  * //     MpaTeamArn: "STRING_VALUE", // required
- * //     AssociationState: "STRING_VALUE", // required
+ * //     AssociationState: "ACTIVE" || "UPDATE_PENDING" || "DELETE_PENDING", // required
  * //     MpaStatus: { // MpaStatus
  * //       MpaSessionArn: "STRING_VALUE", // required
- * //       Status: "STRING_VALUE", // required
+ * //       Status: "PENDING" || "APPROVED" || "FAILED" || "CANCELLED", // required
  * //       InitiationDate: new Date("TIMESTAMP"), // required
  * //       StatusMessage: "STRING_VALUE",
  * //     },

@@ -43,6 +43,9 @@ export interface CreateDomainCommandOutput extends CreateDomainOutput, __Metadat
  *   identityProviderConfiguration: { // IdentityProviderConfiguration
  *     identityCenterConfiguration: { // IdentityCenterConfiguration
  *       identityCenterInstanceArn: "STRING_VALUE",
+ *       crossRegionConfiguration: { // IdentityCenterCrossRegionConfiguration
+ *         enabled: true || false, // required
+ *       },
  *     },
  *   },
  *   tags: { // TagMap
@@ -63,6 +66,9 @@ export interface CreateDomainCommandOutput extends CreateDomainOutput, __Metadat
  * //     identityProviderConfiguration: { // IdentityProviderConfiguration
  * //       identityCenterConfiguration: { // IdentityCenterConfiguration
  * //         identityCenterInstanceArn: "STRING_VALUE",
+ * //         crossRegionConfiguration: { // IdentityCenterCrossRegionConfiguration
+ * //           enabled: true || false, // required
+ * //         },
  * //       },
  * //     },
  * //     domainEndpointUrl: "STRING_VALUE", // required

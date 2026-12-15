@@ -22,6 +22,8 @@ import type {
   CoreNetworkState,
   CustomerGatewayAssociationState,
   DeviceState,
+  DryRunChangeState,
+  DryRunState,
   GlobalNetworkState,
   LinkAssociationState,
   LinkState,
@@ -29,6 +31,11 @@ import type {
   NatGatewaySupportState,
   NatGatewaySupportValue,
   NatRuleState,
+  NetworkScopeAccessMode,
+  NetworkScopePrincipalState,
+  NetworkScopePrincipalStateReasonCode,
+  NetworkScopeState,
+  NetworkScopeStateReasonCode,
   PeeringErrorCode,
   PeeringState,
   PeeringType,
@@ -42,6 +49,14 @@ import type {
   SegmentActionServiceInsertion,
   SendViaMode,
   SiteState,
+  SseConnectPartnerLinkStatus,
+  SseConnectPeerHealthStatus,
+  SseConnectRouteSource,
+  SseConnectState,
+  SseConnectTransitGatewayAttachmentState,
+  SseConnectTransitGatewayAttachmentStateReasonCode,
+  SseLicenseModel,
+  SseRouteType,
   TransitGatewayConnectPeerAssociationState,
   TransitGatewayRegistrationState,
   TunnelProtocol,
@@ -619,6 +634,76 @@ export interface AssociateLinkResponse {
    * @public
    */
   LinkAssociation?: LinkAssociation | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateNetworkScopePrincipalRequest {
+  /**
+   * <p>The ID of the network scope to associate the principal with.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The 12-digit ID of the AWS account to associate with the network scope.</p>
+   * @public
+   */
+  Principal: string | undefined;
+}
+
+/**
+ * <p>Contains a code and a message that describe why a network scope principal is in its current state, for example why the account isn't covered in a Region of the network scope.</p>
+ * @public
+ */
+export interface NetworkScopePrincipalStateReason {
+  /**
+   * <p>A stable code that identifies why the resource is in its current state. Branch on this value rather than on <code>Message</code>.</p>
+   * @public
+   */
+  Code?: NetworkScopePrincipalStateReasonCode | undefined;
+
+  /**
+   * <p>A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateNetworkScopePrincipalResponse {
+  /**
+   * <p>The ID of the network scope.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The principal.</p>
+   * @public
+   */
+  Principal: string | undefined;
+
+  /**
+   * <p>The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. To see whether the account is covered in each Region, call <code>ListNetworkScopePrincipals</code>.</p>
+   * @public
+   */
+  PrincipalRegions: string[] | undefined;
+
+  /**
+   * <p>The state of the principal, which is <code>ASSOCIATING</code> while the association is being applied.</p>
+   * @public
+   */
+  State: NetworkScopePrincipalState | undefined;
+
+  /**
+   * <p>The reason for the current state of the principal, if a reason applies.</p>
+   * @public
+   */
+  StateReason?: NetworkScopePrincipalStateReason | undefined;
 }
 
 /**
@@ -2010,6 +2095,33 @@ export interface CoreNetworkPolicy {
    * @public
    */
   PolicyDocument?: __AutomaticJsonStringConversion | string | undefined;
+
+  /**
+   * <p>The state of the dry run for the policy version.</p>
+   *          <p>Possible values:</p>
+   *          <p>
+   *             <code>PENDING</code> - The dry run is in progress.</p>
+   *          <p>
+   *             <code>AVAILABLE</code> - The dry run results are ready.</p>
+   *          <p>
+   *             <code>STALE</code> - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.</p>
+   *          <p>
+   *             <code>FAILED</code> - The dry run failed. For the reason, see <code>DryRunFailureReason</code>.</p>
+   * @public
+   */
+  DryRunState?: DryRunState | undefined;
+
+  /**
+   * <p>The timestamp when the dry run state of the policy version was last updated.</p>
+   * @public
+   */
+  DryRunUpdatedAt?: Date | undefined;
+
+  /**
+   * <p>The reason that the dry run failed. The service returns this value only when <code>DryRunState</code> is <code>FAILED</code>.</p>
+   * @public
+   */
+  DryRunFailureReason?: string | undefined;
 }
 
 /**
@@ -3055,6 +3167,150 @@ export interface CreateLinkResponse {
 /**
  * @public
  */
+export interface CreateNetworkScopeRequest {
+  /**
+   * <p>The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>
+   * @public
+   */
+  AccessMode: NetworkScopeAccessMode | undefined;
+
+  /**
+   * <p>The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear only once.</p>
+   * @public
+   */
+  NetworkScopeRegions: string[] | undefined;
+
+  /**
+   * <p>The tags to apply to the resource during creation.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the same client token and the same parameters, the operation returns the network scope that the first request created. If that network scope no longer exists, the operation returns <code>ConflictException</code>, and you need a new client token. If you reuse a client token with different parameters, the operation returns <code>ValidationException</code>. If you don't specify a client token, the AWS SDK generates one.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * <p>Contains a code and a message that describe why a network scope is in its current state.</p>
+ * @public
+ */
+export interface NetworkScopeStateReason {
+  /**
+   * <p>A stable code that identifies why the resource is in its current state. Branch on this value rather than on <code>Message</code>.</p>
+   * @public
+   */
+  Code?: NetworkScopeStateReasonCode | undefined;
+
+  /**
+   * <p>A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * <p>Describes a network scope.</p>
+ * @public
+ */
+export interface NetworkScope {
+  /**
+   * <p>The ID of the network scope.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the network scope.</p>
+   * @public
+   */
+  NetworkScopeArn: string | undefined;
+
+  /**
+   * <p>The name of the network scope.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>
+   * @public
+   */
+  AccessMode: NetworkScopeAccessMode | undefined;
+
+  /**
+   * <p>The AWS Regions that the network scope covers.</p>
+   * @public
+   */
+  NetworkScopeRegions: string[] | undefined;
+
+  /**
+   * <p>The state of the network scope. The possible values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING</code>: The network scope is being created.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AVAILABLE</code>: The network scope is ready to use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>UPDATING</code>: A change to the Regions of the network scope is being applied.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETING</code>: The network scope is being deleted.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETED</code>: The network scope is deleted. <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return it for 2 hours.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code>: A prerequisite that you must complete blocked the creation or the deletion of the network scope. The network scope isn't in use, <code>StateReason</code> describes what to complete, and deleting the network scope is the only way to leave this state. A change that's blocked by a prerequisite that you must complete leaves the network scope <code>AVAILABLE</code> with a <code>StateReason</code>. If a change fails for another reason, the network scope stays <code>UPDATING</code> while the change is retried.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State: NetworkScopeState | undefined;
+
+  /**
+   * <p>The reason for the current state of the network scope. A <code>FAILED</code> network scope always has a reason. An <code>AVAILABLE</code> network scope has a reason when there's a prerequisite that you must complete. For an <code>AVAILABLE</code> network scope, the reason clears after you resolve the cause and the network scope is next checked. A <code>FAILED</code> network scope keeps its reason until you delete it.</p>
+   * @public
+   */
+  StateReason?: NetworkScopeStateReason | undefined;
+
+  /**
+   * <p>The date and time that the network scope was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateNetworkScopeResponse {
+  /**
+   * <p>Information about the network scope.</p>
+   * @public
+   */
+  NetworkScope: NetworkScope | undefined;
+}
+
+/**
+ * @public
+ */
 export interface CreateSiteRequest {
   /**
    * <p>The ID of the global network.</p>
@@ -3241,6 +3497,444 @@ export interface CreateSiteToSiteVpnAttachmentResponse {
    * @public
    */
   SiteToSiteVpnAttachment?: SiteToSiteVpnAttachment | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSseConnectRequest {
+  /**
+   * <p>A description of the SSE connect.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The Regions where the SSE connect peers with the SSE provider. You must specify at least two Regions, and the SSE provider must be available in each Region.</p>
+   * @public
+   */
+  SseRegions: string[] | undefined;
+
+  /**
+   * <p>The SSE provider to connect to. You can't change the SSE provider after you create the SSE connect.</p>
+   * @public
+   */
+  SseVendor: string | undefined;
+
+  /**
+   * <p>How you subscribe to the SSE provider. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>BRING_YOUR_OWN_LICENSE</code> – You have an agreement directly with the SSE provider. This is the default.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AWS_MARKETPLACE</code> – You subscribed to the SSE provider through Amazon Web Services Marketplace.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  SseLicenseModel?: SseLicenseModel | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The tags to apply to the SSE connect.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * <p>Describes a Region where an SSE connect has attachments.</p>
+ * @public
+ */
+export interface SseConnectAttachmentRegion {
+  /**
+   * <p>The name of the Region.</p>
+   * @public
+   */
+  RegionName?: string | undefined;
+}
+
+/**
+ * <p>Describes a Region where an SSE connect peers with the SSE provider.</p>
+ * @public
+ */
+export interface SseConnectSseRegion {
+  /**
+   * <p>The name of the Region.</p>
+   * @public
+   */
+  RegionName?: string | undefined;
+
+  /**
+   * <p>The health of the connection between the SSE connect and the SSE provider in the Region.</p>
+   * @public
+   */
+  PeerHealthStatus?: SseConnectPeerHealthStatus | undefined;
+}
+
+/**
+ * <p>Describes an SSE connect, which connects your transit gateways or core network to an SSE provider.</p>
+ * @public
+ */
+export interface SseConnect {
+  /**
+   * <p>The ID of the SSE connect.</p>
+   * @public
+   */
+  SseConnectId?: string | undefined;
+
+  /**
+   * <p>The ARN of the SSE connect.</p>
+   * @public
+   */
+  SseConnectArn?: string | undefined;
+
+  /**
+   * <p>The description of the SSE connect.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The Regions where the SSE connect peers with the SSE provider, and the peer health in each Region.</p>
+   * @public
+   */
+  SseRegions?: SseConnectSseRegion[] | undefined;
+
+  /**
+   * <p>The Regions where the SSE connect has attachments.</p>
+   * @public
+   */
+  AttachmentRegions?: SseConnectAttachmentRegion[] | undefined;
+
+  /**
+   * <p>The SSE provider.</p>
+   * @public
+   */
+  SseVendor?: string | undefined;
+
+  /**
+   * <p>The state of the SSE connect. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATING</code> – The SSE connect is being created.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AVAILABLE</code> – The SSE connect is available for use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>UPDATING</code> – An update is in progress.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – The operation didn't complete.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETING</code> – The SSE connect is being deleted.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETED</code> – The SSE connect was deleted.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State?: SseConnectState | undefined;
+
+  /**
+   * <p>The status of the link between the SSE connect and your account with the SSE provider. The link status is separate from the state of the SSE connect. Link the SSE connect before you add attachments.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING</code> – Account linking is in progress.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>LINKED</code> – Account linking is complete.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>NOT_LINKED</code> – The SSE connect isn't linked to an account with the SSE provider.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  PartnerLinkStatus?: SseConnectPartnerLinkStatus | undefined;
+
+  /**
+   * <p>The timestamp when the SSE connect was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The timestamp when the SSE connect was last updated.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+
+  /**
+   * <p>The tags associated with the SSE connect.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSseConnectResponse {
+  /**
+   * <p>Information about the SSE connect.</p>
+   * @public
+   */
+  SseConnect?: SseConnect | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSseConnectAttachmentRequest {
+  /**
+   * <p>The ID of the core network to attach to the SSE connect.</p>
+   * @public
+   */
+  CoreNetworkId: string | undefined;
+
+  /**
+   * <p>The ARN of the SSE connect.</p>
+   * @public
+   */
+  SseConnectArn: string | undefined;
+
+  /**
+   * <p>The tags to apply to the attachment.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * <p>Describes an attachment between an SSE connect and a Cloud WAN core network.</p>
+ * @public
+ */
+export interface SseConnectAttachment {
+  /**
+   * <p>The attachment details.</p>
+   * @public
+   */
+  Attachment?: Attachment | undefined;
+
+  /**
+   * <p>The ARN of the SSE connect.</p>
+   * @public
+   */
+  SseConnectArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSseConnectAttachmentResponse {
+  /**
+   * <p>Information about the SSE connect core network attachment.</p>
+   * @public
+   */
+  SseConnectAttachment?: SseConnectAttachment | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSseConnectTransitGatewayAttachmentRequest {
+  /**
+   * <p>The ID of the SSE connect.</p>
+   * @public
+   */
+  SseConnectId: string | undefined;
+
+  /**
+   * <p>The ARN of the transit gateway to attach.</p>
+   * @public
+   */
+  TransitGatewayArn: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The tags to apply to the attachment.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * <p>Describes the reason for the state of an SSE connect transit gateway attachment.</p>
+ * @public
+ */
+export interface SseConnectTransitGatewayAttachmentStateReason {
+  /**
+   * <p>The reason code. <code>TRANSIT_GATEWAY_OWNER_REJECTED</code> means that the transit gateway owner rejected the attachment.</p>
+   * @public
+   */
+  Code?: SseConnectTransitGatewayAttachmentStateReasonCode | undefined;
+
+  /**
+   * <p>A message that describes the reason for the state.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * <p>Describes an attachment between an SSE connect and a transit gateway.</p>
+ * @public
+ */
+export interface SseConnectTransitGatewayAttachment {
+  /**
+   * <p>The ID of the SSE connect transit gateway attachment.</p>
+   * @public
+   */
+  SseConnectTransitGatewayAttachmentId?: string | undefined;
+
+  /**
+   * <p>The ARN of the SSE connect transit gateway attachment.</p>
+   * @public
+   */
+  SseConnectTransitGatewayAttachmentArn?: string | undefined;
+
+  /**
+   * <p>The ID of the SSE connect.</p>
+   * @public
+   */
+  SseConnectId?: string | undefined;
+
+  /**
+   * <p>The ID of the account that owns the attachment.</p>
+   * @public
+   */
+  OwnerAccountId?: string | undefined;
+
+  /**
+   * <p>The ARN of the transit gateway.</p>
+   * @public
+   */
+  TransitGatewayArn?: string | undefined;
+
+  /**
+   * <p>The ID of the underlying transit gateway attachment. Use this ID to accept or reject the attachment and to configure transit gateway route table association and propagation.</p>
+   * @public
+   */
+  TransitGatewayAttachmentId?: string | undefined;
+
+  /**
+   * <p>The state of the attachment. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATING</code> – The attachment is being created.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING_ATTACHMENT_ACCEPTANCE</code> – The transit gateway owner must accept the attachment.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AVAILABLE</code> – The attachment is available for routing.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>UPDATING</code> – An update is in progress.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – The attachment couldn't be created or updated.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>REJECTED</code> – The transit gateway owner rejected the attachment.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETING</code> – The attachment is being deleted.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETED</code> – The attachment was deleted.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State?: SseConnectTransitGatewayAttachmentState | undefined;
+
+  /**
+   * <p>The reason for the current state of the attachment, if available.</p>
+   * @public
+   */
+  StateReason?: SseConnectTransitGatewayAttachmentStateReason | undefined;
+
+  /**
+   * <p>The timestamp when the attachment was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The timestamp when the attachment was last updated.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+
+  /**
+   * <p>The tags associated with the attachment.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSseConnectTransitGatewayAttachmentResponse {
+  /**
+   * <p>Information about the SSE connect transit gateway attachment.</p>
+   * @public
+   */
+  SseConnectTransitGatewayAttachment?: SseConnectTransitGatewayAttachment | undefined;
 }
 
 /**
@@ -3881,6 +4575,28 @@ export interface DeleteLinkResponse {
 /**
  * @public
  */
+export interface DeleteNetworkScopeRequest {
+  /**
+   * <p>The ID of the network scope to delete.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteNetworkScopeResponse {
+  /**
+   * <p>Information about the network scope.</p>
+   * @public
+   */
+  NetworkScope: NetworkScope | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DeletePeeringRequest {
   /**
    * <p>The ID of the peering connection to delete.</p>
@@ -3942,6 +4658,62 @@ export interface DeleteSiteResponse {
    * @public
    */
   Site?: Site | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteSseConnectRequest {
+  /**
+   * <p>The ID of the SSE connect to delete.</p>
+   * @public
+   */
+  SseConnectId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteSseConnectResponse {
+  /**
+   * <p>Information about the SSE connect.</p>
+   * @public
+   */
+  SseConnect?: SseConnect | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteSseConnectTransitGatewayAttachmentRequest {
+  /**
+   * <p>The ID of the SSE connect transit gateway attachment to delete.</p>
+   * @public
+   */
+  SseConnectTransitGatewayAttachmentId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteSseConnectTransitGatewayAttachmentResponse {
+  /**
+   * <p>Information about the SSE connect transit gateway attachment.</p>
+   * @public
+   */
+  SseConnectTransitGatewayAttachment?: SseConnectTransitGatewayAttachment | undefined;
 }
 
 /**
@@ -4170,6 +4942,52 @@ export interface DisassociateLinkResponse {
    * @public
    */
   LinkAssociation?: LinkAssociation | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateNetworkScopePrincipalRequest {
+  /**
+   * <p>The ID of the network scope to disassociate the principal from.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The principal to disassociate.</p>
+   * @public
+   */
+  Principal: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateNetworkScopePrincipalResponse {
+  /**
+   * <p>The ID of the network scope.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The principal.</p>
+   * @public
+   */
+  Principal: string | undefined;
+
+  /**
+   * <p>The state of the principal, which is <code>DISASSOCIATING</code> while the principal is being removed.</p>
+   * @public
+   */
+  State: NetworkScopePrincipalState | undefined;
+
+  /**
+   * <p>The reason for the current state of the principal, if a reason applies. A reason is included only when the removal has already started and is blocked by a prerequisite that you must complete.</p>
+   * @public
+   */
+  StateReason?: NetworkScopePrincipalStateReason | undefined;
 }
 
 /**
@@ -5675,7 +6493,9 @@ export interface NetworkRoute {
   PrefixListId?: string | undefined;
 
   /**
-   * <p>The route state. The possible values are <code>active</code> and <code>blackhole</code>.</p>
+   * <p>The route state. The possible values are <code>ACTIVE</code>, <code>BLACKHOLE</code>, and <code>PENDING_DEPLOYMENT</code>.</p>
+   *          <p>
+   *             <code>PENDING_DEPLOYMENT</code> - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
    * @public
    */
   State?: RouteState | undefined;
@@ -5685,6 +6505,27 @@ export interface NetworkRoute {
    * @public
    */
   Type?: RouteType | undefined;
+
+  /**
+   * <p>Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+   * @public
+   */
+  IsOverlappingRoute?: boolean | undefined;
+
+  /**
+   * <p>How the route changes when the policy version is applied, compared to the current routes of the core network. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+   *          <p>Possible values:</p>
+   *          <p>
+   *             <code>ADDED</code> - The policy version adds the route.</p>
+   *          <p>
+   *             <code>REMOVED</code> - The policy version removes the route.</p>
+   *          <p>
+   *             <code>UPDATED</code> - The policy version changes the route.</p>
+   *          <p>
+   *             <code>NO_CHANGES</code> - The policy version doesn't change the route.</p>
+   * @public
+   */
+  DryRunChangeState?: DryRunChangeState | undefined;
 }
 
 /**
@@ -5716,7 +6557,7 @@ export interface GetNetworkRoutesResponse {
   RouteTableType?: RouteTableType | undefined;
 
   /**
-   * <p>The route table creation time.</p>
+   * <p>The time when Network Manager last collected the routes in the route table.</p>
    * @public
    */
   RouteTableTimestamp?: Date | undefined;
@@ -5732,6 +6573,28 @@ export interface GetNetworkRoutesResponse {
    * @public
    */
   NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetNetworkScopeRequest {
+  /**
+   * <p>The ID of the network scope to describe.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetNetworkScopeResponse {
+  /**
+   * <p>Information about the network scope.</p>
+   * @public
+   */
+  NetworkScope: NetworkScope | undefined;
 }
 
 /**
@@ -6247,6 +7110,268 @@ export interface GetSiteToSiteVpnAttachmentResponse {
    * @public
    */
   SiteToSiteVpnAttachment?: SiteToSiteVpnAttachment | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetSseConnectRequest {
+  /**
+   * <p>The ID of the SSE connect.</p>
+   * @public
+   */
+  SseConnectId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetSseConnectResponse {
+  /**
+   * <p>Information about the SSE connect.</p>
+   * @public
+   */
+  SseConnect?: SseConnect | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetSseConnectAttachmentRequest {
+  /**
+   * <p>The ID of the attachment.</p>
+   * @public
+   */
+  AttachmentId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetSseConnectAttachmentResponse {
+  /**
+   * <p>Information about the SSE connect core network attachment.</p>
+   * @public
+   */
+  SseConnectAttachment?: SseConnectAttachment | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetSseConnectRoutesRequest {
+  /**
+   * <p>The ID of the SSE connect.</p>
+   * @public
+   */
+  SseConnectId: string | undefined;
+
+  /**
+   * <p>The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an attachment.</p>
+   * @public
+   */
+  RegionName: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you specify more than one filter, a route must match all of them. The following filters are supported:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>sse-connect-transit-gateway-attachment-id</code> – The ID of an SSE connect transit gateway attachment.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>sse-connect-core-network-attachment-id</code> – The ID of an SSE connect core network attachment.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>sse-region</code> – The Region of the SSE provider destination.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>sse-vendor</code> – The SSE provider of the destination.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>sse-route-type</code> – The type of SSE provider route, <code>DEFAULT</code> or <code>SNAT</code>.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  DestinationFilters?: Record<string, string[]> | undefined;
+
+  /**
+   * <p>Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.</p>
+   * @public
+   */
+  ExactCidrMatches?: string[] | undefined;
+}
+
+/**
+ * <p>Describes a core network route destination.</p>
+ * @public
+ */
+export interface SseRouteCoreNetworkDestination {
+  /**
+   * <p>The ID of the SSE connect core network attachment.</p>
+   * @public
+   */
+  SseConnectCoreNetworkAttachmentId?: string | undefined;
+}
+
+/**
+ * <p>Describes an SSE provider route destination.</p>
+ * @public
+ */
+export interface SseRouteSseDestination {
+  /**
+   * <p>The Region of the SSE provider destination.</p>
+   * @public
+   */
+  SseRegion?: string | undefined;
+
+  /**
+   * <p>The SSE provider.</p>
+   * @public
+   */
+  SseVendor?: string | undefined;
+
+  /**
+   * <p>The type of SSE provider route. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>DEFAULT</code> – A default route that sends traffic from your network to the SSE provider.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SNAT</code> – A route for the source NAT (SNAT) prefixes that the SSE provider assigned to your account.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  SseRouteType?: SseRouteType | undefined;
+}
+
+/**
+ * <p>Describes a transit gateway route destination.</p>
+ * @public
+ */
+export interface SseRouteTransitGatewayDestination {
+  /**
+   * <p>The ID of the SSE connect transit gateway attachment.</p>
+   * @public
+   */
+  SseConnectTransitGatewayAttachmentId?: string | undefined;
+}
+
+/**
+ * <p>Describes a destination of an SSE connect route. Exactly one of the members is set.</p>
+ * @public
+ */
+export interface SseConnectRouteDestination {
+  /**
+   * <p>The SSE provider destination, if the route points to the SSE provider.</p>
+   * @public
+   */
+  SseDestination?: SseRouteSseDestination | undefined;
+
+  /**
+   * <p>The transit gateway destination, if the route points to an SSE connect transit gateway attachment.</p>
+   * @public
+   */
+  TransitGatewayDestination?: SseRouteTransitGatewayDestination | undefined;
+
+  /**
+   * <p>The core network destination, if the route points to an SSE connect core network attachment.</p>
+   * @public
+   */
+  CoreNetworkDestination?: SseRouteCoreNetworkDestination | undefined;
+}
+
+/**
+ * <p>Describes a route of an SSE connect.</p>
+ * @public
+ */
+export interface SseConnectRoute {
+  /**
+   * <p>The destination CIDR block of the route.</p>
+   * @public
+   */
+  DestinationCidrBlock?: string | undefined;
+
+  /**
+   * <p>The destinations of the route.</p>
+   * @public
+   */
+  Destinations?: SseConnectRouteDestination[] | undefined;
+
+  /**
+   * <p>The source of the traffic that this route applies to. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SSE</code> – Traffic that the SSE connect receives from the SSE provider.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ATTACHED_NETWORK</code> – Traffic that the SSE connect receives from an attached transit gateway or core network.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Source?: SseConnectRouteSource | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetSseConnectRoutesResponse {
+  /**
+   * <p>The routes.</p>
+   * @public
+   */
+  Routes: SseConnectRoute[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetSseConnectTransitGatewayAttachmentRequest {
+  /**
+   * <p>The ID of the SSE connect transit gateway attachment.</p>
+   * @public
+   */
+  SseConnectTransitGatewayAttachmentId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetSseConnectTransitGatewayAttachmentResponse {
+  /**
+   * <p>Information about the SSE connect transit gateway attachment.</p>
+   * @public
+   */
+  SseConnectTransitGatewayAttachment?: SseConnectTransitGatewayAttachment | undefined;
 }
 
 /**
@@ -6823,6 +7948,130 @@ export interface ListContextStoresResponse {
 /**
  * @public
  */
+export interface ListCoreNetworkDryRunRoutesRequest {
+  /**
+   * <p>The ID of the core network.</p>
+   * @public
+   */
+  CoreNetworkId: string | undefined;
+
+  /**
+   * <p>The edge location to return routes for.</p>
+   * @public
+   */
+  EdgeLocation: string | undefined;
+
+  /**
+   * <p>The name of the segment to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
+   * @public
+   */
+  SegmentName?: string | undefined;
+
+  /**
+   * <p>The name of the network function group to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
+   * @public
+   */
+  NetworkFunctionGroupName?: string | undefined;
+
+  /**
+   * <p>The ID of the policy version that the dry run was started for.</p>
+   * @public
+   */
+  PolicyVersionId: number | undefined;
+
+  /**
+   * <p>The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.</p>
+   * @public
+   */
+  ExactCidrMatches?: string[] | undefined;
+
+  /**
+   * <p>The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.</p>
+   * @public
+   */
+  LongestPrefixMatches?: string[] | undefined;
+
+  /**
+   * <p>The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.</p>
+   * @public
+   */
+  SubnetOfMatches?: string[] | undefined;
+
+  /**
+   * <p>The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values.</p>
+   * @public
+   */
+  SupernetOfMatches?: string[] | undefined;
+
+  /**
+   * <p>The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.</p>
+   * @public
+   */
+  PrefixListIds?: string[] | undefined;
+
+  /**
+   * <p>The states of the routes to return. You can specify up to 10 values.</p>
+   * @public
+   */
+  States?: RouteState[] | undefined;
+
+  /**
+   * <p>The types of the routes to return. You can specify up to 10 values.</p>
+   * @public
+   */
+  Types?: RouteType[] | undefined;
+
+  /**
+   * <p>Filters the routes by destination. Possible values: <code>TRANSIT_GATEWAY_ATTACHMENT_ID</code>, <code>RESOURCE_ID</code>, or <code>RESOURCE_TYPE</code>. You can specify up to 20 filters, with up to 20 values for each filter.</p>
+   * @public
+   */
+  DestinationFilters?: Record<string, string[]> | undefined;
+
+  /**
+   * <p>The change states that the routes must have. For a description of each change state, see <code>NetworkRoute$DryRunChangeState</code>.</p>
+   * @public
+   */
+  DryRunChangeStates?: DryRunChangeState[] | undefined;
+
+  /**
+   * <p>Specifies whether to return only overlapping routes.</p>
+   * @public
+   */
+  IsOverlappingRoute?: boolean | undefined;
+
+  /**
+   * <p>The maximum number of results to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListCoreNetworkDryRunRoutesResponse {
+  /**
+   * <p>The routes that the policy version produces.</p>
+   * @public
+   */
+  NetworkRoutes?: NetworkRoute[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListCoreNetworkPolicyVersionsRequest {
   /**
    * <p>The ID of a core network.</p>
@@ -7100,9 +8349,21 @@ export interface ListCoreNetworksResponse {
 /**
  * @public
  */
-export interface ListOrganizationServiceAccessStatusRequest {
+export interface ListNetworkScopePrincipalsRequest {
   /**
-   * <p>The maximum number of results to return.</p>
+   * <p>The ID of the network scope.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than <code>MaxResults</code> principals and still include a <code>NextToken</code>. You can specify from 1 to 100 principals.</p>
+   * @public
+   */
+  Principals?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return. Valid values are from 1 to 500.</p>
    * @public
    */
   MaxResults?: number | undefined;
@@ -7115,880 +8376,80 @@ export interface ListOrganizationServiceAccessStatusRequest {
 }
 
 /**
- * <p>The status of an Amazon Web Services Organization and the accounts within that organization.</p>
+ * <p>Describes a principal associated with a network scope.</p>
  * @public
  */
-export interface OrganizationStatus {
+export interface NetworkScopePrincipal {
   /**
-   * <p>The ID of an Amazon Web Services Organization.</p>
+   * <p>The ID of the network scope.</p>
    * @public
    */
-  OrganizationId?: string | undefined;
+  NetworkScopeId: string | undefined;
 
   /**
-   * <p>The status  of the organization's AWS service access. This will be <code>ENABLED</code> or <code>DISABLED</code>.</p>
+   * <p>The principal.</p>
    * @public
    */
-  OrganizationAwsServiceAccessStatus?: string | undefined;
+  Principal: string | undefined;
 
   /**
-   * <p>The status of the SLR deployment for the account. This will be either <code>SUCCEEDED</code> or <code>IN_PROGRESS</code>.</p>
+   * <p>The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. If the account isn't covered in a Region for a reason that you must fix, <code>StateReason</code> says so.</p>
    * @public
    */
-  SLRDeploymentStatus?: string | undefined;
+  PrincipalRegions: string[] | undefined;
 
   /**
-   * <p>The current service-linked role (SLR) deployment status for an Amazon Web Services Organization's accounts. This will be either <code>SUCCEEDED</code> or <code>IN_PROGRESS</code>.</p>
+   * <p>The state of the principal. The possible values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ASSOCIATING</code>: The principal is being associated with the network scope.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ASSOCIATED</code>: The principal is associated with the network scope.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code>: The principal isn't covered in any Region of the network scope. If you must fix the cause, <code>StateReason</code> describes it. The association is retried, and the principal becomes <code>ASSOCIATED</code> when it's covered in at least one Region.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DISASSOCIATING</code>: The principal is being disassociated from the network scope.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DISASSOCIATED</code>: The principal is disassociated from the network scope. The network scope then removes the principal, so <code>ListNetworkScopePrincipals</code> no longer returns it.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INACTIVE</code>: The principal no longer qualifies for the network scope, because the account left the organization or the network scope's owner lost its standing in the organization. The network scope keeps the principal but doesn't cover it, and <code>StateReason</code> describes the cause. The principal returns to <code>ASSOCIATING</code> when the cause is resolved. This state applies only to network scopes with the <code>ORGANIZATIONS</code> access mode.</p>
+   *             </li>
+   *          </ul>
    * @public
    */
-  AccountStatusList?: AccountStatus[] | undefined;
+  State: NetworkScopePrincipalState | undefined;
+
+  /**
+   * <p>The reason for the current state of the principal. A reason is always returned for a principal in the <code>INACTIVE</code> state. For a principal in the <code>FAILED</code> state, or in the <code>ASSOCIATED</code> state when it covers only some of the Regions of the network scope, a reason is returned when the cause is one that you must fix. A reason is also returned for a principal in the <code>DISASSOCIATING</code> state when you must complete a prerequisite to finish removing it.</p>
+   * @public
+   */
+  StateReason?: NetworkScopePrincipalStateReason | undefined;
 }
 
 /**
  * @public
  */
-export interface ListOrganizationServiceAccessStatusResponse {
+export interface ListNetworkScopePrincipalsResponse {
   /**
-   * <p>Displays the status of an Amazon Web Services Organization.</p>
+   * <p>Information about the principals.</p>
    * @public
    */
-  OrganizationStatus?: OrganizationStatus | undefined;
+  NetworkScopePrincipals: NetworkScopePrincipal[] | undefined;
 
   /**
    * <p>The token for the next page of results.</p>
    * @public
    */
   NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListPeeringsRequest {
-  /**
-   * <p>The ID of a core network.</p>
-   * @public
-   */
-  CoreNetworkId?: string | undefined;
-
-  /**
-   * <p>Returns a list of a peering requests.</p>
-   * @public
-   */
-  PeeringType?: PeeringType | undefined;
-
-  /**
-   * <p>Returns a list edge locations for the </p>
-   * @public
-   */
-  EdgeLocation?: string | undefined;
-
-  /**
-   * <p>Returns a list of the peering request states.</p>
-   * @public
-   */
-  State?: PeeringState | undefined;
-
-  /**
-   * <p>The maximum number of results to return.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListPeeringsResponse {
-  /**
-   * <p>Lists the transit gateway peerings for the <code>ListPeerings</code> request.</p>
-   * @public
-   */
-  Peerings?: Peering[] | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTagsForResourceRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
-   * @public
-   */
-  ResourceArn: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTagsForResourceResponse {
-  /**
-   * <p>The list of tags.</p>
-   * @public
-   */
-  TagList?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface PutAttachmentRoutingPolicyLabelRequest {
-  /**
-   * <p>The ID of the core network containing the attachment.</p>
-   * @public
-   */
-  CoreNetworkId: string | undefined;
-
-  /**
-   * <p>The ID of the attachment to apply the routing policy label to.</p>
-   * @public
-   */
-  AttachmentId: string | undefined;
-
-  /**
-   * <p>The routing policy label to apply to the attachment.</p>
-   * @public
-   */
-  RoutingPolicyLabel: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutAttachmentRoutingPolicyLabelResponse {
-  /**
-   * <p>The ID of the core network containing the attachment.</p>
-   * @public
-   */
-  CoreNetworkId?: string | undefined;
-
-  /**
-   * <p>The ID of the attachment that received the routing policy label.</p>
-   * @public
-   */
-  AttachmentId?: string | undefined;
-
-  /**
-   * <p>The routing policy label that was applied to the attachment.</p>
-   * @public
-   */
-  RoutingPolicyLabel?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutCoreNetworkPolicyRequest {
-  /**
-   * <p>The ID of a core network.</p>
-   * @public
-   */
-  CoreNetworkId: string | undefined;
-
-  /**
-   * <p>The policy document.</p>
-   * @public
-   */
-  PolicyDocument: __AutomaticJsonStringConversion | string | undefined;
-
-  /**
-   * <p>a core network policy description.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The ID of a core network policy. </p>
-   * @public
-   */
-  LatestVersionId?: number | undefined;
-
-  /**
-   * <p>The client token associated with the request.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutCoreNetworkPolicyResponse {
-  /**
-   * <p>Describes the changed core network policy.</p>
-   * @public
-   */
-  CoreNetworkPolicy?: CoreNetworkPolicy | undefined;
-}
-
-/**
- * @public
- */
-export interface PutResourcePolicyRequest {
-  /**
-   * <p>The JSON resource policy document.</p>
-   * @public
-   */
-  PolicyDocument: __AutomaticJsonStringConversion | string | undefined;
-
-  /**
-   * <p>The ARN of the resource policy. </p>
-   * @public
-   */
-  ResourceArn: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutResourcePolicyResponse {}
-
-/**
- * @public
- */
-export interface RegisterTransitGatewayRequest {
-  /**
-   * <p>The ID of the global network.</p>
-   * @public
-   */
-  GlobalNetworkId: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the transit gateway.</p>
-   * @public
-   */
-  TransitGatewayArn: string | undefined;
-}
-
-/**
- * @public
- */
-export interface RegisterTransitGatewayResponse {
-  /**
-   * <p>Information about the transit gateway registration.</p>
-   * @public
-   */
-  TransitGatewayRegistration?: TransitGatewayRegistration | undefined;
-}
-
-/**
- * @public
- */
-export interface RejectAttachmentRequest {
-  /**
-   * <p>The ID of the attachment.</p>
-   * @public
-   */
-  AttachmentId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface RejectAttachmentResponse {
-  /**
-   * <p>Describes the rejected attachment request.</p>
-   * @public
-   */
-  Attachment?: Attachment | undefined;
-}
-
-/**
- * @public
- */
-export interface RemoveAttachmentRoutingPolicyLabelRequest {
-  /**
-   * <p>The ID of the core network containing the attachment.</p>
-   * @public
-   */
-  CoreNetworkId: string | undefined;
-
-  /**
-   * <p>The ID of the attachment to remove the routing policy label from.</p>
-   * @public
-   */
-  AttachmentId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface RemoveAttachmentRoutingPolicyLabelResponse {
-  /**
-   * <p>The ID of the core network containing the attachment.</p>
-   * @public
-   */
-  CoreNetworkId?: string | undefined;
-
-  /**
-   * <p>The ID of the attachment from which the routing policy label was removed.</p>
-   * @public
-   */
-  AttachmentId?: string | undefined;
-
-  /**
-   * <p>The routing policy label that was removed from the attachment.</p>
-   * @public
-   */
-  RoutingPolicyLabel?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface RestoreCoreNetworkPolicyVersionRequest {
-  /**
-   * <p>The ID of a core network.</p>
-   * @public
-   */
-  CoreNetworkId: string | undefined;
-
-  /**
-   * <p>The ID of the policy version to restore.</p>
-   * @public
-   */
-  PolicyVersionId: number | undefined;
-}
-
-/**
- * @public
- */
-export interface RestoreCoreNetworkPolicyVersionResponse {
-  /**
-   * <p>Describes the restored core network policy.</p>
-   * @public
-   */
-  CoreNetworkPolicy?: CoreNetworkPolicy | undefined;
-}
-
-/**
- * @public
- */
-export interface StartOrganizationServiceAccessUpdateRequest {
-  /**
-   * <p>The action to take for the update request. This can be either <code>ENABLE</code> or <code>DISABLE</code>.</p>
-   * @public
-   */
-  Action: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StartOrganizationServiceAccessUpdateResponse {
-  /**
-   * <p>The status of the service access update request for an Amazon Web Services Organization.</p>
-   * @public
-   */
-  OrganizationStatus?: OrganizationStatus | undefined;
-}
-
-/**
- * <p>Describes a source or a destination.</p>
- * @public
- */
-export interface RouteAnalysisEndpointOptionsSpecification {
-  /**
-   * <p>The ARN of the transit gateway attachment.</p>
-   * @public
-   */
-  TransitGatewayAttachmentArn?: string | undefined;
-
-  /**
-   * <p>The IP address.</p>
-   * @public
-   */
-  IpAddress?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StartRouteAnalysisRequest {
-  /**
-   * <p>The ID of the global network.</p>
-   * @public
-   */
-  GlobalNetworkId: string | undefined;
-
-  /**
-   * <p>The source from which traffic originates.</p>
-   * @public
-   */
-  Source: RouteAnalysisEndpointOptionsSpecification | undefined;
-
-  /**
-   * <p>The destination.</p>
-   * @public
-   */
-  Destination: RouteAnalysisEndpointOptionsSpecification | undefined;
-
-  /**
-   * <p>Indicates whether to analyze the return path. The default is <code>false</code>.</p>
-   * @public
-   */
-  IncludeReturnPath?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether to include the location of middlebox appliances in the route analysis.
-   *             The default is <code>false</code>.</p>
-   * @public
-   */
-  UseMiddleboxes?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface StartRouteAnalysisResponse {
-  /**
-   * <p>The route analysis.</p>
-   * @public
-   */
-  RouteAnalysis?: RouteAnalysis | undefined;
-}
-
-/**
- * @public
- */
-export interface TagResourceRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
-   * @public
-   */
-  ResourceArn: string | undefined;
-
-  /**
-   * <p>The tags to apply to the specified resource.</p>
-   * @public
-   */
-  Tags: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface TagResourceResponse {}
-
-/**
- * @public
- */
-export interface UntagResourceRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
-   * @public
-   */
-  ResourceArn: string | undefined;
-
-  /**
-   * <p>The tag keys to remove from the specified resource.</p>
-   * @public
-   */
-  TagKeys: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UntagResourceResponse {}
-
-/**
- * @public
- */
-export interface UpdateAttachmentNatConfigurationRequest {
-  /**
-   * <p>The ID of the attachment to update the NAT configuration for.</p>
-   * @public
-   */
-  AttachmentId: string | undefined;
-
-  /**
-   * <p>Specifies whether to enable or disable NAT gateway support on the attachment. When you disable NAT gateway support, the attachment keeps its NAT rules but doesn't apply them. To enable NAT gateway support, the attachment must have at least one NAT rule, either specified in this request or already configured on the attachment. If you omit this parameter, NAT gateway support is unchanged.</p>
-   * @public
-   */
-  NatGatewaySupport?: NatGatewaySupportValue | undefined;
-
-  /**
-   * <p>Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of <code>SYSTEM</code>. NAT is applied to traffic whether or not this option is enabled. If you omit this parameter, the current value is unchanged.</p>
-   * @public
-   */
-  NatSystemRouteSupport?: boolean | undefined;
-
-  /**
-   * <p>The complete set of NAT rules for the attachment, up to 50 rules. The rules that you specify replace the existing rules of the attachment, matched by rule number. Existing rules that aren't included in the request are deleted. To delete all NAT rules, specify an empty list. You can delete all NAT rules only when NAT gateway support is disabled, or when you disable it in the same request. If you omit this parameter, the existing rules are unchanged.</p>
-   * @public
-   */
-  NatGatewayRules?: NatRuleRequest[] | undefined;
-
-  /**
-   * <p>The client token associated with the request.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateAttachmentNatConfigurationResponse {
-  /**
-   * <p>The ID of the attachment.</p>
-   * @public
-   */
-  AttachmentId?: string | undefined;
-
-  /**
-   * <p>The state of NAT gateway support on the attachment. The transitional states <code>ENABLING</code> and <code>DISABLING</code> change to <code>ENABLED</code> or <code>DISABLED</code> after the update is applied. The state is <code>PENDING_ATTACHMENT_ACCEPTANCE</code> when NAT gateway support is enabled on an attachment that is pending acceptance.</p>
-   * @public
-   */
-  NatGatewaySupport?: NatGatewaySupportState | undefined;
-
-  /**
-   * <p>Indicates whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules.</p>
-   * @public
-   */
-  NatSystemRouteSupport?: boolean | undefined;
-
-  /**
-   * <p>The NAT rules of the attachment, including rules that are being deleted.</p>
-   * @public
-   */
-  NatGatewayRules?: NatRule[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateConnectionRequest {
-  /**
-   * <p>The ID of the global network.</p>
-   * @public
-   */
-  GlobalNetworkId: string | undefined;
-
-  /**
-   * <p>The ID of the connection.</p>
-   * @public
-   */
-  ConnectionId: string | undefined;
-
-  /**
-   * <p>The ID of the link for the first device in the connection.</p>
-   * @public
-   */
-  LinkId?: string | undefined;
-
-  /**
-   * <p>The ID of the link for the second device in the connection.</p>
-   * @public
-   */
-  ConnectedLinkId?: string | undefined;
-
-  /**
-   * <p>A description of the connection.</p>
-   *          <p>Length Constraints: Maximum length of 256 characters.</p>
-   * @public
-   */
-  Description?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateConnectionResponse {
-  /**
-   * <p>Information about the connection.</p>
-   * @public
-   */
-  Connection?: Connection | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateContextStoreRequest {
-  /**
-   * <p>The ID of the context store.</p>
-   * @public
-   */
-  ContextStoreId: string | undefined;
-
-  /**
-   * <p>The new description of the context store.</p>
-   *          <p>Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.</p>
-   * @public
-   */
-  Description?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateContextStoreResponse {
-  /**
-   * <p>Information about the context store.</p>
-   * @public
-   */
-  ContextStore?: ContextStore | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateCoreNetworkRequest {
-  /**
-   * <p>The ID of a core network.</p>
-   * @public
-   */
-  CoreNetworkId: string | undefined;
-
-  /**
-   * <p>The description of the update.</p>
-   * @public
-   */
-  Description?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateCoreNetworkResponse {
-  /**
-   * <p>Returns information about a core network update.</p>
-   * @public
-   */
-  CoreNetwork?: CoreNetwork | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateDeviceRequest {
-  /**
-   * <p>The ID of the global network.</p>
-   * @public
-   */
-  GlobalNetworkId: string | undefined;
-
-  /**
-   * <p>The ID of the device.</p>
-   * @public
-   */
-  DeviceId: string | undefined;
-
-  /**
-   * <p>The Amazon Web Services location of the device, if applicable. For an on-premises device, you can omit this parameter.</p>
-   * @public
-   */
-  AWSLocation?: AWSLocation | undefined;
-
-  /**
-   * <p>A description of the device.</p>
-   *          <p>Constraints: Maximum length of 256 characters.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The type of the device.</p>
-   * @public
-   */
-  Type?: string | undefined;
-
-  /**
-   * <p>The vendor of the device.</p>
-   *          <p>Constraints: Maximum length of 128 characters.</p>
-   * @public
-   */
-  Vendor?: string | undefined;
-
-  /**
-   * <p>The model of the device.</p>
-   *          <p>Constraints: Maximum length of 128 characters.</p>
-   * @public
-   */
-  Model?: string | undefined;
-
-  /**
-   * <p>The serial number of the device.</p>
-   *          <p>Constraints: Maximum length of 128 characters.</p>
-   * @public
-   */
-  SerialNumber?: string | undefined;
-
-  /**
-   * <p>Describes a location.</p>
-   * @public
-   */
-  Location?: Location | undefined;
-
-  /**
-   * <p>The ID of the site.</p>
-   * @public
-   */
-  SiteId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateDeviceResponse {
-  /**
-   * <p>Information about the device.</p>
-   * @public
-   */
-  Device?: Device | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateDirectConnectGatewayAttachmentRequest {
-  /**
-   * <p>The ID of the Direct Connect gateway attachment for the updated edge locations. </p>
-   * @public
-   */
-  AttachmentId: string | undefined;
-
-  /**
-   * <p>One or more edge locations to update for the Direct Connect gateway attachment. The updated array of edge locations overwrites the previous array of locations. <code>EdgeLocations</code> is only used for Direct Connect gateway attachments.</p>
-   * @public
-   */
-  EdgeLocations?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateDirectConnectGatewayAttachmentResponse {
-  /**
-   * <p>Returns details of the Direct Connect gateway attachment with the updated edge locations.</p>
-   * @public
-   */
-  DirectConnectGatewayAttachment?: DirectConnectGatewayAttachment | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateGlobalNetworkRequest {
-  /**
-   * <p>The ID of your global network.</p>
-   * @public
-   */
-  GlobalNetworkId: string | undefined;
-
-  /**
-   * <p>A description of the global network.</p>
-   *          <p>Constraints: Maximum length of 256 characters.</p>
-   * @public
-   */
-  Description?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateGlobalNetworkResponse {
-  /**
-   * <p>Information about the global network object.</p>
-   * @public
-   */
-  GlobalNetwork?: GlobalNetwork | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateLinkRequest {
-  /**
-   * <p>The ID of the global network.</p>
-   * @public
-   */
-  GlobalNetworkId: string | undefined;
-
-  /**
-   * <p>The ID of the link.</p>
-   * @public
-   */
-  LinkId: string | undefined;
-
-  /**
-   * <p>A description of the link.</p>
-   *          <p>Constraints: Maximum length of 256 characters.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The type of the link.</p>
-   *          <p>Constraints: Maximum length of 128 characters.</p>
-   * @public
-   */
-  Type?: string | undefined;
-
-  /**
-   * <p>The upload and download speed in Mbps. </p>
-   * @public
-   */
-  Bandwidth?: Bandwidth | undefined;
-
-  /**
-   * <p>The provider of the link.</p>
-   *          <p>Constraints: Maximum length of 128 characters.</p>
-   * @public
-   */
-  Provider?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateLinkResponse {
-  /**
-   * <p>Information about the link.</p>
-   * @public
-   */
-  Link?: Link | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateNetworkResourceMetadataRequest {
-  /**
-   * <p>The ID of the global network.</p>
-   * @public
-   */
-  GlobalNetworkId: string | undefined;
-
-  /**
-   * <p>The ARN of the resource.</p>
-   * @public
-   */
-  ResourceArn: string | undefined;
-
-  /**
-   * <p>The resource metadata.</p>
-   * @public
-   */
-  Metadata: Record<string, string> | undefined;
 }

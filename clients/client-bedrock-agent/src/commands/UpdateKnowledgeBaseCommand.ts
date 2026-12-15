@@ -263,6 +263,13 @@ export interface UpdateKnowledgeBaseCommandOutput extends UpdateKnowledgeBaseRes
  *       searchability: "ENABLED" || "DISABLED", // required
  *     },
  *   ],
+ *   userContextModeForRetrieval: "API_INPUT_ONLY" || "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT" || "IDENTITY_ENHANCED_SESSION",
+ *   trustedIdentitySources: [ // TrustedIdentitySources
+ *     { // TrustedIdentitySource Union: only one key present
+ *       identityStoreArn: "STRING_VALUE",
+ *       identityProviderArn: "STRING_VALUE",
+ *     },
+ *   ],
  * };
  * const command = new UpdateKnowledgeBaseCommand(input);
  * const response = await client.send(command);
@@ -503,6 +510,13 @@ export interface UpdateKnowledgeBaseCommandOutput extends UpdateKnowledgeBaseRes
  * //         name: "STRING_VALUE", // required
  * //         type: "STRING" || "STRING_LIST", // required
  * //         searchability: "ENABLED" || "DISABLED", // required
+ * //       },
+ * //     ],
+ * //     userContextModeForRetrieval: "API_INPUT_ONLY" || "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT" || "IDENTITY_ENHANCED_SESSION",
+ * //     trustedIdentitySources: [ // TrustedIdentitySources
+ * //       { // TrustedIdentitySource Union: only one key present
+ * //         identityStoreArn: "STRING_VALUE",
+ * //         identityProviderArn: "STRING_VALUE",
  * //       },
  * //     ],
  * //   },

@@ -181,6 +181,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <availabilityZone>
                     __AvailabilityZone__
                 </availabilityZone>
+                <multiAvailabilityZoneConfiguration>
+                    <configurationType>
+                        __ConfigurationType__
+                    </configurationType>
+                    <standbyAvailabilityZoneSet>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                    </standbyAvailabilityZoneSet>
+                </multiAvailabilityZoneConfiguration>
                 <encrypted>
                     false
                 </encrypted>
@@ -193,6 +224,14 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <EbsCardIndex>
                     0
                 </EbsCardIndex>
+                <VolumePlacement>
+                    <GroupId>
+                        __GroupId__
+                    </GroupId>
+                    <PartitionNumber>
+                        0
+                    </PartitionNumber>
+                </VolumePlacement>
             </ebs>
             <noDevice>
                 __NoDevice__
@@ -233,6 +272,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <availabilityZone>
                     __AvailabilityZone__
                 </availabilityZone>
+                <multiAvailabilityZoneConfiguration>
+                    <configurationType>
+                        __ConfigurationType__
+                    </configurationType>
+                    <standbyAvailabilityZoneSet>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                    </standbyAvailabilityZoneSet>
+                </multiAvailabilityZoneConfiguration>
                 <encrypted>
                     false
                 </encrypted>
@@ -245,6 +315,14 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <EbsCardIndex>
                     0
                 </EbsCardIndex>
+                <VolumePlacement>
+                    <GroupId>
+                        __GroupId__
+                    </GroupId>
+                    <PartitionNumber>
+                        0
+                    </PartitionNumber>
+                </VolumePlacement>
             </ebs>
             <noDevice>
                 __NoDevice__
@@ -285,6 +363,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <availabilityZone>
                     __AvailabilityZone__
                 </availabilityZone>
+                <multiAvailabilityZoneConfiguration>
+                    <configurationType>
+                        __ConfigurationType__
+                    </configurationType>
+                    <standbyAvailabilityZoneSet>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                    </standbyAvailabilityZoneSet>
+                </multiAvailabilityZoneConfiguration>
                 <encrypted>
                     false
                 </encrypted>
@@ -297,6 +406,14 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <EbsCardIndex>
                     0
                 </EbsCardIndex>
+                <VolumePlacement>
+                    <GroupId>
+                        __GroupId__
+                    </GroupId>
+                    <PartitionNumber>
+                        0
+                    </PartitionNumber>
+                </VolumePlacement>
             </ebs>
             <noDevice>
                 __NoDevice__
@@ -391,10 +508,31 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Throughput: (number) 0,
         OutpostArn: "__OutpostArn__",
         AvailabilityZone: "__AvailabilityZone__",
+        MultiAvailabilityZoneConfiguration: {
+          ConfigurationType: "__ConfigurationType__",
+          StandbyAvailabilityZones: [
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            }
+          ]
+        },
         Encrypted: (boolean) false,
         VolumeInitializationRate: (number) 0,
         AvailabilityZoneId: "__AvailabilityZoneId__",
-        EbsCardIndex: (number) 0
+        EbsCardIndex: (number) 0,
+        VolumePlacement: {
+          GroupId: "__GroupId__",
+          PartitionNumber: (number) 0
+        }
       },
       NoDevice: "__NoDevice__",
       DeviceName: "__DeviceName__",
@@ -411,10 +549,31 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Throughput: (number) 0,
         OutpostArn: "__OutpostArn__",
         AvailabilityZone: "__AvailabilityZone__",
+        MultiAvailabilityZoneConfiguration: {
+          ConfigurationType: "__ConfigurationType__",
+          StandbyAvailabilityZones: [
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            }
+          ]
+        },
         Encrypted: (boolean) false,
         VolumeInitializationRate: (number) 0,
         AvailabilityZoneId: "__AvailabilityZoneId__",
-        EbsCardIndex: (number) 0
+        EbsCardIndex: (number) 0,
+        VolumePlacement: {
+          GroupId: "__GroupId__",
+          PartitionNumber: (number) 0
+        }
       },
       NoDevice: "__NoDevice__",
       DeviceName: "__DeviceName__",
@@ -431,10 +590,31 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Throughput: (number) 0,
         OutpostArn: "__OutpostArn__",
         AvailabilityZone: "__AvailabilityZone__",
+        MultiAvailabilityZoneConfiguration: {
+          ConfigurationType: "__ConfigurationType__",
+          StandbyAvailabilityZones: [
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            }
+          ]
+        },
         Encrypted: (boolean) false,
         VolumeInitializationRate: (number) 0,
         AvailabilityZoneId: "__AvailabilityZoneId__",
-        EbsCardIndex: (number) 0
+        EbsCardIndex: (number) 0,
+        VolumePlacement: {
+          GroupId: "__GroupId__",
+          PartitionNumber: (number) 0
+        }
       },
       NoDevice: "__NoDevice__",
       DeviceName: "__DeviceName__",

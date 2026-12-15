@@ -23,7 +23,7 @@ export interface DeleteConnectionCommandInput extends DeleteConnectionRequest {}
 export interface DeleteConnectionCommandOutput extends DeleteConnectionResponse, __MetadataBearer {}
 
 /**
- * <p>Deletes an existing Connection with the supplied identifier.</p> <p>This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the <a>Connection</a> will cease to exist.</p>
+ * <p>Deletes an existing <a>Connection</a> with the supplied identifier.</p> <p>This operation will also inform the remote partner of your intention to delete your connection. Note, the partner may still require you to delete to fully clean up resources, but the network connectivity provided by the <a>Connection</a> will cease to exist.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -76,6 +76,9 @@ export interface DeleteConnectionCommandOutput extends DeleteConnectionResponse,
  *
  * @throws {@link AccessDeniedException} (client fault)
  *  <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+ *
+ * @throws {@link ConflictException} (client fault)
+ *  <p>The request was denied due to a conflict.</p>
  *
  * @throws {@link InterconnectClientException} (client fault)
  *  <p>The request was denied due to incorrect client supplied parameters.</p>

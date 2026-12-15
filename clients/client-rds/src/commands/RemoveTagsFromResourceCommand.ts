@@ -53,8 +53,23 @@ export interface RemoveTagsFromResourceCommandOutput extends __MetadataBearer {}
  * @throws {@link BlueGreenDeploymentNotFoundFault} (client fault)
  *  <p> <code>BlueGreenDeploymentIdentifier</code> doesn't refer to an existing blue/green deployment.</p>
  *
+ * @throws {@link BranchNotFoundFault} (client fault)
+ *  <p>The specified branch doesn't exist.</p>
+ *
+ * @throws {@link DataGroupNotFoundFault} (client fault)
+ *  <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+ *
  * @throws {@link DBCapacityReservationNotFoundFault} (client fault)
  *  <p> <code>DBCapacityReservationIdentifier</code> doesn't refer to an existing DB capacity reservation.</p>
+ *
+ * @throws {@link DBClusterGroupAutomatedBackupNotFoundFault} (client fault)
+ *  <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+ *
+ * @throws {@link DBClusterGroupNotFoundFault} (client fault)
+ *  <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+ *
+ * @throws {@link DBClusterGroupSnapshotNotFoundFault} (client fault)
+ *  <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
  *
  * @throws {@link DBClusterNotFoundFault} (client fault)
  *  <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>

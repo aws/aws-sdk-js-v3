@@ -1,153 +1,172 @@
-import {
-  DefaultIdentityProviderConfig,
-  getHttpAuthSchemePlugin,
-  getHttpSigningPlugin,
-  NoAuthSigner,
-} from "@smithy/core";
-import { Client, NoOpLogger } from "@smithy/core/client";
-import { getHostHeaderPlugin } from "@aws-sdk/core/client";
-import { resolveRegionConfig } from "@smithy/core/config";
-import { getEndpointPlugin, resolveEndpointConfig } from "@smithy/core/endpoints";
-import { getContentLengthPlugin, parseUrl } from "@smithy/core/protocols";
-import { getRetryPlugin, resolveRetryConfig } from "@smithy/core/retry";
-import { getSchemaSerdePlugin } from "@smithy/core/schema";
-import { fromBase64, fromUtf8, toBase64, toUtf8, calculateBodyLength } from "@smithy/core/serde";
-import { resolveAwsSdkSigV4Config } from "@aws-sdk/core/httpAuthSchemes";
-import { defaultProvider as credentialDefaultProvider } from "@aws-sdk/credential-provider-node";
-import { Sha256 } from "@smithy/core/checksum";
-import { NodeHttpHandler, streamCollector } from "@smithy/node-http-handler";
-import { getRuntimeTypecheckPlugin, type RuntimeTypecheckOptions } from "@smithy/typecheck";
-import type {
-  HttpAuthScheme,
-  HttpAuthSchemeParameters,
-  HttpAuthSchemeProvider,
-  IdentityProviderConfig,
-} from "@smithy/types";
+import { Client } from "@smithy/core/client";
+import type { MetadataBearer } from "@smithy/types";
 
-import { authSchemeParametersProvider, authSchemeProvider } from "../auth/authSchemeProvider";
-import type { SigV4AuthConfig } from "../auth/sigv4";
-import type { EndpointProvider } from "../endpoint/buildEndpointProvider";
-import type { ClientProtocolCtor } from "../protocol/types";
-import type { ProtocolSettings } from "../protocol/selectProtocol";
+import type { ModelQueries } from "../customizations/ModelQueries";
+import type { LoadContext, LoadedCustomization, SelectedCustomizations } from "../customizations/types";
 
 /**
- * Inputs required to build the dynamic client class.
+ * Loaded customizations by id, keyed by the resolved client config that command
+ * middleware receives.
  *
  * @internal
  */
+export type LoadedCustomizationTable = WeakMap<object, Map<string, LoadedCustomization>>;
+
+/**
+ * @internal
+ */
 export interface ClientBuildInputs {
-  protocol: ClientProtocolCtor;
-  protocolSettings: ProtocolSettings;
-  endpointProvider: EndpointProvider;
-  /**
-   * Runtime typecheck (RTTC) behavior.
-   */
-  typecheck: RuntimeTypecheckOptions;
-  /**
-   * When present, overrides the default NoAuth scheme with AWS SigV4 auth.
-   */
-  sigV4Auth?: SigV4AuthConfig;
+  model: ModelQueries;
+  selected: SelectedCustomizations;
+  loadedTable: LoadedCustomizationTable;
+  commands: Record<string, new (input: any) => any>;
+  schemas: LoadContext["schemas"];
 }
 
 /**
- * Builds a `Client` subclass wired with the generic, model-independent
- * middleware stack: schema (de)serialization, retry, content-length, endpoint
- * resolution, and HTTP auth/signing (NoAuth by default).
+ * The base constructor of dynamic clients.
  *
- * @param inputs - the protocol, its settings, and the endpoint provider.
+ * @public
+ */
+export interface DynamicClientConstructor {
+  new (config?: Record<string, any>): DynamicClientInstance;
+}
+
+/**
+ * @public
+ */
+export interface DynamicClientInstance extends Client<any, any, any, any> {
+  config: Record<string, any>;
+  /**
+   * Imports and applies the model's customizations. Called by the first `send`
+   * if the caller has not called it. Before this resolves, `config` is the
+   * constructor config, unless another client of the same class has already
+   * loaded.
+   */
+  loadDependencies(): Promise<void>;
+}
+
+/**
+ * The aggregated client constructor, whose instances have one method per
+ * operation.
+ *
+ * @public
+ */
+export interface DynamicAggregatedClientConstructor {
+  new (config?: Record<string, any>): DynamicAggregatedClientInstance;
+}
+
+/**
+ * @public
+ */
+export interface DynamicAggregatedClientInstance extends DynamicClientInstance {
+  /**
+   * Calls the operation method, e.g. `call("ListTables", input)` calls
+   * `listTables(input)`.
+   *
+   * @param operation - the operation name.
+   * @param input - the operation input.
+   * @param options - the HTTP handler options.
+   *
+   * @returns the operation output.
+   */
+  call(
+    operation: string,
+    input?: Record<string, any>,
+    options?: Record<string, any>
+  ): Promise<MetadataBearer & Record<string, any>>;
+}
+
+/**
+ * Builds a `Client` subclass that defers importing and applying its
+ * customizations (config resolvers and middleware plugins) until
+ * `loadDependencies()` or the first `send`. Imports happen once per class;
+ * clients constructed after that are resolved in the constructor.
+ *
+ * @param inputs - the customizations selected from the model.
  *
  * @returns a `Client` subclass constructor.
  *
  * @internal
  */
-export function buildClient(
-  inputs: ClientBuildInputs
-): new (config?: Record<string, any>) => Client<any, any, any, any> {
-  const { protocol, protocolSettings, endpointProvider, typecheck, sigV4Auth } = inputs;
+export function buildClient(inputs: ClientBuildInputs): DynamicClientConstructor {
+  const { model, selected, loadedTable, commands, schemas } = inputs;
+  let imported: LoadedCustomization[] | undefined;
+  let importing: Promise<LoadedCustomization[]> | undefined;
+  const importCustomizations = () =>
+    (importing ??= Promise.all(
+      selected.load.map(({ definition, args }) => definition.load({ args, model, commands, schemas }))
+    ).then(
+      (loaded) => (imported = loaded),
+      (error) => {
+        // A failed load, such as a failed chunk load, is not cached, so the next call imports again.
+        importing = undefined;
+        throw error;
+      }
+    ));
 
-  return class DynamicClient extends Client<any, any, any, any> {
-    public readonly config: Record<string, any>;
+  return class DynamicClient extends Client<any, any, any, any> implements DynamicClientInstance {
+    declare public config: Record<string, any>;
+    private loading?: Promise<void>;
+    private loaded = false;
 
     public constructor(config: Record<string, any> = {}) {
-      const resolved = resolveConfig(config, protocol, protocolSettings, endpointProvider, sigV4Auth);
-      super(resolved);
-      this.config = resolved;
-      const cfg = this.config as any;
-      this.middlewareStack.use(getSchemaSerdePlugin(cfg));
-      this.middlewareStack.use(getRetryPlugin(cfg));
-      this.middlewareStack.use(getContentLengthPlugin(cfg));
-      this.middlewareStack.use(getHostHeaderPlugin(cfg));
-      this.middlewareStack.use(getEndpointPlugin(cfg, {} as never));
-      this.middlewareStack.use(
-        getHttpAuthSchemePlugin(cfg, {
-          httpAuthSchemeParametersProvider: sigV4Auth?.httpAuthSchemeParametersProvider ?? authSchemeParametersProvider,
-          identityProviderConfigProvider:
-            sigV4Auth?.identityProviderConfigProvider ?? (async () => new DefaultIdentityProviderConfig({})),
-        })
-      );
-      this.middlewareStack.use(getHttpSigningPlugin(cfg));
-      // The dynamic client emits no static types, so runtime typechecking
-      // validates inputs/outputs against the schemas instead.
-      this.middlewareStack.use(getRuntimeTypecheckPlugin({ logger: cfg.logger, ...typecheck }));
+      super(config);
+      if (imported) {
+        this.applyCustomizations(imported);
+      }
+    }
+
+    public loadDependencies(): Promise<void> {
+      this.loading ??= this.loaded
+        ? Promise.resolve()
+        : importCustomizations()
+            .then((loaded) => {
+              if (!this.loaded) {
+                this.applyCustomizations(loaded);
+              }
+            })
+            .catch((error) => {
+              this.loading = undefined;
+              throw error;
+            });
+      return this.loading;
+    }
+
+    public override send(command: any, optionsOrCb?: any, cb?: any): any {
+      if (this.loaded) {
+        return super.send(command, optionsOrCb, cb);
+      }
+      const callback = typeof optionsOrCb === "function" ? optionsOrCb : cb;
+      const options = typeof optionsOrCb === "function" ? undefined : optionsOrCb;
+      const result = this.loadDependencies().then(() => super.send(command, options));
+      if (callback) {
+        result.then((output: any) => callback(null, output), callback).catch(() => {});
+        return;
+      }
+      return result;
+    }
+
+    private applyCustomizations(loaded: LoadedCustomization[]): void {
+      const userConfig = this.config;
+      const instance = { client: this, userConfig };
+      let config = userConfig;
+      selected.load.forEach(({ client }, i) => {
+        if (client && loaded[i].resolveConfig) {
+          config = loaded[i].resolveConfig!(config, instance);
+        }
+      });
+      this.config = config;
+      selected.load.forEach(({ client }, i) => {
+        if (client && loaded[i].getPlugin) {
+          this.middlewareStack.use(loaded[i].getPlugin!(config));
+        }
+      });
+
+      const byId = new Map<string, LoadedCustomization>();
+      selected.load.forEach(({ definition }, i) => byId.set(definition.id, loaded[i]));
+      loadedTable.set(config, byId);
+      this.loaded = true;
     }
   };
-}
-
-/**
- * Applies runtime-config defaults and resolves config through the standard
- * resolver chain (region, retry, endpoint, auth) matching generated clients.
- *
- * @internal
- */
-function resolveConfig(
-  config: Record<string, any>,
-  protocol: ClientProtocolCtor,
-  protocolSettings: ProtocolSettings,
-  endpointProvider: EndpointProvider,
-  sigV4Auth?: SigV4AuthConfig
-): Record<string, any> {
-  const defaultHttpAuthSchemes: HttpAuthScheme[] = sigV4Auth?.httpAuthSchemes ?? [
-    {
-      schemeId: "smithy.api#noAuth",
-      identityProvider: (ipc: IdentityProviderConfig) =>
-        ipc.getIdentityProvider("smithy.api#noAuth") || (async () => ({})),
-      signer: new NoAuthSigner(),
-    },
-  ];
-
-  const defaultHttpAuthSchemeProvider: HttpAuthSchemeProvider<HttpAuthSchemeParameters> =
-    sigV4Auth?.httpAuthSchemeProvider ?? authSchemeProvider;
-
-  const _config_0 = {
-    ...config,
-    apiVersion: config.apiVersion ?? "1.0",
-    credentials: config.credentials ?? (sigV4Auth ? credentialDefaultProvider(config) : undefined),
-    credentialDefaultProvider: config.credentialDefaultProvider ?? credentialDefaultProvider,
-    defaultSigningName: config.defaultSigningName ?? sigV4Auth?.signingName,
-    serviceId: config.serviceId ?? sigV4Auth?.signingName,
-    sha256: config.sha256 ?? Sha256,
-    requestHandler: config.requestHandler ?? NodeHttpHandler.create(config.requestHandler),
-    bodyLengthChecker: config.bodyLengthChecker ?? calculateBodyLength,
-    streamCollector: config.streamCollector ?? streamCollector,
-    useFipsEndpoint: config.useFipsEndpoint ?? false,
-    useDualstackEndpoint: config.useDualstackEndpoint ?? false,
-    base64Decoder: config.base64Decoder ?? fromBase64,
-    base64Encoder: config.base64Encoder ?? toBase64,
-    utf8Decoder: config.utf8Decoder ?? fromUtf8,
-    utf8Encoder: config.utf8Encoder ?? toUtf8,
-    urlParser: config.urlParser ?? parseUrl,
-    disableHostPrefix: config.disableHostPrefix ?? false,
-    logger: config.logger ?? new NoOpLogger(),
-    endpointProvider: config.endpointProvider ?? endpointProvider,
-    protocol: config.protocol ?? protocol,
-    protocolSettings: config.protocolSettings ?? protocolSettings,
-    httpAuthSchemeProvider: config.httpAuthSchemeProvider ?? defaultHttpAuthSchemeProvider,
-    httpAuthSchemes: config.httpAuthSchemes ?? defaultHttpAuthSchemes,
-  };
-
-  const _config_1 = resolveRegionConfig(_config_0 as any);
-  const _config_2 = resolveRetryConfig(_config_1 as any);
-  const _config_3 = resolveEndpointConfig(_config_2 as any);
-  const _config_4 = sigV4Auth ? resolveAwsSdkSigV4Config(_config_3 as any) : _config_3;
-  return _config_4 as Record<string, any>;
 }

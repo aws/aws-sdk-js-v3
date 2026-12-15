@@ -100,6 +100,48 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+# 3.973.0 (2026-12-14)
+### Features
+* **core:** add resilient credential refresh behavior  ([#8417](https://github.com/aws/aws-sdk-js-v3/issues/8417)) ([3802931](https://github.com/aws/aws-sdk-js-v3/commit/380293151478328654744b72e8441ff592645848))
+
+
+
+# 3.972.102 (2026-12-09)
+### Chores
+* **credential-provider-node:** update dependencies.
+
+
+
+# 3.972.101 (2026-12-04)
+### Chores
+* **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))
+
+
+
+# 3.972.100 (2026-12-01)
+### Chores
+* **credential-provider-node:** update dependencies.
+
+
+
+# 3.972.99 (2026-11-23)
+### Chores
+* **codegen:** smithy-aws-typescript-codegen 0.56.0 ([#8437](https://github.com/aws/aws-sdk-js-v3/issues/8437)) ([31e0007](https://github.com/aws/aws-sdk-js-v3/commit/31e0007f8f2ab1d64ee41229a383f6916a02b6b2))
+
+
+
+# 3.972.98 (2026-11-21)
+### Chores
+* **credential-provider-node:** update dependencies.
+
+
+
 # 3.972.97 (2026-11-11)
 ### Bug Fixes
 * **credential-provider-login:** refresh in the cached sign-in region ([#8416](https://github.com/aws/aws-sdk-js-v3/issues/8416)) ([2e6bf67](https://github.com/aws/aws-sdk-js-v3/commit/2e6bf67db25456ea7afa6a6d0ab9369e0272fccc))

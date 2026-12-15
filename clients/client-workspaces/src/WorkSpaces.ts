@@ -13,6 +13,16 @@ import {
   AcceptAccountLinkInvitationCommand,
 } from "./commands/AcceptAccountLinkInvitationCommand";
 import {
+  type AssociateAccountModelsCommandInput,
+  type AssociateAccountModelsCommandOutput,
+  AssociateAccountModelsCommand,
+} from "./commands/AssociateAccountModelsCommand";
+import {
+  type AssociateAgentEnforcedPolicyCommandInput,
+  type AssociateAgentEnforcedPolicyCommandOutput,
+  AssociateAgentEnforcedPolicyCommand,
+} from "./commands/AssociateAgentEnforcedPolicyCommand";
+import {
   type AssociateConnectionAliasCommandInput,
   type AssociateConnectionAliasCommandOutput,
   AssociateConnectionAliasCommand,
@@ -23,15 +33,70 @@ import {
   AssociateIpGroupsCommand,
 } from "./commands/AssociateIpGroupsCommand";
 import {
+  type AssociateWorkspaceAgenticConnectorsCommandInput,
+  type AssociateWorkspaceAgenticConnectorsCommandOutput,
+  AssociateWorkspaceAgenticConnectorsCommand,
+} from "./commands/AssociateWorkspaceAgenticConnectorsCommand";
+import {
+  type AssociateWorkspaceAgenticContextsCommandInput,
+  type AssociateWorkspaceAgenticContextsCommandOutput,
+  AssociateWorkspaceAgenticContextsCommand,
+} from "./commands/AssociateWorkspaceAgenticContextsCommand";
+import {
   type AssociateWorkspaceApplicationCommandInput,
   type AssociateWorkspaceApplicationCommandOutput,
   AssociateWorkspaceApplicationCommand,
 } from "./commands/AssociateWorkspaceApplicationCommand";
 import {
+  type AssociateWorkspaceEnforcedPolicyCommandInput,
+  type AssociateWorkspaceEnforcedPolicyCommandOutput,
+  AssociateWorkspaceEnforcedPolicyCommand,
+} from "./commands/AssociateWorkspaceEnforcedPolicyCommand";
+import {
+  type AssociateWorkspaceModelsCommandInput,
+  type AssociateWorkspaceModelsCommandOutput,
+  AssociateWorkspaceModelsCommand,
+} from "./commands/AssociateWorkspaceModelsCommand";
+import {
   type AuthorizeIpRulesCommandInput,
   type AuthorizeIpRulesCommandOutput,
   AuthorizeIpRulesCommand,
 } from "./commands/AuthorizeIpRulesCommand";
+import {
+  type BatchGetAgentEnforcedPolicyCommandInput,
+  type BatchGetAgentEnforcedPolicyCommandOutput,
+  BatchGetAgentEnforcedPolicyCommand,
+} from "./commands/BatchGetAgentEnforcedPolicyCommand";
+import {
+  type BatchGetAgenticConnectorCommandInput,
+  type BatchGetAgenticConnectorCommandOutput,
+  BatchGetAgenticConnectorCommand,
+} from "./commands/BatchGetAgenticConnectorCommand";
+import {
+  type BatchGetAgenticContextMetadataCommandInput,
+  type BatchGetAgenticContextMetadataCommandOutput,
+  BatchGetAgenticContextMetadataCommand,
+} from "./commands/BatchGetAgenticContextMetadataCommand";
+import {
+  type BatchGetAgenticPersonaConfigurationCommandInput,
+  type BatchGetAgenticPersonaConfigurationCommandOutput,
+  BatchGetAgenticPersonaConfigurationCommand,
+} from "./commands/BatchGetAgenticPersonaConfigurationCommand";
+import {
+  type BatchGetAgentRuntimeCommandInput,
+  type BatchGetAgentRuntimeCommandOutput,
+  BatchGetAgentRuntimeCommand,
+} from "./commands/BatchGetAgentRuntimeCommand";
+import {
+  type BatchGetModelCommandInput,
+  type BatchGetModelCommandOutput,
+  BatchGetModelCommand,
+} from "./commands/BatchGetModelCommand";
+import {
+  type BatchGetWorkspaceEnforcedPolicyCommandInput,
+  type BatchGetWorkspaceEnforcedPolicyCommandOutput,
+  BatchGetWorkspaceEnforcedPolicyCommand,
+} from "./commands/BatchGetWorkspaceEnforcedPolicyCommand";
 import {
   type CopyWorkspaceImageCommandInput,
   type CopyWorkspaceImageCommandOutput,
@@ -42,6 +107,21 @@ import {
   type CreateAccountLinkInvitationCommandOutput,
   CreateAccountLinkInvitationCommand,
 } from "./commands/CreateAccountLinkInvitationCommand";
+import {
+  type CreateAgentEnforcedPolicyCommandInput,
+  type CreateAgentEnforcedPolicyCommandOutput,
+  CreateAgentEnforcedPolicyCommand,
+} from "./commands/CreateAgentEnforcedPolicyCommand";
+import {
+  type CreateAgenticContextCommandInput,
+  type CreateAgenticContextCommandOutput,
+  CreateAgenticContextCommand,
+} from "./commands/CreateAgenticContextCommand";
+import {
+  type CreateAgenticPersonaConfigurationCommandInput,
+  type CreateAgenticPersonaConfigurationCommandOutput,
+  CreateAgenticPersonaConfigurationCommand,
+} from "./commands/CreateAgenticPersonaConfigurationCommand";
 import {
   type CreateConnectClientAddInCommandInput,
   type CreateConnectClientAddInCommandOutput,
@@ -78,6 +158,11 @@ import {
   CreateWorkspaceBundleCommand,
 } from "./commands/CreateWorkspaceBundleCommand";
 import {
+  type CreateWorkspaceEnforcedPolicyCommandInput,
+  type CreateWorkspaceEnforcedPolicyCommandOutput,
+  CreateWorkspaceEnforcedPolicyCommand,
+} from "./commands/CreateWorkspaceEnforcedPolicyCommand";
+import {
   type CreateWorkspaceImageCommandInput,
   type CreateWorkspaceImageCommandOutput,
   CreateWorkspaceImageCommand,
@@ -97,6 +182,21 @@ import {
   type DeleteAccountLinkInvitationCommandOutput,
   DeleteAccountLinkInvitationCommand,
 } from "./commands/DeleteAccountLinkInvitationCommand";
+import {
+  type DeleteAgentEnforcedPolicyCommandInput,
+  type DeleteAgentEnforcedPolicyCommandOutput,
+  DeleteAgentEnforcedPolicyCommand,
+} from "./commands/DeleteAgentEnforcedPolicyCommand";
+import {
+  type DeleteAgenticContextCommandInput,
+  type DeleteAgenticContextCommandOutput,
+  DeleteAgenticContextCommand,
+} from "./commands/DeleteAgenticContextCommand";
+import {
+  type DeleteAgenticPersonaConfigurationCommandInput,
+  type DeleteAgenticPersonaConfigurationCommandOutput,
+  DeleteAgenticPersonaConfigurationCommand,
+} from "./commands/DeleteAgenticPersonaConfigurationCommand";
 import {
   type DeleteClientBrandingCommandInput,
   type DeleteClientBrandingCommandOutput,
@@ -127,6 +227,11 @@ import {
   type DeleteWorkspaceBundleCommandOutput,
   DeleteWorkspaceBundleCommand,
 } from "./commands/DeleteWorkspaceBundleCommand";
+import {
+  type DeleteWorkspaceEnforcedPolicyCommandInput,
+  type DeleteWorkspaceEnforcedPolicyCommandOutput,
+  DeleteWorkspaceEnforcedPolicyCommand,
+} from "./commands/DeleteWorkspaceEnforcedPolicyCommand";
 import {
   type DeleteWorkspaceImageCommandInput,
   type DeleteWorkspaceImageCommandOutput,
@@ -263,6 +368,11 @@ import {
   DescribeWorkspacesPoolSessionsCommand,
 } from "./commands/DescribeWorkspacesPoolSessionsCommand";
 import {
+  type DisassociateAccountModelsCommandInput,
+  type DisassociateAccountModelsCommandOutput,
+  DisassociateAccountModelsCommand,
+} from "./commands/DisassociateAccountModelsCommand";
+import {
   type DisassociateConnectionAliasCommandInput,
   type DisassociateConnectionAliasCommandOutput,
   DisassociateConnectionAliasCommand,
@@ -273,15 +383,45 @@ import {
   DisassociateIpGroupsCommand,
 } from "./commands/DisassociateIpGroupsCommand";
 import {
+  type DisassociateWorkspaceAgenticConnectorsCommandInput,
+  type DisassociateWorkspaceAgenticConnectorsCommandOutput,
+  DisassociateWorkspaceAgenticConnectorsCommand,
+} from "./commands/DisassociateWorkspaceAgenticConnectorsCommand";
+import {
+  type DisassociateWorkspaceAgenticContextsCommandInput,
+  type DisassociateWorkspaceAgenticContextsCommandOutput,
+  DisassociateWorkspaceAgenticContextsCommand,
+} from "./commands/DisassociateWorkspaceAgenticContextsCommand";
+import {
   type DisassociateWorkspaceApplicationCommandInput,
   type DisassociateWorkspaceApplicationCommandOutput,
   DisassociateWorkspaceApplicationCommand,
 } from "./commands/DisassociateWorkspaceApplicationCommand";
 import {
+  type DisassociateWorkspaceModelsCommandInput,
+  type DisassociateWorkspaceModelsCommandOutput,
+  DisassociateWorkspaceModelsCommand,
+} from "./commands/DisassociateWorkspaceModelsCommand";
+import {
   type GetAccountLinkCommandInput,
   type GetAccountLinkCommandOutput,
   GetAccountLinkCommand,
 } from "./commands/GetAccountLinkCommand";
+import {
+  type GetAgenticAccountSetupCommandInput,
+  type GetAgenticAccountSetupCommandOutput,
+  GetAgenticAccountSetupCommand,
+} from "./commands/GetAgenticAccountSetupCommand";
+import {
+  type GetAgenticContextCommandInput,
+  type GetAgenticContextCommandOutput,
+  GetAgenticContextCommand,
+} from "./commands/GetAgenticContextCommand";
+import {
+  type GetAgenticWorkspaceConfigurationCommandInput,
+  type GetAgenticWorkspaceConfigurationCommandOutput,
+  GetAgenticWorkspaceConfigurationCommand,
+} from "./commands/GetAgenticWorkspaceConfigurationCommand";
 import {
   type ImportClientBrandingCommandInput,
   type ImportClientBrandingCommandOutput,
@@ -303,10 +443,45 @@ import {
   ListAccountLinksCommand,
 } from "./commands/ListAccountLinksCommand";
 import {
+  type ListAccountModelsCommandInput,
+  type ListAccountModelsCommandOutput,
+  ListAccountModelsCommand,
+} from "./commands/ListAccountModelsCommand";
+import {
+  type ListAgentEnforcedPoliciesCommandInput,
+  type ListAgentEnforcedPoliciesCommandOutput,
+  ListAgentEnforcedPoliciesCommand,
+} from "./commands/ListAgentEnforcedPoliciesCommand";
+import {
+  type ListAgenticConnectorsCommandInput,
+  type ListAgenticConnectorsCommandOutput,
+  ListAgenticConnectorsCommand,
+} from "./commands/ListAgenticConnectorsCommand";
+import {
+  type ListAgenticContextsCommandInput,
+  type ListAgenticContextsCommandOutput,
+  ListAgenticContextsCommand,
+} from "./commands/ListAgenticContextsCommand";
+import {
+  type ListAgenticPersonaConfigurationsCommandInput,
+  type ListAgenticPersonaConfigurationsCommandOutput,
+  ListAgenticPersonaConfigurationsCommand,
+} from "./commands/ListAgenticPersonaConfigurationsCommand";
+import {
   type ListAvailableManagementCidrRangesCommandInput,
   type ListAvailableManagementCidrRangesCommandOutput,
   ListAvailableManagementCidrRangesCommand,
 } from "./commands/ListAvailableManagementCidrRangesCommand";
+import {
+  type ListSupportedModelsCommandInput,
+  type ListSupportedModelsCommandOutput,
+  ListSupportedModelsCommand,
+} from "./commands/ListSupportedModelsCommand";
+import {
+  type ListWorkspaceEnforcedPoliciesCommandInput,
+  type ListWorkspaceEnforcedPoliciesCommandOutput,
+  ListWorkspaceEnforcedPoliciesCommand,
+} from "./commands/ListWorkspaceEnforcedPoliciesCommand";
 import {
   type MigrateWorkspaceCommandInput,
   type MigrateWorkspaceCommandOutput,
@@ -398,6 +573,11 @@ import {
   RevokeIpRulesCommand,
 } from "./commands/RevokeIpRulesCommand";
 import {
+  type StartAgenticAccountSetupCommandInput,
+  type StartAgenticAccountSetupCommandOutput,
+  StartAgenticAccountSetupCommand,
+} from "./commands/StartAgenticAccountSetupCommand";
+import {
   type StartWorkspacesCommandInput,
   type StartWorkspacesCommandOutput,
   StartWorkspacesCommand,
@@ -432,6 +612,11 @@ import {
   type TerminateWorkspacesPoolSessionCommandOutput,
   TerminateWorkspacesPoolSessionCommand,
 } from "./commands/TerminateWorkspacesPoolSessionCommand";
+import {
+  type UpdateAgenticConnectorActivationStatusCommandInput,
+  type UpdateAgenticConnectorActivationStatusCommandOutput,
+  UpdateAgenticConnectorActivationStatusCommand,
+} from "./commands/UpdateAgenticConnectorActivationStatusCommand";
 import {
   type UpdateConnectClientAddInCommandInput,
   type UpdateConnectClientAddInCommandOutput,
@@ -468,16 +653,39 @@ import { paginateDescribeWorkspaceBundles } from "./pagination/DescribeWorkspace
 import { paginateDescribeWorkspaceDirectories } from "./pagination/DescribeWorkspaceDirectoriesPaginator";
 import { paginateDescribeWorkspaces } from "./pagination/DescribeWorkspacesPaginator";
 import { paginateListAccountLinks } from "./pagination/ListAccountLinksPaginator";
+import { paginateListAccountModels } from "./pagination/ListAccountModelsPaginator";
+import { paginateListAgentEnforcedPolicies } from "./pagination/ListAgentEnforcedPoliciesPaginator";
+import { paginateListAgenticConnectors } from "./pagination/ListAgenticConnectorsPaginator";
+import { paginateListAgenticContexts } from "./pagination/ListAgenticContextsPaginator";
+import { paginateListAgenticPersonaConfigurations } from "./pagination/ListAgenticPersonaConfigurationsPaginator";
+import { paginateListSupportedModels } from "./pagination/ListSupportedModelsPaginator";
+import { paginateListWorkspaceEnforcedPolicies } from "./pagination/ListWorkspaceEnforcedPoliciesPaginator";
 import { WorkSpacesClient } from "./WorkSpacesClient";
 
 const commands = {
   AcceptAccountLinkInvitationCommand,
+  AssociateAccountModelsCommand,
+  AssociateAgentEnforcedPolicyCommand,
   AssociateConnectionAliasCommand,
   AssociateIpGroupsCommand,
+  AssociateWorkspaceAgenticConnectorsCommand,
+  AssociateWorkspaceAgenticContextsCommand,
   AssociateWorkspaceApplicationCommand,
+  AssociateWorkspaceEnforcedPolicyCommand,
+  AssociateWorkspaceModelsCommand,
   AuthorizeIpRulesCommand,
+  BatchGetAgentEnforcedPolicyCommand,
+  BatchGetAgenticConnectorCommand,
+  BatchGetAgenticContextMetadataCommand,
+  BatchGetAgenticPersonaConfigurationCommand,
+  BatchGetAgentRuntimeCommand,
+  BatchGetModelCommand,
+  BatchGetWorkspaceEnforcedPolicyCommand,
   CopyWorkspaceImageCommand,
   CreateAccountLinkInvitationCommand,
+  CreateAgentEnforcedPolicyCommand,
+  CreateAgenticContextCommand,
+  CreateAgenticPersonaConfigurationCommand,
   CreateConnectClientAddInCommand,
   CreateConnectionAliasCommand,
   CreateIpGroupCommand,
@@ -485,16 +693,21 @@ const commands = {
   CreateTagsCommand,
   CreateUpdatedWorkspaceImageCommand,
   CreateWorkspaceBundleCommand,
+  CreateWorkspaceEnforcedPolicyCommand,
   CreateWorkspaceImageCommand,
   CreateWorkspacesCommand,
   CreateWorkspacesPoolCommand,
   DeleteAccountLinkInvitationCommand,
+  DeleteAgentEnforcedPolicyCommand,
+  DeleteAgenticContextCommand,
+  DeleteAgenticPersonaConfigurationCommand,
   DeleteClientBrandingCommand,
   DeleteConnectClientAddInCommand,
   DeleteConnectionAliasCommand,
   DeleteIpGroupCommand,
   DeleteTagsCommand,
   DeleteWorkspaceBundleCommand,
+  DeleteWorkspaceEnforcedPolicyCommand,
   DeleteWorkspaceImageCommand,
   DeployWorkspaceApplicationsCommand,
   DeregisterWorkspaceDirectoryCommand,
@@ -522,15 +735,29 @@ const commands = {
   DescribeWorkspaceSnapshotsCommand,
   DescribeWorkspacesPoolsCommand,
   DescribeWorkspacesPoolSessionsCommand,
+  DisassociateAccountModelsCommand,
   DisassociateConnectionAliasCommand,
   DisassociateIpGroupsCommand,
+  DisassociateWorkspaceAgenticConnectorsCommand,
+  DisassociateWorkspaceAgenticContextsCommand,
   DisassociateWorkspaceApplicationCommand,
+  DisassociateWorkspaceModelsCommand,
   GetAccountLinkCommand,
+  GetAgenticAccountSetupCommand,
+  GetAgenticContextCommand,
+  GetAgenticWorkspaceConfigurationCommand,
   ImportClientBrandingCommand,
   ImportCustomWorkspaceImageCommand,
   ImportWorkspaceImageCommand,
   ListAccountLinksCommand,
+  ListAccountModelsCommand,
+  ListAgentEnforcedPoliciesCommand,
+  ListAgenticConnectorsCommand,
+  ListAgenticContextsCommand,
+  ListAgenticPersonaConfigurationsCommand,
   ListAvailableManagementCidrRangesCommand,
+  ListSupportedModelsCommand,
+  ListWorkspaceEnforcedPoliciesCommand,
   MigrateWorkspaceCommand,
   ModifyAccountCommand,
   ModifyCertificateBasedAuthPropertiesCommand,
@@ -549,6 +776,7 @@ const commands = {
   RejectAccountLinkInvitationCommand,
   RestoreWorkspaceCommand,
   RevokeIpRulesCommand,
+  StartAgenticAccountSetupCommand,
   StartWorkspacesCommand,
   StartWorkspacesPoolCommand,
   StopWorkspacesCommand,
@@ -556,6 +784,7 @@ const commands = {
   TerminateWorkspacesCommand,
   TerminateWorkspacesPoolCommand,
   TerminateWorkspacesPoolSessionCommand,
+  UpdateAgenticConnectorActivationStatusCommand,
   UpdateConnectClientAddInCommand,
   UpdateConnectionAliasPermissionCommand,
   UpdateRulesOfIpGroupCommand,
@@ -570,6 +799,13 @@ const paginators = {
   paginateDescribeWorkspaceDirectories,
   paginateDescribeWorkspaces,
   paginateListAccountLinks,
+  paginateListAccountModels,
+  paginateListAgentEnforcedPolicies,
+  paginateListAgenticConnectors,
+  paginateListAgenticContexts,
+  paginateListAgenticPersonaConfigurations,
+  paginateListSupportedModels,
+  paginateListWorkspaceEnforcedPolicies,
 };
 
 /**
@@ -595,6 +831,40 @@ export interface WorkSpaces {
     args: AcceptAccountLinkInvitationCommandInput,
     options: WorkSpacesRequestOptions,
     cb: (err: any, data?: AcceptAccountLinkInvitationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AssociateAccountModelsCommand}
+   */
+  associateAccountModels(
+    args: AssociateAccountModelsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<AssociateAccountModelsCommandOutput>;
+  associateAccountModels(
+    args: AssociateAccountModelsCommandInput,
+    cb: (err: any, data?: AssociateAccountModelsCommandOutput) => void
+  ): void;
+  associateAccountModels(
+    args: AssociateAccountModelsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: AssociateAccountModelsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AssociateAgentEnforcedPolicyCommand}
+   */
+  associateAgentEnforcedPolicy(
+    args: AssociateAgentEnforcedPolicyCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<AssociateAgentEnforcedPolicyCommandOutput>;
+  associateAgentEnforcedPolicy(
+    args: AssociateAgentEnforcedPolicyCommandInput,
+    cb: (err: any, data?: AssociateAgentEnforcedPolicyCommandOutput) => void
+  ): void;
+  associateAgentEnforcedPolicy(
+    args: AssociateAgentEnforcedPolicyCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: AssociateAgentEnforcedPolicyCommandOutput) => void
   ): void;
 
   /**
@@ -632,6 +902,40 @@ export interface WorkSpaces {
   ): void;
 
   /**
+   * @see {@link AssociateWorkspaceAgenticConnectorsCommand}
+   */
+  associateWorkspaceAgenticConnectors(
+    args: AssociateWorkspaceAgenticConnectorsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<AssociateWorkspaceAgenticConnectorsCommandOutput>;
+  associateWorkspaceAgenticConnectors(
+    args: AssociateWorkspaceAgenticConnectorsCommandInput,
+    cb: (err: any, data?: AssociateWorkspaceAgenticConnectorsCommandOutput) => void
+  ): void;
+  associateWorkspaceAgenticConnectors(
+    args: AssociateWorkspaceAgenticConnectorsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: AssociateWorkspaceAgenticConnectorsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AssociateWorkspaceAgenticContextsCommand}
+   */
+  associateWorkspaceAgenticContexts(
+    args: AssociateWorkspaceAgenticContextsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<AssociateWorkspaceAgenticContextsCommandOutput>;
+  associateWorkspaceAgenticContexts(
+    args: AssociateWorkspaceAgenticContextsCommandInput,
+    cb: (err: any, data?: AssociateWorkspaceAgenticContextsCommandOutput) => void
+  ): void;
+  associateWorkspaceAgenticContexts(
+    args: AssociateWorkspaceAgenticContextsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: AssociateWorkspaceAgenticContextsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link AssociateWorkspaceApplicationCommand}
    */
   associateWorkspaceApplication(
@@ -649,6 +953,40 @@ export interface WorkSpaces {
   ): void;
 
   /**
+   * @see {@link AssociateWorkspaceEnforcedPolicyCommand}
+   */
+  associateWorkspaceEnforcedPolicy(
+    args: AssociateWorkspaceEnforcedPolicyCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<AssociateWorkspaceEnforcedPolicyCommandOutput>;
+  associateWorkspaceEnforcedPolicy(
+    args: AssociateWorkspaceEnforcedPolicyCommandInput,
+    cb: (err: any, data?: AssociateWorkspaceEnforcedPolicyCommandOutput) => void
+  ): void;
+  associateWorkspaceEnforcedPolicy(
+    args: AssociateWorkspaceEnforcedPolicyCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: AssociateWorkspaceEnforcedPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AssociateWorkspaceModelsCommand}
+   */
+  associateWorkspaceModels(
+    args: AssociateWorkspaceModelsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<AssociateWorkspaceModelsCommandOutput>;
+  associateWorkspaceModels(
+    args: AssociateWorkspaceModelsCommandInput,
+    cb: (err: any, data?: AssociateWorkspaceModelsCommandOutput) => void
+  ): void;
+  associateWorkspaceModels(
+    args: AssociateWorkspaceModelsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: AssociateWorkspaceModelsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link AuthorizeIpRulesCommand}
    */
   authorizeIpRules(
@@ -663,6 +1001,125 @@ export interface WorkSpaces {
     args: AuthorizeIpRulesCommandInput,
     options: WorkSpacesRequestOptions,
     cb: (err: any, data?: AuthorizeIpRulesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link BatchGetAgentEnforcedPolicyCommand}
+   */
+  batchGetAgentEnforcedPolicy(
+    args: BatchGetAgentEnforcedPolicyCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<BatchGetAgentEnforcedPolicyCommandOutput>;
+  batchGetAgentEnforcedPolicy(
+    args: BatchGetAgentEnforcedPolicyCommandInput,
+    cb: (err: any, data?: BatchGetAgentEnforcedPolicyCommandOutput) => void
+  ): void;
+  batchGetAgentEnforcedPolicy(
+    args: BatchGetAgentEnforcedPolicyCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: BatchGetAgentEnforcedPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link BatchGetAgenticConnectorCommand}
+   */
+  batchGetAgenticConnector(
+    args: BatchGetAgenticConnectorCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<BatchGetAgenticConnectorCommandOutput>;
+  batchGetAgenticConnector(
+    args: BatchGetAgenticConnectorCommandInput,
+    cb: (err: any, data?: BatchGetAgenticConnectorCommandOutput) => void
+  ): void;
+  batchGetAgenticConnector(
+    args: BatchGetAgenticConnectorCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: BatchGetAgenticConnectorCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link BatchGetAgenticContextMetadataCommand}
+   */
+  batchGetAgenticContextMetadata(
+    args: BatchGetAgenticContextMetadataCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<BatchGetAgenticContextMetadataCommandOutput>;
+  batchGetAgenticContextMetadata(
+    args: BatchGetAgenticContextMetadataCommandInput,
+    cb: (err: any, data?: BatchGetAgenticContextMetadataCommandOutput) => void
+  ): void;
+  batchGetAgenticContextMetadata(
+    args: BatchGetAgenticContextMetadataCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: BatchGetAgenticContextMetadataCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link BatchGetAgenticPersonaConfigurationCommand}
+   */
+  batchGetAgenticPersonaConfiguration(
+    args: BatchGetAgenticPersonaConfigurationCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<BatchGetAgenticPersonaConfigurationCommandOutput>;
+  batchGetAgenticPersonaConfiguration(
+    args: BatchGetAgenticPersonaConfigurationCommandInput,
+    cb: (err: any, data?: BatchGetAgenticPersonaConfigurationCommandOutput) => void
+  ): void;
+  batchGetAgenticPersonaConfiguration(
+    args: BatchGetAgenticPersonaConfigurationCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: BatchGetAgenticPersonaConfigurationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link BatchGetAgentRuntimeCommand}
+   */
+  batchGetAgentRuntime(
+    args: BatchGetAgentRuntimeCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<BatchGetAgentRuntimeCommandOutput>;
+  batchGetAgentRuntime(
+    args: BatchGetAgentRuntimeCommandInput,
+    cb: (err: any, data?: BatchGetAgentRuntimeCommandOutput) => void
+  ): void;
+  batchGetAgentRuntime(
+    args: BatchGetAgentRuntimeCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: BatchGetAgentRuntimeCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link BatchGetModelCommand}
+   */
+  batchGetModel(
+    args: BatchGetModelCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<BatchGetModelCommandOutput>;
+  batchGetModel(
+    args: BatchGetModelCommandInput,
+    cb: (err: any, data?: BatchGetModelCommandOutput) => void
+  ): void;
+  batchGetModel(
+    args: BatchGetModelCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: BatchGetModelCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link BatchGetWorkspaceEnforcedPolicyCommand}
+   */
+  batchGetWorkspaceEnforcedPolicy(
+    args: BatchGetWorkspaceEnforcedPolicyCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<BatchGetWorkspaceEnforcedPolicyCommandOutput>;
+  batchGetWorkspaceEnforcedPolicy(
+    args: BatchGetWorkspaceEnforcedPolicyCommandInput,
+    cb: (err: any, data?: BatchGetWorkspaceEnforcedPolicyCommandOutput) => void
+  ): void;
+  batchGetWorkspaceEnforcedPolicy(
+    args: BatchGetWorkspaceEnforcedPolicyCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: BatchGetWorkspaceEnforcedPolicyCommandOutput) => void
   ): void;
 
   /**
@@ -697,6 +1154,57 @@ export interface WorkSpaces {
     args: CreateAccountLinkInvitationCommandInput,
     options: WorkSpacesRequestOptions,
     cb: (err: any, data?: CreateAccountLinkInvitationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateAgentEnforcedPolicyCommand}
+   */
+  createAgentEnforcedPolicy(
+    args: CreateAgentEnforcedPolicyCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<CreateAgentEnforcedPolicyCommandOutput>;
+  createAgentEnforcedPolicy(
+    args: CreateAgentEnforcedPolicyCommandInput,
+    cb: (err: any, data?: CreateAgentEnforcedPolicyCommandOutput) => void
+  ): void;
+  createAgentEnforcedPolicy(
+    args: CreateAgentEnforcedPolicyCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: CreateAgentEnforcedPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateAgenticContextCommand}
+   */
+  createAgenticContext(
+    args: CreateAgenticContextCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<CreateAgenticContextCommandOutput>;
+  createAgenticContext(
+    args: CreateAgenticContextCommandInput,
+    cb: (err: any, data?: CreateAgenticContextCommandOutput) => void
+  ): void;
+  createAgenticContext(
+    args: CreateAgenticContextCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: CreateAgenticContextCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateAgenticPersonaConfigurationCommand}
+   */
+  createAgenticPersonaConfiguration(
+    args: CreateAgenticPersonaConfigurationCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<CreateAgenticPersonaConfigurationCommandOutput>;
+  createAgenticPersonaConfiguration(
+    args: CreateAgenticPersonaConfigurationCommandInput,
+    cb: (err: any, data?: CreateAgenticPersonaConfigurationCommandOutput) => void
+  ): void;
+  createAgenticPersonaConfiguration(
+    args: CreateAgenticPersonaConfigurationCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: CreateAgenticPersonaConfigurationCommandOutput) => void
   ): void;
 
   /**
@@ -819,6 +1327,23 @@ export interface WorkSpaces {
   ): void;
 
   /**
+   * @see {@link CreateWorkspaceEnforcedPolicyCommand}
+   */
+  createWorkspaceEnforcedPolicy(
+    args: CreateWorkspaceEnforcedPolicyCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<CreateWorkspaceEnforcedPolicyCommandOutput>;
+  createWorkspaceEnforcedPolicy(
+    args: CreateWorkspaceEnforcedPolicyCommandInput,
+    cb: (err: any, data?: CreateWorkspaceEnforcedPolicyCommandOutput) => void
+  ): void;
+  createWorkspaceEnforcedPolicy(
+    args: CreateWorkspaceEnforcedPolicyCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: CreateWorkspaceEnforcedPolicyCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateWorkspaceImageCommand}
    */
   createWorkspaceImage(
@@ -884,6 +1409,57 @@ export interface WorkSpaces {
     args: DeleteAccountLinkInvitationCommandInput,
     options: WorkSpacesRequestOptions,
     cb: (err: any, data?: DeleteAccountLinkInvitationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteAgentEnforcedPolicyCommand}
+   */
+  deleteAgentEnforcedPolicy(
+    args: DeleteAgentEnforcedPolicyCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<DeleteAgentEnforcedPolicyCommandOutput>;
+  deleteAgentEnforcedPolicy(
+    args: DeleteAgentEnforcedPolicyCommandInput,
+    cb: (err: any, data?: DeleteAgentEnforcedPolicyCommandOutput) => void
+  ): void;
+  deleteAgentEnforcedPolicy(
+    args: DeleteAgentEnforcedPolicyCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: DeleteAgentEnforcedPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteAgenticContextCommand}
+   */
+  deleteAgenticContext(
+    args: DeleteAgenticContextCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<DeleteAgenticContextCommandOutput>;
+  deleteAgenticContext(
+    args: DeleteAgenticContextCommandInput,
+    cb: (err: any, data?: DeleteAgenticContextCommandOutput) => void
+  ): void;
+  deleteAgenticContext(
+    args: DeleteAgenticContextCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: DeleteAgenticContextCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteAgenticPersonaConfigurationCommand}
+   */
+  deleteAgenticPersonaConfiguration(
+    args: DeleteAgenticPersonaConfigurationCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<DeleteAgenticPersonaConfigurationCommandOutput>;
+  deleteAgenticPersonaConfiguration(
+    args: DeleteAgenticPersonaConfigurationCommandInput,
+    cb: (err: any, data?: DeleteAgenticPersonaConfigurationCommandOutput) => void
+  ): void;
+  deleteAgenticPersonaConfiguration(
+    args: DeleteAgenticPersonaConfigurationCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: DeleteAgenticPersonaConfigurationCommandOutput) => void
   ): void;
 
   /**
@@ -987,6 +1563,23 @@ export interface WorkSpaces {
     args: DeleteWorkspaceBundleCommandInput,
     options: WorkSpacesRequestOptions,
     cb: (err: any, data?: DeleteWorkspaceBundleCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteWorkspaceEnforcedPolicyCommand}
+   */
+  deleteWorkspaceEnforcedPolicy(
+    args: DeleteWorkspaceEnforcedPolicyCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<DeleteWorkspaceEnforcedPolicyCommandOutput>;
+  deleteWorkspaceEnforcedPolicy(
+    args: DeleteWorkspaceEnforcedPolicyCommandInput,
+    cb: (err: any, data?: DeleteWorkspaceEnforcedPolicyCommandOutput) => void
+  ): void;
+  deleteWorkspaceEnforcedPolicy(
+    args: DeleteWorkspaceEnforcedPolicyCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: DeleteWorkspaceEnforcedPolicyCommandOutput) => void
   ): void;
 
   /**
@@ -1460,6 +2053,23 @@ export interface WorkSpaces {
   ): void;
 
   /**
+   * @see {@link DisassociateAccountModelsCommand}
+   */
+  disassociateAccountModels(
+    args: DisassociateAccountModelsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<DisassociateAccountModelsCommandOutput>;
+  disassociateAccountModels(
+    args: DisassociateAccountModelsCommandInput,
+    cb: (err: any, data?: DisassociateAccountModelsCommandOutput) => void
+  ): void;
+  disassociateAccountModels(
+    args: DisassociateAccountModelsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: DisassociateAccountModelsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DisassociateConnectionAliasCommand}
    */
   disassociateConnectionAlias(
@@ -1494,6 +2104,40 @@ export interface WorkSpaces {
   ): void;
 
   /**
+   * @see {@link DisassociateWorkspaceAgenticConnectorsCommand}
+   */
+  disassociateWorkspaceAgenticConnectors(
+    args: DisassociateWorkspaceAgenticConnectorsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<DisassociateWorkspaceAgenticConnectorsCommandOutput>;
+  disassociateWorkspaceAgenticConnectors(
+    args: DisassociateWorkspaceAgenticConnectorsCommandInput,
+    cb: (err: any, data?: DisassociateWorkspaceAgenticConnectorsCommandOutput) => void
+  ): void;
+  disassociateWorkspaceAgenticConnectors(
+    args: DisassociateWorkspaceAgenticConnectorsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: DisassociateWorkspaceAgenticConnectorsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DisassociateWorkspaceAgenticContextsCommand}
+   */
+  disassociateWorkspaceAgenticContexts(
+    args: DisassociateWorkspaceAgenticContextsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<DisassociateWorkspaceAgenticContextsCommandOutput>;
+  disassociateWorkspaceAgenticContexts(
+    args: DisassociateWorkspaceAgenticContextsCommandInput,
+    cb: (err: any, data?: DisassociateWorkspaceAgenticContextsCommandOutput) => void
+  ): void;
+  disassociateWorkspaceAgenticContexts(
+    args: DisassociateWorkspaceAgenticContextsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: DisassociateWorkspaceAgenticContextsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DisassociateWorkspaceApplicationCommand}
    */
   disassociateWorkspaceApplication(
@@ -1508,6 +2152,23 @@ export interface WorkSpaces {
     args: DisassociateWorkspaceApplicationCommandInput,
     options: WorkSpacesRequestOptions,
     cb: (err: any, data?: DisassociateWorkspaceApplicationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DisassociateWorkspaceModelsCommand}
+   */
+  disassociateWorkspaceModels(
+    args: DisassociateWorkspaceModelsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<DisassociateWorkspaceModelsCommandOutput>;
+  disassociateWorkspaceModels(
+    args: DisassociateWorkspaceModelsCommandInput,
+    cb: (err: any, data?: DisassociateWorkspaceModelsCommandOutput) => void
+  ): void;
+  disassociateWorkspaceModels(
+    args: DisassociateWorkspaceModelsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: DisassociateWorkspaceModelsCommandOutput) => void
   ): void;
 
   /**
@@ -1526,6 +2187,58 @@ export interface WorkSpaces {
     args: GetAccountLinkCommandInput,
     options: WorkSpacesRequestOptions,
     cb: (err: any, data?: GetAccountLinkCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetAgenticAccountSetupCommand}
+   */
+  getAgenticAccountSetup(): Promise<GetAgenticAccountSetupCommandOutput>;
+  getAgenticAccountSetup(
+    args: GetAgenticAccountSetupCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<GetAgenticAccountSetupCommandOutput>;
+  getAgenticAccountSetup(
+    args: GetAgenticAccountSetupCommandInput,
+    cb: (err: any, data?: GetAgenticAccountSetupCommandOutput) => void
+  ): void;
+  getAgenticAccountSetup(
+    args: GetAgenticAccountSetupCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: GetAgenticAccountSetupCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetAgenticContextCommand}
+   */
+  getAgenticContext(
+    args: GetAgenticContextCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<GetAgenticContextCommandOutput>;
+  getAgenticContext(
+    args: GetAgenticContextCommandInput,
+    cb: (err: any, data?: GetAgenticContextCommandOutput) => void
+  ): void;
+  getAgenticContext(
+    args: GetAgenticContextCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: GetAgenticContextCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetAgenticWorkspaceConfigurationCommand}
+   */
+  getAgenticWorkspaceConfiguration(
+    args: GetAgenticWorkspaceConfigurationCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<GetAgenticWorkspaceConfigurationCommandOutput>;
+  getAgenticWorkspaceConfiguration(
+    args: GetAgenticWorkspaceConfigurationCommandInput,
+    cb: (err: any, data?: GetAgenticWorkspaceConfigurationCommandOutput) => void
+  ): void;
+  getAgenticWorkspaceConfiguration(
+    args: GetAgenticWorkspaceConfigurationCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: GetAgenticWorkspaceConfigurationCommandOutput) => void
   ): void;
 
   /**
@@ -1598,6 +2311,96 @@ export interface WorkSpaces {
   ): void;
 
   /**
+   * @see {@link ListAccountModelsCommand}
+   */
+  listAccountModels(): Promise<ListAccountModelsCommandOutput>;
+  listAccountModels(
+    args: ListAccountModelsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<ListAccountModelsCommandOutput>;
+  listAccountModels(
+    args: ListAccountModelsCommandInput,
+    cb: (err: any, data?: ListAccountModelsCommandOutput) => void
+  ): void;
+  listAccountModels(
+    args: ListAccountModelsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: ListAccountModelsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListAgentEnforcedPoliciesCommand}
+   */
+  listAgentEnforcedPolicies(): Promise<ListAgentEnforcedPoliciesCommandOutput>;
+  listAgentEnforcedPolicies(
+    args: ListAgentEnforcedPoliciesCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<ListAgentEnforcedPoliciesCommandOutput>;
+  listAgentEnforcedPolicies(
+    args: ListAgentEnforcedPoliciesCommandInput,
+    cb: (err: any, data?: ListAgentEnforcedPoliciesCommandOutput) => void
+  ): void;
+  listAgentEnforcedPolicies(
+    args: ListAgentEnforcedPoliciesCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: ListAgentEnforcedPoliciesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListAgenticConnectorsCommand}
+   */
+  listAgenticConnectors(): Promise<ListAgenticConnectorsCommandOutput>;
+  listAgenticConnectors(
+    args: ListAgenticConnectorsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<ListAgenticConnectorsCommandOutput>;
+  listAgenticConnectors(
+    args: ListAgenticConnectorsCommandInput,
+    cb: (err: any, data?: ListAgenticConnectorsCommandOutput) => void
+  ): void;
+  listAgenticConnectors(
+    args: ListAgenticConnectorsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: ListAgenticConnectorsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListAgenticContextsCommand}
+   */
+  listAgenticContexts(): Promise<ListAgenticContextsCommandOutput>;
+  listAgenticContexts(
+    args: ListAgenticContextsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<ListAgenticContextsCommandOutput>;
+  listAgenticContexts(
+    args: ListAgenticContextsCommandInput,
+    cb: (err: any, data?: ListAgenticContextsCommandOutput) => void
+  ): void;
+  listAgenticContexts(
+    args: ListAgenticContextsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: ListAgenticContextsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListAgenticPersonaConfigurationsCommand}
+   */
+  listAgenticPersonaConfigurations(): Promise<ListAgenticPersonaConfigurationsCommandOutput>;
+  listAgenticPersonaConfigurations(
+    args: ListAgenticPersonaConfigurationsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<ListAgenticPersonaConfigurationsCommandOutput>;
+  listAgenticPersonaConfigurations(
+    args: ListAgenticPersonaConfigurationsCommandInput,
+    cb: (err: any, data?: ListAgenticPersonaConfigurationsCommandOutput) => void
+  ): void;
+  listAgenticPersonaConfigurations(
+    args: ListAgenticPersonaConfigurationsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: ListAgenticPersonaConfigurationsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListAvailableManagementCidrRangesCommand}
    */
   listAvailableManagementCidrRanges(
@@ -1612,6 +2415,42 @@ export interface WorkSpaces {
     args: ListAvailableManagementCidrRangesCommandInput,
     options: WorkSpacesRequestOptions,
     cb: (err: any, data?: ListAvailableManagementCidrRangesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListSupportedModelsCommand}
+   */
+  listSupportedModels(): Promise<ListSupportedModelsCommandOutput>;
+  listSupportedModels(
+    args: ListSupportedModelsCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<ListSupportedModelsCommandOutput>;
+  listSupportedModels(
+    args: ListSupportedModelsCommandInput,
+    cb: (err: any, data?: ListSupportedModelsCommandOutput) => void
+  ): void;
+  listSupportedModels(
+    args: ListSupportedModelsCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: ListSupportedModelsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListWorkspaceEnforcedPoliciesCommand}
+   */
+  listWorkspaceEnforcedPolicies(): Promise<ListWorkspaceEnforcedPoliciesCommandOutput>;
+  listWorkspaceEnforcedPolicies(
+    args: ListWorkspaceEnforcedPoliciesCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<ListWorkspaceEnforcedPoliciesCommandOutput>;
+  listWorkspaceEnforcedPolicies(
+    args: ListWorkspaceEnforcedPoliciesCommandInput,
+    cb: (err: any, data?: ListWorkspaceEnforcedPoliciesCommandOutput) => void
+  ): void;
+  listWorkspaceEnforcedPolicies(
+    args: ListWorkspaceEnforcedPoliciesCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: ListWorkspaceEnforcedPoliciesCommandOutput) => void
   ): void;
 
   /**
@@ -1923,6 +2762,24 @@ export interface WorkSpaces {
   ): void;
 
   /**
+   * @see {@link StartAgenticAccountSetupCommand}
+   */
+  startAgenticAccountSetup(): Promise<StartAgenticAccountSetupCommandOutput>;
+  startAgenticAccountSetup(
+    args: StartAgenticAccountSetupCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<StartAgenticAccountSetupCommandOutput>;
+  startAgenticAccountSetup(
+    args: StartAgenticAccountSetupCommandInput,
+    cb: (err: any, data?: StartAgenticAccountSetupCommandOutput) => void
+  ): void;
+  startAgenticAccountSetup(
+    args: StartAgenticAccountSetupCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: StartAgenticAccountSetupCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link StartWorkspacesCommand}
    */
   startWorkspaces(
@@ -2039,6 +2896,23 @@ export interface WorkSpaces {
     args: TerminateWorkspacesPoolSessionCommandInput,
     options: WorkSpacesRequestOptions,
     cb: (err: any, data?: TerminateWorkspacesPoolSessionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateAgenticConnectorActivationStatusCommand}
+   */
+  updateAgenticConnectorActivationStatus(
+    args: UpdateAgenticConnectorActivationStatusCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<UpdateAgenticConnectorActivationStatusCommandOutput>;
+  updateAgenticConnectorActivationStatus(
+    args: UpdateAgenticConnectorActivationStatusCommandInput,
+    cb: (err: any, data?: UpdateAgenticConnectorActivationStatusCommandOutput) => void
+  ): void;
+  updateAgenticConnectorActivationStatus(
+    args: UpdateAgenticConnectorActivationStatusCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: UpdateAgenticConnectorActivationStatusCommandOutput) => void
   ): void;
 
   /**
@@ -2209,6 +3083,83 @@ export interface WorkSpaces {
     args?: ListAccountLinksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListAccountLinksCommandOutput>;
+
+  /**
+   * @see {@link ListAccountModelsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAccountModelsCommandOutput}.
+   */
+  paginateListAccountModels(
+    args?: ListAccountModelsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAccountModelsCommandOutput>;
+
+  /**
+   * @see {@link ListAgentEnforcedPoliciesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAgentEnforcedPoliciesCommandOutput}.
+   */
+  paginateListAgentEnforcedPolicies(
+    args?: ListAgentEnforcedPoliciesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAgentEnforcedPoliciesCommandOutput>;
+
+  /**
+   * @see {@link ListAgenticConnectorsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAgenticConnectorsCommandOutput}.
+   */
+  paginateListAgenticConnectors(
+    args?: ListAgenticConnectorsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAgenticConnectorsCommandOutput>;
+
+  /**
+   * @see {@link ListAgenticContextsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAgenticContextsCommandOutput}.
+   */
+  paginateListAgenticContexts(
+    args?: ListAgenticContextsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAgenticContextsCommandOutput>;
+
+  /**
+   * @see {@link ListAgenticPersonaConfigurationsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAgenticPersonaConfigurationsCommandOutput}.
+   */
+  paginateListAgenticPersonaConfigurations(
+    args?: ListAgenticPersonaConfigurationsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAgenticPersonaConfigurationsCommandOutput>;
+
+  /**
+   * @see {@link ListSupportedModelsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListSupportedModelsCommandOutput}.
+   */
+  paginateListSupportedModels(
+    args?: ListSupportedModelsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListSupportedModelsCommandOutput>;
+
+  /**
+   * @see {@link ListWorkspaceEnforcedPoliciesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListWorkspaceEnforcedPoliciesCommandOutput}.
+   */
+  paginateListWorkspaceEnforcedPolicies(
+    args?: ListWorkspaceEnforcedPoliciesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListWorkspaceEnforcedPoliciesCommandOutput>;
 }
 
 /**

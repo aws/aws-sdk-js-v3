@@ -117,3 +117,39 @@ export class ThrottlingException extends __BaseException {
     this.Message = opts.Message;
   }
 }
+
+/**
+ * <p>The request conflicts with the current state of the resource.</p>
+ * @public
+ */
+export class ConflictException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.customerprofiles#ConflictException";
+  readonly name = "ConflictException" as const;
+  readonly $fault = "client" as const;
+  Message: string | undefined;
+  /**
+   * <p>The identifier of the resource that caused the conflict, if available.</p>
+   * @public
+   */
+  ResourceId?: string | undefined;
+
+  /**
+   * <p>The type of the resource that caused the conflict, if available.</p>
+   * @public
+   */
+  ResourceType?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ConflictException, __BaseException>) {
+    super({
+      name: "ConflictException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ConflictException.prototype);
+    this.Message = opts.Message;
+    this.ResourceId = opts.ResourceId;
+    this.ResourceType = opts.ResourceType;
+  }
+}

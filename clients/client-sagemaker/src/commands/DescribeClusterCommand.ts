@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeClusterRequest, DescribeClusterResponse } from "../models/models_2";
+import type { DescribeClusterRequest, DescribeClusterResponse } from "../models/models_3";
 import { DescribeCluster$ } from "../schemas/schemas_0";
 
 /**
@@ -192,7 +192,7 @@ export interface DescribeClusterCommandOutput extends DescribeClusterResponse, _
  * //         OnDemand: {},
  * //       },
  * //       TargetStateCount: Number("int"),
- * //       SoftwareUpdateStatus: "Pending" || "InProgress" || "Succeeded" || "Failed" || "RollbackInProgress" || "RollbackComplete",
+ * //       SoftwareUpdateStatus: "Pending" || "InProgress" || "Succeeded" || "Failed" || "RollbackInProgress" || "RollbackComplete" || "PartiallySucceeded",
  * //       ActiveSoftwareUpdateConfig: {
  * //         RollingUpdatePolicy: {
  * //           MaximumBatchSize: {

@@ -127,9 +127,9 @@ export class AccessPointNotFound extends __BaseException {
 }
 
 /**
- * <p>Returned if the Availability Zone that was specified for a mount target is
- *             different from the Availability Zone that was specified for One Zone storage.
- *             For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html">Regional and One Zone storage redundancy</a>.</p>
+ * <p>Returned if the Availability Zone that was specified for the mount target is
+ *             different from the file system's Availability Zone.
+ *             For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs">Regional and One Zone storage redundancy</a>.</p>
  * @public
  */
 export class AvailabilityZonesMismatch extends __BaseException {
@@ -611,7 +611,7 @@ export class UnsupportedAvailabilityZone extends __BaseException {
 }
 
 /**
- * <p>Returned if the request specified an <code>IpAddress</code> that is already in use
+ * <p>Returned if the request specified an IP address (<code>IpAddress</code> or <code>Ipv6Address</code>) that is already in use
  *             in the subnet.</p>
  * @public
  */
@@ -735,8 +735,8 @@ export class NetworkInterfaceLimitExceeded extends __BaseException {
 }
 
 /**
- * <p>Returned if <code>IpAddress</code> was not specified in the request and there are
- *             no free IP addresses in the subnet.</p>
+ * <p>Returned no <code>IpAddress</code> or <code>Ipv6Address</code> was provided in the request and there are
+ *             no free IP addresses in the specified subnet.</p>
  * @public
  */
 export class NoFreeAddressesInSubnet extends __BaseException {
@@ -1096,7 +1096,8 @@ export class MountTargetNotFound extends __BaseException {
 }
 
 /**
- * <p>Returned if <code>no backup</code> is specified for a One Zone EFS file system.</p>
+ * <p>Returned if the specified IAM policy or resource policy cannot be located or accessed. Depending on the action being performed, the error may also be returned if the default file system policy
+ *             is in effect for the EFS file system or if no backup policy is specified.</p>
  * @public
  */
 export class PolicyNotFound extends __BaseException {

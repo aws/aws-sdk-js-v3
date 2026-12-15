@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateInstanceAttributeRequest } from "../models/models_3";
+import type { UpdateInstanceAttributeRequest } from "../models/models_4";
 import { UpdateInstanceAttribute$ } from "../schemas/schemas_0";
 
 /**
@@ -35,7 +35,7 @@ export interface UpdateInstanceAttributeCommandOutput extends __MetadataBearer {
  * const client = new ConnectClient(config);
  * const input = { // UpdateInstanceAttributeRequest
  *   InstanceId: "STRING_VALUE", // required
- *   AttributeType: "INBOUND_CALLS" || "OUTBOUND_CALLS" || "CONTACTFLOW_LOGS" || "CONTACT_LENS" || "AUTO_RESOLVE_BEST_VOICES" || "USE_CUSTOM_TTS_VOICES" || "EARLY_MEDIA" || "MULTI_PARTY_CONFERENCE" || "AUTO_MUTE_AGENT_ON_HOLD" || "HIGH_VOLUME_OUTBOUND" || "ENHANCED_CONTACT_MONITORING" || "ENHANCED_CHAT_MONITORING" || "MULTI_PARTY_CHAT_CONFERENCE" || "MESSAGE_STREAMING", // required
+ *   AttributeType: "INBOUND_CALLS" || "OUTBOUND_CALLS" || "CONTACTFLOW_LOGS" || "CONTACT_LENS" || "AUTO_RESOLVE_BEST_VOICES" || "USE_CUSTOM_TTS_VOICES" || "EARLY_MEDIA" || "MULTI_PARTY_CONFERENCE" || "AUTO_MUTE_AGENT_ON_HOLD" || "HIGH_VOLUME_OUTBOUND" || "ENHANCED_CONTACT_MONITORING" || "ENHANCED_CHAT_MONITORING" || "MULTI_PARTY_CHAT_CONFERENCE" || "MESSAGE_STREAMING" || "LIVE_SCREEN_MONITORING", // required
  *   Value: "STRING_VALUE", // required
  *   ClientToken: "STRING_VALUE",
  * };

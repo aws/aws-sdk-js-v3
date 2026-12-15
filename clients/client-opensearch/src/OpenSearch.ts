@@ -54,6 +54,11 @@ import {
   CancelDomainConfigChangeCommand,
 } from "./commands/CancelDomainConfigChangeCommand";
 import {
+  type CancelIngestionJobCommandInput,
+  type CancelIngestionJobCommandOutput,
+  CancelIngestionJobCommand,
+} from "./commands/CancelIngestionJobCommand";
+import {
   type CancelServiceSoftwareUpdateCommandInput,
   type CancelServiceSoftwareUpdateCommandOutput,
   CancelServiceSoftwareUpdateCommand,
@@ -78,6 +83,16 @@ import {
   type CreateIndexCommandOutput,
   CreateIndexCommand,
 } from "./commands/CreateIndexCommand";
+import {
+  type CreateIngestionJobCommandInput,
+  type CreateIngestionJobCommandOutput,
+  CreateIngestionJobCommand,
+} from "./commands/CreateIngestionJobCommand";
+import {
+  type CreateIngestionStreamCommandInput,
+  type CreateIngestionStreamCommandOutput,
+  CreateIngestionStreamCommand,
+} from "./commands/CreateIngestionStreamCommand";
 import {
   type CreateOutboundConnectionCommandInput,
   type CreateOutboundConnectionCommandOutput,
@@ -123,6 +138,11 @@ import {
   type DeleteIndexCommandOutput,
   DeleteIndexCommand,
 } from "./commands/DeleteIndexCommand";
+import {
+  type DeleteIngestionStreamCommandInput,
+  type DeleteIngestionStreamCommandOutput,
+  DeleteIngestionStreamCommand,
+} from "./commands/DeleteIngestionStreamCommand";
 import {
   type DeleteOutboundConnectionCommandInput,
   type DeleteOutboundConnectionCommandOutput,
@@ -290,6 +310,16 @@ import {
 } from "./commands/GetDomainMaintenanceStatusCommand";
 import { type GetIndexCommandInput, type GetIndexCommandOutput, GetIndexCommand } from "./commands/GetIndexCommand";
 import {
+  type GetIngestionJobCommandInput,
+  type GetIngestionJobCommandOutput,
+  GetIngestionJobCommand,
+} from "./commands/GetIngestionJobCommand";
+import {
+  type GetIngestionStreamCommandInput,
+  type GetIngestionStreamCommandOutput,
+  GetIngestionStreamCommand,
+} from "./commands/GetIngestionStreamCommand";
+import {
   type GetMigrationCommandInput,
   type GetMigrationCommandOutput,
   GetMigrationCommand,
@@ -349,6 +379,16 @@ import {
   type ListDomainsForPackageCommandOutput,
   ListDomainsForPackageCommand,
 } from "./commands/ListDomainsForPackageCommand";
+import {
+  type ListIngestionJobsCommandInput,
+  type ListIngestionJobsCommandOutput,
+  ListIngestionJobsCommand,
+} from "./commands/ListIngestionJobsCommand";
+import {
+  type ListIngestionStreamsCommandInput,
+  type ListIngestionStreamsCommandOutput,
+  ListIngestionStreamsCommand,
+} from "./commands/ListIngestionStreamsCommand";
 import {
   type ListInsightsCommandInput,
   type ListInsightsCommandOutput,
@@ -522,6 +562,8 @@ import { paginateGetUpgradeHistory } from "./pagination/GetUpgradeHistoryPaginat
 import { paginateListApplications } from "./pagination/ListApplicationsPaginator";
 import { paginateListDomainMaintenances } from "./pagination/ListDomainMaintenancesPaginator";
 import { paginateListDomainsForPackage } from "./pagination/ListDomainsForPackagePaginator";
+import { paginateListIngestionJobs } from "./pagination/ListIngestionJobsPaginator";
+import { paginateListIngestionStreams } from "./pagination/ListIngestionStreamsPaginator";
 import { paginateListInstanceTypeDetails } from "./pagination/ListInstanceTypeDetailsPaginator";
 import { paginateListPackagesForDomain } from "./pagination/ListPackagesForDomainPaginator";
 import { paginateListScheduledActions } from "./pagination/ListScheduledActionsPaginator";
@@ -538,11 +580,14 @@ const commands = {
   AttachDataSourceCommand,
   AuthorizeVpcEndpointAccessCommand,
   CancelDomainConfigChangeCommand,
+  CancelIngestionJobCommand,
   CancelServiceSoftwareUpdateCommand,
   CompareDomainConfigurationCommand,
   CreateApplicationCommand,
   CreateDomainCommand,
   CreateIndexCommand,
+  CreateIngestionJobCommand,
+  CreateIngestionStreamCommand,
   CreateOutboundConnectionCommand,
   CreatePackageCommand,
   CreateVpcEndpointCommand,
@@ -552,6 +597,7 @@ const commands = {
   DeleteDomainCommand,
   DeleteInboundConnectionCommand,
   DeleteIndexCommand,
+  DeleteIngestionStreamCommand,
   DeleteOutboundConnectionCommand,
   DeletePackageCommand,
   DeleteVpcEndpointCommand,
@@ -586,6 +632,8 @@ const commands = {
   GetDirectQueryDataSourceCommand,
   GetDomainMaintenanceStatusCommand,
   GetIndexCommand,
+  GetIngestionJobCommand,
+  GetIngestionStreamCommand,
   GetMigrationCommand,
   GetPackageVersionHistoryCommand,
   GetUpgradeHistoryCommand,
@@ -598,6 +646,8 @@ const commands = {
   ListDomainMaintenancesCommand,
   ListDomainNamesCommand,
   ListDomainsForPackageCommand,
+  ListIngestionJobsCommand,
+  ListIngestionStreamsCommand,
   ListInsightsCommand,
   ListInstanceTypeDetailsCommand,
   ListMigrationsCommand,
@@ -644,6 +694,8 @@ const paginators = {
   paginateListApplications,
   paginateListDomainMaintenances,
   paginateListDomainsForPackage,
+  paginateListIngestionJobs,
+  paginateListIngestionStreams,
   paginateListInstanceTypeDetails,
   paginateListPackagesForDomain,
   paginateListScheduledActions,
@@ -829,6 +881,23 @@ export interface OpenSearch {
   ): void;
 
   /**
+   * @see {@link CancelIngestionJobCommand}
+   */
+  cancelIngestionJob(
+    args: CancelIngestionJobCommandInput,
+    options?: OpenSearchRequestOptions
+  ): Promise<CancelIngestionJobCommandOutput>;
+  cancelIngestionJob(
+    args: CancelIngestionJobCommandInput,
+    cb: (err: any, data?: CancelIngestionJobCommandOutput) => void
+  ): void;
+  cancelIngestionJob(
+    args: CancelIngestionJobCommandInput,
+    options: OpenSearchRequestOptions,
+    cb: (err: any, data?: CancelIngestionJobCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CancelServiceSoftwareUpdateCommand}
    */
   cancelServiceSoftwareUpdate(
@@ -911,6 +980,40 @@ export interface OpenSearch {
     args: CreateIndexCommandInput,
     options: OpenSearchRequestOptions,
     cb: (err: any, data?: CreateIndexCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateIngestionJobCommand}
+   */
+  createIngestionJob(
+    args: CreateIngestionJobCommandInput,
+    options?: OpenSearchRequestOptions
+  ): Promise<CreateIngestionJobCommandOutput>;
+  createIngestionJob(
+    args: CreateIngestionJobCommandInput,
+    cb: (err: any, data?: CreateIngestionJobCommandOutput) => void
+  ): void;
+  createIngestionJob(
+    args: CreateIngestionJobCommandInput,
+    options: OpenSearchRequestOptions,
+    cb: (err: any, data?: CreateIngestionJobCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateIngestionStreamCommand}
+   */
+  createIngestionStream(
+    args: CreateIngestionStreamCommandInput,
+    options?: OpenSearchRequestOptions
+  ): Promise<CreateIngestionStreamCommandOutput>;
+  createIngestionStream(
+    args: CreateIngestionStreamCommandInput,
+    cb: (err: any, data?: CreateIngestionStreamCommandOutput) => void
+  ): void;
+  createIngestionStream(
+    args: CreateIngestionStreamCommandInput,
+    options: OpenSearchRequestOptions,
+    cb: (err: any, data?: CreateIngestionStreamCommandOutput) => void
   ): void;
 
   /**
@@ -1064,6 +1167,23 @@ export interface OpenSearch {
     args: DeleteIndexCommandInput,
     options: OpenSearchRequestOptions,
     cb: (err: any, data?: DeleteIndexCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteIngestionStreamCommand}
+   */
+  deleteIngestionStream(
+    args: DeleteIngestionStreamCommandInput,
+    options?: OpenSearchRequestOptions
+  ): Promise<DeleteIngestionStreamCommandOutput>;
+  deleteIngestionStream(
+    args: DeleteIngestionStreamCommandInput,
+    cb: (err: any, data?: DeleteIngestionStreamCommandOutput) => void
+  ): void;
+  deleteIngestionStream(
+    args: DeleteIngestionStreamCommandInput,
+    options: OpenSearchRequestOptions,
+    cb: (err: any, data?: DeleteIngestionStreamCommandOutput) => void
   ): void;
 
   /**
@@ -1652,6 +1772,40 @@ export interface OpenSearch {
   ): void;
 
   /**
+   * @see {@link GetIngestionJobCommand}
+   */
+  getIngestionJob(
+    args: GetIngestionJobCommandInput,
+    options?: OpenSearchRequestOptions
+  ): Promise<GetIngestionJobCommandOutput>;
+  getIngestionJob(
+    args: GetIngestionJobCommandInput,
+    cb: (err: any, data?: GetIngestionJobCommandOutput) => void
+  ): void;
+  getIngestionJob(
+    args: GetIngestionJobCommandInput,
+    options: OpenSearchRequestOptions,
+    cb: (err: any, data?: GetIngestionJobCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetIngestionStreamCommand}
+   */
+  getIngestionStream(
+    args: GetIngestionStreamCommandInput,
+    options?: OpenSearchRequestOptions
+  ): Promise<GetIngestionStreamCommandOutput>;
+  getIngestionStream(
+    args: GetIngestionStreamCommandInput,
+    cb: (err: any, data?: GetIngestionStreamCommandOutput) => void
+  ): void;
+  getIngestionStream(
+    args: GetIngestionStreamCommandInput,
+    options: OpenSearchRequestOptions,
+    cb: (err: any, data?: GetIngestionStreamCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetMigrationCommand}
    */
   getMigration(
@@ -1856,6 +2010,40 @@ export interface OpenSearch {
     args: ListDomainsForPackageCommandInput,
     options: OpenSearchRequestOptions,
     cb: (err: any, data?: ListDomainsForPackageCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListIngestionJobsCommand}
+   */
+  listIngestionJobs(
+    args: ListIngestionJobsCommandInput,
+    options?: OpenSearchRequestOptions
+  ): Promise<ListIngestionJobsCommandOutput>;
+  listIngestionJobs(
+    args: ListIngestionJobsCommandInput,
+    cb: (err: any, data?: ListIngestionJobsCommandOutput) => void
+  ): void;
+  listIngestionJobs(
+    args: ListIngestionJobsCommandInput,
+    options: OpenSearchRequestOptions,
+    cb: (err: any, data?: ListIngestionJobsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListIngestionStreamsCommand}
+   */
+  listIngestionStreams(
+    args: ListIngestionStreamsCommandInput,
+    options?: OpenSearchRequestOptions
+  ): Promise<ListIngestionStreamsCommandOutput>;
+  listIngestionStreams(
+    args: ListIngestionStreamsCommandInput,
+    cb: (err: any, data?: ListIngestionStreamsCommandOutput) => void
+  ): void;
+  listIngestionStreams(
+    args: ListIngestionStreamsCommandInput,
+    options: OpenSearchRequestOptions,
+    cb: (err: any, data?: ListIngestionStreamsCommandOutput) => void
   ): void;
 
   /**
@@ -2541,6 +2729,28 @@ export interface OpenSearch {
     args: ListDomainsForPackageCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListDomainsForPackageCommandOutput>;
+
+  /**
+   * @see {@link ListIngestionJobsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListIngestionJobsCommandOutput}.
+   */
+  paginateListIngestionJobs(
+    args: ListIngestionJobsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListIngestionJobsCommandOutput>;
+
+  /**
+   * @see {@link ListIngestionStreamsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListIngestionStreamsCommandOutput}.
+   */
+  paginateListIngestionStreams(
+    args: ListIngestionStreamsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListIngestionStreamsCommandOutput>;
 
   /**
    * @see {@link ListInstanceTypeDetailsCommand}

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ModifySelfservicePermissionsRequest, ModifySelfservicePermissionsResult } from "../models/models_0";
+import type { ModifySelfservicePermissionsRequest, ModifySelfservicePermissionsResult } from "../models/models_1";
 import { ModifySelfservicePermissions$ } from "../schemas/schemas_0";
 
 /**

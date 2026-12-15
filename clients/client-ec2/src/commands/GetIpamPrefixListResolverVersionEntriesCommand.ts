@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   GetIpamPrefixListResolverVersionEntriesRequest,
   GetIpamPrefixListResolverVersionEntriesResult,
-} from "../models/models_6";
+} from "../models/models_7";
 import { GetIpamPrefixListResolverVersionEntries$ } from "../schemas/schemas_0";
 
 /**

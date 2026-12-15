@@ -40,6 +40,17 @@ export interface CreatePolicyEngineCommandOutput extends CreatePolicyEngineRespo
  *   tags: { // TagsMap
  *     "<keys>": "STRING_VALUE",
  *   },
+ *   policyInformationProviderConfiguration: { // CreatePolicyInformationProviderConfigurations
+ *     "<keys>": { // CreatePolicyInformationProviderConfiguration
+ *       credentialProvider: { // PolicyInformationProviderCredentialProvider Union: only one key present
+ *         apiKey: { // PolicyInformationProviderApiKeyCredentialProvider
+ *           arn: "STRING_VALUE", // required
+ *         },
+ *         iam: {},
+ *       },
+ *       url: "STRING_VALUE",
+ *     },
+ *   },
  * };
  * const command = new CreatePolicyEngineCommand(input);
  * const response = await client.send(command);
@@ -55,6 +66,55 @@ export interface CreatePolicyEngineCommandOutput extends CreatePolicyEngineRespo
  * //   statusReasons: [ // PolicyStatusReasons // required
  * //     "STRING_VALUE",
  * //   ],
+ * //   policyInformationProviderConfiguration: { // PolicyInformationProviderConfigurations
+ * //     "<keys>": { // PolicyInformationProviderConfiguration
+ * //       credentialProvider: { // PolicyInformationProviderCredentialProvider Union: only one key present
+ * //         apiKey: { // PolicyInformationProviderApiKeyCredentialProvider
+ * //           arn: "STRING_VALUE", // required
+ * //         },
+ * //         iam: {},
+ * //       },
+ * //       url: "STRING_VALUE", // required
+ * //       settings: { // PolicyInformationProviderSettings // required
+ * //         "<keys>": "DOCUMENT_VALUE",
+ * //       },
+ * //       providerCapabilities: { // PolicyInformationProviderCapabilities // required
+ * //         "<keys>": { // PolicyInformationProviderCapability
+ * //           argumentTypes: [ // PolicyInformationProviderParameterTypes // required
+ * //             { // PolicyInformationProviderParameterType
+ * //               parameterType: "string" || "integer" || "long" || "bool" || "decimal" || "set" || "record", // required
+ * //               items: {
+ * //                 parameterType: "string" || "integer" || "long" || "bool" || "decimal" || "set" || "record", // required
+ * //                 items: "<PolicyInformationProviderParameterType>",
+ * //                 fields: { // PolicyInformationProviderFields
+ * //                   "<keys>": "<PolicyInformationProviderParameterType>",
+ * //                 },
+ * //                 required: [ // PolicyInformationProviderRequiredFields
+ * //                   "STRING_VALUE",
+ * //                 ],
+ * //               },
+ * //               fields: {
+ * //                 "<keys>": "<PolicyInformationProviderParameterType>",
+ * //               },
+ * //               required: [
+ * //                 "STRING_VALUE",
+ * //               ],
+ * //             },
+ * //           ],
+ * //           outputType: "<PolicyInformationProviderParameterType>", // required
+ * //           availableMethods: { // PolicyInformationProviderMethods
+ * //             "<keys>": { // PolicyInformationProviderMethod
+ * //               inputType: "<PolicyInformationProviderParameterType>", // required
+ * //               argumentTypes: [ // required
+ * //                 "<PolicyInformationProviderParameterType>",
+ * //               ],
+ * //               outputType: "<PolicyInformationProviderParameterType>", // required
+ * //             },
+ * //           },
+ * //         },
+ * //       },
+ * //     },
+ * //   },
  * // };
  *
  * ```
@@ -73,6 +133,9 @@ export interface CreatePolicyEngineCommandOutput extends CreatePolicyEngineRespo
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p>This exception is thrown if there was an unexpected error during processing of request</p>
+ *
+ * @throws {@link ResourceNotFoundException} (client fault)
+ *  <p>This exception is thrown when a resource referenced by the operation does not exist</p>
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
  *  <p>This exception is thrown when a request is made beyond the service quota</p>

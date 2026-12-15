@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeByoipCidrsRequest, DescribeByoipCidrsResult } from "../models/models_3";
+import type { DescribeByoipCidrsRequest } from "../models/models_3";
+import type { DescribeByoipCidrsResult } from "../models/models_4";
 import { DescribeByoipCidrs$ } from "../schemas/schemas_0";
 
 /**

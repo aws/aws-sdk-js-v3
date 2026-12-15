@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { cbor, SmithyRpcV2CborProtocol } from "@smithy/core/cbor";
 import { HttpResponse } from "@smithy/core/protocols";
 import { TypeRegistry } from "@smithy/core/schema";
@@ -35,9 +38,13 @@ class MockHandler {
 }
 
 const clientWith = (handler: MockHandler) => {
-  const exports = createDynamicClient(rpcv2CborAst, [SmithyRpcV2CborProtocol as any]);
+  const exports = createDynamicClient(rpcv2CborAst, { protocols: [SmithyRpcV2CborProtocol as any] });
   const ClientClass = exports["RpcV2ProtocolClient"] as any;
-  const client = new ClientClass({ region: "us-east-1", endpoint: "https://localhost", requestHandler: handler });
+  const client = new ClientClass({
+    region: "us-east-1",
+    endpoint: "https://localhost",
+    requestHandler: handler,
+  });
   return { exports, client };
 };
 
@@ -74,11 +81,21 @@ describe("@smithy/dynamic-client integration (rpcv2Cbor)", () => {
     const { exports, client } = clientWith(handler);
     const Command = exports["SimpleScalarPropertiesCommand"] as any;
 
-    const output = await client.send(new Command({ stringValue: "request", trueBooleanValue: false, byteValue: 1 }));
+    const output = await client.send(
+      new Command({
+        stringValue: "request",
+        trueBooleanValue: false,
+        byteValue: 1,
+      })
+    );
 
     // Request body is CBOR-encoded and decodes back to the input.
     const sentBody = cbor.deserialize(handler.lastRequest!.body as Uint8Array);
-    expect(sentBody).toMatchObject({ stringValue: "request", trueBooleanValue: false, byteValue: 1 });
+    expect(sentBody).toMatchObject({
+      stringValue: "request",
+      trueBooleanValue: false,
+      byteValue: 1,
+    });
 
     // Response body deserializes into the output shape.
     expect(output.stringValue).toBe("hello");
@@ -127,25 +144,65 @@ describe("@smithy/dynamic-client integration (rpcv2Cbor)", () => {
   it("installs runtime typechecking that flags input mismatches", async () => {
     const handler = new MockHandler(200, cbor.serialize({}));
     // stringValue is modeled as a string; pass a number to trigger RTTC.
-    const exports = createDynamicClient(rpcv2CborAst, [SmithyRpcV2CborProtocol as any], { input: "throw" });
+    const exports = createDynamicClient(rpcv2CborAst, {
+      protocols: [SmithyRpcV2CborProtocol as any],
+      typecheck: { input: "throw" },
+    });
     const ClientClass = exports["RpcV2ProtocolClient"] as any;
     const Command = exports["SimpleScalarPropertiesCommand"] as any;
-    const client = new ClientClass({ region: "us-east-1", endpoint: "https://localhost", requestHandler: handler });
+    const client = new ClientClass({
+      region: "us-east-1",
+      endpoint: "https://localhost",
+      requestHandler: handler,
+    });
 
     await expect(client.send(new Command({ stringValue: 123 }))).rejects.toThrow(/input validation/);
   });
 
   it("can disable runtime typechecking", async () => {
     const handler = new MockHandler(200, cbor.serialize({}));
-    const exports = createDynamicClient(rpcv2CborAst, [SmithyRpcV2CborProtocol as any], {
-      input: false,
-      output: false,
+    const exports = createDynamicClient(rpcv2CborAst, {
+      protocols: [SmithyRpcV2CborProtocol as any],
+      typecheck: { input: false, output: false },
     });
     const ClientClass = exports["RpcV2ProtocolClient"] as any;
     const Command = exports["SimpleScalarPropertiesCommand"] as any;
-    const client = new ClientClass({ region: "us-east-1", endpoint: "https://localhost", requestHandler: handler });
+    const client = new ClientClass({
+      region: "us-east-1",
+      endpoint: "https://localhost",
+      requestHandler: handler,
+    });
 
     // With RTTC disabled, the mismatched input does not throw.
     await expect(client.send(new Command({ stringValue: 123 }))).resolves.toBeDefined();
+  });
+});
+
+describe("@smithy/dynamic-client deferred dependencies (awsJson1_0, SigV4)", () => {
+  afterEach(() => {
+    for (const registry of TypeRegistry["registries"].values()) {
+      registry.clear();
+    }
+    TypeRegistry["registries"].clear();
+  });
+
+  it("imports the default protocol, endpoint and SigV4 customizations on first send", async () => {
+    const model = JSON.parse(
+      readFileSync(join(__dirname, "..", "..", "..", "codegen", "sdk-codegen", "aws-models", "dynamodb.json"), "utf-8")
+    );
+    const { DynamoDBClient, ListTablesCommand } = createDynamicClient(model);
+    const handler = new MockHandler(200, new TextEncoder().encode(JSON.stringify({ TableNames: ["a"] })));
+    const client = new DynamoDBClient({
+      region: "us-west-2",
+      credentials: { accessKeyId: "AKID", secretAccessKey: "SECRET" },
+      requestHandler: handler,
+    });
+    expect(client.middlewareStack.identify()).toEqual([]);
+
+    const output = await client.send(new ListTablesCommand({}));
+
+    expect(output.TableNames).toEqual(["a"]);
+    expect(handler.lastRequest?.hostname).toBe("dynamodb.us-west-2.amazonaws.com");
+    expect(handler.lastRequest?.headers["authorization"]).toContain("AWS4-HMAC-SHA256 Credential=AKID/");
   });
 });

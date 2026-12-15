@@ -256,6 +256,13 @@ export interface CreateKnowledgeBaseCommandOutput extends CreateKnowledgeBaseRes
  *       indexName: "STRING_VALUE",
  *     },
  *   },
+ *   userContextModeForRetrieval: "API_INPUT_ONLY" || "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT" || "IDENTITY_ENHANCED_SESSION",
+ *   trustedIdentitySources: [ // TrustedIdentitySources
+ *     { // TrustedIdentitySource Union: only one key present
+ *       identityStoreArn: "STRING_VALUE",
+ *       identityProviderArn: "STRING_VALUE",
+ *     },
+ *   ],
  *   tags: { // TagsMap
  *     "<keys>": "STRING_VALUE",
  *   },
@@ -499,6 +506,13 @@ export interface CreateKnowledgeBaseCommandOutput extends CreateKnowledgeBaseRes
  * //         name: "STRING_VALUE", // required
  * //         type: "STRING" || "STRING_LIST", // required
  * //         searchability: "ENABLED" || "DISABLED", // required
+ * //       },
+ * //     ],
+ * //     userContextModeForRetrieval: "API_INPUT_ONLY" || "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT" || "IDENTITY_ENHANCED_SESSION",
+ * //     trustedIdentitySources: [ // TrustedIdentitySources
+ * //       { // TrustedIdentitySource Union: only one key present
+ * //         identityStoreArn: "STRING_VALUE",
+ * //         identityProviderArn: "STRING_VALUE",
  * //       },
  * //     ],
  * //   },

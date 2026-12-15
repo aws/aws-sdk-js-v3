@@ -148,6 +148,34 @@ export class MetadataException extends __BaseException {
 }
 
 /**
+ * <p>The byte range specified in the <code>Range</code> header cannot be satisfied for the
+ *                 query result. Returned with HTTP status code 416.</p>
+ * @public
+ */
+export class RangeNotSatisfiableException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.athena#RangeNotSatisfiableException";
+  readonly name = "RangeNotSatisfiableException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * <p>A message describing why the requested range cannot be satisfied.</p>
+   * @public
+   */
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<RangeNotSatisfiableException, __BaseException>) {
+    super({
+      name: "RangeNotSatisfiableException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, RangeNotSatisfiableException.prototype);
+    this.Message = opts.Message;
+  }
+}
+
+/**
  * <p>The specified session already exists.</p>
  * @public
  */

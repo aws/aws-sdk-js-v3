@@ -129,7 +129,7 @@ export interface GetRegistryCommandOutput extends GetRegistryResponse, __Metadat
  * //     defaultSchema: "STRING_VALUE",
  * //     recordTypeSchemaOverrides: [ // RecordTypeSchemaOverrideList
  * //       { // RecordTypeSchemaOverride
- * //         recordType: "MCP" || "AGENT" || "CUSTOM" || "SKILL" || "GATEWAY", // required
+ * //         recordType: "MCP" || "AGENT" || "CUSTOM" || "SKILL" || "GATEWAY" || "WEB_BOT", // required
  * //         schema: "STRING_VALUE", // required
  * //       },
  * //     ],
@@ -138,11 +138,21 @@ export interface GetRegistryCommandOutput extends GetRegistryResponse, __Metadat
  * //   statusReason: "STRING_VALUE",
  * //   autoDetection: { // AutoDetection
  * //     configuration: { // AutoDetectionConfiguration
- * //       scope: "ORGANIZATION", // required
+ * //       scope: "ORGANIZATION" || "ACCOUNT", // required
  * //       enabled: true || false, // required
  * //     },
  * //     status: "ACTIVE" || "INACTIVE", // required
  * //     statusReason: "STRING_VALUE",
+ * //   },
+ * //   recordVisibilityConfigurationState: { // RecordVisibilityConfigurationState
+ * //     current: { // CurrentRecordVisibilityConfiguration
+ * //       document: "STRING_VALUE", // required
+ * //       revision: "STRING_VALUE", // required
+ * //     },
+ * //     pending: { // PendingRecordVisibilityConfiguration
+ * //       change: "PUT" || "DELETE", // required
+ * //       document: "STRING_VALUE",
+ * //     },
  * //   },
  * //   createdAt: new Date("TIMESTAMP"), // required
  * //   updatedAt: new Date("TIMESTAMP"), // required

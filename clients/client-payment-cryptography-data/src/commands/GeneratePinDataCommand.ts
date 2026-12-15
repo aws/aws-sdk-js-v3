@@ -81,7 +81,7 @@ export interface GeneratePinDataCommandOutput extends GeneratePinDataOutput, __M
  *         SharedInformation: "STRING_VALUE", // required
  *       },
  *     },
- *     KeyCheckValueAlgorithm: "STRING_VALUE",
+ *     KeyCheckValueAlgorithm: "CMAC" || "ANSI_X9_24" || "HMAC" || "SHA_1",
  *   },
  * };
  * const command = new GeneratePinDataCommand(input);

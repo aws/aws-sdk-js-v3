@@ -42,7 +42,7 @@ export interface ListAccessGrantsCommandOutput extends ListAccessGrantsResult, _
  *   AccountId: "STRING_VALUE",
  *   NextToken: "STRING_VALUE",
  *   MaxResults: Number("int"),
- *   GranteeType: "DIRECTORY_USER" || "DIRECTORY_GROUP" || "IAM",
+ *   GranteeType: "DIRECTORY_USER" || "DIRECTORY_GROUP" || "IAM" || "ATTRIBUTE",
  *   GranteeIdentifier: "STRING_VALUE",
  *   Permission: "READ" || "WRITE" || "READWRITE",
  *   GrantScope: "STRING_VALUE",
@@ -58,7 +58,7 @@ export interface ListAccessGrantsCommandOutput extends ListAccessGrantsResult, _
  * //       AccessGrantId: "STRING_VALUE",
  * //       AccessGrantArn: "STRING_VALUE",
  * //       Grantee: { // Grantee
- * //         GranteeType: "DIRECTORY_USER" || "DIRECTORY_GROUP" || "IAM",
+ * //         GranteeType: "DIRECTORY_USER" || "DIRECTORY_GROUP" || "IAM" || "ATTRIBUTE",
  * //         GranteeIdentifier: "STRING_VALUE",
  * //       },
  * //       Permission: "READ" || "WRITE" || "READWRITE",

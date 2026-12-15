@@ -1,4 +1,4 @@
-const _A = "Amex";
+const _A = "Algorithm";
 const _AA = "AmexAttributes";
 const _AC = "ApplicationCryptogram";
 const _ACSCV = "AmexCardSecurityCodeVersion1";
@@ -22,7 +22,7 @@ const _ARKM = "As2805RandomKeyMaterial";
 const _ARV = "AuthResponseValue";
 const _ARVT = "AuthResponseValueType";
 const _ATC = "ApplicationTransactionCounter";
-const _Al = "Algorithm";
+const _Am = "Amex";
 const _As = "Asymmetric";
 const _CAPKI = "CertificateAuthorityPublicKeyIdentifier";
 const _CAR = "CryptogramAuthResponse";
@@ -132,6 +132,8 @@ const _ITA = "IncomingTranslationAttributes";
 const _IV = "InitializationVector";
 const _IVT = "InitializationVectorType";
 const _IWK = "IncomingWrappedKey";
+const _IZA = "IncomingZkaAttributes";
+const _IZPDA = "IncomingZkaPekDerivationAttributes";
 const _KA = "KeyArn";
 const _KAe = "KeyAlgorithm";
 const _KCV = "KeyCheckValue";
@@ -148,6 +150,8 @@ const _M = "Message";
 const _MA = "MacAttributes";
 const _MAD = "MacAlgorithmDukpt";
 const _MAE = "MacAlgorithmEmv";
+const _MAZG = "MacAlgorithmZkaGenerate";
+const _MAZV = "MacAlgorithmZkaVerify";
 const _MCA = "MasterCardAttributes";
 const _MD = "MessageData";
 const _MDT = "MessageDataType";
@@ -169,6 +173,8 @@ const _OKM = "OutgoingKeyMaterial";
 const _OTA = "OutgoingTranslationAttributes";
 const _OTKB = "OutgoingTr31KeyBlock";
 const _OWK = "OutgoingWrappedKey";
+const _OZA = "OutgoingZkaAttributes";
+const _OZPDA = "OutgoingZkaPekDerivationAttributes";
 const _PAD = "ProprietaryAuthenticationData";
 const _PADT = "ProprietaryAuthenticationDataType";
 const _PAN = "PrimaryAccountNumber";
@@ -207,6 +213,7 @@ const _RKR = "RandomKeyReceive";
 const _RKS = "RandomKeySend";
 const _RKSVM = "RandomKeySendVariantMask";
 const _RNFE = "ResourceNotFoundException";
+const _RV = "RandomValue";
 const _S = "Symmetric";
 const _SC = "ServiceCode";
 const _SCT = "ServiceCodeType";
@@ -288,6 +295,13 @@ const _WKI = "WrappingKeyIdentifier";
 const _WKM = "WrappedKeyMaterial";
 const _WKMF = "WrappedKeyMaterialFormat";
 const _WWK = "WrappedWorkingKey";
+const _ZD = "ZkaDecrypt";
+const _ZDA = "ZkaDecryptAttributes";
+const _ZE = "ZkaEncrypt";
+const _ZEA = "ZkaEncryptAttributes";
+const _ZG = "ZkaGenerate";
+const _ZRV = "ZkaRandomValue";
+const _ZV = "ZkaVerify";
 const _c = "client";
 const _e = "error";
 const _fL = "fieldList";
@@ -400,6 +414,7 @@ var TrackDataType: StaticSimpleSchema = [0, n0, _TDT, 8, 0];
 var TransactionDataType: StaticSimpleSchema = [0, n0, _TDTr, 8, 0];
 var ValidationDataType: StaticSimpleSchema = [0, n0, _VDT, 8, 0];
 var VerificationValueType: StaticSimpleSchema = [0, n0, _VVT, 8, 0];
+var ZkaRandomValue: StaticSimpleSchema = [0, n0, _ZRV, 8, 0];
 export var AmexAttributes$: StaticStructureSchema = [3, n0, _AA,
   0,
   [_MKDM, _PAN, _PSN, _ATC, _ARKI, _CPA],
@@ -522,8 +537,8 @@ export var EncryptDataInput$: StaticStructureSchema = [3, n0, _EDI,
 ];
 export var EncryptDataOutput$: StaticStructureSchema = [3, n0, _EDO,
   0,
-  [_KA, _CT, _KCV],
-  [0, [() => CipherTextType, 0], 0], 2
+  [_KA, _CT, _KCV, _RV],
+  [0, [() => CipherTextType, 0], 0, [() => ZkaRandomValue, 0]], 2
 ];
 export var GenerateAs2805KekValidationInput$: StaticStructureSchema = [3, n0, _GAKVI,
   0,
@@ -572,8 +587,8 @@ export var GenerateMacInput$: StaticStructureSchema = [3, n0, _GMI,
 ];
 export var GenerateMacOutput$: StaticStructureSchema = [3, n0, _GMO,
   0,
-  [_KA, _KCV, _Ma],
-  [0, 0, [() => MacOutputType, 0]], 3
+  [_KA, _KCV, _Ma, _RV],
+  [0, 0, [() => MacOutputType, 0], [() => ZkaRandomValue, 0]], 3
 ];
 export var GeneratePinDataInput$: StaticStructureSchema = [3, n0, _GPDI,
   0,
@@ -615,6 +630,11 @@ export var IncomingDiffieHellmanTr31KeyBlock$: StaticStructureSchema = [3, n0, _
   [_PKI, _CAPKI, _PKC, _DKA, _KDF, _KDHA, _DD, _WKB],
   [0, 0, 0, 0, 0, 0, () => DiffieHellmanDerivationData$, [() => Tr31WrappedKeyBlock, 0]], 8
 ];
+export var IncomingZkaPekDerivationAttributes$: StaticStructureSchema = [3, n0, _IZPDA,
+  0,
+  [_RV],
+  [[() => ZkaRandomValue, 0]], 1
+];
 export var KekValidationRequest$: StaticStructureSchema = [3, n0, _KVR,
   0,
   [_DKA, _RKML],
@@ -635,6 +655,16 @@ export var MacAlgorithmEmv$: StaticStructureSchema = [3, n0, _MAE,
   [_MKDM, _PAN, _PSN, _SKDM, _SKDV],
   [0, [() => PrimaryAccountNumberType, 0], 0, 0, [() => SessionKeyDerivationValue$, 0]], 5
 ];
+export var MacAlgorithmZkaGenerate$: StaticStructureSchema = [3, n0, _MAZG,
+  0,
+  [_A, _RV],
+  [0, [() => ZkaRandomValue, 0]], 1
+];
+export var MacAlgorithmZkaVerify$: StaticStructureSchema = [3, n0, _MAZV,
+  0,
+  [_A, _RV],
+  [0, [() => ZkaRandomValue, 0]], 2
+];
 export var MasterCardAttributes$: StaticStructureSchema = [3, n0, _MCA,
   0,
   [_MKDM, _PAN, _PSN, _AC],
@@ -644,6 +674,11 @@ export var OutgoingTr31KeyBlock$: StaticStructureSchema = [3, n0, _OTKB,
   0,
   [_WKI],
   [0], 1
+];
+export var OutgoingZkaPekDerivationAttributes$: StaticStructureSchema = [3, n0, _OZPDA,
+  0,
+  [_RV],
+  [[() => ZkaRandomValue, 0]]
 ];
 export var ReEncryptDataInput$: StaticStructureSchema = [3, n0, _REDI,
   0,
@@ -702,13 +737,13 @@ export var TranslateKeyMaterialOutput$: StaticStructureSchema = [3, n0, _TKMO,
 ];
 export var TranslatePinDataInput$: StaticStructureSchema = [3, n0, _TPDI,
   0,
-  [_IKI, _OKI, _ITA, _OTA, _EPB, _IDA, _ODA, _IWK, _OWK, _IAA],
-  [0, 0, [() => TranslationIsoFormats$, 0], [() => TranslationIsoFormats$, 0], [() => HexEvenLengthBetween16And32, 0], () => DukptDerivationAttributes$, () => DukptDerivationAttributes$, [() => WrappedKey$, 0], [() => WrappedKey$, 0], () => As2805PekDerivationAttributes$], 5
+  [_IKI, _OKI, _ITA, _OTA, _EPB, _IDA, _ODA, _IWK, _OWK, _IAA, _IZA, _OZA],
+  [0, 0, [() => TranslationIsoFormats$, 0], [() => TranslationIsoFormats$, 0], [() => HexEvenLengthBetween16And32, 0], () => DukptDerivationAttributes$, () => DukptDerivationAttributes$, [() => WrappedKey$, 0], [() => WrappedKey$, 0], () => As2805PekDerivationAttributes$, [() => IncomingZkaPekDerivationAttributes$, 0], [() => OutgoingZkaPekDerivationAttributes$, 0]], 5
 ];
 export var TranslatePinDataOutput$: StaticStructureSchema = [3, n0, _TPDO,
   0,
-  [_PB, _KA, _KCV],
-  [[() => EncryptedPinBlockType, 0], 0, 0], 3
+  [_PB, _KA, _KCV, _RV],
+  [[() => EncryptedPinBlockType, 0], 0, 0, [() => ZkaRandomValue, 0]], 3
 ];
 export var TranslationPinDataAs2805Format0$: StaticStructureSchema = [3, n0, _TPDAF,
   0,
@@ -805,6 +840,16 @@ export var WrappedWorkingKey$: StaticStructureSchema = [3, n0, _WWK,
   [_WKM, _KCV, _WKMF],
   [[() => KeyMaterial, 0], 0, 0], 3
 ];
+export var ZkaDecryptAttributes$: StaticStructureSchema = [3, n0, _ZDA,
+  0,
+  [_Mo, _RV, _IV],
+  [0, [() => ZkaRandomValue, 0], [() => InitializationVectorType, 0]], 2
+];
+export var ZkaEncryptAttributes$: StaticStructureSchema = [3, n0, _ZEA,
+  0,
+  [_Mo, _RV, _IV],
+  [0, [() => ZkaRandomValue, 0], [() => InitializationVectorType, 0]], 1
+];
 var ValidationExceptionFieldList: StaticListSchema = [1, n0, _VEFL,
   0, () => ValidationExceptionField$
 ];
@@ -830,7 +875,7 @@ export var CryptogramAuthResponse$: StaticUnionSchema = [4, n0, _CAR,
 ];
 export var DerivationMethodAttributes$: StaticUnionSchema = [4, n0, _DMA,
   0,
-  [_EC, _A, _V, _E, _Mas],
+  [_EC, _Am, _V, _E, _Mas],
   [[() => EmvCommonAttributes$, 0], [() => AmexAttributes$, 0], [() => VisaAttributes$, 0], [() => Emv2000Attributes$, 0], [() => MasterCardAttributes$, 0]]
 ];
 export var DiffieHellmanDerivationData$: StaticUnionSchema = [4, n0, _DHDD,
@@ -840,8 +885,8 @@ export var DiffieHellmanDerivationData$: StaticUnionSchema = [4, n0, _DHDD,
 ];
 export var EncryptionDecryptionAttributes$: StaticUnionSchema = [4, n0, _EDAn,
   0,
-  [_S, _As, _D, _Em],
-  [[() => SymmetricEncryptionAttributes$, 0], () => AsymmetricEncryptionAttributes$, [() => DukptEncryptionAttributes$, 0], [() => EmvEncryptionAttributes$, 0]]
+  [_S, _As, _D, _Em, _ZE, _ZD],
+  [[() => SymmetricEncryptionAttributes$, 0], () => AsymmetricEncryptionAttributes$, [() => DukptEncryptionAttributes$, 0], [() => EmvEncryptionAttributes$, 0], [() => ZkaEncryptAttributes$, 0], [() => ZkaDecryptAttributes$, 0]]
 ];
 export var IncomingKeyMaterial$: StaticUnionSchema = [4, n0, _IKM,
   0,
@@ -850,8 +895,8 @@ export var IncomingKeyMaterial$: StaticUnionSchema = [4, n0, _IKM,
 ];
 export var MacAttributes$: StaticUnionSchema = [4, n0, _MA,
   0,
-  [_Al, _EM, _DIA, _DIAu, _DC],
-  [0, [() => MacAlgorithmEmv$, 0], () => MacAlgorithmDukpt$, () => MacAlgorithmDukpt$, () => MacAlgorithmDukpt$]
+  [_A, _EM, _DIA, _DIAu, _DC, _ZG, _ZV],
+  [0, [() => MacAlgorithmEmv$, 0], () => MacAlgorithmDukpt$, () => MacAlgorithmDukpt$, () => MacAlgorithmDukpt$, [() => MacAlgorithmZkaGenerate$, 0], [() => MacAlgorithmZkaVerify$, 0]]
 ];
 export var OutgoingKeyMaterial$: StaticUnionSchema = [4, n0, _OKM,
   0,
@@ -880,7 +925,7 @@ export var ReEncryptionAttributes$: StaticUnionSchema = [4, n0, _REA,
 ];
 export var SessionKeyDerivation$: StaticUnionSchema = [4, n0, _SKD,
   0,
-  [_EC, _Mas, _E, _A, _V, _UP],
+  [_EC, _Mas, _E, _Am, _V, _UP],
   [[() => SessionKeyEmvCommon$, 0], [() => SessionKeyMastercard$, 0], [() => SessionKeyEmv2000$, 0], [() => SessionKeyAmex$, 0], [() => SessionKeyVisa$, 0], [() => SessionKeyUnionPay$, 0]]
 ];
 export var SessionKeyDerivationValue$: StaticUnionSchema = [4, n0, _SKDV,

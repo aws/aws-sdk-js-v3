@@ -1,5 +1,6 @@
 // smithy-typescript generated code
 export * from "./AddLFTagsToResourceCommand";
+export * from "./AnalyzeAccessCommand";
 export * from "./AssumeDecoratedRoleWithSAMLCommand";
 export * from "./AttachRLSPolicyCommand";
 export * from "./BatchGrantPermissionsCommand";

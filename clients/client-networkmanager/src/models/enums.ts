@@ -85,6 +85,25 @@ export type AttachmentState = (typeof AttachmentState)[keyof typeof AttachmentSt
  * @public
  * @enum
  */
+export const ErrorReasonCode = {
+  NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED: "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+  NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE: "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE",
+  NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED: "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+  NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED: "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED",
+  NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED: "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED",
+  NOT_IN_OWNER_ORGANIZATION: "NOT_IN_OWNER_ORGANIZATION",
+  SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR: "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+  SCOPE_OWNER_NOT_ORGANIZATION_MEMBER: "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+} as const;
+/**
+ * @public
+ */
+export type ErrorReasonCode = (typeof ErrorReasonCode)[keyof typeof ErrorReasonCode];
+
+/**
+ * @public
+ * @enum
+ */
 export const ValidationExceptionReason = {
   CANNOT_PARSE: "CannotParse",
   FIELD_VALIDATION_FAILED: "FieldValidationFailed",
@@ -158,6 +177,45 @@ export const LinkAssociationState = {
  * @public
  */
 export type LinkAssociationState = (typeof LinkAssociationState)[keyof typeof LinkAssociationState];
+
+/**
+ * @public
+ * @enum
+ */
+export const NetworkScopePrincipalState = {
+  ASSOCIATED: "ASSOCIATED",
+  ASSOCIATING: "ASSOCIATING",
+  DISASSOCIATED: "DISASSOCIATED",
+  DISASSOCIATING: "DISASSOCIATING",
+  FAILED: "FAILED",
+  INACTIVE: "INACTIVE",
+} as const;
+/**
+ * @public
+ */
+export type NetworkScopePrincipalState = (typeof NetworkScopePrincipalState)[keyof typeof NetworkScopePrincipalState];
+
+/**
+ * @public
+ * @enum
+ */
+export const NetworkScopePrincipalStateReasonCode = {
+  NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED: "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+  NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE: "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE",
+  NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED: "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED",
+  NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED: "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+  NOT_IN_OWNER_ORGANIZATION: "NOT_IN_OWNER_ORGANIZATION",
+  ORGANIZATIONAL_UNIT_DELETED: "ORGANIZATIONAL_UNIT_DELETED",
+  ORGANIZATION_ACCESS_LOST: "ORGANIZATION_ACCESS_LOST",
+  REGION_NOT_ENABLED: "REGION_NOT_ENABLED",
+  SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR: "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+  SCOPE_OWNER_NOT_ORGANIZATION_MEMBER: "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+} as const;
+/**
+ * @public
+ */
+export type NetworkScopePrincipalStateReasonCode =
+  (typeof NetworkScopePrincipalStateReasonCode)[keyof typeof NetworkScopePrincipalStateReasonCode];
 
 /**
  * @public
@@ -468,6 +526,21 @@ export type CoreNetworkPolicyAlias = (typeof CoreNetworkPolicyAlias)[keyof typeo
  * @public
  * @enum
  */
+export const DryRunState = {
+  AVAILABLE: "AVAILABLE",
+  FAILED: "FAILED",
+  PENDING: "PENDING",
+  STALE: "STALE",
+} as const;
+/**
+ * @public
+ */
+export type DryRunState = (typeof DryRunState)[keyof typeof DryRunState];
+
+/**
+ * @public
+ * @enum
+ */
 export const NatGatewaySupportValue = {
   DISABLE: "DISABLE",
   ENABLE: "ENABLE",
@@ -526,6 +599,55 @@ export type LinkState = (typeof LinkState)[keyof typeof LinkState];
  * @public
  * @enum
  */
+export const NetworkScopeAccessMode = {
+  ACCOUNTS: "ACCOUNTS",
+  ORGANIZATIONS: "ORGANIZATIONS",
+} as const;
+/**
+ * @public
+ */
+export type NetworkScopeAccessMode = (typeof NetworkScopeAccessMode)[keyof typeof NetworkScopeAccessMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const NetworkScopeState = {
+  AVAILABLE: "AVAILABLE",
+  DELETED: "DELETED",
+  DELETING: "DELETING",
+  FAILED: "FAILED",
+  PENDING: "PENDING",
+  UPDATING: "UPDATING",
+} as const;
+/**
+ * @public
+ */
+export type NetworkScopeState = (typeof NetworkScopeState)[keyof typeof NetworkScopeState];
+
+/**
+ * @public
+ * @enum
+ */
+export const NetworkScopeStateReasonCode = {
+  NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED: "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+  NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED: "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+  NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED: "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED",
+  NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED: "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED",
+  PRINCIPALS_NOT_FULLY_COVERED: "PRINCIPALS_NOT_FULLY_COVERED",
+  SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR: "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+  SCOPE_OWNER_NOT_ORGANIZATION_MEMBER: "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+} as const;
+/**
+ * @public
+ */
+export type NetworkScopeStateReasonCode =
+  (typeof NetworkScopeStateReasonCode)[keyof typeof NetworkScopeStateReasonCode];
+
+/**
+ * @public
+ * @enum
+ */
 export const SiteState = {
   available: "AVAILABLE",
   deleting: "DELETING",
@@ -536,6 +658,97 @@ export const SiteState = {
  * @public
  */
 export type SiteState = (typeof SiteState)[keyof typeof SiteState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseLicenseModel = {
+  AWS_MARKETPLACE: "AWS_MARKETPLACE",
+  BRING_YOUR_OWN_LICENSE: "BRING_YOUR_OWN_LICENSE",
+} as const;
+/**
+ * @public
+ */
+export type SseLicenseModel = (typeof SseLicenseModel)[keyof typeof SseLicenseModel];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectPartnerLinkStatus = {
+  LINKED: "LINKED",
+  NOT_LINKED: "NOT_LINKED",
+  PENDING: "PENDING",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectPartnerLinkStatus =
+  (typeof SseConnectPartnerLinkStatus)[keyof typeof SseConnectPartnerLinkStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectPeerHealthStatus = {
+  HEALTHY: "HEALTHY",
+  UNHEALTHY: "UNHEALTHY",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectPeerHealthStatus = (typeof SseConnectPeerHealthStatus)[keyof typeof SseConnectPeerHealthStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectState = {
+  AVAILABLE: "AVAILABLE",
+  CREATING: "CREATING",
+  DELETED: "DELETED",
+  DELETING: "DELETING",
+  FAILED: "FAILED",
+  UPDATING: "UPDATING",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectState = (typeof SseConnectState)[keyof typeof SseConnectState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectTransitGatewayAttachmentState = {
+  AVAILABLE: "AVAILABLE",
+  CREATING: "CREATING",
+  DELETED: "DELETED",
+  DELETING: "DELETING",
+  FAILED: "FAILED",
+  PENDING_ATTACHMENT_ACCEPTANCE: "PENDING_ATTACHMENT_ACCEPTANCE",
+  REJECTED: "REJECTED",
+  UPDATING: "UPDATING",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectTransitGatewayAttachmentState =
+  (typeof SseConnectTransitGatewayAttachmentState)[keyof typeof SseConnectTransitGatewayAttachmentState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectTransitGatewayAttachmentStateReasonCode = {
+  TRANSIT_GATEWAY_OWNER_REJECTED: "TRANSIT_GATEWAY_OWNER_REJECTED",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectTransitGatewayAttachmentStateReasonCode =
+  (typeof SseConnectTransitGatewayAttachmentStateReasonCode)[keyof typeof SseConnectTransitGatewayAttachmentStateReasonCode];
 
 /**
  * @public
@@ -605,9 +818,25 @@ export type TransitGatewayRegistrationState =
  * @public
  * @enum
  */
+export const DryRunChangeState = {
+  ADDED: "ADDED",
+  NO_CHANGES: "NO_CHANGES",
+  REMOVED: "REMOVED",
+  UPDATED: "UPDATED",
+} as const;
+/**
+ * @public
+ */
+export type DryRunChangeState = (typeof DryRunChangeState)[keyof typeof DryRunChangeState];
+
+/**
+ * @public
+ * @enum
+ */
 export const RouteState = {
   ACTIVE: "ACTIVE",
   BLACKHOLE: "BLACKHOLE",
+  PENDING_DEPLOYMENT: "PENDING_DEPLOYMENT",
 } as const;
 /**
  * @public
@@ -692,3 +921,29 @@ export const RouteAnalysisStatus = {
  * @public
  */
 export type RouteAnalysisStatus = (typeof RouteAnalysisStatus)[keyof typeof RouteAnalysisStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseRouteType = {
+  DEFAULT: "DEFAULT",
+  SNAT: "SNAT",
+} as const;
+/**
+ * @public
+ */
+export type SseRouteType = (typeof SseRouteType)[keyof typeof SseRouteType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectRouteSource = {
+  ATTACHED_NETWORK: "ATTACHED_NETWORK",
+  SSE: "SSE",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectRouteSource = (typeof SseConnectRouteSource)[keyof typeof SseConnectRouteSource];

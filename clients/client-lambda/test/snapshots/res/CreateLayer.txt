@@ -1,0 +1,65 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/json
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{}
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/json
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{
+  "LayerName": "__LayerName__",
+  "LayerArn": "__LayerArn__",
+  "Description": "__Description__",
+  "State": "__State__",
+  "LastModified": "__LastModified__",
+  "StateReason": "__StateReason__",
+  "StateReasonCode": "__StateReasonCode__",
+  "LastUpdateStatus": "__LastUpdateStatus__",
+  "LastUpdateStatusReason": "__LastUpdateStatusReason__",
+  "LastUpdateStatusReasonCode": "__LastUpdateStatusReasonCode__"
+}
+
+
+--- [output object] ---
+{
+  LayerName: "__LayerName__",
+  LayerArn: "__LayerArn__",
+  Description: "__Description__",
+  State: "__State__",
+  LastModified: "__LastModified__",
+  StateReason: "__StateReason__",
+  StateReasonCode: "__StateReasonCode__",
+  LastUpdateStatus: "__LastUpdateStatus__",
+  LastUpdateStatusReason: "__LastUpdateStatusReason__",
+  LastUpdateStatusReasonCode: "__LastUpdateStatusReasonCode__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

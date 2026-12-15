@@ -41,7 +41,7 @@ export interface DescribeBackupVaultCommandOutput extends DescribeBackupVaultOut
  * // { // DescribeBackupVaultOutput
  * //   BackupVaultName: "STRING_VALUE",
  * //   BackupVaultArn: "STRING_VALUE",
- * //   VaultType: "BACKUP_VAULT" || "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" || "RESTORE_ACCESS_BACKUP_VAULT",
+ * //   VaultType: "BACKUP_VAULT" || "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" || "RESTORE_ACCESS_BACKUP_VAULT" || "LOCAL_BACKUP_VAULT",
  * //   VaultState: "CREATING" || "AVAILABLE" || "FAILED",
  * //   EncryptionKeyArn: "STRING_VALUE",
  * //   CreationDate: new Date("TIMESTAMP"),
@@ -62,6 +62,7 @@ export interface DescribeBackupVaultCommandOutput extends DescribeBackupVaultOut
  * //     ExpiryDate: new Date("TIMESTAMP"),
  * //   },
  * //   EncryptionKeyType: "AWS_OWNED_KMS_KEY" || "CUSTOMER_MANAGED_KMS_KEY",
+ * //   ApplianceArn: "STRING_VALUE",
  * // };
  *
  * ```

@@ -39,11 +39,11 @@ export interface CreateTransitGatewayMeteringPolicyEntryCommandOutput extends Cr
  *   TransitGatewayMeteringPolicyId: "STRING_VALUE", // required
  *   PolicyRuleNumber: Number("int"), // required
  *   SourceTransitGatewayAttachmentId: "STRING_VALUE",
- *   SourceTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ *   SourceTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  *   SourceCidrBlock: "STRING_VALUE",
  *   SourcePortRange: "STRING_VALUE",
  *   DestinationTransitGatewayAttachmentId: "STRING_VALUE",
- *   DestinationTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ *   DestinationTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  *   DestinationCidrBlock: "STRING_VALUE",
  *   DestinationPortRange: "STRING_VALUE",
  *   Protocol: "STRING_VALUE",
@@ -61,11 +61,11 @@ export interface CreateTransitGatewayMeteringPolicyEntryCommandOutput extends Cr
  * //     UpdateEffectiveAt: new Date("TIMESTAMP"),
  * //     MeteringPolicyRule: { // TransitGatewayMeteringPolicyRule
  * //       SourceTransitGatewayAttachmentId: "STRING_VALUE",
- * //       SourceTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //       SourceTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //       SourceCidrBlock: "STRING_VALUE",
  * //       SourcePortRange: "STRING_VALUE",
  * //       DestinationTransitGatewayAttachmentId: "STRING_VALUE",
- * //       DestinationTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //       DestinationTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //       DestinationCidrBlock: "STRING_VALUE",
  * //       DestinationPortRange: "STRING_VALUE",
  * //       Protocol: "STRING_VALUE",

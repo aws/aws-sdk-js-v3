@@ -26,4 +26,19 @@ describe(CredentialDaemonProviderError.name, () => {
     expect(error.code).toBe(code);
     expect(error.tryNextLink).toBe(false);
   });
+
+  it.each([
+    ["REAUTH_REQUIRED", true],
+    ["CREDENTIAL_NOT_FOUND", true],
+    ["UNSUPPORTED_MATERIAL", true],
+    ["INVALID_CONFIG", true],
+    ["UNSUPPORTED_PLATFORM", true],
+    ["NOT_RUNNING", false],
+    ["REQUEST_REJECTED", false],
+    ["PROTOCOL_ERROR", false],
+  ] as const)("code %s is non-recoverable for credential refresh: %s", (code, nonRecoverable) => {
+    // The marker the credential refresh lifecycle reads.
+    const error = new CredentialDaemonProviderError("message", code) as any;
+    expect(error[Symbol.for("unrecoverable")] === true).toBe(nonRecoverable);
+  });
 });

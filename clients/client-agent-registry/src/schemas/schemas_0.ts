@@ -27,13 +27,17 @@ const _MFE = "MetadataFilterExpression";
 const _MSAD = "McpServerAdditionalData";
 const _MSD = "McpServerDescriptor";
 const _MTD = "McpToolsDescriptor";
+const _PDU = "PresignedDownloadUrl";
 const _RNFE = "ResourceNotFoundException";
+const _RRAD = "RegistryRecordArtifactDownload";
 const _RRE = "RegistryRecordsEntry";
 const _RREL = "RegistryRecordsEntryList";
 const _RRF = "RegistryRecordFilter";
 const _RRFL = "RegistryRecordFilterList";
 const _RRS = "RegistryRecordSummary";
 const _RRSL = "RegistryRecordSummaryList";
+const _SACAD = "SignatureAgentCardAdditionalData";
+const _SACD = "SignatureAgentCardDescriptor";
 const _SDRR = "SearchDiscoverableRegistryRecords";
 const _SDRRR = "SearchDiscoverableRegistryRecordsRequest";
 const _SDRRRe = "SearchDiscoverableRegistryRecordsResponse";
@@ -47,14 +51,17 @@ const _a = "agui";
 const _aAC = "a2aAgentCard";
 const _aD = "additionalData";
 const _aSD = "agentSkillsDefinition";
+const _ar = "artifact";
 const _c = "client";
 const _cA = "createdAt";
 const _cM = "customMetadata";
+const _ca = "category";
 const _cu = "custom";
 const _d = "data";
 const _dN = "displayName";
 const _dSV = "dataSchemaVersion";
 const _dT = "descriptorTypes";
+const _dU = "downloadUrl";
 const _de = "description";
 const _des = "descriptors";
 const _e = "error";
@@ -82,9 +89,12 @@ const _rR = "registryRecords";
 const _rT = "recordType";
 const _rV = "recordVersion";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.agentregistry";
+const _sAC = "signatureAgentCard";
 const _sM = "skillMd";
 const _sQ = "searchQuery";
+const _sT = "searchType";
 const _se = "server";
+const _sh = "sha256";
 const _so = "source";
 const _st = "status";
 const _t = "tools";
@@ -167,6 +177,7 @@ var CustomMetadataDocument: StaticSimpleSchema = [0, n0, _CMD, 8, 15];
 var Description: StaticSimpleSchema = [0, n0, _D, 8, 0];
 var DescriptorData: StaticSimpleSchema = [0, n0, _DD, 8, 0];
 var MetadataFilterExpression: StaticSimpleSchema = [0, n0, _MFE, 8, 15];
+var PresignedDownloadUrl: StaticSimpleSchema = [0, n0, _PDU, 8, 0];
 var SearchQuery: StaticSimpleSchema = [0, n0, _SQ, 8, 0];
 export var A2aAgentCardDescriptor$: StaticStructureSchema = [3, n0, _AACD,
   0,
@@ -215,8 +226,8 @@ export var CustomDescriptor$: StaticStructureSchema = [3, n0, _CD,
 ];
 export var Descriptors$: StaticStructureSchema = [3, n0, _De,
   0,
-  [_mS, _aAC, _aSD, _cu, _h, _a],
-  [[() => McpServerDescriptor$, 0], [() => A2aAgentCardDescriptor$, 0], [() => AgentSkillsDefinitionDescriptor$, 0], [() => CustomDescriptor$, 0], () => HttpDescriptor$, () => AgUiDescriptor$]
+  [_mS, _aAC, _aSD, _cu, _h, _a, _sAC],
+  [[() => McpServerDescriptor$, 0], [() => A2aAgentCardDescriptor$, 0], [() => AgentSkillsDefinitionDescriptor$, 0], [() => CustomDescriptor$, 0], () => HttpDescriptor$, () => AgUiDescriptor$, [() => SignatureAgentCardDescriptor$, 0]]
 ];
 export var DescriptorSource$: StaticStructureSchema = [3, n0, _DS,
   0,
@@ -263,6 +274,11 @@ export var McpToolsDescriptor$: StaticStructureSchema = [3, n0, _MTD,
   [_d, _dSV],
   [[() => DescriptorData, 0], 0]
 ];
+export var RegistryRecordArtifactDownload$: StaticStructureSchema = [3, n0, _RRAD,
+  0,
+  [_sh, _dU],
+  [0, [() => PresignedDownloadUrl, 0]]
+];
 export var RegistryRecordFilter$: StaticStructureSchema = [3, n0, _RRF,
   0,
   [_n, _v],
@@ -275,18 +291,28 @@ export var RegistryRecordsEntry$: StaticStructureSchema = [3, n0, _RRE,
 ];
 export var RegistryRecordSummary$: StaticStructureSchema = [3, n0, _RRS,
   0,
-  [_rA, _rAe, _rIe, _n, _rT, _des, _rV, _st, _cA, _uA, _de, _dN, _cM],
-  [0, 0, 0, 0, 0, [() => Descriptors$, 0], 0, 0, 5, 5, [() => Description, 0], 0, [() => CustomMetadataDocument, 0]], 10
+  [_rA, _rAe, _rIe, _n, _rT, _des, _rV, _st, _cA, _uA, _de, _dN, _cM, _ar],
+  [0, 0, 0, 0, 0, [() => Descriptors$, 0], 0, 0, 5, 5, [() => Description, 0], 0, [() => CustomMetadataDocument, 0], [() => RegistryRecordArtifactDownload$, 0]], 10
 ];
 export var SearchDiscoverableRegistryRecordsRequest$: StaticStructureSchema = [3, n0, _SDRRR,
   0,
-  [_sQ, _rIeg, _mR, _f],
-  [[() => SearchQuery, 0], 64 | 0, 1, [() => MetadataFilterExpression, 0]], 2
+  [_sQ, _rIeg, _mR, _f, _sT, _nT],
+  [[() => SearchQuery, 0], 64 | 0, 1, [() => MetadataFilterExpression, 0], 0, 0], 2
 ];
 export var SearchDiscoverableRegistryRecordsResponse$: StaticStructureSchema = [3, n0, _SDRRRe,
   0,
-  [_rR],
-  [[() => RegistryRecordSummaryList, 0]], 1
+  [_rR, _sT, _nT],
+  [[() => RegistryRecordSummaryList, 0], 0, 0], 1
+];
+export var SignatureAgentCardAdditionalData$: StaticStructureSchema = [3, n0, _SACAD,
+  0,
+  [_ca],
+  [0]
+];
+export var SignatureAgentCardDescriptor$: StaticStructureSchema = [3, n0, _SACD,
+  0,
+  [_d, _dSV, _so, _aD],
+  [[() => DescriptorData, 0], 0, () => DescriptorSource$, () => SignatureAgentCardAdditionalData$]
 ];
 export var ValidationExceptionField$: StaticStructureSchema = [3, n0, _VEF,
   0,

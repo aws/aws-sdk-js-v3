@@ -656,6 +656,63 @@ export type SessionState = (typeof SessionState)[keyof typeof SessionState];
  * @public
  * @enum
  */
+export const SystemTablesPlatform = {
+  EMR_EC2: "EMR_EC2",
+  EMR_EKS: "EMR_EKS",
+  EMR_SERVERLESS: "EMR_SERVERLESS",
+} as const;
+/**
+ * @public
+ */
+export type SystemTablesPlatform = (typeof SystemTablesPlatform)[keyof typeof SystemTablesPlatform];
+
+/**
+ * @public
+ * @enum
+ */
+export const SystemTablesMode = {
+  ALL: "ALL",
+  NONE: "NONE",
+} as const;
+/**
+ * @public
+ */
+export type SystemTablesMode = (typeof SystemTablesMode)[keyof typeof SystemTablesMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const SystemTableStatus = {
+  ACTIVE: "ACTIVE",
+  DISABLED: "DISABLED",
+  FAILED: "FAILED",
+  PROVISIONING: "PROVISIONING",
+} as const;
+/**
+ * @public
+ */
+export type SystemTableStatus = (typeof SystemTableStatus)[keyof typeof SystemTableStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SystemTableType = {
+  JOB_LIFECYCLE: "JOB_LIFECYCLE",
+  JOB_RUNS: "JOB_RUNS",
+  SESSIONS: "SESSIONS",
+  SESSION_LIFECYCLE: "SESSION_LIFECYCLE",
+} as const;
+/**
+ * @public
+ */
+export type SystemTableType = (typeof SystemTableType)[keyof typeof SystemTableType];
+
+/**
+ * @public
+ * @enum
+ */
 export const InstanceFleetState = {
   BOOTSTRAPPING: "BOOTSTRAPPING",
   PROVISIONING: "PROVISIONING",

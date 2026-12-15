@@ -82,6 +82,62 @@ export type InclusionAnnotationValue = (typeof InclusionAnnotationValue)[keyof t
  * @public
  * @enum
  */
+export const ExportSetting = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type ExportSetting = (typeof ExportSetting)[keyof typeof ExportSetting];
+
+/**
+ * @public
+ * @enum
+ */
+export const ExportStatus = {
+  DISABLED: "DISABLED",
+  DISABLING: "DISABLING",
+  ENABLED: "ENABLED",
+  ENABLING: "ENABLING",
+  FAILED: "FAILED",
+} as const;
+/**
+ * @public
+ */
+export type ExportStatus = (typeof ExportStatus)[keyof typeof ExportStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const CrawlerProvisioningStatus = {
+  FAILED: "FAILED",
+  PROVISIONED: "PROVISIONED",
+  PROVISIONING: "PROVISIONING",
+} as const;
+/**
+ * @public
+ */
+export type CrawlerProvisioningStatus = (typeof CrawlerProvisioningStatus)[keyof typeof CrawlerProvisioningStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SyncStatus = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type SyncStatus = (typeof SyncStatus)[keyof typeof SyncStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const DataOperation = {
   READ: "READ",
   WRITE: "WRITE",
@@ -146,6 +202,7 @@ export const OAuth2GrantType = {
   CLIENT_CREDENTIALS: "CLIENT_CREDENTIALS",
   JWT_BEARER: "JWT_BEARER",
   REFRESH_TOKEN: "REFRESH_TOKEN",
+  TOKEN_EXCHANGE: "TOKEN_EXCHANGE",
 } as const;
 /**
  * @public
@@ -401,15 +458,25 @@ export type TaskStatusType = (typeof TaskStatusType)[keyof typeof TaskStatusType
 export const WorkerType = {
   G_025X: "G.025X",
   G_12X: "G.12X",
+  G_12X_GRAVITON: "G.12X.GRAVITON",
   G_16X: "G.16X",
+  G_16X_GRAVITON: "G.16X.GRAVITON",
   G_1X: "G.1X",
+  G_1X_GRAVITON: "G.1X.GRAVITON",
   G_2X: "G.2X",
+  G_2X_GRAVITON: "G.2X.GRAVITON",
   G_4X: "G.4X",
+  G_4X_GRAVITON: "G.4X.GRAVITON",
   G_8X: "G.8X",
+  G_8X_GRAVITON: "G.8X.GRAVITON",
   R_1X: "R.1X",
+  R_1X_GRAVITON: "R.1X.GRAVITON",
   R_2X: "R.2X",
+  R_2X_GRAVITON: "R.2X.GRAVITON",
   R_4X: "R.4X",
+  R_4X_GRAVITON: "R.4X.GRAVITON",
   R_8X: "R.8X",
+  R_8X_GRAVITON: "R.8X.GRAVITON",
   Standard: "Standard",
   Z_2X: "Z.2X",
 } as const;
@@ -1849,6 +1916,19 @@ export type BlueprintRunState = (typeof BlueprintRunState)[keyof typeof Blueprin
  * @public
  * @enum
  */
+export const CatalogDiscoveryMode = {
+  OPTED_IN: "OPTED_IN",
+  OPTED_OUT: "OPTED_OUT",
+} as const;
+/**
+ * @public
+ */
+export type CatalogDiscoveryMode = (typeof CatalogDiscoveryMode)[keyof typeof CatalogDiscoveryMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const ColumnStatisticsType = {
   BINARY: "BINARY",
   BOOLEAN: "BOOLEAN",
@@ -1984,35 +2064,6 @@ export const CatalogEncryptionMode = {
  * @public
  */
 export type CatalogEncryptionMode = (typeof CatalogEncryptionMode)[keyof typeof CatalogEncryptionMode];
-
-/**
- * @public
- * @enum
- */
-export const ExportSetting = {
-  DISABLED: "DISABLED",
-  ENABLED: "ENABLED",
-} as const;
-/**
- * @public
- */
-export type ExportSetting = (typeof ExportSetting)[keyof typeof ExportSetting];
-
-/**
- * @public
- * @enum
- */
-export const ExportStatus = {
-  DISABLED: "DISABLED",
-  DISABLING: "DISABLING",
-  ENABLED: "ENABLED",
-  ENABLING: "ENABLING",
-  FAILED: "FAILED",
-} as const;
-/**
- * @public
- */
-export type ExportStatus = (typeof ExportStatus)[keyof typeof ExportStatus];
 
 /**
  * @public
@@ -2440,18 +2491,18 @@ export type IntegrationType = (typeof IntegrationType)[keyof typeof IntegrationT
  * @public
  * @enum
  */
-export const SearchFilterOperator = {
-  equals: "equals",
-  greaterThan: "greaterThan",
-  greaterThanOrEquals: "greaterThanOrEquals",
-  lessThan: "lessThan",
-  lessThanOrEquals: "lessThanOrEquals",
-  notExists: "notExists",
+export const SearchFilterComparator = {
+  EQUALS: "EQUALS",
+  GREATER_THAN: "GREATER_THAN",
+  GREATER_THAN_OR_EQUALS: "GREATER_THAN_OR_EQUALS",
+  LESS_THAN: "LESS_THAN",
+  LESS_THAN_OR_EQUALS: "LESS_THAN_OR_EQUALS",
+  NOT_EXISTS: "NOT_EXISTS",
 } as const;
 /**
  * @public
  */
-export type SearchFilterOperator = (typeof SearchFilterOperator)[keyof typeof SearchFilterOperator];
+export type SearchFilterComparator = (typeof SearchFilterComparator)[keyof typeof SearchFilterComparator];
 
 /**
  * @public

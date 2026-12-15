@@ -37,7 +37,7 @@ export interface CreatePermissionCommandOutput extends __MetadataBearer {}
  *   Principal: "STRING_VALUE", // required
  *   SourceAccount: "STRING_VALUE",
  *   Actions: [ // ActionList // required
- *     "IssueCertificate" || "GetCertificate" || "ListPermissions",
+ *     "IssueCertificate" || "GetCertificate" || "ListPermissions" || "CreateCertificateAuthorityAssociation" || "DescribeCertificateAuthority" || "GetCertificateAuthorityCertificate" || "DeleteCertificateAuthorityAssociation",
  *   ],
  * };
  * const command = new CreatePermissionCommand(input);
@@ -54,6 +54,9 @@ export interface CreatePermissionCommandOutput extends __MetadataBearer {}
  *
  * @throws {@link InvalidArnException} (client fault)
  *  <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
+ *
+ * @throws {@link InvalidRequestException} (client fault)
+ *  <p>The request action cannot be performed or is prohibited.</p>
  *
  * @throws {@link InvalidStateException} (client fault)
  *  <p>The state of the private CA does not allow this action to occur.</p>

@@ -177,6 +177,10 @@ export interface UpdateGatewayCommandOutput extends UpdateGatewayResponse, __Met
  *           ],
  *         },
  *       },
+ *       responseInterceptionMode: "BUFFERED" || "STREAM",
+ *       responseStreamingConfiguration: { // ResponseStreamingConfiguration
+ *         maxEventsPerInvocation: Number("int"),
+ *       },
  *     },
  *   ],
  *   policyEngineConfiguration: { // GatewayPolicyEngineConfiguration
@@ -193,6 +197,7 @@ export interface UpdateGatewayCommandOutput extends UpdateGatewayResponse, __Met
  *       "STRING_VALUE",
  *     ],
  *   },
+ *   workloadIdentityTemplateArn: "STRING_VALUE",
  * };
  * const command = new UpdateGatewayCommand(input);
  * const response = await client.send(command);
@@ -349,6 +354,10 @@ export interface UpdateGatewayCommandOutput extends UpdateGatewayResponse, __Met
  * //           ],
  * //         },
  * //       },
+ * //       responseInterceptionMode: "BUFFERED" || "STREAM",
+ * //       responseStreamingConfiguration: { // ResponseStreamingConfiguration
+ * //         maxEventsPerInvocation: Number("int"),
+ * //       },
  * //     },
  * //   ],
  * //   policyEngineConfiguration: { // GatewayPolicyEngineConfiguration
@@ -369,6 +378,7 @@ export interface UpdateGatewayCommandOutput extends UpdateGatewayResponse, __Met
  * //       "STRING_VALUE",
  * //     ],
  * //   },
+ * //   workloadIdentityTemplateArn: "STRING_VALUE",
  * // };
  *
  * ```

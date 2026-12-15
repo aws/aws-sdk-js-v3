@@ -3,9 +3,11 @@ import type { DocumentType as __DocumentType } from "@smithy/types";
 
 import type {
   AgentSpacePreferenceKey,
+  AgentSpaceRelationshipType,
   ApprovalActionType,
   ApprovalStatus,
   AuthFlow,
+  AwsSourceMode,
   CapabilityType,
   ChatArchiveStatus,
   DayOfWeek,
@@ -21,6 +23,7 @@ import type {
   MonitorAccountType,
   NewRelicRegion,
   OrderType,
+  OrgSourceAccountReasonCode,
   PostRegisterServiceSupportedService,
   Priority,
   PrivateConnectionStatus,
@@ -42,6 +45,18 @@ import type {
   ValidationStatus,
   WebhookType,
 } from "./enums";
+
+/**
+ * <p>Contains the configuration details for a service of type AgentSpace that has been registered.</p>
+ * @public
+ */
+export interface RegisteredAgentSpaceServiceDetails {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
+   * @public
+   */
+  assumableRoleArn: string | undefined;
+}
 
 /**
  * <p>Details specific to a registered Azure DevOps service.</p>
@@ -398,6 +413,7 @@ export interface RegisteredSlackServiceDetails {
  * @public
  */
 export type AdditionalServiceDetails =
+  | AdditionalServiceDetails.AgentspaceMember
   | AdditionalServiceDetails.AzuredevopsMember
   | AdditionalServiceDetails.AzureidentityMember
   | AdditionalServiceDetails.GithubMember
@@ -439,6 +455,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -462,6 +479,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -485,6 +503,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -508,6 +527,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -531,6 +551,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -554,6 +575,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -577,6 +599,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -600,6 +623,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -623,6 +647,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -646,6 +671,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -669,6 +695,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -692,6 +719,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -715,6 +743,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4: RegisteredMCPServerSigV4Details;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -738,6 +767,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent: RegisteredRemoteAgentDetails;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -761,6 +791,31 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4: RegisteredRemoteAgentSigV4Details;
+    agentspace?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The registered AgentSpace service details. This member is present when the associated or registered service is of type AgentSpace.</p>
+   * @public
+   */
+  export interface AgentspaceMember {
+    github?: never;
+    slack?: never;
+    mcpserverdatadog?: never;
+    mcpserver?: never;
+    servicenow?: never;
+    gitlab?: never;
+    mcpserversplunk?: never;
+    mcpservernewrelic?: never;
+    azuredevops?: never;
+    azureidentity?: never;
+    mcpservergrafana?: never;
+    pagerduty?: never;
+    mcpserversigv4?: never;
+    remoteagent?: never;
+    remoteagentsigv4?: never;
+    agentspace: RegisteredAgentSpaceServiceDetails;
     $unknown?: never;
   }
 
@@ -783,6 +838,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown: [string, any];
   }
 
@@ -806,6 +862,7 @@ export namespace AdditionalServiceDetails {
     mcpserversigv4: (value: RegisteredMCPServerSigV4Details) => T;
     remoteagent: (value: RegisteredRemoteAgentDetails) => T;
     remoteagentsigv4: (value: RegisteredRemoteAgentSigV4Details) => T;
+    agentspace: (value: RegisteredAgentSpaceServiceDetails) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -913,6 +970,42 @@ export interface AgentSpace {
    * @public
    */
   preferences?: Partial<Record<AgentSpacePreferenceKey, boolean>> | undefined;
+
+  /**
+   * <p>The Amazon Web Services source mode for the AgentSpace, indicating whether its Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
+   * @public
+   */
+  awsSourceMode?: AwsSourceMode | undefined;
+}
+
+/**
+ * <p>Configuration for linking this AgentSpace to another AgentSpace. Specify the target AgentSpace and the type of relationship to establish.</p>
+ * @public
+ */
+export interface AgentSpaceConfiguration {
+  /**
+   * The Amazon Resource Name (ARN) of the target AgentSpace resource to associate.
+   * @public
+   */
+  targetAgentSpaceArn: string | undefined;
+
+  /**
+   * The type of relationship to establish with the target AgentSpace.
+   * @public
+   */
+  relationshipType: AgentSpaceRelationshipType | undefined;
+
+  /**
+   * The name of the target AgentSpace resource.
+   * @public
+   */
+  targetAgentSpaceName?: string | undefined;
+
+  /**
+   * The description of the target AgentSpace resource.
+   * @public
+   */
+  targetAgentSpaceDescription?: string | undefined;
 }
 
 /**
@@ -997,6 +1090,12 @@ export interface AWSConfiguration {
    * @public
    */
   agentElevatedRoleArnStatus?: ValidationStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Organizations service-managed role that AIDevOps uses to deploy and manage resources across the accounts in your Amazon Web Services Organization.</p>
+   * @public
+   */
+  serviceManagementRoleArn?: string | undefined;
 }
 
 /**
@@ -1601,10 +1700,107 @@ export interface SourceAwsConfiguration {
 }
 
 /**
+ * <p>Describes an issue encountered while deploying or evaluating an Amazon Web Services Organization source configuration.</p>
+ * @public
+ */
+export interface OrgSourceIssue {
+  /**
+   * <p>A code that identifies the reason for the issue.</p>
+   * @public
+   */
+  reasonCode: OrgSourceAccountReasonCode | undefined;
+
+  /**
+   * <p>The number of accounts affected by this issue.</p>
+   * @public
+   */
+  accountCount: number | undefined;
+
+  /**
+   * <p>The Amazon Web Services account IDs affected by this issue.</p>
+   * @public
+   */
+  accountIds: string[] | undefined;
+
+  /**
+   * <p>A description of the issue.</p>
+   * @public
+   */
+  message?: string | undefined;
+}
+
+/**
+ * <p>Describes the current rollout state of an Amazon Web Services Organization source configuration, including the number of accounts that have been deployed to and any issues encountered during deployment.</p>
+ * @public
+ */
+export interface OrgSourceDeploymentState {
+  /**
+   * <p>The number of accounts in the targeted Amazon Web Services Organization or organizational unit that have successfully been deployed to.</p>
+   * @public
+   */
+  deployedAccountCount?: number | undefined;
+
+  /**
+   * <p>The issues encountered while deploying the source configuration across the accounts in the Amazon Web Services Organization.</p>
+   * @public
+   */
+  issues?: OrgSourceIssue[] | undefined;
+
+  /**
+   * <p>The timestamp of the most recent evaluation of the organization-wide deployment state.</p>
+   * @public
+   */
+  lastEvaluatedAt?: Date | undefined;
+}
+
+/**
+ * <p>Identifies an Organizations organizational unit and its member accounts that are targeted for source monitoring.</p>
+ * @public
+ */
+export interface SourceAwsOrgUnit {
+  /**
+   * <p>The identifier of the Organizations organizational unit.</p>
+   * @public
+   */
+  organizationalUnitId: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services account IDs that belong to this organizational unit and are targeted for source monitoring.</p>
+   * @public
+   */
+  accountIds?: string[] | undefined;
+}
+
+/**
+ * <p>Configuration for Amazon Web Services Organization-wide source account integration. Use this configuration to monitor Amazon Web Services resources across multiple accounts within an organization or within targeted organizational units.</p>
+ * @public
+ */
+export interface SourceAwsOrgConfiguration {
+  /**
+   * <p>The account type for this configuration. For Amazon Web Services Organization-level configurations, this value is <code>source</code>.</p>
+   * @public
+   */
+  accountType: SourceAccountType | undefined;
+
+  /**
+   * <p>The organizational units within the Amazon Web Services Organization that are targeted for source monitoring.</p>
+   * @public
+   */
+  organizationalUnit: SourceAwsOrgUnit | undefined;
+
+  /**
+   * <p>The current deployment state of the Amazon Web Services Organization-wide source configuration.</p>
+   * @public
+   */
+  deploymentState?: OrgSourceDeploymentState | undefined;
+}
+
+/**
  * <p>Union of all supported service configuration types. Each service has its own specific configuration structure.</p>
  * @public
  */
 export type ServiceConfiguration =
+  | ServiceConfiguration.AgentspaceMember
   | ServiceConfiguration.AwsMember
   | ServiceConfiguration.AzureMember
   | ServiceConfiguration.AzuredevopsMember
@@ -1626,6 +1822,7 @@ export type ServiceConfiguration =
   | ServiceConfiguration.ServicenowMember
   | ServiceConfiguration.SlackMember
   | ServiceConfiguration.SourceAwsMember
+  | ServiceConfiguration.SourceAwsOrgMember
   | ServiceConfiguration.$UnknownMember;
 
 /**
@@ -1638,6 +1835,7 @@ export namespace ServiceConfiguration {
    */
   export interface SourceAwsMember {
     sourceAws: SourceAwsConfiguration;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1657,6 +1855,38 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
+    releaseManagement?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The Amazon Web Services Organization source configuration used to monitor resources across an entire Amazon Web Services Organization or specified organizational units.</p>
+   * @public
+   */
+  export interface SourceAwsOrgMember {
+    sourceAws?: never;
+    sourceAwsOrg: SourceAwsOrgConfiguration;
+    aws?: never;
+    github?: never;
+    slack?: never;
+    dynatrace?: never;
+    servicenow?: never;
+    mcpservernewrelic?: never;
+    mcpserverdatadog?: never;
+    mcpserver?: never;
+    gitlab?: never;
+    mcpserversplunk?: never;
+    eventChannel?: never;
+    azure?: never;
+    azuredevops?: never;
+    mcpservergrafana?: never;
+    pagerduty?: never;
+    mcpserversigv4?: never;
+    remoteagent?: never;
+    remoteagentsigv4?: never;
+    msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1667,6 +1897,7 @@ export namespace ServiceConfiguration {
    */
   export interface AwsMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws: AWSConfiguration;
     github?: never;
     slack?: never;
@@ -1686,6 +1917,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1696,6 +1928,7 @@ export namespace ServiceConfiguration {
    */
   export interface GithubMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github: GitHubConfiguration;
     slack?: never;
@@ -1715,6 +1948,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1725,6 +1959,7 @@ export namespace ServiceConfiguration {
    */
   export interface SlackMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack: SlackConfiguration;
@@ -1744,6 +1979,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1754,6 +1990,7 @@ export namespace ServiceConfiguration {
    */
   export interface DynatraceMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1773,6 +2010,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1783,6 +2021,7 @@ export namespace ServiceConfiguration {
    */
   export interface ServicenowMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1802,6 +2041,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1812,6 +2052,7 @@ export namespace ServiceConfiguration {
    */
   export interface McpservernewrelicMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1831,6 +2072,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1841,6 +2083,7 @@ export namespace ServiceConfiguration {
    */
   export interface McpserverdatadogMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1860,6 +2103,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1870,6 +2114,7 @@ export namespace ServiceConfiguration {
    */
   export interface McpserverMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1889,6 +2134,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1899,6 +2145,7 @@ export namespace ServiceConfiguration {
    */
   export interface GitlabMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1918,6 +2165,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1928,6 +2176,7 @@ export namespace ServiceConfiguration {
    */
   export interface McpserversplunkMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1947,6 +2196,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1957,6 +2207,7 @@ export namespace ServiceConfiguration {
    */
   export interface EventChannelMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1976,6 +2227,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -1986,6 +2238,7 @@ export namespace ServiceConfiguration {
    */
   export interface AzureMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2005,6 +2258,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -2015,6 +2269,7 @@ export namespace ServiceConfiguration {
    */
   export interface AzuredevopsMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2034,6 +2289,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -2044,6 +2300,7 @@ export namespace ServiceConfiguration {
    */
   export interface McpservergrafanaMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2063,6 +2320,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -2073,6 +2331,7 @@ export namespace ServiceConfiguration {
    */
   export interface PagerdutyMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2092,6 +2351,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -2102,6 +2362,7 @@ export namespace ServiceConfiguration {
    */
   export interface Mcpserversigv4Member {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2121,6 +2382,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -2131,6 +2393,7 @@ export namespace ServiceConfiguration {
    */
   export interface RemoteagentMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2150,6 +2413,7 @@ export namespace ServiceConfiguration {
     remoteagent: RemoteAgentConfiguration;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -2160,6 +2424,7 @@ export namespace ServiceConfiguration {
    */
   export interface Remoteagentsigv4Member {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2179,6 +2444,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4: RemoteAgentSigV4Configuration;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -2189,6 +2455,7 @@ export namespace ServiceConfiguration {
    */
   export interface MsteamsMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2208,6 +2475,38 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams: MSTeamsConfiguration;
+    agentspace?: never;
+    releaseManagement?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The configuration for a service of type AgentSpace. Specify this configuration when associating or registering another AgentSpace as a service.</p>
+   * @public
+   */
+  export interface AgentspaceMember {
+    sourceAws?: never;
+    sourceAwsOrg?: never;
+    aws?: never;
+    github?: never;
+    slack?: never;
+    dynatrace?: never;
+    servicenow?: never;
+    mcpservernewrelic?: never;
+    mcpserverdatadog?: never;
+    mcpserver?: never;
+    gitlab?: never;
+    mcpserversplunk?: never;
+    eventChannel?: never;
+    azure?: never;
+    azuredevops?: never;
+    mcpservergrafana?: never;
+    pagerduty?: never;
+    mcpserversigv4?: never;
+    remoteagent?: never;
+    remoteagentsigv4?: never;
+    msteams?: never;
+    agentspace: AgentSpaceConfiguration;
     releaseManagement?: never;
     $unknown?: never;
   }
@@ -2218,6 +2517,7 @@ export namespace ServiceConfiguration {
    */
   export interface ReleaseManagementMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2237,6 +2537,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement: ReleaseManagementConfiguration;
     $unknown?: never;
   }
@@ -2246,6 +2547,7 @@ export namespace ServiceConfiguration {
    */
   export interface $UnknownMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2265,6 +2567,7 @@ export namespace ServiceConfiguration {
     remoteagent?: never;
     remoteagentsigv4?: never;
     msteams?: never;
+    agentspace?: never;
     releaseManagement?: never;
     $unknown: [string, any];
   }
@@ -2275,6 +2578,7 @@ export namespace ServiceConfiguration {
    */
   export interface Visitor<T> {
     sourceAws: (value: SourceAwsConfiguration) => T;
+    sourceAwsOrg: (value: SourceAwsOrgConfiguration) => T;
     aws: (value: AWSConfiguration) => T;
     github: (value: GitHubConfiguration) => T;
     slack: (value: SlackConfiguration) => T;
@@ -2294,6 +2598,7 @@ export namespace ServiceConfiguration {
     remoteagent: (value: RemoteAgentConfiguration) => T;
     remoteagentsigv4: (value: RemoteAgentSigV4Configuration) => T;
     msteams: (value: MSTeamsConfiguration) => T;
+    agentspace: (value: AgentSpaceConfiguration) => T;
     releaseManagement: (value: ReleaseManagementConfiguration) => T;
     _: (name: string, value: any) => T;
   }
@@ -2723,6 +3028,12 @@ export interface CreateAgentSpaceInput {
    * @public
    */
   preferences?: Partial<Record<AgentSpacePreferenceKey, boolean>> | undefined;
+
+  /**
+   * <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
+   * @public
+   */
+  awsSourceMode?: AwsSourceMode | undefined;
 }
 
 /**
@@ -3125,6 +3436,12 @@ export interface UpdateAgentSpaceInput {
    * @public
    */
   preferences?: Partial<Record<AgentSpacePreferenceKey, boolean>> | undefined;
+
+  /**
+   * <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>
+   * @public
+   */
+  awsSourceMode?: AwsSourceMode | undefined;
 }
 
 /**
@@ -3173,6 +3490,18 @@ export interface UpdateOperatorAppIdpConfigOutput {
    * @public
    */
   idp: IdpAuthConfiguration | undefined;
+}
+
+/**
+ * <p>Contains the service details for an AgentSpace integration, including the role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
+ * @public
+ */
+export interface AgentSpaceServiceDetails {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>
+   * @public
+   */
+  assumableRoleArn: string | undefined;
 }
 
 /**
@@ -8404,6 +8733,7 @@ export interface ServiceNowServiceDetails {
  * @public
  */
 export type ServiceDetails =
+  | ServiceDetails.AgentspaceMember
   | ServiceDetails.AzureidentityMember
   | ServiceDetails.DynatraceMember
   | ServiceDetails.EventChannelMember
@@ -8443,6 +8773,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8465,6 +8796,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8487,6 +8819,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8509,6 +8842,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8531,6 +8865,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8553,6 +8888,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8575,6 +8911,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8597,6 +8934,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8619,6 +8957,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8641,6 +8980,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8663,6 +9003,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8685,6 +9026,7 @@ export namespace ServiceDetails {
     mcpserversigv4: MCPServerSigV4ServiceDetails;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8707,6 +9049,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent: RemoteAgentServiceDetails;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown?: never;
   }
 
@@ -8729,6 +9072,30 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4: RemoteAgentSigV4ServiceDetails;
+    agentspace?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The service-specific configuration details to use when registering a service of type AgentSpace.</p>
+   * @public
+   */
+  export interface AgentspaceMember {
+    dynatrace?: never;
+    servicenow?: never;
+    mcpserverdatadog?: never;
+    mcpserver?: never;
+    gitlab?: never;
+    mcpserversplunk?: never;
+    mcpservernewrelic?: never;
+    eventChannel?: never;
+    mcpservergrafana?: never;
+    pagerduty?: never;
+    azureidentity?: never;
+    mcpserversigv4?: never;
+    remoteagent?: never;
+    remoteagentsigv4?: never;
+    agentspace: AgentSpaceServiceDetails;
     $unknown?: never;
   }
 
@@ -8750,6 +9117,7 @@ export namespace ServiceDetails {
     mcpserversigv4?: never;
     remoteagent?: never;
     remoteagentsigv4?: never;
+    agentspace?: never;
     $unknown: [string, any];
   }
 
@@ -8772,6 +9140,7 @@ export namespace ServiceDetails {
     mcpserversigv4: (value: MCPServerSigV4ServiceDetails) => T;
     remoteagent: (value: RemoteAgentServiceDetails) => T;
     remoteagentsigv4: (value: RemoteAgentSigV4ServiceDetails) => T;
+    agentspace: (value: AgentSpaceServiceDetails) => T;
     _: (name: string, value: any) => T;
   }
 }

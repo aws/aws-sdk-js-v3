@@ -261,6 +261,20 @@ export interface CreateTrainingJobCommandOutput extends CreateTrainingJobRespons
  *     ModelPackageGroupArn: "STRING_VALUE", // required
  *     SourceModelPackageArn: "STRING_VALUE",
  *   },
+ *   DetailedObservabilityConfig: { // DetailedObservabilityConfig
+ *     DcgmMetrics: { // DcgmMetrics
+ *       MetricLevel: "DISABLED" || "BASIC" || "ADVANCED", // required
+ *     },
+ *     HostMetrics: { // HostMetrics
+ *       MetricLevel: "DISABLED" || "BASIC" || "ADVANCED", // required
+ *     },
+ *     NcclMetrics: { // NcclMetrics
+ *       MetricLevel: "DISABLED" || "ENABLED", // required
+ *     },
+ *     NetworkMetrics: { // NetworkMetrics
+ *       MetricLevel: "DISABLED" || "ENABLED", // required
+ *     },
+ *   },
  * };
  * const command = new CreateTrainingJobCommand(input);
  * const response = await client.send(command);

@@ -90,6 +90,7 @@ export interface DescribeDBClusterAutomatedBackupsCommandOutput extends DBCluste
  * //           Value: "STRING_VALUE",
  * //         },
  * //       ],
+ * //       CustomDataGroupPresent: true || false,
  * //     },
  * //   ],
  * // };

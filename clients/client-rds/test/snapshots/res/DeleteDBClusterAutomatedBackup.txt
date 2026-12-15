@@ -149,6 +149,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 </Value>
             </Tag>
         </TagList>
+        <CustomDataGroupPresent>
+            false
+        </CustomDataGroupPresent>
     </DBClusterAutomatedBackup>
 </DeleteDBClusterAutomatedBackupResult>
 

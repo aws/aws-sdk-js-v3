@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   RestoreCoreNetworkPolicyVersionRequest,
   RestoreCoreNetworkPolicyVersionResponse,
-} from "../models/models_0";
+} from "../models/models_1";
 import { RestoreCoreNetworkPolicyVersion$ } from "../schemas/schemas_0";
 
 /**
@@ -57,6 +57,9 @@ export interface RestoreCoreNetworkPolicyVersionCommandOutput extends RestoreCor
  * //       },
  * //     ],
  * //     PolicyDocument: "STRING_VALUE",
+ * //     DryRunState: "PENDING" || "AVAILABLE" || "STALE" || "FAILED",
+ * //     DryRunUpdatedAt: new Date("TIMESTAMP"),
+ * //     DryRunFailureReason: "STRING_VALUE",
  * //   },
  * // };
  *

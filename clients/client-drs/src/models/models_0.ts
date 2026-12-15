@@ -22,6 +22,7 @@ import type {
   LaunchActionType,
   LaunchDisposition,
   LaunchStatus,
+  MultiAzEnabledType,
   OriginEnvironment,
   PITPolicyRuleUnits,
   ProductCodeMode,
@@ -1116,6 +1117,12 @@ export interface SourceServer {
    * @public
    */
   agentVersion?: string | undefined;
+
+  /**
+   * <p>Specifies whether Multi-AZ is enabled for the source server.</p>
+   * @public
+   */
+  multiAzEnabledType?: MultiAzEnabledType | undefined;
 }
 
 /**

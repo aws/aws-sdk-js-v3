@@ -23,7 +23,7 @@ export interface CreateEnvironmentCommandInput extends CreateEnvironmentInput {}
 export interface CreateEnvironmentCommandOutput extends CreateEnvironmentOutput, __MetadataBearer {}
 
 /**
- * Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.
+ * <p>Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -60,8 +60,48 @@ export interface CreateEnvironmentCommandOutput extends CreateEnvironmentOutput,
  *         },
  *         scanFrequency: "STRING_VALUE",
  *         patchCreationPolicy: "ENABLED" || "DISABLED",
+ *         focusMode: "COMPREHENSIVE" || "FOCUSED",
+ *         issueBudget: { // IssueBudget
+ *           maxIssuesPerScan: Number("int"), // required
+ *         },
  *       },
  *     },
+ *     pentestConfiguration: { // PentestConfigurationInput
+ *       awsResources: { // PentestAwsResources
+ *         vpcs: [ // PentestVpcs
+ *           { // PentestVpc
+ *             vpcArn: "STRING_VALUE", // required
+ *             securityGroupArns: [ // PentestSecurityGroupArns // required
+ *               "STRING_VALUE",
+ *             ],
+ *             subnetArns: [ // PentestSubnetArns // required
+ *               "STRING_VALUE",
+ *             ],
+ *           },
+ *         ],
+ *         logGroups: [ // PentestLogGroupArns
+ *           "STRING_VALUE",
+ *         ],
+ *         s3Buckets: [ // PentestS3BucketArns
+ *           "STRING_VALUE",
+ *         ],
+ *         secretArns: [ // PentestSecretArns
+ *           "STRING_VALUE",
+ *         ],
+ *         lambdaFunctionArns: [ // PentestLambdaFunctionArns
+ *           "STRING_VALUE",
+ *         ],
+ *         iamRoles: [ // PentestIamRoleArns
+ *           "STRING_VALUE",
+ *         ],
+ *       },
+ *       targetDomainIds: [ // PentestTargetDomainIds
+ *         "STRING_VALUE",
+ *       ],
+ *     },
+ *   },
+ *   tags: { // TagMap
+ *     "<keys>": "STRING_VALUE",
  *   },
  * };
  * const command = new CreateEnvironmentCommand(input);
@@ -71,6 +111,9 @@ export interface CreateEnvironmentCommandOutput extends CreateEnvironmentOutput,
  * //   environmentArn: "STRING_VALUE", // required
  * //   status: "ACTIVE", // required
  * //   createdAt: new Date("TIMESTAMP"), // required
+ * //   tags: { // TagMap
+ * //     "<keys>": "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```
@@ -82,24 +125,25 @@ export interface CreateEnvironmentCommandOutput extends CreateEnvironmentOutput,
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+ *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
  *
  * @throws {@link ConflictException} (client fault)
- *  The request could not be completed due to a conflict with the current state of the resource.
+ *  <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
  *
  * @throws {@link InternalServerException} (server fault)
- *  The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+ *  <p>An unexpected error occurred on the server. Try the request again.</p>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
+ *  <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  The request would exceed a service quota. Review your quota and request an increase if needed.
+ *  <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
  *
  * @throws {@link ThrottlingException} (client fault)
- *  The request was denied due to request throttling.
+ *  <p>The request was denied due to request throttling.</p>
  *
  * @throws {@link ValidationException} (client fault)
+ *  <p>The request isn't valid. Check the request parameters and try again.</p>
  *
  * @throws {@link ContinuumServiceException}
  * <p>Base exception class for all service exceptions from Continuum service.</p>

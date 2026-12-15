@@ -49,6 +49,55 @@ export interface GetPolicyEngineCommandOutput extends GetPolicyEngineResponse, _
  * //   statusReasons: [ // PolicyStatusReasons // required
  * //     "STRING_VALUE",
  * //   ],
+ * //   policyInformationProviderConfiguration: { // PolicyInformationProviderConfigurations
+ * //     "<keys>": { // PolicyInformationProviderConfiguration
+ * //       credentialProvider: { // PolicyInformationProviderCredentialProvider Union: only one key present
+ * //         apiKey: { // PolicyInformationProviderApiKeyCredentialProvider
+ * //           arn: "STRING_VALUE", // required
+ * //         },
+ * //         iam: {},
+ * //       },
+ * //       url: "STRING_VALUE", // required
+ * //       settings: { // PolicyInformationProviderSettings // required
+ * //         "<keys>": "DOCUMENT_VALUE",
+ * //       },
+ * //       providerCapabilities: { // PolicyInformationProviderCapabilities // required
+ * //         "<keys>": { // PolicyInformationProviderCapability
+ * //           argumentTypes: [ // PolicyInformationProviderParameterTypes // required
+ * //             { // PolicyInformationProviderParameterType
+ * //               parameterType: "string" || "integer" || "long" || "bool" || "decimal" || "set" || "record", // required
+ * //               items: {
+ * //                 parameterType: "string" || "integer" || "long" || "bool" || "decimal" || "set" || "record", // required
+ * //                 items: "<PolicyInformationProviderParameterType>",
+ * //                 fields: { // PolicyInformationProviderFields
+ * //                   "<keys>": "<PolicyInformationProviderParameterType>",
+ * //                 },
+ * //                 required: [ // PolicyInformationProviderRequiredFields
+ * //                   "STRING_VALUE",
+ * //                 ],
+ * //               },
+ * //               fields: {
+ * //                 "<keys>": "<PolicyInformationProviderParameterType>",
+ * //               },
+ * //               required: [
+ * //                 "STRING_VALUE",
+ * //               ],
+ * //             },
+ * //           ],
+ * //           outputType: "<PolicyInformationProviderParameterType>", // required
+ * //           availableMethods: { // PolicyInformationProviderMethods
+ * //             "<keys>": { // PolicyInformationProviderMethod
+ * //               inputType: "<PolicyInformationProviderParameterType>", // required
+ * //               argumentTypes: [ // required
+ * //                 "<PolicyInformationProviderParameterType>",
+ * //               ],
+ * //               outputType: "<PolicyInformationProviderParameterType>", // required
+ * //             },
+ * //           },
+ * //         },
+ * //       },
+ * //     },
+ * //   },
  * // };
  *
  * ```

@@ -222,7 +222,6 @@ import type {
 } from "./commands/CreateUserDefinedFunctionCommand";
 import type { CreateWorkflowCommandInput, CreateWorkflowCommandOutput } from "./commands/CreateWorkflowCommand";
 import type { DeleteAssetCommandInput, DeleteAssetCommandOutput } from "./commands/DeleteAssetCommand";
-import type { DeleteAssetTypeCommandInput, DeleteAssetTypeCommandOutput } from "./commands/DeleteAssetTypeCommand";
 import type { DeleteAttachmentCommandInput, DeleteAttachmentCommandOutput } from "./commands/DeleteAttachmentCommand";
 import type { DeleteBlueprintCommandInput, DeleteBlueprintCommandOutput } from "./commands/DeleteBlueprintCommand";
 import type { DeleteCatalogCommandInput, DeleteCatalogCommandOutput } from "./commands/DeleteCatalogCommand";
@@ -352,6 +351,10 @@ import type { GetBlueprintRunCommandInput, GetBlueprintRunCommandOutput } from "
 import type { GetBlueprintRunsCommandInput, GetBlueprintRunsCommandOutput } from "./commands/GetBlueprintRunsCommand";
 import type { GetCatalogCommandInput, GetCatalogCommandOutput } from "./commands/GetCatalogCommand";
 import type {
+  GetCatalogDiscoveryCommandInput,
+  GetCatalogDiscoveryCommandOutput,
+} from "./commands/GetCatalogDiscoveryCommand";
+import type {
   GetCatalogImportStatusCommandInput,
   GetCatalogImportStatusCommandOutput,
 } from "./commands/GetCatalogImportStatusCommand";
@@ -461,6 +464,7 @@ import type {
   GetJobUpgradeAnalysisCommandInput,
   GetJobUpgradeAnalysisCommandOutput,
 } from "./commands/GetJobUpgradeAnalysisCommand";
+import type { GetLineageNodeCommandInput, GetLineageNodeCommandOutput } from "./commands/GetLineageNodeCommand";
 import type { GetMappingCommandInput, GetMappingCommandOutput } from "./commands/GetMappingCommand";
 import type {
   GetMaterializedViewRefreshTaskRunCommandInput,
@@ -518,6 +522,7 @@ import type {
   GetSystemLogsForSessionCommandInput,
   GetSystemLogsForSessionCommandOutput,
 } from "./commands/GetSystemLogsForSessionCommand";
+import type { GetSystemTableCommandInput, GetSystemTableCommandOutput } from "./commands/GetSystemTableCommand";
 import type { GetTableCommandInput, GetTableCommandOutput } from "./commands/GetTableCommand";
 import type {
   GetTableOptimizerCommandInput,
@@ -657,13 +662,17 @@ import type {
   ModifyIntegrationCommandInput,
   ModifyIntegrationCommandOutput,
 } from "./commands/ModifyIntegrationCommand";
+import type { PostLineageEventCommandInput, PostLineageEventCommandOutput } from "./commands/PostLineageEventCommand";
 import type {
   PublishDataQualityResultV2CommandInput,
   PublishDataQualityResultV2CommandOutput,
 } from "./commands/PublishDataQualityResultV2Command";
 import type { PutAssetCommandInput, PutAssetCommandOutput } from "./commands/PutAssetCommand";
-import type { PutAssetTypeCommandInput, PutAssetTypeCommandOutput } from "./commands/PutAssetTypeCommand";
 import type { PutAttachmentCommandInput, PutAttachmentCommandOutput } from "./commands/PutAttachmentCommand";
+import type {
+  PutCatalogDiscoveryCommandInput,
+  PutCatalogDiscoveryCommandOutput,
+} from "./commands/PutCatalogDiscoveryCommand";
 import type {
   PutDataCatalogEncryptionSettingsCommandInput,
   PutDataCatalogEncryptionSettingsCommandOutput,
@@ -860,6 +869,10 @@ import type {
   UpdateSourceControlFromJobCommandInput,
   UpdateSourceControlFromJobCommandOutput,
 } from "./commands/UpdateSourceControlFromJobCommand";
+import type {
+  UpdateSystemTableCommandInput,
+  UpdateSystemTableCommandOutput,
+} from "./commands/UpdateSystemTableCommand";
 import type { UpdateTableCommandInput, UpdateTableCommandOutput } from "./commands/UpdateTableCommand";
 import type {
   UpdateTableOptimizerCommandInput,
@@ -950,7 +963,6 @@ export type ServiceInputTypes =
   | CreateUserDefinedFunctionCommandInput
   | CreateWorkflowCommandInput
   | DeleteAssetCommandInput
-  | DeleteAssetTypeCommandInput
   | DeleteAttachmentCommandInput
   | DeleteBlueprintCommandInput
   | DeleteCatalogCommandInput
@@ -1001,6 +1013,7 @@ export type ServiceInputTypes =
   | GetBlueprintRunCommandInput
   | GetBlueprintRunsCommandInput
   | GetCatalogCommandInput
+  | GetCatalogDiscoveryCommandInput
   | GetCatalogImportStatusCommandInput
   | GetCatalogsCommandInput
   | GetClassifierCommandInput
@@ -1045,6 +1058,7 @@ export type ServiceInputTypes =
   | GetJobRunsCommandInput
   | GetJobUpgradeAnalysisCommandInput
   | GetJobsCommandInput
+  | GetLineageNodeCommandInput
   | GetMLTaskRunCommandInput
   | GetMLTaskRunsCommandInput
   | GetMLTransformCommandInput
@@ -1069,6 +1083,7 @@ export type ServiceInputTypes =
   | GetStatementCommandInput
   | GetSystemLogsForJobRunCommandInput
   | GetSystemLogsForSessionCommandInput
+  | GetSystemTableCommandInput
   | GetTableCommandInput
   | GetTableOptimizerCommandInput
   | GetTableVersionCommandInput
@@ -1124,10 +1139,11 @@ export type ServiceInputTypes =
   | ListUsageProfilesCommandInput
   | ListWorkflowsCommandInput
   | ModifyIntegrationCommandInput
+  | PostLineageEventCommandInput
   | PublishDataQualityResultV2CommandInput
   | PutAssetCommandInput
-  | PutAssetTypeCommandInput
   | PutAttachmentCommandInput
+  | PutCatalogDiscoveryCommandInput
   | PutDataCatalogEncryptionSettingsCommandInput
   | PutDataCatalogExportConfigurationCommandInput
   | PutDataQualityProfileAnnotationCommandInput
@@ -1198,6 +1214,7 @@ export type ServiceInputTypes =
   | UpdateRegistryCommandInput
   | UpdateSchemaCommandInput
   | UpdateSourceControlFromJobCommandInput
+  | UpdateSystemTableCommandInput
   | UpdateTableCommandInput
   | UpdateTableOptimizerCommandInput
   | UpdateTriggerCommandInput
@@ -1269,7 +1286,6 @@ export type ServiceOutputTypes =
   | CreateUserDefinedFunctionCommandOutput
   | CreateWorkflowCommandOutput
   | DeleteAssetCommandOutput
-  | DeleteAssetTypeCommandOutput
   | DeleteAttachmentCommandOutput
   | DeleteBlueprintCommandOutput
   | DeleteCatalogCommandOutput
@@ -1320,6 +1336,7 @@ export type ServiceOutputTypes =
   | GetBlueprintRunCommandOutput
   | GetBlueprintRunsCommandOutput
   | GetCatalogCommandOutput
+  | GetCatalogDiscoveryCommandOutput
   | GetCatalogImportStatusCommandOutput
   | GetCatalogsCommandOutput
   | GetClassifierCommandOutput
@@ -1364,6 +1381,7 @@ export type ServiceOutputTypes =
   | GetJobRunsCommandOutput
   | GetJobUpgradeAnalysisCommandOutput
   | GetJobsCommandOutput
+  | GetLineageNodeCommandOutput
   | GetMLTaskRunCommandOutput
   | GetMLTaskRunsCommandOutput
   | GetMLTransformCommandOutput
@@ -1388,6 +1406,7 @@ export type ServiceOutputTypes =
   | GetStatementCommandOutput
   | GetSystemLogsForJobRunCommandOutput
   | GetSystemLogsForSessionCommandOutput
+  | GetSystemTableCommandOutput
   | GetTableCommandOutput
   | GetTableOptimizerCommandOutput
   | GetTableVersionCommandOutput
@@ -1443,10 +1462,11 @@ export type ServiceOutputTypes =
   | ListUsageProfilesCommandOutput
   | ListWorkflowsCommandOutput
   | ModifyIntegrationCommandOutput
+  | PostLineageEventCommandOutput
   | PublishDataQualityResultV2CommandOutput
   | PutAssetCommandOutput
-  | PutAssetTypeCommandOutput
   | PutAttachmentCommandOutput
+  | PutCatalogDiscoveryCommandOutput
   | PutDataCatalogEncryptionSettingsCommandOutput
   | PutDataCatalogExportConfigurationCommandOutput
   | PutDataQualityProfileAnnotationCommandOutput
@@ -1517,6 +1537,7 @@ export type ServiceOutputTypes =
   | UpdateRegistryCommandOutput
   | UpdateSchemaCommandOutput
   | UpdateSourceControlFromJobCommandOutput
+  | UpdateSystemTableCommandOutput
   | UpdateTableCommandOutput
   | UpdateTableOptimizerCommandOutput
   | UpdateTriggerCommandOutput

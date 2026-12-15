@@ -41,6 +41,10 @@ import {
   DeleteWhatsAppMessageTemplateCommand,
   DeleteWhatsAppMessageTemplateInput$,
   DeleteWhatsAppMessageTemplateOutput$,
+  DeleteWhatsAppUsername$,
+  DeleteWhatsAppUsernameCommand,
+  DeleteWhatsAppUsernameInput$,
+  DeleteWhatsAppUsernameOutput$,
   DependencyException,
   DependencyException$,
   DeprecateWhatsAppFlow$,
@@ -119,6 +123,10 @@ import {
   ListWhatsAppTemplateLibraryCommand,
   ListWhatsAppTemplateLibraryInput$,
   ListWhatsAppTemplateLibraryOutput$,
+  ListWhatsAppUsernameSuggestions$,
+  ListWhatsAppUsernameSuggestionsCommand,
+  ListWhatsAppUsernameSuggestionsInput$,
+  ListWhatsAppUsernameSuggestionsOutput$,
   MetaFlowApplicationInfo$,
   MetaFlowAsset$,
   MetaFlowCategory,
@@ -198,6 +206,10 @@ import {
   UpdateWhatsAppMessageTemplateCommand,
   UpdateWhatsAppMessageTemplateInput$,
   UpdateWhatsAppMessageTemplateOutput$,
+  UpdateWhatsAppUsername$,
+  UpdateWhatsAppUsernameCommand,
+  UpdateWhatsAppUsernameInput$,
+  UpdateWhatsAppUsernameOutput$,
   ValidationException,
   ValidationException$,
   WabaPhoneNumberSetupFinalization$,
@@ -241,6 +253,8 @@ assert(typeof DeleteWhatsAppMessageMediaCommand === "function");
 assert(typeof DeleteWhatsAppMessageMedia$ === "object");
 assert(typeof DeleteWhatsAppMessageTemplateCommand === "function");
 assert(typeof DeleteWhatsAppMessageTemplate$ === "object");
+assert(typeof DeleteWhatsAppUsernameCommand === "function");
+assert(typeof DeleteWhatsAppUsername$ === "object");
 assert(typeof DeprecateWhatsAppFlowCommand === "function");
 assert(typeof DeprecateWhatsAppFlow$ === "object");
 assert(typeof DisassociateWhatsAppBusinessAccountCommand === "function");
@@ -273,6 +287,8 @@ assert(typeof ListWhatsAppMessageTemplatesCommand === "function");
 assert(typeof ListWhatsAppMessageTemplates$ === "object");
 assert(typeof ListWhatsAppTemplateLibraryCommand === "function");
 assert(typeof ListWhatsAppTemplateLibrary$ === "object");
+assert(typeof ListWhatsAppUsernameSuggestionsCommand === "function");
+assert(typeof ListWhatsAppUsernameSuggestions$ === "object");
 assert(typeof PostWhatsAppMessageMediaCommand === "function");
 assert(typeof PostWhatsAppMessageMedia$ === "object");
 assert(typeof PublishWhatsAppFlowCommand === "function");
@@ -299,6 +315,8 @@ assert(typeof UpdateWhatsAppFlowAssetsCommand === "function");
 assert(typeof UpdateWhatsAppFlowAssets$ === "object");
 assert(typeof UpdateWhatsAppMessageTemplateCommand === "function");
 assert(typeof UpdateWhatsAppMessageTemplate$ === "object");
+assert(typeof UpdateWhatsAppUsernameCommand === "function");
+assert(typeof UpdateWhatsAppUsername$ === "object");
 // structural schemas
 assert(typeof AssociateWhatsAppBusinessAccountInput$ === "object");
 assert(typeof AssociateWhatsAppBusinessAccountOutput$ === "object");
@@ -318,6 +336,8 @@ assert(typeof DeleteWhatsAppMessageMediaInput$ === "object");
 assert(typeof DeleteWhatsAppMessageMediaOutput$ === "object");
 assert(typeof DeleteWhatsAppMessageTemplateInput$ === "object");
 assert(typeof DeleteWhatsAppMessageTemplateOutput$ === "object");
+assert(typeof DeleteWhatsAppUsernameInput$ === "object");
+assert(typeof DeleteWhatsAppUsernameOutput$ === "object");
 assert(typeof DeprecateWhatsAppFlowInput$ === "object");
 assert(typeof DeprecateWhatsAppFlowOutput$ === "object");
 assert(typeof DisassociateWhatsAppBusinessAccountInput$ === "object");
@@ -356,6 +376,8 @@ assert(typeof ListWhatsAppMessageTemplatesInput$ === "object");
 assert(typeof ListWhatsAppMessageTemplatesOutput$ === "object");
 assert(typeof ListWhatsAppTemplateLibraryInput$ === "object");
 assert(typeof ListWhatsAppTemplateLibraryOutput$ === "object");
+assert(typeof ListWhatsAppUsernameSuggestionsInput$ === "object");
+assert(typeof ListWhatsAppUsernameSuggestionsOutput$ === "object");
 assert(typeof MetaFlowApplicationInfo$ === "object");
 assert(typeof MetaFlowAsset$ === "object");
 assert(typeof MetaFlowHealthEntity$ === "object");
@@ -395,6 +417,8 @@ assert(typeof UpdateWhatsAppFlowInput$ === "object");
 assert(typeof UpdateWhatsAppFlowOutput$ === "object");
 assert(typeof UpdateWhatsAppMessageTemplateInput$ === "object");
 assert(typeof UpdateWhatsAppMessageTemplateOutput$ === "object");
+assert(typeof UpdateWhatsAppUsernameInput$ === "object");
+assert(typeof UpdateWhatsAppUsernameOutput$ === "object");
 assert(typeof WabaPhoneNumberSetupFinalization$ === "object");
 assert(typeof WabaSetupFinalization$ === "object");
 assert(typeof WhatsAppBusinessAccountEventDestination$ === "object");

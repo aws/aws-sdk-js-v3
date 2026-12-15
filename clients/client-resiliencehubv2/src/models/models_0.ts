@@ -20,6 +20,7 @@ import type {
   DevOpsAgentInvestigationStatus,
   DevOpsAgentVerdict,
   EksLabelSelectorOperator,
+  EnablementStatus,
   FailureCategory,
   FindingSeverity,
   FindingStatus,
@@ -38,19 +39,31 @@ import type {
   ReportType,
   ResourceDiscoveryErrorCode,
   ResourceDiscoveryRunStatus,
+  ScoreBand,
+  ScoreSignalName,
+  ScoreSignalStatus,
+  ScoringConfigurationScope,
+  ScoringConfigurationSource,
   ServiceEventType,
   ServiceFunctionCriticality,
   ServiceFunctionSource,
+  ServiceScoreEventType,
   SortOrder,
   StopConditionSource,
   SystemEventType,
+  TestBoundary,
+  TestEvaluationCriteria,
   TestRunDependencySource,
+  TestRunReasonCode,
   TestRunSourceEventErrorCode,
   TestRunSourceEventType,
   TestRunSourceType,
   TestRunStatus,
   TestSourceOutcome,
   TestSourceType,
+  TestTemplateEvaluationCriteria,
+  TestTemplateSource,
+  TestTemplateTestBoundary,
   TopologyType,
 } from "./enums";
 
@@ -862,6 +875,12 @@ export interface CreateReportRequest {
   reportType: ReportType | undefined;
 
   /**
+   * <p>The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.</p>
+   * @public
+   */
+  testRunId?: string | undefined;
+
+  /**
    * <p>Idempotency token.</p>
    * @public
    */
@@ -1017,7 +1036,7 @@ export interface CreateReportResponse {
 }
 
 /**
- * <p>The AWS DevOps Agent (DevOps Agent) integration configuration that you supply when creating or updating a service. Connecting a service to a DevOps Agent Agent Space lets DevOps Agent investigate the service's resilience test runs and attach its analysis to the results. Include this block with an Agent Space Amazon Resource Name (ARN) to connect or reconnect the service to an Agent Space. Include it without an Agent Space ARN to disconnect the service. Omit it to leave the existing linkage unchanged.</p>
+ * <p>The Amazon Web Services DevOps Agent (DevOps Agent) integration configuration that you supply when creating or updating a service. Connecting a service to an Agent Space lets DevOps Agent investigate the service's resilience test runs and attach its analysis to the results. Include this block with an Agent Space Amazon Resource Name (ARN) to connect or reconnect the service to an Agent Space. Include it without an Agent Space ARN to disconnect the service. Omit it to leave the existing linkage unchanged.</p>
  * @public
  */
 export interface DevOpsAgentConfiguration {
@@ -1415,6 +1434,207 @@ export interface EffectivePolicyValues {
 }
 
 /**
+ * <p>Contains the data behind the failure mode finding resolution rate signal.</p>
+ * @public
+ */
+export interface FailureModeFindingResolutionRateDetails {
+  /**
+   * <p>The number of resolved findings that the signal counted.</p>
+   * @public
+   */
+  resolvedFindingCount?: number | undefined;
+
+  /**
+   * <p>The total number of days that your team took to resolve those findings.</p>
+   * @public
+   */
+  totalResolutionDays?: number | undefined;
+
+  /**
+   * <p>The number of open findings that the signal counted.</p>
+   * @public
+   */
+  openFindingCount?: number | undefined;
+
+  /**
+   * <p>The total number of days that those findings have been open, counted when the score was calculated.</p>
+   * @public
+   */
+  totalOpenDays?: number | undefined;
+}
+
+/**
+ * <p>Contains the data behind the failure mode finding severity signal.</p>
+ * @public
+ */
+export interface FailureModeFindingSeverityDetails {
+  /**
+   * <p>The number of open high severity findings.</p>
+   * @public
+   */
+  openHighFindingCount?: number | undefined;
+
+  /**
+   * <p>The number of open medium severity findings.</p>
+   * @public
+   */
+  openMediumFindingCount?: number | undefined;
+
+  /**
+   * <p>The number of open low severity findings.</p>
+   * @public
+   */
+  openLowFindingCount?: number | undefined;
+}
+
+/**
+ * <p>Contains the data behind the test run success rate signal.</p>
+ * @public
+ */
+export interface TestRunSuccessRateDetails {
+  /**
+   * <p>The number of recommended test templates whose latest run passed or failed.</p>
+   * @public
+   */
+  totalTestRunCount?: number | undefined;
+
+  /**
+   * <p>The number of recommended test templates whose latest run passed.</p>
+   * @public
+   */
+  passedTestRunCount?: number | undefined;
+}
+
+/**
+ * <p>Contains the data behind the sub-score of a signal.</p>
+ * @public
+ */
+export type ScoreSignalDetails =
+  | ScoreSignalDetails.FailureModeFindingResolutionRateMember
+  | ScoreSignalDetails.FailureModeFindingSeverityMember
+  | ScoreSignalDetails.TestRunSuccessRateMember
+  | ScoreSignalDetails.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ScoreSignalDetails {
+  /**
+   * <p>The data behind the failure mode finding severity signal.</p>
+   * @public
+   */
+  export interface FailureModeFindingSeverityMember {
+    failureModeFindingSeverity: FailureModeFindingSeverityDetails;
+    failureModeFindingResolutionRate?: never;
+    testRunSuccessRate?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The data behind the failure mode finding resolution rate signal.</p>
+   * @public
+   */
+  export interface FailureModeFindingResolutionRateMember {
+    failureModeFindingSeverity?: never;
+    failureModeFindingResolutionRate: FailureModeFindingResolutionRateDetails;
+    testRunSuccessRate?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The data behind the test run success rate signal.</p>
+   * @public
+   */
+  export interface TestRunSuccessRateMember {
+    failureModeFindingSeverity?: never;
+    failureModeFindingResolutionRate?: never;
+    testRunSuccessRate: TestRunSuccessRateDetails;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    failureModeFindingSeverity?: never;
+    failureModeFindingResolutionRate?: never;
+    testRunSuccessRate?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    failureModeFindingSeverity: (value: FailureModeFindingSeverityDetails) => T;
+    failureModeFindingResolutionRate: (value: FailureModeFindingResolutionRateDetails) => T;
+    testRunSuccessRate: (value: TestRunSuccessRateDetails) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Contains one signal that contributes to the resilience score.</p>
+ * @public
+ */
+export interface ScoreSignal {
+  /**
+   * <p>The name of the signal.</p>
+   * @public
+   */
+  name: ScoreSignalName | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight: number | undefined;
+
+  /**
+   * <p>The status of the signal.</p>
+   * @public
+   */
+  status: ScoreSignalStatus | undefined;
+
+  /**
+   * <p>The sub-score of the signal, from 0 to 100.</p>
+   * @public
+   */
+  subScore?: number | undefined;
+
+  /**
+   * <p>The data behind the sub-score of the signal.</p>
+   * @public
+   */
+  details?: ScoreSignalDetails | undefined;
+}
+
+/**
+ * <p>Contains the resilience score of a service and the signals behind it.</p>
+ * @public
+ */
+export interface ResilienceScore {
+  /**
+   * <p>The resilience score of the service, from 0 to 100.</p>
+   * @public
+   */
+  score?: number | undefined;
+
+  /**
+   * <p>The band that the resilience score falls into.</p>
+   * @public
+   */
+  band?: ScoreBand | undefined;
+
+  /**
+   * <p>The signals that make up the resilience score.</p>
+   * @public
+   */
+  signals?: ScoreSignal[] | undefined;
+}
+
+/**
  * <p>Contains the status of resource discovery for a service.</p>
  * @public
  */
@@ -1586,6 +1806,12 @@ export interface Service {
    * @public
    */
   devOpsAgentConfiguration?: DevOpsAgentConfigurationView | undefined;
+
+  /**
+   * <p>The resilience score of the service.</p>
+   * @public
+   */
+  resilienceScore?: ResilienceScore | undefined;
 
   /**
    * <p>The timestamp when the service was created.</p>
@@ -1968,6 +2194,12 @@ export interface CreateTestRequest {
    * @public
    */
   parameters?: Record<string, string[]> | undefined;
+
+  /**
+   * <p>The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.</p>
+   * @public
+   */
+  testTemplateVersion?: string | undefined;
 }
 
 /**
@@ -1992,6 +2224,24 @@ export interface TestAction {
    * @public
    */
   resourceType: string | undefined;
+
+  /**
+   * <p>The name of the action within the test template. Present for custom test templates only.</p>
+   * @public
+   */
+  actionName?: string | undefined;
+
+  /**
+   * <p>The parameters of the FIS action. Present for custom test templates only.</p>
+   * @public
+   */
+  parameters?: Record<string, string> | undefined;
+
+  /**
+   * <p>The names of the actions in the same test template that must finish before this action starts.</p>
+   * @public
+   */
+  startAfter?: string[] | undefined;
 }
 
 /**
@@ -2010,6 +2260,12 @@ export interface Test {
    * @public
    */
   testTemplateArn: string | undefined;
+
+  /**
+   * <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+   * @public
+   */
+  testTemplateVersion?: string | undefined;
 
   /**
    * <p>The ARN of the service the test belongs to.</p>
@@ -2054,6 +2310,24 @@ export interface Test {
   parameters?: Record<string, string[]> | undefined;
 
   /**
+   * <p>How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+   * @public
+   */
+  evaluationCriteria?: TestEvaluationCriteria | undefined;
+
+  /**
+   * <p>The test boundary of the test template that the test was created from. Present for tests created from custom test templates only.</p>
+   * @public
+   */
+  testBoundary?: TestBoundary | undefined;
+
+  /**
+   * <p>The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only.</p>
+   * @public
+   */
+  maxDurationInMinutes?: number | undefined;
+
+  /**
    * <p>The total number of runs of the test.</p>
    * @public
    */
@@ -2081,6 +2355,290 @@ export interface CreateTestResponse {
    * @public
    */
   test: Test | undefined;
+}
+
+/**
+ * <p>Defines a fault action in a custom test template.</p>
+ * @public
+ */
+export interface TestTemplateActionInput {
+  /**
+   * <p>A name for the action that is unique within the test template. The name can have up to 64 characters and can't contain whitespace. Other actions use this name in <code>startAfter</code>.</p>
+   * @public
+   */
+  actionName: string | undefined;
+
+  /**
+   * <p>The identifier of the AWS Fault Injection Service (FIS) action to run, for example <code>aws:ec2:stop-instances</code>.</p>
+   * @public
+   */
+  actionId: string | undefined;
+
+  /**
+   * <p>The parameters of the FIS action, as key-value pairs.</p>
+   * @public
+   */
+  parameters?: Record<string, string> | undefined;
+
+  /**
+   * <p>The names of the actions in the same test template that must finish before this action starts. You can specify up to 9 unique action names, and the actions can't form a loop. If you don't specify any, the action starts when the test run starts.</p>
+   * @public
+   */
+  startAfter?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateTestTemplateRequest {
+  /**
+   * <p>The name of the test template. The name must meet the following requirements:</p> <ul> <li> <p>Contains 2-60 letters, numbers, hyphens, or underscores, and starts with a letter or number.</p> </li> <li> <p>Doesn't start with <code>aws</code>, in any combination of uppercase and lowercase letters.</p> </li> <li> <p>Is unique among the test templates in your account and Region.</p> </li> </ul> <p>You can't change the name after you create the template.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>A description of the test template. You must provide a description, and it can't be blank.</p>
+   * @public
+   */
+  description: string | undefined;
+
+  /**
+   * <p>The scope of the disruption that the test template simulates. You can't change the test boundary after you create the template.</p>
+   * @public
+   */
+  testBoundary: TestTemplateTestBoundary | undefined;
+
+  /**
+   * <p>How AWS Resilience Hub evaluates the runs of tests that you create from this template.</p>
+   * @public
+   */
+  evaluationCriteria: TestTemplateEvaluationCriteria | undefined;
+
+  /**
+   * <p>The fault actions that the test template runs. A template can have up to 10 actions, including wait actions.</p>
+   * @public
+   */
+  actions: TestTemplateActionInput[] | undefined;
+
+  /**
+   * <p>The tags to add to the test template.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. The default is false.</p>
+   * @public
+   */
+  sharingEnabled?: boolean | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error, and returns the test template that the first request created.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * <p>Describes a parameter accepted by a test template.</p>
+ * @public
+ */
+export interface TestTemplateParameter {
+  /**
+   * <p>The name of the parameter.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>A description of the parameter.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The data type of the parameter.</p>
+   * @public
+   */
+  type: ParameterType | undefined;
+
+  /**
+   * <p>Indicates whether the parameter is required.</p>
+   * @public
+   */
+  required: boolean | undefined;
+
+  /**
+   * <p>The default value of the parameter.</p>
+   * @public
+   */
+  defaultValue?: string | undefined;
+
+  /**
+   * <p>The maximum number of values the parameter accepts.</p>
+   * @public
+   */
+  maxValues?: number | undefined;
+}
+
+/**
+ * <p>A pre-configured, AWS recommended test that defines which resilience capability to validate, the fault actions it runs, and the parameters it accepts.</p>
+ * @public
+ */
+export interface TestTemplate {
+  /**
+   * <p>The ARN of the test template.</p>
+   * @public
+   */
+  testTemplateArn: string | undefined;
+
+  /**
+   * <p>The name of the test template.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The scope of the disruption that the test template simulates.</p>
+   * @public
+   */
+  testBoundary?: TestTemplateTestBoundary | undefined;
+
+  /**
+   * <p>How AWS Resilience Hub evaluates the runs of tests that you create from this test template.</p>
+   * @public
+   */
+  evaluationCriteria?: TestTemplateEvaluationCriteria | undefined;
+
+  /**
+   * <p>A description of the test template.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The description of the changes in this version. Absent when the version has no description.</p>
+   * @public
+   */
+  versionDescription?: string | undefined;
+
+  /**
+   * <p>The parameters the test template accepts.</p>
+   * @public
+   */
+  parameters?: TestTemplateParameter[] | undefined;
+
+  /**
+   * <p>The fault actions the test template runs.</p>
+   * @public
+   */
+  actions?: TestAction[] | undefined;
+
+  /**
+   * <p>The maximum duration of a test run, in minutes, calculated from the longest chain of actions in the test template. Present for custom test templates only.</p>
+   * @public
+   */
+  maxDurationInMinutes?: number | undefined;
+
+  /**
+   * <p>The version of the test template. Recommended test templates have a single version, 1.</p>
+   * @public
+   */
+  version?: string | undefined;
+
+  /**
+   * <p>The date and time that the test template was created.</p>
+   * @public
+   */
+  createdAt?: Date | undefined;
+
+  /**
+   * <p>The date and time that the description or organization sharing of the test template was last updated.</p>
+   * @public
+   */
+  updatedAt?: Date | undefined;
+
+  /**
+   * <p>The date and time that this version was created. Absent for version 1. For version 1, see <code>createdAt</code>.</p>
+   * @public
+   */
+  versionCreatedAt?: Date | undefined;
+
+  /**
+   * <p>The tags on the test template. Recommended test templates don't have tags.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+   * @public
+   */
+  sharingEnabled?: boolean | undefined;
+
+  /**
+   * <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+   * @public
+   */
+  organizationId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateTestTemplateResponse {
+  /**
+   * <p>The test template that was created.</p>
+   * @public
+   */
+  testTemplate: TestTemplate | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateTestTemplateVersionRequest {
+  /**
+   * <p>The ARN of the test template to create a version of.</p>
+   * @public
+   */
+  testTemplateArn: string | undefined;
+
+  /**
+   * <p>How AWS Resilience Hub evaluates the runs of tests that use this version.</p>
+   * @public
+   */
+  evaluationCriteria?: TestTemplateEvaluationCriteria | undefined;
+
+  /**
+   * <p>The fault actions for the new version. When specified, this list replaces all of the actions of the previous version.</p>
+   * @public
+   */
+  actions?: TestTemplateActionInput[] | undefined;
+
+  /**
+   * <p>A description of the changes in this version.</p>
+   * @public
+   */
+  versionDescription?: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateTestTemplateVersionResponse {
+  /**
+   * <p>The test template at the new version.</p>
+   * @public
+   */
+  testTemplate: TestTemplate | undefined;
 }
 
 /**
@@ -2509,6 +3067,28 @@ export interface DeleteTestSourcesResponse {}
 /**
  * @public
  */
+export interface DeleteTestTemplateRequest {
+  /**
+   * <p>The ARN of the test template to delete.</p>
+   * @public
+   */
+  testTemplateArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteTestTemplateResponse {
+  /**
+   * <p>The ARN of the deleted test template.</p>
+   * @public
+   */
+  testTemplateArn: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DeleteUserJourneyRequest {
   /**
    * <p>ARN identifier.</p>
@@ -2540,7 +3120,7 @@ export interface DeleteUserJourneyResponse {
  */
 export interface DependencyInsight {
   /**
-   * <p>The category of the insight. Valid values:</p> <ul> <li> <p>CROSS_REGION - The insight relates to dependencies used across multiple Regions.</p> </li> <li> <p>NEW_DEPENDENCY - The insight relates to a recently detected dependency.</p> </li> <li> <p>THIRD_PARTY - The insight relates to a third-party dependency.</p> </li> <li> <p>UNEVEN_USAGE - The insight relates to a dependency with uneven usage across the service.</p> </li> <li> <p>AWS_SERVICE - The insight relates to a dependency on an Amazon Web Services service.</p> </li> </ul>
+   * <p>The category of the insight. Valid values:</p> <ul> <li> <p>CROSS_REGION - The insight relates to dependencies used across multiple Regions.</p> </li> <li> <p>NEW_DEPENDENCY - The insight relates to a recently detected dependency.</p> </li> <li> <p>THIRD_PARTY - The insight relates to a third-party dependency.</p> </li> <li> <p>UNEVEN_USAGE - The insight relates to a dependency with uneven usage across the service.</p> </li> <li> <p>AWS_SERVICE - The insight relates to a dependency on an Amazon Web Services service. Resilience Hub doesn't currently return this value.</p> </li> </ul>
    * @public
    */
   category: InsightsCategory | undefined;
@@ -2772,6 +3352,120 @@ export interface ExperimentDetails {
    * @public
    */
   details?: string | undefined;
+}
+
+/**
+ * <p>Defines the settings of the failure mode assessment recency signal.</p>
+ * @public
+ */
+export interface FailureModeAssessmentRecencySignal {
+  /**
+   * <p>The enablement status of the signal.</p>
+   * @public
+   */
+  status?: EnablementStatus | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight?: number | undefined;
+
+  /**
+   * <p>The number of days after which the latest assessment counts as stale, from 1 to 90.</p>
+   * @public
+   */
+  stalenessThresholdDays?: number | undefined;
+}
+
+/**
+ * <p>Defines the settings of the failure mode finding resolution rate signal.</p>
+ * @public
+ */
+export interface FailureModeFindingResolutionRateSignal {
+  /**
+   * <p>The enablement status of the signal.</p>
+   * @public
+   */
+  status?: EnablementStatus | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight?: number | undefined;
+
+  /**
+   * <p>The target average number of days to resolve a finding, from 1 to 90.</p>
+   * @public
+   */
+  resolutionTargetDays?: number | undefined;
+}
+
+/**
+ * <p>Defines the settings of the failure mode finding severity signal.</p>
+ * @public
+ */
+export interface FailureModeFindingSeveritySignal {
+  /**
+   * <p>The enablement status of the signal.</p>
+   * @public
+   */
+  status?: EnablementStatus | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight?: number | undefined;
+}
+
+/**
+ * <p>Defines the settings of the policy achievability signal.</p>
+ * @public
+ */
+export interface PolicyAchievabilitySignal {
+  /**
+   * <p>The enablement status of the signal.</p>
+   * @public
+   */
+  status?: EnablementStatus | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight?: number | undefined;
+}
+
+/**
+ * <p>Contains the settings of the signals that use failure mode assessment results.</p>
+ * @public
+ */
+export interface FailureModeAssessmentSignals {
+  /**
+   * <p>The settings of the failure mode finding severity signal.</p>
+   * @public
+   */
+  failureModeFindingSeverity?: FailureModeFindingSeveritySignal | undefined;
+
+  /**
+   * <p>The settings of the failure mode finding resolution rate signal.</p>
+   * @public
+   */
+  failureModeFindingResolutionRate?: FailureModeFindingResolutionRateSignal | undefined;
+
+  /**
+   * <p>The settings of the policy achievability signal.</p>
+   * @public
+   */
+  policyAchievability?: PolicyAchievabilitySignal | undefined;
+
+  /**
+   * <p>The settings of the failure mode assessment recency signal.</p>
+   * @public
+   */
+  failureModeAssessmentRecency?: FailureModeAssessmentRecencySignal | undefined;
 }
 
 /**
@@ -3075,6 +3769,170 @@ export interface GetPolicyResponse {
 }
 
 /**
+ * <p>Contains the score thresholds that map a resilience score to a band.</p>
+ * @public
+ */
+export interface ScoreThresholds {
+  /**
+   * <p>The lowest score, from 0 to 100, in the GOOD band.</p>
+   * @public
+   */
+  good?: number | undefined;
+
+  /**
+   * <p>The lowest score, from 0 to 100, in the FAIR band.</p>
+   * @public
+   */
+  fair?: number | undefined;
+}
+
+/**
+ * <p>Defines the settings of the test run success rate signal.</p>
+ * @public
+ */
+export interface TestRunSuccessRateSignal {
+  /**
+   * <p>The enablement status of the signal.</p>
+   * @public
+   */
+  status?: EnablementStatus | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight?: number | undefined;
+}
+
+/**
+ * <p>Contains the settings of the signals that use resilience test results.</p>
+ * @public
+ */
+export interface ResilienceTestingSignals {
+  /**
+   * <p>The settings of the test run success rate signal.</p>
+   * @public
+   */
+  testRunSuccessRate?: TestRunSuccessRateSignal | undefined;
+}
+
+/**
+ * <p>Contains the settings of the signals that contribute to the resilience score.</p>
+ * @public
+ */
+export interface ScoringSignals {
+  /**
+   * <p>The settings of the signals that use failure mode assessment results.</p>
+   * @public
+   */
+  failureModeAssessment?: FailureModeAssessmentSignals | undefined;
+
+  /**
+   * <p>The settings of the signals that use resilience test results.</p>
+   * @public
+   */
+  resilienceTesting?: ResilienceTestingSignals | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetResilienceScoreRequest {
+  /**
+   * <p>The ARN of the service to retrieve the score for.</p>
+   * @public
+   */
+  serviceArn: string | undefined;
+
+  /**
+   * <p>The signal settings of a proposed scoring configuration to preview.</p>
+   * @public
+   */
+  signals?: ScoringSignals | undefined;
+
+  /**
+   * <p>The score thresholds of a proposed scoring configuration to preview.</p>
+   * @public
+   */
+  scoreThresholds?: ScoreThresholds | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetResilienceScoreResponse {
+  /**
+   * <p>The ARN of the service.</p>
+   * @public
+   */
+  serviceArn: string | undefined;
+
+  /**
+   * <p>The resilience score of the service.</p>
+   * @public
+   */
+  resilienceScore?: ResilienceScore | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetScoringConfigurationRequest {}
+
+/**
+ * <p>Contains the resilience scoring configuration of an account.</p>
+ * @public
+ */
+export interface ScoringConfiguration {
+  /**
+   * <p>The enablement status of scoring for the account.</p>
+   * @public
+   */
+  status: EnablementStatus | undefined;
+
+  /**
+   * <p>The scope of the scoring configuration.</p>
+   * @public
+   */
+  scope?: ScoringConfigurationScope | undefined;
+
+  /**
+   * <p>The source of the active scoring configuration.</p>
+   * @public
+   */
+  source?: ScoringConfigurationSource | undefined;
+
+  /**
+   * <p>The settings of the signals that contribute to the resilience score.</p>
+   * @public
+   */
+  signals?: ScoringSignals | undefined;
+
+  /**
+   * <p>The score thresholds that define the score bands.</p>
+   * @public
+   */
+  scoreThresholds?: ScoreThresholds | undefined;
+
+  /**
+   * <p>The timestamp when the configuration was last updated.</p>
+   * @public
+   */
+  updatedAt?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetScoringConfigurationResponse {
+  /**
+   * <p>The active scoring configuration for your account.</p>
+   * @public
+   */
+  scoringConfiguration: ScoringConfiguration | undefined;
+}
+
+/**
  * @public
  */
 export interface GetServiceRequest {
@@ -3161,6 +4019,60 @@ export interface GetTestRunRequest {
    * @public
    */
   serviceArn: string | undefined;
+}
+
+/**
+ * <p>Contains the effective resilience policy values captured onto a test run from the service when the run was started.</p>
+ * @public
+ */
+export interface TestRunEffectivePolicyValues {
+  /**
+   * <p>The effective availability SLO value for the test run.</p>
+   * @public
+   */
+  availabilitySlo?: SloSource | undefined;
+
+  /**
+   * <p>The effective multi-AZ RTO value for the test run, in minutes.</p>
+   * @public
+   */
+  multiAzRto?: TargetSource | undefined;
+
+  /**
+   * <p>The effective multi-AZ RPO value for the test run, in minutes.</p>
+   * @public
+   */
+  multiAzRpo?: TargetSource | undefined;
+
+  /**
+   * <p>The effective multi-Availability Zone (AZ) disaster recovery approach for the test run.</p>
+   * @public
+   */
+  multiAzDrApproach?: DisasterRecoverySource | undefined;
+
+  /**
+   * <p>The effective multi-Region RTO value for the test run, in minutes.</p>
+   * @public
+   */
+  multiRegionRto?: TargetSource | undefined;
+
+  /**
+   * <p>The effective multi-Region RPO value for the test run, in minutes.</p>
+   * @public
+   */
+  multiRegionRpo?: TargetSource | undefined;
+
+  /**
+   * <p>The effective multi-Region disaster recovery approach for the test run.</p>
+   * @public
+   */
+  multiRegionDrApproach?: DisasterRecoverySource | undefined;
+
+  /**
+   * <p>The effective data recovery time between backups value for the test run.</p>
+   * @public
+   */
+  dataRecoveryTimeBetweenBackups?: TargetSource | undefined;
 }
 
 /**
@@ -3277,10 +4189,22 @@ export interface TestRun {
   parameters?: Record<string, string[]> | undefined;
 
   /**
+   * <p>The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only.</p>
+   * @public
+   */
+  maxDurationInMinutes?: number | undefined;
+
+  /**
    * <p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>
    * @public
    */
   errorMessage?: string | undefined;
+
+  /**
+   * <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+   * @public
+   */
+  reasonCode?: TestRunReasonCode | undefined;
 
   /**
    * <p>The stop conditions snapshotted from the test when the run was started.</p>
@@ -3307,6 +4231,12 @@ export interface TestRun {
   testTemplateArn: string | undefined;
 
   /**
+   * <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+   * @public
+   */
+  testTemplateVersion?: string | undefined;
+
+  /**
    * <p>The report configuration snapshotted from the service when the run was started.</p>
    * @public
    */
@@ -3317,6 +4247,12 @@ export interface TestRun {
    * @public
    */
   policy?: TestRunPolicySnapshot | undefined;
+
+  /**
+   * <p>The effective resilience policy values snapshotted from the service when the run was started. The test run is evaluated against these values.</p>
+   * @public
+   */
+  effectivePolicyValues?: TestRunEffectivePolicyValues | undefined;
 
   /**
    * <p>The report generation result for the test run. Present after report generation completes or fails.</p>
@@ -3381,84 +4317,12 @@ export interface GetTestTemplateRequest {
    * @public
    */
   testTemplateArn: string | undefined;
-}
-
-/**
- * <p>Describes a parameter accepted by a test template.</p>
- * @public
- */
-export interface TestTemplateParameter {
-  /**
-   * <p>The name of the parameter.</p>
-   * @public
-   */
-  name: string | undefined;
 
   /**
-   * <p>A description of the parameter.</p>
+   * <p>The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.</p>
    * @public
    */
-  description?: string | undefined;
-
-  /**
-   * <p>The data type of the parameter.</p>
-   * @public
-   */
-  type: ParameterType | undefined;
-
-  /**
-   * <p>Indicates whether the parameter is required.</p>
-   * @public
-   */
-  required: boolean | undefined;
-
-  /**
-   * <p>The default value of the parameter.</p>
-   * @public
-   */
-  defaultValue?: string | undefined;
-
-  /**
-   * <p>The maximum number of values the parameter accepts.</p>
-   * @public
-   */
-  maxValues?: number | undefined;
-}
-
-/**
- * <p>A pre-configured, AWS recommended test that defines which resilience capability to validate, the fault actions it runs, and the parameters it accepts.</p>
- * @public
- */
-export interface TestTemplate {
-  /**
-   * <p>The ARN of the test template.</p>
-   * @public
-   */
-  testTemplateArn: string | undefined;
-
-  /**
-   * <p>The name of the test template.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>A description of the test template.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The parameters the test template accepts.</p>
-   * @public
-   */
-  parameters?: TestTemplateParameter[] | undefined;
-
-  /**
-   * <p>The fault actions the test template runs.</p>
-   * @public
-   */
-  actions?: TestAction[] | undefined;
+  testTemplateVersion?: string | undefined;
 }
 
 /**
@@ -4688,6 +5552,12 @@ export interface ServiceAchievabilityUpdatedMetadata {
    * @public
    */
   multiRegionRtoRpo?: string | undefined;
+
+  /**
+   * <p>Specifies the updated achievability status of the data recovery time between backups.</p>
+   * @public
+   */
+  dataRecoveryTimeBetweenBackups?: string | undefined;
 }
 
 /**
@@ -5758,6 +6628,24 @@ export interface ListServicesRequest {
 }
 
 /**
+ * <p>Contains the resilience score of a service, without its signals.</p>
+ * @public
+ */
+export interface ResilienceScoreSummary {
+  /**
+   * <p>The resilience score of the service, from 0 to 100.</p>
+   * @public
+   */
+  score?: number | undefined;
+
+  /**
+   * <p>The band that the resilience score falls into.</p>
+   * @public
+   */
+  band?: ScoreBand | undefined;
+}
+
+/**
  * <p>Contains summary information about a service.</p>
  * @public
  */
@@ -5853,6 +6741,12 @@ export interface ServiceSummary {
   accountId?: string | undefined;
 
   /**
+   * <p>The resilience score of the service, without its signals.</p>
+   * @public
+   */
+  resilienceScore?: ResilienceScoreSummary | undefined;
+
+  /**
    * <p>The timestamp when the service was created.</p>
    * @public
    */
@@ -5877,6 +6771,130 @@ export interface ListServicesResponse {
 
   /**
    * <p>Pagination token.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListServiceScoreEventsRequest {
+  /**
+   * <p>The ARN of the service to list score events for.</p>
+   * @public
+   */
+  serviceArn: string | undefined;
+
+  /**
+   * <p>The start time for filtering events.</p>
+   * @public
+   */
+  startTime?: Date | undefined;
+
+  /**
+   * <p>The end time for filtering events.</p>
+   * @public
+   */
+  endTime?: Date | undefined;
+
+  /**
+   * <p>The maximum number of events to return, from 1 to 100. The default is 100.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Contains the title and description of a score event.</p>
+ * @public
+ */
+export interface ServiceScoreEventDetails {
+  /**
+   * <p>The title of the event.</p>
+   * @public
+   */
+  title: string | undefined;
+
+  /**
+   * <p>The description of the event.</p>
+   * @public
+   */
+  description?: string | undefined;
+}
+
+/**
+ * <p>Contains a change in the resilience score of a service and its cause.</p>
+ * @public
+ */
+export interface ServiceScoreEvent {
+  /**
+   * <p>The unique identifier of the event.</p>
+   * @public
+   */
+  eventId: string | undefined;
+
+  /**
+   * <p>The timestamp of the event.</p>
+   * @public
+   */
+  timestamp: Date | undefined;
+
+  /**
+   * <p>The ARN of the service the event belongs to.</p>
+   * @public
+   */
+  serviceArn: string | undefined;
+
+  /**
+   * <p>The type of the event.</p>
+   * @public
+   */
+  eventType: ServiceScoreEventType | undefined;
+
+  /**
+   * <p>The score of the service before the change.</p>
+   * @public
+   */
+  oldScore?: number | undefined;
+
+  /**
+   * <p>The score of the service after the change.</p>
+   * @public
+   */
+  newScore?: number | undefined;
+
+  /**
+   * <p>The band of the score after the change.</p>
+   * @public
+   */
+  band?: ScoreBand | undefined;
+
+  /**
+   * <p>The title and description of the event.</p>
+   * @public
+   */
+  eventDetails?: ServiceScoreEventDetails | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListServiceScoreEventsResponse {
+  /**
+   * <p>The list of score events.</p>
+   * @public
+   */
+  events: ServiceScoreEvent[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
    * @public
    */
   nextToken?: string | undefined;
@@ -6910,6 +7928,12 @@ export interface TestRunSummary {
   testTemplateArn: string | undefined;
 
   /**
+   * <p>The version of the test template that the test run used. This value is 1 for recommended test templates.</p>
+   * @public
+   */
+  testTemplateVersion?: string | undefined;
+
+  /**
    * <p>The ARN of the service the test run belongs to.</p>
    * @public
    */
@@ -6920,6 +7944,12 @@ export interface TestRunSummary {
    * @public
    */
   errorMessage?: string | undefined;
+
+  /**
+   * <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+   * @public
+   */
+  reasonCode?: TestRunReasonCode | undefined;
 
   /**
    * <p>Indicates whether the test run targets resources in a single AWS account or across multiple accounts.</p>
@@ -7316,6 +8346,12 @@ export interface TestSummary {
   testTemplateArn: string | undefined;
 
   /**
+   * <p>The version of the test template that the test is pinned to. This value is 1 for recommended test templates.</p>
+   * @public
+   */
+  testTemplateVersion?: string | undefined;
+
+  /**
    * <p>The ARN of the service the test belongs to.</p>
    * @public
    */
@@ -7537,7 +8573,25 @@ export interface ListTestSourcesResponse {
 /**
  * @public
  */
-export interface ListTestTemplatesRequest {}
+export interface ListTestTemplatesRequest {
+  /**
+   * <p>Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.</p>
+   * @public
+   */
+  source?: TestTemplateSource | undefined;
+
+  /**
+   * <p>Pagination page size.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>Pagination token.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
 
 /**
  * <p>Contains summary information about a test template.</p>
@@ -7561,6 +8615,42 @@ export interface TestTemplateSummary {
    * @public
    */
   description: string | undefined;
+
+  /**
+   * <p>The scope of the disruption that the test template simulates.</p>
+   * @public
+   */
+  testBoundary?: TestTemplateTestBoundary | undefined;
+
+  /**
+   * <p>The latest version of the test template.</p>
+   * @public
+   */
+  latestVersion?: string | undefined;
+
+  /**
+   * <p>Where the test template comes from, relative to you.</p>
+   * @public
+   */
+  source?: TestTemplateSource | undefined;
+
+  /**
+   * <p>The date and time that the test template was created.</p>
+   * @public
+   */
+  createdAt?: Date | undefined;
+
+  /**
+   * <p>Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.</p>
+   * @public
+   */
+  sharingEnabled?: boolean | undefined;
+
+  /**
+   * <p>The identifier of the organization that the test template is shared with. Present only while sharing is enabled.</p>
+   * @public
+   */
+  organizationId?: string | undefined;
 }
 
 /**
@@ -7572,6 +8662,94 @@ export interface ListTestTemplatesResponse {
    * @public
    */
   testTemplates: TestTemplateSummary[] | undefined;
+
+  /**
+   * <p>Pagination token.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTestTemplateVersionsRequest {
+  /**
+   * <p>The ARN of the test template to list versions for.</p>
+   * @public
+   */
+  testTemplateArn: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return in a single call. The default is 100.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Contains summary information about a version of a test template.</p>
+ * @public
+ */
+export interface TestTemplateVersionSummary {
+  /**
+   * <p>The ARN of the test template.</p>
+   * @public
+   */
+  testTemplateArn: string | undefined;
+
+  /**
+   * <p>The name of the test template.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The description of the test template.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The description of the changes in this version. Absent when the version has no description.</p>
+   * @public
+   */
+  versionDescription?: string | undefined;
+
+  /**
+   * <p>The date and time that this version was created. Absent for version 1. For version 1, see the <code>createdAt</code> of the test template.</p>
+   * @public
+   */
+  versionCreatedAt?: Date | undefined;
+
+  /**
+   * <p>The version number.</p>
+   * @public
+   */
+  version?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTestTemplateVersionsResponse {
+  /**
+   * <p>The versions of the test template.</p>
+   * @public
+   */
+  testTemplateVersions: TestTemplateVersionSummary[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
 }
 
 /**
@@ -7642,6 +8820,46 @@ export interface ListUserJourneysResponse {
    * @public
    */
   nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutScoringConfigurationRequest {
+  /**
+   * <p>The enablement status of scoring for your account.</p>
+   * @public
+   */
+  status: EnablementStatus | undefined;
+
+  /**
+   * <p>The scope of the scoring configuration.</p>
+   * @public
+   */
+  scope: ScoringConfigurationScope | undefined;
+
+  /**
+   * <p>The settings of the signals that contribute to the resilience score.</p>
+   * @public
+   */
+  signals?: ScoringSignals | undefined;
+
+  /**
+   * <p>The score thresholds that define the score bands.</p>
+   * @public
+   */
+  scoreThresholds?: ScoreThresholds | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutScoringConfigurationResponse {
+  /**
+   * <p>The saved scoring configuration.</p>
+   * @public
+   */
+  scoringConfiguration: ScoringConfiguration | undefined;
 }
 
 /**
@@ -7896,426 +9114,4 @@ export interface UpdateAssertionResponse {
    * @public
    */
   assertion: Assertion | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateDependencyRequest {
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  serviceArn: string | undefined;
-
-  /**
-   * <p>The identifier of the dependency to update.</p>
-   * @public
-   */
-  dependencyId: string | undefined;
-
-  /**
-   * <p>The updated criticality level of the dependency.</p>
-   * @public
-   */
-  criticality?: DependencyCriticality | undefined;
-
-  /**
-   * <p>A comment about the dependency.</p>
-   * @public
-   */
-  comment?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateDependencyResponse {
-  /**
-   * <p>The identifier of the updated dependency.</p>
-   * @public
-   */
-  dependencyId: string | undefined;
-
-  /**
-   * <p>The name of the updated dependency.</p>
-   * @public
-   */
-  dependencyName: string | undefined;
-
-  /**
-   * <p>The location of the dependency.</p>
-   * @public
-   */
-  location: string | undefined;
-
-  /**
-   * <p>The criticality level of the dependency.</p>
-   * @public
-   */
-  criticality: DependencyCriticality | undefined;
-
-  /**
-   * <p>The comment about the dependency.</p>
-   * @public
-   */
-  comment?: string | undefined;
-
-  /**
-   * <p>The provider of the dependency.</p>
-   * @public
-   */
-  provider?: string | undefined;
-
-  /**
-   * <p>The timestamp when the dependency was updated.</p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateFailureModeFindingRequest {
-  /**
-   * <p>The identifier of the finding to update.</p>
-   * @public
-   */
-  findingId: string | undefined;
-
-  /**
-   * <p>The new status for the finding.</p>
-   * @public
-   */
-  status: FindingStatus | undefined;
-
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  serviceArn: string | undefined;
-
-  /**
-   * <p>A comment about the finding update.</p>
-   * @public
-   */
-  comment?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateFailureModeFindingResponse {
-  /**
-   * <p>The updated finding.</p>
-   * @public
-   */
-  finding?: Finding | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdatePolicyRequest {
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  policyArn: string | undefined;
-
-  /**
-   * <p>Resource description for services and policies.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The updated availability SLO for the policy.</p>
-   * @public
-   */
-  availabilitySlo?: AvailabilitySlo | undefined;
-
-  /**
-   * <p>The updated multi-AZ disaster recovery targets for the policy.</p>
-   * @public
-   */
-  multiAz?: MultiAzTargets | undefined;
-
-  /**
-   * <p>The updated multi-Region disaster recovery targets for the policy.</p>
-   * @public
-   */
-  multiRegion?: MultiRegionTargets | undefined;
-
-  /**
-   * <p>The updated data recovery targets for the policy.</p>
-   * @public
-   */
-  dataRecovery?: DataRecoveryTargets | undefined;
-
-  /**
-   * <p>Specifies whether cross-account sharing is enabled for the policy. Disabling sharing stops member services from using the policy.</p>
-   * @public
-   */
-  sharingEnabled?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdatePolicyResponse {
-  /**
-   * <p>The updated policy.</p>
-   * @public
-   */
-  policy: Policy | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateServiceRequest {
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  serviceArn: string | undefined;
-
-  /**
-   * <p>Resource description for services and policies.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The updated systems to associate with the service.</p>
-   * @public
-   */
-  associatedSystems?: AssociatedSystem[] | undefined;
-
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  policyArn?: string | undefined;
-
-  /**
-   * <p>The updated AWS Regions where the service operates.</p>
-   * @public
-   */
-  regions?: string[] | undefined;
-
-  /**
-   * <p>The updated permission model for the service.</p>
-   * @public
-   */
-  permissionModel?: PermissionModel | undefined;
-
-  /**
-   * <p>Caller-settable values for dependency discovery. INITIALIZING is system-managed.</p>
-   * @public
-   */
-  dependencyDiscovery?: DependencyDiscoveryInput | undefined;
-
-  /**
-   * <p>Configuration for automatic report generation on a Service.</p>
-   * @public
-   */
-  reportConfiguration?: ServiceReportConfiguration | undefined;
-
-  /**
-   * <p>The optional DevOps Agent integration configuration to set, replace, or disconnect for the service. If you omit this field, the existing DevOps Agent linkage stays unchanged.</p>
-   * @public
-   */
-  devOpsAgentConfiguration?: DevOpsAgentConfiguration | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateServiceResponse {
-  /**
-   * <p>The updated service.</p>
-   * @public
-   */
-  service: Service | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateServiceFunctionRequest {
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  serviceArn: string | undefined;
-
-  /**
-   * <p>The identifier of the service function to update.</p>
-   * @public
-   */
-  serviceFunctionId: string | undefined;
-
-  /**
-   * <p>Entity label (not part of ARN — spaces allowed).</p>
-   * @public
-   */
-  name?: string | undefined;
-
-  /**
-   * <p>Resource description.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The updated criticality level of the service function.</p>
-   * @public
-   */
-  criticality?: ServiceFunctionCriticality | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateServiceFunctionResponse {
-  /**
-   * <p>The updated service function.</p>
-   * @public
-   */
-  serviceFunction: ServiceFunction | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateSystemRequest {
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  systemArn: string | undefined;
-
-  /**
-   * <p>Resource description.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>Whether cross-account sharing is enabled for the system.</p>
-   * @public
-   */
-  sharingEnabled?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateSystemResponse {
-  /**
-   * <p>The updated system.</p>
-   * @public
-   */
-  system: System | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateTestRequest {
-  /**
-   * <p>The identifier of the test to update.</p>
-   * @public
-   */
-  testId: string | undefined;
-
-  /**
-   * <p>The ARN of the service the test belongs to.</p>
-   * @public
-   */
-  serviceArn: string | undefined;
-
-  /**
-   * <p>The updated logging configuration for the test.</p>
-   * @public
-   */
-  loggingConfiguration?: LoggingConfiguration | undefined;
-
-  /**
-   * <p>The updated stop conditions for the test.</p>
-   * @public
-   */
-  stopConditions?: StopCondition[] | undefined;
-
-  /**
-   * <p>The updated IAM execution role name.</p>
-   * @public
-   */
-  roleName?: string | undefined;
-
-  /**
-   * <p>The updated parameter values for the test.</p>
-   * @public
-   */
-  parameters?: Record<string, string[]> | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateTestResponse {
-  /**
-   * <p>The updated test.</p>
-   * @public
-   */
-  test: Test | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateUserJourneyRequest {
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  systemArn: string | undefined;
-
-  /**
-   * <p>The identifier of the user journey to update.</p>
-   * @public
-   */
-  userJourneyId: string | undefined;
-
-  /**
-   * <p>Entity label (not part of ARN — spaces allowed).</p>
-   * @public
-   */
-  name?: string | undefined;
-
-  /**
-   * <p>Resource description.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  policyArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateUserJourneyResponse {
-  /**
-   * <p>The updated user journey.</p>
-   * @public
-   */
-  userJourney: UserJourney | undefined;
 }

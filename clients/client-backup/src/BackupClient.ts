@@ -75,6 +75,10 @@ import type {
 import type { CreateFrameworkCommandInput, CreateFrameworkCommandOutput } from "./commands/CreateFrameworkCommand";
 import type { CreateLegalHoldCommandInput, CreateLegalHoldCommandOutput } from "./commands/CreateLegalHoldCommand";
 import type {
+  CreateLocalBackupVaultCommandInput,
+  CreateLocalBackupVaultCommandOutput,
+} from "./commands/CreateLocalBackupVaultCommand";
+import type {
   CreateLogicallyAirGappedBackupVaultCommandInput,
   CreateLogicallyAirGappedBackupVaultCommandOutput,
 } from "./commands/CreateLogicallyAirGappedBackupVaultCommand";
@@ -435,6 +439,7 @@ export type ServiceInputTypes =
   | CreateBackupVaultCommandInput
   | CreateFrameworkCommandInput
   | CreateLegalHoldCommandInput
+  | CreateLocalBackupVaultCommandInput
   | CreateLogicallyAirGappedBackupVaultCommandInput
   | CreateReportPlanCommandInput
   | CreateRestoreAccessBackupVaultCommandInput
@@ -555,6 +560,7 @@ export type ServiceOutputTypes =
   | CreateBackupVaultCommandOutput
   | CreateFrameworkCommandOutput
   | CreateLegalHoldCommandOutput
+  | CreateLocalBackupVaultCommandOutput
   | CreateLogicallyAirGappedBackupVaultCommandOutput
   | CreateReportPlanCommandOutput
   | CreateRestoreAccessBackupVaultCommandOutput

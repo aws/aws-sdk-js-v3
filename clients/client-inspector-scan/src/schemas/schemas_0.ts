@@ -20,8 +20,11 @@ const _oF = "outputFormat";
 const _r = "reason";
 const _rAS = "retryAfterSeconds";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.inspectorscan";
+const _sD = "scanDuplicates";
 const _sb = "sbom";
 const _se = "server";
+const _t = "truncated";
+const _uVA = "useVendorAdvisories";
 const n0 = "com.amazonaws.inspectorscan";
 
 // smithy-typescript generated code
@@ -76,8 +79,8 @@ export const errorTypeRegistries = [
 ]
 export var ScanSbomRequest$: StaticStructureSchema = [3, n0, _SSR,
   0,
-  [_sb, _oF],
-  [15, 0], 1
+  [_sb, _oF, _t, _sD, _uVA],
+  [15, 0, 2, 2, 2], 1
 ];
 export var ScanSbomResponse$: StaticStructureSchema = [3, n0, _SSRc,
   0,

@@ -84,6 +84,7 @@ export interface BatchGetSessionCommandOutput extends BatchGetSessionResponse, _
  * //         hostName: "STRING_VALUE",
  * //         ec2InstanceArn: "STRING_VALUE",
  * //         ec2InstanceType: "STRING_VALUE",
+ * //         region: "STRING_VALUE",
  * //       },
  * //       workerLog: {
  * //         logDriver: "STRING_VALUE", // required

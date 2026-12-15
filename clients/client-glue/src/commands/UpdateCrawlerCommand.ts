@@ -119,6 +119,11 @@ export interface UpdateCrawlerCommandOutput extends UpdateCrawlerResponse, __Met
  *         MaximumTraversalDepth: Number("int"),
  *       },
  *     ],
+ *     LineageTargets: [ // LineageTargetList
+ *       { // LineageTarget
+ *         ConnectionName: "STRING_VALUE", // required
+ *       },
+ *     ],
  *   },
  *   Schedule: "STRING_VALUE",
  *   Classifiers: [ // ClassifierNameList

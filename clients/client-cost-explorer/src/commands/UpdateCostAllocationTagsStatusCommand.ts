@@ -25,8 +25,14 @@ export interface UpdateCostAllocationTagsStatusCommandOutput extends UpdateCostA
 /**
  * <p>Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag
  *       status that's updated is the same as the existing tag status, the request doesn't fail.
- *       Instead, it doesn't have any effect on the tag status (for example, activating the active
- *       tag). </p>
+ *       Instead, it doesn't change the tag status (for example, activating the active tag). If some
+ *       tag keys in the request don't exist, the operation updates the other tag keys and returns an
+ *       entry in <code>Errors</code> for each missing key.</p>
+ *          <p>If none of the tag keys exist, the request fails with a
+ *         <code>ValidationException</code>. Check that the tag keys exist, then try again. If the update would take your account over its quota of
+ *       active cost allocation tag keys, the request fails with a <code>ValidationException</code>.
+ *       In that case, the request doesn't change the status of any tag key. You can't include the
+ *       same tag key more than once in a request.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

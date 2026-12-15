@@ -217,6 +217,25 @@ export type PrincipalType = (typeof PrincipalType)[keyof typeof PrincipalType];
  * @public
  * @enum
  */
+export const IngestionJobStatus = {
+  ACTIVE: "ACTIVE",
+  CANCELLED: "CANCELLED",
+  CANCELLING: "CANCELLING",
+  CANCEL_FAILED: "CANCEL_FAILED",
+  COMPLETED: "COMPLETED",
+  CREATE_FAILED: "CREATE_FAILED",
+  CREATING: "CREATING",
+  FAILED: "FAILED",
+} as const;
+/**
+ * @public
+ */
+export type IngestionJobStatus = (typeof IngestionJobStatus)[keyof typeof IngestionJobStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const DeploymentStatus = {
   COMPLETED: "COMPLETED",
   ELIGIBLE: "ELIGIBLE",
@@ -685,6 +704,69 @@ export const IndexStatus = {
  * @public
  */
 export type IndexStatus = (typeof IndexStatus)[keyof typeof IndexStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const IngestionIssueCode = {
+  DESTINATION_ACCESS_DENIED: "DESTINATION_ACCESS_DENIED",
+  DESTINATION_RESOURCE_NOT_FOUND: "DESTINATION_RESOURCE_NOT_FOUND",
+  INTERNAL_SERVER_ERROR: "INTERNAL_SERVER_ERROR",
+  SOURCE_ACCESS_DENIED: "SOURCE_ACCESS_DENIED",
+  SOURCE_RESOURCE_NOT_FOUND: "SOURCE_RESOURCE_NOT_FOUND",
+} as const;
+/**
+ * @public
+ */
+export type IngestionIssueCode = (typeof IngestionIssueCode)[keyof typeof IngestionIssueCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const IngestionState = {
+  FAILED: "FAILED",
+  INGESTION_COMPLETE: "INGESTION_COMPLETE",
+  INGESTION_IN_PROGRESS: "INGESTION_IN_PROGRESS",
+  SCANNING: "SCANNING",
+  STARTING: "STARTING",
+  STOPPED: "STOPPED",
+} as const;
+/**
+ * @public
+ */
+export type IngestionState = (typeof IngestionState)[keyof typeof IngestionState];
+
+/**
+ * @public
+ * @enum
+ */
+export const IngestionInitialScan = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type IngestionInitialScan = (typeof IngestionInitialScan)[keyof typeof IngestionInitialScan];
+
+/**
+ * @public
+ * @enum
+ */
+export const IngestionStreamStatus = {
+  ACTIVE: "ACTIVE",
+  CREATE_FAILED: "CREATE_FAILED",
+  CREATING: "CREATING",
+  DELETED: "DELETED",
+  DELETE_FAILED: "DELETE_FAILED",
+  DELETING: "DELETING",
+} as const;
+/**
+ * @public
+ */
+export type IngestionStreamStatus = (typeof IngestionStreamStatus)[keyof typeof IngestionStreamStatus];
 
 /**
  * @public

@@ -7,6 +7,8 @@ import type {
   ArchiveState,
   ArchiveStringEmailAttribute,
   ArchiveStringOperator,
+  ArchiveThreadLinkState,
+  ArchiveThreadStatus,
   ExportState,
   ImportDataType,
   ImportJobStatus,
@@ -37,6 +39,7 @@ import type {
   RuleIpOperator,
   RuleNumberEmailAttribute,
   RuleNumberOperator,
+  RuleSetFilterKey,
   RuleStringEmailAttribute,
   RuleStringOperator,
   RuleVerdict,
@@ -572,6 +575,42 @@ export interface ListAddressListsResponse {
 }
 
 /**
+ * <p>The Amazon Bedrock AgentCore harness that generates the reply.</p>
+ * @public
+ */
+export interface AgentCoreHarnessReplyEngine {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the AgentCore harness that generates the reply.</p>
+   * @public
+   */
+  AgentHarnessArn: string | undefined;
+
+  /**
+   * <p>The name of the AgentCore harness endpoint. AgentCore uses <code>DEFAULT</code> when you omit this value.</p>
+   * @public
+   */
+  HarnessQualifier?: string | undefined;
+}
+
+/**
+ * <p>The Amazon Bedrock AgentCore Runtime that generates the reply.</p>
+ * @public
+ */
+export interface AgentCoreRuntimeReplyEngine {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the AgentCore Runtime that generates the reply.</p>
+   * @public
+   */
+  AgentRuntimeArn: string | undefined;
+
+  /**
+   * <p>The name of the AgentCore Runtime endpoint. AgentCore uses <code>DEFAULT</code> when you omit this value.</p>
+   * @public
+   */
+  RuntimeQualifier?: string | undefined;
+}
+
+/**
  * <p>The result of an analysis can be used in conditions to trigger actions. Analyses can inspect the email content and report a certain aspect of the email.</p>
  * @public
  */
@@ -826,6 +865,54 @@ export interface ArchiveFilters {
    * @public
    */
   Unless?: ArchiveFilterCondition[] | undefined;
+}
+
+/**
+ * <p>Contains information about one archived message in a thread, including its identifier, timestamp, and link state.</p>
+ * @public
+ */
+export interface ArchiveThreadMessage {
+  /**
+   * <p>The archived message ID of the entry. You can use this ID with <code>GetArchiveMessage</code> and <code>GetArchiveMessageContent</code>.</p>
+   * @public
+   */
+  ArchivedMessageId: string | undefined;
+
+  /**
+   * <p>The archived message ID of the parent entry. This member is present only when <code>LinkState</code> is <code>LINKED</code>. When the thread <code>Status</code> is <code>TRUNCATED</code>, the parent can be outside <code>Messages</code>.</p>
+   * @public
+   */
+  ParentArchivedMessageId?: string | undefined;
+
+  /**
+   * <p>The time that orders the entry in the thread.</p>
+   * @public
+   */
+  ReceivedTimestamp: Date | undefined;
+
+  /**
+   * <p>How the entry relates to its parent entry in the thread. This is a logical parent-child relationship, not a hyperlink. Valid values:</p> <ul> <li> <p> <code>ROOT</code> – The entry has no parent.</p> </li> <li> <p> <code>LINKED</code> – Exactly one entry of the thread is the parent.</p> </li> <li> <p> <code>UNLINKED</code> – The entry has a parent, but no entry of the thread is that parent.</p> </li> <li> <p> <code>CONFLICT</code> – The entry has a parent, and more than one entry of the thread matches it.</p> </li> </ul>
+   * @public
+   */
+  LinkState: ArchiveThreadLinkState | undefined;
+}
+
+/**
+ * <p>Contains the archived messages that belong to one conversation in one archive, along with status information about completeness.</p>
+ * @public
+ */
+export interface ArchiveMessageThread {
+  /**
+   * <p>Specifies whether <code>Messages</code> holds every archived message of the conversation. Valid values:</p> <ul> <li> <p> <code>COMPLETE</code> – <code>Messages</code> holds every archived message of the conversation.</p> </li> <li> <p> <code>TRUNCATED</code> – The conversation has more archived messages than <code>Messages</code> holds.</p> </li> </ul>
+   * @public
+   */
+  Status: ArchiveThreadStatus | undefined;
+
+  /**
+   * <p>The entries of the thread, ordered by <code>ReceivedTimestamp</code> and then by <code>ArchivedMessageId</code>. When <code>Status</code> is <code>TRUNCATED</code>, this list holds at most 100 consecutive entries around the requested message.</p>
+   * @public
+   */
+  Messages: ArchiveThreadMessage[] | undefined;
 }
 
 /**
@@ -1703,6 +1790,129 @@ export interface ReplaceRecipientAction {
 }
 
 /**
+ * <p>The Amazon Web Services Lambda function that generates the reply.</p>
+ * @public
+ */
+export interface LambdaReplyEngine {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Lambda function to invoke.</p>
+   * @public
+   */
+  FunctionArn: string | undefined;
+}
+
+/**
+ * <p>The engine that generates the reply. You must specify exactly one member.</p>
+ * @public
+ */
+export type ReplyEngine =
+  | ReplyEngine.AgentCoreHarnessMember
+  | ReplyEngine.AgentCoreRuntimeMember
+  | ReplyEngine.LambdaMember
+  | ReplyEngine.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ReplyEngine {
+  /**
+   * <p>An Amazon Web Services Lambda function that generates the reply.</p>
+   * @public
+   */
+  export interface LambdaMember {
+    Lambda: LambdaReplyEngine;
+    AgentCoreRuntime?: never;
+    AgentCoreHarness?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An Amazon Bedrock AgentCore Runtime that generates the reply.</p>
+   * @public
+   */
+  export interface AgentCoreRuntimeMember {
+    Lambda?: never;
+    AgentCoreRuntime: AgentCoreRuntimeReplyEngine;
+    AgentCoreHarness?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An Amazon Bedrock AgentCore harness that generates the reply.</p>
+   * @public
+   */
+  export interface AgentCoreHarnessMember {
+    Lambda?: never;
+    AgentCoreRuntime?: never;
+    AgentCoreHarness: AgentCoreHarnessReplyEngine;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    Lambda?: never;
+    AgentCoreRuntime?: never;
+    AgentCoreHarness?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    Lambda: (value: LambdaReplyEngine) => T;
+    AgentCoreRuntime: (value: AgentCoreRuntimeReplyEngine) => T;
+    AgentCoreHarness: (value: AgentCoreHarnessReplyEngine) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>The action to reply to the sender of the email. When executed, this action sends the email to the engine that you specify. The engine generates the reply, or tells the action not to send a reply. The action sends the reply with Amazon SES.</p> <p>The action does not send a reply if the sender of the email is not authenticated, or if the email is an automatic message, such as a bulk or auto-submitted email.</p> <p>A rule can have one Reply action. A rule set can have up to 10 Reply actions.</p>
+ * @public
+ */
+export interface ReplyAction {
+  /**
+   * <p>A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, the engine no longer exists.</p>
+   * @public
+   */
+  ActionFailurePolicy?: ActionFailurePolicy | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role to use to invoke the engine and to send the reply.</p>
+   * @public
+   */
+  RoleArn: string | undefined;
+
+  /**
+   * <p>The engine that generates the reply.</p>
+   * @public
+   */
+  Engine: ReplyEngine | undefined;
+
+  /**
+   * <p>The email address that the reply is sent from. You can include a display name. For example, <code>Example Support &lt;support@example.com&gt;</code>. The value can have a maximum of 998 characters and cannot contain carriage returns or line feeds.</p>
+   * @public
+   */
+  FromEmailAddress: string | undefined;
+
+  /**
+   * <p>The maximum time in minutes that the email processing can be retried if the reply fails. The maximum value is 2160 minutes (36 hours).</p>
+   * @public
+   */
+  RetryTimeMinutes?: number | undefined;
+
+  /**
+   * <p>The name of the Amazon SES configuration set to use when sending the reply.</p>
+   * @public
+   */
+  ConfigurationSetName?: string | undefined;
+}
+
+/**
  * <p>Sends the email to the internet using the ses:SendRawEmail API.</p>
  * @public
  */
@@ -1771,6 +1981,7 @@ export type RuleAction =
   | RuleAction.PublishToSnsMember
   | RuleAction.RelayMember
   | RuleAction.ReplaceRecipientMember
+  | RuleAction.ReplyMember
   | RuleAction.SendMember
   | RuleAction.WriteToS3Member
   | RuleAction.$UnknownMember;
@@ -1796,6 +2007,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -1816,6 +2028,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -1836,6 +2049,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -1856,6 +2070,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -1876,6 +2091,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -1896,6 +2112,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -1916,6 +2133,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -1936,6 +2154,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -1956,6 +2175,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -1976,6 +2196,7 @@ export namespace RuleAction {
     PublishToSns: SnsAction;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -1996,6 +2217,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce: BounceAction;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown?: never;
   }
 
@@ -2016,6 +2238,28 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda: InvokeLambdaAction;
+    Reply?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>This action sends a reply to the sender of the email. An engine that you specify generates the reply. The engine is an Amazon Web Services Lambda function or an Amazon Bedrock AgentCore Runtime.</p>
+   * @public
+   */
+  export interface ReplyMember {
+    Drop?: never;
+    Relay?: never;
+    Archive?: never;
+    WriteToS3?: never;
+    Send?: never;
+    AddHeader?: never;
+    ReplaceRecipient?: never;
+    DeliverToMailbox?: never;
+    DeliverToQBusiness?: never;
+    PublishToSns?: never;
+    Bounce?: never;
+    InvokeLambda?: never;
+    Reply: ReplyAction;
     $unknown?: never;
   }
 
@@ -2035,6 +2279,7 @@ export namespace RuleAction {
     PublishToSns?: never;
     Bounce?: never;
     InvokeLambda?: never;
+    Reply?: never;
     $unknown: [string, any];
   }
 
@@ -2055,6 +2300,7 @@ export namespace RuleAction {
     PublishToSns: (value: SnsAction) => T;
     Bounce: (value: BounceAction) => T;
     InvokeLambda: (value: InvokeLambdaAction) => T;
+    Reply: (value: ReplyAction) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -2065,7 +2311,7 @@ export namespace RuleAction {
  */
 export interface RuleIsInAddressList {
   /**
-   * <p>The email attribute that needs to be evaluated against the address list.</p>
+   * <p>The email attribute that needs to be evaluated against the address list. <code>RECIPIENT</code> checks each envelope recipient separately. <code>TO</code> and <code>CC</code> check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list.</p>
    * @public
    */
   Attribute: RuleAddressListEmailAttribute | undefined;
@@ -2626,7 +2872,7 @@ export namespace RuleCondition {
 }
 
 /**
- * <p>A rule contains conditions, "unless conditions" and actions. For each envelope recipient of an email, if all conditions match and none of the "unless conditions" match, then all of the actions are executed sequentially. If no conditions are provided, the rule always applies and the actions are implicitly executed. If only "unless conditions" are provided, the rule applies if the email does not match the evaluation of the "unless conditions".</p>
+ * <p>A rule contains conditions, "unless conditions" and actions. For each envelope recipient of an email, if all conditions match and none of the "unless conditions" match, then all of the actions are executed sequentially. Conditions on <code>TO</code> or <code>CC</code> check the message headers, which are the same for every recipient; use <code>RECIPIENT</code> to evaluate each recipient separately. If no conditions are provided, the rule always applies and the actions are implicitly executed. If only "unless conditions" are provided, the rule applies if the email does not match the evaluation of the "unless conditions".</p>
  * @public
  */
 export interface Rule {
@@ -3720,6 +3966,12 @@ export interface GetArchiveMessageResponse {
    * @public
    */
   Envelope?: Envelope | undefined;
+
+  /**
+   * <p>The conversation of the message in this archive. This member is absent when the message has no conversation.</p>
+   * @public
+   */
+  Thread?: ArchiveMessageThread | undefined;
 }
 
 /**
@@ -3936,6 +4188,18 @@ export interface Row {
    * @public
    */
   InReplyTo?: string | undefined;
+
+  /**
+   * <p>The email addresses in the Reply-To header. The list has at most 100 entries.</p>
+   * @public
+   */
+  ReplyTo?: string[] | undefined;
+
+  /**
+   * <p>The message IDs in the References header. The list has at most 100 entries.</p>
+   * @public
+   */
+  References?: string[] | undefined;
 
   /**
    * <p>The user agent that sent the email.</p>
@@ -4472,6 +4736,18 @@ export interface IngressPoint {
    * @public
    */
   ARecord?: string | undefined;
+
+  /**
+   * <p>The identifier of the rule set resource associated with the ingress endpoint.</p>
+   * @public
+   */
+  RuleSetId?: string | undefined;
+
+  /**
+   * <p>The identifier of the traffic policy resource associated with the ingress endpoint.</p>
+   * @public
+   */
+  TrafficPolicyId?: string | undefined;
 }
 
 /**
@@ -4828,6 +5104,12 @@ export interface ListRelaysResponse {
  * @public
  */
 export interface ListRuleSetsRequest {
+  /**
+   * <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+   * @public
+   */
+  Filter?: Partial<Record<RuleSetFilterKey, string>> | undefined;
+
   /**
    * <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
    * @public

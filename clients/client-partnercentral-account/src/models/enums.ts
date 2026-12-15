@@ -32,6 +32,7 @@ export type ConnectionTypeStatus = (typeof ConnectionTypeStatus)[keyof typeof Co
 export const AccessDeniedExceptionReason = {
   ACCESS_DENIED: "ACCESS_DENIED",
   INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE: "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE",
+  INCOMPATIBLE_PARTNER_STATE: "INCOMPATIBLE_PARTNER_STATE",
 } as const;
 /**
  * @public
@@ -46,9 +47,13 @@ export type AccessDeniedExceptionReason =
 export const ConflictExceptionReason = {
   ACCOUNT_ALREADY_VERIFIED: "ACCOUNT_ALREADY_VERIFIED",
   CONFLICT_CLIENT_TOKEN: "CONFLICT_CLIENT_TOKEN",
+  DUPLICATE_BUSINESS_PLAN_NAME: "DUPLICATE_BUSINESS_PLAN_NAME",
   DUPLICATE_CONNECTION: "DUPLICATE_CONNECTION",
   DUPLICATE_CONNECTION_INVITATION: "DUPLICATE_CONNECTION_INVITATION",
+  DUPLICATE_METRIC_NAME: "DUPLICATE_METRIC_NAME",
   DUPLICATE_PARTNER: "DUPLICATE_PARTNER",
+  INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM: "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM",
+  INCOMPATIBLE_BUSINESS_PLAN_STATE: "INCOMPATIBLE_BUSINESS_PLAN_STATE",
   INCOMPATIBLE_CONNECTION_INVITATION_RECEIVER: "INCOMPATIBLE_CONNECTION_INVITATION_RECEIVER",
   INCOMPATIBLE_CONNECTION_INVITATION_STATE: "INCOMPATIBLE_CONNECTION_INVITATION_STATE",
   INCOMPATIBLE_CONNECTION_PREFERENCES_REVISION: "INCOMPATIBLE_CONNECTION_PREFERENCES_REVISION",
@@ -56,6 +61,7 @@ export const ConflictExceptionReason = {
   INCOMPATIBLE_PARTNER_PROFILE_TASK_STATE: "INCOMPATIBLE_PARTNER_PROFILE_TASK_STATE",
   INCOMPATIBLE_PROFILE_STATE: "INCOMPATIBLE_PROFILE_STATE",
   INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE: "INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE",
+  INCOMPATIBLE_TASK_STATE: "INCOMPATIBLE_TASK_STATE",
   VERIFICATION_ALREADY_IN_PROGRESS: "VERIFICATION_ALREADY_IN_PROGRESS",
 } as const;
 /**
@@ -68,6 +74,11 @@ export type ConflictExceptionReason = (typeof ConflictExceptionReason)[keyof typ
  * @enum
  */
 export const ResourceNotFoundExceptionReason = {
+  BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND: "BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND",
+  BUSINESS_PLAN_ATTACHMENT_NOT_FOUND: "BUSINESS_PLAN_ATTACHMENT_NOT_FOUND",
+  BUSINESS_PLAN_ITEM_NOT_FOUND: "BUSINESS_PLAN_ITEM_NOT_FOUND",
+  BUSINESS_PLAN_NOT_FOUND: "BUSINESS_PLAN_NOT_FOUND",
+  BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND: "BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND",
   CONNECTION_INVITATION_NOT_FOUND: "CONNECTION_INVITATION_NOT_FOUND",
   CONNECTION_NOT_FOUND: "CONNECTION_NOT_FOUND",
   PARTNER_DOMAIN_NOT_FOUND: "PARTNER_DOMAIN_NOT_FOUND",
@@ -92,9 +103,12 @@ export type ResourceNotFoundExceptionReason =
  */
 export const ServiceQuotaExceededExceptionReason = {
   LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION: "LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION",
+  LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN: "LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN",
+  LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR: "LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR",
   LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY: "LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY",
   LIMIT_EXCEEDED_NUMBER_OF_DOMAIN: "LIMIT_EXCEEDED_NUMBER_OF_DOMAIN",
   LIMIT_EXCEEDED_NUMBER_OF_EMAIL: "LIMIT_EXCEEDED_NUMBER_OF_EMAIL",
+  LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN: "LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN",
   LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION: "LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION",
   LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY: "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY",
   LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY: "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY",
@@ -110,20 +124,33 @@ export type ServiceQuotaExceededExceptionReason =
  * @enum
  */
 export const BusinessValidationCode = {
+  INCOMPATIBLE_ANALYSIS_DOCUMENT: "INCOMPATIBLE_ANALYSIS_DOCUMENT",
+  INCOMPATIBLE_ASSOCIATION_RESOURCE: "INCOMPATIBLE_ASSOCIATION_RESOURCE",
+  INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION: "INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION",
+  INCOMPATIBLE_BUSINESS_PLAN_DATE: "INCOMPATIBLE_BUSINESS_PLAN_DATE",
+  INCOMPATIBLE_BUSINESS_PLAN_ITEM: "INCOMPATIBLE_BUSINESS_PLAN_ITEM",
+  INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM: "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM",
+  INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM: "INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM",
+  INCOMPATIBLE_CATALOG: "INCOMPATIBLE_CATALOG",
   INCOMPATIBLE_CONNECTION_INVITATION_REQUEST: "INCOMPATIBLE_CONNECTION_INVITATION_REQUEST",
   INCOMPATIBLE_DOMAIN: "INCOMPATIBLE_DOMAIN",
   INCOMPATIBLE_IDENTITY_VERIFICATION_STATUS: "INCOMPATIBLE_IDENTITY_VERIFICATION_STATUS",
   INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS: "INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS",
   INCOMPATIBLE_LEGAL_NAME: "INCOMPATIBLE_LEGAL_NAME",
+  INCOMPATIBLE_LOCATION: "INCOMPATIBLE_LOCATION",
   INCOMPATIBLE_PRIMARY_PARTNER: "INCOMPATIBLE_PRIMARY_PARTNER",
+  INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION: "INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION",
   INCOMPATIBLE_SUBSIDIARY_CONNECTION: "INCOMPATIBLE_SUBSIDIARY_CONNECTION",
   INELIGIBLE_ACCOUNT_TIER: "INELIGIBLE_ACCOUNT_TIER",
+  INTERNAL_PROCESSING_ERROR: "INTERNAL_PROCESSING_ERROR",
   INVALID_ACCOUNT_LINKING_STATUS: "INVALID_ACCOUNT_LINKING_STATUS",
   INVALID_ACCOUNT_STATE: "INVALID_ACCOUNT_STATE",
+  INVALID_VALUE: "INVALID_VALUE",
   MISSING_ACTIVE_SUBSIDIARY_CONNECTION: "MISSING_ACTIVE_SUBSIDIARY_CONNECTION",
   QUALIFICATIONS_ASSOCIATION_EXISTS: "QUALIFICATIONS_ASSOCIATION_EXISTS",
   QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED: "QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED",
   QUALIFICATIONS_ASSOCIATION_NOT_FOUND: "QUALIFICATIONS_ASSOCIATION_NOT_FOUND",
+  REWORK_NEEDED: "REWORK_NEEDED",
 } as const;
 /**
  * @public
@@ -137,6 +164,7 @@ export type BusinessValidationCode = (typeof BusinessValidationCode)[keyof typeo
 export const FieldValidationCode = {
   ACTION_NOT_PERMITTED: "ACTION_NOT_PERMITTED",
   DUPLICATE_VALUE: "DUPLICATE_VALUE",
+  INVALID_DATE_RANGE: "INVALID_DATE_RANGE",
   INVALID_ENUM_VALUE: "INVALID_ENUM_VALUE",
   INVALID_STRING_FORMAT: "INVALID_STRING_FORMAT",
   INVALID_VALUE: "INVALID_VALUE",
@@ -174,6 +202,466 @@ export const AccessType = {
  * @public
  */
 export type AccessType = (typeof AccessType)[keyof typeof AccessType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AttachmentSource = {
+  AWS: "AWS",
+  PARTNER: "PARTNER",
+} as const;
+/**
+ * @public
+ */
+export type AttachmentSource = (typeof AttachmentSource)[keyof typeof AttachmentSource];
+
+/**
+ * @public
+ * @enum
+ */
+export const AwsEngagement = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type AwsEngagement = (typeof AwsEngagement)[keyof typeof AwsEngagement];
+
+/**
+ * @public
+ * @enum
+ */
+export const BusinessPlanLocation = {
+  AD: "AD",
+  AE: "AE",
+  AF: "AF",
+  AG: "AG",
+  AI: "AI",
+  AL: "AL",
+  AM: "AM",
+  AO: "AO",
+  AQ: "AQ",
+  AR: "AR",
+  AS: "AS",
+  ASIA_PACIFIC_AND_JAPAN: "ASIA_PACIFIC_AND_JAPAN",
+  AT: "AT",
+  AU: "AU",
+  AUSTRALIA_AND_NEW_ZEALAND: "AUSTRALIA_AND_NEW_ZEALAND",
+  AW: "AW",
+  AX: "AX",
+  AZ: "AZ",
+  BA: "BA",
+  BB: "BB",
+  BD: "BD",
+  BE: "BE",
+  BF: "BF",
+  BG: "BG",
+  BH: "BH",
+  BI: "BI",
+  BJ: "BJ",
+  BL: "BL",
+  BM: "BM",
+  BN: "BN",
+  BO: "BO",
+  BQ: "BQ",
+  BR: "BR",
+  BRAZIL_SUB_REGION: "BRAZIL_SUB_REGION",
+  BS: "BS",
+  BT: "BT",
+  BV: "BV",
+  BW: "BW",
+  BY: "BY",
+  BZ: "BZ",
+  CA: "CA",
+  CANADA_SUB_REGION: "CANADA_SUB_REGION",
+  CD: "CD",
+  CF: "CF",
+  CG: "CG",
+  CH: "CH",
+  CHINA_MAINLAND_AND_HONG_KONG: "CHINA_MAINLAND_AND_HONG_KONG",
+  CI: "CI",
+  CL: "CL",
+  CM: "CM",
+  CN: "CN",
+  CO: "CO",
+  CR: "CR",
+  CU: "CU",
+  CV: "CV",
+  CW: "CW",
+  CY: "CY",
+  CZ: "CZ",
+  DE: "DE",
+  DJ: "DJ",
+  DK: "DK",
+  DM: "DM",
+  DO: "DO",
+  DZ: "DZ",
+  EC: "EC",
+  EE: "EE",
+  EG: "EG",
+  EH: "EH",
+  ER: "ER",
+  ES: "ES",
+  ET: "ET",
+  EUROPE_CENTRAL: "EUROPE_CENTRAL",
+  EUROPE_MIDDLE_EAST_AND_AFRICA: "EUROPE_MIDDLE_EAST_AND_AFRICA",
+  EUROPE_NORTH: "EUROPE_NORTH",
+  EUROPE_SOUTH: "EUROPE_SOUTH",
+  FI: "FI",
+  FJ: "FJ",
+  FK: "FK",
+  FM: "FM",
+  FO: "FO",
+  FR: "FR",
+  FRANCE_SUB_REGION: "FRANCE_SUB_REGION",
+  GA: "GA",
+  GB: "GB",
+  GD: "GD",
+  GE: "GE",
+  GERMANY_SUB_REGION: "GERMANY_SUB_REGION",
+  GF: "GF",
+  GG: "GG",
+  GH: "GH",
+  GI: "GI",
+  GL: "GL",
+  GLOBAL: "GLOBAL",
+  GM: "GM",
+  GN: "GN",
+  GP: "GP",
+  GQ: "GQ",
+  GR: "GR",
+  GREATER_CHINA: "GREATER_CHINA",
+  GS: "GS",
+  GT: "GT",
+  GU: "GU",
+  GW: "GW",
+  GY: "GY",
+  HK: "HK",
+  HN: "HN",
+  HR: "HR",
+  HT: "HT",
+  HU: "HU",
+  ID: "ID",
+  IE: "IE",
+  IL: "IL",
+  IM: "IM",
+  IN: "IN",
+  INDIA_SUB_REGION: "INDIA_SUB_REGION",
+  IO: "IO",
+  IQ: "IQ",
+  IR: "IR",
+  IS: "IS",
+  ISRAEL_SUB_REGION: "ISRAEL_SUB_REGION",
+  IT: "IT",
+  JAPAN_SUB_REGION: "JAPAN_SUB_REGION",
+  JE: "JE",
+  JM: "JM",
+  JO: "JO",
+  JP: "JP",
+  KE: "KE",
+  KG: "KG",
+  KH: "KH",
+  KI: "KI",
+  KM: "KM",
+  KN: "KN",
+  KOREA_SUB_REGION: "KOREA_SUB_REGION",
+  KR: "KR",
+  KW: "KW",
+  KY: "KY",
+  KZ: "KZ",
+  LA: "LA",
+  LATIN_AMERICA: "LATIN_AMERICA",
+  LB: "LB",
+  LC: "LC",
+  LI: "LI",
+  LK: "LK",
+  LR: "LR",
+  LS: "LS",
+  LT: "LT",
+  LU: "LU",
+  LV: "LV",
+  LY: "LY",
+  MA: "MA",
+  MC: "MC",
+  MD: "MD",
+  ME: "ME",
+  MEXICO_SUB_REGION: "MEXICO_SUB_REGION",
+  MF: "MF",
+  MG: "MG",
+  MH: "MH",
+  MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY: "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY",
+  MK: "MK",
+  ML: "ML",
+  MM: "MM",
+  MN: "MN",
+  MO: "MO",
+  MP: "MP",
+  MQ: "MQ",
+  MR: "MR",
+  MS: "MS",
+  MT: "MT",
+  MU: "MU",
+  MV: "MV",
+  MW: "MW",
+  MX: "MX",
+  MY: "MY",
+  MZ: "MZ",
+  NA: "NA",
+  NC: "NC",
+  NE: "NE",
+  NF: "NF",
+  NG: "NG",
+  NI: "NI",
+  NL: "NL",
+  NO: "NO",
+  NORTHERN_LATIN_AMERICA: "NORTHERN_LATIN_AMERICA",
+  NORTH_AMERICA: "NORTH_AMERICA",
+  NP: "NP",
+  NR: "NR",
+  NU: "NU",
+  NZ: "NZ",
+  OM: "OM",
+  PA: "PA",
+  PE: "PE",
+  PF: "PF",
+  PG: "PG",
+  PH: "PH",
+  PK: "PK",
+  PL: "PL",
+  PM: "PM",
+  PN: "PN",
+  PR: "PR",
+  PS: "PS",
+  PT: "PT",
+  PW: "PW",
+  PY: "PY",
+  QA: "QA",
+  RE: "RE",
+  RO: "RO",
+  RS: "RS",
+  RU: "RU",
+  RW: "RW",
+  SA: "SA",
+  SB: "SB",
+  SC: "SC",
+  SD: "SD",
+  SE: "SE",
+  SG: "SG",
+  SH: "SH",
+  SI: "SI",
+  SK: "SK",
+  SL: "SL",
+  SM: "SM",
+  SN: "SN",
+  SO: "SO",
+  SOUTHEAST_ASIA: "SOUTHEAST_ASIA",
+  SOUTHERN_LATIN_AMERICA: "SOUTHERN_LATIN_AMERICA",
+  SR: "SR",
+  SS: "SS",
+  ST: "ST",
+  SUB_SAHARAN_AFRICA: "SUB_SAHARAN_AFRICA",
+  SV: "SV",
+  SX: "SX",
+  SY: "SY",
+  SZ: "SZ",
+  TAIWAN_SUB_REGION: "TAIWAN_SUB_REGION",
+  TC: "TC",
+  TD: "TD",
+  TF: "TF",
+  TG: "TG",
+  TH: "TH",
+  TJ: "TJ",
+  TK: "TK",
+  TL: "TL",
+  TM: "TM",
+  TN: "TN",
+  TO: "TO",
+  TR: "TR",
+  TT: "TT",
+  TV: "TV",
+  TW: "TW",
+  TZ: "TZ",
+  UA: "UA",
+  UG: "UG",
+  UM: "UM",
+  UNITED_KINGDOM_AND_IRELAND: "UNITED_KINGDOM_AND_IRELAND",
+  UNITED_STATES_SUB_REGION: "UNITED_STATES_SUB_REGION",
+  US: "US",
+  UY: "UY",
+  UZ: "UZ",
+  VA: "VA",
+  VC: "VC",
+  VE: "VE",
+  VG: "VG",
+  VI: "VI",
+  VN: "VN",
+  VU: "VU",
+  WF: "WF",
+  XK: "XK",
+  YE: "YE",
+  YT: "YT",
+  ZA: "ZA",
+  ZM: "ZM",
+  ZW: "ZW",
+} as const;
+/**
+ * @public
+ */
+export type BusinessPlanLocation = (typeof BusinessPlanLocation)[keyof typeof BusinessPlanLocation];
+
+/**
+ * @public
+ * @enum
+ */
+export const BusinessPlanStatus = {
+  ACTIVE: "ACTIVE",
+  CANCELED: "CANCELED",
+  COMPLETED: "COMPLETED",
+  DRAFT: "DRAFT",
+  IN_REVIEW: "IN_REVIEW",
+} as const;
+/**
+ * @public
+ */
+export type BusinessPlanStatus = (typeof BusinessPlanStatus)[keyof typeof BusinessPlanStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const BusinessPlanSubmissionTaskStatus = {
+  CANCELED: "CANCELED",
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  SUCCEEDED: "SUCCEEDED",
+} as const;
+/**
+ * @public
+ */
+export type BusinessPlanSubmissionTaskStatus =
+  (typeof BusinessPlanSubmissionTaskStatus)[keyof typeof BusinessPlanSubmissionTaskStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const BusinessPlanItemStage = {
+  BUILD: "BUILD",
+  MARKET: "MARKET",
+  ONBOARD: "ONBOARD",
+  SELL: "SELL",
+} as const;
+/**
+ * @public
+ */
+export type BusinessPlanItemStage = (typeof BusinessPlanItemStage)[keyof typeof BusinessPlanItemStage];
+
+/**
+ * @public
+ * @enum
+ */
+export const BusinessPlanItemStatus = {
+  AT_RISK: "AT_RISK",
+  COMPLETED: "COMPLETED",
+  DROPPED: "DROPPED",
+  MISSED: "MISSED",
+  NOT_COMPLETE: "NOT_COMPLETE",
+  NOT_STARTED: "NOT_STARTED",
+  ON_TRACK: "ON_TRACK",
+} as const;
+/**
+ * @public
+ */
+export type BusinessPlanItemStatus = (typeof BusinessPlanItemStatus)[keyof typeof BusinessPlanItemStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const BusinessPlanItemType = {
+  ACTIVITY: "ACTIVITY",
+  GOAL: "GOAL",
+  INITIATIVE: "INITIATIVE",
+  KPI: "KPI",
+  PARTNERSHIP_GOAL: "PARTNERSHIP_GOAL",
+  STRATEGIC_GOAL: "STRATEGIC_GOAL",
+} as const;
+/**
+ * @public
+ */
+export type BusinessPlanItemType = (typeof BusinessPlanItemType)[keyof typeof BusinessPlanItemType];
+
+/**
+ * @public
+ * @enum
+ */
+export const CompletionStatus = {
+  COMPLETED: "COMPLETED",
+  DID_NOT_MEET: "DID_NOT_MEET",
+} as const;
+/**
+ * @public
+ */
+export type CompletionStatus = (typeof CompletionStatus)[keyof typeof CompletionStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const BusinessPlanAttachmentImportTaskStatus = {
+  CANCELED: "CANCELED",
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  SUCCEEDED: "SUCCEEDED",
+} as const;
+/**
+ * @public
+ */
+export type BusinessPlanAttachmentImportTaskStatus =
+  (typeof BusinessPlanAttachmentImportTaskStatus)[keyof typeof BusinessPlanAttachmentImportTaskStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const BusinessPlanHistoryScope = {
+  ITEM: "ITEM",
+  PLAN: "PLAN",
+} as const;
+/**
+ * @public
+ */
+export type BusinessPlanHistoryScope = (typeof BusinessPlanHistoryScope)[keyof typeof BusinessPlanHistoryScope];
+
+/**
+ * @public
+ * @enum
+ */
+export const BusinessPlanHistoryAction = {
+  CREATE: "CREATE",
+  DELETE: "DELETE",
+  UPDATE: "UPDATE",
+} as const;
+/**
+ * @public
+ */
+export type BusinessPlanHistoryAction = (typeof BusinessPlanHistoryAction)[keyof typeof BusinessPlanHistoryAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const BusinessPlanHistoryChangeActor = {
+  AWS: "AWS",
+  PARTNER: "PARTNER",
+} as const;
+/**
+ * @public
+ */
+export type BusinessPlanHistoryChangeActor =
+  (typeof BusinessPlanHistoryChangeActor)[keyof typeof BusinessPlanHistoryChangeActor];
 
 /**
  * @public

@@ -1,6 +1,7 @@
 const _A = "Application";
 const _ADDJP = "ADDomainJoinPassword";
 const _ADDJU = "ADDomainJoinUser";
+const _ADE = "AccessDeniedException";
 const _AI = "AdditionalInfo";
 const _AIF = "AddInstanceFleet";
 const _AIFI = "AddInstanceFleetInput";
@@ -64,6 +65,7 @@ const _CB = "CreatedBefore";
 const _CBA = "CreatedByArn";
 const _CD = "CoolDown";
 const _CDT = "CreationDateTime";
+const _CE = "ConflictException";
 const _CI = "ClusterId";
 const _CL = "ComputeLimits";
 const _CLo = "CommandList";
@@ -162,6 +164,7 @@ const _EC = "ErrorCode";
 const _ECIITT = "EC2InstanceIdsToTerminate";
 const _ECb = "EbsConfiguration";
 const _ECn = "EngineConfigurations";
+const _ECnc = "EncryptionConfiguration";
 const _ED = "ErrorDetails";
 const _EDL = "ErrorDetailList";
 const _EDT = "EndDateTime";
@@ -229,6 +232,9 @@ const _GSO = "GetSessionOutput";
 const _GSSM = "GetStudioSessionMapping";
 const _GSSMI = "GetStudioSessionMappingInput";
 const _GSSMO = "GetStudioSessionMappingOutput";
+const _GSTC = "GetSystemTablesConfiguration";
+const _GSTCI = "GetSystemTablesConfigurationInput";
+const _GSTCO = "GetSystemTablesConfigurationOutput";
 const _HJS = "HadoopJarStep";
 const _HJSC = "HadoopJarStepConfig";
 const _HSC = "HadoopStepConfig";
@@ -318,6 +324,7 @@ const _K = "Key";
 const _KA = "KerberosAttributes";
 const _KAP = "KdcAdminPassword";
 const _KJFAWNS = "KeepJobFlowAliveWhenNoSteps";
+const _KKA = "KmsKeyArn";
 const _KV = "KeyValue";
 const _KVL = "KeyValueList";
 const _L = "Label";
@@ -405,6 +412,7 @@ const _MRi = "MinRange";
 const _MSP = "ManagedScalingPolicy";
 const _Ma = "Market";
 const _Mar = "Marker";
+const _Mo = "Mode";
 const _N = "Name";
 const _NE = "NotebookExecution";
 const _NEI = "NotebookExecutionId";
@@ -470,6 +478,9 @@ const _PR = "PortRange";
 const _PRo = "PortRanges";
 const _PS = "PlacementStrategy";
 const _PSC = "ProvisionedSpotCapacity";
+const _PSTC = "PutSystemTablesConfiguration";
+const _PSTCI = "PutSystemTablesConfigurationInput";
+const _PSTCO = "PutSystemTablesConfigurationOutput";
 const _PT = "ProfilerType";
 const _PTl = "PlacementType";
 const _PURL = "PresignedURL";
@@ -477,7 +488,9 @@ const _PURLR = "PresignedURLReady";
 const _Pa = "Path";
 const _Pas = "Password";
 const _Pe = "Period";
-const _Pl = "Placement";
+const _Pl = "Platform";
+const _Pla = "Placement";
+const _Plat = "Platforms";
 const _Pr = "Priority";
 const _Pre = "Prefix";
 const _R = "Rules";
@@ -586,6 +599,7 @@ const _SRL = "ScalingRuleList";
 const _SRS = "SpotResizeSpecification";
 const _SRSp = "SpotResizingSpecification";
 const _SRc = "ScalingRule";
+const _SRt = "StatusReason";
 const _SS = "SensitiveString";
 const _SSCR = "StepStateChangeReason";
 const _SSI = "StartSessionInput";
@@ -603,10 +617,19 @@ const _SSte = "StepStatus";
 const _SStep = "StepSummary";
 const _SStu = "StudioSummary";
 const _ST = "StartTime";
+const _STC = "SystemTablesConfiguration";
+const _STCL = "SystemTablesConfigurationList";
+const _STCS = "SystemTablesConfigurationSummary";
+const _STCSL = "SystemTablesConfigurationSummaryList";
+const _STEC = "SystemTablesEncryptionConfiguration";
+const _STL = "SystemTableList";
 const _STP = "SetTerminationProtection";
 const _STPI = "SetTerminationProtectionInput";
+const _STS = "SystemTablesSelection";
 const _STc = "ScalingTrigger";
 const _STt = "StepTimeline";
+const _STy = "SystemTable";
+const _STys = "SystemTables";
 const _SU = "ServerUrl";
 const _SUNR = "SetUnhealthyNodeReplacement";
 const _SUNRI = "SetUnhealthyNodeReplacementInput";
@@ -623,6 +646,7 @@ const _Stud = "Studios";
 const _T = "Tags";
 const _TA = "TimeoutAction";
 const _TDM = "TimeoutDurationMinutes";
+const _TE = "ThrottlingException";
 const _TIPE = "TrustedIdentityPropagationEnabled";
 const _TJF = "TerminateJobFlows";
 const _TJFI = "TerminateJobFlowsInput";
@@ -635,7 +659,9 @@ const _TS = "TerminateSession";
 const _TSC = "TargetSpotCapacity";
 const _TSI = "TerminateSessionInput";
 const _TSO = "TerminateSessionOutput";
-const _Ta = "Tag";
+const _TT = "TableType";
+const _Ta = "Tables";
+const _Tag = "Tag";
 const _Th = "Threshold";
 const _Thr = "Throughput";
 const _Ti = "Timeline";
@@ -658,6 +684,7 @@ const _Ur = "Url";
 const _Us = "Username";
 const _V = "Version";
 const _VCPU = "VCPU";
+const _VE = "ValidationException";
 const _VI = "VpcId";
 const _VIo = "VolumeId";
 const _VPI = "VolumesPerInstance";
@@ -689,13 +716,33 @@ import type {
 } from "@smithy/types";
 
 import { EMRServiceException } from "../models/EMRServiceException";
-import { InternalServerError, InternalServerException, InvalidRequestException } from "../models/errors";
+import {
+  AccessDeniedException,
+  ConflictException,
+  InternalServerError,
+  InternalServerException,
+  InvalidRequestException,
+  ThrottlingException,
+  ValidationException,
+} from "../models/errors";
 
 /* eslint no-var: 0 */
 const _s_registry = new TypeRegistry(_s);
 export var EMRServiceException$: StaticErrorSchema = [-3, _s, "EMRServiceException", 0, [], []];
 _s_registry.registerError(EMRServiceException$, EMRServiceException);
 const n0_registry = new TypeRegistry(n0);
+export var AccessDeniedException$: StaticErrorSchema = [-3, n0, _ADE,
+  { [_aQE]: [`AccessDeniedException`, 403], [_e]: _c, [_hE]: 403 },
+  [_M],
+  [0]
+];
+n0_registry.registerError(AccessDeniedException$, AccessDeniedException);
+export var ConflictException$: StaticErrorSchema = [-3, n0, _CE,
+  { [_aQE]: [`ConflictException`, 409], [_e]: _c, [_hE]: 409 },
+  [_M],
+  [0]
+];
+n0_registry.registerError(ConflictException$, ConflictException);
 export var InternalServerError$: StaticErrorSchema = [-3, n0, _ISE,
   { [_aQE]: [`InternalFailure`, 500], [_e]: _se, [_hE]: 500 },
   [],
@@ -714,6 +761,18 @@ export var InvalidRequestException$: StaticErrorSchema = [-3, n0, _IRE,
   [0, 0]
 ];
 n0_registry.registerError(InvalidRequestException$, InvalidRequestException);
+export var ThrottlingException$: StaticErrorSchema = [-3, n0, _TE,
+  { [_aQE]: [`ThrottlingException`, 429], [_e]: _c, [_hE]: 429 },
+  [_M],
+  [0]
+];
+n0_registry.registerError(ThrottlingException$, ThrottlingException);
+export var ValidationException$: StaticErrorSchema = [-3, n0, _VE,
+  { [_aQE]: [`ValidationException`, 400], [_e]: _c, [_hE]: 400 },
+  [_M],
+  [0]
+];
+n0_registry.registerError(ValidationException$, ValidationException);
 /**
  * TypeRegistry instances containing modeled errors.
  * @internal
@@ -1149,6 +1208,16 @@ export var GetStudioSessionMappingOutput$: StaticStructureSchema = [3, n0, _GSSM
   [_SM],
   [() => SessionMappingDetail$]
 ];
+export var GetSystemTablesConfigurationInput$: StaticStructureSchema = [3, n0, _GSTCI,
+  0,
+  [_Pl],
+  [0]
+];
+export var GetSystemTablesConfigurationOutput$: StaticStructureSchema = [3, n0, _GSTCO,
+  0,
+  [_Con],
+  [() => SystemTablesConfigurationSummaryList], 1
+];
 export var HadoopJarStepConfig$: StaticStructureSchema = [3, n0, _HJSC,
   0,
   [_J, _P, _MCa, _Ar],
@@ -1281,12 +1350,12 @@ export var JobFlowExecutionStatusDetail$: StaticStructureSchema = [3, n0, _JFESD
 ];
 export var JobFlowInstancesConfig$: StaticStructureSchema = [3, n0, _JFIC,
   0,
-  [_MIT, _SIT, _IC, _IG, _IFn, _EKN, _Pl, _KJFAWNS, _TP, _UNR, _HV, _ESI, _ESIc, _EMMSG, _EMSSG, _SASG, _AMSG, _ASSG],
+  [_MIT, _SIT, _IC, _IG, _IFn, _EKN, _Pla, _KJFAWNS, _TP, _UNR, _HV, _ESI, _ESIc, _EMMSG, _EMSSG, _SASG, _AMSG, _ASSG],
   [0, 0, 1, () => InstanceGroupConfigList, () => InstanceFleetConfigList, 0, () => PlacementType$, 2, 2, 2, 0, 0, 64 | 0, 0, 0, 0, 64 | 0, 64 | 0]
 ];
 export var JobFlowInstancesDetail$: StaticStructureSchema = [3, n0, _JFID,
   0,
-  [_MIT, _SIT, _IC, _MPDN, _MII, _IG, _NIH, _EKN, _ESI, _Pl, _KJFAWNS, _TP, _UNR, _HV],
+  [_MIT, _SIT, _IC, _MPDN, _MII, _IG, _NIH, _EKN, _ESI, _Pla, _KJFAWNS, _TP, _UNR, _HV],
   [0, 0, 1, 0, 0, () => InstanceGroupDetailList, 1, 0, 0, () => PlacementType$, 2, 2, 2, 0], 3
 ];
 export var KerberosAttributes$: StaticStructureSchema = [3, n0, _KA,
@@ -1574,6 +1643,16 @@ export var PutManagedScalingPolicyOutput$: StaticStructureSchema = [3, n0, _PMSP
   [],
   []
 ];
+export var PutSystemTablesConfigurationInput$: StaticStructureSchema = [3, n0, _PSTCI,
+  0,
+  [_Plat],
+  [() => SystemTablesConfigurationList], 1
+];
+export var PutSystemTablesConfigurationOutput$: StaticStructureSchema = [3, n0, _PSTCO,
+  0,
+  [_Con],
+  [() => SystemTablesConfigurationSummaryList], 1
+];
 export var ReleaseLabelFilter$: StaticStructureSchema = [3, n0, _RLF,
   0,
   [_Pre, _A],
@@ -1844,7 +1923,32 @@ export var SupportedProductConfig$: StaticStructureSchema = [3, n0, _SPC,
   [_N, _Ar],
   [0, 64 | 0]
 ];
-export var Tag$: StaticStructureSchema = [3, n0, _Ta,
+export var SystemTable$: StaticStructureSchema = [3, n0, _STy,
+  0,
+  [_TT, _St, _SRt],
+  [0, 0, 0], 2
+];
+export var SystemTablesConfiguration$: StaticStructureSchema = [3, n0, _STC,
+  0,
+  [_Pl, _STys, _ECnc],
+  [0, () => SystemTablesSelection$, () => SystemTablesEncryptionConfiguration$], 2
+];
+export var SystemTablesConfigurationSummary$: StaticStructureSchema = [3, n0, _STCS,
+  0,
+  [_Pl, _STys, _Ta, _ECnc],
+  [0, () => SystemTablesSelection$, () => SystemTableList, () => SystemTablesEncryptionConfiguration$], 3
+];
+export var SystemTablesEncryptionConfiguration$: StaticStructureSchema = [3, n0, _STEC,
+  0,
+  [_KKA],
+  [0]
+];
+export var SystemTablesSelection$: StaticStructureSchema = [3, n0, _STS,
+  0,
+  [_Mo],
+  [0], 1
+];
+export var Tag$: StaticStructureSchema = [3, n0, _Tag,
   0,
   [_K, _Va],
   [0, 0]
@@ -2017,6 +2121,15 @@ var SupportedInstanceTypesList: StaticListSchema = [1, n0, _SITL,
   0, () => SupportedInstanceType$
 ];
 var SupportedProductsList = 64 | 0;
+var SystemTableList: StaticListSchema = [1, n0, _STL,
+  0, () => SystemTable$
+];
+var SystemTablesConfigurationList: StaticListSchema = [1, n0, _STCL,
+  0, () => SystemTablesConfiguration$
+];
+var SystemTablesConfigurationSummaryList: StaticListSchema = [1, n0, _STCSL,
+  0, () => SystemTablesConfigurationSummary$
+];
 var TagList: StaticListSchema = [1, n0, _TL,
   0, () => Tag$
 ];
@@ -2120,6 +2233,9 @@ export var GetSessionEndpoint$: StaticOperationSchema = [9, n0, _GSE,
 export var GetStudioSessionMapping$: StaticOperationSchema = [9, n0, _GSSM,
   0, () => GetStudioSessionMappingInput$, () => GetStudioSessionMappingOutput$
 ];
+export var GetSystemTablesConfiguration$: StaticOperationSchema = [9, n0, _GSTC,
+  0, () => GetSystemTablesConfigurationInput$, () => GetSystemTablesConfigurationOutput$
+];
 export var ListBootstrapActions$: StaticOperationSchema = [9, n0, _LBA,
   0, () => ListBootstrapActionsInput$, () => ListBootstrapActionsOutput$
 ];
@@ -2179,6 +2295,9 @@ export var PutBlockPublicAccessConfiguration$: StaticOperationSchema = [9, n0, _
 ];
 export var PutManagedScalingPolicy$: StaticOperationSchema = [9, n0, _PMSP,
   0, () => PutManagedScalingPolicyInput$, () => PutManagedScalingPolicyOutput$
+];
+export var PutSystemTablesConfiguration$: StaticOperationSchema = [9, n0, _PSTC,
+  0, () => PutSystemTablesConfigurationInput$, () => PutSystemTablesConfigurationOutput$
 ];
 export var RemoveAutoScalingPolicy$: StaticOperationSchema = [9, n0, _RASP,
   0, () => RemoveAutoScalingPolicyInput$, () => RemoveAutoScalingPolicyOutput$

@@ -138,6 +138,10 @@ import type {
   GetStudioSessionMappingCommandOutput,
 } from "./commands/GetStudioSessionMappingCommand";
 import type {
+  GetSystemTablesConfigurationCommandInput,
+  GetSystemTablesConfigurationCommandOutput,
+} from "./commands/GetSystemTablesConfigurationCommand";
+import type {
   ListBootstrapActionsCommandInput,
   ListBootstrapActionsCommandOutput,
 } from "./commands/ListBootstrapActionsCommand";
@@ -199,6 +203,10 @@ import type {
   PutManagedScalingPolicyCommandInput,
   PutManagedScalingPolicyCommandOutput,
 } from "./commands/PutManagedScalingPolicyCommand";
+import type {
+  PutSystemTablesConfigurationCommandInput,
+  PutSystemTablesConfigurationCommandOutput,
+} from "./commands/PutSystemTablesConfigurationCommand";
 import type {
   RemoveAutoScalingPolicyCommandInput,
   RemoveAutoScalingPolicyCommandOutput,
@@ -292,6 +300,7 @@ export type ServiceInputTypes =
   | GetSessionCommandInput
   | GetSessionEndpointCommandInput
   | GetStudioSessionMappingCommandInput
+  | GetSystemTablesConfigurationCommandInput
   | ListBootstrapActionsCommandInput
   | ListClustersCommandInput
   | ListInstanceFleetsCommandInput
@@ -312,6 +321,7 @@ export type ServiceInputTypes =
   | PutAutoTerminationPolicyCommandInput
   | PutBlockPublicAccessConfigurationCommandInput
   | PutManagedScalingPolicyCommandInput
+  | PutSystemTablesConfigurationCommandInput
   | RemoveAutoScalingPolicyCommandInput
   | RemoveAutoTerminationPolicyCommandInput
   | RemoveManagedScalingPolicyCommandInput
@@ -362,6 +372,7 @@ export type ServiceOutputTypes =
   | GetSessionCommandOutput
   | GetSessionEndpointCommandOutput
   | GetStudioSessionMappingCommandOutput
+  | GetSystemTablesConfigurationCommandOutput
   | ListBootstrapActionsCommandOutput
   | ListClustersCommandOutput
   | ListInstanceFleetsCommandOutput
@@ -382,6 +393,7 @@ export type ServiceOutputTypes =
   | PutAutoTerminationPolicyCommandOutput
   | PutBlockPublicAccessConfigurationCommandOutput
   | PutManagedScalingPolicyCommandOutput
+  | PutSystemTablesConfigurationCommandOutput
   | RemoveAutoScalingPolicyCommandOutput
   | RemoveAutoTerminationPolicyCommandOutput
   | RemoveManagedScalingPolicyCommandOutput

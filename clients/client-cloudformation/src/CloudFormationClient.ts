@@ -102,6 +102,7 @@ import type {
   DeleteStackInstancesCommandOutput,
 } from "./commands/DeleteStackInstancesCommand";
 import type { DeleteStackSetCommandInput, DeleteStackSetCommandOutput } from "./commands/DeleteStackSetCommand";
+import type { DeleteTypePolicyCommandInput, DeleteTypePolicyCommandOutput } from "./commands/DeleteTypePolicyCommand";
 import type { DeregisterTypeCommandInput, DeregisterTypeCommandOutput } from "./commands/DeregisterTypeCommand";
 import type {
   DescribeAccountLimitsCommandInput,
@@ -200,6 +201,7 @@ import type {
   GetTemplateSummaryCommandInput,
   GetTemplateSummaryCommandOutput,
 } from "./commands/GetTemplateSummaryCommand";
+import type { GetTypePolicyCommandInput, GetTypePolicyCommandOutput } from "./commands/GetTypePolicyCommand";
 import type {
   ImportStacksToStackSetCommandInput,
   ImportStacksToStackSetCommandOutput,
@@ -265,6 +267,7 @@ import type {
 import type { ListTypesCommandInput, ListTypesCommandOutput } from "./commands/ListTypesCommand";
 import type { ListTypeVersionsCommandInput, ListTypeVersionsCommandOutput } from "./commands/ListTypeVersionsCommand";
 import type { PublishTypeCommandInput, PublishTypeCommandOutput } from "./commands/PublishTypeCommand";
+import type { PutTypePolicyCommandInput, PutTypePolicyCommandOutput } from "./commands/PutTypePolicyCommand";
 import type {
   RecordHandlerProgressCommandInput,
   RecordHandlerProgressCommandOutput,
@@ -344,6 +347,7 @@ export type ServiceInputTypes =
   | DeleteStackCommandInput
   | DeleteStackInstancesCommandInput
   | DeleteStackSetCommandInput
+  | DeleteTypePolicyCommandInput
   | DeregisterTypeCommandInput
   | DescribeAccountLimitsCommandInput
   | DescribeChangeSetCommandInput
@@ -376,6 +380,7 @@ export type ServiceInputTypes =
   | GetStackPolicyCommandInput
   | GetTemplateCommandInput
   | GetTemplateSummaryCommandInput
+  | GetTypePolicyCommandInput
   | ImportStacksToStackSetCommandInput
   | ListChangeSetsCommandInput
   | ListExportsCommandInput
@@ -399,6 +404,7 @@ export type ServiceInputTypes =
   | ListTypeVersionsCommandInput
   | ListTypesCommandInput
   | PublishTypeCommandInput
+  | PutTypePolicyCommandInput
   | RecordHandlerProgressCommandInput
   | RegisterPublisherCommandInput
   | RegisterTypeCommandInput
@@ -441,6 +447,7 @@ export type ServiceOutputTypes =
   | DeleteStackCommandOutput
   | DeleteStackInstancesCommandOutput
   | DeleteStackSetCommandOutput
+  | DeleteTypePolicyCommandOutput
   | DeregisterTypeCommandOutput
   | DescribeAccountLimitsCommandOutput
   | DescribeChangeSetCommandOutput
@@ -473,6 +480,7 @@ export type ServiceOutputTypes =
   | GetStackPolicyCommandOutput
   | GetTemplateCommandOutput
   | GetTemplateSummaryCommandOutput
+  | GetTypePolicyCommandOutput
   | ImportStacksToStackSetCommandOutput
   | ListChangeSetsCommandOutput
   | ListExportsCommandOutput
@@ -496,6 +504,7 @@ export type ServiceOutputTypes =
   | ListTypeVersionsCommandOutput
   | ListTypesCommandOutput
   | PublishTypeCommandOutput
+  | PutTypePolicyCommandOutput
   | RecordHandlerProgressCommandOutput
   | RegisterPublisherCommandOutput
   | RegisterTypeCommandOutput

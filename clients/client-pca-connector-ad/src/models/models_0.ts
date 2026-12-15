@@ -21,29 +21,25 @@ import type {
 } from "./enums";
 
 /**
- * <p> Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a
- *          template.</p>
+ * <p> Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a template.</p>
  * @public
  */
 export interface AccessRights {
   /**
-   * <p>Allow or deny an Active Directory group from enrolling certificates issued against a
-   *          template.</p>
+   * <p>Allow or deny an Active Directory group from enrolling certificates issued against a template.</p>
    * @public
    */
   Enroll?: AccessRight | undefined;
 
   /**
-   * <p>Allow or deny an Active Directory group from autoenrolling certificates issued against a template.
-   *          The Active Directory group must be allowed to enroll to allow autoenrollment</p>
+   * <p>Allow or deny an Active Directory group from autoenrolling certificates issued against a template. The Active Directory group must be allowed to enroll to allow autoenrollment</p>
    * @public
    */
   AutoEnroll?: AccessRight | undefined;
 }
 
 /**
- * <p> An access control entry allows or denies Active Directory groups based on their security
- *          identifiers (SIDs) from enrolling and/or autoenrolling with the template.</p>
+ * <p> An access control entry allows or denies Active Directory groups based on their security identifiers (SIDs) from enrolling and/or autoenrolling with the template.</p>
  * @public
  */
 export interface AccessControlEntry {
@@ -54,15 +50,13 @@ export interface AccessControlEntry {
   GroupDisplayName?: string | undefined;
 
   /**
-   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with
-   *          "S-".</p>
+   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with "S-".</p>
    * @public
    */
   GroupSecurityIdentifier?: string | undefined;
 
   /**
-   * <p>Permissions to allow or deny an Active Directory group to enroll or autoenroll certificates issued
-   *          against a template.</p>
+   * <p>Permissions to allow or deny an Active Directory group to enroll or autoenroll certificates issued against a template.</p>
    * @public
    */
   AccessRights?: AccessRights | undefined;
@@ -87,8 +81,7 @@ export interface AccessControlEntry {
 }
 
 /**
- * <p>Summary of group access control entries that allow or deny Active Directory groups based on their
- *          security identifiers (SIDs) from enrolling and/or autofenrolling with the template.</p>
+ * <p>Summary of group access control entries that allow or deny Active Directory groups based on their security identifiers (SIDs) from enrolling and/or autofenrolling with the template.</p>
  * @public
  */
 export interface AccessControlEntrySummary {
@@ -99,15 +92,13 @@ export interface AccessControlEntrySummary {
   GroupDisplayName?: string | undefined;
 
   /**
-   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with
-   *          "S-".</p>
+   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with "S-".</p>
    * @public
    */
   GroupSecurityIdentifier?: string | undefined;
 
   /**
-   * <p>Allow or deny an Active Directory group from enrolling and autoenrolling certificates issued against
-   *          a template.</p>
+   * <p>Allow or deny an Active Directory group from enrolling and autoenrolling certificates issued against a template.</p>
    * @public
    */
   AccessRights?: AccessRights | undefined;
@@ -203,14 +194,7 @@ export interface ApplicationPolicies {
 }
 
 /**
- * <p>Information describing the end of the validity period of the certificate. This parameter
- *          sets the “Not After” date for the certificate. Certificate validity is the period of time
- *          during which a certificate is valid. Validity can be expressed as an explicit date and time
- *          when the certificate expires, or as a span of time after issuance, stated in hours, days,
- *          months, or years. For more information, see Validity in RFC 5280. This value is unaffected
- *          when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the
- *          future, the certificate will expire 20 days from issuance time regardless of the
- *          ValidityNotBefore value. </p>
+ * <p>Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate. Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in hours, days, months, or years. For more information, see Validity in RFC 5280. This value is unaffected when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the ValidityNotBefore value. </p>
  * @public
  */
 export interface ValidityPeriod {
@@ -228,33 +212,18 @@ export interface ValidityPeriod {
 }
 
 /**
- * <p>Information describing the end of the validity period of the certificate. This parameter
- *          sets the “Not After” date for the certificate. Certificate validity is the period of time
- *          during which a certificate is valid. Validity can be expressed as an explicit date and time
- *          when the certificate expires, or as a span of time after issuance, stated in days, months,
- *          or years. For more information, see Validity in RFC 5280. This value is unaffected when
- *          ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the
- *          future, the certificate will expire 20 days from issuance time regardless of the
- *          ValidityNotBefore value.</p>
+ * <p>Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate. Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in days, months, or years. For more information, see Validity in RFC 5280. This value is unaffected when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the ValidityNotBefore value.</p>
  * @public
  */
 export interface CertificateValidity {
   /**
-   * <p>Information describing the end of the validity period of the certificate. This parameter
-   *          sets the “Not After” date for the certificate. Certificate validity is the period of time
-   *          during which a certificate is valid. Validity can be expressed as an explicit date and time
-   *          when the certificate expires, or as a span of time after issuance, stated in days, months,
-   *          or years. For more information, see Validity in RFC 5280. This value is unaffected when
-   *          ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the
-   *          future, the certificate will expire 20 days from issuance time regardless of the
-   *          ValidityNotBefore value.</p>
+   * <p>Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate. Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in days, months, or years. For more information, see Validity in RFC 5280. This value is unaffected when ValidityNotBefore is also specified. For example, if Validity is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the ValidityNotBefore value.</p>
    * @public
    */
   ValidityPeriod: ValidityPeriod | undefined;
 
   /**
-   * <p>Renewal period is the period of time before certificate expiration when a new
-   *          certificate will be requested.</p>
+   * <p>Renewal period is the period of time before certificate expiration when a new certificate will be requested.</p>
    * @public
    */
   RenewalPeriod: ValidityPeriod | undefined;
@@ -272,17 +241,14 @@ export interface VpcInformation {
   IpAddressType?: IpAddressType | undefined;
 
   /**
-   * <p>The security groups used with the connector. You can use a maximum of 4 security groups
-   *          with a connector.</p>
+   * <p>The security groups used with the connector. You can use a maximum of 4 security groups with a connector.</p>
    * @public
    */
   SecurityGroupIds: string[] | undefined;
 }
 
 /**
- * <p>Amazon Web Services Private CA Connector for Active Directory is a service that links your Active Directory with Amazon Web Services Private CA. The connector brokers the
- *          exchange of certificates from Amazon Web Services Private CA to domain-joined users and machines managed with
- *          Active Directory.</p>
+ * <p>Amazon Web Services Private CA Connector for Active Directory is a service that links your Active Directory with Amazon Web Services Private CA. The connector brokers the exchange of certificates from Amazon Web Services Private CA to domain-joined users and machines managed with Active Directory.</p>
  * @public
  */
 export interface Connector {
@@ -299,8 +265,7 @@ export interface Connector {
   CertificateAuthorityArn?: string | undefined;
 
   /**
-   * <p>Certificate enrollment endpoint for Active Directory domain-joined objects reach out to when
-   *          requesting certificates.</p>
+   * <p>Certificate enrollment endpoint for Active Directory domain-joined objects reach out to when requesting certificates.</p>
    * @public
    */
   CertificateEnrollmentPolicyServerEndpoint?: string | undefined;
@@ -343,8 +308,7 @@ export interface Connector {
 }
 
 /**
- * <p>Summary description of the Amazon Web Services Private CA AD connectors belonging to an Amazon Web Services
- *          account.</p>
+ * <p>Summary description of the Amazon Web Services Private CA AD connectors belonging to an Amazon Web Services account.</p>
  * @public
  */
 export interface ConnectorSummary {
@@ -361,8 +325,7 @@ export interface ConnectorSummary {
   CertificateAuthorityArn?: string | undefined;
 
   /**
-   * <p>Certificate enrollment endpoint for Active Directory domain-joined objects to request
-   *          certificates.</p>
+   * <p>Certificate enrollment endpoint for Active Directory domain-joined objects to request certificates.</p>
    * @public
    */
   CertificateEnrollmentPolicyServerEndpoint?: string | undefined;
@@ -488,19 +451,13 @@ export interface GetConnectorResponse {
  */
 export interface ListConnectorsRequest {
   /**
-   * <p>Use this parameter when paginating results to specify the maximum number of items to
-   *          return in the response on each page. If additional items exist beyond the number you
-   *          specify, the <code>NextToken</code> element is sent in the response. Use this
-   *             <code>NextToken</code> value in a subsequent request to retrieve additional
-   *          items.</p>
+   * <p>Use this parameter when paginating results to specify the maximum number of items to return in the response on each page. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you receive a
-   *          response with truncated results. Set it to the value of the <code>NextToken</code>
-   *          parameter from the response you just received.</p>
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -517,9 +474,7 @@ export interface ListConnectorsResponse {
   Connectors?: ConnectorSummary[] | undefined;
 
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you receive a
-   *          response with truncated results. Set it to the value of the NextToken parameter from the
-   *          response you just received.</p>
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the NextToken parameter from the response you just received.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -594,8 +549,7 @@ export interface EnrollmentFlagsV2 {
   IncludeSymmetricAlgorithms?: boolean | undefined;
 
   /**
-   * <p>Require user interaction when the subject is enrolled and the private key associated
-   *          with the certificate is used.</p>
+   * <p>Require user interaction when the subject is enrolled and the private key associated with the certificate is used.</p>
    * @public
    */
   UserInteractionRequired?: boolean | undefined;
@@ -607,10 +561,7 @@ export interface EnrollmentFlagsV2 {
   RemoveInvalidCertificateFromPersonalStore?: boolean | undefined;
 
   /**
-   * <p>This flag instructs the CA to not include the security extension
-   *          szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections
-   *          2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows
-   *          Kerberos elevation-of-privilege vulnerability.</p>
+   * <p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>
    * @public
    */
   NoSecurityExtension?: boolean | undefined;
@@ -623,35 +574,30 @@ export interface EnrollmentFlagsV2 {
 }
 
 /**
- * <p>The key usage flags represent the purpose (e.g., encipherment, signature) of the key
- *          contained in the certificate.</p>
+ * <p>The key usage flags represent the purpose (e.g., encipherment, signature) of the key contained in the certificate.</p>
  * @public
  */
 export interface KeyUsageFlags {
   /**
-   * <p>The digitalSignature is asserted when the subject public key is used for verifying
-   *          digital signatures.</p>
+   * <p>The digitalSignature is asserted when the subject public key is used for verifying digital signatures.</p>
    * @public
    */
   DigitalSignature?: boolean | undefined;
 
   /**
-   * <p>NonRepudiation is asserted when the subject public key is used to verify digital
-   *          signatures.</p>
+   * <p>NonRepudiation is asserted when the subject public key is used to verify digital signatures.</p>
    * @public
    */
   NonRepudiation?: boolean | undefined;
 
   /**
-   * <p>KeyEncipherment is asserted when the subject public key is used for enciphering private
-   *          or secret keys, i.e., for key transport.</p>
+   * <p>KeyEncipherment is asserted when the subject public key is used for enciphering private or secret keys, i.e., for key transport.</p>
    * @public
    */
   KeyEncipherment?: boolean | undefined;
 
   /**
-   * <p>DataEncipherment is asserted when the subject public key is used for directly
-   *          enciphering raw user data without the use of an intermediate symmetric cipher.</p>
+   * <p>DataEncipherment is asserted when the subject public key is used for directly enciphering raw user data without the use of an intermediate symmetric cipher.</p>
    * @public
    */
   DataEncipherment?: boolean | undefined;
@@ -664,8 +610,7 @@ export interface KeyUsageFlags {
 }
 
 /**
- * <p>The key usage extension defines the purpose (e.g., encipherment, signature) of the key
- *          contained in the certificate.</p>
+ * <p>The key usage extension defines the purpose (e.g., encipherment, signature) of the key contained in the certificate.</p>
  * @public
  */
 export interface KeyUsage {
@@ -676,8 +621,7 @@ export interface KeyUsage {
   Critical?: boolean | undefined;
 
   /**
-   * <p>The key usage flags represent the purpose (e.g., encipherment, signature) of the key
-   *          contained in the certificate.</p>
+   * <p>The key usage flags represent the purpose (e.g., encipherment, signature) of the key contained in the certificate.</p>
    * @public
    */
   UsageFlags: KeyUsageFlags | undefined;
@@ -689,8 +633,7 @@ export interface KeyUsage {
  */
 export interface ExtensionsV2 {
   /**
-   * <p>The key usage extension defines the purpose (e.g., encipherment, signature, certificate
-   *          signing) of the key contained in the certificate.</p>
+   * <p>The key usage extension defines the purpose (e.g., encipherment, signature, certificate signing) of the key contained in the certificate.</p>
    * @public
    */
   KeyUsage: KeyUsage | undefined;
@@ -703,21 +646,18 @@ export interface ExtensionsV2 {
 }
 
 /**
- * <p>General flags for v2 template schema that defines if the template is for a machine or a
- *          user and if the template can be issued using autoenrollment.</p>
+ * <p>General flags for v2 template schema that defines if the template is for a machine or a user and if the template can be issued using autoenrollment.</p>
  * @public
  */
 export interface GeneralFlagsV2 {
   /**
-   * <p>Allows certificate issuance using autoenrollment. Set to TRUE to allow
-   *          autoenrollment.</p>
+   * <p>Allows certificate issuance using autoenrollment. Set to TRUE to allow autoenrollment.</p>
    * @public
    */
   AutoEnrollment?: boolean | undefined;
 
   /**
-   * <p>Defines if the template is for machines or users. Set to TRUE if the template is for
-   *          machines. Set to FALSE if the template is for users.</p>
+   * <p>Defines if the template is for machines or users. Set to TRUE if the template is for machines. Set to FALSE if the template is for users.</p>
    * @public
    */
   MachineType?: boolean | undefined;
@@ -735,8 +675,7 @@ export interface PrivateKeyAttributesV2 {
   MinimalKeyLength: number | undefined;
 
   /**
-   * <p>Defines the purpose of the private key. Set it to "KEY_EXCHANGE" or "SIGNATURE"
-   *          value.</p>
+   * <p>Defines the purpose of the private key. Set it to "KEY_EXCHANGE" or "SIGNATURE" value.</p>
    * @public
    */
   KeySpec: KeySpec | undefined;
@@ -749,8 +688,7 @@ export interface PrivateKeyAttributesV2 {
 }
 
 /**
- * <p>Private key flags for v2 templates specify the client compatibility, if the private key
- *          can be exported, and if user input is required when using a private key.</p>
+ * <p>Private key flags for v2 templates specify the client compatibility, if the private key can be exported, and if user input is required when using a private key.</p>
  * @public
  */
 export interface PrivateKeyFlagsV2 {
@@ -774,13 +712,7 @@ export interface PrivateKeyFlagsV2 {
 }
 
 /**
- * <p>Information to include in the subject name and alternate subject name of the
- *          certificate. The subject name can be common name, directory path, DNS as common name, or
- *          left blank. You can optionally include email to the subject name for user templates. If you
- *          leave the subject name blank then you must set a subject alternate name. The subject
- *          alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email,
- *          service principal name (SPN), and user principal name (UPN). You can leave the SAN blank.
- *          If you leave the SAN blank, then you must set a subject name.</p>
+ * <p>Information to include in the subject name and alternate subject name of the certificate. The subject name can be common name, directory path, DNS as common name, or left blank. You can optionally include email to the subject name for user templates. If you leave the subject name blank then you must set a subject alternate name. The subject alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email, service principal name (SPN), and user principal name (UPN). You can leave the SAN blank. If you leave the SAN blank, then you must set a subject name.</p>
  * @public
  */
 export interface SubjectNameFlagsV2 {
@@ -863,44 +795,37 @@ export interface TemplateV2 {
   SupersededTemplates?: string[] | undefined;
 
   /**
-   * <p>Private key attributes allow you to specify the minimal key length, key spec, and
-   *          cryptographic providers for the private key of a certificate for v2 templates. V2 templates
-   *          allow you to use Legacy Cryptographic Service Providers.</p>
+   * <p>Private key attributes allow you to specify the minimal key length, key spec, and cryptographic providers for the private key of a certificate for v2 templates. V2 templates allow you to use Legacy Cryptographic Service Providers.</p>
    * @public
    */
   PrivateKeyAttributes: PrivateKeyAttributesV2 | undefined;
 
   /**
-   * <p>Private key flags for v2 templates specify the client compatibility, if the private key
-   *          can be exported, and if user input is required when using a private key. </p>
+   * <p>Private key flags for v2 templates specify the client compatibility, if the private key can be exported, and if user input is required when using a private key. </p>
    * @public
    */
   PrivateKeyFlags: PrivateKeyFlagsV2 | undefined;
 
   /**
-   * <p>Enrollment flags describe the enrollment settings for certificates such as using the
-   *          existing private key and deleting expired or revoked certificates.</p>
+   * <p>Enrollment flags describe the enrollment settings for certificates such as using the existing private key and deleting expired or revoked certificates.</p>
    * @public
    */
   EnrollmentFlags: EnrollmentFlagsV2 | undefined;
 
   /**
-   * <p>Subject name flags describe the subject name and subject alternate name that is included
-   *          in a certificate.</p>
+   * <p>Subject name flags describe the subject name and subject alternate name that is included in a certificate.</p>
    * @public
    */
   SubjectNameFlags: SubjectNameFlagsV2 | undefined;
 
   /**
-   * <p>General flags describe whether the template is used for computers or users and if the
-   *          template can be used with autoenrollment.</p>
+   * <p>General flags describe whether the template is used for computers or users and if the template can be used with autoenrollment.</p>
    * @public
    */
   GeneralFlags: GeneralFlagsV2 | undefined;
 
   /**
-   * <p>Extensions describe the key usage extensions and application policies for a
-   *          template.</p>
+   * <p>Extensions describe the key usage extensions and application policies for a template.</p>
    * @public
    */
   Extensions: ExtensionsV2 | undefined;
@@ -918,8 +843,7 @@ export interface EnrollmentFlagsV3 {
   IncludeSymmetricAlgorithms?: boolean | undefined;
 
   /**
-   * <p>Require user interaction when the subject is enrolled and the private key associated
-   *          with the certificate is used.</p>
+   * <p>Require user interaction when the subject is enrolled and the private key associated with the certificate is used.</p>
    * @public
    */
   UserInteractionRequired?: boolean | undefined;
@@ -931,10 +855,7 @@ export interface EnrollmentFlagsV3 {
   RemoveInvalidCertificateFromPersonalStore?: boolean | undefined;
 
   /**
-   * <p>This flag instructs the CA to not include the security extension
-   *          szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections
-   *          2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows
-   *          Kerberos elevation-of-privilege vulnerability.</p>
+   * <p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>
    * @public
    */
   NoSecurityExtension?: boolean | undefined;
@@ -952,8 +873,7 @@ export interface EnrollmentFlagsV3 {
  */
 export interface ExtensionsV3 {
   /**
-   * <p>The key usage extension defines the purpose (e.g., encipherment, signature, certificate
-   *          signing) of the key contained in the certificate.</p>
+   * <p>The key usage extension defines the purpose (e.g., encipherment, signature, certificate signing) of the key contained in the certificate.</p>
    * @public
    */
   KeyUsage: KeyUsage | undefined;
@@ -966,21 +886,18 @@ export interface ExtensionsV3 {
 }
 
 /**
- * <p>General flags for v3 template schema that defines if the template is for a machine or a
- *          user and if the template can be issued using autoenrollment.</p>
+ * <p>General flags for v3 template schema that defines if the template is for a machine or a user and if the template can be issued using autoenrollment.</p>
  * @public
  */
 export interface GeneralFlagsV3 {
   /**
-   * <p>Allows certificate issuance using autoenrollment. Set to TRUE to allow
-   *          autoenrollment.</p>
+   * <p>Allows certificate issuance using autoenrollment. Set to TRUE to allow autoenrollment.</p>
    * @public
    */
   AutoEnrollment?: boolean | undefined;
 
   /**
-   * <p>Defines if the template is for machines or users. Set to TRUE if the template is for
-   *          machines. Set to FALSE if the template is for users</p>
+   * <p>Defines if the template is for machines or users. Set to TRUE if the template is for machines. Set to FALSE if the template is for users</p>
    * @public
    */
   MachineType?: boolean | undefined;
@@ -1011,9 +928,7 @@ export interface KeyUsagePropertyFlags {
 }
 
 /**
- * <p>The key usage property defines the purpose of the private key contained in the
- *          certificate. You can specify specific purposes using property flags or all by using
- *          property type ALL.</p>
+ * <p>The key usage property defines the purpose of the private key contained in the certificate. You can specify specific purposes using property flags or all by using property type ALL.</p>
  * @public
  */
 export type KeyUsageProperty =
@@ -1026,8 +941,7 @@ export type KeyUsageProperty =
  */
 export namespace KeyUsageProperty {
   /**
-   * <p>You can specify all key usages using property type ALL. You can use property type or
-   *          property flags but not both. </p>
+   * <p>You can specify all key usages using property type ALL. You can use property type or property flags but not both. </p>
    * @public
    */
   export interface PropertyTypeMember {
@@ -1037,8 +951,7 @@ export namespace KeyUsageProperty {
   }
 
   /**
-   * <p>You can specify key usage for encryption, key agreement, and signature. You can use
-   *          property flags or property type but not both. </p>
+   * <p>You can specify key usage for encryption, key agreement, and signature. You can use property flags or property type but not both. </p>
    * @public
    */
   export interface PropertyFlagsMember {
@@ -1079,8 +992,7 @@ export interface PrivateKeyAttributesV3 {
   MinimalKeyLength: number | undefined;
 
   /**
-   * <p>Defines the purpose of the private key. Set it to "KEY_EXCHANGE" or "SIGNATURE"
-   *          value.</p>
+   * <p>Defines the purpose of the private key. Set it to "KEY_EXCHANGE" or "SIGNATURE" value.</p>
    * @public
    */
   KeySpec: KeySpec | undefined;
@@ -1092,9 +1004,7 @@ export interface PrivateKeyAttributesV3 {
   CryptoProviders?: string[] | undefined;
 
   /**
-   * <p>The key usage property defines the purpose of the private key contained in the
-   *          certificate. You can specify specific purposes using property flags or all by using
-   *          property type ALL.</p>
+   * <p>The key usage property defines the purpose of the private key contained in the certificate. You can specify specific purposes using property flags or all by using property type ALL.</p>
    * @public
    */
   KeyUsageProperty: KeyUsageProperty | undefined;
@@ -1107,9 +1017,7 @@ export interface PrivateKeyAttributesV3 {
 }
 
 /**
- * <p>Private key flags for v3 templates specify the client compatibility, if the private key
- *          can be exported, if user input is required when using a private key, and if an alternate
- *          signature algorithm should be used.</p>
+ * <p>Private key flags for v3 templates specify the client compatibility, if the private key can be exported, if user input is required when using a private key, and if an alternate signature algorithm should be used.</p>
  * @public
  */
 export interface PrivateKeyFlagsV3 {
@@ -1126,8 +1034,7 @@ export interface PrivateKeyFlagsV3 {
   StrongKeyProtectionRequired?: boolean | undefined;
 
   /**
-   * <p>Reguires the PKCS #1 v2.1 signature format for certificates. You should verify that your
-   *          CA, objects, and applications can accept this signature format.</p>
+   * <p>Reguires the PKCS #1 v2.1 signature format for certificates. You should verify that your CA, objects, and applications can accept this signature format.</p>
    * @public
    */
   RequireAlternateSignatureAlgorithm?: boolean | undefined;
@@ -1140,13 +1047,7 @@ export interface PrivateKeyFlagsV3 {
 }
 
 /**
- * <p>Information to include in the subject name and alternate subject name of the
- *          certificate. The subject name can be common name, directory path, DNS as common name, or
- *          left blank. You can optionally include email to the subject name for user templates. If you
- *          leave the subject name blank then you must set a subject alternate name. The subject
- *          alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email,
- *          service principal name (SPN), and user principal name (UPN). You can leave the SAN blank.
- *          If you leave the SAN blank, then you must set a subject name.</p>
+ * <p>Information to include in the subject name and alternate subject name of the certificate. The subject name can be common name, directory path, DNS as common name, or left blank. You can optionally include email to the subject name for user templates. If you leave the subject name blank then you must set a subject alternate name. The subject alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email, service principal name (SPN), and user principal name (UPN). You can leave the SAN blank. If you leave the SAN blank, then you must set a subject name.</p>
  * @public
  */
 export interface SubjectNameFlagsV3 {
@@ -1229,38 +1130,31 @@ export interface TemplateV3 {
   SupersededTemplates?: string[] | undefined;
 
   /**
-   * <p>Private key attributes allow you to specify the algorithm, minimal key length, key spec,
-   *          key usage, and cryptographic providers for the private key of a certificate for v3
-   *          templates. V3 templates allow you to use Key Storage Providers.</p>
+   * <p>Private key attributes allow you to specify the algorithm, minimal key length, key spec, key usage, and cryptographic providers for the private key of a certificate for v3 templates. V3 templates allow you to use Key Storage Providers.</p>
    * @public
    */
   PrivateKeyAttributes: PrivateKeyAttributesV3 | undefined;
 
   /**
-   * <p>Private key flags for v3 templates specify the client compatibility, if the private key
-   *          can be exported, if user input is required when using a private key, and if an alternate
-   *          signature algorithm should be used.</p>
+   * <p>Private key flags for v3 templates specify the client compatibility, if the private key can be exported, if user input is required when using a private key, and if an alternate signature algorithm should be used.</p>
    * @public
    */
   PrivateKeyFlags: PrivateKeyFlagsV3 | undefined;
 
   /**
-   * <p>Enrollment flags describe the enrollment settings for certificates such as using the
-   *          existing private key and deleting expired or revoked certificates.</p>
+   * <p>Enrollment flags describe the enrollment settings for certificates such as using the existing private key and deleting expired or revoked certificates.</p>
    * @public
    */
   EnrollmentFlags: EnrollmentFlagsV3 | undefined;
 
   /**
-   * <p>Subject name flags describe the subject name and subject alternate name that is included
-   *          in a certificate.</p>
+   * <p>Subject name flags describe the subject name and subject alternate name that is included in a certificate.</p>
    * @public
    */
   SubjectNameFlags: SubjectNameFlagsV3 | undefined;
 
   /**
-   * <p>General flags describe whether the template is used for computers or users and if the
-   *          template can be used with autoenrollment.</p>
+   * <p>General flags describe whether the template is used for computers or users and if the template can be used with autoenrollment.</p>
    * @public
    */
   GeneralFlags: GeneralFlagsV3 | undefined;
@@ -1272,8 +1166,7 @@ export interface TemplateV3 {
   HashAlgorithm: HashAlgorithm | undefined;
 
   /**
-   * <p>Extensions describe the key usage extensions and application policies for a
-   *          template.</p>
+   * <p>Extensions describe the key usage extensions and application policies for a template.</p>
    * @public
    */
   Extensions: ExtensionsV3 | undefined;
@@ -1291,8 +1184,7 @@ export interface EnrollmentFlagsV4 {
   IncludeSymmetricAlgorithms?: boolean | undefined;
 
   /**
-   * <p>Require user interaction when the subject is enrolled and the private key associated
-   *          with the certificate is used.</p>
+   * <p>Require user interaction when the subject is enrolled and the private key associated with the certificate is used.</p>
    * @public
    */
   UserInteractionRequired?: boolean | undefined;
@@ -1304,10 +1196,7 @@ export interface EnrollmentFlagsV4 {
   RemoveInvalidCertificateFromPersonalStore?: boolean | undefined;
 
   /**
-   * <p>This flag instructs the CA to not include the security extension
-   *          szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections
-   *          2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows
-   *          Kerberos elevation-of-privilege vulnerability.</p>
+   * <p>This flag instructs the CA to not include the security extension szOID_NTDS_CA_SECURITY_EXT (OID:1.3.6.1.4.1.311.25.2), as specified in [MS-WCCE] sections 2.2.2.7.7.4 and 3.2.2.6.2.1.4.5.9, in the issued certificate. This addresses a Windows Kerberos elevation-of-privilege vulnerability.</p>
    * @public
    */
   NoSecurityExtension?: boolean | undefined;
@@ -1325,8 +1214,7 @@ export interface EnrollmentFlagsV4 {
  */
 export interface ExtensionsV4 {
   /**
-   * <p>The key usage extension defines the purpose (e.g., encipherment, signature) of the key
-   *          contained in the certificate.</p>
+   * <p>The key usage extension defines the purpose (e.g., encipherment, signature) of the key contained in the certificate.</p>
    * @public
    */
   KeyUsage: KeyUsage | undefined;
@@ -1339,21 +1227,18 @@ export interface ExtensionsV4 {
 }
 
 /**
- * <p>General flags for v4 template schema that defines if the template is for a machine or a
- *          user and if the template can be issued using autoenrollment.</p>
+ * <p>General flags for v4 template schema that defines if the template is for a machine or a user and if the template can be issued using autoenrollment.</p>
  * @public
  */
 export interface GeneralFlagsV4 {
   /**
-   * <p>Allows certificate issuance using autoenrollment. Set to TRUE to allow
-   *          autoenrollment.</p>
+   * <p>Allows certificate issuance using autoenrollment. Set to TRUE to allow autoenrollment.</p>
    * @public
    */
   AutoEnrollment?: boolean | undefined;
 
   /**
-   * <p>Defines if the template is for machines or users. Set to TRUE if the template is for
-   *          machines. Set to FALSE if the template is for users</p>
+   * <p>Defines if the template is for machines or users. Set to TRUE if the template is for machines. Set to FALSE if the template is for users</p>
    * @public
    */
   MachineType?: boolean | undefined;
@@ -1371,8 +1256,7 @@ export interface PrivateKeyAttributesV4 {
   MinimalKeyLength: number | undefined;
 
   /**
-   * <p>Defines the purpose of the private key. Set it to "KEY_EXCHANGE" or "SIGNATURE"
-   *          value.</p>
+   * <p>Defines the purpose of the private key. Set it to "KEY_EXCHANGE" or "SIGNATURE" value.</p>
    * @public
    */
   KeySpec: KeySpec | undefined;
@@ -1384,9 +1268,7 @@ export interface PrivateKeyAttributesV4 {
   CryptoProviders?: string[] | undefined;
 
   /**
-   * <p>The key usage property defines the purpose of the private key contained in the
-   *          certificate. You can specify specific purposes using property flags or all by using
-   *          property type ALL.</p>
+   * <p>The key usage property defines the purpose of the private key contained in the certificate. You can specify specific purposes using property flags or all by using property type ALL.</p>
    * @public
    */
   KeyUsageProperty?: KeyUsageProperty | undefined;
@@ -1399,10 +1281,7 @@ export interface PrivateKeyAttributesV4 {
 }
 
 /**
- * <p>Private key flags for v4 templates specify the client compatibility, if the private key
- *          can be exported, if user input is required when using a private key, if an alternate
- *          signature algorithm should be used, and if certificates are renewed using the same private
- *          key.</p>
+ * <p>Private key flags for v4 templates specify the client compatibility, if the private key can be exported, if user input is required when using a private key, if an alternate signature algorithm should be used, and if certificates are renewed using the same private key.</p>
  * @public
  */
 export interface PrivateKeyFlagsV4 {
@@ -1419,8 +1298,7 @@ export interface PrivateKeyFlagsV4 {
   StrongKeyProtectionRequired?: boolean | undefined;
 
   /**
-   * <p>Requires the PKCS #1 v2.1 signature format for certificates. You should verify that your
-   *          CA, objects, and applications can accept this signature format.</p>
+   * <p>Requires the PKCS #1 v2.1 signature format for certificates. You should verify that your CA, objects, and applications can accept this signature format.</p>
    * @public
    */
   RequireAlternateSignatureAlgorithm?: boolean | undefined;
@@ -1432,9 +1310,7 @@ export interface PrivateKeyFlagsV4 {
   RequireSameKeyRenewal?: boolean | undefined;
 
   /**
-   * <p>Specifies the cryptographic service provider category used to generate private keys. Set
-   *          to TRUE to use Legacy Cryptographic Service Providers and FALSE to use Key Storage
-   *          Providers.</p>
+   * <p>Specifies the cryptographic service provider category used to generate private keys. Set to TRUE to use Legacy Cryptographic Service Providers and FALSE to use Key Storage Providers.</p>
    * @public
    */
   UseLegacyProvider?: boolean | undefined;
@@ -1447,13 +1323,7 @@ export interface PrivateKeyFlagsV4 {
 }
 
 /**
- * <p>Information to include in the subject name and alternate subject name of the
- *          certificate. The subject name can be common name, directory path, DNS as common name, or
- *          left blank. You can optionally include email to the subject name for user templates. If you
- *          leave the subject name blank then you must set a subject alternate name. The subject
- *          alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email,
- *          service principal name (SPN), and user principal name (UPN). You can leave the SAN blank.
- *          If you leave the SAN blank, then you must set a subject name.</p>
+ * <p>Information to include in the subject name and alternate subject name of the certificate. The subject name can be common name, directory path, DNS as common name, or left blank. You can optionally include email to the subject name for user templates. If you leave the subject name blank then you must set a subject alternate name. The subject alternate name (SAN) can include globally unique identifier (GUID), DNS, domain DNS, email, service principal name (SPN), and user principal name (UPN). You can leave the SAN blank. If you leave the SAN blank, then you must set a subject name.</p>
  * @public
  */
 export interface SubjectNameFlagsV4 {
@@ -1519,8 +1389,7 @@ export interface SubjectNameFlagsV4 {
 }
 
 /**
- * <p>v4 template schema that can use either Legacy Cryptographic Providers or Key Storage
- *          Providers.</p>
+ * <p>v4 template schema that can use either Legacy Cryptographic Providers or Key Storage Providers.</p>
  * @public
  */
 export interface TemplateV4 {
@@ -1537,63 +1406,50 @@ export interface TemplateV4 {
   SupersededTemplates?: string[] | undefined;
 
   /**
-   * <p>Private key attributes allow you to specify the minimal key length, key spec, key usage,
-   *          and cryptographic providers for the private key of a certificate for v4 templates. V4
-   *          templates allow you to use either Key Storage Providers or Legacy Cryptographic Service
-   *          Providers. You specify the cryptography provider category in private key flags.</p>
+   * <p>Private key attributes allow you to specify the minimal key length, key spec, key usage, and cryptographic providers for the private key of a certificate for v4 templates. V4 templates allow you to use either Key Storage Providers or Legacy Cryptographic Service Providers. You specify the cryptography provider category in private key flags.</p>
    * @public
    */
   PrivateKeyAttributes: PrivateKeyAttributesV4 | undefined;
 
   /**
-   * <p>Private key flags for v4 templates specify the client compatibility, if the private key
-   *          can be exported, if user input is required when using a private key, if an alternate
-   *          signature algorithm should be used, and if certificates are renewed using the same private
-   *          key.</p>
+   * <p>Private key flags for v4 templates specify the client compatibility, if the private key can be exported, if user input is required when using a private key, if an alternate signature algorithm should be used, and if certificates are renewed using the same private key.</p>
    * @public
    */
   PrivateKeyFlags: PrivateKeyFlagsV4 | undefined;
 
   /**
-   * <p>Enrollment flags describe the enrollment settings for certificates using the existing
-   *          private key and deleting expired or revoked certificates.</p>
+   * <p>Enrollment flags describe the enrollment settings for certificates using the existing private key and deleting expired or revoked certificates.</p>
    * @public
    */
   EnrollmentFlags: EnrollmentFlagsV4 | undefined;
 
   /**
-   * <p>Subject name flags describe the subject name and subject alternate name that is included
-   *          in a certificate.</p>
+   * <p>Subject name flags describe the subject name and subject alternate name that is included in a certificate.</p>
    * @public
    */
   SubjectNameFlags: SubjectNameFlagsV4 | undefined;
 
   /**
-   * <p>General flags describe whether the template is used for computers or users and if the
-   *          template can be used with autoenrollment.</p>
+   * <p>General flags describe whether the template is used for computers or users and if the template can be used with autoenrollment.</p>
    * @public
    */
   GeneralFlags: GeneralFlagsV4 | undefined;
 
   /**
-   * <p>Specifies the hash algorithm used to hash the private key. Hash algorithm can only be
-   *          specified when using Key Storage Providers.</p>
+   * <p>Specifies the hash algorithm used to hash the private key. Hash algorithm can only be specified when using Key Storage Providers.</p>
    * @public
    */
   HashAlgorithm?: HashAlgorithm | undefined;
 
   /**
-   * <p>Extensions describe the key usage extensions and application policies for a
-   *          template.</p>
+   * <p>Extensions describe the key usage extensions and application policies for a template.</p>
    * @public
    */
   Extensions: ExtensionsV4 | undefined;
 }
 
 /**
- * <p>Template configuration to define the information included in certificates. Define
- *          certificate validity and renewal periods, certificate request handling and enrollment
- *          options, key usage extensions, application policies, and cryptography settings.</p>
+ * <p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>
  * @public
  */
 export type TemplateDefinition =
@@ -1607,9 +1463,7 @@ export type TemplateDefinition =
  */
 export namespace TemplateDefinition {
   /**
-   * <p>Template configuration to define the information included in certificates. Define
-   *          certificate validity and renewal periods, certificate request handling and enrollment
-   *          options, key usage extensions, application policies, and cryptography settings.</p>
+   * <p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>
    * @public
    */
   export interface TemplateV2Member {
@@ -1620,9 +1474,7 @@ export namespace TemplateDefinition {
   }
 
   /**
-   * <p>Template configuration to define the information included in certificates. Define
-   *          certificate validity and renewal periods, certificate request handling and enrollment
-   *          options, key usage extensions, application policies, and cryptography settings.</p>
+   * <p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>
    * @public
    */
   export interface TemplateV3Member {
@@ -1633,9 +1485,7 @@ export namespace TemplateDefinition {
   }
 
   /**
-   * <p>Template configuration to define the information included in certificates. Define
-   *          certificate validity and renewal periods, certificate request handling and enrollment
-   *          options, key usage extensions, application policies, and cryptography settings.</p>
+   * <p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>
    * @public
    */
   export interface TemplateV4Member {
@@ -1684,9 +1534,7 @@ export interface CreateTemplateRequest {
   Name: string | undefined;
 
   /**
-   * <p>Template configuration to define the information included in certificates. Define
-   *          certificate validity and renewal periods, certificate request handling and enrollment
-   *          options, key usage extensions, application policies, and cryptography settings.</p>
+   * <p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>
    * @public
    */
   Definition: TemplateDefinition | undefined;
@@ -1726,8 +1574,7 @@ export interface CreateTemplateGroupAccessControlEntryRequest {
   TemplateArn: string | undefined;
 
   /**
-   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with
-   *          "S-".</p>
+   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with "S-".</p>
    * @public
    */
   GroupSecurityIdentifier: string | undefined;
@@ -1739,8 +1586,7 @@ export interface CreateTemplateGroupAccessControlEntryRequest {
   GroupDisplayName: string | undefined;
 
   /**
-   * <p> Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a
-   *          template.</p>
+   * <p> Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a template.</p>
    * @public
    */
   AccessRights: AccessRights | undefined;
@@ -1802,22 +1648,19 @@ export interface DeleteTemplateGroupAccessControlEntryRequest {
   TemplateArn: string | undefined;
 
   /**
-   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with
-   *          "S-".</p>
+   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with "S-".</p>
    * @public
    */
   GroupSecurityIdentifier: string | undefined;
 }
 
 /**
- * <p>The directory registration represents the authorization of the connector service with a
- *          directory.</p>
+ * <p>The directory registration represents the authorization of the connector service with a directory.</p>
  * @public
  */
 export interface DirectoryRegistration {
   /**
-   * <p>The Amazon Resource Name (ARN) that was returned when you called
-   *          CreateDirectoryRegistration. </p>
+   * <p>The Amazon Resource Name (ARN) that was returned when you called CreateDirectoryRegistration. </p>
    * @public
    */
   Arn?: string | undefined;
@@ -1835,8 +1678,7 @@ export interface DirectoryRegistration {
   Status?: DirectoryRegistrationStatus | undefined;
 
   /**
-   * <p>Additional information about the directory registration status if the status is
-   *          failed.</p>
+   * <p>Additional information about the directory registration status if the status is failed.</p>
    * @public
    */
   StatusReason?: DirectoryRegistrationStatusReason | undefined;
@@ -1855,8 +1697,7 @@ export interface DirectoryRegistration {
 }
 
 /**
- * <p>The directory registration represents the authorization of the connector service with
- *          the Active Directory.</p>
+ * <p>The directory registration represents the authorization of the connector service with the Active Directory.</p>
  * @public
  */
 export interface DirectoryRegistrationSummary {
@@ -1879,8 +1720,7 @@ export interface DirectoryRegistrationSummary {
   Status?: DirectoryRegistrationStatus | undefined;
 
   /**
-   * <p>Additional information about the directory registration status if the status is
-   *          failed.</p>
+   * <p>Additional information about the directory registration status if the status is failed.</p>
    * @public
    */
   StatusReason?: DirectoryRegistrationStatusReason | undefined;
@@ -1914,8 +1754,7 @@ export interface GetDirectoryRegistrationRequest {
  */
 export interface GetDirectoryRegistrationResponse {
   /**
-   * <p>The directory registration represents the authorization of the connector service with a
-   *          directory.</p>
+   * <p>The directory registration represents the authorization of the connector service with a directory.</p>
    * @public
    */
   DirectoryRegistration?: DirectoryRegistration | undefined;
@@ -1926,19 +1765,13 @@ export interface GetDirectoryRegistrationResponse {
  */
 export interface ListDirectoryRegistrationsRequest {
   /**
-   * <p>Use this parameter when paginating results to specify the maximum number of items to
-   *          return in the response on each page. If additional items exist beyond the number you
-   *          specify, the <code>NextToken</code> element is sent in the response. Use this
-   *             <code>NextToken</code> value in a subsequent request to retrieve additional
-   *          items.</p>
+   * <p>Use this parameter when paginating results to specify the maximum number of items to return in the response on each page. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you receive a
-   *          response with truncated results. Set it to the value of the <code>NextToken</code>
-   *          parameter from the response you just received.</p>
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -1955,9 +1788,7 @@ export interface ListDirectoryRegistrationsResponse {
   DirectoryRegistrations?: DirectoryRegistrationSummary[] | undefined;
 
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you receive a
-   *          response with truncated results. Set it to the value of the <code>NextToken</code>
-   *          parameter from the response you just received.</p>
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -2004,8 +1835,7 @@ export interface ServicePrincipalName {
   Status?: ServicePrincipalNameStatus | undefined;
 
   /**
-   * <p>Additional information for the status of a service principal name if the status is
-   *          failed.</p>
+   * <p>Additional information for the status of a service principal name if the status is failed.</p>
    * @public
    */
   StatusReason?: ServicePrincipalNameStatusReason | undefined;
@@ -2046,29 +1876,25 @@ export interface GetTemplateRequest {
 }
 
 /**
- * <p>The revision version of the template. Template updates will increment the minor
- *          revision. Re-enrolling all certificate holders will increment the major revision.</p>
+ * <p>The revision version of the template. Template updates will increment the minor revision. Re-enrolling all certificate holders will increment the major revision.</p>
  * @public
  */
 export interface TemplateRevision {
   /**
-   * <p>The revision version of the template. Re-enrolling all certificate holders will
-   *          increment the major revision.</p>
+   * <p>The revision version of the template. Re-enrolling all certificate holders will increment the major revision.</p>
    * @public
    */
   MajorRevision: number | undefined;
 
   /**
-   * <p>The revision version of the template. Re-enrolling all certificate holders will
-   *          increment the major revision.</p>
+   * <p>The revision version of the template. Re-enrolling all certificate holders will increment the major revision.</p>
    * @public
    */
   MinorRevision: number | undefined;
 }
 
 /**
- * <p>An Active Directory compatible certificate template. Connectors issue certificates against these
- *          templates based on the requestor's Active Directory group membership. </p>
+ * <p>An Active Directory compatible certificate template. Connectors issue certificates against these templates based on the requestor's Active Directory group membership. </p>
  * @public
  */
 export interface Template {
@@ -2085,9 +1911,7 @@ export interface Template {
   ConnectorArn?: string | undefined;
 
   /**
-   * <p>Template configuration to define the information included in certificates. Define
-   *          certificate validity and renewal periods, certificate request handling and enrollment
-   *          options, key usage extensions, application policies, and cryptography settings.</p>
+   * <p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>
    * @public
    */
   Definition?: TemplateDefinition | undefined;
@@ -2105,8 +1929,7 @@ export interface Template {
   ObjectIdentifier?: string | undefined;
 
   /**
-   * <p>The template schema version. Template schema versions can be v2, v3, or v4. The template
-   *          configuration options change based on the template schema version.</p>
+   * <p>The template schema version. Template schema versions can be v2, v3, or v4. The template configuration options change based on the template schema version.</p>
    * @public
    */
   PolicySchema?: number | undefined;
@@ -2118,8 +1941,7 @@ export interface Template {
   Status?: TemplateStatus | undefined;
 
   /**
-   * <p>The version of the template. Template updates will increment the minor revision.
-   *          Re-enrolling all certificate holders will increment the major revision.</p>
+   * <p>The version of the template. Template updates will increment the minor revision. Re-enrolling all certificate holders will increment the major revision.</p>
    * @public
    */
   Revision?: TemplateRevision | undefined;
@@ -2142,8 +1964,7 @@ export interface Template {
  */
 export interface GetTemplateResponse {
   /**
-   * <p>A certificate template that the connector uses to issue certificates from a private
-   *          CA.</p>
+   * <p>A certificate template that the connector uses to issue certificates from a private CA.</p>
    * @public
    */
   Template?: Template | undefined;
@@ -2160,8 +1981,7 @@ export interface GetTemplateGroupAccessControlEntryRequest {
   TemplateArn: string | undefined;
 
   /**
-   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with
-   *          "S-".</p>
+   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with "S-".</p>
    * @public
    */
   GroupSecurityIdentifier: string | undefined;
@@ -2172,8 +1992,7 @@ export interface GetTemplateGroupAccessControlEntryRequest {
  */
 export interface GetTemplateGroupAccessControlEntryResponse {
   /**
-   * <p>An access control entry allows or denies an Active Directory group from enrolling and/or
-   *          autoenrolling with a template.</p>
+   * <p>An access control entry allows or denies an Active Directory group from enrolling and/or autoenrolling with a template.</p>
    * @public
    */
   AccessControlEntry?: AccessControlEntry | undefined;
@@ -2184,19 +2003,13 @@ export interface GetTemplateGroupAccessControlEntryResponse {
  */
 export interface ListServicePrincipalNamesRequest {
   /**
-   * <p>Use this parameter when paginating results to specify the maximum number of items to
-   *          return in the response on each page. If additional items exist beyond the number you
-   *          specify, the <code>NextToken</code> element is sent in the response. Use this
-   *             <code>NextToken</code> value in a subsequent request to retrieve additional
-   *          items.</p>
+   * <p>Use this parameter when paginating results to specify the maximum number of items to return in the response on each page. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you receive a
-   *          response with truncated results. Set it to the value of the <code>NextToken</code>
-   *          parameter from the response you just received.</p>
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -2232,8 +2045,7 @@ export interface ServicePrincipalNameSummary {
   Status?: ServicePrincipalNameStatus | undefined;
 
   /**
-   * <p>Additional information for the status of a service principal name if the status is
-   *          failed.</p>
+   * <p>Additional information for the status of a service principal name if the status is failed.</p>
    * @public
    */
   StatusReason?: ServicePrincipalNameStatusReason | undefined;
@@ -2256,16 +2068,13 @@ export interface ServicePrincipalNameSummary {
  */
 export interface ListServicePrincipalNamesResponse {
   /**
-   * <p>The service principal name, if any, that the connector uses to authenticate with
-   *          Active Directory.</p>
+   * <p>The service principal name, if any, that the connector uses to authenticate with Active Directory.</p>
    * @public
    */
   ServicePrincipalNames?: ServicePrincipalNameSummary[] | undefined;
 
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you receive a
-   *          response with truncated results. Set it to the value of the <code>NextToken</code>
-   *          parameter from the response you just received.</p>
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -2298,19 +2107,13 @@ export interface ListTagsForResourceResponse {
  */
 export interface ListTemplateGroupAccessControlEntriesRequest {
   /**
-   * <p>Use this parameter when paginating results to specify the maximum number of items to
-   *          return in the response on each page. If additional items exist beyond the number you
-   *          specify, the <code>NextToken</code> element is sent in the response. Use this
-   *             <code>NextToken</code> value in a subsequent request to retrieve additional
-   *          items.</p>
+   * <p>Use this parameter when paginating results to specify the maximum number of items to return in the response on each page. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you receive a
-   *          response with truncated results. Set it to the value of the <code>NextToken</code>
-   *          parameter from the response you just received.</p>
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -2327,16 +2130,13 @@ export interface ListTemplateGroupAccessControlEntriesRequest {
  */
 export interface ListTemplateGroupAccessControlEntriesResponse {
   /**
-   * <p>An access control entry grants or denies permission to an Active Directory group to enroll
-   *          certificates for a template.</p>
+   * <p>An access control entry grants or denies permission to an Active Directory group to enroll certificates for a template.</p>
    * @public
    */
   AccessControlEntries?: AccessControlEntrySummary[] | undefined;
 
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you receive a
-   *          response with truncated results. Set it to the value of the <code>NextToken</code>
-   *          parameter from the response you just received.</p>
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -2347,19 +2147,13 @@ export interface ListTemplateGroupAccessControlEntriesResponse {
  */
 export interface ListTemplatesRequest {
   /**
-   * <p>Use this parameter when paginating results to specify the maximum number of items to
-   *          return in the response on each page. If additional items exist beyond the number you
-   *          specify, the <code>NextToken</code> element is sent in the response. Use this
-   *             <code>NextToken</code> value in a subsequent request to retrieve additional
-   *          items.</p>
+   * <p>Use this parameter when paginating results to specify the maximum number of items to return in the response on each page. If additional items exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional items.</p>
    * @public
    */
   MaxResults?: number | undefined;
 
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you receive a
-   *          response with truncated results. Set it to the value of the <code>NextToken</code>
-   *          parameter from the response you just received.</p>
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -2372,8 +2166,7 @@ export interface ListTemplatesRequest {
 }
 
 /**
- * <p>An Active Directory compatible certificate template. Connectors issue certificates against these
- *          templates based on the requestor's Active Directory group membership.</p>
+ * <p>An Active Directory compatible certificate template. Connectors issue certificates against these templates based on the requestor's Active Directory group membership.</p>
  * @public
  */
 export interface TemplateSummary {
@@ -2390,9 +2183,7 @@ export interface TemplateSummary {
   ConnectorArn?: string | undefined;
 
   /**
-   * <p>Template configuration to define the information included in certificates. Define
-   *          certificate validity and renewal periods, certificate request handling and enrollment
-   *          options, key usage extensions, application policies, and cryptography settings.</p>
+   * <p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>
    * @public
    */
   Definition?: TemplateDefinition | undefined;
@@ -2410,8 +2201,7 @@ export interface TemplateSummary {
   ObjectIdentifier?: string | undefined;
 
   /**
-   * <p>The template schema version. Template schema versions can be v2, v3, or v4. The template
-   *          configuration options change based on the template schema version.</p>
+   * <p>The template schema version. Template schema versions can be v2, v3, or v4. The template configuration options change based on the template schema version.</p>
    * @public
    */
   PolicySchema?: number | undefined;
@@ -2423,8 +2213,7 @@ export interface TemplateSummary {
   Status?: TemplateStatus | undefined;
 
   /**
-   * <p>The revision version of the template. Template updates will increment the minor
-   *          revision. Re-enrolling all certificate holders will increment the major revision.</p>
+   * <p>The revision version of the template. Template updates will increment the minor revision. Re-enrolling all certificate holders will increment the major revision.</p>
    * @public
    */
   Revision?: TemplateRevision | undefined;
@@ -2453,9 +2242,7 @@ export interface ListTemplatesResponse {
   Templates?: TemplateSummary[] | undefined;
 
   /**
-   * <p>Use this parameter when paginating results in a subsequent request after you receive a
-   *          response with truncated results. Set it to the value of the <code>NextToken</code>
-   *          parameter from the response you just received.</p>
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -2489,8 +2276,7 @@ export interface UpdateTemplateGroupAccessControlEntryRequest {
   TemplateArn: string | undefined;
 
   /**
-   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with
-   *          "S-".</p>
+   * <p>Security identifier (SID) of the group object from Active Directory. The SID starts with "S-".</p>
    * @public
    */
   GroupSecurityIdentifier: string | undefined;
@@ -2502,8 +2288,7 @@ export interface UpdateTemplateGroupAccessControlEntryRequest {
   GroupDisplayName?: string | undefined;
 
   /**
-   * <p>Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a
-   *          template.</p>
+   * <p>Allow or deny permissions for an Active Directory group to enroll or autoenroll certificates for a template.</p>
    * @public
    */
   AccessRights?: AccessRights | undefined;
@@ -2520,17 +2305,13 @@ export interface UpdateTemplateRequest {
   TemplateArn: string | undefined;
 
   /**
-   * <p>Template configuration to define the information included in certificates. Define
-   *          certificate validity and renewal periods, certificate request handling and enrollment
-   *          options, key usage extensions, application policies, and cryptography settings.</p>
+   * <p>Template configuration to define the information included in certificates. Define certificate validity and renewal periods, certificate request handling and enrollment options, key usage extensions, application policies, and cryptography settings.</p>
    * @public
    */
   Definition?: TemplateDefinition | undefined;
 
   /**
-   * <p>This setting allows the major version of a template to be increased automatically. All
-   *          members of Active Directory groups that are allowed to enroll with a template will receive a new
-   *          certificate issued using that template.</p>
+   * <p>This setting allows the major version of a template to be increased automatically. All members of Active Directory groups that are allowed to enroll with a template will receive a new certificate issued using that template.</p>
    * @public
    */
   ReenrollAllCertificateHolders?: boolean | undefined;
@@ -2547,8 +2328,7 @@ export interface UntagResourceRequest {
   ResourceArn: string | undefined;
 
   /**
-   * <p>Specifies a list of tag keys that you want to remove from the specified
-   *          resources.</p>
+   * <p>Specifies a list of tag keys that you want to remove from the specified resources.</p>
    * @public
    */
   TagKeys: string[] | undefined;

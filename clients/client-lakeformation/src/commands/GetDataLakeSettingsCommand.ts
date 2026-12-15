@@ -85,6 +85,12 @@ export interface GetDataLakeSettingsCommandOutput extends GetDataLakeSettingsRes
  * //     AuthorizedSessionTagValueList: [ // AuthorizedSessionTagValueList
  * //       "STRING_VALUE",
  * //     ],
+ * //     IdpSettings: { // IdpSettings
+ * //       Scope: [ // IdpScopeList
+ * //         "<DataLakePrincipal>",
+ * //       ],
+ * //       UseIAMRoleGrants: true || false,
+ * //     },
  * //   },
  * // };
  *

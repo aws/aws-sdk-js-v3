@@ -60,11 +60,16 @@ export class S3ExpressIdentityProviderImpl implements S3ExpressIdentityProvider 
           entry.isRefreshing = true;
 
           // Promise not awaited. The cache entry is not replaced until the credential is received.
-          this.getIdentity(bucket).then((id) => {
-            if (cacheGeneration === this.cacheGeneration) {
-              cache.set(bucket, new S3ExpressIdentityCacheEntry(Promise.resolve(id)));
-            }
-          });
+          this.getIdentity(bucket)
+            .then((id) => {
+              if (cacheGeneration === this.cacheGeneration) {
+                cache.set(bucket, new S3ExpressIdentityCacheEntry(Promise.resolve(id)));
+              }
+            })
+            .catch((error) => {
+              console.warn("Error while refreshing S3 Express identity in the background: \n" + error);
+              entry.isRefreshing = false;
+            });
         }
 
         return identity;

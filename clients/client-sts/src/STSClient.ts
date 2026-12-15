@@ -73,6 +73,7 @@ import type {
   GetCallerIdentityCommandInput,
   GetCallerIdentityCommandOutput,
 } from "./commands/GetCallerIdentityCommand";
+import type { GetCertificateCommandInput, GetCertificateCommandOutput } from "./commands/GetCertificateCommand";
 import type {
   GetDelegatedAccessTokenCommandInput,
   GetDelegatedAccessTokenCommandOutput,
@@ -81,11 +82,20 @@ import type {
   GetFederationTokenCommandInput,
   GetFederationTokenCommandOutput,
 } from "./commands/GetFederationTokenCommand";
+import type {
+  GetScopedCredentialsCommandInput,
+  GetScopedCredentialsCommandOutput,
+} from "./commands/GetScopedCredentialsCommand";
 import type { GetSessionTokenCommandInput, GetSessionTokenCommandOutput } from "./commands/GetSessionTokenCommand";
+import type { GetTrustBundlesCommandInput, GetTrustBundlesCommandOutput } from "./commands/GetTrustBundlesCommand";
 import type {
   GetWebIdentityTokenCommandInput,
   GetWebIdentityTokenCommandOutput,
 } from "./commands/GetWebIdentityTokenCommand";
+import type {
+  IssueWorkloadIdentityContextCommandInput,
+  IssueWorkloadIdentityContextCommandOutput,
+} from "./commands/IssueWorkloadIdentityContextCommand";
 import {
   type ClientInputEndpointParameters,
   type ClientResolvedEndpointParameters,
@@ -108,10 +118,14 @@ export type ServiceInputTypes =
   | DecodeAuthorizationMessageCommandInput
   | GetAccessKeyInfoCommandInput
   | GetCallerIdentityCommandInput
+  | GetCertificateCommandInput
   | GetDelegatedAccessTokenCommandInput
   | GetFederationTokenCommandInput
+  | GetScopedCredentialsCommandInput
   | GetSessionTokenCommandInput
-  | GetWebIdentityTokenCommandInput;
+  | GetTrustBundlesCommandInput
+  | GetWebIdentityTokenCommandInput
+  | IssueWorkloadIdentityContextCommandInput;
 
 /**
  * @public
@@ -124,10 +138,14 @@ export type ServiceOutputTypes =
   | DecodeAuthorizationMessageCommandOutput
   | GetAccessKeyInfoCommandOutput
   | GetCallerIdentityCommandOutput
+  | GetCertificateCommandOutput
   | GetDelegatedAccessTokenCommandOutput
   | GetFederationTokenCommandOutput
+  | GetScopedCredentialsCommandOutput
   | GetSessionTokenCommandOutput
-  | GetWebIdentityTokenCommandOutput;
+  | GetTrustBundlesCommandOutput
+  | GetWebIdentityTokenCommandOutput
+  | IssueWorkloadIdentityContextCommandOutput;
 
 /**
  * @public

@@ -22,12 +22,23 @@ export async function joinStreams(
         }
         controller.close();
       },
+      async cancel() {
+        // Cancelled before every stream was read, so release the rest.
+        await destroyStreams(streams);
+      },
     });
     return sdkStreamMixin(newReadableStream);
   } else {
     streams.forEach((stream) => stream?.catch(() => {}));
 
-    return sdkStreamMixin(Readable.from(iterateStreams(streams, eventListeners)));
+    const joined = Readable.from(iterateStreams(streams, eventListeners));
+    joined.once("close", () => {
+      // Destroyed before every stream was read, so release the rest.
+      if (!joined.readableEnded) {
+        void destroyStreams(streams);
+      }
+    });
+    return sdkStreamMixin(joined);
   }
 }
 

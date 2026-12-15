@@ -358,6 +358,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   },
   "EnableNetworkIsolation": false,
   "MetricsConfig": {},
+  "TracingConfig": {
+    "EnableTracing": false,
+    "InitialSamplingPercentage": 0,
+    "LargePayloadDeliveryS3Uri": "__LargePayloadDeliveryS3Uri__",
+    "KmsKeyId": "__KmsKeyId__"
+  },
   "CrossRegionTrafficConfig": {
     "MaxInvocationsPerSecondPerInstance": 0,
     "MaxCrossRegionPercentPerEndpoint": 0
@@ -719,6 +725,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   },
   EnableNetworkIsolation: (boolean) false,
   MetricsConfig: {},
+  TracingConfig: {
+    EnableTracing: (boolean) false,
+    InitialSamplingPercentage: (number) 0,
+    LargePayloadDeliveryS3Uri: "__LargePayloadDeliveryS3Uri__",
+    KmsKeyId: "__KmsKeyId__"
+  },
   CrossRegionTrafficConfig: {
     MaxInvocationsPerSecondPerInstance: (number) 0,
     MaxCrossRegionPercentPerEndpoint: (number) 0
@@ -1364,6 +1376,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     "EnableDetailedObservability": false,
     "MetricPublishFrequencyInSeconds": 0
   },
+  "TracingConfig": {
+    "EnableTracing": false,
+    "InitialSamplingPercentage": 0,
+    "LargePayloadDeliveryS3Uri": "__LargePayloadDeliveryS3Uri__",
+    "KmsKeyId": "__KmsKeyId__"
+  },
   "CrossRegionTrafficConfig": {
     "MaxInvocationsPerSecondPerInstance": 0,
     "MaxCrossRegionPercentPerEndpoint": 0
@@ -1995,6 +2013,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     EnableEnhancedMetrics: (boolean) false,
     EnableDetailedObservability: (boolean) false,
     MetricPublishFrequencyInSeconds: (number) 0
+  },
+  TracingConfig: {
+    EnableTracing: (boolean) false,
+    InitialSamplingPercentage: (number) 0,
+    LargePayloadDeliveryS3Uri: "__LargePayloadDeliveryS3Uri__",
+    KmsKeyId: "__KmsKeyId__"
   },
   CrossRegionTrafficConfig: {
     MaxInvocationsPerSecondPerInstance: (number) 0,

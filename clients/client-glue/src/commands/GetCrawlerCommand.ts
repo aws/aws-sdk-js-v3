@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { GetCrawlerRequest, GetCrawlerResponse } from "../models/models_1";
+import type { GetCrawlerRequest, GetCrawlerResponse } from "../models/models_2";
 import { GetCrawler$ } from "../schemas/schemas_0";
 
 /**
@@ -119,6 +119,11 @@ export interface GetCrawlerCommandOutput extends GetCrawlerResponse, __MetadataB
  * //           ConnectionName: "STRING_VALUE",
  * //           Exclusions: "<PathList>",
  * //           MaximumTraversalDepth: Number("int"),
+ * //         },
+ * //       ],
+ * //       LineageTargets: [ // LineageTargetList
+ * //         { // LineageTarget
+ * //           ConnectionName: "STRING_VALUE", // required
  * //         },
  * //       ],
  * //     },

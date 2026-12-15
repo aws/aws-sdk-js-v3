@@ -128,9 +128,7 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * A standard error for input validation failures.
- * This should be thrown by services when a member of the input structure
- * falls outside of the modeled or documented constraints.
+ * <p>The input fails to satisfy the constraints specified by the service. Check your request parameters and retry the request.</p>
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -138,8 +136,7 @@ export class ValidationException extends __BaseException {
   readonly name = "ValidationException" as const;
   readonly $fault = "client" as const;
   /**
-   * A list of specific failures encountered while validating the input.
-   * A member can appear in this list more than once if it failed to satisfy multiple constraints.
+   * <p>A list of the specific failures that were found while validating the input. A member can appear in the list more than once if it failed to satisfy multiple constraints.</p>
    * @public
    */
   fieldList?: ValidationExceptionField[] | undefined;

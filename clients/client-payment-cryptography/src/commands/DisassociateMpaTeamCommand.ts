@@ -33,19 +33,19 @@ export interface DisassociateMpaTeamCommandOutput extends DisassociateMpaTeamOut
  * const config = {}; // type is PaymentCryptographyClientConfig
  * const client = new PaymentCryptographyClient(config);
  * const input = { // DisassociateMpaTeamInput
- *   Action: "STRING_VALUE", // required
+ *   Action: "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE", // required
  *   RequesterComment: "STRING_VALUE",
  * };
  * const command = new DisassociateMpaTeamCommand(input);
  * const response = await client.send(command);
  * // { // DisassociateMpaTeamOutput
  * //   MpaTeamAssociation: { // MpaTeamAssociation
- * //     Action: "STRING_VALUE", // required
+ * //     Action: "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE", // required
  * //     MpaTeamArn: "STRING_VALUE", // required
- * //     AssociationState: "STRING_VALUE", // required
+ * //     AssociationState: "ACTIVE" || "UPDATE_PENDING" || "DELETE_PENDING", // required
  * //     MpaStatus: { // MpaStatus
  * //       MpaSessionArn: "STRING_VALUE", // required
- * //       Status: "STRING_VALUE", // required
+ * //       Status: "PENDING" || "APPROVED" || "FAILED" || "CANCELLED", // required
  * //       InitiationDate: new Date("TIMESTAMP"), // required
  * //       StatusMessage: "STRING_VALUE",
  * //     },

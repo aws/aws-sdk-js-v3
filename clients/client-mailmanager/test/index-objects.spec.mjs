@@ -8,6 +8,8 @@ import {
   AddonSubscription$,
   AddressFilter$,
   AddressList$,
+  AgentCoreHarnessReplyEngine$,
+  AgentCoreRuntimeReplyEngine$,
   Analysis$,
   Archive$,
   ArchiveAction$,
@@ -17,12 +19,16 @@ import {
   ArchiveBooleanToEvaluate$,
   ArchiveFilterCondition$,
   ArchiveFilters$,
+  ArchiveMessageThread$,
   ArchiveRetention$,
   ArchiveState,
   ArchiveStringEmailAttribute,
   ArchiveStringExpression$,
   ArchiveStringOperator,
   ArchiveStringToEvaluate$,
+  ArchiveThreadLinkState,
+  ArchiveThreadMessage$,
+  ArchiveThreadStatus,
   BounceAction$,
   ConflictException,
   ConflictException$,
@@ -202,6 +208,7 @@ import {
   InvokeLambdaAction$,
   IpType,
   LambdaInvocationType,
+  LambdaReplyEngine$,
   ListAddonInstances$,
   ListAddonInstancesCommand,
   ListAddonInstancesRequest$,
@@ -286,6 +293,8 @@ import {
   RelayAction$,
   RelayAuthentication$,
   ReplaceRecipientAction$,
+  ReplyAction$,
+  ReplyEngine$,
   ResourceNotFoundException,
   ResourceNotFoundException$,
   RetentionPeriod,
@@ -312,6 +321,7 @@ import {
   RuleNumberOperator,
   RuleNumberToEvaluate$,
   RuleSet$,
+  RuleSetFilterKey,
   RuleStringEmailAttribute,
   RuleStringExpression$,
   RuleStringOperator,
@@ -395,6 +405,7 @@ import {
   UpdateTrafficPolicyResponse$,
   ValidationException,
   ValidationException$,
+  ValidationExceptionReason,
 } from "../dist-cjs/index.js";
 import assert from "node:assert";
 // clients
@@ -527,6 +538,8 @@ assert(typeof AddonInstance$ === "object");
 assert(typeof AddonSubscription$ === "object");
 assert(typeof AddressFilter$ === "object");
 assert(typeof AddressList$ === "object");
+assert(typeof AgentCoreHarnessReplyEngine$ === "object");
+assert(typeof AgentCoreRuntimeReplyEngine$ === "object");
 assert(typeof Analysis$ === "object");
 assert(typeof Archive$ === "object");
 assert(typeof ArchiveAction$ === "object");
@@ -534,9 +547,11 @@ assert(typeof ArchiveBooleanExpression$ === "object");
 assert(typeof ArchiveBooleanToEvaluate$ === "object");
 assert(typeof ArchiveFilterCondition$ === "object");
 assert(typeof ArchiveFilters$ === "object");
+assert(typeof ArchiveMessageThread$ === "object");
 assert(typeof ArchiveRetention$ === "object");
 assert(typeof ArchiveStringExpression$ === "object");
 assert(typeof ArchiveStringToEvaluate$ === "object");
+assert(typeof ArchiveThreadMessage$ === "object");
 assert(typeof BounceAction$ === "object");
 assert(typeof CreateAddonInstanceRequest$ === "object");
 assert(typeof CreateAddonInstanceResponse$ === "object");
@@ -630,6 +645,7 @@ assert(typeof IngressStringToEvaluate$ === "object");
 assert(typeof IngressTlsProtocolExpression$ === "object");
 assert(typeof IngressTlsProtocolToEvaluate$ === "object");
 assert(typeof InvokeLambdaAction$ === "object");
+assert(typeof LambdaReplyEngine$ === "object");
 assert(typeof ListAddonInstancesRequest$ === "object");
 assert(typeof ListAddonInstancesResponse$ === "object");
 assert(typeof ListAddonSubscriptionsRequest$ === "object");
@@ -670,6 +686,8 @@ assert(typeof Relay$ === "object");
 assert(typeof RelayAction$ === "object");
 assert(typeof RelayAuthentication$ === "object");
 assert(typeof ReplaceRecipientAction$ === "object");
+assert(typeof ReplyAction$ === "object");
+assert(typeof ReplyEngine$ === "object");
 assert(typeof Row$ === "object");
 assert(typeof Rule$ === "object");
 assert(typeof RuleAction$ === "object");
@@ -732,6 +750,8 @@ assert(typeof ArchiveBooleanOperator === "object");
 assert(typeof ArchiveState === "object");
 assert(typeof ArchiveStringEmailAttribute === "object");
 assert(typeof ArchiveStringOperator === "object");
+assert(typeof ArchiveThreadLinkState === "object");
+assert(typeof ArchiveThreadStatus === "object");
 assert(typeof ExportState === "object");
 assert(typeof ImportDataType === "object");
 assert(typeof ImportJobStatus === "object");
@@ -762,6 +782,7 @@ assert(typeof RuleIpEmailAttribute === "object");
 assert(typeof RuleIpOperator === "object");
 assert(typeof RuleNumberEmailAttribute === "object");
 assert(typeof RuleNumberOperator === "object");
+assert(typeof RuleSetFilterKey === "object");
 assert(typeof RuleStringEmailAttribute === "object");
 assert(typeof RuleStringOperator === "object");
 assert(typeof RuleVerdict === "object");
@@ -772,6 +793,7 @@ assert(typeof SnsNotificationEncoding === "object");
 assert(typeof SnsNotificationPayloadType === "object");
 assert(typeof TlsPolicy === "object");
 assert(typeof TrustStoreResponseOption === "object");
+assert(typeof ValidationExceptionReason === "object");
 // errors
 assert(AccessDeniedException.prototype instanceof MailManagerServiceException);
 assert(typeof AccessDeniedException$ === "object");

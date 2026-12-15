@@ -107,6 +107,7 @@ export * from "./GetReservedNodeExchangeConfigurationOptionsCommand";
 export * from "./GetReservedNodeExchangeOfferingsCommand";
 export * from "./GetResourcePolicyCommand";
 export * from "./ListRecommendationsCommand";
+export * from "./ModifyAccountAttributesCommand";
 export * from "./ModifyAquaConfigurationCommand";
 export * from "./ModifyAuthenticationProfileCommand";
 export * from "./ModifyClusterCommand";

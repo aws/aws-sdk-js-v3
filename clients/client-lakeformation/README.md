@@ -189,6 +189,13 @@ AddLFTagsToResource
 </details>
 <details>
 <summary>
+AnalyzeAccess
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/lakeformation/command/AnalyzeAccessCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-lakeformation/Interface/AnalyzeAccessCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-lakeformation/Interface/AnalyzeAccessCommandOutput/)
+</details>
+<details>
+<summary>
 AssumeDecoratedRoleWithSAML
 </summary>
 

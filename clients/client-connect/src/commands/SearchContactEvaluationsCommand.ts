@@ -213,7 +213,7 @@ export interface SearchContactEvaluationsCommandOutput extends SearchContactEval
  * //         AcknowledgerComment: "STRING_VALUE",
  * //         SamplingJobId: "STRING_VALUE",
  * //         ReviewId: "STRING_VALUE",
- * //         ContactParticipantRole: "AGENT" || "SYSTEM" || "CUSTOM_BOT" || "CUSTOMER",
+ * //         ContactParticipantRole: "AGENT" || "SYSTEM" || "CUSTOM_BOT" || "CUSTOMER" || "LEX_BOT" || "AI_AGENT",
  * //         ContactParticipantId: "STRING_VALUE",
  * //         EarnedPoints: Number("int"),
  * //         MaxBasePoint: Number("int"),

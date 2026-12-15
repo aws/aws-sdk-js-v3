@@ -97,18 +97,22 @@ fs.copyFileSync(
   path.join(canaryPath, "scripts", "browser-testing", "writeTestCredentials.mjs")
 );
 
+fs.copyFileSync(path.join(root, ".yarnrc.yml"), path.join(canaryPath, ".yarnrc.yml"));
+fs.cpSync(path.join(root, ".yarn", "releases"), path.join(canaryPath, ".yarn", "releases"), { recursive: true });
+fs.writeFileSync(path.join(canaryPath, "yarn.lock"), "");
+
 fs.copyFileSync(path.join(__dirname, "canary-preinstall.js"), path.join(canaryPath, "canary-preinstall.js"));
 execSync("node canary-preinstall.js", { cwd: canaryPath, stdio: "inherit" });
 
 try {
-  console.info("attempting npm install");
-  execSync("npm install", { cwd: canaryPath, stdio: "inherit" });
-  console.info("npm install completed");
+  console.info("attempting yarn install");
+  execSync("yarn install --no-immutable", { cwd: canaryPath, stdio: "inherit" });
+  console.info("yarn install completed");
 } catch (error) {
-  // if npm installation fails, consider the issue transient.
+  // if yarn installation fails, consider the issue transient.
   // It will be caught by a separate canary.
   console.error(error);
-  console.info("letting npm installation error propagate to availability canary.");
+  console.info("letting yarn installation error propagate to availability canary.");
   process.exit(0);
 }
 
@@ -118,8 +122,8 @@ process.on("exit", () => {
 });
 
 try {
-  console.info("attempting npm run canary");
-  execSync("npm run canary", { cwd: canaryPath, stdio: "inherit" });
+  console.info("attempting yarn canary");
+  execSync("yarn canary", { cwd: canaryPath, stdio: "inherit" });
   console.info("canary tests completed");
   process.exit(0);
 } catch (error) {

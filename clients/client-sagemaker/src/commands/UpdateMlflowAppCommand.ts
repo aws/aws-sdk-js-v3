@@ -42,6 +42,10 @@ export interface UpdateMlflowAppCommandOutput extends UpdateMlflowAppResponse, _
  *     "STRING_VALUE",
  *   ],
  *   AccountDefaultStatus: "ENABLED" || "DISABLED",
+ *   AccessControlConfiguration: { // AccessControlConfiguration
+ *     Status: "ENABLED" || "DISABLED",
+ *     AdminPrincipalArn: "STRING_VALUE",
+ *   },
  * };
  * const command = new UpdateMlflowAppCommand(input);
  * const response = await client.send(command);

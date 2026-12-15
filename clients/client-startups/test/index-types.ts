@@ -1,0 +1,23 @@
+// smithy-typescript generated code
+export type {
+  StartupsClient,
+  Startups,
+  GetSpendSummaryCommand,
+  GetSpendSummaryCommandInput,
+  GetSpendSummaryCommandOutput,
+  CurrencyUnit,
+  SpendSummaryErrorCode,
+  GetSpendSummaryOutput,
+  SpendSummaryCost,
+  SpendSummaryCostBreakdownEntry,
+  SpendSummaryCostResult,
+  SpendSummaryCredits,
+  SpendSummaryCreditsResult,
+  SpendSummaryError,
+  SpendSummaryForecast,
+  SpendSummaryForecastResult,
+  AccessDeniedException,
+  InternalServerException,
+  ThrottlingException,
+  StartupsServiceException,
+} from "../dist-types/index.d";

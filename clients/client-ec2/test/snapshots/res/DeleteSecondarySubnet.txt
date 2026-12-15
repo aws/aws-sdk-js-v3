@@ -126,6 +126,50 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 </value>
             </item>
         </tagSet>
+        <ipv6CidrBlockAssociationSet>
+            <item>
+                <associationId>
+                    __AssociationId__
+                </associationId>
+                <ipv6CidrBlock>
+                    __Ipv6CidrBlock__
+                </ipv6CidrBlock>
+                <state>
+                    __State__
+                </state>
+                <stateReason>
+                    __StateReason__
+                </stateReason>
+            </item>
+            <item>
+                <associationId>
+                    __AssociationId__
+                </associationId>
+                <ipv6CidrBlock>
+                    __Ipv6CidrBlock__
+                </ipv6CidrBlock>
+                <state>
+                    __State__
+                </state>
+                <stateReason>
+                    __StateReason__
+                </stateReason>
+            </item>
+            <item>
+                <associationId>
+                    __AssociationId__
+                </associationId>
+                <ipv6CidrBlock>
+                    __Ipv6CidrBlock__
+                </ipv6CidrBlock>
+                <state>
+                    __State__
+                </state>
+                <stateReason>
+                    __StateReason__
+                </stateReason>
+            </item>
+        </ipv6CidrBlockAssociationSet>
     </secondarySubnet>
     <clientToken>
         __ClientToken__
@@ -177,6 +221,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       {
         Key: "__Key__",
         Value: "__Value__"
+      }
+    ],
+    Ipv6CidrBlockAssociations: [
+      {
+        AssociationId: "__AssociationId__",
+        Ipv6CidrBlock: "__Ipv6CidrBlock__",
+        State: "__State__",
+        StateReason: "__StateReason__"
+      },
+      {
+        AssociationId: "__AssociationId__",
+        Ipv6CidrBlock: "__Ipv6CidrBlock__",
+        State: "__State__",
+        StateReason: "__StateReason__"
+      },
+      {
+        AssociationId: "__AssociationId__",
+        Ipv6CidrBlock: "__Ipv6CidrBlock__",
+        State: "__State__",
+        StateReason: "__StateReason__"
       }
     ]
   },

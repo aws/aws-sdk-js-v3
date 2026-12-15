@@ -54,6 +54,9 @@ export interface DeleteCoreNetworkPolicyVersionCommandOutput extends DeleteCoreN
  * //       },
  * //     ],
  * //     PolicyDocument: "STRING_VALUE",
+ * //     DryRunState: "PENDING" || "AVAILABLE" || "STALE" || "FAILED",
+ * //     DryRunUpdatedAt: new Date("TIMESTAMP"),
+ * //     DryRunFailureReason: "STRING_VALUE",
  * //   },
  * // };
  *

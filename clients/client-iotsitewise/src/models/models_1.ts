@@ -3,6 +3,7 @@ import type {
   AggregateType,
   AssetModelType,
   AssetModelVersionType,
+  AuthMode,
   CapabilitySyncStatus,
   ComputationModelType,
   DatasetExportJobFilter,
@@ -58,6 +59,7 @@ import type {
   AggregatedValue,
   Alarms,
   ApplicationSummary,
+  ArtifactsPersistenceConfiguration,
   AssetBindingValueFilter,
   AssetModelBindingValueFilter,
   AssetModelCompositeModel,
@@ -109,6 +111,151 @@ import type {
   WorkspaceEncryptionConfiguration,
   WorkspaceStatus,
 } from "./models_0";
+
+/**
+ * <p>Contains an image that is uploaded to IoT SiteWise and available at a URL.</p>
+ * @public
+ */
+export interface ImageLocation {
+  /**
+   * <p>The ID of the image.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The URL where the image is available. The URL is valid for 15 minutes so that you can view
+   *       and download the image</p>
+   * @public
+   */
+  url: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribePortalResponse {
+  /**
+   * <p>The ID of the portal.</p>
+   * @public
+   */
+  portalId: string | undefined;
+
+  /**
+   * <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the portal, which has the following format.</p>
+   *          <p>
+   *             <code>arn:$\{Partition\}:iotsitewise:$\{Region\}:$\{Account\}:portal/$\{PortalId\}</code>
+   *          </p>
+   * @public
+   */
+  portalArn: string | undefined;
+
+  /**
+   * <p>The name of the portal.</p>
+   * @public
+   */
+  portalName: string | undefined;
+
+  /**
+   * <p>The portal's description.</p>
+   * @public
+   */
+  portalDescription?: string | undefined;
+
+  /**
+   * <p>The IAM Identity Center application generated client ID (used with IAM Identity Center API operations). IoT SiteWise includes
+   *         <code>portalClientId</code> for only portals that use IAM Identity Center to authenticate users.</p>
+   * @public
+   */
+  portalClientId: string | undefined;
+
+  /**
+   * <p>The URL for the IoT SiteWise Monitor portal. You can use this URL to access portals that
+   *       use IAM Identity Center for authentication. For portals that use IAM for authentication, you must use the
+   *       IoT SiteWise console to get a URL that you can use to access the portal.</p>
+   * @public
+   */
+  portalStartUrl: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services administrator's contact email address.</p>
+   * @public
+   */
+  portalContactEmail: string | undefined;
+
+  /**
+   * <p>The current status of the portal, which contains a state and any error message.</p>
+   * @public
+   */
+  portalStatus: PortalStatus | undefined;
+
+  /**
+   * <p>The date the portal was created, in Unix epoch time.</p>
+   * @public
+   */
+  portalCreationDate: Date | undefined;
+
+  /**
+   * <p>The date the portal was last updated, in Unix epoch time.</p>
+   * @public
+   */
+  portalLastUpdateDate: Date | undefined;
+
+  /**
+   * <p>The portal's logo image, which is available at a URL.</p>
+   * @public
+   */
+  portalLogoImageLocation?: ImageLocation | undefined;
+
+  /**
+   * <p>The <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">ARN</a> of the service role that allows the portal's users to access your IoT SiteWise
+   *       resources on your behalf. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/monitor-service-role.html">Using service roles for IoT SiteWise Monitor</a> in the
+   *         <i>IoT SiteWise User Guide</i>.</p>
+   * @public
+   */
+  roleArn?: string | undefined;
+
+  /**
+   * <p>The service to use to authenticate users to the portal.</p>
+   * @public
+   */
+  portalAuthMode?: AuthMode | undefined;
+
+  /**
+   * <p>The email address that sends alarm notifications.</p>
+   * @public
+   */
+  notificationSenderEmail?: string | undefined;
+
+  /**
+   * <p>Contains the configuration information of an alarm created in an IoT SiteWise Monitor portal.</p>
+   * @public
+   */
+  alarms?: Alarms | undefined;
+
+  /**
+   * <p>Define the type of portal. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
+   * @public
+   */
+  portalType?: PortalType | undefined;
+
+  /**
+   * <p>The configuration entry associated with the specific portal type. The value for IoT SiteWise Monitor (Classic) is <code>SITEWISE_PORTAL_V1</code>. The value for IoT SiteWise Monitor (AI-aware) is <code>SITEWISE_PORTAL_V2</code>.</p>
+   * @public
+   */
+  portalTypeConfiguration?: Record<string, PortalTypeEntry> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeProjectRequest {
+  /**
+   * <p>The ID of the project.</p>
+   * @public
+   */
+  projectId: string | undefined;
+}
 
 /**
  * @public
@@ -5290,6 +5437,62 @@ export interface PutStorageConfigurationResponse {
 }
 
 /**
+ * <p>Request structure for RedrivePipelineExecution operation.</p>
+ * @public
+ */
+export interface RedrivePipelineExecutionRequest {
+  /**
+   * <p>The name of the workspace.</p>
+   * @public
+   */
+  workspaceName: string | undefined;
+
+  /**
+   * <p>The name of the pipeline.</p>
+   * @public
+   */
+  pipelineName: string | undefined;
+
+  /**
+   * <p>The unique identifier of the pipeline execution to re-drive.</p>
+   * @public
+   */
+  pipelineExecutionId: string | undefined;
+
+  /**
+   * <p>The names of the failed compute nodes to re-run. When omitted, every compute node that is FAILED at the time of the call is re-run.</p>
+   * @public
+   */
+  computeNodeNames?: string[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   * If you retry a request that completed successfully using the same client token, the server returns the
+   * cached result from the original successful request without performing the operation again.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * <p>Response structure for RedrivePipelineExecution operation.</p>
+ * @public
+ */
+export interface RedrivePipelineExecutionResponse {
+  /**
+   * <p>The unique identifier of the pipeline execution that was re-driven.</p>
+   * @public
+   */
+  pipelineExecutionId: string | undefined;
+
+  /**
+   * <p>The names of the compute nodes accepted for re-drive: the compute nodes that were FAILED at the time of the call.</p>
+   * @public
+   */
+  computeNodeNames: string[] | undefined;
+}
+
+/**
  * <p>Request structure for StartPipelineExecution operation.</p>
  * @public
  */
@@ -5328,6 +5531,13 @@ export interface StartPipelineExecutionRequest {
    * @public
    */
   executionPriority?: number | undefined;
+
+  /**
+   * <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted,
+   * the execution uses the configuration defined on the pipeline.</p>
+   * @public
+   */
+  executionArtifactsPersistenceConfigurationOverrides?: ArtifactsPersistenceConfiguration | undefined;
 
   /**
    * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
@@ -6166,6 +6376,12 @@ export interface UpdatePipelineRequest {
    * @public
    */
   environmentVariables?: Record<string, string> | undefined;
+
+  /**
+   * <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
+   * @public
+   */
+  artifactsPersistenceConfiguration?: ArtifactsPersistenceConfiguration | undefined;
 
   /**
    * <p>Updated list of compute nodes forming the pipeline DAG.</p>

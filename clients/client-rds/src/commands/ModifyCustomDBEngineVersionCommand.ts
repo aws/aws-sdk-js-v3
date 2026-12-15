@@ -95,6 +95,7 @@ export interface ModifyCustomDBEngineVersionCommandOutput extends DBEngineVersio
  * //       SupportsLimitlessDatabase: true || false,
  * //       SupportsLocalWriteForwarding: true || false,
  * //       SupportsIntegrations: true || false,
+ * //       SupportsDataGroups: true || false,
  * //     },
  * //   ],
  * //   SupportedTimezones: [ // SupportedTimezonesList
@@ -130,10 +131,12 @@ export interface ModifyCustomDBEngineVersionCommandOutput extends DBEngineVersio
  * //   ],
  * //   SupportsLocalWriteForwarding: true || false,
  * //   SupportsIntegrations: true || false,
+ * //   SupportsDataGroups: true || false,
  * //   ServerlessV2FeaturesSupport: { // ServerlessV2FeaturesSupport
  * //     MinCapacity: Number("double"),
  * //     MaxCapacity: Number("double"),
  * //   },
+ * //   SupportsDBClusterGroup: true || false,
  * // };
  *
  * ```

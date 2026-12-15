@@ -9,6 +9,11 @@ import type {
 } from "@smithy/types";
 
 import {
+  type AddDBClusterToDBClusterGroupCommandInput,
+  type AddDBClusterToDBClusterGroupCommandOutput,
+  AddDBClusterToDBClusterGroupCommand,
+} from "./commands/AddDBClusterToDBClusterGroupCommand";
+import {
   type AddRoleToDBClusterCommandInput,
   type AddRoleToDBClusterCommandOutput,
   AddRoleToDBClusterCommand,
@@ -84,10 +89,20 @@ import {
   CreateBlueGreenDeploymentCommand,
 } from "./commands/CreateBlueGreenDeploymentCommand";
 import {
+  type CreateBranchCommandInput,
+  type CreateBranchCommandOutput,
+  CreateBranchCommand,
+} from "./commands/CreateBranchCommand";
+import {
   type CreateCustomDBEngineVersionCommandInput,
   type CreateCustomDBEngineVersionCommandOutput,
   CreateCustomDBEngineVersionCommand,
 } from "./commands/CreateCustomDBEngineVersionCommand";
+import {
+  type CreateDataGroupCommandInput,
+  type CreateDataGroupCommandOutput,
+  CreateDataGroupCommand,
+} from "./commands/CreateDataGroupCommand";
 import {
   type CreateDBCapacityReservationCommandInput,
   type CreateDBCapacityReservationCommandOutput,
@@ -103,6 +118,16 @@ import {
   type CreateDBClusterEndpointCommandOutput,
   CreateDBClusterEndpointCommand,
 } from "./commands/CreateDBClusterEndpointCommand";
+import {
+  type CreateDBClusterGroupCommandInput,
+  type CreateDBClusterGroupCommandOutput,
+  CreateDBClusterGroupCommand,
+} from "./commands/CreateDBClusterGroupCommand";
+import {
+  type CreateDBClusterGroupSnapshotCommandInput,
+  type CreateDBClusterGroupSnapshotCommandOutput,
+  CreateDBClusterGroupSnapshotCommand,
+} from "./commands/CreateDBClusterGroupSnapshotCommand";
 import {
   type CreateDBClusterParameterGroupCommandInput,
   type CreateDBClusterParameterGroupCommandOutput,
@@ -189,10 +214,20 @@ import {
   DeleteBlueGreenDeploymentCommand,
 } from "./commands/DeleteBlueGreenDeploymentCommand";
 import {
+  type DeleteBranchCommandInput,
+  type DeleteBranchCommandOutput,
+  DeleteBranchCommand,
+} from "./commands/DeleteBranchCommand";
+import {
   type DeleteCustomDBEngineVersionCommandInput,
   type DeleteCustomDBEngineVersionCommandOutput,
   DeleteCustomDBEngineVersionCommand,
 } from "./commands/DeleteCustomDBEngineVersionCommand";
+import {
+  type DeleteDataGroupCommandInput,
+  type DeleteDataGroupCommandOutput,
+  DeleteDataGroupCommand,
+} from "./commands/DeleteDataGroupCommand";
 import {
   type DeleteDBClusterAutomatedBackupCommandInput,
   type DeleteDBClusterAutomatedBackupCommandOutput,
@@ -208,6 +243,21 @@ import {
   type DeleteDBClusterEndpointCommandOutput,
   DeleteDBClusterEndpointCommand,
 } from "./commands/DeleteDBClusterEndpointCommand";
+import {
+  type DeleteDBClusterGroupAutomatedBackupCommandInput,
+  type DeleteDBClusterGroupAutomatedBackupCommandOutput,
+  DeleteDBClusterGroupAutomatedBackupCommand,
+} from "./commands/DeleteDBClusterGroupAutomatedBackupCommand";
+import {
+  type DeleteDBClusterGroupCommandInput,
+  type DeleteDBClusterGroupCommandOutput,
+  DeleteDBClusterGroupCommand,
+} from "./commands/DeleteDBClusterGroupCommand";
+import {
+  type DeleteDBClusterGroupSnapshotCommandInput,
+  type DeleteDBClusterGroupSnapshotCommandOutput,
+  DeleteDBClusterGroupSnapshotCommand,
+} from "./commands/DeleteDBClusterGroupSnapshotCommand";
 import {
   type DeleteDBClusterParameterGroupCommandInput,
   type DeleteDBClusterParameterGroupCommandOutput,
@@ -304,10 +354,25 @@ import {
   DescribeBlueGreenDeploymentsCommand,
 } from "./commands/DescribeBlueGreenDeploymentsCommand";
 import {
+  type DescribeBranchesCommandInput,
+  type DescribeBranchesCommandOutput,
+  DescribeBranchesCommand,
+} from "./commands/DescribeBranchesCommand";
+import {
   type DescribeCertificatesCommandInput,
   type DescribeCertificatesCommandOutput,
   DescribeCertificatesCommand,
 } from "./commands/DescribeCertificatesCommand";
+import {
+  type DescribeDataGroupRestoreWindowsCommandInput,
+  type DescribeDataGroupRestoreWindowsCommandOutput,
+  DescribeDataGroupRestoreWindowsCommand,
+} from "./commands/DescribeDataGroupRestoreWindowsCommand";
+import {
+  type DescribeDataGroupsCommandInput,
+  type DescribeDataGroupsCommandOutput,
+  DescribeDataGroupsCommand,
+} from "./commands/DescribeDataGroupsCommand";
 import {
   type DescribeDBCapacityReservationsCommandInput,
   type DescribeDBCapacityReservationsCommandOutput,
@@ -329,6 +394,26 @@ import {
   DescribeDBClusterEndpointsCommand,
 } from "./commands/DescribeDBClusterEndpointsCommand";
 import {
+  type DescribeDBClusterGroupAutomatedBackupMembersCommandInput,
+  type DescribeDBClusterGroupAutomatedBackupMembersCommandOutput,
+  DescribeDBClusterGroupAutomatedBackupMembersCommand,
+} from "./commands/DescribeDBClusterGroupAutomatedBackupMembersCommand";
+import {
+  type DescribeDBClusterGroupAutomatedBackupsCommandInput,
+  type DescribeDBClusterGroupAutomatedBackupsCommandOutput,
+  DescribeDBClusterGroupAutomatedBackupsCommand,
+} from "./commands/DescribeDBClusterGroupAutomatedBackupsCommand";
+import {
+  type DescribeDBClusterGroupsCommandInput,
+  type DescribeDBClusterGroupsCommandOutput,
+  DescribeDBClusterGroupsCommand,
+} from "./commands/DescribeDBClusterGroupsCommand";
+import {
+  type DescribeDBClusterGroupSnapshotsCommandInput,
+  type DescribeDBClusterGroupSnapshotsCommandOutput,
+  DescribeDBClusterGroupSnapshotsCommand,
+} from "./commands/DescribeDBClusterGroupSnapshotsCommand";
+import {
   type DescribeDBClusterParameterGroupsCommandInput,
   type DescribeDBClusterParameterGroupsCommandOutput,
   DescribeDBClusterParameterGroupsCommand,
@@ -348,6 +433,11 @@ import {
   type DescribeDBClusterSnapshotAttributesCommandOutput,
   DescribeDBClusterSnapshotAttributesCommand,
 } from "./commands/DescribeDBClusterSnapshotAttributesCommand";
+import {
+  type DescribeDBClusterSnapshotDataGroupsCommandInput,
+  type DescribeDBClusterSnapshotDataGroupsCommandOutput,
+  DescribeDBClusterSnapshotDataGroupsCommand,
+} from "./commands/DescribeDBClusterSnapshotDataGroupsCommand";
 import {
   type DescribeDBClusterSnapshotsCommandInput,
   type DescribeDBClusterSnapshotsCommandOutput,
@@ -584,6 +674,11 @@ import {
   ModifyCustomDBEngineVersionCommand,
 } from "./commands/ModifyCustomDBEngineVersionCommand";
 import {
+  type ModifyDataGroupCommandInput,
+  type ModifyDataGroupCommandOutput,
+  ModifyDataGroupCommand,
+} from "./commands/ModifyDataGroupCommand";
+import {
   type ModifyDBCapacityReservationCommandInput,
   type ModifyDBCapacityReservationCommandOutput,
   ModifyDBCapacityReservationCommand,
@@ -598,6 +693,11 @@ import {
   type ModifyDBClusterEndpointCommandOutput,
   ModifyDBClusterEndpointCommand,
 } from "./commands/ModifyDBClusterEndpointCommand";
+import {
+  type ModifyDBClusterGroupCommandInput,
+  type ModifyDBClusterGroupCommandOutput,
+  ModifyDBClusterGroupCommand,
+} from "./commands/ModifyDBClusterGroupCommand";
 import {
   type ModifyDBClusterParameterGroupCommandInput,
   type ModifyDBClusterParameterGroupCommandOutput,
@@ -684,6 +784,11 @@ import {
   ModifyTenantDatabaseCommand,
 } from "./commands/ModifyTenantDatabaseCommand";
 import {
+  type MoveDataGroupCommandInput,
+  type MoveDataGroupCommandOutput,
+  MoveDataGroupCommand,
+} from "./commands/MoveDataGroupCommand";
+import {
   type PromoteReadReplicaCommandInput,
   type PromoteReadReplicaCommandOutput,
   PromoteReadReplicaCommand,
@@ -718,6 +823,11 @@ import {
   type RegisterDBProxyTargetsCommandOutput,
   RegisterDBProxyTargetsCommand,
 } from "./commands/RegisterDBProxyTargetsCommand";
+import {
+  type RemoveDBClusterFromDBClusterGroupCommandInput,
+  type RemoveDBClusterFromDBClusterGroupCommandOutput,
+  RemoveDBClusterFromDBClusterGroupCommand,
+} from "./commands/RemoveDBClusterFromDBClusterGroupCommand";
 import {
   type RemoveFromGlobalClusterCommandInput,
   type RemoveFromGlobalClusterCommandOutput,
@@ -764,6 +874,16 @@ import {
   RestoreDBClusterFromSnapshotCommand,
 } from "./commands/RestoreDBClusterFromSnapshotCommand";
 import {
+  type RestoreDBClusterGroupFromSnapshotCommandInput,
+  type RestoreDBClusterGroupFromSnapshotCommandOutput,
+  RestoreDBClusterGroupFromSnapshotCommand,
+} from "./commands/RestoreDBClusterGroupFromSnapshotCommand";
+import {
+  type RestoreDBClusterGroupToPointInTimeCommandInput,
+  type RestoreDBClusterGroupToPointInTimeCommandOutput,
+  RestoreDBClusterGroupToPointInTimeCommand,
+} from "./commands/RestoreDBClusterGroupToPointInTimeCommand";
+import {
   type RestoreDBClusterToPointInTimeCommandInput,
   type RestoreDBClusterToPointInTimeCommandOutput,
   RestoreDBClusterToPointInTimeCommand,
@@ -783,6 +903,11 @@ import {
   type RestoreDBInstanceToPointInTimeCommandOutput,
   RestoreDBInstanceToPointInTimeCommand,
 } from "./commands/RestoreDBInstanceToPointInTimeCommand";
+import {
+  type ResyncIntegrationCommandInput,
+  type ResyncIntegrationCommandOutput,
+  ResyncIntegrationCommand,
+} from "./commands/ResyncIntegrationCommand";
 import {
   type RevokeDBSecurityGroupIngressCommandInput,
   type RevokeDBSecurityGroupIngressCommandOutput,
@@ -856,13 +981,25 @@ import type {
 } from "./models/errors";
 import type { RDSServiceException } from "./models/RDSServiceException";
 import { paginateDescribeBlueGreenDeployments } from "./pagination/DescribeBlueGreenDeploymentsPaginator";
+import { paginateDescribeBranches } from "./pagination/DescribeBranchesPaginator";
 import { paginateDescribeCertificates } from "./pagination/DescribeCertificatesPaginator";
+import { paginateDescribeDataGroupRestoreWindows } from "./pagination/DescribeDataGroupRestoreWindowsPaginator";
+import { paginateDescribeDataGroups } from "./pagination/DescribeDataGroupsPaginator";
 import { paginateDescribeDBCapacityReservations } from "./pagination/DescribeDBCapacityReservationsPaginator";
 import { paginateDescribeDBClusterAutomatedBackups } from "./pagination/DescribeDBClusterAutomatedBackupsPaginator";
 import { paginateDescribeDBClusterBacktracks } from "./pagination/DescribeDBClusterBacktracksPaginator";
 import { paginateDescribeDBClusterEndpoints } from "./pagination/DescribeDBClusterEndpointsPaginator";
+import {
+  paginateDescribeDBClusterGroupAutomatedBackupMembers,
+} from "./pagination/DescribeDBClusterGroupAutomatedBackupMembersPaginator";
+import {
+  paginateDescribeDBClusterGroupAutomatedBackups,
+} from "./pagination/DescribeDBClusterGroupAutomatedBackupsPaginator";
+import { paginateDescribeDBClusterGroupSnapshots } from "./pagination/DescribeDBClusterGroupSnapshotsPaginator";
+import { paginateDescribeDBClusterGroups } from "./pagination/DescribeDBClusterGroupsPaginator";
 import { paginateDescribeDBClusterParameterGroups } from "./pagination/DescribeDBClusterParameterGroupsPaginator";
 import { paginateDescribeDBClusterParameters } from "./pagination/DescribeDBClusterParametersPaginator";
+import { paginateDescribeDBClusterSnapshotDataGroups } from "./pagination/DescribeDBClusterSnapshotDataGroupsPaginator";
 import { paginateDescribeDBClusterSnapshots } from "./pagination/DescribeDBClusterSnapshotsPaginator";
 import { paginateDescribeDBClusters } from "./pagination/DescribeDBClustersPaginator";
 import { paginateDescribeDBEngineVersions } from "./pagination/DescribeDBEngineVersionsPaginator";
@@ -917,6 +1054,7 @@ import { waitUntilTenantDatabaseAvailable } from "./waiters/waitForTenantDatabas
 import { waitUntilTenantDatabaseDeleted } from "./waiters/waitForTenantDatabaseDeleted";
 
 const commands = {
+  AddDBClusterToDBClusterGroupCommand,
   AddRoleToDBClusterCommand,
   AddRoleToDBInstanceCommand,
   AddSourceIdentifierToSubscriptionCommand,
@@ -932,10 +1070,14 @@ const commands = {
   CopyDBSnapshotCommand,
   CopyOptionGroupCommand,
   CreateBlueGreenDeploymentCommand,
+  CreateBranchCommand,
   CreateCustomDBEngineVersionCommand,
+  CreateDataGroupCommand,
   CreateDBCapacityReservationCommand,
   CreateDBClusterCommand,
   CreateDBClusterEndpointCommand,
+  CreateDBClusterGroupCommand,
+  CreateDBClusterGroupSnapshotCommand,
   CreateDBClusterParameterGroupCommand,
   CreateDBClusterSnapshotCommand,
   CreateDBInstanceCommand,
@@ -953,10 +1095,15 @@ const commands = {
   CreateOptionGroupCommand,
   CreateTenantDatabaseCommand,
   DeleteBlueGreenDeploymentCommand,
+  DeleteBranchCommand,
   DeleteCustomDBEngineVersionCommand,
+  DeleteDataGroupCommand,
   DeleteDBClusterCommand,
   DeleteDBClusterAutomatedBackupCommand,
   DeleteDBClusterEndpointCommand,
+  DeleteDBClusterGroupCommand,
+  DeleteDBClusterGroupAutomatedBackupCommand,
+  DeleteDBClusterGroupSnapshotCommand,
   DeleteDBClusterParameterGroupCommand,
   DeleteDBClusterSnapshotCommand,
   DeleteDBInstanceCommand,
@@ -976,15 +1123,23 @@ const commands = {
   DeregisterDBProxyTargetsCommand,
   DescribeAccountAttributesCommand,
   DescribeBlueGreenDeploymentsCommand,
+  DescribeBranchesCommand,
   DescribeCertificatesCommand,
+  DescribeDataGroupRestoreWindowsCommand,
+  DescribeDataGroupsCommand,
   DescribeDBCapacityReservationsCommand,
   DescribeDBClusterAutomatedBackupsCommand,
   DescribeDBClusterBacktracksCommand,
   DescribeDBClusterEndpointsCommand,
+  DescribeDBClusterGroupAutomatedBackupMembersCommand,
+  DescribeDBClusterGroupAutomatedBackupsCommand,
+  DescribeDBClusterGroupsCommand,
+  DescribeDBClusterGroupSnapshotsCommand,
   DescribeDBClusterParameterGroupsCommand,
   DescribeDBClusterParametersCommand,
   DescribeDBClustersCommand,
   DescribeDBClusterSnapshotAttributesCommand,
+  DescribeDBClusterSnapshotDataGroupsCommand,
   DescribeDBClusterSnapshotsCommand,
   DescribeDBEngineVersionsCommand,
   DescribeDBInstanceAutomatedBackupsCommand,
@@ -1032,9 +1187,11 @@ const commands = {
   ModifyCertificatesCommand,
   ModifyCurrentDBClusterCapacityCommand,
   ModifyCustomDBEngineVersionCommand,
+  ModifyDataGroupCommand,
   ModifyDBCapacityReservationCommand,
   ModifyDBClusterCommand,
   ModifyDBClusterEndpointCommand,
+  ModifyDBClusterGroupCommand,
   ModifyDBClusterParameterGroupCommand,
   ModifyDBClusterSnapshotAttributeCommand,
   ModifyDBInstanceCommand,
@@ -1052,6 +1209,7 @@ const commands = {
   ModifyIntegrationCommand,
   ModifyOptionGroupCommand,
   ModifyTenantDatabaseCommand,
+  MoveDataGroupCommand,
   PromoteReadReplicaCommand,
   PromoteReadReplicaDBClusterCommand,
   PurchaseReservedDBInstancesOfferingCommand,
@@ -1059,6 +1217,7 @@ const commands = {
   RebootDBInstanceCommand,
   RebootDBShardGroupCommand,
   RegisterDBProxyTargetsCommand,
+  RemoveDBClusterFromDBClusterGroupCommand,
   RemoveFromGlobalClusterCommand,
   RemoveRoleFromDBClusterCommand,
   RemoveRoleFromDBInstanceCommand,
@@ -1068,10 +1227,13 @@ const commands = {
   ResetDBParameterGroupCommand,
   RestoreDBClusterFromS3Command,
   RestoreDBClusterFromSnapshotCommand,
+  RestoreDBClusterGroupFromSnapshotCommand,
+  RestoreDBClusterGroupToPointInTimeCommand,
   RestoreDBClusterToPointInTimeCommand,
   RestoreDBInstanceFromDBSnapshotCommand,
   RestoreDBInstanceFromS3Command,
   RestoreDBInstanceToPointInTimeCommand,
+  ResyncIntegrationCommand,
   RevokeDBSecurityGroupIngressCommand,
   StartActivityStreamCommand,
   StartDBClusterCommand,
@@ -1088,14 +1250,22 @@ const commands = {
 };
 const paginators = {
   paginateDescribeBlueGreenDeployments,
+  paginateDescribeBranches,
   paginateDescribeCertificates,
+  paginateDescribeDataGroupRestoreWindows,
+  paginateDescribeDataGroups,
   paginateDescribeDBCapacityReservations,
   paginateDescribeDBClusterAutomatedBackups,
   paginateDescribeDBClusterBacktracks,
   paginateDescribeDBClusterEndpoints,
+  paginateDescribeDBClusterGroupAutomatedBackupMembers,
+  paginateDescribeDBClusterGroupAutomatedBackups,
+  paginateDescribeDBClusterGroups,
+  paginateDescribeDBClusterGroupSnapshots,
   paginateDescribeDBClusterParameterGroups,
   paginateDescribeDBClusterParameters,
   paginateDescribeDBClusters,
+  paginateDescribeDBClusterSnapshotDataGroups,
   paginateDescribeDBClusterSnapshots,
   paginateDescribeDBEngineVersions,
   paginateDescribeDBInstanceAutomatedBackups,
@@ -1152,6 +1322,23 @@ export interface RDSRequestOptions extends __HttpHandlerOptions {
 }
 
 export interface RDS {
+  /**
+   * @see {@link AddDBClusterToDBClusterGroupCommand}
+   */
+  addDBClusterToDBClusterGroup(
+    args: AddDBClusterToDBClusterGroupCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<AddDBClusterToDBClusterGroupCommandOutput>;
+  addDBClusterToDBClusterGroup(
+    args: AddDBClusterToDBClusterGroupCommandInput,
+    cb: (err: any, data?: AddDBClusterToDBClusterGroupCommandOutput) => void
+  ): void;
+  addDBClusterToDBClusterGroup(
+    args: AddDBClusterToDBClusterGroupCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: AddDBClusterToDBClusterGroupCommandOutput) => void
+  ): void;
+
   /**
    * @see {@link AddRoleToDBClusterCommand}
    */
@@ -1408,6 +1595,23 @@ export interface RDS {
   ): void;
 
   /**
+   * @see {@link CreateBranchCommand}
+   */
+  createBranch(
+    args: CreateBranchCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<CreateBranchCommandOutput>;
+  createBranch(
+    args: CreateBranchCommandInput,
+    cb: (err: any, data?: CreateBranchCommandOutput) => void
+  ): void;
+  createBranch(
+    args: CreateBranchCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: CreateBranchCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateCustomDBEngineVersionCommand}
    */
   createCustomDBEngineVersion(
@@ -1422,6 +1626,23 @@ export interface RDS {
     args: CreateCustomDBEngineVersionCommandInput,
     options: RDSRequestOptions,
     cb: (err: any, data?: CreateCustomDBEngineVersionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateDataGroupCommand}
+   */
+  createDataGroup(
+    args: CreateDataGroupCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<CreateDataGroupCommandOutput>;
+  createDataGroup(
+    args: CreateDataGroupCommandInput,
+    cb: (err: any, data?: CreateDataGroupCommandOutput) => void
+  ): void;
+  createDataGroup(
+    args: CreateDataGroupCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: CreateDataGroupCommandOutput) => void
   ): void;
 
   /**
@@ -1473,6 +1694,40 @@ export interface RDS {
     args: CreateDBClusterEndpointCommandInput,
     options: RDSRequestOptions,
     cb: (err: any, data?: CreateDBClusterEndpointCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateDBClusterGroupCommand}
+   */
+  createDBClusterGroup(
+    args: CreateDBClusterGroupCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<CreateDBClusterGroupCommandOutput>;
+  createDBClusterGroup(
+    args: CreateDBClusterGroupCommandInput,
+    cb: (err: any, data?: CreateDBClusterGroupCommandOutput) => void
+  ): void;
+  createDBClusterGroup(
+    args: CreateDBClusterGroupCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: CreateDBClusterGroupCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateDBClusterGroupSnapshotCommand}
+   */
+  createDBClusterGroupSnapshot(
+    args: CreateDBClusterGroupSnapshotCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<CreateDBClusterGroupSnapshotCommandOutput>;
+  createDBClusterGroupSnapshot(
+    args: CreateDBClusterGroupSnapshotCommandInput,
+    cb: (err: any, data?: CreateDBClusterGroupSnapshotCommandOutput) => void
+  ): void;
+  createDBClusterGroupSnapshot(
+    args: CreateDBClusterGroupSnapshotCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: CreateDBClusterGroupSnapshotCommandOutput) => void
   ): void;
 
   /**
@@ -1765,6 +2020,23 @@ export interface RDS {
   ): void;
 
   /**
+   * @see {@link DeleteBranchCommand}
+   */
+  deleteBranch(
+    args: DeleteBranchCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DeleteBranchCommandOutput>;
+  deleteBranch(
+    args: DeleteBranchCommandInput,
+    cb: (err: any, data?: DeleteBranchCommandOutput) => void
+  ): void;
+  deleteBranch(
+    args: DeleteBranchCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DeleteBranchCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteCustomDBEngineVersionCommand}
    */
   deleteCustomDBEngineVersion(
@@ -1779,6 +2051,23 @@ export interface RDS {
     args: DeleteCustomDBEngineVersionCommandInput,
     options: RDSRequestOptions,
     cb: (err: any, data?: DeleteCustomDBEngineVersionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteDataGroupCommand}
+   */
+  deleteDataGroup(
+    args: DeleteDataGroupCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DeleteDataGroupCommandOutput>;
+  deleteDataGroup(
+    args: DeleteDataGroupCommandInput,
+    cb: (err: any, data?: DeleteDataGroupCommandOutput) => void
+  ): void;
+  deleteDataGroup(
+    args: DeleteDataGroupCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DeleteDataGroupCommandOutput) => void
   ): void;
 
   /**
@@ -1830,6 +2119,57 @@ export interface RDS {
     args: DeleteDBClusterEndpointCommandInput,
     options: RDSRequestOptions,
     cb: (err: any, data?: DeleteDBClusterEndpointCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteDBClusterGroupCommand}
+   */
+  deleteDBClusterGroup(
+    args: DeleteDBClusterGroupCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DeleteDBClusterGroupCommandOutput>;
+  deleteDBClusterGroup(
+    args: DeleteDBClusterGroupCommandInput,
+    cb: (err: any, data?: DeleteDBClusterGroupCommandOutput) => void
+  ): void;
+  deleteDBClusterGroup(
+    args: DeleteDBClusterGroupCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DeleteDBClusterGroupCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteDBClusterGroupAutomatedBackupCommand}
+   */
+  deleteDBClusterGroupAutomatedBackup(
+    args: DeleteDBClusterGroupAutomatedBackupCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DeleteDBClusterGroupAutomatedBackupCommandOutput>;
+  deleteDBClusterGroupAutomatedBackup(
+    args: DeleteDBClusterGroupAutomatedBackupCommandInput,
+    cb: (err: any, data?: DeleteDBClusterGroupAutomatedBackupCommandOutput) => void
+  ): void;
+  deleteDBClusterGroupAutomatedBackup(
+    args: DeleteDBClusterGroupAutomatedBackupCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DeleteDBClusterGroupAutomatedBackupCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteDBClusterGroupSnapshotCommand}
+   */
+  deleteDBClusterGroupSnapshot(
+    args: DeleteDBClusterGroupSnapshotCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DeleteDBClusterGroupSnapshotCommandOutput>;
+  deleteDBClusterGroupSnapshot(
+    args: DeleteDBClusterGroupSnapshotCommandInput,
+    cb: (err: any, data?: DeleteDBClusterGroupSnapshotCommandOutput) => void
+  ): void;
+  deleteDBClusterGroupSnapshot(
+    args: DeleteDBClusterGroupSnapshotCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DeleteDBClusterGroupSnapshotCommandOutput) => void
   ): void;
 
   /**
@@ -2159,6 +2499,24 @@ export interface RDS {
   ): void;
 
   /**
+   * @see {@link DescribeBranchesCommand}
+   */
+  describeBranches(): Promise<DescribeBranchesCommandOutput>;
+  describeBranches(
+    args: DescribeBranchesCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DescribeBranchesCommandOutput>;
+  describeBranches(
+    args: DescribeBranchesCommandInput,
+    cb: (err: any, data?: DescribeBranchesCommandOutput) => void
+  ): void;
+  describeBranches(
+    args: DescribeBranchesCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DescribeBranchesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeCertificatesCommand}
    */
   describeCertificates(): Promise<DescribeCertificatesCommandOutput>;
@@ -2174,6 +2532,42 @@ export interface RDS {
     args: DescribeCertificatesCommandInput,
     options: RDSRequestOptions,
     cb: (err: any, data?: DescribeCertificatesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeDataGroupRestoreWindowsCommand}
+   */
+  describeDataGroupRestoreWindows(): Promise<DescribeDataGroupRestoreWindowsCommandOutput>;
+  describeDataGroupRestoreWindows(
+    args: DescribeDataGroupRestoreWindowsCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DescribeDataGroupRestoreWindowsCommandOutput>;
+  describeDataGroupRestoreWindows(
+    args: DescribeDataGroupRestoreWindowsCommandInput,
+    cb: (err: any, data?: DescribeDataGroupRestoreWindowsCommandOutput) => void
+  ): void;
+  describeDataGroupRestoreWindows(
+    args: DescribeDataGroupRestoreWindowsCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DescribeDataGroupRestoreWindowsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeDataGroupsCommand}
+   */
+  describeDataGroups(): Promise<DescribeDataGroupsCommandOutput>;
+  describeDataGroups(
+    args: DescribeDataGroupsCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DescribeDataGroupsCommandOutput>;
+  describeDataGroups(
+    args: DescribeDataGroupsCommandInput,
+    cb: (err: any, data?: DescribeDataGroupsCommandOutput) => void
+  ): void;
+  describeDataGroups(
+    args: DescribeDataGroupsCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DescribeDataGroupsCommandOutput) => void
   ): void;
 
   /**
@@ -2248,6 +2642,78 @@ export interface RDS {
   ): void;
 
   /**
+   * @see {@link DescribeDBClusterGroupAutomatedBackupMembersCommand}
+   */
+  describeDBClusterGroupAutomatedBackupMembers(): Promise<DescribeDBClusterGroupAutomatedBackupMembersCommandOutput>;
+  describeDBClusterGroupAutomatedBackupMembers(
+    args: DescribeDBClusterGroupAutomatedBackupMembersCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DescribeDBClusterGroupAutomatedBackupMembersCommandOutput>;
+  describeDBClusterGroupAutomatedBackupMembers(
+    args: DescribeDBClusterGroupAutomatedBackupMembersCommandInput,
+    cb: (err: any, data?: DescribeDBClusterGroupAutomatedBackupMembersCommandOutput) => void
+  ): void;
+  describeDBClusterGroupAutomatedBackupMembers(
+    args: DescribeDBClusterGroupAutomatedBackupMembersCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DescribeDBClusterGroupAutomatedBackupMembersCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeDBClusterGroupAutomatedBackupsCommand}
+   */
+  describeDBClusterGroupAutomatedBackups(): Promise<DescribeDBClusterGroupAutomatedBackupsCommandOutput>;
+  describeDBClusterGroupAutomatedBackups(
+    args: DescribeDBClusterGroupAutomatedBackupsCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DescribeDBClusterGroupAutomatedBackupsCommandOutput>;
+  describeDBClusterGroupAutomatedBackups(
+    args: DescribeDBClusterGroupAutomatedBackupsCommandInput,
+    cb: (err: any, data?: DescribeDBClusterGroupAutomatedBackupsCommandOutput) => void
+  ): void;
+  describeDBClusterGroupAutomatedBackups(
+    args: DescribeDBClusterGroupAutomatedBackupsCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DescribeDBClusterGroupAutomatedBackupsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeDBClusterGroupsCommand}
+   */
+  describeDBClusterGroups(): Promise<DescribeDBClusterGroupsCommandOutput>;
+  describeDBClusterGroups(
+    args: DescribeDBClusterGroupsCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DescribeDBClusterGroupsCommandOutput>;
+  describeDBClusterGroups(
+    args: DescribeDBClusterGroupsCommandInput,
+    cb: (err: any, data?: DescribeDBClusterGroupsCommandOutput) => void
+  ): void;
+  describeDBClusterGroups(
+    args: DescribeDBClusterGroupsCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DescribeDBClusterGroupsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeDBClusterGroupSnapshotsCommand}
+   */
+  describeDBClusterGroupSnapshots(): Promise<DescribeDBClusterGroupSnapshotsCommandOutput>;
+  describeDBClusterGroupSnapshots(
+    args: DescribeDBClusterGroupSnapshotsCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DescribeDBClusterGroupSnapshotsCommandOutput>;
+  describeDBClusterGroupSnapshots(
+    args: DescribeDBClusterGroupSnapshotsCommandInput,
+    cb: (err: any, data?: DescribeDBClusterGroupSnapshotsCommandOutput) => void
+  ): void;
+  describeDBClusterGroupSnapshots(
+    args: DescribeDBClusterGroupSnapshotsCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DescribeDBClusterGroupSnapshotsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeDBClusterParameterGroupsCommand}
    */
   describeDBClusterParameterGroups(): Promise<DescribeDBClusterParameterGroupsCommandOutput>;
@@ -2315,6 +2781,24 @@ export interface RDS {
     args: DescribeDBClusterSnapshotAttributesCommandInput,
     options: RDSRequestOptions,
     cb: (err: any, data?: DescribeDBClusterSnapshotAttributesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeDBClusterSnapshotDataGroupsCommand}
+   */
+  describeDBClusterSnapshotDataGroups(): Promise<DescribeDBClusterSnapshotDataGroupsCommandOutput>;
+  describeDBClusterSnapshotDataGroups(
+    args: DescribeDBClusterSnapshotDataGroupsCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<DescribeDBClusterSnapshotDataGroupsCommandOutput>;
+  describeDBClusterSnapshotDataGroups(
+    args: DescribeDBClusterSnapshotDataGroupsCommandInput,
+    cb: (err: any, data?: DescribeDBClusterSnapshotDataGroupsCommandOutput) => void
+  ): void;
+  describeDBClusterSnapshotDataGroups(
+    args: DescribeDBClusterSnapshotDataGroupsCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: DescribeDBClusterSnapshotDataGroupsCommandOutput) => void
   ): void;
 
   /**
@@ -3146,6 +3630,23 @@ export interface RDS {
   ): void;
 
   /**
+   * @see {@link ModifyDataGroupCommand}
+   */
+  modifyDataGroup(
+    args: ModifyDataGroupCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<ModifyDataGroupCommandOutput>;
+  modifyDataGroup(
+    args: ModifyDataGroupCommandInput,
+    cb: (err: any, data?: ModifyDataGroupCommandOutput) => void
+  ): void;
+  modifyDataGroup(
+    args: ModifyDataGroupCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: ModifyDataGroupCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ModifyDBCapacityReservationCommand}
    */
   modifyDBCapacityReservation(
@@ -3194,6 +3695,23 @@ export interface RDS {
     args: ModifyDBClusterEndpointCommandInput,
     options: RDSRequestOptions,
     cb: (err: any, data?: ModifyDBClusterEndpointCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ModifyDBClusterGroupCommand}
+   */
+  modifyDBClusterGroup(
+    args: ModifyDBClusterGroupCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<ModifyDBClusterGroupCommandOutput>;
+  modifyDBClusterGroup(
+    args: ModifyDBClusterGroupCommandInput,
+    cb: (err: any, data?: ModifyDBClusterGroupCommandOutput) => void
+  ): void;
+  modifyDBClusterGroup(
+    args: ModifyDBClusterGroupCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: ModifyDBClusterGroupCommandOutput) => void
   ): void;
 
   /**
@@ -3486,6 +4004,23 @@ export interface RDS {
   ): void;
 
   /**
+   * @see {@link MoveDataGroupCommand}
+   */
+  moveDataGroup(
+    args: MoveDataGroupCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<MoveDataGroupCommandOutput>;
+  moveDataGroup(
+    args: MoveDataGroupCommandInput,
+    cb: (err: any, data?: MoveDataGroupCommandOutput) => void
+  ): void;
+  moveDataGroup(
+    args: MoveDataGroupCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: MoveDataGroupCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link PromoteReadReplicaCommand}
    */
   promoteReadReplica(
@@ -3602,6 +4137,23 @@ export interface RDS {
     args: RegisterDBProxyTargetsCommandInput,
     options: RDSRequestOptions,
     cb: (err: any, data?: RegisterDBProxyTargetsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link RemoveDBClusterFromDBClusterGroupCommand}
+   */
+  removeDBClusterFromDBClusterGroup(
+    args: RemoveDBClusterFromDBClusterGroupCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<RemoveDBClusterFromDBClusterGroupCommandOutput>;
+  removeDBClusterFromDBClusterGroup(
+    args: RemoveDBClusterFromDBClusterGroupCommandInput,
+    cb: (err: any, data?: RemoveDBClusterFromDBClusterGroupCommandOutput) => void
+  ): void;
+  removeDBClusterFromDBClusterGroup(
+    args: RemoveDBClusterFromDBClusterGroupCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: RemoveDBClusterFromDBClusterGroupCommandOutput) => void
   ): void;
 
   /**
@@ -3758,6 +4310,40 @@ export interface RDS {
   ): void;
 
   /**
+   * @see {@link RestoreDBClusterGroupFromSnapshotCommand}
+   */
+  restoreDBClusterGroupFromSnapshot(
+    args: RestoreDBClusterGroupFromSnapshotCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<RestoreDBClusterGroupFromSnapshotCommandOutput>;
+  restoreDBClusterGroupFromSnapshot(
+    args: RestoreDBClusterGroupFromSnapshotCommandInput,
+    cb: (err: any, data?: RestoreDBClusterGroupFromSnapshotCommandOutput) => void
+  ): void;
+  restoreDBClusterGroupFromSnapshot(
+    args: RestoreDBClusterGroupFromSnapshotCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: RestoreDBClusterGroupFromSnapshotCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link RestoreDBClusterGroupToPointInTimeCommand}
+   */
+  restoreDBClusterGroupToPointInTime(
+    args: RestoreDBClusterGroupToPointInTimeCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<RestoreDBClusterGroupToPointInTimeCommandOutput>;
+  restoreDBClusterGroupToPointInTime(
+    args: RestoreDBClusterGroupToPointInTimeCommandInput,
+    cb: (err: any, data?: RestoreDBClusterGroupToPointInTimeCommandOutput) => void
+  ): void;
+  restoreDBClusterGroupToPointInTime(
+    args: RestoreDBClusterGroupToPointInTimeCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: RestoreDBClusterGroupToPointInTimeCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link RestoreDBClusterToPointInTimeCommand}
    */
   restoreDBClusterToPointInTime(
@@ -3823,6 +4409,23 @@ export interface RDS {
     args: RestoreDBInstanceToPointInTimeCommandInput,
     options: RDSRequestOptions,
     cb: (err: any, data?: RestoreDBInstanceToPointInTimeCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ResyncIntegrationCommand}
+   */
+  resyncIntegration(
+    args: ResyncIntegrationCommandInput,
+    options?: RDSRequestOptions
+  ): Promise<ResyncIntegrationCommandOutput>;
+  resyncIntegration(
+    args: ResyncIntegrationCommandInput,
+    cb: (err: any, data?: ResyncIntegrationCommandOutput) => void
+  ): void;
+  resyncIntegration(
+    args: ResyncIntegrationCommandInput,
+    options: RDSRequestOptions,
+    cb: (err: any, data?: ResyncIntegrationCommandOutput) => void
   ): void;
 
   /**
@@ -4058,6 +4661,17 @@ export interface RDS {
   ): Paginator<DescribeBlueGreenDeploymentsCommandOutput>;
 
   /**
+   * @see {@link DescribeBranchesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeBranchesCommandOutput}.
+   */
+  paginateDescribeBranches(
+    args?: DescribeBranchesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeBranchesCommandOutput>;
+
+  /**
    * @see {@link DescribeCertificatesCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -4067,6 +4681,28 @@ export interface RDS {
     args?: DescribeCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<DescribeCertificatesCommandOutput>;
+
+  /**
+   * @see {@link DescribeDataGroupRestoreWindowsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeDataGroupRestoreWindowsCommandOutput}.
+   */
+  paginateDescribeDataGroupRestoreWindows(
+    args?: DescribeDataGroupRestoreWindowsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeDataGroupRestoreWindowsCommandOutput>;
+
+  /**
+   * @see {@link DescribeDataGroupsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeDataGroupsCommandOutput}.
+   */
+  paginateDescribeDataGroups(
+    args?: DescribeDataGroupsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeDataGroupsCommandOutput>;
 
   /**
    * @see {@link DescribeDBCapacityReservationsCommand}
@@ -4113,6 +4749,50 @@ export interface RDS {
   ): Paginator<DescribeDBClusterEndpointsCommandOutput>;
 
   /**
+   * @see {@link DescribeDBClusterGroupAutomatedBackupMembersCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeDBClusterGroupAutomatedBackupMembersCommandOutput}.
+   */
+  paginateDescribeDBClusterGroupAutomatedBackupMembers(
+    args?: DescribeDBClusterGroupAutomatedBackupMembersCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeDBClusterGroupAutomatedBackupMembersCommandOutput>;
+
+  /**
+   * @see {@link DescribeDBClusterGroupAutomatedBackupsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeDBClusterGroupAutomatedBackupsCommandOutput}.
+   */
+  paginateDescribeDBClusterGroupAutomatedBackups(
+    args?: DescribeDBClusterGroupAutomatedBackupsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeDBClusterGroupAutomatedBackupsCommandOutput>;
+
+  /**
+   * @see {@link DescribeDBClusterGroupsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeDBClusterGroupsCommandOutput}.
+   */
+  paginateDescribeDBClusterGroups(
+    args?: DescribeDBClusterGroupsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeDBClusterGroupsCommandOutput>;
+
+  /**
+   * @see {@link DescribeDBClusterGroupSnapshotsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeDBClusterGroupSnapshotsCommandOutput}.
+   */
+  paginateDescribeDBClusterGroupSnapshots(
+    args?: DescribeDBClusterGroupSnapshotsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeDBClusterGroupSnapshotsCommandOutput>;
+
+  /**
    * @see {@link DescribeDBClusterParameterGroupsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -4144,6 +4824,17 @@ export interface RDS {
     args?: DescribeDBClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<DescribeDBClustersCommandOutput>;
+
+  /**
+   * @see {@link DescribeDBClusterSnapshotDataGroupsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeDBClusterSnapshotDataGroupsCommandOutput}.
+   */
+  paginateDescribeDBClusterSnapshotDataGroups(
+    args?: DescribeDBClusterSnapshotDataGroupsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeDBClusterSnapshotDataGroupsCommandOutput>;
 
   /**
    * @see {@link DescribeDBClusterSnapshotsCommand}

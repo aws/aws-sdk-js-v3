@@ -91,6 +91,7 @@ export interface CreateWorkspacesCommandOutput extends CreateWorkspacesResult, _
  *       ],
  *       WorkspaceName: "STRING_VALUE",
  *       Ipv6Address: "STRING_VALUE",
+ *       AgenticPersonaConfigurationId: "STRING_VALUE",
  *     },
  *   ],
  * };
@@ -130,6 +131,7 @@ export interface CreateWorkspacesCommandOutput extends CreateWorkspacesResult, _
  * //         ],
  * //         WorkspaceName: "STRING_VALUE",
  * //         Ipv6Address: "STRING_VALUE",
+ * //         AgenticPersonaConfigurationId: "STRING_VALUE",
  * //       },
  * //       ErrorCode: "STRING_VALUE",
  * //       ErrorMessage: "STRING_VALUE",
@@ -193,6 +195,7 @@ export interface CreateWorkspacesCommandOutput extends CreateWorkspacesResult, _
  * //           RecoverySnapshotTime: new Date("TIMESTAMP"),
  * //         },
  * //       ],
+ * //       WorkspaceCategory: "PERSONAL" || "AGENTIC",
  * //     },
  * //   ],
  * // };
