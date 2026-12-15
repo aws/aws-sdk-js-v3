@@ -49,7 +49,9 @@ export interface Application {
   Arn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Application Registry.</p>
+   * <p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use Id or Arn instead.</p>
+   *
+   * @deprecated (since 2026-12-09) Use Id or Arn instead.
    * @public
    */
   AppRegistryArn?: string | undefined;
@@ -858,7 +860,9 @@ export interface GetApplicationInput {
   ApplicationArn?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the application registry.</p>
+   * <p>The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.</p>
+   *
+   * @deprecated (since 2026-12-09) Use ApplicationId or ApplicationArn instead.
    * @public
    */
   AppRegistryArn?: string | undefined;
