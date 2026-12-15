@@ -24,6 +24,7 @@ export interface CreateConnectorV2CommandOutput extends CreateConnectorV2Respons
 
 /**
  * <p>Grants permission to create a connectorV2 based on input parameters.</p>
+ *          <p>To create an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an <code>AccessDeniedException</code>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

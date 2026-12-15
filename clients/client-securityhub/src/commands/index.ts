@@ -124,4 +124,5 @@ export * from "./UpdateInsightCommand";
 export * from "./UpdateOrganizationConfigurationCommand";
 export * from "./UpdateSecurityControlCommand";
 export * from "./UpdateSecurityHubConfigurationCommand";
+export * from "./UpdateSecurityHubV2Command";
 export * from "./UpdateStandardsControlCommand";

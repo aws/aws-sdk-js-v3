@@ -1315,6 +1315,7 @@ import {
   SecurityHub,
   SecurityHubClient,
   SecurityHubFeature,
+  SecurityHubPlan,
   SecurityHubPolicy$,
   SecurityHubServiceException,
   SensitiveDataDetections$,
@@ -1452,6 +1453,10 @@ import {
   UpdateSecurityHubConfigurationCommand,
   UpdateSecurityHubConfigurationRequest$,
   UpdateSecurityHubConfigurationResponse$,
+  UpdateSecurityHubV2$,
+  UpdateSecurityHubV2Command,
+  UpdateSecurityHubV2Request$,
+  UpdateSecurityHubV2Response$,
   UpdateStandardsControl$,
   UpdateStandardsControlCommand,
   UpdateStandardsControlRequest$,
@@ -1733,6 +1738,8 @@ assert(typeof UpdateSecurityControlCommand === "function");
 assert(typeof UpdateSecurityControl$ === "object");
 assert(typeof UpdateSecurityHubConfigurationCommand === "function");
 assert(typeof UpdateSecurityHubConfiguration$ === "object");
+assert(typeof UpdateSecurityHubV2Command === "function");
+assert(typeof UpdateSecurityHubV2$ === "object");
 assert(typeof UpdateStandardsControlCommand === "function");
 assert(typeof UpdateStandardsControl$ === "object");
 // structural schemas
@@ -2779,6 +2786,8 @@ assert(typeof UpdateSecurityControlRequest$ === "object");
 assert(typeof UpdateSecurityControlResponse$ === "object");
 assert(typeof UpdateSecurityHubConfigurationRequest$ === "object");
 assert(typeof UpdateSecurityHubConfigurationResponse$ === "object");
+assert(typeof UpdateSecurityHubV2Request$ === "object");
+assert(typeof UpdateSecurityHubV2Response$ === "object");
 assert(typeof UpdateStandardsControlRequest$ === "object");
 assert(typeof UpdateStandardsControlResponse$ === "object");
 assert(typeof UserAccount$ === "object");
@@ -2879,6 +2888,7 @@ assert(typeof ScopeType === "object");
 assert(typeof SecurityControlProperty === "object");
 assert(typeof SecurityControlsProvider === "object");
 assert(typeof SecurityHubFeature === "object");
+assert(typeof SecurityHubPlan === "object");
 assert(typeof SeverityLabel === "object");
 assert(typeof SeverityRating === "object");
 assert(typeof SoftwareGroupByField === "object");

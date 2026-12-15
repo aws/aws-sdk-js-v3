@@ -36,6 +36,7 @@ export interface EnableSecurityHubV2CommandOutput extends EnableSecurityHubV2Res
  *   Tags: { // TagMap
  *     "<keys>": "STRING_VALUE",
  *   },
+ *   SecurityHubPlan: "SECURITYHUB" || "SECURITYHUB_ESSENTIALS",
  * };
  * const command = new EnableSecurityHubV2Command(input);
  * const response = await client.send(command);
@@ -53,6 +54,9 @@ export interface EnableSecurityHubV2CommandOutput extends EnableSecurityHubV2Res
  *
  * @throws {@link AccessDeniedException} (client fault)
  *  <p>You don't have permission to perform the action specified in the request.</p>
+ *
+ * @throws {@link ConflictException} (client fault)
+ *  <p>The request causes conflict with the current state of the service resource.</p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p>

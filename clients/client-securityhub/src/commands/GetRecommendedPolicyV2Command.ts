@@ -25,6 +25,7 @@ export interface GetRecommendedPolicyV2CommandOutput extends GetRecommendedPolic
 /**
  * <p>Retrieves the recommended policy to remediate a Security Hub finding.
  *          <code>GetRecommendedPolicyV2</code> only supports findings for unused permissions.</p>
+ *          <p>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an <code>AccessDeniedException</code>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

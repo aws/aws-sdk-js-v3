@@ -633,6 +633,11 @@ import {
   UpdateSecurityHubConfigurationCommand,
 } from "./commands/UpdateSecurityHubConfigurationCommand";
 import {
+  type UpdateSecurityHubV2CommandInput,
+  type UpdateSecurityHubV2CommandOutput,
+  UpdateSecurityHubV2Command,
+} from "./commands/UpdateSecurityHubV2Command";
+import {
   type UpdateStandardsControlCommandInput,
   type UpdateStandardsControlCommandOutput,
   UpdateStandardsControlCommand,
@@ -795,6 +800,7 @@ const commands = {
   UpdateOrganizationConfigurationCommand,
   UpdateSecurityControlCommand,
   UpdateSecurityHubConfigurationCommand,
+  UpdateSecurityHubV2Command,
   UpdateStandardsControlCommand,
 };
 const paginators = {
@@ -3001,6 +3007,23 @@ export interface SecurityHub {
     args: UpdateSecurityHubConfigurationCommandInput,
     options: SecurityHubRequestOptions,
     cb: (err: any, data?: UpdateSecurityHubConfigurationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateSecurityHubV2Command}
+   */
+  updateSecurityHubV2(
+    args: UpdateSecurityHubV2CommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<UpdateSecurityHubV2CommandOutput>;
+  updateSecurityHubV2(
+    args: UpdateSecurityHubV2CommandInput,
+    cb: (err: any, data?: UpdateSecurityHubV2CommandOutput) => void
+  ): void;
+  updateSecurityHubV2(
+    args: UpdateSecurityHubV2CommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: UpdateSecurityHubV2CommandOutput) => void
   ): void;
 
   /**

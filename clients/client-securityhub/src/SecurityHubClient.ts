@@ -456,6 +456,10 @@ import type {
   UpdateSecurityHubConfigurationCommandOutput,
 } from "./commands/UpdateSecurityHubConfigurationCommand";
 import type {
+  UpdateSecurityHubV2CommandInput,
+  UpdateSecurityHubV2CommandOutput,
+} from "./commands/UpdateSecurityHubV2Command";
+import type {
   UpdateStandardsControlCommandInput,
   UpdateStandardsControlCommandOutput,
 } from "./commands/UpdateStandardsControlCommand";
@@ -599,6 +603,7 @@ export type ServiceInputTypes =
   | UpdateOrganizationConfigurationCommandInput
   | UpdateSecurityControlCommandInput
   | UpdateSecurityHubConfigurationCommandInput
+  | UpdateSecurityHubV2CommandInput
   | UpdateStandardsControlCommandInput;
 
 /**
@@ -730,6 +735,7 @@ export type ServiceOutputTypes =
   | UpdateOrganizationConfigurationCommandOutput
   | UpdateSecurityControlCommandOutput
   | UpdateSecurityHubConfigurationCommandOutput
+  | UpdateSecurityHubV2CommandOutput
   | UpdateStandardsControlCommandOutput;
 
 /**

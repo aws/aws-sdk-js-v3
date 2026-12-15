@@ -25,6 +25,7 @@ export interface ListExposuresByRemediationV2CommandOutput extends ListExposures
 /**
  * <p>Retrieves the exposure findings tied to a specific remediation target. Results are sorted by
  *          previous severity, highest first, and are paginated.</p>
+ *          <p>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the remediation target, this operation returns an <code>AccessDeniedException</code>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

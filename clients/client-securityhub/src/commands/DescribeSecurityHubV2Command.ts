@@ -44,6 +44,7 @@ export interface DescribeSecurityHubV2CommandOutput extends DescribeSecurityHubV
  * //       UpdatedAt: new Date("TIMESTAMP"),
  * //     },
  * //   },
+ * //   SecurityHubPlan: "SECURITYHUB" || "SECURITYHUB_ESSENTIALS",
  * // };
  *
  * ```

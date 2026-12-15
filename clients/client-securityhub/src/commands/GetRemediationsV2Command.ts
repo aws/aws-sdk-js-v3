@@ -27,6 +27,7 @@ export interface GetRemediationsV2CommandOutput extends GetRemediationsV2Respons
  *          the delegated administrator. Results are sorted by priority, highest first, and are paginated.
  *          Use <code>TargetUid</code> or <code>MetadataUid</code> to scope the request to a single target
  *          or finding.</p>
+ *          <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>. It also returns an <code>AccessDeniedException</code> if you specify a <code>TargetUid</code> that belongs to an account without the Essentials plan. If you're the delegated administrator, the results don't include member accounts that don't have the Essentials plan enabled.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

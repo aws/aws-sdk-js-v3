@@ -1254,6 +1254,19 @@ export type FeatureStatus = (typeof FeatureStatus)[keyof typeof FeatureStatus];
  * @public
  * @enum
  */
+export const SecurityHubPlan = {
+  SECURITYHUB: "SECURITYHUB",
+  SECURITYHUB_ESSENTIALS: "SECURITYHUB_ESSENTIALS",
+} as const;
+/**
+ * @public
+ */
+export type SecurityHubPlan = (typeof SecurityHubPlan)[keyof typeof SecurityHubPlan];
+
+/**
+ * @public
+ * @enum
+ */
 export const SecurityHubFeature = {
   SECURITY_HUB: "SecurityHub",
   SECURITY_HUB_V2: "SecurityHubV2",

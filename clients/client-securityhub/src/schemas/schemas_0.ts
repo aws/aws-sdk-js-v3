@@ -3211,7 +3211,8 @@ const _SHAIDRC = "SelfHostedAIDevelopmentResourceCount";
 const _SHAIEERC = "SelfHostedAIExternalEndpointResourceCount";
 const _SHAIMRC = "SelfHostedAIModelResourceCount";
 const _SHAIMSRC = "SelfHostedAIModelServingResourceCount";
-const _SHP = "SecurityHubPolicy";
+const _SHP = "SecurityHubPlan";
+const _SHPe = "SecurityHubPolicy";
 const _SHTAIRC = "SelfHostedTotalAIResourceCount";
 const _SI = "StandardsId";
 const _SIL = "SourceIdsList";
@@ -3573,6 +3574,9 @@ const _USCpd = "UpdateStandardsControl";
 const _USHC = "UpdateSecurityHubConfiguration";
 const _USHCR = "UpdateSecurityHubConfigurationRequest";
 const _USHCRp = "UpdateSecurityHubConfigurationResponse";
+const _USHV = "UpdateSecurityHubV2";
+const _USHVR = "UpdateSecurityHubV2Request";
+const _USHVRp = "UpdateSecurityHubV2Response";
 const _USM = "UserSearchMatching";
 const _USS = "UserSearchSubtree";
 const _USp = "UpdateSource";
@@ -7058,8 +7062,8 @@ export var DescribeSecurityHubV2Request$: StaticStructureSchema = [3, n0, _DSHVR
 ];
 export var DescribeSecurityHubV2Response$: StaticStructureSchema = [3, n0, _DSHVRe,
   0,
-  [_HVA, _SAub, _Fe],
-  [0, 0, () => Features]
+  [_HVA, _SAub, _Fe, _SHP],
+  [0, 0, () => Features, 0]
 ];
 export var DescribeStandardsControlsRequest$: StaticStructureSchema = [3, n0, _DSCR,
   0,
@@ -7218,8 +7222,8 @@ export var EnableSecurityHubResponse$: StaticStructureSchema = [3, n0, _ESHRn,
 ];
 export var EnableSecurityHubV2Request$: StaticStructureSchema = [3, n0, _ESHVR,
   0,
-  [_Tags],
-  [128 | 0]
+  [_Tags, _SHP],
+  [128 | 0, 0]
 ];
 export var EnableSecurityHubV2Response$: StaticStructureSchema = [3, n0, _ESHVRn,
   0,
@@ -8551,7 +8555,7 @@ export var SecurityControlsConfiguration$: StaticStructureSchema = [3, n0, _SCC,
   [_ESCI, _DSCI, _SCCPe],
   [64 | 0, 64 | 0, () => SecurityControlCustomParametersList]
 ];
-export var SecurityHubPolicy$: StaticStructureSchema = [3, n0, _SHP,
+export var SecurityHubPolicy$: StaticStructureSchema = [3, n0, _SHPe,
   0,
   [_SEe, _ESI, _SCC],
   [2, 64 | 0, () => SecurityControlsConfiguration$]
@@ -8960,6 +8964,16 @@ export var UpdateSecurityHubConfigurationResponse$: StaticStructureSchema = [3, 
   0,
   [],
   []
+];
+export var UpdateSecurityHubV2Request$: StaticStructureSchema = [3, n0, _USHVR,
+  0,
+  [_SHP],
+  [0], 1
+];
+export var UpdateSecurityHubV2Response$: StaticStructureSchema = [3, n0, _USHVRp,
+  0,
+  [_HVA],
+  [0]
 ];
 export var UpdateStandardsControlRequest$: StaticStructureSchema = [3, n0, _USCRpd,
   0,
@@ -10427,6 +10441,9 @@ export var UpdateSecurityControl$: StaticOperationSchema = [9, n0, _USCp,
 ];
 export var UpdateSecurityHubConfiguration$: StaticOperationSchema = [9, n0, _USHC,
   { [_h]: ["PATCH", "/accounts", 200] }, () => UpdateSecurityHubConfigurationRequest$, () => UpdateSecurityHubConfigurationResponse$
+];
+export var UpdateSecurityHubV2$: StaticOperationSchema = [9, n0, _USHV,
+  { [_h]: ["PATCH", "/hubv2", 200] }, () => UpdateSecurityHubV2Request$, () => UpdateSecurityHubV2Response$
 ];
 export var UpdateStandardsControl$: StaticOperationSchema = [9, n0, _USCpd,
   { [_h]: ["PATCH", "/standards/control/{StandardsControlArn+}", 200] }, () => UpdateStandardsControlRequest$, () => UpdateStandardsControlResponse$

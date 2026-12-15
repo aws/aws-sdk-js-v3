@@ -52,6 +52,7 @@ import type {
   ScopeType,
   SecurityControlsProvider,
   SecurityHubFeature,
+  SecurityHubPlan,
   SeverityLabel,
   SeverityRating,
   SortOrder,
@@ -8444,6 +8445,23 @@ export interface DescribeSecurityHubV2Response {
    * @public
    */
   Features?: Record<string, FeatureDetail> | undefined;
+
+  /**
+   * <p>The Security Hub plan for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SECURITYHUB</code> - The standard Security Hub plan.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p>
+   *             </li>
+   *          </ul>
+   *          <p>After a call to <code>UpdateSecurityHubV2</code>, this value can take a short time to show the new plan.</p>
+   * @public
+   */
+  SecurityHubPlan?: SecurityHubPlan | undefined;
 }
 
 /**
@@ -8911,6 +8929,24 @@ export interface EnableSecurityHubV2Request {
    * @public
    */
   Tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The Security Hub plan to enable for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SECURITYHUB</code> - The standard Security Hub plan.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you omit this parameter, the default is <code>SECURITYHUB_ESSENTIALS</code>.</p>
+   *          <p>If Security Hub is already enabled with a different plan, the request fails with a <code>ConflictException</code>. To change the plan of an enabled account, use <code>UpdateSecurityHubV2</code>. If an organization policy sets a plan for the account in the current Amazon Web Services Region, the plan that you specify must match it.</p>
+   * @public
+   */
+  SecurityHubPlan?: SecurityHubPlan | undefined;
 }
 
 /**

@@ -24,6 +24,7 @@ export interface GetResourcesTrendsV2CommandOutput extends GetResourcesTrendsV2R
 
 /**
  * <p>Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time.</p>
+ *          <p>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an <code>AccessDeniedException</code>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

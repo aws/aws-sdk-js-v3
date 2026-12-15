@@ -42,6 +42,7 @@ import type {
   SecurityControlProperty,
   SecurityControlsProvider,
   SecurityHubFeature,
+  SecurityHubPlan,
   SeverityRating,
   SoftwareGroupByField,
   SoftwareStringField,
@@ -3602,6 +3603,38 @@ export interface UpdateSecurityHubConfigurationRequest {
  * @public
  */
 export interface UpdateSecurityHubConfigurationResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateSecurityHubV2Request {
+  /**
+   * <p>The Security Hub plan to use for the account in the current Amazon Web Services Region. Valid values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SECURITYHUB</code> - The standard Security Hub plan.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SECURITYHUB_ESSENTIALS</code> - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (<code>NETWORK_SCANNING</code>), that aren't available with the <code>SECURITYHUB</code> plan.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  SecurityHubPlan: SecurityHubPlan | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateSecurityHubV2Response {
+  /**
+   * <p>The ARN of the service resource.</p>
+   * @public
+   */
+  HubV2Arn?: string | undefined;
+}
 
 /**
  * @public

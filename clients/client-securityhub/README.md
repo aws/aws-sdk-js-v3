@@ -1127,6 +1127,13 @@ UpdateSecurityHubConfiguration
 </details>
 <details>
 <summary>
+UpdateSecurityHubV2
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/securityhub/command/UpdateSecurityHubV2Command/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-securityhub/Interface/UpdateSecurityHubV2CommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-securityhub/Interface/UpdateSecurityHubV2CommandOutput/)
+</details>
+<details>
+<summary>
 UpdateStandardsControl
 </summary>
 
